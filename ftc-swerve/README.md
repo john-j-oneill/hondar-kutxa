@@ -1,6 +1,7 @@
 # FTC swerve: blocks to Java
 
-A Java port of `FullSwerve_v1`, a Blocks TeleOp for an FTC-legal swerve robot:
+A Java port of `FullSwerve_v1`, a Blocks TeleOp for a mostly 3D-printed,
+FTC-legal swerve robot built as a summer side project:
 four modules, each with a drive motor and a servo that steers it.
 
 ```
@@ -26,7 +27,7 @@ through `SwerveDrive.drive(vx, vy, omega)` the same way the TeleOp does.
 A Java OpMode has to be built inside the FTC SDK project:
 
 1. Clone [FtcRobotController](https://github.com/FIRST-Tech-Challenge/FtcRobotController)
-   (or fork it, so your team code has its own repository) and open it in
+   (or fork it, so the robot code gets its own repository) and open it in
    Android Studio.
 2. Copy `TeamCode/src/main/java/org/firstinspires/ftc/teamcode/swerve/` into the
    same place in that project.
