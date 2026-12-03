@@ -1,0 +1,75 @@
+package org.firstinspires.ftc.teamcode.swerve;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+import org.junit.Test;
+
+/** Laptop tests for the swerve math. Run with: ./gradlew :TeamCode:testDebugUnitTest */
+public class SwerveMathTest {
+
+    private static final double EPS = 1e-9;
+    private final SwerveKinematics kinematics = new SwerveKinematics(SwerveDrive.MODULE_POSITIONS);
+
+    @Test
+    public void strafingPointsEveryModuleTheSameWay() {
+        for (SwerveKinematics.ModuleState s : kinematics.toModuleStates(0, 0.5, 0)) {
+            assertEquals(Math.PI / 2, s.angleRad, EPS);
+            assertEquals(0.5, s.speed, EPS);
+        }
+    }
+
+    @Test
+    public void turningInPlacePointsModulesAlongTheCircle() {
+        SwerveKinematics.ModuleState[] states = kinematics.toModuleStates(0, 0, 1);
+        // Module 2 is front-right at (1, 1): counter-clockwise there is up and to the left.
+        assertEquals(Math.toRadians(135), states[2].angleRad, EPS);
+        for (SwerveKinematics.ModuleState s : states) {
+            assertEquals(Math.sqrt(2), s.speed, EPS);
+        }
+    }
+
+    @Test
+    public void desaturateKeepsRatios() {
+        SwerveKinematics.ModuleState[] states =
+                SwerveKinematics.desaturate(kinematics.toModuleStates(1, 1, 0.5), 1.0);
+        double fastest = 0;
+        for (SwerveKinematics.ModuleState s : states) {
+            fastest = Math.max(fastest, s.speed);
+        }
+        assertEquals(1.0, fastest, EPS);
+    }
+
+    @Test
+    public void steeringNeverAsksForAnUnreachablePosition() {
+        for (double offset : SwerveDrive.SERVO_OFFSETS) {
+            for (double current = 0; current <= 1; current += 0.01) {
+                for (double deg = -180; deg <= 180; deg += 1) {
+                    SteeringMath.Target t = SteeringMath.choose(current, Math.toRadians(deg),
+                            offset, SwerveDrive.SERVO_GEAR_RATIO);
+                    assertTrue(t.servoPosition >= 0 && t.servoPosition <= 1);
+                }
+            }
+        }
+    }
+
+    @Test
+    public void steeringFlipsWhenThatIsCloser() {
+        // Heading 0 is 0.5 turns; with offset 0 that is servo 0.54. Pointing the
+        // other way is 0 turns, servo 0. From servo 0.05, flipping is closer.
+        SteeringMath.Target t = SteeringMath.choose(0.05, 0, 0, 1.08);
+        assertEquals(0.0, t.servoPosition, EPS);
+        assertEquals(-1, t.wheelDirection, EPS);
+
+        t = SteeringMath.choose(0.5, 0, 0, 1.08);
+        assertEquals(0.54, t.servoPosition, EPS);
+        assertEquals(1, t.wheelDirection, EPS);
+    }
+
+    @Test
+    public void headingControllerTakesTheShortWayAndClamps() {
+        assertEquals(-0.2, HeadingController.turnSpeed(170, -170, 0.01, 1), EPS);
+        assertEquals(0.2, HeadingController.turnSpeed(-170, 170, 0.01, 1), EPS);
+        assertEquals(0.05, HeadingController.turnSpeed(90, 0, 0.01, 0.05), EPS);
+    }
+}
