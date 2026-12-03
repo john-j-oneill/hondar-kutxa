@@ -19,18 +19,18 @@ public class SwerveModule {
     private final DcMotorEx drive;
     private final Servo steer;
     private final double offset;
-    private final double gearRatio;
+    private final double servoPerTurn;
 
     /** Last position sent to the servo; NaN until the first one. */
     private double servoPosition = Double.NaN;
     private double lastPower = 0;
 
     public SwerveModule(HardwareMap hardwareMap, String motorName, String servoName,
-                        double offset, double gearRatio) {
+                        double offset, double servoPerTurn) {
         drive = hardwareMap.get(DcMotorEx.class, motorName);
         steer = hardwareMap.get(Servo.class, servoName);
         this.offset = offset;
-        this.gearRatio = gearRatio;
+        this.servoPerTurn = servoPerTurn;
 
         drive.setDirection(DcMotorSimple.Direction.FORWARD);
         drive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -42,7 +42,7 @@ public class SwerveModule {
             return;
         }
         SteeringMath.Target target =
-                SteeringMath.choose(servoPosition, state.angleRad, offset, gearRatio);
+                SteeringMath.choose(servoPosition, state.angleRad, offset, servoPerTurn);
         servoPosition = target.servoPosition;
         steer.setPosition(servoPosition);
         setPower(state.speed * target.wheelDirection);

@@ -4,8 +4,9 @@ package org.firstinspires.ftc.teamcode.swerve;
  * Picks a servo position for a module heading, the way the blocks version's
  * ConvertToServo / UseAlt / CalcNearestAngle did.
  *
- * <p>The steering servo can't turn the module a full circle: with a gear ratio
- * of 1.08, servo positions 0..1 cover 1 / 1.08 of a turn (about 333 degrees).
+ * <p>The steering servo can't turn the module a full circle: with
+ * {@code servoPerTurn} = 1.08, servo positions 0..1 cover 1 / 1.08 of a turn
+ * (about 333 degrees).
  * Every heading can be reached either directly, or by pointing the module the
  * opposite way and running the wheel backwards. This picks whichever of the
  * two is reachable and closer to where the servo already is.
@@ -39,20 +40,20 @@ public final class SteeringMath {
     }
 
     /** Servo position for a module heading in turns (ConvertToServo). May be above 1 if unreachable. */
-    public static double turnsToServo(double turns, double offset, double gearRatio) {
-        return wrap01(turns + offset) * gearRatio;
+    public static double turnsToServo(double turns, double offset, double servoPerTurn) {
+        return wrap01(turns + offset) * servoPerTurn;
     }
 
     /**
      * @param currentServo where the servo was last told to go, or NaN if unknown
      * @param angleRad     heading the wheel should roll along
      * @param offset       this module's calibration offset, in turns
-     * @param gearRatio    servo turns per module turn
+     * @param servoPerTurn servo position range used by one full module turn
      */
-    public static Target choose(double currentServo, double angleRad, double offset, double gearRatio) {
+    public static Target choose(double currentServo, double angleRad, double offset, double servoPerTurn) {
         double turns = headingToTurns(angleRad);
-        double direct = turnsToServo(turns, offset, gearRatio);
-        double flipped = turnsToServo(turns + 0.5, offset, gearRatio);
+        double direct = turnsToServo(turns, offset, servoPerTurn);
+        double flipped = turnsToServo(turns + 0.5, offset, servoPerTurn);
 
         boolean useFlipped;
         if (direct > 1) {

@@ -9,8 +9,14 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
  */
 public class SwerveDrive {
 
-    /** Servo turns per module turn. */
-    public static final double SERVO_GEAR_RATIO = 1.08;
+    /**
+     * How much of the servo's 0..1 position range one full module turn takes.
+     * This isn't the gear ratio on its own: it also depends on how far the
+     * servo actually travels across 0..1, which is often less than its rated
+     * angle with the SDK's default PWM range. 1.08 comes from the Blocks version and
+     * means positions 0..1 cover about 333 degrees of module rotation.
+     */
+    public static final double SERVO_RANGE_PER_TURN = 1.08;
 
     /**
      * Module positions, in the blocks version's units: a square with corners
@@ -39,7 +45,7 @@ public class SwerveDrive {
     public SwerveDrive(HardwareMap hardwareMap) {
         for (int i = 0; i < modules.length; i++) {
             modules[i] = new SwerveModule(hardwareMap, MOTOR_NAMES[i], SERVO_NAMES[i],
-                    SERVO_OFFSETS[i], SERVO_GEAR_RATIO);
+                    SERVO_OFFSETS[i], SERVO_RANGE_PER_TURN);
         }
     }
 

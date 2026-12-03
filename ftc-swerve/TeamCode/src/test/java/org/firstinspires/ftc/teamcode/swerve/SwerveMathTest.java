@@ -46,7 +46,7 @@ public class SwerveMathTest {
             for (double current = 0; current <= 1; current += 0.01) {
                 for (double deg = -180; deg <= 180; deg += 1) {
                     SteeringMath.Target t = SteeringMath.choose(current, Math.toRadians(deg),
-                            offset, SwerveDrive.SERVO_GEAR_RATIO);
+                            offset, SwerveDrive.SERVO_RANGE_PER_TURN);
                     assertTrue(t.servoPosition >= 0 && t.servoPosition <= 1);
                 }
             }

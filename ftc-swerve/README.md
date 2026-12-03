@@ -49,8 +49,8 @@ servo position and motor power except in these deliberate changes:
 - **Modules hold their heading when the robot stops.** In Blocks, letting go of
   the sticks asked for a heading of `atan2(0, 0)`, so every module swung to the
   same angle each time.
-- **A flipped heading is never past the servo's range.** With the 1.08 gear
-  ratio, about 27 degrees of module rotation is out of the servo's reach.
+- **A flipped heading is never past the servo's range.** With the Blocks
+  version's 1.08 servo scale, about 27 degrees of module rotation is out of the servo's reach.
   Blocks could pick the flipped direction even when that was out of reach, so
   the servo stopped at 1 and the wheel pointed the wrong way.
 - **Wheel speeds are scaled down together** if any would go over full power.
