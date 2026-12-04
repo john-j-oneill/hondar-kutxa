@@ -72,4 +72,45 @@ public class SwerveMathTest {
         assertEquals(0.2, HeadingController.turnSpeed(-170, 170, 0.01, 1), EPS);
         assertEquals(0.05, HeadingController.turnSpeed(90, 0, 0.01, 0.05), EPS);
     }
+
+    @Test
+    public void calibrationRecoversKnownOffsetsAndScales() {
+        double[] scales = {0.9, 1.0, 1.08, 1.3};
+        for (double offset : new double[]{0.0, 0.11, 0.45, 0.55, 0.92, 0.999}) {
+            for (double scale : scales) {
+                double forward = SteeringMath.turnsToServo(SteeringMath.headingToTurns(Math.PI / 2), offset, scale);
+                double backward = SteeringMath.turnsToServo(SteeringMath.headingToTurns(-Math.PI / 2), offset, scale);
+                if (forward > 1 || backward > 1) {
+                    continue; // not a position the user could line up
+                }
+                double[] measured = SwerveCalibration.fromMeasurements(forward, backward);
+                assertEquals(scale, measured[1], 1e-9);
+                // Pointing forward with the measured values lands on the same servo position, wheel forwards.
+                SteeringMath.Target t = SteeringMath.choose(forward, Math.PI / 2, measured[0], measured[1]);
+                assertEquals(forward, t.servoPosition, 1e-9);
+                assertEquals(1, t.wheelDirection, EPS);
+                // And the offset itself matches, modulo a whole turn.
+                double diff = SteeringMath.wrap01(measured[0] - offset + 0.5) - 0.5;
+                assertEquals(0, diff, 1e-9);
+            }
+        }
+    }
+
+    @Test
+    public void calibrationFileRoundTrips() throws Exception {
+        SwerveCalibration c = SwerveCalibration.defaults().with(2, 0.1234, 1.1111, "test");
+        SwerveCalibration back = SwerveCalibration.parse(c.format(), "file");
+        for (int i = 0; i < 4; i++) {
+            assertEquals(c.offsets[i], back.offsets[i], 1e-4);
+            assertEquals(c.scales[i], back.scales[i], 1e-4);
+        }
+    }
+
+    @Test
+    public void missingValuesFallBackToDefaults() throws Exception {
+        SwerveCalibration c = SwerveCalibration.parse("module1.offset=0.3\n", "file");
+        assertEquals(0.3, c.offsets[1], EPS);
+        assertEquals(SwerveDrive.SERVO_OFFSETS[0], c.offsets[0], EPS);
+        assertEquals(SwerveDrive.SERVO_RANGE_PER_TURN, c.scales[1], EPS);
+    }
 }

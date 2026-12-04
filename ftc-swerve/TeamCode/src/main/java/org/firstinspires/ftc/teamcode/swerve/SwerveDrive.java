@@ -15,6 +15,9 @@ public class SwerveDrive {
      * servo actually travels across 0..1, which is often less than its rated
      * angle with the SDK's default PWM range. 1.08 comes from the Blocks version and
      * means positions 0..1 cover about 333 degrees of module rotation.
+     *
+     * <p>This and SERVO_OFFSETS are only defaults: once the Calibrate Swerve
+     * OpMode has saved a calibration file on the hub, its values are used.
      */
     public static final double SERVO_RANGE_PER_TURN = 1.08;
 
@@ -32,7 +35,7 @@ public class SwerveDrive {
             {-1, 1},
     };
 
-    /** Steering calibration, in turns, carried over from the blocks version. */
+    /** Default steering offsets, in turns, carried over from the blocks version. */
     public static final double[] SERVO_OFFSETS = {0.45, 0.11, 0.92, 0.55};
 
     /** Hardware names, as in the robot configuration. */
@@ -42,11 +45,37 @@ public class SwerveDrive {
     private final SwerveKinematics kinematics = new SwerveKinematics(MODULE_POSITIONS);
     private final SwerveModule[] modules = new SwerveModule[MODULE_POSITIONS.length];
 
+    private SwerveCalibration calibration;
+
+    /** Uses the calibration saved on the hub, or the defaults if there isn't one. */
     public SwerveDrive(HardwareMap hardwareMap) {
+        this(hardwareMap, SwerveCalibration.load());
+    }
+
+    public SwerveDrive(HardwareMap hardwareMap, SwerveCalibration calibration) {
         for (int i = 0; i < modules.length; i++) {
             modules[i] = new SwerveModule(hardwareMap, MOTOR_NAMES[i], SERVO_NAMES[i],
-                    SERVO_OFFSETS[i], SERVO_RANGE_PER_TURN);
+                    calibration.offsets[i], calibration.scales[i]);
         }
+        this.calibration = calibration;
+    }
+
+    public SwerveCalibration getCalibration() {
+        return calibration;
+    }
+
+    public void setCalibration(SwerveCalibration calibration) {
+        for (int i = 0; i < modules.length; i++) {
+            modules[i].setCalibration(calibration.offsets[i], calibration.scales[i]);
+        }
+        this.calibration = calibration;
+    }
+
+    /** Which corner each module is on, for messages. */
+    public static String describe(int module) {
+        String[] corners = {"back-left", "back-right", "front-right", "front-left"};
+        return "Module " + module + " (" + corners[module] + ": "
+                + MOTOR_NAMES[module] + " + " + SERVO_NAMES[module] + ")";
     }
 
     /**

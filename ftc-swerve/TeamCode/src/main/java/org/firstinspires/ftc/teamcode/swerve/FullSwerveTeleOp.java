@@ -53,6 +53,7 @@ public class FullSwerveTeleOp extends LinearOpMode {
         Boolean ledShowsFieldCentric = null;
 
         telemetry.addData("Status", "Initialized");
+        telemetry.addData("Calibration", swerve.getCalibration().source);
         telemetry.update();
         waitForStart();
         runtime.reset();

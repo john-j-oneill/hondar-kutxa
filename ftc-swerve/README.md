@@ -10,6 +10,8 @@ blocks/                     the original OpMode, as exported from Blocks
   FullSwerve_v1.js            the JavaScript Blocks generates from it
 TeamCode/src/main/java/org/firstinspires/ftc/teamcode/swerve/
   FullSwerveTeleOp.java       the OpMode: gamepad in, drive commands out
+  CalibrateSwerve.java        step-by-step steering calibration, saved on the hub
+  SwerveCalibration.java      loads and saves the calibration file
   SwerveDrive.java            the four modules: hardware names, offsets, layout
   SwerveModule.java           one motor + one steering servo
   SwerveKinematics.java       robot velocity -> per-module heading and speed
@@ -39,6 +41,30 @@ A Java OpMode has to be built inside the FTC SDK project:
 
 It uses the same configuration names as the Blocks version: motors `Swerve0` to
 `Swerve3`, servos `SSwerve0` to `SSwerve3` and `imu`.
+
+## Calibrating the steering
+
+Run **Calibrate Swerve** with the robot on a box so the wheels are off the
+ground; it works from either gamepad and explains each step on the Driver
+Station. For each module you:
+
+1. line the wheel up straight ahead with the D-pad,
+2. turn it half a turn and line it up again (the servo travel between the two
+   gives that servo's scale),
+3. spin the wheel and say whether its top moves toward the front or the back
+   (which decides the offset, and so which way is forward).
+
+Each result is saved straight away to
+`/sdcard/FIRST/settings/swerve_calibration.properties` on the hub, which
+survives restarts and reinstalls. Both OpModes read it at init and fall back to
+the defaults in `SwerveDrive.java` without it. A test mode then points all four
+wheels with the sticks so you can check the result.
+
+To keep a copy, or to carry a calibration over to a fresh hub:
+
+```bash
+adb pull /sdcard/FIRST/settings/swerve_calibration.properties
+```
 
 ## How it differs from the Blocks version
 

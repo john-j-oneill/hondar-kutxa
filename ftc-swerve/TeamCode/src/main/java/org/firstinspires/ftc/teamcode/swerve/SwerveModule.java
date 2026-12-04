@@ -18,8 +18,8 @@ public class SwerveModule {
 
     private final DcMotorEx drive;
     private final Servo steer;
-    private final double offset;
-    private final double servoPerTurn;
+    private double offset;
+    private double servoPerTurn;
 
     /** Last position sent to the servo; NaN until the first one. */
     private double servoPosition = Double.NaN;
@@ -36,20 +36,40 @@ public class SwerveModule {
         drive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 
-    public void set(SwerveKinematics.ModuleState state) {
-        if (state.speed < HOLD_HEADING_BELOW_SPEED) {
-            setPower(0);
-            return;
-        }
-        SteeringMath.Target target =
-                SteeringMath.choose(servoPosition, state.angleRad, offset, servoPerTurn);
-        servoPosition = target.servoPosition;
-        steer.setPosition(servoPosition);
-        setPower(state.speed * target.wheelDirection);
+    public void setCalibration(double offset, double servoPerTurn) {
+        this.offset = offset;
+        this.servoPerTurn = servoPerTurn;
     }
 
-    /** Only talk to the hub when the power changes: each write takes loop time. */
-    private void setPower(double power) {
+    public void set(SwerveKinematics.ModuleState state) {
+        if (state.speed < HOLD_HEADING_BELOW_SPEED) {
+            setRawPower(0);
+            return;
+        }
+        setRawPower(state.speed * steer(state.angleRad));
+    }
+
+    /**
+     * Points the wheel along a heading without changing its power.
+     *
+     * @return +1 if the wheel faces that way, -1 if it faces the opposite way
+     *         and has to run backwards
+     */
+    public double steer(double angleRad) {
+        SteeringMath.Target target =
+                SteeringMath.choose(servoPosition, angleRad, offset, servoPerTurn);
+        setRawServo(target.servoPosition);
+        return target.wheelDirection;
+    }
+
+    /** Sends a servo position directly, ignoring the calibration. */
+    public void setRawServo(double position) {
+        servoPosition = Math.max(0, Math.min(1, position));
+        steer.setPosition(servoPosition);
+    }
+
+    /** Sets motor power directly. Only talks to the hub when it changes: each write takes loop time. */
+    public void setRawPower(double power) {
         if (power != lastPower) {
             drive.setPower(power);
             lastPower = power;
