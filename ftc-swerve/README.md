@@ -9,7 +9,13 @@ blocks/                     the original OpMode, as exported from Blocks
   FullSwerve_v1.blk           re-uploadable to the Robot Controller
   FullSwerve_v1.js            the JavaScript Blocks generates from it
 TeamCode/src/main/java/org/firstinspires/ftc/teamcode/swerve/
-  FullSwerveTeleOp.java       the OpMode: gamepad in, drive commands out
+  FullSwerveTeleOp.java       the TeleOp
+  TeleOpDriver.java           gamepad -> drive command (shared by TeleOp and Record Auto)
+  RecordAuto.java             drive an autonomous and save it to a slot
+  ReplayAuto.java             the autonomous that plays a slot back
+  Recording.java              the recorded samples, CSV format and replay maths
+  AutoStorage.java            numbered recording slots on the hub
+  DriveCommand.java           a vx / vy / omega command
   CalibrateSwerve.java        step-by-step steering calibration, saved on the hub
   SwerveCalibration.java      loads and saves the calibration file
   SwerveDrive.java            the four modules: hardware names, offsets, layout
@@ -69,6 +75,33 @@ To keep a copy, or to carry a calibration over to a fresh hub:
 adb pull /sdcard/FIRST/settings/swerve_calibration.properties
 ```
 
+## Record and replay autos
+
+**Record Auto** (a TeleOp) lets you drive an autonomous and saves it;
+**Replay Auto** (an Autonomous) plays it back. Up to 5 recordings are kept in
+`/sdcard/FIRST/swerve_autos/slot1.csv` to `slot5.csv` on the hub.
+
+1. Run Record Auto. Drive to the starting spot (gamepad 2, same controls as
+   TeleOp), pick a slot with the D-pad and press A.
+2. Recording starts when you move a stick and lasts up to 30 seconds, or until
+   you press B. Then A saves it to the slot, B throws it away, and you can
+   record again straight away.
+3. Run Replay Auto, pick the slot with the D-pad during init, put the robot back
+   on the same spot facing the same way, and press start.
+
+Each sample stores the drive command relative to the field, plus the robot's
+heading. On replay the command is rotated by the robot's actual heading, and
+the heading is steered back toward the recorded one with the IMU. That keeps
+the robot's direction right. Its position will still drift, because nothing
+measures where the robot actually is: wheels slip, servos land slightly
+differently, and the battery won't be at the same charge as when you recorded.
+Short, slow autos replay best. For more accuracy you'd add odometry wheels and
+record positions instead of commands.
+
+The files are plain CSV (`t,vx_field,vy_field,omega,heading_deg`), so you can
+copy them off with `adb pull /sdcard/FIRST/swerve_autos/` and tidy or plot
+them on a laptop.
+
 ## How it differs from the Blocks version
 
 Checked against the original JavaScript on 20,000 random gamepad, heading and
@@ -102,7 +135,7 @@ servo offsets valid.
   right stick's angle, where 0 is pushing right. So pushing up turns the robot
   90 degrees left rather than pointing its front up. This is how the Blocks
   version behaved; if that wasn't intended, set
-  `STICK_TO_HEADING_OFFSET_DEG = -90` in `FullSwerveTeleOp`.
+  `STICK_TO_HEADING_OFFSET_DEG = -90` in `TeleOpDriver`.
 - **Module positions** are corners of a 2x2 square, as in Blocks; they set how
   hard the robot turns against how fast it strafes. `ChassisRadiusInches` was
   declared there but never used.

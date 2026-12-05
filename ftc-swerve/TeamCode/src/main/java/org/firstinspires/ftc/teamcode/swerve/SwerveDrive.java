@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.swerve;
 
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.IMU;
 
 /**
  * The four-module drivetrain: the blocks version's SquareSwerve.
@@ -69,6 +71,19 @@ public class SwerveDrive {
             modules[i].setCalibration(calibration.offsets[i], calibration.scales[i]);
         }
         this.calibration = calibration;
+    }
+
+    /** Sets up the hub's IMU: REV logo up, USB ports facing forward. */
+    public static IMU initImu(HardwareMap hardwareMap) {
+        IMU imu = hardwareMap.get(IMU.class, "imu");
+        imu.initialize(new IMU.Parameters(new RevHubOrientationOnRobot(
+                RevHubOrientationOnRobot.LogoFacingDirection.UP,
+                RevHubOrientationOnRobot.UsbFacingDirection.FORWARD)));
+        return imu;
+    }
+
+    public void drive(DriveCommand command) {
+        drive(command.vx, command.vy, command.omega);
     }
 
     /** Which corner each module is on, for messages. */

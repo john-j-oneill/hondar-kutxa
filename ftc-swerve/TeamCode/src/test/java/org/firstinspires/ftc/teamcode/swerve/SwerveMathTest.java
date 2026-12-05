@@ -113,4 +113,51 @@ public class SwerveMathTest {
         assertEquals(SwerveDrive.SERVO_OFFSETS[0], c.offsets[0], EPS);
         assertEquals(SwerveDrive.SERVO_RANGE_PER_TURN, c.scales[1], EPS);
     }
+
+    @Test
+    public void replayAtTheRecordedHeadingGivesBackTheSameCommands() {
+        Recording r = new Recording();
+        double[][] commands = {{0.1, 0.0, 0.0}, {0.0, 0.3, 0.05}, {-0.2, 0.1, -0.1}};
+        double[] headings = {0, 45, -120};
+        for (int i = 0; i < commands.length; i++) {
+            r.add(i * 0.5, new DriveCommand(commands[i][0], commands[i][1], commands[i][2]), headings[i]);
+        }
+        for (int i = 0; i < commands.length; i++) {
+            DriveCommand c = Recording.replayCommand(r.sampleAt(i * 0.5 + 0.1), headings[i], 0.01, 0.3);
+            assertEquals(commands[i][0], c.vx, 1e-9);
+            assertEquals(commands[i][1], c.vy, 1e-9);
+            assertEquals(commands[i][2], c.omega, 1e-9);
+        }
+    }
+
+    @Test
+    public void replayKeepsTheFieldDirectionWhenTheRobotIsTurnedAndCorrectsHeading() {
+        Recording r = new Recording();
+        r.add(0, new DriveCommand(0, 0.2, 0), 0); // forward, facing the start direction
+        // The robot has drifted 90 degrees counter-clockwise: to keep going the
+        // same way across the field it must drive to its right, and turn back clockwise.
+        DriveCommand c = Recording.replayCommand(r.sampleAt(0), 90, 0.01, 0.3);
+        assertEquals(0.2, c.vx, 1e-9);
+        assertEquals(0.0, c.vy, 1e-9);
+        assertEquals(-0.3, c.omega, 1e-9);
+        // Errors under a degree aren't corrected.
+        assertEquals(0.0, Recording.replayCommand(r.sampleAt(0), 0.5, 0.01, 0.3).omega, EPS);
+    }
+
+    @Test
+    public void recordingCsvRoundTripsAndLooksUpByTime() {
+        Recording r = new Recording();
+        r.add(0.0, new DriveCommand(0.1, 0.2, 0.03), 10);
+        r.add(0.02, new DriveCommand(-0.1, 0.0, 0.0), -30);
+        r.add(1.5, DriveCommand.STOP, 5);
+        Recording back = Recording.fromCsv(r.toCsv());
+        assertEquals(3, back.size());
+        assertEquals(1.5, back.duration(), 1e-9);
+        assertEquals(null, back.sampleAt(-0.1));
+        assertEquals(-30, back.sampleAt(1.0).headingDeg, 1e-2);
+        assertEquals(5, back.sampleAt(9).headingDeg, 1e-2);
+        DriveCommand c = Recording.replayCommand(back.sampleAt(0), 10, 0.01, 0.3);
+        assertEquals(0.1, c.vx, 1e-3);
+        assertEquals(0.2, c.vy, 1e-3);
+    }
 }
