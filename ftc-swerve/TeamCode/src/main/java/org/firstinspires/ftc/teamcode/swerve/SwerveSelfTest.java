@@ -13,10 +13,14 @@ import java.util.Locale;
 /**
  * Runs through the drivetrain's moves on its own, with no gamepad, saying on
  * the Driver Station (and FTC Dashboard) what you should see at each step.
- * Meant for a robot on a box, wheels off the ground; on the floor it drives a
- * little way in each direction at low speed.
+ * On a box, wheels off the ground, it checks the steering and wheel
+ * directions. On the floor (it needs about 5 x 5 feet, starting a little
+ * back and left of the middle, facing forward; the turn-on-the-spot step
+ * really turns it, which changes where the arcs go) it also tests odometry: the last step
+ * drives back to where it started using odometry alone, so mark the start
+ * with tape and see how close it gets.
  *
- * <p>An Autonomous, as it needs no gamepad. It takes about 25 seconds, so it
+ * <p>An Autonomous, as it needs no gamepad. It takes 29.5 seconds, so it
  * finishes inside the Driver Station's 30-second autonomous timer.
  */
 @Config("Swerve Self Test")
@@ -24,6 +28,11 @@ import java.util.Locale;
 public class SwerveSelfTest extends LinearOpMode {
 
     public static double TEST_SPEED = 0.15;
+    /** The return to the start: top speed, push per inch off, and when it counts as there. */
+    public static double RETURN_SPEED = 0.25;
+    public static double RETURN_KP = 0.03;
+    public static double RETURN_TOLERANCE_IN = 0.5;
+    public static double RETURN_TOLERANCE_DEG = 2;
 
     private static final class Step {
         final String name;
@@ -50,6 +59,9 @@ public class SwerveSelfTest extends LinearOpMode {
             new Step("Arc left (dance mat corner)", "Starts like driving forward, then all wheels sweep "
                     + "round to the LEFT together at 45 degrees a second, still spinning.", 4),
             new Step("Arc right (dance mat corner)", "The same, sweeping to the RIGHT.", 4),
+            new Step("Return to start", "On the floor, the robot drives back to where it started and "
+                    + "turns to face the way it started, using odometry alone. On a box, the wheels "
+                    + "just point and spin toward where it thinks the start is.", 5),
     };
 
     @Override
@@ -61,8 +73,11 @@ public class SwerveSelfTest extends LinearOpMode {
 
         telemetry.addLine("SWERVE SELF TEST");
         telemetry.addLine();
-        telemetry.addLine("Put the robot on a box so the wheels are off the ground. "
-                + "No gamepad needed: press START and watch.");
+        telemetry.addLine("On a box (wheels off the ground) to check steering, or on the "
+                + "floor to test odometry too: it needs about 5 x 5 feet, starting a little "
+                + "back and left of the middle, facing forward. Mark the start with tape.");
+        telemetry.addLine();
+        telemetry.addLine("No gamepad needed: press START and watch.");
         telemetry.addLine();
         telemetry.addData("Calibration", swerve.getCalibration().source);
         telemetry.update();
@@ -89,8 +104,11 @@ public class SwerveSelfTest extends LinearOpMode {
                     case 6:
                         swerve.drive(DanceSwerveTeleOp.arcCommand(t, 1, startHeading, headingDeg, TEST_SPEED));
                         break;
-                    default:
+                    case 7:
                         swerve.drive(DanceSwerveTeleOp.arcCommand(t, -1, startHeading, headingDeg, TEST_SPEED));
+                        break;
+                    default:
+                        swerve.drive(returnToStart(swerve.getX(), swerve.getY(), headingDeg));
                         break;
                 }
 
@@ -105,6 +123,8 @@ public class SwerveSelfTest extends LinearOpMode {
                             module.getServoPosition(), module.getPower());
                 }
                 telemetry.addData("Heading", "%.1f", headingDeg);
+                telemetry.addData("Odometry", "x %.1f in, y %.1f in from the start",
+                        swerve.getX(), swerve.getY());
                 telemetry.update();
                 map.update(headingDeg);
             }
@@ -112,14 +132,39 @@ public class SwerveSelfTest extends LinearOpMode {
         }
 
         swerve.stop();
+        double endX = swerve.getX();
+        double endY = swerve.getY();
+        double endHeading = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
         while (opModeIsActive()) {
             telemetry.addLine("SELF TEST DONE");
+            telemetry.addLine();
+            telemetry.addLine(String.format(Locale.US, "Odometry thinks the robot ended %.1f in "
+                    + "from the start (x %.1f, y %.1f), heading %.1f.",
+                    Math.hypot(endX, endY), endX, endY, endHeading));
+            telemetry.addLine("On the floor, measure how far it really is from the tape mark: "
+                    + "the difference is how far odometry drifted over the test.");
             telemetry.addLine();
             telemetry.addLine("If a wheel pointed or spun the wrong way, run Calibrate Swerve. "
                     + "If the turning diamond looked wrong, check the motors and servos are in "
                     + "the right ports. Press stop, then init again to repeat.");
             telemetry.update();
         }
+    }
+
+    /** Drives toward the start (0, 0, heading 0) using odometry; stops once there. */
+    static DriveCommand returnToStart(double x, double y, double headingDeg) {
+        if (Math.hypot(x, y) < RETURN_TOLERANCE_IN
+                && Math.abs(HeadingController.wrapDegrees(headingDeg)) < RETURN_TOLERANCE_DEG) {
+            return DriveCommand.STOP;
+        }
+        Recording.Tuning k = new Recording.Tuning();
+        k.positionKp = RETURN_KP;
+        k.positionLimit = RETURN_SPEED;
+        k.positionDeadbandIn = RETURN_TOLERANCE_IN;
+        k.headingLimit = RETURN_SPEED / 2;
+        k.headingDeadbandDeg = RETURN_TOLERANCE_DEG;
+        Recording.Sample start = new Recording.Sample(0, 0, 0, 0, 0, 0, 0);
+        return Recording.replayCommand(start, headingDeg, x, y, k);
     }
 
     private static void pointAll(SwerveDrive swerve, double angleRad) {

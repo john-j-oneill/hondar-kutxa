@@ -74,10 +74,12 @@ On the Dashboard:
   into the code. Steering offsets, servo scales and encoder scaling aren't
   there: they come from the calibration file when an OpMode starts.
 
-No gamepad? **Swerve Self Test** steps through steering poses, driving
-forward and sideways, turning, and the dance mat arcs on its own, and says on
-the Driver Station what each wheel should be doing. Run it with the robot on a
-box.
+No gamepad? **Swerve Self Test** (an Autonomous) steps through steering
+poses, driving forward and sideways, turning, and the dance mat arcs on its
+own, and says on the Driver Station what each wheel should be doing. Its last
+5 seconds drive back to the start using odometry alone. On a box it checks the
+steering; on the floor (about 5 x 5 feet, start marked with tape) the distance
+from the tape mark at the end shows how far odometry drifted.
 
 It uses the same configuration names as the Blocks version: motors `Swerve0` to
 `Swerve3`, servos `SSwerve0` to `SSwerve3` and `imu`.

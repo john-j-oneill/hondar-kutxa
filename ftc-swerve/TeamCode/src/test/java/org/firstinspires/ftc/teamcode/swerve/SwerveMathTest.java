@@ -268,4 +268,20 @@ public class SwerveMathTest {
         assertEquals(5, f[0], 1e-9);
         assertEquals(-3, f[1], 1e-9);
     }
+
+    @Test
+    public void selfTestReturnsToTheStart() {
+        // 20 inches ahead of the start, facing the start direction: back up at full return speed.
+        DriveCommand c = SwerveSelfTest.returnToStart(0, 20, 0);
+        assertEquals(0, c.vx, 1e-9);
+        assertEquals(-SwerveSelfTest.RETURN_SPEED, c.vy, 1e-9);
+        // Turned 90 degrees left (facing the field's -x), 20 inches right of the start:
+        // the start is straight ahead, and it turns back clockwise.
+        c = SwerveSelfTest.returnToStart(20, 0, 90);
+        assertEquals(0, c.vx, 1e-9);
+        assertEquals(SwerveSelfTest.RETURN_SPEED, c.vy, 1e-9);
+        assertTrue(c.omega < 0);
+        // Close enough: stop.
+        assertEquals(DriveCommand.STOP, SwerveSelfTest.returnToStart(0.2, 0, 1));
+    }
 }
