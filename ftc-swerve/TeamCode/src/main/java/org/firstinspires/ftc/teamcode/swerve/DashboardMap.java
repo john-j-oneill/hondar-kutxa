@@ -11,7 +11,8 @@ import java.util.Iterator;
 
 /**
  * Draws the robot on FTC Dashboard's field view: where odometry thinks it is,
- * which way it faces, a trail of where it's been, and an arrow on each wheel
+ * which way it faces (black outline, red line to the front; the heading comes
+ * from the IMU, so a robot on a box never turns on the map), a trail of where it's been, and an arrow on each wheel
  * showing which way it points and how hard it's driving. Optionally also a
  * recorded path, for Record Auto and Replay Auto.
  *
@@ -121,10 +122,12 @@ public class DashboardMap {
             ox[k] = f[0];
             oy[k] = f[1];
         }
-        c.setStroke("#ffffff");
+        c.setStroke("#000000");
         c.setStrokeWidth(2);
         c.strokePolygon(ox, oy);
         double[] front = robotToOdometry(0, ROBOT_SIZE_IN / 2, x, y, headingDeg);
+        c.setStroke("#f44336");
+        c.setStrokeWidth(3);
         strokeLine(c, x, y, front[0], front[1]);
 
         // Each wheel: a short line along the way it points, plus an arrow

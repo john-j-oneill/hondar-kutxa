@@ -61,7 +61,8 @@ Dashboard's docs. To build without it, see the comment in `Dashboard.java`.
 On the Dashboard:
 
 - **Field view**: every OpMode draws the robot where odometry thinks it is,
-  with a line to its front, a short yellow line on each wheel showing which
+  as a black outline with a red line to its front (turned by the IMU heading,
+  so on a box it never turns), a short yellow line on each wheel showing which
   way it points, a green arrow showing which way and how hard it drives, and
   a blue trail. Record Auto and Replay Auto also draw the recorded path in
   grey. The robot starts in the middle of the field, facing +y; move or turn
