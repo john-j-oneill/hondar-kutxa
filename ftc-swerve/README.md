@@ -60,6 +60,9 @@ survives restarts and reinstalls. Both OpModes read it at init and fall back to
 the defaults in `SwerveDrive.java` without it. A test mode then points all four
 wheels with the sticks so you can check the result.
 
+[`config/swerve_calibration.properties`](config/swerve_calibration.properties)
+is a starting file holding the Blocks version's values.
+
 To keep a copy, or to carry a calibration over to a fresh hub:
 
 ```bash
