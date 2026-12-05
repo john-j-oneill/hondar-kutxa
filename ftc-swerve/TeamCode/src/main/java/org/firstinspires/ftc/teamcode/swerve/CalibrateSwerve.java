@@ -72,6 +72,7 @@ public class CalibrateSwerve extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        telemetry = Dashboard.wrap(telemetry);
         swerve = new SwerveDrive(hardwareMap);
         imu = SwerveDrive.initImu(hardwareMap);
 

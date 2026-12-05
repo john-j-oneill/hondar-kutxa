@@ -18,6 +18,8 @@ TeamCode/src/main/java/org/firstinspires/ftc/teamcode/swerve/
   Recording.java              the recorded samples, CSV format and replay maths
   AutoStorage.java            numbered recording slots on the hub
   DriveCommand.java           a vx / vy / omega command
+  SwerveSelfTest.java         runs through the moves with no gamepad, saying what to look for
+  Dashboard.java              also sends telemetry to FTC Dashboard
   SwerveOdometry.java         position from drive encoders, wheel directions and the IMU
   CalibrateSwerve.java        step-by-step steering calibration, saved on the hub
   SwerveCalibration.java      loads and saves the calibration file
@@ -47,6 +49,18 @@ A Java OpMode has to be built inside the FTC SDK project:
    across too, and run `./gradlew :TeamCode:testDebugUnitTest`.
 4. Plug in the Control Hub and press Run. **FullSwerve (Java)** shows up next to
    the Blocks version, with the same controls on gamepad 2.
+
+The OpModes also send their telemetry to [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard/)
+(`http://192.168.43.1:8080/dash` on the hub's Wi-Fi), so the project needs the
+Dashboard library: add `maven { url = 'https://maven.brott.dev/' }` to the
+repositories and `implementation 'com.acmerobotics.dashboard:dashboard:<version>'`
+to the dependencies in `build.dependencies.gradle`, using the version from the
+Dashboard's docs. To build without it, see the comment in `Dashboard.java`.
+
+No gamepad? **Swerve Self Test** steps through steering poses, driving
+forward and sideways, turning, and the dance mat arcs on its own, and says on
+the Driver Station what each wheel should be doing. Run it with the robot on a
+box.
 
 It uses the same configuration names as the Blocks version: motors `Swerve0` to
 `Swerve3`, servos `SSwerve0` to `SSwerve3` and `imu`.

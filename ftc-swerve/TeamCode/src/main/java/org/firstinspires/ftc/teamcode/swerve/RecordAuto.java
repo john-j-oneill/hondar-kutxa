@@ -32,6 +32,7 @@ public class RecordAuto extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        telemetry = Dashboard.wrap(telemetry);
         SwerveDrive swerve = new SwerveDrive(hardwareMap);
         IMU imu = SwerveDrive.initImu(hardwareMap);
         TeleOpDriver driver = new TeleOpDriver();

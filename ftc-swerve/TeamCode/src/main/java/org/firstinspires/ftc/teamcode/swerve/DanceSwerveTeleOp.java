@@ -66,6 +66,7 @@ public class DanceSwerveTeleOp extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        telemetry = Dashboard.wrap(telemetry);
         SwerveDrive swerve = new SwerveDrive(hardwareMap);
         IMU imu = SwerveDrive.initImu(hardwareMap);
         ElapsedTime runtime = new ElapsedTime();
