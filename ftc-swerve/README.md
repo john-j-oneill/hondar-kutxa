@@ -5,11 +5,13 @@ FTC-legal swerve robot built as a summer side project:
 four modules, each with a drive motor and a servo that steers it.
 
 ```
-blocks/                     the original OpMode, as exported from Blocks
-  FullSwerve_v1.blk           re-uploadable to the Robot Controller
-  FullSwerve_v1.js            the JavaScript Blocks generates from it
+blocks/                     the original OpModes, as exported from Blocks
+  FullSwerve_v1.blk / .js     the TeleOp (.blk re-uploads to the Robot Controller;
+                              .js is the JavaScript Blocks generates from it)
+  DanceSwerve.blk / .js       the dance-mat outreach TeleOp
 TeamCode/src/main/java/org/firstinspires/ftc/teamcode/swerve/
   FullSwerveTeleOp.java       the TeleOp
+  DanceSwerveTeleOp.java      outreach TeleOp: a dance mat drives, a gamepad overrides
   TeleOpDriver.java           gamepad -> drive command (shared by TeleOp and Record Auto)
   RecordAuto.java             drive an autonomous and save it to a slot
   ReplayAuto.java             the autonomous that plays a slot back
@@ -48,6 +50,17 @@ A Java OpMode has to be built inside the FTC SDK project:
 
 It uses the same configuration names as the Blocks version: motors `Swerve0` to
 `Swerve3`, servos `SSwerve0` to `SSwerve3` and `imu`.
+
+## Dance mat mode
+
+**Dance Swerve (Java)** is a port of the DanceSwerve Blocks OpMode, for
+outreach events: visitors drive with a USB dance mat plugged in as gamepad 1,
+and a team member on gamepad 2 sets the speed with the left trigger (0.1 up to
+0.5) and can hold the right trigger to take over with the sticks. On our mat
+the arrows show up as B (forward), A (back), X (left), Y (right), with the
+bumpers turning. Telemetry lists every gamepad 1 button held, so a different
+mat's wiring is easy to work out; change the button checks in the OpMode to
+match.
 
 ## Calibrating the steering
 
