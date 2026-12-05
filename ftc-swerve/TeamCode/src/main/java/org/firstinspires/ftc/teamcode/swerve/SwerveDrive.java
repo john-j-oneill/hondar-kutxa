@@ -43,11 +43,10 @@ public class SwerveDrive {
     public static final double[] SERVO_OFFSETS = {0.45, 0.11, 0.92, 0.55};
 
     /*
-     * Drive encoder scaling, for odometry. THESE ARE GUESSES: set them for
-     * your motors and wheels. To check, press Y in the TeleOp to zero the
-     * position, push the robot 24 inches straight ahead by hand and see if
-     * the telemetry says Y = 24. If odometry reads backwards, the encoder
-     * counts the other way: make DRIVE_TICKS_PER_MOTOR_REV negative.
+     * Default drive encoder scaling, for odometry. THESE ARE GUESSES. The
+     * "measure driving distance" step of Calibrate Swerve measures the real
+     * value and saves it, which then overrides these; or set them for your
+     * motors and wheels.
      */
     /** Encoder ticks per motor shaft turn (537.7 is a goBILDA 312 rpm motor). */
     public static final double DRIVE_TICKS_PER_MOTOR_REV = 537.7;
@@ -120,7 +119,7 @@ public class SwerveDrive {
             modules[i].updateEstimate(dt);
             wheelHeadings[i] = modules[i].estimatedWheelHeading();
         }
-        odometry.update(readEncoders(), wheelHeadings, headingDeg, TICKS_PER_INCH);
+        odometry.update(readEncoders(), wheelHeadings, headingDeg, calibration.ticksPerInch);
     }
 
     /** Position since the last reset, inches: +x right, +y forward of the robot's start. */

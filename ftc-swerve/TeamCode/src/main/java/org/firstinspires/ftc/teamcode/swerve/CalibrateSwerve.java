@@ -2,7 +2,10 @@ package org.firstinspires.ftc.teamcode.swerve;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 import java.io.IOException;
 import java.util.Locale;
@@ -20,7 +23,8 @@ import java.util.Locale;
  *   <li>Spin the wheel and say which way its top moves. That decides which of
  *       the two positions is "forward", and so the offset.</li>
  * </ol>
- * Then a test mode points all four wheels with the sticks.
+ * Then a test mode points all four wheels with the sticks, and a last step
+ * measures encoder ticks per inch by driving a known distance on the field.
  */
 @TeleOp(name = "Calibrate Swerve", group = "Swerve")
 public class CalibrateSwerve extends LinearOpMode {
@@ -31,10 +35,20 @@ public class CalibrateSwerve extends LinearOpMode {
     static final double STICK_THRESHOLD = 0.3;
     /** Servo travel between steps 1 and 2 below which it can't have been half a turn. */
     static final double MIN_HALF_TURN_TRAVEL = SwerveCalibration.MIN_SCALE / 2;
+    /** An FTC field tile is nominally 24 inches. */
+    static final double DEFAULT_DISTANCE_IN = 24;
+    static final double DISTANCE_DRIVE_SPEED = 0.25;
+    /** Fewer encoder ticks than this means the robot can't have driven the distance. */
+    static final double MIN_DISTANCE_TICKS = 50;
 
-    private enum Step { MENU, POINT_FORWARD, TURN_HALF, CHECK_DIRECTION, RESULT, TEST }
+    private enum Step {
+        MENU, POINT_FORWARD, TURN_HALF, CHECK_DIRECTION, RESULT, TEST,
+        DISTANCE_SETUP, DISTANCE_DRIVE, DISTANCE_RESULT
+    }
 
     private SwerveDrive swerve;
+    private IMU imu;
+    private double distanceIn = DEFAULT_DISTANCE_IN;
     private final SwerveKinematics kinematics = new SwerveKinematics(SwerveDrive.MODULE_POSITIONS);
     private final ElapsedTime clock = new ElapsedTime();
 
@@ -48,7 +62,8 @@ public class CalibrateSwerve extends LinearOpMode {
     private String saveMessage = "";
 
     // Buttons pressed since the last loop, on either gamepad.
-    private boolean a, b, y, lb, rb, xHeld;
+    private boolean a, b, x, y, lb, rb, xHeld;
+    private boolean dpadUp, dpadDown, dpadLeft, dpadRight;
 
     // D-pad auto-repeat.
     private boolean dpadHeld = false;
@@ -58,6 +73,7 @@ public class CalibrateSwerve extends LinearOpMode {
     @Override
     public void runOpMode() {
         swerve = new SwerveDrive(hardwareMap);
+        imu = SwerveDrive.initImu(hardwareMap);
 
         telemetry.addLine("Swerve calibration");
         telemetry.addLine();
@@ -79,6 +95,9 @@ public class CalibrateSwerve extends LinearOpMode {
                 case CHECK_DIRECTION: checkDirection(); break;
                 case RESULT: result(); break;
                 case TEST: test(); break;
+                case DISTANCE_SETUP: distanceSetup(); break;
+                case DISTANCE_DRIVE: distanceDrive(); break;
+                case DISTANCE_RESULT: distanceResult(); break;
             }
             telemetry.update();
         }
@@ -97,13 +116,17 @@ public class CalibrateSwerve extends LinearOpMode {
             line(String.format(Locale.US, "%s %s", i == module ? ">>" : "  ", SwerveDrive.describe(i)));
             line(String.format(Locale.US, "      offset %.4f   scale %.4f", c.offsets[i], c.scales[i]));
         }
+        line(String.format(Locale.US, "Drive encoder: %.2f ticks per inch (%.3f per mm)",
+                c.ticksPerInch, c.ticksPerInch / 25.4));
         line("");
         line("Using: " + c.source);
         line("");
         line("LB / RB: choose a module");
         line("A: calibrate the chosen module");
         line("Y: test all wheels");
+        line("X: measure driving distance (do the wheels first)");
 
+        if (x) step = Step.DISTANCE_SETUP;
         if (lb) module = (module + swerve.moduleCount() - 1) % swerve.moduleCount();
         if (rb) module = (module + 1) % swerve.moduleCount();
         if (a) startModule(module);
@@ -334,6 +357,7 @@ public class CalibrateSwerve extends LinearOpMode {
                 + "If the turn-on-the-spot pattern looks wrong, check the motors and "
                 + "servos are plugged into the right ports.");
         line("");
+        line("A: wheels look right, next: measure driving distance");
         line("B: back to the menu");
         line("");
         for (int i = 0; i < swerve.moduleCount(); i++) {
@@ -342,8 +366,137 @@ public class CalibrateSwerve extends LinearOpMode {
                     i, m.getServoPosition(), m.getPower()));
         }
 
-        if (b) {
+        if (a) {
             stopAllMotors();
+            step = Step.DISTANCE_SETUP;
+        } else if (b) {
+            stopAllMotors();
+            step = Step.MENU;
+        }
+    }
+
+    private void distanceSetup() {
+        stopAllMotors();
+        if (dpadUp) distanceIn += 1;
+        if (dpadDown) distanceIn = Math.max(6, distanceIn - 1);
+        if (dpadRight) distanceIn += DEFAULT_DISTANCE_IN;
+        if (dpadLeft) distanceIn = Math.max(DEFAULT_DISTANCE_IN, distanceIn - DEFAULT_DISTANCE_IN);
+
+        line("MEASURE DRIVING DISTANCE");
+        line("");
+        line("This works out how many encoder ticks the drive motors count per inch, for odometry.");
+        line("");
+        line("1. Put the robot ON THE FIELD with its wheels on the tiles.");
+        line("2. Face its front along a line of tile seams.");
+        line("3. Pick a mark on the robot (like the front edge of the frame) and line it up with a seam.");
+        line("");
+        line(String.format(Locale.US, "Distance to drive: %.0f in (%.0f mm, %.1f tiles)",
+                distanceIn, distanceIn * 25.4, distanceIn / DEFAULT_DISTANCE_IN));
+        line("D-pad up / down: 1 in more / less");
+        line("D-pad right / left: one tile more / less");
+        line("");
+        line("Tiles are nominally 24 in but real ones vary a little; a tape measure "
+                + "is more exact. Driving further (2 or 3 tiles) gives a more accurate answer.");
+        line("");
+        line("A: ready (the wheels will turn to point straight ahead)");
+        line("B: back to the menu");
+
+        if (a) {
+            for (int i = 0; i < swerve.moduleCount(); i++) {
+                swerve.module(i).steer(Math.PI / 2);
+            }
+            imu.resetYaw();
+            swerve.resetOdometry(0);
+            step = Step.DISTANCE_DRIVE;
+        } else if (b) {
+            step = Step.MENU;
+        }
+    }
+
+    private void distanceDrive() {
+        double headingDeg = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+        swerve.updateOdometry(headingDeg);
+
+        double stick = -gamepad1.left_stick_y;
+        if (Math.abs(gamepad2.left_stick_y) > Math.abs(stick)) {
+            stick = -gamepad2.left_stick_y;
+        }
+        if (Math.abs(stick) < TeleOpDriver.STICK_DEADBAND) {
+            swerve.stop();
+        } else {
+            // Straight ahead only, holding the starting heading.
+            double omega = HeadingController.turnSpeed(0, headingDeg, 0.01, 0.1);
+            swerve.drive(new DriveCommand(0, stick * DISTANCE_DRIVE_SPEED, omega));
+        }
+
+        double tpi = swerve.getCalibration().ticksPerInch;
+        line("MEASURE DRIVING DISTANCE: DRIVE");
+        line("");
+        line(String.format(Locale.US, "Drive forward with the left stick (slowly) until the "
+                + "mark on the robot is exactly %.0f in from where it started. "
+                + "Back up a little if you overshoot.", distanceIn));
+        line("");
+        line("A: the mark is exactly there");
+        line("B: cancel");
+        line("");
+        line(String.format(Locale.US, "Ticks counted: %.0f", swerve.getY() * tpi));
+        line(String.format(Locale.US, "With the current setting that's %.1f in", swerve.getY()));
+        line(String.format(Locale.US, "Sideways drift: %.1f in   heading %.1f", swerve.getX(), headingDeg));
+        if (warning != null) {
+            line("");
+            line(warning);
+        }
+
+        if (a) {
+            swerve.stop();
+            double ticks = swerve.getY() * tpi;
+            if (Math.abs(ticks) < MIN_DISTANCE_TICKS) {
+                warning = "! The wheels hardly turned. Drive the robot the full distance, then press A.";
+                return;
+            }
+            warning = null;
+            before = swerve.getCalibration();
+            SwerveCalibration updated = before.withTicksPerInch(ticks / distanceIn,
+                    SwerveCalibration.file().getPath());
+            swerve.setCalibration(updated);
+            try {
+                updated.save();
+                saveMessage = "Saved to " + SwerveCalibration.file().getPath();
+            } catch (IOException | RuntimeException e) {
+                saveMessage = "! Couldn't save (" + e.getMessage() + "). "
+                        + "This value works until this OpMode stops.";
+            }
+            step = Step.DISTANCE_RESULT;
+        } else if (b) {
+            swerve.stop();
+            warning = null;
+            step = Step.DISTANCE_SETUP;
+        }
+    }
+
+    private void distanceResult() {
+        stopAllMotors();
+        double tpi = swerve.getCalibration().ticksPerInch;
+        line("DRIVING DISTANCE MEASURED");
+        line("");
+        line(String.format(Locale.US, "%.2f ticks per inch (%.3f per mm)", tpi, tpi / 25.4));
+        line(String.format(Locale.US, "Was %.2f per inch", before.ticksPerInch));
+        if (tpi < 0) {
+            line("");
+            line("Negative means the encoders count down when the robot drives forward. "
+                    + "That's fine: odometry uses the sign.");
+        }
+        line("");
+        line(saveMessage);
+        line("");
+        line("To check it: in the TeleOp, press Y, drive a known distance and "
+                + "watch the Position telemetry.");
+        line("");
+        line("A: measure again   B: back to the menu");
+
+        if (a) {
+            step = Step.DISTANCE_SETUP;
+        } else if (b) {
             step = Step.MENU;
         }
     }
@@ -354,10 +507,15 @@ public class CalibrateSwerve extends LinearOpMode {
         // Call each WasPressed once per loop on both gamepads: '|' not '||'.
         a = gamepad1.aWasPressed() | gamepad2.aWasPressed();
         b = gamepad1.bWasPressed() | gamepad2.bWasPressed();
+        x = gamepad1.xWasPressed() | gamepad2.xWasPressed();
         y = gamepad1.yWasPressed() | gamepad2.yWasPressed();
         lb = gamepad1.leftBumperWasPressed() | gamepad2.leftBumperWasPressed();
         rb = gamepad1.rightBumperWasPressed() | gamepad2.rightBumperWasPressed();
         xHeld = gamepad1.x || gamepad2.x;
+        dpadUp = gamepad1.dpadUpWasPressed() | gamepad2.dpadUpWasPressed();
+        dpadDown = gamepad1.dpadDownWasPressed() | gamepad2.dpadDownWasPressed();
+        dpadLeft = gamepad1.dpadLeftWasPressed() | gamepad2.dpadLeftWasPressed();
+        dpadRight = gamepad1.dpadRightWasPressed() | gamepad2.dpadRightWasPressed();
     }
 
     /** How far to move the servo this loop: one step per press, repeating after a short hold. */

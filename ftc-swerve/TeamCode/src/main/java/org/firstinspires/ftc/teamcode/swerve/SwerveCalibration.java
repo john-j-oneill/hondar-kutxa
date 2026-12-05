@@ -24,6 +24,8 @@ import java.util.Properties;
  *   <li><b>scale</b>: how much of the servo's 0..1 range one full module turn
  *       takes (see {@link SwerveDrive#SERVO_RANGE_PER_TURN}).</li>
  * </ul>
+ * And for the whole robot, <b>ticksPerInch</b>: drive encoder ticks per inch
+ * the robot travels, for odometry.
  */
 public final class SwerveCalibration {
 
@@ -35,19 +37,22 @@ public final class SwerveCalibration {
 
     public final double[] offsets;
     public final double[] scales;
+    public final double ticksPerInch;
     /** Where the values came from, for telemetry. */
     public final String source;
 
-    public SwerveCalibration(double[] offsets, double[] scales, String source) {
+    public SwerveCalibration(double[] offsets, double[] scales, double ticksPerInch, String source) {
         this.offsets = offsets.clone();
         this.scales = scales.clone();
+        this.ticksPerInch = ticksPerInch;
         this.source = source;
     }
 
     public static SwerveCalibration defaults() {
         double[] scales = new double[SwerveDrive.SERVO_OFFSETS.length];
         java.util.Arrays.fill(scales, SwerveDrive.SERVO_RANGE_PER_TURN);
-        return new SwerveCalibration(SwerveDrive.SERVO_OFFSETS, scales, "defaults in SwerveDrive.java");
+        return new SwerveCalibration(SwerveDrive.SERVO_OFFSETS, scales, SwerveDrive.TICKS_PER_INCH,
+                "defaults in SwerveDrive.java");
     }
 
     public static File file() {
@@ -64,7 +69,7 @@ public final class SwerveCalibration {
             return parse(ReadWriteFile.readFileOrThrow(f), f.getPath());
         } catch (IOException | RuntimeException e) {
             SwerveCalibration d = defaults();
-            return new SwerveCalibration(d.offsets, d.scales,
+            return new SwerveCalibration(d.offsets, d.scales, d.ticksPerInch,
                     "defaults (couldn't read " + f.getPath() + ": " + e.getMessage() + ")");
         }
     }
@@ -84,7 +89,8 @@ public final class SwerveCalibration {
             offsets[i] = Double.parseDouble(p.getProperty("module" + i + ".offset", String.valueOf(offsets[i])));
             scales[i] = Double.parseDouble(p.getProperty("module" + i + ".scale", String.valueOf(scales[i])));
         }
-        return new SwerveCalibration(offsets, scales, source);
+        double ticksPerInch = Double.parseDouble(p.getProperty("ticksPerInch", String.valueOf(d.ticksPerInch)));
+        return new SwerveCalibration(offsets, scales, ticksPerInch, source);
     }
 
     public String format() throws IOException {
@@ -93,16 +99,21 @@ public final class SwerveCalibration {
             p.setProperty("module" + i + ".offset", String.format(Locale.US, "%.4f", offsets[i]));
             p.setProperty("module" + i + ".scale", String.format(Locale.US, "%.4f", scales[i]));
         }
+        p.setProperty("ticksPerInch", String.format(Locale.US, "%.3f", ticksPerInch));
         StringWriter w = new StringWriter();
         p.store(w, "Swerve steering calibration, written by the Calibrate Swerve OpMode");
         return w.toString();
     }
 
     public SwerveCalibration with(int module, double offset, double scale, String source) {
-        SwerveCalibration c = new SwerveCalibration(offsets, scales, source);
+        SwerveCalibration c = new SwerveCalibration(offsets, scales, ticksPerInch, source);
         c.offsets[module] = offset;
         c.scales[module] = scale;
         return c;
+    }
+
+    public SwerveCalibration withTicksPerInch(double newTicksPerInch, String source) {
+        return new SwerveCalibration(offsets, scales, newTicksPerInch, source);
     }
 
     /**

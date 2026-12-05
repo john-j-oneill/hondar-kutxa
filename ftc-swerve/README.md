@@ -61,6 +61,10 @@ Station. For each module you:
 3. spin the wheel and say whether its top moves toward the front or the back
    (which decides the offset, and so which way is forward).
 
+A last step measures the drive encoders for odometry: put the robot on the
+field, drive it straight for a known distance (24 in, one tile, by default;
+longer is more accurate) with heading hold, and it works out ticks per inch.
+
 Each result is saved straight away to
 `/sdcard/FIRST/settings/swerve_calibration.properties` on the hub, which
 survives restarts and reinstalls. Both OpModes read it at init and fall back to
@@ -106,10 +110,11 @@ won't be perfect. In a simulation with a 20% weaker battery and slower servos
 on replay, position tracking cut the end error from 5 inches to under half an
 inch, but a real robot will do worse than that.
 
-**Set the encoder scaling before trusting it.** `DRIVE_TICKS_PER_MOTOR_REV`,
-`DRIVE_GEAR_RATIO` and `WHEEL_DIAMETER_IN` in `SwerveDrive.java` are
-placeholders. In the TeleOp, press Y to zero the position, push the robot 24
-inches straight ahead and check the Position telemetry says y = 24. Then
+**Measure the encoder scaling before trusting it**, with the driving-distance
+step of Calibrate Swerve. Until then odometry uses the placeholder
+`DRIVE_TICKS_PER_MOTOR_REV`, `DRIVE_GEAR_RATIO` and `WHEEL_DIAMETER_IN` in
+`SwerveDrive.java`. To check it, press Y in the TeleOp to zero the position and
+drive a known distance. Then
 spin it on the spot a few times: x and y should stay near 0. If they wander,
 your modules may turn the wheel a little when they steer (common when the
 drive shaft runs through the steering gears), which odometry would need to

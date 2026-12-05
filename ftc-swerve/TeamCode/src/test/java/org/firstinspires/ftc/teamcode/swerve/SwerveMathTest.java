@@ -98,8 +98,10 @@ public class SwerveMathTest {
 
     @Test
     public void calibrationFileRoundTrips() throws Exception {
-        SwerveCalibration c = SwerveCalibration.defaults().with(2, 0.1234, 1.1111, "test");
+        SwerveCalibration c = SwerveCalibration.defaults().with(2, 0.1234, 1.1111, "test")
+                .withTicksPerInch(-45.678, "test");
         SwerveCalibration back = SwerveCalibration.parse(c.format(), "file");
+        assertEquals(-45.678, back.ticksPerInch, 1e-3);
         for (int i = 0; i < 4; i++) {
             assertEquals(c.offsets[i], back.offsets[i], 1e-4);
             assertEquals(c.scales[i], back.scales[i], 1e-4);
@@ -112,6 +114,7 @@ public class SwerveMathTest {
         assertEquals(0.3, c.offsets[1], EPS);
         assertEquals(SwerveDrive.SERVO_OFFSETS[0], c.offsets[0], EPS);
         assertEquals(SwerveDrive.SERVO_RANGE_PER_TURN, c.scales[1], EPS);
+        assertEquals(SwerveDrive.TICKS_PER_INCH, c.ticksPerInch, EPS);
     }
 
     @Test
