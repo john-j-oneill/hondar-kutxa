@@ -111,9 +111,10 @@ on replay, position tracking cut the end error from 5 inches to under half an
 inch, but a real robot will do worse than that.
 
 **Measure the encoder scaling before trusting it**, with the driving-distance
-step of Calibrate Swerve. Until then odometry uses the placeholder
-`DRIVE_TICKS_PER_MOTOR_REV`, `DRIVE_GEAR_RATIO` and `WHEEL_DIAMETER_IN` in
-`SwerveDrive.java`. To check it, press Y in the TeleOp to zero the position and
+step of Calibrate Swerve. Until then odometry uses about 40.9 ticks per inch,
+worked out in `SwerveDrive.java` from the parts: a REV HD Hex motor (28 ticks
+per turn), an UltraPlanetary "12:1" gearbox (really about 10.48:1), no extra
+gearing in the module, and a 58 mm wheel. To check it, press Y in the TeleOp to zero the position and
 drive a known distance. Then
 spin it on the spot a few times: x and y should stay near 0. If they wander,
 your modules may turn the wheel a little when they steer (common when the

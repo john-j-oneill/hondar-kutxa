@@ -43,18 +43,23 @@ public class SwerveDrive {
     public static final double[] SERVO_OFFSETS = {0.45, 0.11, 0.92, 0.55};
 
     /*
-     * Default drive encoder scaling, for odometry. THESE ARE GUESSES. The
-     * "measure driving distance" step of Calibrate Swerve measures the real
-     * value and saves it, which then overrides these; or set them for your
-     * motors and wheels.
+     * Default drive encoder scaling, for odometry, worked out from the parts.
+     * The "measure driving distance" step of Calibrate Swerve measures the
+     * real value and saves it, which then overrides these.
      */
-    /** Encoder ticks per motor shaft turn (537.7 is a goBILDA 312 rpm motor). */
-    public static final double DRIVE_TICKS_PER_MOTOR_REV = 537.7;
-    /** Motor turns per wheel turn, through any gears in the module. */
-    public static final double DRIVE_GEAR_RATIO = 1.0;
-    public static final double WHEEL_DIAMETER_IN = 2.5;
-    public static final double TICKS_PER_INCH =
-            DRIVE_TICKS_PER_MOTOR_REV * DRIVE_GEAR_RATIO / (Math.PI * WHEEL_DIAMETER_IN);
+    /** REV HD Hex Motor (REV-41-1291): 28 encoder ticks per motor shaft turn. */
+    public static final double ENCODER_TICKS_PER_MOTOR_REV = 28;
+    /**
+     * UltraPlanetary "12:1" (4:1 + 3:1 cartridges). The cartridges' real
+     * ratios are 76:21 and 84:29, so it's about 10.48:1.
+     */
+    public static final double GEARBOX_RATIO = (76.0 / 21) * (84.0 / 29);
+    /** Gearbox output turns per wheel turn, through any gears in the module. */
+    public static final double MODULE_GEAR_RATIO = 1.0;
+    public static final double WHEEL_DIAMETER_MM = 58;
+    /** About 40.9 ticks per inch (1.61 per mm) with the values above. */
+    public static final double TICKS_PER_INCH = ENCODER_TICKS_PER_MOTOR_REV * GEARBOX_RATIO
+            * MODULE_GEAR_RATIO / (Math.PI * WHEEL_DIAMETER_MM / 25.4);
 
     /** Hardware names, as in the robot configuration. */
     public static final String[] MOTOR_NAMES = {"Swerve0", "Swerve1", "Swerve2", "Swerve3"};
