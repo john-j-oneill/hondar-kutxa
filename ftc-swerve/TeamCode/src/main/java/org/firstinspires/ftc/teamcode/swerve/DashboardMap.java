@@ -41,6 +41,14 @@ public class DashboardMap {
     public static double TRAIL_SPACING_IN = 0.5;
     /** How often to send a picture; more often costs loop time. */
     public static double SEND_EVERY_SECONDS = 0.05;
+    /**
+     * Off: a plain field of grey tiles. On: the Dashboard's own picture of
+     * a season's field.
+     */
+    public static boolean SHOW_FIELD_IMAGE = false;
+    /** FTC field: 6 x 6 tiles of 24 inches. */
+    public static double FIELD_SIZE_IN = 144;
+    public static double TILE_SIZE_IN = 24;
 
     private final SwerveDrive swerve;
     private final ArrayDeque<double[]> trail = new ArrayDeque<>();
@@ -90,8 +98,12 @@ public class DashboardMap {
         }
         sendClock.reset();
 
-        TelemetryPacket packet = new TelemetryPacket();
+        // false: leave out the Dashboard's season field picture.
+        TelemetryPacket packet = new TelemetryPacket(SHOW_FIELD_IMAGE);
         Canvas c = packet.fieldOverlay();
+        if (!SHOW_FIELD_IMAGE) {
+            drawTiles(c);
+        }
 
         if (pathX != null) {
             c.setStroke("#9e9e9e");
@@ -191,6 +203,22 @@ public class DashboardMap {
     }
 
     // ---- Drawing helpers ---------------------------------------------------
+
+    /** An empty field: grey tiles with seams, and walls round the edge. */
+    private static void drawTiles(Canvas c) {
+        double h = FIELD_SIZE_IN / 2;
+        c.setFill("#c8c8c8");
+        c.fillRect(-h, -h, FIELD_SIZE_IN, FIELD_SIZE_IN);
+        c.setStroke("#a0a0a0");
+        c.setStrokeWidth(1);
+        for (double v = -h + TILE_SIZE_IN; v < h - 0.01; v += TILE_SIZE_IN) {
+            c.strokeLine(v, -h, v, h);
+            c.strokeLine(-h, v, h, v);
+        }
+        c.setStroke("#424242");
+        c.setStrokeWidth(3);
+        c.strokePolygon(new double[]{-h, h, h, -h}, new double[]{-h, -h, h, h});
+    }
 
     private static void strokeLine(Canvas c, double x1, double y1, double x2, double y2) {
         double[] a = toField(x1, y1);

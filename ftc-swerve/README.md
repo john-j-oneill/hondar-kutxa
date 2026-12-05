@@ -65,7 +65,9 @@ On the Dashboard:
   so on a box it never turns), a short yellow line on each wheel showing which
   way it points, a green arrow showing which way and how hard it drives, and
   a blue trail. Record Auto and Replay Auto also draw the recorded path in
-  grey. The robot starts in the middle of the field, facing +y; move or turn
+  grey. The background is a plain field of grey tiles rather than a season's
+  field picture (`SHOW_FIELD_IMAGE` turns that back on). The robot starts in
+  the middle of the field, facing +y; move or turn
   the drawing with `MAP_START_X_IN`, `MAP_START_Y_IN` and `MAP_ROTATION_DEG`.
 - **Configuration**: the tunable numbers (speeds, the arc rate, heading and
   replay gains, the servo speed estimate, calibration step sizes, map
