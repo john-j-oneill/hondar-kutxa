@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.swerve;
 
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -14,8 +14,11 @@ import java.util.Locale;
  * the Driver Station (and FTC Dashboard) what you should see at each step.
  * Meant for a robot on a box, wheels off the ground; on the floor it drives a
  * little way in each direction at low speed.
+ *
+ * <p>An Autonomous, as it needs no gamepad. It takes about 25 seconds, so it
+ * finishes inside the Driver Station's 30-second autonomous timer.
  */
-@TeleOp(name = "Swerve Self Test", group = "Swerve")
+@Autonomous(name = "Swerve Self Test", group = "Swerve")
 public class SwerveSelfTest extends LinearOpMode {
 
     static final double TEST_SPEED = 0.15;
