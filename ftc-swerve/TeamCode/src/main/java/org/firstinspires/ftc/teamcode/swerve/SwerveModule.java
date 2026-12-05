@@ -16,6 +16,15 @@ public class SwerveModule {
      */
     public static final double HOLD_HEADING_BELOW_SPEED = 0.005;
 
+    /**
+     * Roughly how fast the steering servo moves, in servo position per
+     * second, for guessing where the wheel actually points while it turns.
+     * An MG996R does about 60 degrees in 0.17 s at 4.8 V, and positions 0..1
+     * are about 160 degrees of servo travel, so about 2 per second. Raise it
+     * if odometry lags behind on turns, lower it if it leads.
+     */
+    public static final double SERVO_SPEED_PER_SECOND = 2.0;
+
     private final DcMotorEx drive;
     private final Servo steer;
     private double offset;
@@ -24,6 +33,8 @@ public class SwerveModule {
     /** Last position sent to the servo; NaN until the first one. */
     private double servoPosition = Double.NaN;
     private double lastPower = 0;
+    /** Where we guess the servo actually is, moving toward servoPosition. */
+    private double estimatedServo = Double.NaN;
 
     public SwerveModule(HardwareMap hardwareMap, String motorName, String servoName,
                         double offset, double servoPerTurn) {
@@ -74,6 +85,31 @@ public class SwerveModule {
             drive.setPower(power);
             lastPower = power;
         }
+    }
+
+    /** Moves the guess of where the servo is toward where it was told to go. */
+    public void updateEstimate(double dtSeconds) {
+        if (Double.isNaN(servoPosition)) {
+            return;
+        }
+        if (Double.isNaN(estimatedServo)) {
+            // No idea where it started: assume it's already there.
+            estimatedServo = servoPosition;
+            return;
+        }
+        double maxMove = SERVO_SPEED_PER_SECOND * dtSeconds;
+        double error = servoPosition - estimatedServo;
+        estimatedServo += Math.max(-maxMove, Math.min(maxMove, error));
+    }
+
+    /** Which way we guess the wheel points right now, radians, robot frame. */
+    public double estimatedWheelHeading() {
+        double servo = Double.isNaN(estimatedServo) ? 0 : estimatedServo;
+        return SteeringMath.servoToHeading(servo, offset, servoPerTurn);
+    }
+
+    public int getEncoder() {
+        return drive.getCurrentPosition();
     }
 
     public double getServoPosition() {

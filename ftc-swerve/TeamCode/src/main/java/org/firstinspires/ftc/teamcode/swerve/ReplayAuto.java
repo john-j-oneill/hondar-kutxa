@@ -12,13 +12,17 @@ import java.util.Locale;
 /**
  * Plays back a drive recorded with Record Auto. Choose the slot with the
  * D-pad during init, on either gamepad.
+ *
+ * <p>Follows the recorded velocities, corrected toward the recorded position
+ * (from odometry) and heading (from the IMU). When the recording ends it keeps
+ * correcting for up to SETTLE_SECONDS so the robot finishes on the right spot.
  */
 @Autonomous(name = "Replay Auto", group = "Swerve", preselectTeleOp = "FullSwerve (Java)")
 public class ReplayAuto extends LinearOpMode {
 
-    /** Extra turn per degree the robot is off the recorded heading. */
-    static final double HEADING_KP = 0.01;
-    static final double HEADING_CORRECTION_LIMIT = 0.3;
+    static final double SETTLE_SECONDS = 1.5;
+    /** Settling ends early once the heading is this close. */
+    static final double SETTLED_HEADING_DEG = 2.0;
 
     @Override
     public void runOpMode() {
@@ -54,31 +58,56 @@ public class ReplayAuto extends LinearOpMode {
             return;
         }
 
+        Recording.Tuning tuning = new Recording.Tuning();
+        boolean tracksPosition = recording.last().hasPosition();
         imu.resetYaw();
+        swerve.resetOdometry(0);
         ElapsedTime clock = new ElapsedTime();
         while (opModeIsActive()) {
             double t = clock.seconds();
-            if (t > recording.duration()) {
-                break;
-            }
             double headingDeg = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+            swerve.updateOdometry(headingDeg);
             Recording.Sample sample = recording.sampleAt(t);
             if (sample == null) {
                 continue;
             }
-            DriveCommand command = Recording.replayCommand(sample, headingDeg,
-                    HEADING_KP, HEADING_CORRECTION_LIMIT);
-            swerve.drive(command);
+            double x = swerve.getX();
+            double y = swerve.getY();
+            double positionError = Recording.positionError(sample, x, y);
+            double headingError = Math.abs(HeadingController.wrapDegrees(sample.headingDeg - headingDeg));
 
-            telemetry.addLine(String.format(Locale.US, "REPLAYING slot %d:  %.1f / %.1f s",
-                    slot, t, recording.duration()));
-            telemetry.addData("Heading", "%.1f (recorded %.1f)", headingDeg, sample.headingDeg);
+            boolean settling = t > recording.duration();
+            if (settling && (t > recording.duration() + SETTLE_SECONDS
+                    || (positionError < tuning.positionDeadbandIn && headingError < SETTLED_HEADING_DEG))) {
+                break;
+            }
+            swerve.drive(Recording.replayCommand(sample, headingDeg, x, y, tuning));
+
+            telemetry.addLine(String.format(Locale.US, "REPLAYING slot %d:  %.1f / %.1f s%s",
+                    slot, Math.min(t, recording.duration()), recording.duration(),
+                    settling ? "  (settling)" : ""));
+            telemetry.addData("Heading", "%.1f  (recorded %.1f)", headingDeg, sample.headingDeg);
+            if (tracksPosition) {
+                telemetry.addData("Position", "x %.1f, y %.1f  (recorded %.1f, %.1f)",
+                        x, y, sample.x, sample.y);
+                telemetry.addData("Off by", "%.1f in", positionError);
+            } else {
+                telemetry.addLine("This recording has no positions: heading correction only.");
+            }
             telemetry.update();
         }
         swerve.stop();
 
         while (opModeIsActive()) {
             telemetry.addLine("Replay of slot " + slot + " finished.");
+            telemetry.addData("Ended at", "x %.1f, y %.1f in, heading %.1f",
+                    swerve.getX(), swerve.getY(),
+                    imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
+            if (tracksPosition) {
+                Recording.Sample end = recording.last();
+                telemetry.addData("Recorded end", "x %.1f, y %.1f in, heading %.1f",
+                        end.x, end.y, end.headingDeg);
+            }
             telemetry.update();
         }
     }

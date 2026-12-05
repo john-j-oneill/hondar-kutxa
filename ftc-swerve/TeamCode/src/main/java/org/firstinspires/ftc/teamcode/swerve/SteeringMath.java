@@ -45,6 +45,15 @@ public final class SteeringMath {
     }
 
     /**
+     * The inverse of turnsToServo plus headingToTurns: which way a wheel at
+     * this servo position points, in radians.
+     */
+    public static double servoToHeading(double servo, double offset, double servoPerTurn) {
+        double turns = wrap01(servo / servoPerTurn - offset);
+        return (turns - 0.5) * 2 * Math.PI;
+    }
+
+    /**
      * @param currentServo where the servo was last told to go, or NaN if unknown
      * @param angleRad     heading the wheel should roll along
      * @param offset       this module's calibration offset, in turns

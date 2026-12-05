@@ -46,6 +46,7 @@ public class RecordAuto extends LinearOpMode {
         telemetry.addLine("Press START (play) to begin.");
         telemetry.update();
         waitForStart();
+        swerve.resetOdometry(imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
 
         while (opModeIsActive()) {
             boolean a = gamepad1.aWasPressed() | gamepad2.aWasPressed();
@@ -53,6 +54,7 @@ public class RecordAuto extends LinearOpMode {
             boolean up = gamepad1.dpadUpWasPressed() | gamepad2.dpadUpWasPressed();
             boolean down = gamepad1.dpadDownWasPressed() | gamepad2.dpadDownWasPressed();
             double headingDeg = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+            swerve.updateOdometry(headingDeg);
 
             switch (state) {
                 case SETUP: {
@@ -77,6 +79,7 @@ public class RecordAuto extends LinearOpMode {
                     if (a) {
                         swerve.stop();
                         imu.resetYaw();
+                        swerve.resetOdometry(0);
                         driver.setTargetHeading(0);
                         message = "";
                         state = State.ARMED;
@@ -108,12 +111,12 @@ public class RecordAuto extends LinearOpMode {
                     double t = clock.seconds();
                     if (t >= MAX_SECONDS || b) {
                         swerve.stop();
-                        recording.add(t, DriveCommand.STOP, headingDeg);
+                        recording.add(t, DriveCommand.STOP, headingDeg, swerve.getX(), swerve.getY());
                         state = State.REVIEW;
                         break;
                     }
                     DriveCommand command = driver.update(gamepad2, headingDeg);
-                    recording.add(t, command, headingDeg);
+                    recording.add(t, command, headingDeg, swerve.getX(), swerve.getY());
                     swerve.drive(command);
 
                     telemetry.addLine(String.format(Locale.US,
@@ -123,6 +126,7 @@ public class RecordAuto extends LinearOpMode {
                     telemetry.addLine();
                     telemetry.addData("Mode", driver.isFieldCentric() ? "field-centric" : "robot-centric");
                     telemetry.addData("Heading", "%.1f", headingDeg);
+                    telemetry.addData("Position", "x %.1f in, y %.1f in", swerve.getX(), swerve.getY());
                     break;
                 }
                 case REVIEW: {

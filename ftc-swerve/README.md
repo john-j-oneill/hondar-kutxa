@@ -16,6 +16,7 @@ TeamCode/src/main/java/org/firstinspires/ftc/teamcode/swerve/
   Recording.java              the recorded samples, CSV format and replay maths
   AutoStorage.java            numbered recording slots on the hub
   DriveCommand.java           a vx / vy / omega command
+  SwerveOdometry.java         position from drive encoders, wheel directions and the IMU
   CalibrateSwerve.java        step-by-step steering calibration, saved on the hub
   SwerveCalibration.java      loads and saves the calibration file
   SwerveDrive.java            the four modules: hardware names, offsets, layout
@@ -89,16 +90,33 @@ adb pull /sdcard/FIRST/settings/swerve_calibration.properties
 3. Run Replay Auto, pick the slot with the D-pad during init, put the robot back
    on the same spot facing the same way, and press start.
 
-Each sample stores the drive command relative to the field, plus the robot's
-heading. On replay the command is rotated by the robot's actual heading, and
-the heading is steered back toward the recorded one with the IMU. That keeps
-the robot's direction right. Its position will still drift, because nothing
-measures where the robot actually is: wheels slip, servos land slightly
-differently, and the battery won't be at the same charge as when you recorded.
-Short, slow autos replay best. For more accuracy you'd add odometry wheels and
-record positions instead of commands.
+Each sample stores the drive command relative to the field, the robot's
+heading and its position from odometry. On replay the recorded command is the
+starting point; on top of that the robot is pulled toward the recorded position
+(0.03 power per inch off, up to 0.3) and turned toward the recorded heading.
+When the recording ends it keeps correcting for up to 1.5 s to finish on the
+right spot. The gains are in `Recording.Tuning`.
 
-The files are plain CSV (`t,vx_field,vy_field,omega,heading_deg`), so you can
+**Odometry** adds up how far each wheel rolled (drive encoders) in the
+direction it points, and rotates that onto the field with the IMU heading. The
+servos don't report where they are, so the wheel directions are a guess: where
+each servo was told to go, slowed to about how fast an MG996R turns
+(`SwerveModule.SERVO_SPEED_PER_SECOND`). That, and wheel slip, are why it
+won't be perfect. In a simulation with a 20% weaker battery and slower servos
+on replay, position tracking cut the end error from 5 inches to under half an
+inch, but a real robot will do worse than that.
+
+**Set the encoder scaling before trusting it.** `DRIVE_TICKS_PER_MOTOR_REV`,
+`DRIVE_GEAR_RATIO` and `WHEEL_DIAMETER_IN` in `SwerveDrive.java` are
+placeholders. In the TeleOp, press Y to zero the position, push the robot 24
+inches straight ahead and check the Position telemetry says y = 24. Then
+spin it on the spot a few times: x and y should stay near 0. If they wander,
+your modules may turn the wheel a little when they steer (common when the
+drive shaft runs through the steering gears), which odometry would need to
+subtract.
+
+The files are plain CSV (`t,vx_field,vy_field,omega,heading_deg,x_in,y_in`;
+recordings made before odometry, without the last two, still replay), so you can
 copy them off with `adb pull /sdcard/FIRST/swerve_autos/` and tidy or plot
 them on a laptop.
 

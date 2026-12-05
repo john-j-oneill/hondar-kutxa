@@ -123,7 +123,7 @@ public class SwerveMathTest {
             r.add(i * 0.5, new DriveCommand(commands[i][0], commands[i][1], commands[i][2]), headings[i]);
         }
         for (int i = 0; i < commands.length; i++) {
-            DriveCommand c = Recording.replayCommand(r.sampleAt(i * 0.5 + 0.1), headings[i], 0.01, 0.3);
+            DriveCommand c = Recording.replayCommand(r.sampleAt(i * 0.5 + 0.1), headings[i], Double.NaN, Double.NaN, new Recording.Tuning());
             assertEquals(commands[i][0], c.vx, 1e-9);
             assertEquals(commands[i][1], c.vy, 1e-9);
             assertEquals(commands[i][2], c.omega, 1e-9);
@@ -136,12 +136,12 @@ public class SwerveMathTest {
         r.add(0, new DriveCommand(0, 0.2, 0), 0); // forward, facing the start direction
         // The robot has drifted 90 degrees counter-clockwise: to keep going the
         // same way across the field it must drive to its right, and turn back clockwise.
-        DriveCommand c = Recording.replayCommand(r.sampleAt(0), 90, 0.01, 0.3);
+        DriveCommand c = Recording.replayCommand(r.sampleAt(0), 90, Double.NaN, Double.NaN, new Recording.Tuning());
         assertEquals(0.2, c.vx, 1e-9);
         assertEquals(0.0, c.vy, 1e-9);
         assertEquals(-0.3, c.omega, 1e-9);
         // Errors under a degree aren't corrected.
-        assertEquals(0.0, Recording.replayCommand(r.sampleAt(0), 0.5, 0.01, 0.3).omega, EPS);
+        assertEquals(0.0, Recording.replayCommand(r.sampleAt(0), 0.5, Double.NaN, Double.NaN, new Recording.Tuning()).omega, EPS);
     }
 
     @Test
@@ -156,8 +156,79 @@ public class SwerveMathTest {
         assertEquals(null, back.sampleAt(-0.1));
         assertEquals(-30, back.sampleAt(1.0).headingDeg, 1e-2);
         assertEquals(5, back.sampleAt(9).headingDeg, 1e-2);
-        DriveCommand c = Recording.replayCommand(back.sampleAt(0), 10, 0.01, 0.3);
+        DriveCommand c = Recording.replayCommand(back.sampleAt(0), 10, Double.NaN, Double.NaN, new Recording.Tuning());
         assertEquals(0.1, c.vx, 1e-3);
         assertEquals(0.2, c.vy, 1e-3);
+    }
+
+    @Test
+    public void servoToHeadingUndoesTheSteeringMaths() {
+        for (double offset : SwerveDrive.SERVO_OFFSETS) {
+            for (double deg = -179; deg < 180; deg += 7) {
+                double servo = SteeringMath.turnsToServo(SteeringMath.headingToTurns(Math.toRadians(deg)), offset, 1.08);
+                double back = Math.toDegrees(SteeringMath.servoToHeading(servo, offset, 1.08));
+                assertEquals(0, HeadingController.wrapDegrees(back - deg), 1e-9);
+            }
+        }
+    }
+
+    private static double[] all(double v) {
+        return new double[]{v, v, v, v};
+    }
+
+    @Test
+    public void odometryAddsUpStraightMovesAndRotatesThemByHeading() {
+        SwerveOdometry odo = new SwerveOdometry();
+        odo.reset(all(0), 0);
+        // All wheels pointing forward, rolled 100 ticks at 10 ticks per inch: 10 inches forward.
+        odo.update(all(100), all(Math.PI / 2), 0, 10);
+        assertEquals(0, odo.getX(), 1e-9);
+        assertEquals(10, odo.getY(), 1e-9);
+        // Now facing 90 degrees left: "forward" for the robot is -x on the field.
+        odo.update(all(150), all(Math.PI / 2), 90, 10);
+        assertEquals(-5 * Math.sin(Math.toRadians(45)) , odo.getX(), 1e-9); // rotated by the 45-degree midpoint
+        odo.update(all(200), all(Math.PI / 2), 90, 10);
+        assertEquals(-5 * Math.sin(Math.toRadians(45)) - 5, odo.getX(), 1e-9);
+    }
+
+    @Test
+    public void odometryIgnoresTurningOnTheSpot() {
+        SwerveOdometry odo = new SwerveOdometry();
+        odo.reset(all(0), 0);
+        SwerveKinematics.ModuleState[] states =
+                new SwerveKinematics(SwerveDrive.MODULE_POSITIONS).toModuleStates(0, 0, 1);
+        double[] headings = new double[4];
+        for (int i = 0; i < 4; i++) {
+            headings[i] = states[i].angleRad;
+        }
+        odo.update(all(500), headings, 30, 10);
+        assertEquals(0, odo.getX(), 1e-9);
+        assertEquals(0, odo.getY(), 1e-9);
+    }
+
+    @Test
+    public void replayPullsTowardTheRecordedPosition() {
+        Recording r = new Recording();
+        r.add(0, DriveCommand.STOP, 0, 10, 0); // should be 10 inches to the right
+        Recording.Tuning k = new Recording.Tuning();
+        DriveCommand c = Recording.replayCommand(r.sampleAt(0), 0, 0, 0, k);
+        assertEquals(Math.min(k.positionKp * 10, k.positionLimit), c.vx, 1e-9);
+        assertEquals(0, c.vy, 1e-9);
+        // Facing 90 degrees left, "to the field's right" is backwards for the robot.
+        c = Recording.replayCommand(r.sampleAt(0), 90, 0, 0, k);
+        assertEquals(0, c.vx, 1e-9);
+        assertEquals(-Math.min(k.positionKp * 10, k.positionLimit), c.vy, 1e-9);
+        // Close enough: no correction.
+        c = Recording.replayCommand(r.sampleAt(0), 0, 9.8, 0, k);
+        assertEquals(0, c.vx, 1e-9);
+    }
+
+    @Test
+    public void oldRecordingsWithoutPositionsStillLoad() {
+        Recording r = Recording.fromCsv("t,vx_field,vy_field,omega,heading_deg\n0.000,0.1,0.2,0.0,0.0\n");
+        assertEquals(1, r.size());
+        assertTrue(!r.last().hasPosition());
+        Recording back = Recording.fromCsv(r.toCsv());
+        assertTrue(!back.last().hasPosition());
     }
 }

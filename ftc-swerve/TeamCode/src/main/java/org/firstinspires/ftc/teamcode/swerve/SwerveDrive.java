@@ -1,8 +1,10 @@
 package org.firstinspires.ftc.teamcode.swerve;
 
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 /**
  * The four-module drivetrain: the blocks version's SquareSwerve.
@@ -40,6 +42,21 @@ public class SwerveDrive {
     /** Default steering offsets, in turns, carried over from the blocks version. */
     public static final double[] SERVO_OFFSETS = {0.45, 0.11, 0.92, 0.55};
 
+    /*
+     * Drive encoder scaling, for odometry. THESE ARE GUESSES: set them for
+     * your motors and wheels. To check, press Y in the TeleOp to zero the
+     * position, push the robot 24 inches straight ahead by hand and see if
+     * the telemetry says Y = 24. If odometry reads backwards, the encoder
+     * counts the other way: make DRIVE_TICKS_PER_MOTOR_REV negative.
+     */
+    /** Encoder ticks per motor shaft turn (537.7 is a goBILDA 312 rpm motor). */
+    public static final double DRIVE_TICKS_PER_MOTOR_REV = 537.7;
+    /** Motor turns per wheel turn, through any gears in the module. */
+    public static final double DRIVE_GEAR_RATIO = 1.0;
+    public static final double WHEEL_DIAMETER_IN = 2.5;
+    public static final double TICKS_PER_INCH =
+            DRIVE_TICKS_PER_MOTOR_REV * DRIVE_GEAR_RATIO / (Math.PI * WHEEL_DIAMETER_IN);
+
     /** Hardware names, as in the robot configuration. */
     public static final String[] MOTOR_NAMES = {"Swerve0", "Swerve1", "Swerve2", "Swerve3"};
     public static final String[] SERVO_NAMES = {"SSwerve0", "SSwerve1", "SSwerve2", "SSwerve3"};
@@ -48,6 +65,8 @@ public class SwerveDrive {
     private final SwerveModule[] modules = new SwerveModule[MODULE_POSITIONS.length];
 
     private SwerveCalibration calibration;
+    private final SwerveOdometry odometry = new SwerveOdometry();
+    private final ElapsedTime odometryClock = new ElapsedTime();
 
     /** Uses the calibration saved on the hub, or the defaults if there isn't one. */
     public SwerveDrive(HardwareMap hardwareMap) {
@@ -60,6 +79,10 @@ public class SwerveDrive {
                     calibration.offsets[i], calibration.scales[i]);
         }
         this.calibration = calibration;
+        // Read all motor encoders in one go each loop instead of one at a time.
+        for (LynxModule hub : hardwareMap.getAll(LynxModule.class)) {
+            hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
+        }
     }
 
     public SwerveCalibration getCalibration() {
@@ -80,6 +103,41 @@ public class SwerveDrive {
                 RevHubOrientationOnRobot.LogoFacingDirection.UP,
                 RevHubOrientationOnRobot.UsbFacingDirection.FORWARD)));
         return imu;
+    }
+
+    /** Zeroes the position: the robot is now at (0, 0). */
+    public void resetOdometry(double headingDeg) {
+        odometry.reset(readEncoders(), headingDeg);
+        odometryClock.reset();
+    }
+
+    /** Call once per loop, before drive(), to keep track of the robot's position. */
+    public void updateOdometry(double headingDeg) {
+        double dt = odometryClock.seconds();
+        odometryClock.reset();
+        double[] wheelHeadings = new double[modules.length];
+        for (int i = 0; i < modules.length; i++) {
+            modules[i].updateEstimate(dt);
+            wheelHeadings[i] = modules[i].estimatedWheelHeading();
+        }
+        odometry.update(readEncoders(), wheelHeadings, headingDeg, TICKS_PER_INCH);
+    }
+
+    /** Position since the last reset, inches: +x right, +y forward of the robot's start. */
+    public double getX() {
+        return odometry.getX();
+    }
+
+    public double getY() {
+        return odometry.getY();
+    }
+
+    private double[] readEncoders() {
+        double[] ticks = new double[modules.length];
+        for (int i = 0; i < modules.length; i++) {
+            ticks[i] = modules[i].getEncoder();
+        }
+        return ticks;
     }
 
     public void drive(DriveCommand command) {
