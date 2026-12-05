@@ -75,7 +75,13 @@ public final class SwerveCalibration {
     }
 
     public void save() throws IOException {
-        ReadWriteFile.writeFileOrThrow(file(), format());
+        File f = file();
+        // A fresh Control Hub may not have /sdcard/FIRST/settings yet.
+        File dir = f.getParentFile();
+        if (dir != null && !dir.isDirectory() && !dir.mkdirs()) {
+            throw new IOException("couldn't create " + dir.getPath());
+        }
+        ReadWriteFile.writeFileOrThrow(f, format());
     }
 
     /** Parses the file's text. No FTC classes, so it can be unit-tested. */

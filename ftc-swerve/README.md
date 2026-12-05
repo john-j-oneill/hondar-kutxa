@@ -72,13 +72,25 @@ the defaults in `SwerveDrive.java` without it. A test mode then points all four
 wheels with the sticks so you can check the result.
 
 [`config/swerve_calibration.properties`](config/swerve_calibration.properties)
-is a starting file holding the Blocks version's values.
+is a starting file holding the Blocks version's values and the encoder scaling
+worked out from the parts. To put it (or a saved copy) on a hub, create the
+folder first, since a fresh Control Hub may not have it:
 
-To keep a copy, or to carry a calibration over to a fresh hub:
+```bash
+adb shell mkdir -p /sdcard/FIRST/settings
+```
+
+```bash
+adb push config/swerve_calibration.properties /sdcard/FIRST/settings/
+```
+
+To keep a copy of a hub's calibration:
 
 ```bash
 adb pull /sdcard/FIRST/settings/swerve_calibration.properties
 ```
+
+The OpModes create the folder themselves when they save.
 
 ## Record and replay autos
 
