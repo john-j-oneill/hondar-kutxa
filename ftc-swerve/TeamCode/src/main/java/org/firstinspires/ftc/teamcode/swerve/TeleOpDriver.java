@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.swerve;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 /**
@@ -13,13 +14,17 @@ import com.qualcomm.robotcore.hardware.Gamepad;
  *       the field and the right stick points the robot (LED blue; green
  *       otherwise).</li>
  * </ul>
+ *
+ * <p>The public static numbers can be changed live from FTC Dashboard's
+ * Configuration panel while an OpMode runs (they reset when the app restarts).
  */
+@Config("Swerve TeleOp")
 public class TeleOpDriver {
 
-    public static final double SLOW_SPEED = 0.1;
-    public static final double FAST_SPEED = 0.5;
-    public static final double HEADING_KP = 0.01;
-    public static final double STICK_DEADBAND = 0.1;
+    public static double SLOW_SPEED = 0.1;
+    public static double FAST_SPEED = 0.5;
+    public static double HEADING_KP = 0.01;
+    public static double STICK_DEADBAND = 0.1;
 
     /**
      * In field-centric mode, the robot turns so its heading matches the right
@@ -29,7 +34,7 @@ public class TeleOpDriver {
      * and pushing it up turns the robot 90 degrees left. Set this to -90 to
      * make the front of the robot point where the stick points instead.
      */
-    public static final double STICK_TO_HEADING_OFFSET_DEG = 0;
+    public static double STICK_TO_HEADING_OFFSET_DEG = 0;
 
     private double targetHeadingDeg = 0;
     private Boolean ledShowsFieldCentric = null;

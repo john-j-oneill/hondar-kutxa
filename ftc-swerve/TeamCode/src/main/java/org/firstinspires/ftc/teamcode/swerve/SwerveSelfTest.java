@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.swerve;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.IMU;
@@ -18,10 +19,11 @@ import java.util.Locale;
  * <p>An Autonomous, as it needs no gamepad. It takes about 25 seconds, so it
  * finishes inside the Driver Station's 30-second autonomous timer.
  */
+@Config("Swerve Self Test")
 @Autonomous(name = "Swerve Self Test", group = "Swerve")
 public class SwerveSelfTest extends LinearOpMode {
 
-    static final double TEST_SPEED = 0.15;
+    public static double TEST_SPEED = 0.15;
 
     private static final class Step {
         final String name;
@@ -54,6 +56,7 @@ public class SwerveSelfTest extends LinearOpMode {
     public void runOpMode() {
         telemetry = Dashboard.wrap(telemetry);
         SwerveDrive swerve = new SwerveDrive(hardwareMap);
+        DashboardMap map = new DashboardMap(swerve);
         IMU imu = SwerveDrive.initImu(hardwareMap);
 
         telemetry.addLine("SWERVE SELF TEST");
@@ -65,6 +68,7 @@ public class SwerveSelfTest extends LinearOpMode {
         telemetry.update();
         waitForStart();
         imu.resetYaw();
+        swerve.resetOdometry(0);
 
         ElapsedTime clock = new ElapsedTime();
         for (int i = 0; i < STEPS.length && opModeIsActive(); i++) {
@@ -74,6 +78,7 @@ public class SwerveSelfTest extends LinearOpMode {
             while (opModeIsActive() && clock.seconds() < step.seconds) {
                 double t = clock.seconds();
                 double headingDeg = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+                swerve.updateOdometry(headingDeg);
                 switch (i) {
                     case 0: pointAll(swerve, Math.PI / 2); break;
                     case 1: pointAll(swerve, 0); break;
@@ -101,6 +106,7 @@ public class SwerveSelfTest extends LinearOpMode {
                 }
                 telemetry.addData("Heading", "%.1f", headingDeg);
                 telemetry.update();
+                map.update(headingDeg);
             }
             swerve.stop();
         }

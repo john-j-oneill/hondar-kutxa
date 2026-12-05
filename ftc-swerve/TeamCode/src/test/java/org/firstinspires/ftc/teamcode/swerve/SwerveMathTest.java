@@ -255,4 +255,17 @@ public class SwerveMathTest {
         assertEquals(0.1 * Math.cos(Math.toRadians(80)), c.vx, 1e-9);
         assertTrue(c.omega < 0);
     }
+
+    @Test
+    public void mapDrawsTheRobotWhereOdometrySaysAndRotatedByHeading() {
+        // Facing 90 degrees left at (10, 20): the robot's front-right corner
+        // (+7, +7 in its own frame) is at (10 - 7, 20 + 7).
+        double[][] outline = DashboardMap.robotOutline(10, 20, 90, 14);
+        assertEquals(3, outline[2][0], 1e-9);
+        assertEquals(27, outline[2][1], 1e-9);
+        // With the default map settings, odometry coordinates are field coordinates.
+        double[] f = DashboardMap.toField(5, -3);
+        assertEquals(5, f[0], 1e-9);
+        assertEquals(-3, f[1], 1e-9);
+    }
 }

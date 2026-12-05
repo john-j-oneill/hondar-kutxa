@@ -19,6 +19,7 @@ public class FullSwerveTeleOp extends LinearOpMode {
     public void runOpMode() {
         telemetry = Dashboard.wrap(telemetry);
         SwerveDrive swerve = new SwerveDrive(hardwareMap);
+        DashboardMap map = new DashboardMap(swerve);
         IMU imu = SwerveDrive.initImu(hardwareMap);
         TeleOpDriver driver = new TeleOpDriver();
         ElapsedTime runtime = new ElapsedTime();
@@ -34,11 +35,13 @@ public class FullSwerveTeleOp extends LinearOpMode {
             if (gamepad2.y) {
                 imu.resetYaw();
                 swerve.resetOdometry(0);
+                map.clearTrail();
             }
             double headingDeg = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
             swerve.updateOdometry(headingDeg);
             DriveCommand command = driver.update(gamepad2, headingDeg);
             swerve.drive(command);
+            map.update(headingDeg);
 
             telemetry.addData("Status", "Driving Run Time: " + runtime);
             telemetry.addData("Mode", driver.isFieldCentric() ? "field-centric" : "robot-centric");

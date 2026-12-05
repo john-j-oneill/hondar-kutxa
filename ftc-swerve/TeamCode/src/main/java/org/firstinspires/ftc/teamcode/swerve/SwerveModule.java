@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.swerve;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -7,6 +8,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 /** One swerve module: a drive motor plus a steering servo. */
+@Config("Swerve Module")
 public class SwerveModule {
 
     /**
@@ -14,7 +16,7 @@ public class SwerveModule {
      * steering. The blocks version swung every module to the same heading
      * whenever the sticks were let go, because atan2(0, 0) is 0.
      */
-    public static final double HOLD_HEADING_BELOW_SPEED = 0.005;
+    public static double HOLD_HEADING_BELOW_SPEED = 0.005;
 
     /**
      * Roughly how fast the steering servo moves, in servo position per
@@ -23,7 +25,7 @@ public class SwerveModule {
      * are about 160 degrees of servo travel, so about 2 per second. Raise it
      * if odometry lags behind on turns, lower it if it leads.
      */
-    public static final double SERVO_SPEED_PER_SECOND = 2.0;
+    public static double SERVO_SPEED_PER_SECOND = 2.0;
 
     private final DcMotorEx drive;
     private final Servo steer;

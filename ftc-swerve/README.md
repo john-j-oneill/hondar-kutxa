@@ -20,6 +20,7 @@ TeamCode/src/main/java/org/firstinspires/ftc/teamcode/swerve/
   DriveCommand.java           a vx / vy / omega command
   SwerveSelfTest.java         runs through the moves with no gamepad, saying what to look for
   Dashboard.java              also sends telemetry to FTC Dashboard
+  DashboardMap.java           draws the robot, its wheels and its trail on Dashboard's field
   SwerveOdometry.java         position from drive encoders, wheel directions and the IMU
   CalibrateSwerve.java        step-by-step steering calibration, saved on the hub
   SwerveCalibration.java      loads and saves the calibration file
@@ -56,6 +57,21 @@ Dashboard library: add `maven { url = 'https://maven.brott.dev/' }` to the
 repositories and `implementation 'com.acmerobotics.dashboard:dashboard:<version>'`
 to the dependencies in `build.dependencies.gradle`, using the version from the
 Dashboard's docs. To build without it, see the comment in `Dashboard.java`.
+
+On the Dashboard:
+
+- **Field view**: every OpMode draws the robot where odometry thinks it is,
+  with a line to its front, a short yellow line on each wheel showing which
+  way it points, a green arrow showing which way and how hard it drives, and
+  a blue trail. Record Auto and Replay Auto also draw the recorded path in
+  grey. The robot starts in the middle of the field, facing +y; move or turn
+  the drawing with `MAP_START_X_IN`, `MAP_START_Y_IN` and `MAP_ROTATION_DEG`.
+- **Configuration**: the tunable numbers (speeds, the arc rate, heading and
+  replay gains, the servo speed estimate, calibration step sizes, map
+  settings) show up in groups named "Swerve ..." and can be changed while an
+  OpMode runs. Changes last until the app restarts, so copy values you like
+  into the code. Steering offsets, servo scales and encoder scaling aren't
+  there: they come from the calibration file when an OpMode starts.
 
 No gamepad? **Swerve Self Test** steps through steering poses, driving
 forward and sideways, turning, and the dance mat arcs on its own, and says on

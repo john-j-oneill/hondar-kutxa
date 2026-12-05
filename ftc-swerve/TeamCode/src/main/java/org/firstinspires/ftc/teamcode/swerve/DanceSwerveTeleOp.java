@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.swerve;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Gamepad;
@@ -36,20 +37,22 @@ import java.util.List;
  *   <li>X: field-centric on / off for the mat's arrows. On, "forward" on the
  *       mat is always away from where the robot faced at the last reset,
  *       however the robot has turned since; easier for kids</li>
- *   <li>Y: reset the heading, so the way the robot faces now is "forward"</li>
+ *   <li>Y: reset the heading, so the way the robot faces now is "forward",
+ *       and clear the trail on FTC Dashboard's map</li>
  * </ul>
  */
+@Config("Swerve Dance Mat")
 @TeleOp(name = "Dance Swerve (Java)", group = "Swerve")
 public class DanceSwerveTeleOp extends LinearOpMode {
 
-    static final double MIN_SPEED = 0.1;
-    static final double TRIGGER_THRESHOLD = 0.2;
+    public static double MIN_SPEED = 0.1;
+    public static double TRIGGER_THRESHOLD = 0.2;
     /**
      * How fast an arc's direction of travel sweeps round: 45 degrees a
      * second is a full circle in 8 seconds. Bigger makes a tighter circle.
      */
-    static final double ARC_DEG_PER_SECOND = 45;
-    static final double HEADING_KP = 0.01;
+    public static double ARC_DEG_PER_SECOND = 45;
+    public static double HEADING_KP = 0.01;
 
     /*
      * Our mat's bottom corners are the bumpers, so the top corners are
@@ -68,6 +71,7 @@ public class DanceSwerveTeleOp extends LinearOpMode {
     public void runOpMode() {
         telemetry = Dashboard.wrap(telemetry);
         SwerveDrive swerve = new SwerveDrive(hardwareMap);
+        DashboardMap map = new DashboardMap(swerve);
         IMU imu = SwerveDrive.initImu(hardwareMap);
         ElapsedTime runtime = new ElapsedTime();
         Boolean ledShowsOverride = null;
@@ -81,15 +85,20 @@ public class DanceSwerveTeleOp extends LinearOpMode {
         telemetry.update();
         waitForStart();
         runtime.reset();
+        imu.resetYaw();
+        swerve.resetOdometry(0);
 
         while (opModeIsActive()) {
             if (gamepad2.y) {
                 imu.resetYaw();
+                swerve.resetOdometry(0);
+                map.clearTrail();
             }
             if (gamepad2.xWasPressed()) {
                 fieldCentric = !fieldCentric;
             }
             double headingDeg = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+            swerve.updateOdometry(headingDeg);
             double maxSpeed = gamepad2.left_trigger > TRIGGER_THRESHOLD
                     ? gamepad2.left_trigger / 2 : MIN_SPEED;
             boolean override = gamepad2.right_trigger > 0.5;
@@ -118,6 +127,7 @@ public class DanceSwerveTeleOp extends LinearOpMode {
                 telemetry.addLine(fieldCentric ? "Mat drives (field-centric)" : "Mat drives");
             }
             swerve.drive(command);
+            map.update(headingDeg);
 
             if (ledShowsOverride == null || ledShowsOverride != override) {
                 if (override) {
@@ -134,6 +144,7 @@ public class DanceSwerveTeleOp extends LinearOpMode {
             telemetry.addData("Strafe", "%4.2f, %4.2f", command.vx, command.vy);
             telemetry.addData("Turn", "%4.2f", command.omega);
             telemetry.addData("Yaw", "%4.2f", headingDeg);
+            telemetry.addData("Position", "x %.1f in, y %.1f in", swerve.getX(), swerve.getY());
             telemetry.addData("Status", "Driving Run Time: " + runtime);
             telemetry.update();
         }

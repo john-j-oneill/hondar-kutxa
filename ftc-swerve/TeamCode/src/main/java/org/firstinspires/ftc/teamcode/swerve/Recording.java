@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.swerve;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
@@ -76,6 +77,10 @@ public final class Recording {
     /** Records a command without a position. */
     public void add(double t, DriveCommand command, double headingDeg) {
         add(t, command, headingDeg, Double.NaN, Double.NaN);
+    }
+
+    public List<Sample> samples() {
+        return Collections.unmodifiableList(samples);
     }
 
     public Sample last() {

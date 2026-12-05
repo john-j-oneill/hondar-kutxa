@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.swerve;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.IMU;
@@ -17,22 +18,27 @@ import java.util.Locale;
  * (from odometry) and heading (from the IMU). When the recording ends it keeps
  * correcting for up to SETTLE_SECONDS so the robot finishes on the right spot.
  */
+@Config("Swerve Replay")
 @Autonomous(name = "Replay Auto", group = "Swerve", preselectTeleOp = "FullSwerve (Java)")
 public class ReplayAuto extends LinearOpMode {
 
-    static final double SETTLE_SECONDS = 1.5;
+    public static double SETTLE_SECONDS = 1.5;
     /** Settling ends early once the heading is this close. */
-    static final double SETTLED_HEADING_DEG = 2.0;
+    public static double SETTLED_HEADING_DEG = 2.0;
+    /** How hard replay corrects toward the recorded position and heading. */
+    public static Recording.Tuning TUNING = new Recording.Tuning();
 
     @Override
     public void runOpMode() {
         telemetry = Dashboard.wrap(telemetry);
         SwerveDrive swerve = new SwerveDrive(hardwareMap);
+        DashboardMap map = new DashboardMap(swerve);
         IMU imu = SwerveDrive.initImu(hardwareMap);
 
         int slot = 1;
         Recording recording = AutoStorage.load(slot);
         String slotInfo = AutoStorage.describe(slot, recording);
+        map.setRecordedPath(recording);
         while (opModeInInit()) {
             boolean up = gamepad1.dpadUpWasPressed() | gamepad2.dpadUpWasPressed();
             boolean down = gamepad1.dpadDownWasPressed() | gamepad2.dpadDownWasPressed();
@@ -40,7 +46,12 @@ public class ReplayAuto extends LinearOpMode {
                 slot = AutoStorage.step(slot, up ? 1 : -1);
                 recording = AutoStorage.load(slot);
                 slotInfo = AutoStorage.describe(slot, recording);
+                map.setRecordedPath(recording);
             }
+            // Show the robot at the start of the recorded path.
+            double initHeading = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+            swerve.updateOdometry(initHeading);
+            map.update(initHeading);
             telemetry.addLine("REPLAY AUTO");
             telemetry.addLine();
             telemetry.addLine("D-pad up / down: choose a slot");
@@ -59,10 +70,10 @@ public class ReplayAuto extends LinearOpMode {
             return;
         }
 
-        Recording.Tuning tuning = new Recording.Tuning();
         boolean tracksPosition = recording.last().hasPosition();
         imu.resetYaw();
         swerve.resetOdometry(0);
+        map.clearTrail();
         ElapsedTime clock = new ElapsedTime();
         while (opModeIsActive()) {
             double t = clock.seconds();
@@ -79,10 +90,11 @@ public class ReplayAuto extends LinearOpMode {
 
             boolean settling = t > recording.duration();
             if (settling && (t > recording.duration() + SETTLE_SECONDS
-                    || (positionError < tuning.positionDeadbandIn && headingError < SETTLED_HEADING_DEG))) {
+                    || (positionError < TUNING.positionDeadbandIn && headingError < SETTLED_HEADING_DEG))) {
                 break;
             }
-            swerve.drive(Recording.replayCommand(sample, headingDeg, x, y, tuning));
+            swerve.drive(Recording.replayCommand(sample, headingDeg, x, y, TUNING));
+            map.update(headingDeg);
 
             telemetry.addLine(String.format(Locale.US, "REPLAYING slot %d:  %.1f / %.1f s%s",
                     slot, Math.min(t, recording.duration()), recording.duration(),

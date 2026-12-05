@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.swerve;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.IMU;
@@ -15,11 +16,12 @@ import java.util.Locale;
  * the TeleOp; the menu buttons work on either gamepad. Recordings are saved
  * in numbered slots (see AutoStorage) and played back by Replay Auto.
  */
+@Config("Swerve Record")
 @TeleOp(name = "Record Auto", group = "Swerve")
 public class RecordAuto extends LinearOpMode {
 
     /** The length of the FTC autonomous period. */
-    static final double MAX_SECONDS = 30;
+    public static double MAX_SECONDS = 30;
 
     private enum State { SETUP, ARMED, RECORDING, REVIEW }
 
@@ -34,6 +36,7 @@ public class RecordAuto extends LinearOpMode {
     public void runOpMode() {
         telemetry = Dashboard.wrap(telemetry);
         SwerveDrive swerve = new SwerveDrive(hardwareMap);
+        DashboardMap map = new DashboardMap(swerve);
         IMU imu = SwerveDrive.initImu(hardwareMap);
         TeleOpDriver driver = new TeleOpDriver();
         ElapsedTime clock = new ElapsedTime();
@@ -81,6 +84,8 @@ public class RecordAuto extends LinearOpMode {
                         swerve.stop();
                         imu.resetYaw();
                         swerve.resetOdometry(0);
+                        map.clearTrail();
+                        map.setRecordedPath(null);
                         driver.setTargetHeading(0);
                         message = "";
                         state = State.ARMED;
@@ -113,6 +118,7 @@ public class RecordAuto extends LinearOpMode {
                     if (t >= MAX_SECONDS || b) {
                         swerve.stop();
                         recording.add(t, DriveCommand.STOP, headingDeg, swerve.getX(), swerve.getY());
+                        map.setRecordedPath(recording);
                         state = State.REVIEW;
                         break;
                     }
@@ -160,6 +166,7 @@ public class RecordAuto extends LinearOpMode {
                     break;
                 }
             }
+            map.update(headingDeg);
             telemetry.update();
         }
     }

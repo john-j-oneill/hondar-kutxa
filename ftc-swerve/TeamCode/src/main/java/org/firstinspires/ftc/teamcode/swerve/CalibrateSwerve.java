@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.swerve;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.IMU;
@@ -26,20 +27,22 @@ import java.util.Locale;
  * Then a test mode points all four wheels with the sticks, and a last step
  * measures encoder ticks per inch by driving a known distance on the field.
  */
+@Config("Swerve Calibrate")
 @TeleOp(name = "Calibrate Swerve", group = "Swerve")
 public class CalibrateSwerve extends LinearOpMode {
 
-    static final double FINE_STEP = 0.002;
-    static final double COARSE_STEP = 0.02;
-    static final double TEST_POWER = 0.15;
-    static final double STICK_THRESHOLD = 0.3;
+    public static double FINE_STEP = 0.002;
+    public static double COARSE_STEP = 0.02;
+    public static double TEST_POWER = 0.15;
+    public static double STICK_THRESHOLD = 0.3;
     /** Servo travel between steps 1 and 2 below which it can't have been half a turn. */
-    static final double MIN_HALF_TURN_TRAVEL = SwerveCalibration.MIN_SCALE / 2;
+    private static final double MIN_HALF_TURN_TRAVEL = SwerveCalibration.MIN_SCALE / 2;
     /** An FTC field tile is nominally 24 inches. */
-    static final double DEFAULT_DISTANCE_IN = 24;
-    static final double DISTANCE_DRIVE_SPEED = 0.25;
+    public static double DEFAULT_DISTANCE_IN = 24;
+    public static double DISTANCE_DRIVE_SPEED = 0.25;
+    public static double DISTANCE_HEADING_KP = 0.01;
     /** Fewer encoder ticks than this means the robot can't have driven the distance. */
-    static final double MIN_DISTANCE_TICKS = 50;
+    public static double MIN_DISTANCE_TICKS = 50;
 
     private enum Step {
         MENU, POINT_FORWARD, TURN_HALF, CHECK_DIRECTION, RESULT, TEST,
@@ -47,6 +50,7 @@ public class CalibrateSwerve extends LinearOpMode {
     }
 
     private SwerveDrive swerve;
+    private DashboardMap map;
     private IMU imu;
     private double distanceIn = DEFAULT_DISTANCE_IN;
     private final SwerveKinematics kinematics = new SwerveKinematics(SwerveDrive.MODULE_POSITIONS);
@@ -74,6 +78,7 @@ public class CalibrateSwerve extends LinearOpMode {
     public void runOpMode() {
         telemetry = Dashboard.wrap(telemetry);
         swerve = new SwerveDrive(hardwareMap);
+        map = new DashboardMap(swerve);
         imu = SwerveDrive.initImu(hardwareMap);
 
         telemetry.addLine("Swerve calibration");
@@ -101,6 +106,7 @@ public class CalibrateSwerve extends LinearOpMode {
                 case DISTANCE_RESULT: distanceResult(); break;
             }
             telemetry.update();
+            map.update(imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
         }
     }
 
@@ -408,6 +414,7 @@ public class CalibrateSwerve extends LinearOpMode {
             }
             imu.resetYaw();
             swerve.resetOdometry(0);
+            map.clearTrail();
             step = Step.DISTANCE_DRIVE;
         } else if (b) {
             step = Step.MENU;
@@ -426,7 +433,7 @@ public class CalibrateSwerve extends LinearOpMode {
             swerve.stop();
         } else {
             // Straight ahead only, holding the starting heading.
-            double omega = HeadingController.turnSpeed(0, headingDeg, 0.01, 0.1);
+            double omega = HeadingController.turnSpeed(0, headingDeg, DISTANCE_HEADING_KP, 0.1);
             swerve.drive(new DriveCommand(0, stick * DISTANCE_DRIVE_SPEED, omega));
         }
 
