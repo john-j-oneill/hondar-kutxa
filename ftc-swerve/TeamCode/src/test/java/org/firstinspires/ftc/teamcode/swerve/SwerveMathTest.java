@@ -234,4 +234,28 @@ public class SwerveMathTest {
         Recording back = Recording.fromCsv(r.toCsv());
         assertTrue(!back.last().hasPosition());
     }
+
+    @Test
+    public void comeHomeHeadsForTheStartAndStopsThere() {
+        // 20 inches in front of home, facing the start direction: drive backwards.
+        DriveCommand c = DanceSwerveTeleOp.comeHome(0, 20, 0, 0.1);
+        assertEquals(0, c.vx, 1e-9);
+        assertEquals(-0.1, c.vy, 1e-9);
+        // Turned 90 degrees left (now facing the field's -x), 20 inches to the
+        // right of home: home is straight ahead.
+        c = DanceSwerveTeleOp.comeHome(20, 0, 90, 0.1);
+        assertEquals(0, c.vx, 1e-9);
+        assertEquals(0.1, c.vy, 1e-9);
+        assertTrue(c.omega < 0); // and turn back clockwise
+        assertEquals(null, DanceSwerveTeleOp.comeHome(0.5, 0, 1, 0.1));
+    }
+
+    @Test
+    public void replaysCanStartFromAnywhere() {
+        // A replay started at (10, 5) facing 90 degrees left; the robot has since
+        // driven 3 inches "forward", which on the field is -x.
+        double[] here = Recording.toRecordingFrame(7, 5, 10, 5, 90);
+        assertEquals(0, here[0], 1e-9);
+        assertEquals(3, here[1], 1e-9);
+    }
 }

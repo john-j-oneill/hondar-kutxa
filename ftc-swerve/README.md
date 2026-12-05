@@ -54,13 +54,29 @@ It uses the same configuration names as the Blocks version: motors `Swerve0` to
 ## Dance mat mode
 
 **Dance Swerve (Java)** is a port of the DanceSwerve Blocks OpMode, for
-outreach events: visitors drive with a USB dance mat plugged in as gamepad 1,
-and a team member on gamepad 2 sets the speed with the left trigger (0.1 up to
-0.5) and can hold the right trigger to take over with the sticks. On our mat
-the arrows show up as B (forward), A (back), X (left), Y (right), with the
-bumpers turning. Telemetry lists every gamepad 1 button held, so a different
-mat's wiring is easy to work out; change the button checks in the OpMode to
-match.
+outreach events. Visitors drive with a USB dance mat plugged in as gamepad 1:
+
+- Arrows: B forward, A back, X left, Y right (two at once for a diagonal).
+- Bottom corners (bumpers): turn on the spot.
+- Top-left corner, held: **come home**. The robot drives back to where it
+  started, facing the way it started, and stops there.
+- Top-right corner, held: **dance**. Plays the Record Auto recording in slot 1
+  from wherever the robot is, or, if that slot is empty, swivels the wheels
+  through some poses on the spot. Stepping off stops it; stepping on again
+  starts from the top.
+
+A team member on gamepad 2:
+
+- Left trigger: speed, 0.1 up to 0.5 (come home is limited to this too).
+- Hold right trigger: take over with the sticks; the mat is ignored.
+- X: field-centric on or off for the mat, so "forward" stays "away from the
+  mat" however the robot has turned.
+- Y: make where the robot is now "home" and the way it faces "forward".
+
+Which buttons the top corners are is a guess (left trigger or back, right
+trigger or start) until tried with the mat; telemetry lists every gamepad 1
+button held, and `topLeftCorner()` / `topRightCorner()` in the OpMode are the
+two lines to change.
 
 ## Calibrating the steering
 
