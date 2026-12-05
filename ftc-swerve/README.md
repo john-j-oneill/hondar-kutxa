@@ -58,25 +58,24 @@ outreach events. Visitors drive with a USB dance mat plugged in as gamepad 1:
 
 - Arrows: B forward, A back, X left, Y right (two at once for a diagonal).
 - Bottom corners (bumpers): turn on the spot.
-- Top-left corner, held: **come home**. The robot drives back to where it
-  started, facing the way it started, and stops there.
-- Top-right corner, held: **dance**. Plays the Record Auto recording in slot 1
-  from wherever the robot is, or, if that slot is empty, swivels the wheels
-  through some poses on the spot. Stepping off stops it; stepping on again
-  starts from the top.
+- Top corners, held: **arc** left or right. The direction of travel sweeps
+  round at 45 degrees a second while the IMU holds the robot's heading, so
+  held for 8 seconds the robot drives a full circle without turning, which
+  only swerve can do. Stepping off and on starts a new arc from straight
+  ahead. `ARC_DEG_PER_SECOND` sets how tight the circle is; its size also
+  grows with the speed.
 
 A team member on gamepad 2:
 
-- Left trigger: speed, 0.1 up to 0.5 (come home is limited to this too).
+- Left trigger: speed, 0.1 up to 0.5.
 - Hold right trigger: take over with the sticks; the mat is ignored.
-- X: field-centric on or off for the mat, so "forward" stays "away from the
-  mat" however the robot has turned.
-- Y: make where the robot is now "home" and the way it faces "forward".
+- X: field-centric on or off for the arrows, so "forward" stays "away from
+  the mat" however the robot has turned.
+- Y: reset the heading, so the way the robot faces now is "forward".
 
-Which buttons the top corners are is a guess (left trigger or back, right
-trigger or start) until tried with the mat; telemetry lists every gamepad 1
-button held, and `topLeftCorner()` / `topRightCorner()` in the OpMode are the
-two lines to change.
+Which buttons the top corners are is a guess (the triggers) until tried with
+the mat; telemetry lists every gamepad 1 button held, and `topLeftCorner()` /
+`topRightCorner()` in the OpMode are the two lines to change.
 
 ## Calibrating the steering
 

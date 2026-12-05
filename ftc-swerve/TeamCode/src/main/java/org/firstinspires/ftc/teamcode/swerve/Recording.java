@@ -136,18 +136,6 @@ public final class Recording {
         return new DriveCommand(robot[0], robot[1], s.omega + correction);
     }
 
-    /**
-     * Where the robot is relative to where a replay started, in the
-     * recording's frame (which starts at (0, 0), heading 0). Lets a recording
-     * be replayed from anywhere, not just from where the odometry was zeroed.
-     *
-     * @return {x, y}
-     */
-    public static double[] toRecordingFrame(double x, double y,
-                                            double startX, double startY, double startHeadingDeg) {
-        return DriveCommand.rotate(x - startX, y - startY, -Math.toRadians(startHeadingDeg));
-    }
-
     /** Distance from a sample's recorded position, inches; 0 if either is unknown. */
     public static double positionError(Sample s, double x, double y) {
         if (!s.hasPosition() || Double.isNaN(x) || Double.isNaN(y)) {
