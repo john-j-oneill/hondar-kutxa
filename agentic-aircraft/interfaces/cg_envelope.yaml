@@ -1,0 +1,31 @@
+# CG envelope: where the CG may be, and the loading cases that must fit.
+# Owner: aero (envelope); PM (loading cases). Datum as in params/master.yaml.
+#
+# Envelope: x_np - max_static_margin*MAC  <=  x_cg  <=  x_np - min_static_margin*MAC
+# Loading cases use the mass budget at current best estimate (no growth) and
+# put the battery where it best centres the CG inside its trim range
+# (REQ-PAY-002: battery position is the only trim, set before flight).
+interface: cg_envelope
+owner: aero
+requirement_refs: [REQ-PAY-002]
+mac: {ref: sizing.mac}
+x_mac_le: {ref: sizing.x_mac_le}
+x_np: {ref: sizing.x_np}
+static_margin:
+  min: "8 %"   # aft limit: keep a stable margin for a hand-launched aircraft
+  max: "20 %"  # forward limit: elevator authority at stall; AVL check in Phase 1
+payload:
+  mass_item: payload            # mass_budget item id that is the payload
+  cg_ref: {ref: payload.bay_x_ref}
+  cg_half_range: {ref: payload.cg_half_range}
+battery:
+  mass_item: battery
+  x_min: {ref: battery.x_min}
+  x_max: {ref: battery.x_max}
+loading_cases:
+  - {id: no_payload, payload_mass: "0 g", payload_x: ref}
+  - {id: full_payload_fwd, payload_mass: {ref: payload.mass}, payload_x: fwd}
+  - {id: full_payload_ref, payload_mass: {ref: payload.mass}, payload_x: ref}
+  - {id: full_payload_aft, payload_mass: {ref: payload.mass}, payload_x: aft}
+  - {id: half_payload_aft, payload_mass: "100 g", payload_x: aft}
+  - {id: half_payload_fwd, payload_mass: "100 g", payload_x: fwd}

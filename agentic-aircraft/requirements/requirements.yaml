@@ -1,0 +1,217 @@
+# Program requirements. Owner: CEO. Agents may PROPOSE changes via PR only;
+# a change to `limit` or `status` needs a CEO-approved decision record.
+#
+# Fields
+#   id            REQ-<AREA>-<NNN>, never reused
+#   text          the "shall" statement
+#   limit         {max: <qty>} and/or {min: <qty>}; compared by Tier 0 checks
+#   strict        true if the limit itself is not allowed (e.g. "< 9 m/s")
+#   metric        what verifies it: a check metric (e.g. mass.auw_with_growth)
+#                 or param:<id> for a parameter/derived value. No metric yet
+#                 means the requirement is reported UNVERIFIED, never PASS.
+#   verification  planned methods: analysis | inspection | test | demonstration
+#   status        baseline: noncompliance fails CI
+#                 tbr:      to be resolved; noncompliance is reported, does not
+#                           fail CI; must name the decision record in `tbr`
+#                 tbd:      the value itself is not set yet
+#                 proposed: a derived requirement awaiting CEO approval
+#   parent        for derived requirements
+#   source        where it came from
+schema_version: 1
+requirements:
+
+  # --- Geometry --------------------------------------------------------------
+  - id: REQ-GEO-001
+    title: Wingspan
+    text: The wingspan shall not exceed 1.4 m.
+    limit: {max: "1.4 m"}
+    metric: param:wing.span
+    verification: [inspection]
+    status: baseline
+    source: CEO v0 brief
+
+  # --- Mass ------------------------------------------------------------------
+  - id: REQ-MASS-001
+    title: All-up weight
+    text: >
+      All-up weight, including the 200 g payload and flight battery, shall not
+      exceed 1.3 kg.
+    limit: {max: "1.3 kg"}
+    metric: mass.auw_with_growth
+    verification: [analysis, inspection]
+    status: tbr
+    tbr: DEC-020
+    source: CEO v0 brief
+    notes: >
+      Compliance is judged on the mass budget INCLUDING growth allowance
+      (interfaces/mass_budget.yaml), not on current best estimate.
+
+  # --- Payload ---------------------------------------------------------------
+  - id: REQ-PAY-001
+    title: Payload mass
+    text: The aircraft shall carry a payload of 200 g in a dedicated payload bay.
+    limit: {min: "200 g"}
+    metric: param:payload.mass
+    verification: [demonstration]
+    status: baseline
+    source: CEO v0 brief
+
+  - id: REQ-PAY-002
+    title: Payload CG range
+    text: >
+      With any payload from 0 to 200 g whose CG lies anywhere inside the
+      payload CG range defined in interfaces/cg_envelope.yaml, the aircraft CG
+      shall lie inside the CG envelope, using battery position as the only
+      trim (set before flight).
+    limit: {max: "0 -"}
+    metric: cg.cases_outside_envelope
+    verification: [analysis, inspection]
+    status: proposed
+    parent: REQ-PAY-001
+    source: "Interpretation of 'defined CG range' in CEO v0 brief (DEC-008)"
+
+  - id: REQ-PAY-003
+    title: Payload bay volume
+    text: The payload bay internal volume and dimensions shall be defined.
+    verification: [inspection]
+    status: tbd
+    source: "Gap in v0 brief: a 200 g payload needs a size (DEC-008)"
+
+  # --- Launch ----------------------------------------------------------------
+  - id: REQ-LAUNCH-001
+    title: Hand launch
+    text: The aircraft shall be launchable by hand by one person, without equipment.
+    verification: [demonstration]
+    status: baseline
+    source: CEO v0 brief
+
+  - id: REQ-LAUNCH-002
+    title: Static thrust for hand launch
+    text: Static thrust at full throttle shall be at least 0.6 times the maximum weight.
+    limit: {min: "0.6 -"}
+    verification: [test]
+    status: proposed
+    parent: REQ-LAUNCH-001
+    source: "Rule of thumb for hand-launched powered models (DEC-009)"
+    notes: >
+      No metric until a motor/prop is chosen and thrust-stand data exists.
+
+  # --- Performance -----------------------------------------------------------
+  - id: REQ-PERF-001
+    title: Cruise speed
+    text: The aircraft shall sustain level flight at 15 m/s at maximum weight.
+    verification: [analysis, test]
+    status: baseline
+    source: CEO v0 brief ("cruise ~15 m/s")
+    notes: Verified by analysis once a motor/prop is selected (Phase 1).
+
+  - id: REQ-PERF-002
+    title: Stall speed
+    text: >
+      Stall speed at maximum weight, wings level, power off, in the design
+      atmosphere (REQ-ENV-001) shall be less than 9 m/s.
+    limit: {max: "9 m/s"}
+    strict: true
+    metric: param:sizing.v_stall
+    verification: [analysis, test]
+    status: baseline
+    source: CEO v0 brief
+
+  - id: REQ-PERF-003
+    title: Endurance with payload
+    text: >
+      Flight time with the 200 g payload shall be at least 40 min, flying the
+      mission in interfaces/power_budget.yaml, keeping the energy reserve
+      defined there.
+    limit: {min: "40 min"}
+    metric: power.endurance
+    verification: [analysis, test]
+    status: tbr
+    tbr: DEC-011
+    source: CEO v0 brief (flagged as borderline in the brief)
+
+  # --- Structure -------------------------------------------------------------
+  - id: REQ-STR-001
+    title: Limit load factor
+    text: The airframe shall withstand a limit load factor of 5 g without permanent deformation.
+    limit: {min: "5 g0"}
+    metric: param:loads.n_limit
+    verification: [analysis, test]
+    status: baseline
+    source: CEO v0 brief
+
+  - id: REQ-STR-002
+    title: Ultimate factor of safety
+    text: >
+      The airframe shall withstand 1.5 times limit load (7.5 g) without
+      failure.
+    limit: {min: "1.5 -"}
+    metric: param:loads.ultimate_factor
+    verification: [analysis, test]
+    status: baseline
+    source: CEO v0 brief
+    notes: >
+      The metric only proves the analyses use at least 1.5; the real evidence
+      is the margins of safety in derived requirements such as REQ-STR-004.
+
+  - id: REQ-STR-004
+    title: Wing spar strength
+    text: >
+      The wing spar margin of safety at ultimate load (REQ-STR-001 x
+      REQ-STR-002), with the current design allowable, shall be >= 0.
+    limit: {min: "0 -"}
+    metric: param:sizing.spar_margin_of_safety
+    verification: [analysis, test]
+    status: proposed
+    parent: REQ-STR-002
+    source: Phase 0 structures decomposition (DEC-016)
+    notes: >
+      Phase 0 covers the spar only, with a design allowable knocked down from
+      an untrusted vendor value. Printed parts and joints come in Phase 1.
+
+  - id: REQ-STR-003
+    title: Negative load factor
+    text: The negative limit load factor shall be defined.
+    verification: [analysis]
+    status: tbd
+    source: "Gap in v0 brief (DEC-010)"
+
+  # --- Manufacturing ---------------------------------------------------------
+  - id: REQ-MFG-001
+    title: Part size
+    text: >
+      Every printed part shall fit the Bambu H2D build volume (see
+      manufacturing.h2d_* parameters).
+    verification: [analysis]
+    status: tbr
+    tbr: DEC-012
+    source: CEO v0 brief ("all parts fit one Bambu H2D bed")
+    notes: >
+      Ambiguous: each part fits the bed, or all parts fit one plate? Read as
+      "each part" until the CEO confirms. Verified from CAD in Phase 1.
+
+  - id: REQ-MFG-002
+    title: Print time
+    text: Total print time per airframe shall not exceed 40 h.
+    limit: {max: "40 h"}
+    verification: [analysis]
+    status: baseline
+    source: CEO v0 brief ("<= ~40 h")
+    notes: Verified from slicer output in Phase 1; no Phase 0 metric.
+
+  # --- Cost / environment ----------------------------------------------------
+  - id: REQ-COST-001
+    title: Hardware budget
+    text: Flight hardware cost per airframe shall not exceed the budget cap.
+    verification: [inspection]
+    status: tbd
+    source: CEO v0 brief (cap TBD)
+
+  - id: REQ-ENV-001
+    title: Design atmosphere
+    text: >
+      Performance requirements shall be met at the design air density
+      (environment.rho, currently ISA sea level).
+    verification: [analysis]
+    status: tbd
+    source: "Gap in v0 brief: stall and endurance depend on density (DEC-010)"

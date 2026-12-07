@@ -1,0 +1,466 @@
+# Master parameter set: the ONE source of numbers for aero, structures,
+# propulsion, mass and geometry. Every tool reads from here (or from
+# params/derived/, which analyses generate from here). Never copy a number
+# out of this file into code.
+#
+# Leaf format:
+#   name:
+#     value: <number or text>
+#     unit: <from airprog/units.py; '-' dimensionless, 'text' for names>
+#     status: requirement | decided | proposed | assumed | estimated |
+#             vendor | measured            (vendor = UNTRUSTED until inspected)
+#     owner: <discipline>     (groups may set _owner for all children)
+#     uncertainty: {low: , high: }   same unit unless `unit:` given; the
+#                                    value must lie inside. Required for
+#                                    assumed/estimated/vendor numbers that
+#                                    feed predictions.
+#     source: where the number came from
+#
+# Datum for positions: wing root leading edge, x positive AFT, metres.
+schema_version: 1
+params:
+
+  environment:
+    _owner: aero
+    rho:
+      value: 1.225
+      unit: kg/m^3
+      status: assumed
+      uncertainty: {low: 1.10, high: 1.25}
+      source: ISA sea level. Low end ~ hot day at ~700 m. Design atmosphere is TBD (REQ-ENV-001).
+    g:
+      value: 9.80665
+      unit: m/s^2
+      status: decided
+      source: standard gravity
+    nu:
+      value: 1.46e-5
+      unit: m^2/s
+      status: assumed
+      uncertainty: {low: 1.40e-5, high: 1.65e-5}
+      source: ISA sea level kinematic viscosity
+
+  payload:
+    _owner: pm
+    mass:
+      value: 200
+      unit: g
+      status: requirement
+      source: REQ-PAY-001
+    bay_x_ref:
+      value: 50
+      unit: mm
+      status: proposed
+      owner: aero
+      source: DEC-008; payload bay reference point placed at the target CG (~0.25 MAC)
+    cg_half_range:
+      value: 20
+      unit: mm
+      status: proposed
+      source: DEC-008; payload CG may be anywhere within bay_x_ref +/- this
+
+  loads:
+    _owner: structures
+    n_limit:
+      value: 5
+      unit: g0
+      status: requirement
+      source: REQ-STR-001
+    ultimate_factor:
+      value: 1.5
+      unit: "-"
+      status: requirement
+      source: REQ-STR-002
+
+  wing:
+    _owner: aero
+    span:
+      value: 1.40
+      unit: m
+      status: decided
+      source: DEC-013; set at the REQ-GEO-001 maximum, induced drag drives it there
+    root_chord:
+      value: 200
+      unit: mm
+      status: proposed
+      source: DEC-013 baseline from analysis/feasibility_sizing.py (Phase 0)
+    taper_ratio:
+      value: 0.65
+      unit: "-"
+      status: proposed
+      source: DEC-013; near-elliptic loading, tip chord still printable
+    airfoil:
+      value: sd7062
+      unit: text
+      status: proposed
+      source: DEC-014; 14% thick (spar depth), high CLmax at Re~1e5
+    span_efficiency:
+      value: 0.80
+      unit: "-"
+      status: estimated
+      uncertainty: {low: 0.70, high: 0.88}
+      source: Oswald e for a tapered wing with fuselage; textbook range
+
+  tail:
+    _owner: aero
+    h_volume_coeff:
+      value: 0.45
+      unit: "-"
+      status: estimated
+      uncertainty: {low: 0.38, high: 0.55}
+      source: typical RC trainer/utility range 0.35-0.55
+    v_volume_coeff:
+      value: 0.035
+      unit: "-"
+      status: estimated
+      uncertainty: {low: 0.028, high: 0.045}
+      source: typical RC range 0.025-0.045
+    arm:
+      value: 0.65
+      unit: m
+      status: proposed
+      source: wing AC to tail AC, ~0.46 span
+
+  aero:
+    _owner: aero
+    clmax_3d_factor:
+      value: 0.80
+      unit: "-"
+      status: estimated
+      uncertainty: {low: 0.70, high: 0.88}
+      source: >
+        Wing CLmax / airfoil clmax. Covers 3D effects, tip stall margin, trim
+        and printed-surface waviness. Calibrate at glide/stall tests.
+    profile_drag_factor:
+      value: 1.15
+      unit: "-"
+      status: assumed
+      uncertainty: {low: 1.00, high: 1.45}
+      source: Multiplier on NeuralFoil profile drag for layer lines, seams, gaps.
+    n_crit:
+      value: 7
+      unit: "-"
+      status: assumed
+      uncertainty: {low: 5, high: 9}
+      source: e^N transition; below 9 because printed skins are not smooth
+    nonwing_drag_area:
+      value: 0.0045
+      unit: m^2
+      status: estimated
+      uncertainty: {low: 0.0032, high: 0.0075}
+      source: >
+        CD*S of fuselage, tail, interference, servo horns, antennas, cooling.
+        Component build-up; the biggest single drag uncertainty.
+    re_drag_exponent:
+      value: -0.4
+      unit: "-"
+      status: assumed
+      uncertainty: {low: -0.5, high: -0.3}
+      source: Profile drag scaling with Re between polar reference and flight Re
+    np_frac_mac:
+      value: 0.40
+      unit: "-"
+      status: estimated
+      uncertainty: {low: 0.33, high: 0.45}
+      source: Neutral point aft of MAC LE, fraction of MAC; AVL replaces this in Phase 1
+    loiter_speed_factor:
+      value: 1.3
+      unit: "-"
+      status: decided
+      source: DEC-015; never plan to loiter below 1.3 x stall speed
+
+  propulsion:
+    _owner: propulsion
+    eta_prop:
+      value: 0.60
+      unit: "-"
+      status: estimated
+      uncertainty: {low: 0.45, high: 0.68}
+      source: Small fixed-pitch prop at part throttle; QPROP replaces this in Phase 1
+    eta_motor:
+      value: 0.80
+      unit: "-"
+      status: estimated
+      uncertainty: {low: 0.70, high: 0.86}
+      source: Cheap outrunner at ~20-30% of rated power; vendor claims ignored
+    eta_esc:
+      value: 0.95
+      unit: "-"
+      status: estimated
+      uncertainty: {low: 0.92, high: 0.97}
+      source: typical hobby ESC at part throttle
+    static_thrust_to_weight:
+      value: 0.6
+      unit: "-"
+      status: proposed
+      source: REQ-LAUNCH-002 (proposed)
+    prop_diameter:
+      value: 10
+      unit: in
+      status: proposed
+      source: DEC-016; folding prop for belly landings, sized for hand-launch thrust
+    figure_of_merit:
+      value: 0.50
+      unit: "-"
+      status: estimated
+      uncertainty: {low: 0.40, high: 0.60}
+      source: Static figure of merit of a cheap fixed-pitch prop; thrust stand replaces this
+    esc_current_rating:
+      value: 30
+      unit: A
+      status: vendor
+      uncertainty: {low: 15, high: 30}
+      source: Amazon 30 A ESC class; UNTRUSTED
+    esc_current_derate:
+      value: 0.7
+      unit: "-"
+      status: decided
+      source: DEC-017; untrusted vendor current ratings
+
+  mass_model:
+    _owner: structures
+    wing_areal_density:
+      value: 1.30
+      unit: kg/m^2
+      status: estimated
+      uncertainty: {low: 0.90, high: 1.80}
+      source: >
+        Printed LW-PLA wing skins+ribs per m^2 planform, excluding main spar.
+        From published printed-RC designs; replace with slicer mass in Phase 1.
+    tail_areal_density:
+      value: 0.80
+      unit: kg/m^2
+      status: estimated
+      uncertainty: {low: 0.60, high: 1.10}
+      source: Thin printed LW-PLA surfaces, per m^2 planform
+    fuselage_mass:
+      value: 180
+      unit: g
+      status: estimated
+      uncertainty: {low: 130, high: 250}
+      source: Printed pod + CF tail boom, incl. payload bay, motor mount, hatch
+
+  spar:
+    _owner: structures
+    outer_diameter:
+      value: 10
+      unit: mm
+      status: proposed
+      source: DEC-016; smallest common tube that fits SD7062 at the tip with margin
+    inner_diameter:
+      value: 8
+      unit: mm
+      status: proposed
+      source: DEC-016
+    length:
+      value: 1.30
+      unit: m
+      status: proposed
+      source: Stops short of the tips; two halves joined with an internal sleeve
+
+  material:
+    cf_tube:
+      _owner: structures
+      density:
+        value: 1.55
+        unit: g/cm^3
+        status: vendor
+        uncertainty: {low: 1.45, high: 1.60}
+        source: Typical pultruded CF; Amazon listing, UNTRUSTED (weigh at inspection)
+      flexural_strength_vendor:
+        value: 700
+        unit: MPa
+        status: vendor
+        uncertainty: {low: 300, high: 1000}
+        source: Amazon listing class, UNTRUSTED; often wrapped/roll tubes, not pultruded
+      design_allowable:
+        value: 350
+        unit: MPa
+        status: assumed
+        uncertainty: {low: 250, high: 600}
+        source: >
+          DEC-016: 50% of vendor claim until element bend tests (test pyramid
+          level 3) give a measured B-basis-ish value.
+
+  battery:
+    _owner: propulsion
+    chemistry:
+      value: li-ion-21700
+      unit: text
+      status: proposed
+      source: DEC-017; see analysis/reports/feasibility_sizing.md
+    cells_series:
+      value: 3
+      unit: "-"
+      status: proposed
+      source: DEC-017
+    cells_parallel:
+      value: 1
+      unit: "-"
+      status: proposed
+      source: DEC-017
+    cell_capacity:
+      value: 4500
+      unit: mAh
+      status: vendor
+      uncertainty: {low: 4000, high: 4500}
+      source: Molicel P45B class 21700 datasheet; UNTRUSTED until capacity test
+    cell_voltage_nominal:
+      value: 3.6
+      unit: V
+      status: vendor
+      uncertainty: {low: 3.5, high: 3.7}
+      source: Li-ion nominal
+    cell_mass:
+      value: 70
+      unit: g
+      status: vendor
+      uncertainty: {low: 68, high: 72}
+      source: 21700 datasheet; weigh at incoming inspection
+    cell_max_continuous_current:
+      value: 45
+      unit: A
+      status: vendor
+      uncertainty: {low: 20, high: 45}
+      source: Datasheet; derated by battery.current_derate until tested
+    current_derate:
+      value: 0.5
+      unit: "-"
+      status: decided
+      source: DEC-017; untrusted vendor current ratings
+    pack_overhead_mass:
+      value: 25
+      unit: g
+      status: estimated
+      uncertainty: {low: 15, high: 40}
+      source: Nickel strip, wrap, balance lead, XT60, foam
+    usable_fraction:
+      value: 0.85
+      unit: "-"
+      status: estimated
+      uncertainty: {low: 0.75, high: 0.90}
+      source: Fraction of rated energy usable to 3.0 V/cell at ~1C, incl. ageing
+    x_nominal:
+      value: -100
+      unit: mm
+      status: proposed
+      source: Battery CG position, nose pod; trim range below
+    x_min:
+      value: -200
+      unit: mm
+      status: proposed
+      source: Forward end of battery tray travel
+    x_max:
+      value: -20
+      unit: mm
+      status: proposed
+      source: Aft end of battery tray travel
+    cell_voltage_min_loaded:
+      value: 3.0
+      unit: V
+      status: decided
+      source: Low-voltage cutoff
+
+  trade:
+    _owner: propulsion
+    lipo_specific_energy:
+      value: 150
+      unit: Wh/kg
+      status: estimated
+      uncertainty: {low: 120, high: 165}
+      source: Pack-level, cheap hobby LiPo (labels overstate; measured values)
+    lipo_usable_fraction:
+      value: 0.80
+      unit: "-"
+      status: estimated
+      uncertainty: {low: 0.70, high: 0.85}
+      source: 80% rule for LiPo life
+    liion_specific_energy:
+      value: 205
+      unit: Wh/kg
+      status: estimated
+      uncertainty: {low: 175, high: 225}
+      source: Pack-level 21700 (cells ~230 Wh/kg, minus wiring/wrap)
+    liion_usable_fraction:
+      value: 0.85
+      unit: "-"
+      status: estimated
+      uncertainty: {low: 0.75, high: 0.90}
+      source: same as battery.usable_fraction
+
+  avionics:
+    _owner: propulsion
+    power:
+      value: 3.0
+      unit: W
+      status: estimated
+      uncertainty: {low: 2.0, high: 4.5}
+      source: RX 0.3 W, 4 servos avg ~1.5 W in light turbulence, FC+GPS+airspeed ~1.2 W
+
+  mission:
+    _owner: pm
+    climb_time:
+      value: 60
+      unit: s
+      status: proposed
+      source: DEC-011; launch + climb to ~100 m
+    climb_rate:
+      value: 2.0
+      unit: m/s
+      status: proposed
+      source: DEC-011
+    energy_reserve_fraction:
+      value: 0.10
+      unit: "-"
+      status: proposed
+      source: DEC-011; fraction of usable energy left at landing (CEO to confirm)
+
+  manufacturing:
+    _owner: manufacturing
+    h2d_x:
+      value: 350
+      unit: mm
+      status: vendor
+      uncertainty: {low: 325, high: 350}
+      source: Bambu H2D single-nozzle build volume (325 mm using both nozzles); verify
+    h2d_y:
+      value: 320
+      unit: mm
+      status: vendor
+      uncertainty: {low: 310, high: 320}
+      source: Bambu H2D; verify
+    h2d_z:
+      value: 325
+      unit: mm
+      status: vendor
+      uncertainty: {low: 315, high: 325}
+      source: Bambu H2D; verify
+
+  cost:
+    _owner: pm
+    rate_ceo:
+      value: 200
+      unit: USD/h
+      status: decided
+      source: CEO brief
+    rate_lab:
+      value: 60
+      unit: USD/h
+      status: decided
+      source: CEO brief
+    rate_shop:
+      value: 35
+      unit: USD/h
+      status: decided
+      source: CEO brief
+    rate_printer:
+      value: 1.50
+      unit: USD/h
+      status: decided
+      source: CEO brief (plus filament)
+    filament_lwpla:
+      value: 40
+      unit: USD/kg
+      status: assumed
+      uncertainty: {low: 30, high: 55}
+      source: Typical LW-PLA price; replace with receipts

@@ -1,0 +1,59 @@
+# Mass budget: the contract every discipline's mass lives under.
+# Owner: PM (integrator). Each item's owner keeps its mass and position current.
+#
+# An item's mass/position is a quantity ("60 g"), or {ref: <param id>}.
+# Maturity is the param's status for refs, else the item's `maturity` field.
+# The Tier 0 check adds growth allowance by maturity and compares the total
+# against REQ-MASS-001. Positions use the datum in params/master.yaml (wing
+# root leading edge, x aft, metres).
+interface: mass_budget
+owner: pm
+requirement_refs: [REQ-MASS-001, REQ-PAY-001]
+limit_requirement: REQ-MASS-001
+
+# Fraction added to current best estimate (CBE), by maturity. Simplified from
+# the usual aerospace mass-growth-allowance tables (DEC-018). Vendor numbers
+# get growth because Amazon listings are untrusted.
+growth_allowance:
+  requirement: 0.00
+  measured: 0.02
+  decided: 0.05
+  vendor: 0.10
+  derived: 0.15
+  proposed: 0.15
+  estimated: 0.15
+  assumed: 0.25
+
+items:
+  # --- payload & energy ---------------------------------------------------
+  - {id: payload, group: payload, owner: pm, mass: {ref: payload.mass}, x: {ref: payload.bay_x_ref}}
+  - {id: battery, group: energy, owner: propulsion, mass: {ref: sizing.m_battery}, x: {ref: battery.x_nominal}, trim: true}
+
+  # --- airframe (masses from the sizing model until CAD/slicer exist) ------
+  - {id: wing_structure, group: airframe, owner: structures, mass: {ref: sizing.m_wing_structure}, x: {ref: sizing.x_wing_cg}}
+  - {id: wing_spar, group: airframe, owner: structures, mass: {ref: sizing.m_spar}, x: {ref: sizing.x_spar}}
+  - {id: tail, group: airframe, owner: structures, mass: {ref: sizing.m_tail}, x: {ref: sizing.x_tail}}
+  - {id: fuselage, group: airframe, owner: structures, mass: {ref: mass_model.fuselage_mass}, x: "120 mm", maturity_x: estimated}
+
+  # --- propulsion -----------------------------------------------------------
+  - {id: motor, group: propulsion, owner: propulsion, mass: "60 g", maturity: vendor, x: "-240 mm"}
+  - {id: propeller, group: propulsion, owner: propulsion, mass: "18 g", maturity: vendor, x: "-265 mm", notes: folding 10 in + spinner}
+  - {id: esc, group: propulsion, owner: propulsion, mass: "30 g", maturity: vendor, x: "-180 mm"}
+
+  # --- controls & avionics --------------------------------------------------
+  - {id: servo_aileron_left, group: controls, owner: structures, mass: "9.5 g", maturity: vendor, x: "110 mm"}
+  - {id: servo_aileron_right, group: controls, owner: structures, mass: "9.5 g", maturity: vendor, x: "110 mm"}
+  - {id: servo_elevator, group: controls, owner: structures, mass: "9.5 g", maturity: vendor, x: "200 mm"}
+  - {id: servo_rudder, group: controls, owner: structures, mass: "9.5 g", maturity: vendor, x: "200 mm"}
+  - {id: receiver, group: avionics, owner: propulsion, mass: "8 g", maturity: vendor, x: "-50 mm"}
+
+  # --- flight-test instrumentation (needed for the test pyramid; DEC-019) ---
+  - {id: flight_controller, group: instrumentation, owner: propulsion, mass: "12 g", maturity: vendor, x: "0 mm"}
+  - {id: gps, group: instrumentation, owner: propulsion, mass: "15 g", maturity: vendor, x: "-20 mm"}
+  - {id: airspeed_sensor, group: instrumentation, owner: propulsion, mass: "8 g", maturity: vendor, x: "-80 mm"}
+  - {id: power_module, group: instrumentation, owner: propulsion, mass: "12 g", maturity: vendor, x: "-120 mm"}
+
+  # --- integration ------------------------------------------------------------
+  - {id: wiring, group: integration, owner: pm, mass: "35 g", maturity: estimated, x: "-50 mm"}
+  - {id: hardware, group: integration, owner: pm, mass: "20 g", maturity: estimated, x: "100 mm", notes: pushrods, horns, screws, magnets}
+  - {id: adhesive_finish, group: integration, owner: manufacturing, mass: "15 g", maturity: estimated, x: "100 mm"}

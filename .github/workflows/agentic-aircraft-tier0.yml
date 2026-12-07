@@ -1,0 +1,32 @@
+# Tier 0 checks for agentic-aircraft/: units, references, staleness, mass
+# budget, CG envelope, power budget, requirements compliance, unit tests.
+# Plain GitHub Actions syntax so Forgejo Actions can run it too (DEC-021).
+name: agentic-aircraft tier 0
+
+on:
+  push:
+    paths: ["agentic-aircraft/**", ".github/workflows/agentic-aircraft-tier0.yml"]
+  pull_request:
+    paths: ["agentic-aircraft/**", ".github/workflows/agentic-aircraft-tier0.yml"]
+
+jobs:
+  tier0:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agentic-aircraft
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - name: Tier 0 checks
+        run: |
+          mkdir -p reports/tier0
+          python -m airprog check --json reports/tier0/report.json --markdown reports/tier0/report.md
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Job summary
+        if: always()
+        run: cat reports/tier0/report.md >> "$GITHUB_STEP_SUMMARY" || true

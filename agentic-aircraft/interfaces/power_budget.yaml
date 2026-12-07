@@ -1,0 +1,26 @@
+# Power and energy budget for the endurance mission (REQ-PERF-003), plus the
+# current limits that every electrical part must respect.
+# Owner: propulsion. Powers are ELECTRICAL at the battery terminals.
+#
+# Mission: segments run in order; a segment with duration `fill` runs until
+# only the reserve fraction of usable energy is left. Continuous loads are
+# added to every segment. Endurance = sum of all segment durations.
+interface: power_budget
+owner: propulsion
+requirement_refs: [REQ-PERF-003]
+battery:
+  energy_nominal: {ref: sizing.battery_energy_nominal}
+  usable_fraction: {ref: battery.usable_fraction}
+  max_continuous_current: {ref: sizing.battery_max_current_derated}
+  voltage_min_loaded: {ref: sizing.battery_voltage_min_loaded}
+reserve_fraction: {ref: mission.energy_reserve_fraction}
+continuous_loads:
+  - {id: avionics, power: {ref: avionics.power}}
+segments:
+  - {id: launch_climb, duration: {ref: mission.climb_time}, power: {ref: sizing.p_prop_climb}}
+  - {id: loiter, duration: fill, power: {ref: sizing.p_prop_loiter}, notes: "at sizing.v_loiter"}
+peak_loads:
+  - {id: full_throttle, power: {ref: sizing.p_elec_full_throttle}}
+current_limits:
+  - {id: battery, current: {ref: sizing.battery_max_current_derated}}
+  - {id: esc, current: {ref: sizing.esc_current_derated}}
