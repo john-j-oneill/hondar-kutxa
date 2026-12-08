@@ -63,7 +63,9 @@ const SENSOR_HOLES_BOUNDS = { (millimeter) : [5, 17, 50] } as LengthBoundSpec;
 const SENSOR_GAP_BOUNDS = { (millimeter) : [1, 4, 20] } as LengthBoundSpec;
 const BACKLASH_BOUNDS = { (millimeter) : [0, 0.1, 1] } as LengthBoundSpec;
 const SLIDE_BOUNDS = { (millimeter) : [0, 3, 20] } as LengthBoundSpec;
-const POST_BOUNDS = { (millimeter) : [20, 40, 80] } as LengthBoundSpec;
+const MAX_TEETH_BOUNDS = { (unitless) : [12, 72, 120] } as IntegerBoundSpec;
+const POST_BOUNDS = { (millimeter) : [20, 44, 100] } as LengthBoundSpec;
+const POST_Y_BOUNDS = { (millimeter) : [20, 60, 100] } as LengthBoundSpec;
 
 // Bearings.
 const B6003_OD = 35 * millimeter;
@@ -94,8 +96,10 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
             isLength(definition.seatOversize, SEAT_BOUNDS);
             annotation { "Name" : "Steering sweep radius (from Swervo fork's info)" }
             isLength(definition.sweepRadius, SWEEP_BOUNDS);
-            annotation { "Name" : "Lower plate post spacing (square)" }
+            annotation { "Name" : "Lower plate post spacing in X (along the motor and servo)" }
             isLength(definition.postSpacing, POST_BOUNDS);
+            annotation { "Name" : "Lower plate post spacing in Y" }
+            isLength(definition.postSpacingY, POST_Y_BOUNDS);
         }
         annotation { "Group Name" : "Drive (motor beside the module)", "Collapsed By Default" : false }
         {
@@ -136,6 +140,8 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
             isInteger(definition.modulePulleyTeeth, PULLEY_TEETH_BOUNDS);
             annotation { "Name" : "Servo pulley teeth (GT2)" }
             isInteger(definition.servoPulleyTeeth, PULLEY_TEETH_BOUNDS);
+            annotation { "Name" : "Servo bracket and posts leave room for servo pulleys up to (teeth)" }
+            isInteger(definition.maxServoPulleyTeeth, MAX_TEETH_BOUNDS);
             annotation { "Name" : "Belt width" }
             isLength(definition.beltWidth, BELT_BOUNDS);
             annotation { "Name" : "GT2 groove oversize (printing tweak)" }
@@ -216,25 +222,63 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
         const servoXY = vector(definition.servoDistance * cos(sa), definition.servoDistance * sin(sa));
         // Belt length for these pulleys at this distance (open belt).
         const c = definition.servoDistance;
-        const beltLength = 2 * c + PI * (pulleyPd + servoPd) / 2 + (servoPd - pulleyPd) * (servoPd - pulleyPd) / (4 * c);
-        const beltShortest = beltLength - 2 * travel;                // the bracket slides +/- travel
-        const beltLongest = beltLength + 2 * travel;
+        const beltLength = openBeltLength(pulleyPd, servoPd, c);
+        const beltShortest = openBeltLength(pulleyPd, servoPd, c - travel);   // the bracket slides +/- travel
+        const beltLongest = openBeltLength(pulleyPd, servoPd, c + travel);
+        if (definition.servoPulleyTeeth > definition.maxServoPulleyTeeth)
+            throw regenError("The servo pulley is bigger than the bracket leaves room for.", ["servoPulleyTeeth", "maxServoPulleyTeeth"]);
+        const maxServoPd = definition.maxServoPulleyTeeth * GT2_PITCH / PI;
+        const maxServoFl = (maxServoPd - 0.508 * mm) / 2 + 1.8 * mm;          // flange radius of the biggest pulley
 
         // ---- Lower plate (with posts up to the top plate) -----------------------------------------
-        const half = definition.postSpacing / 2 + 7 * mm;
+        const halfX = definition.postSpacing / 2 + 7 * mm;
+        const halfY = definition.postSpacingY / 2 + 7 * mm;
+        const psX = definition.postSpacing / 2;
+        const psY = definition.postSpacingY / 2;
+        const postR = 5 * mm;
+        // The lower plate sits at the height of the servo's and motor's upper bodies: keep it clear
+        // of both (the servo slid all the way in).
+        const servoDir = vector(cos(definition.servoAngle), sin(definition.servoAngle));
+        const motorDir = vector(cos(definition.motorAngle), sin(definition.motorAngle));
+        if (definition.servoDistance - travel - definition.servoWidth / 2 - 1 * mm < halfX * abs(servoDir[0]) + halfY * abs(servoDir[1]))
+            throw regenError("The lower plate would hit the servo: use a smaller post spacing or move the servo out.", ["postSpacing", "postSpacingY", "servoDistance"]);
+        if (driveC - definition.motorDiameter / 2 - 1 * mm < halfX * abs(motorDir[0]) + halfY * abs(motorDir[1]))
+            throw regenError("The lower plate would hit the motor: use a smaller post spacing.", ["postSpacing", "postSpacingY"]);
+        // Posts against the belt (both ratios the bracket allows, slid in and out), the servo pulley and the motor.
+        var postClear = 1000 * mm;
+        for (var corner in [[1, 1], [1, -1], [-1, 1], [-1, -1]])
+        {
+            // Post centre in the servo's frame: +X towards the servo.
+            const wx = corner[0] * psX;
+            const wy = corner[1] * psY;
+            const lx = wx * cos(definition.servoAngle) + wy * sin(definition.servoAngle);
+            const ly = -wx * sin(definition.servoAngle) + wy * cos(definition.servoAngle);
+            for (var spd in [servoPd, maxServoPd])
+            {
+                for (var cc in [c - travel, c + travel])
+                {
+                    postClear = min(postClear, beltPointClearance(lx, ly, pulleyPd / 2, spd / 2, cc) - postR - 1.1 * mm);
+                    postClear = min(postClear, sqrt((lx - cc) * (lx - cc) + ly * ly) - postR - ((spd - 0.508 * mm) / 2 + 1.8 * mm));
+                }
+            }
+            postClear = min(postClear, sqrt((wx - motorXY[0]) * (wx - motorXY[0]) + (wy - motorXY[1]) * (wy - motorXY[1])) -
+                    postR - definition.motorDiameter / 2);
+        }
+        if (postClear < 1 * mm)
+            throw regenError("A post would hit the steering belt, the servo pulley or the motor (" ~
+                toString(roundToPrecision(postClear / mm, 1)) ~ " mm): change the post spacing.", ["postSpacing", "postSpacingY"]);
         fCuboid(context, id + "lowerPlate", {
-                "corner1" : vector(-half, -half, lowerZ),
-                "corner2" : vector(half, half, lowerPlateTop)
+                "corner1" : vector(-halfX, -halfY, lowerZ),
+                "corner2" : vector(halfX, halfY, lowerPlateTop)
         });
         var lowerParts = [qCreatedBy(id + "lowerPlate", EntityType.BODY)];
         var postHoles = [];
         var topPostHoles = [];
-        const ps = definition.postSpacing / 2;
         for (var corner in [[1, 1], [1, -1], [-1, 1], [-1, -1]])
         {
             const tag = "post" ~ (corner[0] > 0 ? "P" : "N") ~ (corner[1] > 0 ? "P" : "N");
-            const px = corner[0] * ps;
-            const py = corner[1] * ps;
+            const px = corner[0] * psX;
+            const py = corner[1] * psY;
             fCylinder(context, id + tag, {
                     "bottomCenter" : vector(px, py, lowerPlateTop - 1 * mm),
                     "topCenter" : vector(px, py, topZ),
@@ -290,7 +334,8 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
         const tabHalf = definition.servoTabSpacing / 2;
         const plateHalfY = tabHalf + 6 * mm;
         const plateHalfX = max(sw / 2 + 5 * mm, definition.servoTabAcross / 2 + 4 * mm);
-        const wallIn = d + sw / 2 + 1 * mm;                             // back wall, clear of the servo body
+        // Back wall, clear of the servo body and of the biggest servo pulley the bracket allows.
+        const wallIn = d + max(sw / 2 + 1 * mm, maxServoFl + 1.5 * mm);
         const xOut = wallIn + 8 * mm;                                 // thick enough for the inserts
         const wallScrewX = (wallIn + xOut) / 2;
         const wallScrewYs = [yMid - plateHalfY + 5 * mm, yMid + plateHalfY - 5 * mm];
@@ -357,7 +402,7 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
         fCylinder(context, id + "servoPulleyRoom", {
                 "bottomCenter" : vector(d, 0 * mm, mountTop),
                 "topCenter" : vector(d, 0 * mm, padBottom),
-                "radius" : servoPd / 2 + flange + 1.5 * mm
+                "radius" : maxServoFl + 1.5 * mm
         });
         bracketCuts = append(bracketCuts, qCreatedBy(id + "servoPulleyRoom", EntityType.BODY));
         for (var j = 0; j < 2; j += 1)
@@ -402,8 +447,8 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
         // Sized to cover the module, the motor (plus its bolts), the servo bracket and the bridge feet.
         const gearOuterShaft = definition.driveModule * (definition.shaftGearTeeth / 2 + 1);
         const legY = gearOuterShaft + 4 * mm;
-        var xs = [-half, half];
-        var ys = [-half, half];
+        var xs = [-halfX, halfX];
+        var ys = [-halfY, halfY];
         for (var s in [-1, 1])
         {
             const far = s * (legY + 9 * mm);
@@ -730,8 +775,8 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
         var n = 0;
         for (var corner in [[1, 1], [1, -1], [-1, 1], [-1, -1]])
         {
-            const px = corner[0] * ps;
-            const py = corner[1] * ps;
+            const px = corner[0] * psX;
+            const py = corner[1] * psY;
             addMate(context, id + ("matePostInsert" ~ toString(n)), vector(px, py, topZ), ex, down, lowerPlate, "M3 insert (post top)");
             n += 1;
         }
@@ -800,6 +845,7 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
                 "  |  Steering belt: " ~ toString(roundToPrecision(beltLength / mm, 1)) ~ " mm (" ~
                 toString(roundToPrecision(beltLength / GT2_PITCH, 1)) ~ " teeth) with the bracket centred; any belt from " ~
                 toString(roundToPrecision(beltShortest / mm, 1)) ~ " to " ~ toString(roundToPrecision(beltLongest / mm, 1)) ~ " mm fits the slots" ~
+                "  |  Posts clear the belt, pulleys and motor by " ~ toString(roundToPrecision(postClear / mm, 1)) ~ " mm" ~
                 "  |  Pulleys " ~ toString(roundToPrecision(pulleyBottom / mm, 1)) ~ "-" ~ toString(roundToPrecision(pulleyTop / mm, 1)) ~ " mm" ~
                 "  |  Drive gears " ~ toString(roundToPrecision(gearZ0 / mm, 1)) ~ "-" ~ toString(roundToPrecision(gearZ1 / mm, 1)) ~ " mm" ~
                 "  |  Motor gear screws: M3 x " ~ toString(roundToPrecision((gearScrewGrip + 4 * mm) / mm, 1)) ~
@@ -991,4 +1037,37 @@ function gearHalfAngle(rho is ValueWithUnits, rb is ValueWithUnits, halfPitchAng
 function gearPolar(rho is ValueWithUnits, a is ValueWithUnits) returns Vector
 {
     return vector(rho * cos(a), rho * sin(a));
+}
+
+/** Length of an open belt around two pulleys (pitch diameters) at centre distance c. */
+function openBeltLength(pd1 is ValueWithUnits, pd2 is ValueWithUnits, c is ValueWithUnits) returns ValueWithUnits
+{
+    return 2 * c + PI * (pd1 + pd2) / 2 + (pd2 - pd1) * (pd2 - pd1) / (4 * c);
+}
+
+/**
+ * Distance from point (x, y) to the two straight runs of a belt between a pulley of pitch radius r1 at
+ * the origin and one of r2 at (c, 0).
+ */
+function beltPointClearance(x is ValueWithUnits, y is ValueWithUnits, r1 is ValueWithUnits, r2 is ValueWithUnits,
+    c is ValueWithUnits) returns ValueWithUnits
+{
+    const sb = (r2 - r1) / c;
+    const cb = sqrt(1 - sb * sb);
+    var best = 1000 * millimeter;
+    for (var side in [-1, 1])
+    {
+        const ax = -r1 * sb;
+        const ay = side * r1 * cb;
+        const bx = c - r2 * sb;
+        const by = side * r2 * cb;
+        const dx = bx - ax;
+        const dy = by - ay;
+        var t = ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy);
+        t = max(0, min(1, t));
+        const ex = x - (ax + t * dx);
+        const ey = y - (ay + t * dy);
+        best = min(best, sqrt(ex * ex + ey * ey));
+    }
+    return best;
 }

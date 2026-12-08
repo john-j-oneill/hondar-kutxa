@@ -35,7 +35,9 @@ settings (58 mm wheel):
 
 The drive motor (REV HD Hex with one 5:1 UltraPlanetary stage) hangs upside
 down under the top plate beside the module. The servo hangs output-up in a
-bracket on the other side. Overall drive ratio is 5.23 × 1 × 2 ≈ 10.46:1.
+bracket on the other side; the bracket slides ±3 mm in slots in the top
+plate to tension the steering belt. The lower plate's four posts are spaced
+44 × 60 mm so they stay clear of the belt for both servo pulley sizes. Overall drive ratio is 5.23 × 1 × 2 ≈ 10.46:1.
 
 ## Using the features in Onshape
 
@@ -101,7 +103,7 @@ Bought parts:
 | 1 | MG995 servo with its round disc horn and centre screw | |
 | 1 | AS5600 board + 6 × 2.5 mm diametric magnet | magnet is printed into the servo pulley |
 | 1 | 5 mm aluminium hex shaft, about 103 mm | from the pinion toe to above the bridge 608: see the housing info line |
-| 1 | GT2 closed belt, 6 mm wide, 160 mm (80T) or 166 mm (83T) | with 36T:36T pulleys at the default servo distance |
+| 1 | GT2 closed belt, 6 mm wide: 160 mm (80T) for 1:1 steering, 200 mm (100T) for 2:1 | the bracket's slots take 158–170 mm with 36T:36T and 197–209 mm with 36T:72T |
 | 16 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 posts, 2 bridge feet, 4 servo tabs, 2 bracket, 1 pulley clamp, 1 collar |
 | 2 | M3 × ~8 + DIN 9021 (large) washer | axle; the washer clamps the 608 inner ring |
 | 4 | M3 × ~16 | top plate to posts |
@@ -192,9 +194,12 @@ Printed parts (PETG unless noted):
 - **6003 retention**: the lower 6003 is held down only by its press fit (the
   robot's weight pushes it up against its lip); the upper one floats in a
   press fit. Watch for them walking out.
-- **Servo ratio**: 36T:36T (1:1) by default. The 72T servo pulley (2:1)
-  needs a longer belt (about 200 mm) and a different servo distance; the
-  slots only cover ±3 mm.
+- **Servo ratio**: 36T:36T (1:1) with a 160 mm belt by default. For 2:1,
+  set the servo pulley to 72T and fit a 200 mm belt: nothing else changes.
+  The servo bracket and the lower plate's posts are sized to clear a 72T
+  pulley and its belt ("leave room for servo pulleys up to" setting), which
+  makes the bracket bigger than 1:1 alone needs. Set that to 36 for a
+  smaller bracket if you settle on 1:1.
 - **Several AS5600s**: the AS5600's I2C address is fixed (0x36), so four
   modules can't share one I2C bus. Use the analog output into the hub's
   analog ports, or an I2C multiplexer.
