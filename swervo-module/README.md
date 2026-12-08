@@ -45,21 +45,34 @@ plate to tension the steering belt. The lower plate's four posts are spaced
    its first two lines (`FeatureScript …;` and `import(…)`) with the two lines
    Onshape put at the top of the new Feature Studio, so the versions match.
 2. In a Part Studio, add **Swervo fork**, then **Swervo housing**.
-3. Copy two numbers from the fork's feature info into the housing:
-   - "Lower 6003 sits at" → housing "Lower 6003 bottom height"
-   - "Steering sweep radius" → housing "Steering sweep radius"
-4. Keep the hex size the same in both features.
-5. Measure the parts marked "(measure)" and set them. They are guesses:
-   motor diameter, gearbox output disc (22 mm per REV) and its bolt circle
-   and hole angle, servo spline-top-to-tab height, the round horn (diameter,
-   disc thickness, bolt circle) and the AS5600 board's hole spacing.
+
+Almost every number is a constant in a map at the top of each file
+(`FORK_FIXED` and `HOUSING_FIXED`), each with a comment saying what it is.
+Change those in the file, so the change is tracked in git. The feature dialogs
+only hold what you are expected to change per Part Studio:
+
+| Feature | Setting | Why |
+|---|---|---|
+| Housing | Servo pulley teeth (36 or 72) | steering ratio: 1:1 with the 160 mm belt, 2:1 with the 200 mm belt |
+| Both | Hex bore clearance, bearing seat oversize | printer fits |
+| Fork | Bevel backlash, pinion profile shift | printer fits for the bevel teeth |
+| Housing | Drive gear backlash, GT2 groove oversize | printer fits for the drive gears and pulleys |
+| Fork | Show the hex drive shaft | display only |
+
+Constants to check:
+
+- Marked "(measure)" in `HOUSING_FIXED`: guesses still to be checked against
+  the parts. Motor diameter, gearbox output bolt circle and the hole angle,
+  servo spline-top-to-tab height, the round horn (diameter, disc thickness,
+  bolt circle) and its screws, and the AS5600 board's hole spacing.
+- `lowerBearingZ` and `sweepRadius` in `HOUSING_FIXED` come from the fork. If
+  you change the wheel, bevel or fork constants, copy "Lower 6003 sits at"
+  and "Steering sweep radius" from the fork's feature info into them.
+- `hexAcrossFlats` is in both files; keep them the same.
 
 Each feature's info line gives the derived numbers: clearances, the belt
 length and the range of belts the slots accept, screw lengths, the hex shaft
 length, and the pause height for the servo pulley's magnet.
-
-Changing a default in the file doesn't change a feature that is already in a
-Part Studio: edit those settings by hand.
 
 ### Assembly in Onshape
 

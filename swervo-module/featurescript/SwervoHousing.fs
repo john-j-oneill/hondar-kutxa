@@ -21,54 +21,15 @@ import(path : "onshape/std/common.fs", version : "2491.0");
  * distances from the axis come from the drive gears and the steering belt, and
  * the feature checks they clear the circle the wheels sweep.
  *
- * Sizes marked (measure) are guesses: check them against your parts.
+ * Sizes marked (measure) in HOUSING_FIXED below are guesses: check them against your
+ * parts and edit them there.
  */
 
-const LEN_SMALL = { (millimeter) : [0, 2, 50] } as LengthBoundSpec;
-const Z_BOUNDS = { (millimeter) : [10, 70.5, 400] } as LengthBoundSpec;
-const TOP_Z_BOUNDS = { (millimeter) : [10, 105, 400] } as LengthBoundSpec;
-const THICK_BOUNDS = { (millimeter) : [3, 12, 40] } as LengthBoundSpec;
 const SEAT_BOUNDS = { (millimeter) : [-0.5, 0.1, 1] } as LengthBoundSpec;
-const MODULE_BOUNDS = { (millimeter) : [0.5, 1.25, 5] } as LengthBoundSpec;
-const TEETH_BOUNDS = { (unitless) : [10, 42, 150] } as IntegerBoundSpec;
 const PULLEY_TEETH_BOUNDS = { (unitless) : [12, 36, 120] } as IntegerBoundSpec;
-const FACE_BOUNDS = { (millimeter) : [3, 8, 30] } as LengthBoundSpec;
-const BELT_BOUNDS = { (millimeter) : [3, 6, 30] } as LengthBoundSpec;
-const ANGLE_BOUNDS = { (degree) : [-360, 0, 360] } as AngleBoundSpec;
-const SERVO_ANGLE_BOUNDS = { (degree) : [-360, 180, 360] } as AngleBoundSpec;
-const DIST_BOUNDS = { (millimeter) : [20, 46, 200] } as LengthBoundSpec;
-const MOTOR_D_BOUNDS = { (millimeter) : [20, 37, 80] } as LengthBoundSpec;
-const BOSS_BOUNDS = { (millimeter) : [5, 22, 60] } as LengthBoundSpec;
-const BC_BOUNDS = { (millimeter) : [10, 32, 80] } as LengthBoundSpec;
-const OUT_BC_BOUNDS = { (millimeter) : [6, 16, 40] } as LengthBoundSpec;
-const OUT_COUNT_BOUNDS = { (unitless) : [2, 5, 12] } as IntegerBoundSpec;
-const OUT_RISE_BOUNDS = { (millimeter) : [-10, 6, 20] } as LengthBoundSpec;
-const HORN_D_BOUNDS = { (millimeter) : [8, 20, 40] } as LengthBoundSpec;
-const HORN_T_BOUNDS = { (millimeter) : [0.5, 2.5, 8] } as LengthBoundSpec;
-const HORN_BC_BOUNDS = { (millimeter) : [4, 14, 36] } as LengthBoundSpec;
-const HORN_SCREW_L_BOUNDS = { (millimeter) : [3, 8, 30] } as LengthBoundSpec;
-const HORN_SCREW_D_BOUNDS = { (millimeter) : [1, 2.4, 5] } as LengthBoundSpec;
-const HORN_HEAD_BOUNDS = { (millimeter) : [2, 4.5, 10] } as LengthBoundSpec;
-const HORN_SCREWS_BOUNDS = { (unitless) : [2, 4, 8] } as IntegerBoundSpec;
 const GT2_ADJ_BOUNDS = { (millimeter) : [-0.3, 0.05, 0.5] } as LengthBoundSpec;
-const HEX_BOUNDS = { (millimeter) : [3, 5, 10] } as LengthBoundSpec;
 const FIT_BOUNDS = { (millimeter) : [0, 0.15, 1] } as LengthBoundSpec;
-const HOLE_BOUNDS = { (millimeter) : [1, 3.4, 10] } as LengthBoundSpec;
-const INSERT_BOUNDS = { (millimeter) : [2, 4.0, 10] } as LengthBoundSpec;
-const SWEEP_BOUNDS = { (millimeter) : [10, 31.5, 150] } as LengthBoundSpec;
-const SERVO_L_BOUNDS = { (millimeter) : [10, 40.7, 100] } as LengthBoundSpec;
-const SERVO_W_BOUNDS = { (millimeter) : [5, 19.7, 60] } as LengthBoundSpec;
-const SERVO_OFFSET_BOUNDS = { (millimeter) : [0, 10.2, 60] } as LengthBoundSpec;
-const TAB_SPACING_BOUNDS = { (millimeter) : [10, 49.5, 120] } as LengthBoundSpec;
-const TAB_ACROSS_BOUNDS = { (millimeter) : [2, 10, 40] } as LengthBoundSpec;
-const TAB_DROP_BOUNDS = { (millimeter) : [2, 17, 60] } as LengthBoundSpec;
-const SENSOR_HOLES_BOUNDS = { (millimeter) : [5, 17, 50] } as LengthBoundSpec;
-const SENSOR_GAP_BOUNDS = { (millimeter) : [1, 4, 20] } as LengthBoundSpec;
 const BACKLASH_BOUNDS = { (millimeter) : [0, 0.1, 1] } as LengthBoundSpec;
-const SLIDE_BOUNDS = { (millimeter) : [0, 3, 20] } as LengthBoundSpec;
-const MAX_TEETH_BOUNDS = { (unitless) : [12, 72, 120] } as IntegerBoundSpec;
-const POST_BOUNDS = { (millimeter) : [20, 44, 100] } as LengthBoundSpec;
-const POST_Y_BOUNDS = { (millimeter) : [20, 60, 100] } as LengthBoundSpec;
 
 // Bearings.
 const B6003_OD = 35 * millimeter;
@@ -80,121 +41,84 @@ const B608_INNER_RACE = 12 * millimeter;
 const TUBE_D = 17 * millimeter;
 const GT2_PITCH = 2 * millimeter;
 
+/*
+ * Fixed numbers. Edit them here (so the change shows up in git), not in Onshape.
+ * Only the settings in the feature dialog are meant to be changed per Part Studio.
+ */
+const HOUSING_FIXED = {
+    // ---- Stack
+    "lowerBearingZ" : 70.5 * millimeter, // Lower 6003 bottom height (from Swervo fork's info)
+    "topPlateZ" : 105 * millimeter,     // Top plate underside height (clears the inverted motor)
+    "topPlateThickness" : 12 * millimeter, // Top plate thickness
+    "lip" : 2 * millimeter,             // Bearing lip thickness
+    "sweepRadius" : 31.5 * millimeter,  // Steering sweep radius (from Swervo fork's info)
+    "postSpacing" : 44 * millimeter,    // Lower plate post spacing in X (along the motor and servo)
+    "postSpacingY" : 60 * millimeter,   // Lower plate post spacing in Y
+    // ---- Drive (motor beside the module)
+    "driveModule" : 1.25 * millimeter,  // Drive gear module
+    "shaftGearTeeth" : 42,              // Gear teeth on the hex shaft
+    "motorGearTeeth" : 42,              // Gear teeth on the motor
+    "driveFace" : 8 * millimeter,       // Drive gear face width
+    "hexAcrossFlats" : 5 * millimeter,  // Hex shaft across flats
+    "motorAngle" : 0 * degree,          // Motor direction from the axis
+    "motorDiameter" : 37 * millimeter,  // Motor body diameter (measure)
+    "motorBoss" : 22 * millimeter,      // Gearbox turning output disc diameter (measure)
+    "motorBoltCircle" : 32 * millimeter, // Gearbox bolt circle (6 x M3)
+    "outputBolts" : 5,                  // Output: tapped M3 holes in the turning part
+    "outputBoltCircle" : 16 * millimeter, // Output: their bolt circle (measure)
+    "outputBoltAngle" : 0 * degree,     // Output: angle of the first hole
+    "outputRise" : 6 * millimeter,      // Output face height above the mounting face (measure; minus if sunk)
+    // ---- Steering (servo beside the module)
+    "modulePulleyTeeth" : 36,           // Module pulley teeth (GT2)
+    "maxServoPulleyTeeth" : 72,         // Servo bracket and posts leave room for servo pulleys up to (teeth)
+    "beltWidth" : 6 * millimeter,       // Belt width
+    "servoAngle" : 180 * degree,        // Servo direction from the axis
+    "servoDistance" : 46 * millimeter,  // Servo shaft distance from the axis (sets the belt length)
+    "servoSlide" : 3 * millimeter,      // Servo bracket slide each way (belt tension)
+    "servoLength" : 40.7 * millimeter,  // Servo body length
+    "servoWidth" : 19.7 * millimeter,   // Servo body width
+    "servoShaftOffset" : 10.2 * millimeter, // Servo shaft distance from the body's end
+    "servoTabSpacing" : 49.5 * millimeter, // Servo tab hole spacing (along the body)
+    "servoTabAcross" : 10 * millimeter, // Servo tab hole spacing (across the body)
+    "servoTabDrop" : 17 * millimeter,   // Spline top to underside of tabs (measure)
+    "hornDiameter" : 20 * millimeter,   // Round servo horn diameter (measure)
+    "hornThickness" : 2.5 * millimeter, // Horn disc thickness (measure)
+    "hornBoltCircle" : 14 * millimeter, // Horn holes used for screws: bolt circle (measure)
+    "hornScrews" : 4,                   // Horn screws (the small self-tappers from the servo kit)
+    "hornScrewLength" : 8 * millimeter, // Horn screw length under the head (measure)
+    "hornScrewHole" : 2.4 * millimeter, // Horn screw clearance hole (measure the thread)
+    "hornScrewHeadD" : 4.5 * millimeter, // Horn screw head diameter (measure)
+    "sensorHoleSpacing" : 17 * millimeter, // AS5600 board hole spacing (measure)
+    "sensorStandoff" : 4 * millimeter,  // Pulley top to sensor pad (board + chip + air gap)
+    // ---- Fasteners
+    "clearanceHole" : 3.4 * millimeter, // M3 clearance hole
+    "insertHole" : 4.0 * millimeter    // M3 heat-set insert hole
+};
+
 annotation { "Feature Type Name" : "Swervo housing",
-             "Feature Type Description" : "Plates, bearing seats, motor and servo mounts, hex bridge, pulley and drive gear placeholders" }
-export const swervoHousing = defineFeature(function(context is Context, id is Id, definition is map)
+             "Feature Type Description" : "Plates, bearing seats, motor and servo mounts, hex bridge, GT2 pulleys and drive gears for a Swervo module" }
+export const swervoHousing = defineFeature(function(context is Context, id is Id, params is map)
     precondition
     {
-        annotation { "Group Name" : "Stack", "Collapsed By Default" : false }
+        annotation { "Group Name" : "Steering ratio", "Collapsed By Default" : false }
         {
-            annotation { "Name" : "Lower 6003 bottom height (from Swervo fork's info)" }
-            isLength(definition.lowerBearingZ, Z_BOUNDS);
-            annotation { "Name" : "Top plate underside height (clears the inverted motor)" }
-            isLength(definition.topPlateZ, TOP_Z_BOUNDS);
-            annotation { "Name" : "Top plate thickness" }
-            isLength(definition.topPlateThickness, THICK_BOUNDS);
-            annotation { "Name" : "Bearing lip thickness" }
-            isLength(definition.lip, LEN_SMALL);
-            annotation { "Name" : "Bearing seat oversize (diameter)" }
-            isLength(definition.seatOversize, SEAT_BOUNDS);
-            annotation { "Name" : "Steering sweep radius (from Swervo fork's info)" }
-            isLength(definition.sweepRadius, SWEEP_BOUNDS);
-            annotation { "Name" : "Lower plate post spacing in X (along the motor and servo)" }
-            isLength(definition.postSpacing, POST_BOUNDS);
-            annotation { "Name" : "Lower plate post spacing in Y" }
-            isLength(definition.postSpacingY, POST_Y_BOUNDS);
-        }
-        annotation { "Group Name" : "Drive (motor beside the module)", "Collapsed By Default" : false }
-        {
-            annotation { "Name" : "Drive gear module" }
-            isLength(definition.driveModule, MODULE_BOUNDS);
-            annotation { "Name" : "Gear teeth on the hex shaft" }
-            isInteger(definition.shaftGearTeeth, TEETH_BOUNDS);
-            annotation { "Name" : "Gear teeth on the motor" }
-            isInteger(definition.motorGearTeeth, TEETH_BOUNDS);
-            annotation { "Name" : "Drive gear face width" }
-            isLength(definition.driveFace, FACE_BOUNDS);
-            annotation { "Name" : "Hex shaft across flats" }
-            isLength(definition.hexAcrossFlats, HEX_BOUNDS);
-            annotation { "Name" : "Hex bore clearance" }
-            isLength(definition.hexClearance, FIT_BOUNDS);
-            annotation { "Name" : "Drive gear backlash (tooth thinning for printing)" }
-            isLength(definition.backlash, BACKLASH_BOUNDS);
-            annotation { "Name" : "Motor direction from the axis" }
-            isAngle(definition.motorAngle, ANGLE_BOUNDS);
-            annotation { "Name" : "Motor body diameter (measure)" }
-            isLength(definition.motorDiameter, MOTOR_D_BOUNDS);
-            annotation { "Name" : "Gearbox turning output disc diameter (measure)" }
-            isLength(definition.motorBoss, BOSS_BOUNDS);
-            annotation { "Name" : "Gearbox bolt circle (6 x M3)" }
-            isLength(definition.motorBoltCircle, BC_BOUNDS);
-            annotation { "Name" : "Output: tapped M3 holes in the turning part" }
-            isInteger(definition.outputBolts, OUT_COUNT_BOUNDS);
-            annotation { "Name" : "Output: their bolt circle (measure)" }
-            isLength(definition.outputBoltCircle, OUT_BC_BOUNDS);
-            annotation { "Name" : "Output: angle of the first hole" }
-            isAngle(definition.outputBoltAngle, ANGLE_BOUNDS);
-            annotation { "Name" : "Output face height above the mounting face (measure; minus if sunk)" }
-            isLength(definition.outputRise, OUT_RISE_BOUNDS);
-        }
-        annotation { "Group Name" : "Steering (servo beside the module)", "Collapsed By Default" : false }
-        {
-            annotation { "Name" : "Module pulley teeth (GT2)" }
-            isInteger(definition.modulePulleyTeeth, PULLEY_TEETH_BOUNDS);
             annotation { "Name" : "Servo pulley teeth (GT2)" }
-            isInteger(definition.servoPulleyTeeth, PULLEY_TEETH_BOUNDS);
-            annotation { "Name" : "Servo bracket and posts leave room for servo pulleys up to (teeth)" }
-            isInteger(definition.maxServoPulleyTeeth, MAX_TEETH_BOUNDS);
-            annotation { "Name" : "Belt width" }
-            isLength(definition.beltWidth, BELT_BOUNDS);
-            annotation { "Name" : "GT2 groove oversize (printing tweak)" }
-            isLength(definition.gt2Adjust, GT2_ADJ_BOUNDS);
-            annotation { "Name" : "Servo direction from the axis" }
-            isAngle(definition.servoAngle, SERVO_ANGLE_BOUNDS);
-            annotation { "Name" : "Servo shaft distance from the axis (sets the belt length)" }
-            isLength(definition.servoDistance, DIST_BOUNDS);
-            annotation { "Name" : "Servo bracket slide each way (belt tension)" }
-            isLength(definition.servoSlide, SLIDE_BOUNDS);
-            annotation { "Name" : "Servo body length" }
-            isLength(definition.servoLength, SERVO_L_BOUNDS);
-            annotation { "Name" : "Servo body width" }
-            isLength(definition.servoWidth, SERVO_W_BOUNDS);
-            annotation { "Name" : "Servo shaft distance from the body's end" }
-            isLength(definition.servoShaftOffset, SERVO_OFFSET_BOUNDS);
-            annotation { "Name" : "Servo tab hole spacing (along the body)" }
-            isLength(definition.servoTabSpacing, TAB_SPACING_BOUNDS);
-            annotation { "Name" : "Servo tab hole spacing (across the body)" }
-            isLength(definition.servoTabAcross, TAB_ACROSS_BOUNDS);
-            annotation { "Name" : "Spline top to underside of tabs (measure)" }
-            isLength(definition.servoTabDrop, TAB_DROP_BOUNDS);
-            annotation { "Name" : "Round servo horn diameter (measure)" }
-            isLength(definition.hornDiameter, HORN_D_BOUNDS);
-            annotation { "Name" : "Horn disc thickness (measure)" }
-            isLength(definition.hornThickness, HORN_T_BOUNDS);
-            annotation { "Name" : "Horn holes used for screws: bolt circle (measure)" }
-            isLength(definition.hornBoltCircle, HORN_BC_BOUNDS);
-            annotation { "Name" : "Horn screws (the small self-tappers from the servo kit)" }
-            isInteger(definition.hornScrews, HORN_SCREWS_BOUNDS);
-            annotation { "Name" : "Horn screw length under the head (measure)" }
-            isLength(definition.hornScrewLength, HORN_SCREW_L_BOUNDS);
-            annotation { "Name" : "Horn screw clearance hole (measure the thread)" }
-            isLength(definition.hornScrewHole, HORN_SCREW_D_BOUNDS);
-            annotation { "Name" : "Horn screw head diameter (measure)" }
-            isLength(definition.hornScrewHeadD, HORN_HEAD_BOUNDS);
-            annotation { "Name" : "AS5600 board hole spacing (measure)" }
-            isLength(definition.sensorHoleSpacing, SENSOR_HOLES_BOUNDS);
-            annotation { "Name" : "Pulley top to sensor pad (board + chip + air gap)" }
-            isLength(definition.sensorStandoff, SENSOR_GAP_BOUNDS);
+            isInteger(params.servoPulleyTeeth, PULLEY_TEETH_BOUNDS);
         }
-        annotation { "Group Name" : "Fasteners", "Collapsed By Default" : true }
+        annotation { "Group Name" : "Printer fits", "Collapsed By Default" : false }
         {
-            annotation { "Name" : "M3 clearance hole" }
-            isLength(definition.clearanceHole, HOLE_BOUNDS);
-            annotation { "Name" : "M3 heat-set insert hole" }
-            isLength(definition.insertHole, INSERT_BOUNDS);
+            annotation { "Name" : "Hex bore clearance" }
+            isLength(params.hexClearance, FIT_BOUNDS);
+            annotation { "Name" : "Bearing seat oversize (diameter)" }
+            isLength(params.seatOversize, SEAT_BOUNDS);
+            annotation { "Name" : "Drive gear backlash (tooth thinning for printing)" }
+            isLength(params.backlash, BACKLASH_BOUNDS);
+            annotation { "Name" : "GT2 groove oversize (printing tweak)" }
+            isLength(params.gt2Adjust, GT2_ADJ_BOUNDS);
         }
     }
     {
+        const definition = mergeMaps(HOUSING_FIXED, params);
         const mm = millimeter;
         const lowerZ = definition.lowerBearingZ;
         const lip = definition.lip;

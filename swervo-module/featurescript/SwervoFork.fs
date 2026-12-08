@@ -47,35 +47,10 @@ import(path : "onshape/std/common.fs", version : "2491.0");
  *                                                         keyed to both sides and the gear
  */
 
-const WHEEL_BOUNDS = { (millimeter) : [30, 58, 200] } as LengthBoundSpec;
-const WIDTH_BOUNDS = { (millimeter) : [3, 8, 50] } as LengthBoundSpec;
-const SPACER_WALL_BOUNDS = { (millimeter) : [0.3, 0.85, 3] } as LengthBoundSpec;
-const SPACER_CLEAR_BOUNDS = { (millimeter) : [0.1, 0.4, 3] } as LengthBoundSpec;
-const TREAD_GAP_BOUNDS = { (millimeter) : [3, 8.6, 50] } as LengthBoundSpec;
-const TREAD_BOUNDS = { (millimeter) : [1, 4, 20] } as LengthBoundSpec;
-const RIM_BOUNDS = { (millimeter) : [1, 3, 20] } as LengthBoundSpec;
-const MODULE_BOUNDS = { (millimeter) : [0.5, 1.25, 5] } as LengthBoundSpec;
-const PINION_BOUNDS = { (unitless) : [8, 12, 60] } as IntegerBoundSpec;
-const GEAR_BOUNDS = { (unitless) : [8, 24, 120] } as IntegerBoundSpec;
-const FACE_BOUNDS = { (millimeter) : [1, 6, 30] } as LengthBoundSpec;
 const SHIFT_BOUNDS = { (unitless) : [-0.6, 0.25, 0.6] } as RealBoundSpec;
 const BEVEL_BACKLASH_BOUNDS = { (millimeter) : [0, 0.1, 1] } as LengthBoundSpec;
-const BACK_BOUNDS = { (millimeter) : [0.5, 2, 20] } as LengthBoundSpec;
-const HEX_BOUNDS = { (millimeter) : [3, 5, 20] } as LengthBoundSpec;
 const FIT_BOUNDS = { (millimeter) : [0, 0.15, 2] } as LengthBoundSpec;
 const SEAT_BOUNDS = { (millimeter) : [-0.5, 0.1, 1] } as LengthBoundSpec;
-const SLEEVE_BOUNDS = { (millimeter) : [5, 8, 20] } as LengthBoundSpec;
-const JOURNAL_BOUNDS = { (millimeter) : [4, 8, 20] } as LengthBoundSpec;
-const AXLE_TUBE_BOUNDS = { (millimeter) : [3, 7, 30] } as LengthBoundSpec;
-const COLLAR_BOUNDS = { (millimeter) : [3, 5.5, 20] } as LengthBoundSpec;
-const INSERT_HOLE_BOUNDS = { (millimeter) : [2, 4.0, 10] } as LengthBoundSpec;
-const INSERT_DEPTH_BOUNDS = { (millimeter) : [2, 6.0, 20] } as LengthBoundSpec;
-const GAP_BOUNDS = { (millimeter) : [0.2, 1.5, 10] } as LengthBoundSpec;
-const WALL_BOUNDS = { (millimeter) : [1, 2.5, 10] } as LengthBoundSpec;
-const PLATE_BOUNDS = { (millimeter) : [3, 10, 40] } as LengthBoundSpec;
-const TUBE_BOUNDS = { (millimeter) : [8, 17, 60] } as LengthBoundSpec;
-const TUBE_TOP_BOUNDS = { (millimeter) : [50, 117, 400] } as LengthBoundSpec;
-const HUB_EXTRA_BOUNDS = { (millimeter) : [1, 3, 20] } as LengthBoundSpec;
 
 // 608: 8 x 22 x 7 mm.
 const B608_OD = 22 * millimeter;
@@ -86,85 +61,63 @@ const B608_INNER_RACE = 12 * millimeter;   // clearance hole for the rotating in
 const B6003_INNER_RING_OD = 21 * millimeter;
 const SHOULDER_HEIGHT = 1.0 * millimeter;
 
+/*
+ * Fixed numbers. Edit them here (so the change shows up in git), not in Onshape.
+ * Only the settings in the feature dialog are meant to be changed per Part Studio.
+ */
+const FORK_FIXED = {
+    // ---- Wheel
+    "wheelDiameter" : 58 * millimeter,  // Wheel diameter
+    "treadWidth" : 8 * millimeter,      // Width of each tread
+    "treadGap" : 8.6 * millimeter,      // Gap between the treads (the hex shaft passes through)
+    "treadThickness" : 4 * millimeter,  // TPU tread thickness
+    "rimThickness" : 3 * millimeter,    // Rim thickness
+    "hubExtra" : 3 * millimeter,        // Wheel side thickness (beyond the gears)
+    "axleTubeRadius" : 7 * millimeter,  // Axle tube radius (between the wheels, under the pinion)
+    "journalDiameter" : 8 * millimeter, // Journal diameter (into the 608s)
+    "collarRadius" : 5.5 * millimeter,  // Collar radius (presses on the 608 inner ring)
+    "insertHole" : 4.0 * millimeter,    // Heat-set insert hole diameter (journal ends)
+    "insertDepth" : 6.0 * millimeter,   // Heat-set insert hole depth
+    // ---- Bevel gears
+    "bevelModule" : 1.25 * millimeter,  // Module
+    "pinionTeeth" : 12,                 // Pinion teeth (on the hex shaft)
+    "gearTeeth" : 24,                   // Gear teeth (on the axle)
+    "faceWidth" : 6 * millimeter,       // Face width
+    "gearBack" : 2 * millimeter,        // Back thickness behind the teeth
+    // ---- Shafts and fits
+    "hexAcrossFlats" : 5 * millimeter,  // Hex shaft across flats
+    "spacerWall" : 0.85 * millimeter,   // Pinion spacer wall at the hex corners (2 lines of your nozzle)
+    "spacerClearance" : 0.4 * millimeter, // Pinion spacer clearance to the treads
+    "sleeveDiameter" : 8 * millimeter,  // Drive shaft sleeve outside diameter (608 bore)
+    // ---- Fork
+    "gap" : 1.5 * millimeter,           // Running clearance
+    "wall" : 2.5 * millimeter,          // Wall around bearings
+    "forkPlate" : 10 * millimeter,      // Top plate thickness
+    "tubeDiameter" : 17 * millimeter,   // Swivel tube diameter (6003 bore)
+    "tubeTop" : 117 * millimeter       // Swivel tube top height (above the floor)
+};
+
 annotation { "Feature Type Name" : "Swervo fork",
-             "Feature Type Description" : "Fork, split wheel, bevel placeholders and sleeves for a Swervo module" }
-export const swervoFork = defineFeature(function(context is Context, id is Id, definition is map)
+             "Feature Type Description" : "Fork, split wheel with its bevel gear, bevel pinion and spacer for a Swervo module" }
+export const swervoFork = defineFeature(function(context is Context, id is Id, params is map)
     precondition
     {
-        annotation { "Group Name" : "Wheel", "Collapsed By Default" : false }
+        annotation { "Group Name" : "Printer fits", "Collapsed By Default" : false }
         {
-            annotation { "Name" : "Wheel diameter" }
-            isLength(definition.wheelDiameter, WHEEL_BOUNDS);
-            annotation { "Name" : "Width of each tread" }
-            isLength(definition.treadWidth, WIDTH_BOUNDS);
-            annotation { "Name" : "Gap between the treads (the hex shaft passes through)" }
-            isLength(definition.treadGap, TREAD_GAP_BOUNDS);
-            annotation { "Name" : "TPU tread thickness" }
-            isLength(definition.treadThickness, TREAD_BOUNDS);
-            annotation { "Name" : "Rim thickness" }
-            isLength(definition.rimThickness, RIM_BOUNDS);
-            annotation { "Name" : "Wheel side thickness (beyond the gears)" }
-            isLength(definition.hubExtra, HUB_EXTRA_BOUNDS);
-            annotation { "Name" : "Axle tube radius (between the wheels, under the pinion)" }
-            isLength(definition.axleTubeRadius, AXLE_TUBE_BOUNDS);
-            annotation { "Name" : "Journal diameter (into the 608s)" }
-            isLength(definition.journalDiameter, JOURNAL_BOUNDS);
-            annotation { "Name" : "Collar radius (presses on the 608 inner ring)" }
-            isLength(definition.collarRadius, COLLAR_BOUNDS);
-            annotation { "Name" : "Heat-set insert hole diameter (journal ends)" }
-            isLength(definition.insertHole, INSERT_HOLE_BOUNDS);
-            annotation { "Name" : "Heat-set insert hole depth" }
-            isLength(definition.insertDepth, INSERT_DEPTH_BOUNDS);
-        }
-        annotation { "Group Name" : "Bevel gears", "Collapsed By Default" : false }
-        {
-            annotation { "Name" : "Module" }
-            isLength(definition.bevelModule, MODULE_BOUNDS);
-            annotation { "Name" : "Pinion teeth (on the hex shaft)" }
-            isInteger(definition.pinionTeeth, PINION_BOUNDS);
-            annotation { "Name" : "Gear teeth (on the axle)" }
-            isInteger(definition.gearTeeth, GEAR_BOUNDS);
-            annotation { "Name" : "Face width" }
-            isLength(definition.faceWidth, FACE_BOUNDS);
-            annotation { "Name" : "Back thickness behind the teeth" }
-            isLength(definition.gearBack, BACK_BOUNDS);
-            annotation { "Name" : "Pinion profile shift (gear gets the opposite; avoids undercut on a small pinion)" }
-            isReal(definition.profileShift, SHIFT_BOUNDS);
-            annotation { "Name" : "Bevel backlash (tooth thinning for printing)" }
-            isLength(definition.bevelBacklash, BEVEL_BACKLASH_BOUNDS);
-        }
-        annotation { "Group Name" : "Shafts and fits", "Collapsed By Default" : false }
-        {
-            annotation { "Name" : "Hex shaft across flats" }
-            isLength(definition.hexAcrossFlats, HEX_BOUNDS);
             annotation { "Name" : "Hex bore clearance" }
-            isLength(definition.hexClearance, FIT_BOUNDS);
-            annotation { "Name" : "Pinion spacer wall at the hex corners (2 lines of your nozzle)" }
-            isLength(definition.spacerWall, SPACER_WALL_BOUNDS);
-            annotation { "Name" : "Pinion spacer clearance to the treads" }
-            isLength(definition.spacerClearance, SPACER_CLEAR_BOUNDS);
+            isLength(params.hexClearance, FIT_BOUNDS);
             annotation { "Name" : "Bearing seat oversize (diameter)" }
-            isLength(definition.seatOversize, SEAT_BOUNDS);
-            annotation { "Name" : "Drive shaft sleeve outside diameter (608 bore)" }
-            isLength(definition.sleeveDiameter, SLEEVE_BOUNDS);
-        }
-        annotation { "Group Name" : "Fork", "Collapsed By Default" : false }
-        {
-            annotation { "Name" : "Running clearance" }
-            isLength(definition.gap, GAP_BOUNDS);
-            annotation { "Name" : "Wall around bearings" }
-            isLength(definition.wall, WALL_BOUNDS);
-            annotation { "Name" : "Top plate thickness" }
-            isLength(definition.forkPlate, PLATE_BOUNDS);
-            annotation { "Name" : "Swivel tube diameter (6003 bore)" }
-            isLength(definition.tubeDiameter, TUBE_BOUNDS);
-            annotation { "Name" : "Swivel tube top height (above the floor)" }
-            isLength(definition.tubeTop, TUBE_TOP_BOUNDS);
+            isLength(params.seatOversize, SEAT_BOUNDS);
+            annotation { "Name" : "Bevel backlash (tooth thinning for printing)" }
+            isLength(params.bevelBacklash, BEVEL_BACKLASH_BOUNDS);
+            annotation { "Name" : "Pinion profile shift (gear gets the opposite; avoids undercut on a small pinion)" }
+            isReal(params.profileShift, SHIFT_BOUNDS);
         }
         annotation { "Name" : "Show the hex drive shaft", "Default" : true }
-        definition.showShafts is boolean;
+        params.showShafts is boolean;
     }
     {
+        const definition = mergeMaps(FORK_FIXED, params);
         const mm = millimeter;
         const R = definition.wheelDiameter / 2;
         const axleZ = R;
