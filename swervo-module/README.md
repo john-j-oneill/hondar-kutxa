@@ -114,7 +114,7 @@ Bought parts:
 | 5 | M3 socket head | motor gear into the gearbox output (length on the info line, about M3 × 20) |
 | 1 | M3 × ~14 | module pulley clamp |
 | 1 | M3 × ~10 | shaft collar clamp |
-| 4 | M2 self-tapping, about 10 mm | servo pulley into the horn (length on the info line; the kit's screws are likely too short) |
+| 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) |
 | 2 | M2 self-tapping | AS5600 board to its pad |
 
 Printed parts (PETG unless noted):
@@ -158,7 +158,7 @@ Printed parts (PETG unless noted):
    the top), then the motor gear onto the output (5 × M3).
 8. **Upper 6003**: press it into the top plate from below.
 9. **Servo**: fit the round horn and its centre screw, then the servo pulley
-   over the horn (4 × M2 from the top). Screw the servo into the bracket by its
+   over the horn (the kit's 4 self-tappers, down the sunk holes). Screw the servo into the bracket by its
    tabs and the AS5600 onto the pad. Hang the bracket under the top plate with
    2 × M3 through the slots, finger tight.
 10. **Top plate**: lower it onto the posts with the tube going into the upper

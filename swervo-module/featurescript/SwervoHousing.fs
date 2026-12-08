@@ -46,6 +46,9 @@ const OUT_RISE_BOUNDS = { (millimeter) : [-10, 6, 20] } as LengthBoundSpec;
 const HORN_D_BOUNDS = { (millimeter) : [8, 20, 40] } as LengthBoundSpec;
 const HORN_T_BOUNDS = { (millimeter) : [0.5, 2.5, 8] } as LengthBoundSpec;
 const HORN_BC_BOUNDS = { (millimeter) : [4, 14, 36] } as LengthBoundSpec;
+const HORN_SCREW_L_BOUNDS = { (millimeter) : [3, 8, 30] } as LengthBoundSpec;
+const HORN_SCREW_D_BOUNDS = { (millimeter) : [1, 2.4, 5] } as LengthBoundSpec;
+const HORN_HEAD_BOUNDS = { (millimeter) : [2, 4.5, 10] } as LengthBoundSpec;
 const HORN_SCREWS_BOUNDS = { (unitless) : [2, 4, 8] } as IntegerBoundSpec;
 const GT2_ADJ_BOUNDS = { (millimeter) : [-0.3, 0.05, 0.5] } as LengthBoundSpec;
 const HEX_BOUNDS = { (millimeter) : [3, 5, 10] } as LengthBoundSpec;
@@ -170,8 +173,14 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
             isLength(definition.hornThickness, HORN_T_BOUNDS);
             annotation { "Name" : "Horn holes used for screws: bolt circle (measure)" }
             isLength(definition.hornBoltCircle, HORN_BC_BOUNDS);
-            annotation { "Name" : "Horn screws (M2)" }
+            annotation { "Name" : "Horn screws (the small self-tappers from the servo kit)" }
             isInteger(definition.hornScrews, HORN_SCREWS_BOUNDS);
+            annotation { "Name" : "Horn screw length under the head (measure)" }
+            isLength(definition.hornScrewLength, HORN_SCREW_L_BOUNDS);
+            annotation { "Name" : "Horn screw clearance hole (measure the thread)" }
+            isLength(definition.hornScrewHole, HORN_SCREW_D_BOUNDS);
+            annotation { "Name" : "Horn screw head diameter (measure)" }
+            isLength(definition.hornScrewHeadD, HORN_HEAD_BOUNDS);
             annotation { "Name" : "AS5600 board hole spacing (measure)" }
             isLength(definition.sensorHoleSpacing, SENSOR_HOLES_BOUNDS);
             annotation { "Name" : "Pulley top to sensor pad (board + chip + air gap)" }
@@ -605,7 +614,7 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
                 "operationType" : BooleanOperationType.SUBTRACTION });
 
         // Servo pulley: pocket underneath for the round horn (screw the horn onto the spline first),
-        // room for the horn's centre screw head, M2 screws down into the horn, and a sealed pocket
+        // room for the horn's centre screw head, the kit's self-tappers down into the horn, and a sealed pocket
         // just under the top for the 6 x 2.5 magnet: pause the print and drop it in.
         const servoPulleyPlane = plane(vector(servoXY[0], servoXY[1], 0 * mm), vector(sin(sa), -cos(sa), 0), vector(cos(sa), sin(sa), 0));
         const servoAxis = line(vector(servoXY[0], servoXY[1], 0 * mm), vector(0, 0, 1));
@@ -637,7 +646,16 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
         servoCuts = append(servoCuts, qCreatedBy(id + "magnetPocket", EntityType.BODY));
         // Printed top face up, the pulley's lowest point is the bottom of the horn pocket.
         const magnetPauseZ = magnetPocketTop - splineTop;
-        const hornScrewHead = 2 * mm;
+        // The kit's screws are short: sink their heads so each one passes through just enough
+        // pulley to reach through the horn (tip flush with the horn's underside).
+        const hornScrewSeat = hornTop + definition.hornScrewLength - definition.hornThickness;
+        if (hornScrewSeat - hornTop < 1.5 * mm)
+            throw regenError("The horn screws are too short to hold the pulley (they need at least 1.5 mm of pulley under the head).",
+                ["hornScrewLength", "hornThickness"]);
+        if (hornScrewSeat > pulleyTop)
+            throw regenError("The horn screws are longer than the pulley: their tips would poke out under the horn into the servo.",
+                ["hornScrewLength"]);
+        const hornScrewHead = pulleyTop - hornScrewSeat;           // depth of the counterbore
         for (var i = 0; i < definition.hornScrews; i += 1)
         {
             const a = sa + 45 * degree + i * 360 / definition.hornScrews * degree;
@@ -645,18 +663,17 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
             const hy = servoXY[1] + definition.hornBoltCircle / 2 * sin(a);
             fCylinder(context, id + ("hornScrew" ~ toString(i)), {
                     "bottomCenter" : vector(hx, hy, hornTop - 0.5 * mm), "topCenter" : vector(hx, hy, pulleyTop + 1 * mm),
-                    "radius" : 1.15 * mm
+                    "radius" : definition.hornScrewHole / 2
             });
             fCylinder(context, id + ("hornHead" ~ toString(i)), {
-                    "bottomCenter" : vector(hx, hy, pulleyTop - hornScrewHead), "topCenter" : vector(hx, hy, pulleyTop + 1 * mm),
-                    "radius" : 2.1 * mm
+                    "bottomCenter" : vector(hx, hy, hornScrewSeat), "topCenter" : vector(hx, hy, pulleyTop + 1 * mm),
+                    "radius" : definition.hornScrewHeadD / 2 + 0.3 * mm
             });
             servoCuts = concatenateArrays([servoCuts, [qCreatedBy(id + ("hornScrew" ~ toString(i)), EntityType.BODY),
                     qCreatedBy(id + ("hornHead" ~ toString(i)), EntityType.BODY)]]);
         }
         opBoolean(context, id + "servoPulleyCuts", { "tools" : qUnion(servoCuts), "targets" : servoPulley,
                 "operationType" : BooleanOperationType.SUBTRACTION });
-        const hornScrewLength = pulleyTop - hornScrewHead - hornTop + definition.hornThickness;
 
         // Drive shaft parts: clamp collar, drive gear (resting on the collar, ring on top), bridge sleeve.
         const hexTool = definition.hexAcrossFlats + 2 * definition.hexClearance;
@@ -823,7 +840,7 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
             const a = sa + 45 * degree + i * 360 / definition.hornScrews * degree;
             addMate(context, id + ("mateHornScrew" ~ toString(i)), vector(servoXY[0] + definition.hornBoltCircle / 2 * cos(a),
                     servoXY[1] + definition.hornBoltCircle / 2 * sin(a), pulleyTop - hornScrewHead), ex, down, servoPulley,
-                    "M2 screw (servo pulley into the horn)");
+                    "Horn screw (servo pulley into the horn)");
         }
         clampMates(context, id + "moduleClampMates", vector(0 * mm, 0 * mm), 0 * degree, pulleyTop, pulleyTop + clampH,
                 moduleScrewX, clampR, modulePulley, "pulley clamp");
@@ -852,7 +869,7 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
                 " (4 mm into the output; use the next size down)" ~
                 "  |  Screws: pulley clamp M3 x " ~ toString(roundToPrecision(moduleClampScrew / mm, 0)) ~
                 ", collar clamp M3 x " ~ toString(roundToPrecision(collarClampScrew / mm, 0)) ~
-                ", horn M2 x " ~ toString(roundToPrecision(hornScrewLength / mm, 0)) ~ " (or the next size down)" ~
+                " (or the next size down); horn screws sunk " ~ toString(roundToPrecision(hornScrewHead / mm, 1)) ~ " mm into the pulley" ~
                 "  |  Hex shaft must reach " ~ toString(roundToPrecision((bridgeZ0 + B608_W + 1 * mm) / mm, 1)) ~ " mm" ~
                 "  |  Servo pulley (printed top up): pause at Z " ~ toString(roundToPrecision(magnetPauseZ / mm, 2)) ~
                 " mm, before the first layer over the magnet pocket, and drop the magnet in" ~
