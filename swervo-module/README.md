@@ -64,13 +64,13 @@ holds what you are expected to change per Part Studio:
 | Drive gear backlash, GT2 groove oversize | printer fits for the drive gears and pulleys |
 | Show the hex drive shaft | display only |
 
-The constants marked "(measure)" in `HOUSING_FIXED` are guesses still to be
-checked against the parts: motor diameter, gearbox output bolt circle and the
-hole angle and the AS5600 board's hole spacing.
-The servo and its horn are measured (marked "(measured)"): horn 20.7 mm
-across and 2.4 mm thick, its hole ring 14.5 mm centre to centre, horn top
-19.1 mm above the underside of the tabs, horn screws 11.5 mm long, 2.03 mm thread, 5 mm
-heads.
+Measured parts are marked "(measured)" in `HOUSING_FIXED`: the servo and its
+horn (horn 20.7 mm across and 2.4 mm thick, hole ring 14.5 mm centre to
+centre, horn top 19.1 mm above the underside of the tabs; horn screws 11.5 mm
+long, 2.03 mm thread, 5 mm heads), the gearbox (32.25 mm from the top of the
+output, so 26.25 mm from its mounting face; output holes on a 16 mm circle)
+and the AS5600 board (holes on a 16 mm square). The motor diameter is still
+from the spec sheet.
 
 The feature's info line gives the derived numbers: clearances, the belt
 length and the range of belts the slots accept, screw lengths, the hex shaft
@@ -134,7 +134,7 @@ Bought parts:
 | 1 | AS5600 board + 6 × 2.5 mm diametric magnet | magnet is printed into the servo pulley |
 | 1 | 5 mm aluminium hex shaft, about 110 mm | from the pinion toe to above the bridge 608: see the housing info line |
 | 1 | GT2 closed belt, 6 mm wide: 160 mm (80T) for 1:1 steering, 200 mm (100T) for 2:1 | the bracket's slots take 158–170 mm with 36T:36T and 197–209 mm with 36T:72T |
-| 19 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 2 bridge feet, 4 servo tabs, 2 bracket, 1 collar |
+| 23 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 2 bridge feet, 4 servo tabs, 2 bracket, 4 AS5600 bosses, 1 collar |
 | 2 | DIN 9021 (large) M3 washer | axle ends; each clamps a 608's inner ring |
 | 1 | M3 × ~8 | −Y axle end, into the −Y half's outer insert |
 | 1 | M3 × 20 (length on the info line) | through the +Y half into the insert in the end of the −Y half's axle tube: clamps the two halves together |
@@ -147,7 +147,7 @@ Bought parts:
 | 5 | M3 socket head | motor gear into the gearbox output (length on the info line, about M3 × 20) |
 | 1 | M3 × ~10 | shaft collar clamp |
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) |
-| 2 | M2 self-tapping | AS5600 board to its pad |
+| 4 | M3 × 6 | AS5600 board up into the bosses under its pad |
 
 Printed parts (PETG unless noted):
 

@@ -182,8 +182,11 @@ const HOUSING_FIXED = {
     "hornScrewHeadD" : 5 * millimeter,  // Horn screw head diameter (measured)
     "hornScrewPoke" : 1 * millimeter,   // How far the horn screws come out under the horn, so their taper is past it
     "hornUnderGap" : 6.4 * millimeter,  // Gap between the underside of the horn and the servo's case (measured)
-    "sensorHoleSpacing" : 17 * millimeter, // AS5600 board hole spacing (measure)
-    "sensorStandoff" : 4 * millimeter,  // Pulley top to sensor pad (board + chip + air gap)
+    "sensorHoleSpacing" : 16 * millimeter, // AS5600 board: 4 holes (3.6 mm) on a 16 mm square, board 23 x 23.5 mm (measured)
+    "sensorBoard" : 1.6 * millimeter,   // AS5600 board thickness
+    "sensorChip" : 1.5 * millimeter,    // AS5600 chip height above the board (SOIC-8)
+    "magnetGap" : 1.5 * millimeter,     // Chip face to the top of the magnet (the AS5600 wants about 0.5 to 3 mm)
+    "sensorBoss" : 3 * millimeter,      // Bosses the board is screwed to, so its pins and solder clear the pad
     // ---- Fasteners
     "clearanceHole" : 3.4 * millimeter, // M3 clearance hole
     "insertHole" : 4.0 * millimeter    // M3 heat-set insert hole
@@ -973,18 +976,39 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "corner2" : vector(xOut, yMid + plateHalfY, topZ)
         });
         // AS5600 pad above the servo pulley, also up against the top plate.
-        const padBottom = pulleyTop + definition.sensorStandoff;
+        // The AS5600 board hangs chip-down over the magnet on four bosses, screwed into heat-set inserts.
+        const magnetTopZ = pulleyTop - 0.6 * mm;                     // under the servo pulley's 0.6 mm skin
+        const boardBack = magnetTopZ + definition.magnetGap + definition.sensorChip + definition.sensorBoard;
+        const padBottom = boardBack + definition.sensorBoss;
+        const sensorHalf = definition.sensorHoleSpacing / 2;
+        const sensorBossR = definition.insertHole / 2 + 2.5 * mm;
+        if (padBottom + 3 * mm > topZ)
+            throw regenError("No room for the AS5600's pad under the top plate.", ["steeringRatio"]);
         fCuboid(context, id + "sensorPad", {
-                "corner1" : vector(d - 6 * mm, -definition.sensorHoleSpacing / 2 - 4 * mm, padBottom),
-                "corner2" : vector(xOut, definition.sensorHoleSpacing / 2 + 4 * mm, topZ)
+                "corner1" : vector(d - sensorHalf - sensorBossR, -sensorHalf - sensorBossR, padBottom),
+                "corner2" : vector(xOut, sensorHalf + sensorBossR, topZ)
         });
+        var sensorBosses = [];
+        for (var sx in [-1, 1])
+        {
+            for (var sy in [-1, 1])
+            {
+                const bossId = id + ("sensorBoss" ~ (sx > 0 ? "P" : "N") ~ (sy > 0 ? "P" : "N"));
+                fCylinder(context, bossId, {
+                        "bottomCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, boardBack),
+                        "topCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, padBottom + 0.5 * mm),
+                        "radius" : sensorBossR
+                });
+                sensorBosses = append(sensorBosses, qCreatedBy(bossId, EntityType.BODY));
+            }
+        }
         opBoolean(context, id + "bracketUnion", {
-                "tools" : qUnion([qCreatedBy(id + "servoMount", EntityType.BODY), qCreatedBy(id + "servoWall", EntityType.BODY),
-                        qCreatedBy(id + "sensorPad", EntityType.BODY)]),
+                "tools" : qUnion(concatenateArrays([[qCreatedBy(id + "servoMount", EntityType.BODY), qCreatedBy(id + "servoWall", EntityType.BODY),
+                        qCreatedBy(id + "sensorPad", EntityType.BODY)], sensorBosses])),
                 "operationType" : BooleanOperationType.UNION
         });
-        const bracket = qUnion([qCreatedBy(id + "servoMount", EntityType.BODY), qCreatedBy(id + "servoWall", EntityType.BODY),
-                qCreatedBy(id + "sensorPad", EntityType.BODY)]);
+        const bracket = qUnion(concatenateArrays([[qCreatedBy(id + "servoMount", EntityType.BODY), qCreatedBy(id + "servoWall", EntityType.BODY),
+                qCreatedBy(id + "sensorPad", EntityType.BODY)], sensorBosses]));
         // Servo body cut-out, tab holes, sensor holes, and room for the servo pulley.
         fCuboid(context, id + "servoCut", {
                 "corner1" : vector(d - sw / 2 - 0.3 * mm, yEndA - 0.3 * mm, mountBottom - 1 * mm),
@@ -1005,19 +1029,22 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 k += 1;
             }
         }
-        for (var sy in [-definition.sensorHoleSpacing / 2, definition.sensorHoleSpacing / 2])
+        for (var sx in [-1, 1])
         {
-            fCylinder(context, id + ("sensorHole" ~ toString(k)), {
-                    "bottomCenter" : vector(d, sy, padBottom - 1 * mm),
-                    "topCenter" : vector(d, sy, padBottom + 5 * mm),
-                    "radius" : 0.9 * mm          // M2 pilot
-            });
-            bracketCuts = append(bracketCuts, qCreatedBy(id + ("sensorHole" ~ toString(k)), EntityType.BODY));
-            k += 1;
+            for (var sy in [-1, 1])
+            {
+                fCylinder(context, id + ("sensorHole" ~ toString(k)), {
+                        "bottomCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, boardBack - 1 * mm),
+                        "topCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, boardBack + 6 * mm),
+                        "radius" : definition.insertHole / 2
+                });
+                bracketCuts = append(bracketCuts, qCreatedBy(id + ("sensorHole" ~ toString(k)), EntityType.BODY));
+                k += 1;
+            }
         }
         fCylinder(context, id + "servoPulleyRoom", {
                 "bottomCenter" : vector(d, 0 * mm, mountTop),
-                "topCenter" : vector(d, 0 * mm, padBottom),
+                "topCenter" : vector(d, 0 * mm, boardBack),
                 "radius" : maxServoFl + 1.5 * mm
         });
         bracketCuts = append(bracketCuts, qCreatedBy(id + "servoPulleyRoom", EntityType.BODY));
@@ -1472,8 +1499,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "Round horn (bottom face of the horn)");
         addMate(context, id + "mateMagnet", vector(servoXY[0], servoXY[1], magnetPocketBottom), servoAlong, up, servoPulley,
                 "6 x 2.5 magnet (bottom of its pocket)");
-        addMate(context, id + "mateAS5600", vector(servoXY[0], servoXY[1], padBottom), servoAlong, down, bracket,
-                "AS5600 board (back of the board against the pad; chip over the magnet, X along the holes)");
+        addMate(context, id + "mateAS5600", vector(servoXY[0], servoXY[1], boardBack), servoAlong, down, bracket,
+                "AS5600 board (back of the board against the bosses; chip down over the magnet)");
         // Heat-set inserts (Z down the hole from its mouth) and the M3s that go into them (Z from under the head).
         var n = 0;
         for (var p in posts)
@@ -1499,6 +1526,17 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 addMate(context, id + ("mateServoInsert" ~ toString(n)), vector(wx, wy, mountTop), ex, down, bracket,
                         "M3 insert (servo tab; the screw goes down through the tab)");
                 n += 1;
+            }
+        }
+        for (var sx in [-1, 1])
+        {
+            for (var sy in [-1, 1])
+            {
+                const lx = d + sx * sensorHalf;
+                const ly = sy * sensorHalf;
+                addMate(context, id + ("mateSensorInsert" ~ (sx > 0 ? "P" : "N") ~ (sy > 0 ? "P" : "N")),
+                        vector(lx * cos(sa) - ly * sin(sa), lx * sin(sa) + ly * cos(sa), boardBack), ex, up, bracket,
+                        "M3 insert (AS5600 board; the screw comes up through the board)");
             }
         }
         for (var j = 0; j < 2; j += 1)
