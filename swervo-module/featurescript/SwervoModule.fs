@@ -1038,13 +1038,14 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         // flange and a 45 degree chamfer under the top flange, so nothing needs supports (and the slicer
         // never puts any inside the bearing).
         const hubZ = lowerZ + B6003_W + 0.1 * mm;                 // one thin layer of air over the bearing
-        const hubR = B6003_INNER_RING_OD / 2 - 0.3 * mm;
-        const coneStart = max(hubZ, pulleyBottom - (moduleFl - hubR));
+        const pulleyHubR = B6003_INNER_RING_OD / 2 - 0.3 * mm;
+        const coneStart = max(hubZ, pulleyBottom - (moduleFl - pulleyHubR));
+        const ledge = moduleOd / 2 + 0.5 * mm;                    // short flat over the grooves, then the chamfer
         const modulePulley = housingRevolve(context, id + "modulePulley", steerPlane, [
-                vector(TUBE_D / 2 - 0.5 * mm, hubZ), vector(hubR, hubZ),
-                vector(hubR, coneStart), vector(moduleFl, pulleyBottom),
+                vector(TUBE_D / 2 - 0.5 * mm, hubZ), vector(pulleyHubR, hubZ),
+                vector(pulleyHubR, coneStart), vector(moduleFl, pulleyBottom),
                 vector(moduleFl, teethZ0), vector(moduleOd / 2, teethZ0),
-                vector(moduleOd / 2, teethZ1), vector(moduleFl, teethZ1 + (moduleFl - moduleOd / 2)),
+                vector(moduleOd / 2, teethZ1), vector(ledge, teethZ1), vector(moduleFl, teethZ1 + (moduleFl - ledge)),
                 vector(moduleFl, modulePulleyTop), vector(TUBE_D / 2 - 0.5 * mm, modulePulleyTop)
         ], zAxis, "Module pulley");
         var moduleCuts = gt2Grooves(context, id + "moduleTeeth", vector(0 * mm, 0 * mm), definition.modulePulleyTeeth,
@@ -1053,11 +1054,11 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "operationType" : BooleanOperationType.SUBTRACTION });
         // A little relief on the tube where the 6003 drops over it, so a slightly fat print still lets it slide on.
         fCylinder(context, id + "dropReliefOuter", {
-                "bottomCenter" : vector(0 * mm, 0 * mm, lowerZ - 0.01 * mm), "topCenter" : vector(0 * mm, 0 * mm, hubZ),
+                "bottomCenter" : vector(0 * mm, 0 * mm, lowerZ - 0.01 * mm), "topCenter" : vector(0 * mm, 0 * mm, lowerZ + B6003_W),
                 "radius" : TUBE_D / 2 + 1 * mm
         });
         fCylinder(context, id + "dropReliefInner", {
-                "bottomCenter" : vector(0 * mm, 0 * mm, lowerZ - 0.02 * mm), "topCenter" : vector(0 * mm, 0 * mm, hubZ + 0.01 * mm),
+                "bottomCenter" : vector(0 * mm, 0 * mm, lowerZ - 0.02 * mm), "topCenter" : vector(0 * mm, 0 * mm, lowerZ + B6003_W + 0.01 * mm),
                 "radius" : TUBE_D / 2 - 0.1 * mm
         });
         opBoolean(context, id + "dropReliefRing", { "tools" : qCreatedBy(id + "dropReliefInner", EntityType.BODY),
