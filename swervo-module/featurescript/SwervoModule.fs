@@ -13,6 +13,9 @@ import(path : "onshape/std/common.fs", version : "2491.0");
  * Almost every number is a constant in FORK_FIXED or HOUSING_FIXED below: edit
  * them there, so changes show up in git. The feature dialog holds only the
  * steering ratio and the printer fits.
+ *
+ * A second feature, "Swervo test coupons", prints small test pieces at stepped
+ * sizes for setting those printer fits (see the README).
  */
 
 /*
@@ -273,6 +276,323 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
         if (housingOut.warning != "")
             reportFeatureWarning(context, id, housingOut.warning);
     });
+
+// =====================================================================================
+// Test coupons: small prints for setting the "Printer fits" in the Swervo module dialog
+// (and the hole constants), laid out in rows on one plate. Each coupon is engraved
+// with its value; fits are in hundredths of a mm (15 = 0.15 mm), so no decimal point
+// gets lost. Print them in the filament and nozzle the module will use.
+// =====================================================================================
+
+const COUPON_START_BOUNDS = { (millimeter) : [-0.5, 0, 1] } as LengthBoundSpec;
+const COUPON_STEP_BOUNDS = { (millimeter) : [0.01, 0.05, 0.5] } as LengthBoundSpec;
+const SEAT_STEP_BOUNDS = { (millimeter) : [0.01, 0.1, 0.5] } as LengthBoundSpec;
+const COUPON_COUNT_BOUNDS = { (unitless) : [1, 5, 10] } as IntegerBoundSpec;
+const SEAT_COUNT_BOUNDS = { (unitless) : [1, 4, 10] } as IntegerBoundSpec;
+const ENGRAVE_DEPTH = 0.4 * millimeter;
+
+annotation { "Feature Type Name" : "Swervo test coupons",
+             "Feature Type Description" : "Small prints at stepped sizes for setting the Swervo module's printer fits and hole sizes" }
+export const swervoCoupons = defineFeature(function(context is Context, id is Id, params is map)
+    precondition
+    {
+        annotation { "Group Name" : "Hex bores (Hex bore clearance)", "Collapsed By Default" : false }
+        {
+            annotation { "Name" : "Hex bore coupons", "Default" : true }
+            params.hexCoupons is boolean;
+            if (params.hexCoupons)
+            {
+                annotation { "Name" : "First clearance" }
+                isLength(params.hexStart, COUPON_START_BOUNDS);
+                annotation { "Name" : "Clearance step" }
+                isLength(params.hexStep, COUPON_STEP_BOUNDS);
+                annotation { "Name" : "Number of coupons" }
+                isInteger(params.hexCount, COUPON_COUNT_BOUNDS);
+            }
+        }
+        annotation { "Group Name" : "Bearing seats (Bearing seat oversize)", "Collapsed By Default" : false }
+        {
+            annotation { "Name" : "608 and 6003 seat coupons", "Default" : true }
+            params.seatCoupons is boolean;
+            if (params.seatCoupons)
+            {
+                annotation { "Name" : "First oversize" }
+                isLength(params.seatStart, COUPON_START_BOUNDS);
+                annotation { "Name" : "Oversize step" }
+                isLength(params.seatStep, SEAT_STEP_BOUNDS);
+                annotation { "Name" : "Number of each" }
+                isInteger(params.seatCount, SEAT_COUNT_BOUNDS);
+            }
+        }
+        annotation { "Group Name" : "GT2 pulleys (GT2 groove oversize)", "Collapsed By Default" : false }
+        {
+            annotation { "Name" : "36T pulley coupons", "Default" : true }
+            params.gt2Coupons is boolean;
+            if (params.gt2Coupons)
+            {
+                annotation { "Name" : "First oversize" }
+                isLength(params.gt2Start, COUPON_START_BOUNDS);
+                annotation { "Name" : "Oversize step" }
+                isLength(params.gt2Step, COUPON_STEP_BOUNDS);
+                annotation { "Name" : "Number of coupons" }
+                isInteger(params.gt2Count, SEAT_COUNT_BOUNDS);
+            }
+        }
+        annotation { "Group Name" : "Other", "Collapsed By Default" : false }
+        {
+            annotation { "Name" : "Heat-set insert and M3 clearance hole bars", "Default" : true }
+            params.holeCoupons is boolean;
+            annotation { "Name" : "Overhang slopes (30, 35, 40, 45 degrees)", "Default" : true }
+            params.overhangCoupons is boolean;
+            annotation { "Name" : "Floating-hole bridge over a 608 seat", "Default" : true }
+            params.bridgeCoupon is boolean;
+            if (params.bridgeCoupon)
+            {
+                annotation { "Name" : "Layer height" }
+                isLength(params.layerHeight, LAYER_BOUNDS);
+            }
+        }
+    }
+    {
+        const mm = millimeter;
+        var items = [];
+        if (params.hexCoupons)
+        {
+            for (var i = 0; i < params.hexCount; i += 1)
+                items = append(items, hexCoupon(context, id + ("hex" ~ toString(i)), params.hexStart + i * params.hexStep));
+        }
+        if (params.seatCoupons)
+        {
+            for (var b in [{ "name" : "608", "od" : B608_OD, "w" : B608_W, "lipR" : B608_INNER_RACE / 2 },
+                           { "name" : "6003", "od" : B6003_OD, "w" : B6003_W, "lipR" : B6003_INNER_RING_OD / 2 + 0.5 * mm }])
+            {
+                for (var i = 0; i < params.seatCount; i += 1)
+                    items = append(items, seatCoupon(context, id + ("seat" ~ b.name ~ "_" ~ toString(i)), b,
+                            params.seatStart + i * params.seatStep));
+            }
+        }
+        if (params.gt2Coupons)
+        {
+            for (var i = 0; i < params.gt2Count; i += 1)
+                items = append(items, gt2Coupon(context, id + ("gt2" ~ toString(i)), params.gt2Start + i * params.gt2Step));
+        }
+        if (params.holeCoupons)
+        {
+            items = append(items, holeBar(context, id + "insertBar", HOUSING_FIXED.insertHole, FORK_FIXED.insertDepth, 8 * mm, "Insert holes"));
+            items = append(items, holeBar(context, id + "clearanceBar", HOUSING_FIXED.clearanceHole, 0 * mm, 4 * mm, "M3 clearance holes"));
+        }
+        if (params.overhangCoupons)
+        {
+            for (var a in [30, 35, 40, 45])
+                items = append(items, overhangCoupon(context, id + ("overhang" ~ toString(a)), a * degree));
+        }
+        if (params.bridgeCoupon)
+            items = append(items, bridgeCoupon(context, id + "bridge", params.layerHeight));
+        if (size(items) == 0)
+            throw regenError("Tick at least one kind of coupon.");
+        layOutForPrinting(context, id + "layout", items);
+    });
+
+/** Hundredths of a mm as a label: 0.15 mm -> "15". */
+function hundredths(x is ValueWithUnits) returns string
+{
+    return toString(roundToPrecision(x / millimeter * 100, 0));
+}
+
+/** A print-layout item: the part as built (already upright for printing). */
+function couponItem(part is Query) returns map
+{
+    return { "part" : part, "rotation" : identityTransform() };
+}
+
+/** Hex bore coupon: a 20 mm disc, 6 mm thick, with the module's hex bore (corner reliefs and all) at this clearance. */
+function hexCoupon(context is Context, id is Id, clearance is ValueWithUnits) returns map
+{
+    const mm = millimeter;
+    const R = 10 * mm;
+    const t = 6 * mm;
+    const af = FORK_FIXED.hexAcrossFlats + clearance;
+    const relief = FORK_FIXED.hexRelief;
+    fCylinder(context, id + "disc", { "bottomCenter" : vector(0, 0, 0) * mm, "topCenter" : vector(0 * mm, 0 * mm, t), "radius" : R });
+    const disc = qCreatedBy(id + "disc", EntityType.BODY);
+    var tools = [housingHex(context, id + "bore", -1 * mm, t + 1 * mm, af, relief)];
+    // label above the bore's top flat (the reliefs stick out past the corners, which sit on the flats' ends)
+    const yIn = af / 2 + relief / 2 + 0.6 * mm;
+    const yOut = R - 2 * mm;
+    const label = couponLabel(context, id + "label", hundredths(clearance), vector(0 * mm, (yIn + yOut) / 2), 4.5 * mm, (yOut - yIn) / 2, t);
+    tools = append(tools, label);
+    opBoolean(context, id + "cut", { "tools" : qUnion(tools), "targets" : disc, "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : disc, "propertyType" : PropertyType.NAME, "value" : "Hex test " ~ hundredths(clearance) });
+    return couponItem(disc);
+}
+
+/**
+ * Bearing seat coupon: a ring with the seat the module uses (bearing pressed in from the top against
+ * a lip) at this oversize, and a tab with the label.
+ */
+function seatCoupon(context is Context, id is Id, bearing is map, oversize is ValueWithUnits) returns map
+{
+    const mm = millimeter;
+    const seatR = (bearing.od + oversize) / 2;
+    const wall = FORK_FIXED.wall;
+    const lip = HOUSING_FIXED.lip;
+    const outerR = seatR + wall;
+    const top = lip + bearing.w;
+    const steerPlane = plane(vector(0, 0, 0) * mm, vector(0, -1, 0), vector(1, 0, 0));
+    const ring = housingRevolve(context, id + "ring", steerPlane, [
+            vector(bearing.lipR, 0 * mm), vector(outerR, 0 * mm), vector(outerR, top),
+            vector(seatR, top), vector(seatR, lip), vector(bearing.lipR, lip)
+    ], line(vector(0, 0, 0) * mm, vector(0, 0, 1)), "ring");
+    const tabT = 2.4 * mm;
+    fCuboid(context, id + "tab", { "corner1" : vector(outerR - 1 * mm, -5 * mm, 0 * mm), "corner2" : vector(outerR + 11 * mm, 5 * mm, tabT) });
+    const part = qUnion([ring, qCreatedBy(id + "tab", EntityType.BODY)]);
+    opBoolean(context, id + "join", { "tools" : part, "operationType" : BooleanOperationType.UNION });
+    const label = couponLabel(context, id + "label", hundredths(oversize), vector(outerR + 5 * mm, 0 * mm), 4.5 * mm, 3.5 * mm, tabT);
+    opBoolean(context, id + "engrave", { "tools" : label, "targets" : part, "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : part, "propertyType" : PropertyType.NAME, "value" : bearing.name ~ " seat test " ~ hundredths(oversize) });
+    return couponItem(part);
+}
+
+/** GT2 coupon: a 36T pulley (the module pulley's teeth) on a flat flange, 7 mm of teeth, at this groove oversize. */
+function gt2Coupon(context is Context, id is Id, adjust is ValueWithUnits) returns map
+{
+    const mm = millimeter;
+    const teeth = HOUSING_FIXED.modulePulleyTeeth;
+    const od = teeth * GT2_PITCH / PI - 0.508 * mm;
+    const flR = od / 2 + 1.8 * mm;
+    const boreR = 4 * mm;
+    const flange = 1.5 * mm;
+    const top = flange + 7 * mm;
+    const steerPlane = plane(vector(0, 0, 0) * mm, vector(0, -1, 0), vector(1, 0, 0));
+    const pulley = housingRevolve(context, id + "pulley", steerPlane, [
+            vector(boreR, 0 * mm), vector(flR, 0 * mm), vector(flR, flange), vector(od / 2, flange),
+            vector(od / 2, top), vector(boreR, top)
+    ], line(vector(0, 0, 0) * mm, vector(0, 0, 1)), "pulley");
+    var tools = gt2Grooves(context, id + "grooves", vector(0, 0) * mm, teeth, od, flange, top + 1 * mm, adjust);
+    tools = append(tools, couponLabel(context, id + "label", hundredths(adjust), vector(0 * mm, 7 * mm), 4 * mm, 2.2 * mm, top));
+    opBoolean(context, id + "cut", { "tools" : qUnion(tools), "targets" : pulley, "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : pulley, "propertyType" : PropertyType.NAME, "value" : "GT2 test " ~ hundredths(adjust) });
+    return couponItem(pulley);
+}
+
+/**
+ * A bar with five holes 0.1 mm apart, centred on `nominal`, each labelled with its diameter.
+ * depth 0 means through holes (for M3 clearance), otherwise blind holes from the top (for inserts).
+ */
+function holeBar(context is Context, id is Id, nominal is ValueWithUnits, depth is ValueWithUnits, height is ValueWithUnits, name is string) returns map
+{
+    const mm = millimeter;
+    const n = 5;
+    const pitch = 10 * mm;
+    fCuboid(context, id + "bar", { "corner1" : vector(0 * mm, 0 * mm, 0 * mm), "corner2" : vector(n * pitch, 16 * mm, height) });
+    const bar = qCreatedBy(id + "bar", EntityType.BODY);
+    var tools = [];
+    for (var i = 0; i < n; i += 1)
+    {
+        const d = nominal + (i - 2) * 0.1 * mm;
+        const x = (i + 0.5) * pitch;
+        fCylinder(context, id + ("hole" ~ toString(i)), {
+                "bottomCenter" : vector(x, 5 * mm, depth > 0 * mm ? height - depth : -1 * mm),
+                "topCenter" : vector(x, 5 * mm, height + 1 * mm), "radius" : d / 2
+        });
+        tools = append(tools, qCreatedBy(id + ("hole" ~ toString(i)), EntityType.BODY));
+        tools = append(tools, couponLabel(context, id + ("label" ~ toString(i)), toString(roundToPrecision(d / mm, 2)),
+                vector(x, 12 * mm), 4.3 * mm, 2.5 * mm, height));
+    }
+    opBoolean(context, id + "cut", { "tools" : qUnion(tools), "targets" : bar, "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : bar, "propertyType" : PropertyType.NAME, "value" : name ~ " test" });
+    return couponItem(bar);
+}
+
+/** Overhang coupon: a post flaring out at `angle` from horizontal to a 24 mm cap, like the pulley undersides. */
+function overhangCoupon(context is Context, id is Id, angle is ValueWithUnits) returns map
+{
+    const mm = millimeter;
+    const r0 = 4 * mm;
+    const r1 = 12 * mm;
+    const z0 = 2 * mm;
+    const z1 = z0 + (r1 - r0) * tan(angle);
+    const top = z1 + 2 * mm;
+    const steerPlane = plane(vector(0, 0, 0) * mm, vector(0, -1, 0), vector(1, 0, 0));
+    const body = housingRevolve(context, id + "body", steerPlane, [
+            vector(0 * mm, 0 * mm), vector(r0, 0 * mm), vector(r0, z0), vector(r1, z1), vector(r1, top), vector(0 * mm, top)
+    ], line(vector(0, 0, 0) * mm, vector(0, 0, 1)), "overhang");
+    const label = couponLabel(context, id + "label", toString(roundToPrecision(angle / degree, 0)), vector(0, 0) * mm, 6 * mm, 4 * mm, top);
+    opBoolean(context, id + "engrave", { "tools" : label, "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : body, "propertyType" : PropertyType.NAME,
+            "value" : "Overhang test " ~ toString(roundToPrecision(angle / degree, 0)) ~ " deg" });
+    return couponItem(body);
+}
+
+/**
+ * Floating-hole coupon: a 608 seat opening onto the bed with an 8 mm hole above it and the same four
+ * bridge layers as the fork top's seat, to check the bridging before printing the fork.
+ */
+function bridgeCoupon(context is Context, id is Id, layerHeight is ValueWithUnits) returns map
+{
+    const mm = millimeter;
+    const seatR = (B608_OD + 0.1 * mm) / 2;
+    const raceR = B608_INNER_RACE / 2;
+    const boreR = 4 * mm;
+    const seatTop = B608_W;
+    const top = seatTop + 4 * layerHeight + 3 * mm;
+    fCuboid(context, id + "block", { "corner1" : vector(-15 * mm, -15 * mm, 0 * mm), "corner2" : vector(15 * mm, 15 * mm, top) });
+    const block = qCreatedBy(id + "block", EntityType.BODY);
+    fCylinder(context, id + "seat", { "bottomCenter" : vector(0 * mm, 0 * mm, -1 * mm), "topCenter" : vector(0 * mm, 0 * mm, seatTop), "radius" : seatR });
+    fCylinder(context, id + "bore", { "bottomCenter" : vector(0 * mm, 0 * mm, seatTop), "topCenter" : vector(0 * mm, 0 * mm, top + 1 * mm), "radius" : boreR });
+    const c = vector(0 * mm, 0 * mm, seatTop);
+    const up = vector(0, 0, 1);
+    const lh = vector(0 * mm, 0 * mm, layerHeight);
+    const tools = [qCreatedBy(id + "seat", EntityType.BODY), qCreatedBy(id + "bore", EntityType.BODY),
+            floatingHoleLayer(context, id + "layer1", c, up, vector(1, 0, 0), seatR, raceR, layerHeight),
+            floatingHoleLayer(context, id + "layer2", c + lh, up, vector(1, 0, 0), raceR, raceR, layerHeight),
+            floatingHoleLayer(context, id + "layer3", c + 2 * lh, up, vector(0, 1, 0), raceR, boreR, layerHeight),
+            floatingHoleLayer(context, id + "layer4", c + 3 * lh, up, vector(0, 1, 0), boreR, boreR, layerHeight)];
+    opBoolean(context, id + "cut", { "tools" : qUnion(tools), "targets" : block, "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : block, "propertyType" : PropertyType.NAME, "value" : "Floating-hole bridge test" });
+    return couponItem(block);
+}
+
+/**
+ * Engraving tool bodies for one line of text on a face at height topZ, fitted inside the box
+ * centre +- (halfW, halfH). skText scales text to its box height and lets it run over sideways,
+ * so a probe sketch measures it first and the box is shrunk to fit. Returns no bodies (rather than
+ * failing the coupon) if the text can't be made.
+ */
+function couponLabel(context is Context, id is Id, text is string, centre is Vector, halfW is ValueWithUnits,
+    halfH is ValueWithUnits, topZ is ValueWithUnits) returns Query
+{
+    var result = qNothing();
+    try silent
+    {
+        const topPlane = plane(vector(0 * millimeter, 0 * millimeter, topZ), vector(0, 0, 1), vector(1, 0, 0));
+        const probe = newSketchOnPlane(context, id + "probe", { "sketchPlane" : topPlane });
+        skText(probe, "text", { "text" : text, "fontName" : "OpenSans-Bold.ttf",
+                "firstCorner" : centre - vector(halfW, halfH), "secondCorner" : centre + vector(halfW, halfH) });
+        skSolve(probe);
+        const pb = evBox3d(context, { "topology" : qCreatedBy(id + "probe", EntityType.BODY) });
+        const pw = pb.maxCorner[0] - pb.minCorner[0];
+        const ph = pb.maxCorner[1] - pb.minCorner[1];
+        opDeleteBodies(context, id + "deleteProbe", { "entities" : qCreatedBy(id + "probe", EntityType.BODY) });
+        const fit = min(min(1, 2 * halfW / pw), 2 * halfH / ph);
+        const h = halfH * fit;
+
+        const sk = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : topPlane });
+        skText(sk, "text", { "text" : text, "fontName" : "OpenSans-Bold.ttf",
+                "firstCorner" : centre - vector(halfW, h), "secondCorner" : centre + vector(halfW, h) });
+        skSolve(sk);
+        opExtrude(context, id + "extrude", { "entities" : qSketchRegion(id + "sketch", true), "direction" : vector(0, 0, -1),
+                "endBound" : BoundingType.BLIND, "endDepth" : ENGRAVE_DEPTH });
+        opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(id + "sketch", EntityType.BODY) });
+        const bodies = qCreatedBy(id + "extrude", EntityType.BODY);
+        const bb = evBox3d(context, { "topology" : bodies });
+        const mid = (bb.minCorner + bb.maxCorner) / 2;
+        opTransform(context, id + "centre", { "bodies" : bodies,
+                "transform" : transform(vector(centre[0] - mid[0], centre[1] - mid[1], 0 * millimeter)) });
+        result = bodies;
+    }
+    return result;
+}
 
 /** The steering part. Returns the fork query, the lower 6003's height, the steering sweep and an info string. */
 function swervoFork(context is Context, id is Id, definition is map) returns map

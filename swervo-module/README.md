@@ -60,15 +60,14 @@ holds what you are expected to change per Part Studio:
 |---|---|
 | Steering ratio: 1:1 (36T servo pulley, 160 mm belt) or 1:2 (72T, 200 mm belt) | the only two ratios the bracket is built for |
 | Hex bore clearance, bearing seat oversize | printer fits |
+| Bevel backlash, pinion profile shift | printer fits for the bevel teeth |
+| Drive gear backlash, GT2 groove oversize | printer fits for the drive gears and pulleys |
+| Show the hex drive shaft | display only |
 
 The hex bores use the fit tuned on the flap wheels (PETG, 0.6 mm nozzle): the
 clearance is added to the across-flats (default 0.1 mm), and each corner gets a
 round relief (`hexRelief` in `FORK_FIXED`, 0.8 mm for a 0.4 mm nozzle; it was 1 mm
-at 0.6). Print a set of the flap-wheel project's hex bore test coupons with the
-0.4 mm nozzle to confirm the clearance before printing the pinion.
-| Bevel backlash, pinion profile shift | printer fits for the bevel teeth |
-| Drive gear backlash, GT2 groove oversize | printer fits for the drive gears and pulleys |
-| Show the hex drive shaft | display only |
+at 0.6). Check it with the hex coupons (below) before printing the pinion.
 
 Measured parts are marked "(measured)" in `HOUSING_FIXED`: the servo and its
 horn (horn 20.7 mm across and 2.4 mm thick, hole ring 14.5 mm centre to
@@ -87,6 +86,27 @@ print pauses (`pauseForkTop6003`, `pauseServoPulleyMagnet`) and
 `motorEndOffFloor`. The feature shows no popup unless something's wrong.
 Clearances are checked, not reported: it stops with an error if anything
 would hit.
+
+### Test coupons
+
+The file has a second feature, **Swervo test coupons**, for setting the
+printer fits before printing a module. Add it in its own Part Studio; it lays
+everything out in rows on one plate, ready to export. Print it in the
+filament and nozzle the module will use (and re-print it if either changes).
+Fits are engraved in hundredths of a mm (`15` = 0.15 mm).
+
+| Coupon | Try it with | Then set |
+|---|---|---|
+| Hex bore discs, one per clearance (default 0 to 0.20) | the 5 mm hex shaft: snug, slides by hand, no rocking | "Hex bore clearance" |
+| 608 and 6003 seat rings, one per oversize (default 0 to 0.30) | press the bearing in: firm push, no hammer, no wobble | "Bearing seat oversize" |
+| 36T GT2 pulleys, one per groove oversize (default 0 to 0.15) | wrap a scrap of belt round: teeth sit fully down without forcing | "GT2 groove oversize" |
+| Insert hole bar (insert hole ±0.2 mm) | melt in an insert per hole: flush, square, plastic bulging out the bottom only a little | `insertHole` in `FORK_FIXED` and `HOUSING_FIXED` |
+| M3 clearance hole bar (±0.2 mm) | an M3 drops through without threading | `clearanceHole` in `HOUSING_FIXED` |
+| Overhang cones at 30, 35, 40 and 45° | look at the undersides | `OVERHANG` (the shallowest clean one) |
+| Floating-hole bridge over a 608 seat | 608 presses in from below; look at the bridges | layer height, or untick the floating-hole layers |
+
+The bevel and drive gear backlash aren't on the plate: they need a meshing
+pair, so check them on the first module.
 
 ### Exporting for printing
 
@@ -248,9 +268,9 @@ Printed parts (PETG unless noted):
   cap or a cap-over-the-cap that guides both cables back up the motor (and
   reuses REV's mounting screws) still needs designing; the feature only
   keeps `capAllowance` (3 mm) of room under REV's cap, 10 mm off the floor.
-- **Fit test**: print a collar, a servo pulley and a pinion, and the fork's
-  tube with the 6003 dropped in, before a full module, to check the bearing seats, the GT2 grooves
-  ("GT2 groove oversize"), the hex bores and the drive gear backlash.
+- **Fit test**: print the test coupons (above) before a full module. The
+  6003 dropping over the fork's tube and the gear backlash still only get
+  checked on the first module.
 - **Gear teeth behind the heel**: the −Y half's bevel teeth carry straight
   back to the wheel side (so nothing overhangs). The pinion's tips stand
   about 1.8 mm proud of the gear's heel plane, right where those extended
