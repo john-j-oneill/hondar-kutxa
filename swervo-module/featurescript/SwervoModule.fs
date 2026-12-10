@@ -224,17 +224,26 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
         }
         annotation { "Name" : "Show the hex drive shaft", "Default" : true }
         params.showShafts is boolean;
+        annotation { "Name" : "Lay out for printing (use a separate instance, not the one your assembly uses)", "Default" : false }
+        params.printLayout is boolean;
     }
     {
-        const forkOut = swervoFork(context, id + "fork", mergeMaps(FORK_FIXED, params));
+        const forkOut = swervoFork(context, id + "fork", mergeMaps(mergeMaps(FORK_FIXED, params),
+                { "showShafts" : params.showShafts && !params.printLayout }));
         const housingDefinition = mergeMaps(mergeMaps(HOUSING_FIXED, params), {
                 "servoPulleyTeeth" : params.steeringRatio == SteeringRatio.ONE_TO_TWO ? 72 : 36,
                 "hexAcrossFlats" : FORK_FIXED.hexAcrossFlats,
                 "lowerBearingZ" : forkOut.lowerZ,
                 "sweepRadius" : forkOut.sweep
         });
-        const housingInfo = swervoHousing(context, id + "housing", housingDefinition, forkOut);
-        reportFeatureInfo(context, id, "FORK: " ~ forkOut.info ~ "   HOUSING: " ~ housingInfo);
+        const housingOut = swervoHousing(context, id + "housing", housingDefinition, forkOut);
+        if (params.printLayout)
+        {
+            // Mate connectors mean nothing in the print layout: drop them, then lay the parts out.
+            opDeleteBodies(context, id + "dropMates", { "entities" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.MATE_CONNECTOR) });
+            layOutForPrinting(context, id + "layout", concatenateArrays([forkOut.print, housingOut.print]));
+        }
+        reportFeatureInfo(context, id, "FORK: " ~ forkOut.info ~ "   HOUSING: " ~ housingOut.info);
     });
 
 /** The steering part. Returns the fork query, the lower 6003's height, the steering sweep and an info string. */
@@ -473,6 +482,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         const tabRIn = 2.5 * mm;
         const tabROut = definition.axleTubeRadius - 1.5 * mm;
         var halves = {};
+        var treads = {};
         for (var s in [-1, 1])
         {
             const tag = s > 0 ? "Pos" : "Neg";
@@ -492,7 +502,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                     vector(s * t0, rimOuter), vector(s * t1, rimOuter), vector(s * t1, R - round),
                     vector(s * (t1 - round), R), vector(s * t0, R)
             ];
-            revolvePolygon(context, id + ("tread" ~ tag), axlePlane, treadPoints, axleAxis, "Tread (TPU)");
+            treads[s] = revolvePolygon(context, id + ("tread" ~ tag), axlePlane, treadPoints, axleAxis, "Tread (TPU)");
             // This half of the axle tube (under the pinion), then a collar that presses on the 608's
             // inner ring and an 8 mm journal through it, with a hole for a heat-set insert so an M3
             // screw and washer can clamp the inner ring from outside. The journal stops 0.3 mm short of
@@ -704,7 +714,20 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                 pinionPart, "Hex shaft bottom end (flush with the pinion toe, a flat facing X)");
 
         const steerSweep = max(forkSweep, max(sqrt(R * R + t1 * t1), sqrt(rimInner * rimInner + hubOut * hubOut)));
+        // Print orientations (rotations about the origin; the layout then sets each part down on the bed).
+        // The fork top (with the pulley the housing adds) is joined later, so the housing lists it.
+        const xAxisLine = line(origin, vector(1, 0, 0));
+        const printList = [
+                { "part" : arms[-1], "rotation" : rotationAround(xAxisLine, 90 * degree), "name" : "arm -Y: outer face down" },
+                { "part" : arms[1], "rotation" : rotationAround(xAxisLine, -90 * degree), "name" : "arm +Y: outer face down" },
+                { "part" : qUnion([halves[-1], treads[-1]]), "rotation" : rotationAround(xAxisLine, 90 * degree),
+                  "name" : "wheel half -Y: journal down, gear teeth up (supports under the side)" },
+                { "part" : qUnion([halves[1], treads[1]]), "rotation" : rotationAround(xAxisLine, -90 * degree),
+                  "name" : "wheel half +Y: journal down (supports under the side)" },
+                { "part" : pinionPart, "rotation" : rotationAround(xAxisLine, 180 * degree), "name" : "pinion part: sleeve end down" }
+        ];
         return {
+                "print" : printList,
                 "fork" : fork,
                 "lowerZ" : forkTop1 + SHOULDER_HEIGHT,
                 "bottomZ" : forkTop0,                 // lowest point of the fork top, on the bed when printed upright
@@ -726,8 +749,8 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         };
 }
 
-/** The fixed part, around the fork made by swervoFork. Returns an info string. */
-function swervoHousing(context is Context, id is Id, definition is map, forkOut is map) returns string
+/** The fixed part, around the fork made by swervoFork. Returns its parts' print orientations and an info string. */
+function swervoHousing(context is Context, id is Id, definition is map, forkOut is map) returns map
 {
         const mm = millimeter;
         const lowerZ = definition.lowerBearingZ;
@@ -1557,7 +1580,25 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         addMate(context, id + "mateCollarScrew", vector(0 * mm, 0 * mm, (collarZ0 + collarZ1) / 2), ex, up, collar,
                 "Shaft collar (middle; the clamp screw is across +X)");
 
-        return
+        const xLine = line(vector(0, 0, 0) * meter, vector(1, 0, 0));
+        const yLine = line(vector(0, 0, 0) * meter, vector(0, 1, 0));
+        const housingPrint = [
+                { "part" : qUnion([forkOut.fork, modulePulley]), "rotation" : identityTransform(),
+                  "name" : "fork top with the module pulley: upright (pause for the 6003)" },
+                { "part" : lowerPlate, "rotation" : identityTransform(), "name" : "lower plate: as it sits" },
+                { "part" : top, "rotation" : identityTransform(), "name" : "top plate: as it sits" },
+                // Bracket: on its back wall, so the mount plate and sensor pad stand straight up from it.
+                { "part" : bracket, "rotation" : rotationAround(yLine, 90 * degree) * rotationAround(zLine, -sa),
+                  "name" : "servo bracket: on its back wall" },
+                { "part" : bridge, "rotation" : rotationAround(xLine, 180 * degree), "name" : "hex bridge: upside down, beam on the bed" },
+                { "part" : servoPulley, "rotation" : identityTransform(), "name" : "servo pulley: top up (pause for the magnet)" },
+                { "part" : collar, "rotation" : identityTransform(), "name" : "shaft collar" },
+                { "part" : shaftGear, "rotation" : identityTransform(), "name" : "drive gear on the hex: ring up" },
+                { "part" : bridgeSleeve, "rotation" : identityTransform(), "name" : "bridge hex sleeve" },
+                { "part" : motorGearParts, "rotation" : rotationAround(xLine, 180 * degree), "name" : "motor gear: gear face down, hub up" },
+                { "part" : cap, "rotation" : rotationAround(xLine, 180 * degree), "name" : "encoder cap: open end down" }
+        ];
+        const housingInfo =
                 "Motor " ~ toString(roundToPrecision(driveC / mm, 1)) ~ " mm from the axis (" ~ toString(roundToPrecision(motorClear / mm, 1)) ~ " mm clear of the wheels)" ~
                 "  |  Encoder cap " ~ toString(roundToPrecision(capBottomZ / mm, 1)) ~ " mm off the floor" ~
                 "  |  Motor mounting screws M3 x " ~ toString(roundToPrecision((definition.motorWeb + 4 * mm) / mm, 0)) ~
@@ -1579,6 +1620,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "  |  Servo pulley (printed top up): pause at Z " ~ toString(roundToPrecision(magnetPauseZ / mm, 2)) ~
                 " mm, before the first layer over the magnet pocket, and drop the magnet in" ~
                 "  |  Top of bridge " ~ toString(roundToPrecision(bridgeZ1 / mm, 1)) ~ " mm";
+        return { "print" : housingPrint, "info" : housingInfo };
 }
 
 /** Revolves a closed polygon (2D points in the plane's coordinates) a full turn and names the body. */
@@ -1977,4 +2019,40 @@ function sectorPrism(context is Context, id is Id, axleZ is ValueWithUnits, y0 i
             "endBound" : BoundingType.BLIND, "endDepth" : depth });
     opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
     return qCreatedBy(id + "extrude", EntityType.BODY);
+}
+
+/**
+ * Lays parts out for printing: each is turned to its print orientation, set down on Z = 0 and
+ * placed left to right in rows (about 250 mm wide), 10 mm apart. items: maps with "part" (query)
+ * and "rotation" (a transform about the origin).
+ */
+function layOutForPrinting(context is Context, id is Id, items is array)
+{
+    const mm = millimeter;
+    const rowWidth = 250 * mm;
+    const spacing = 10 * mm;
+    var x = 0 * mm;
+    var y = 0 * mm;
+    var rowDepth = 0 * mm;
+    for (var i = 0; i < size(items); i += 1)
+    {
+        const item = items[i];
+        if (size(evaluateQuery(context, item.part)) > 0)
+        {
+            opTransform(context, id + ("turn" ~ toString(i)), { "bodies" : item.part, "transform" : item.rotation });
+            const box = evBox3d(context, { "topology" : item.part, "tight" : true });
+            const w = box.maxCorner[0] - box.minCorner[0];
+            const dpt = box.maxCorner[1] - box.minCorner[1];
+            if (x > 0 * mm && x + w > rowWidth)
+            {
+                x = 0 * mm;
+                y += rowDepth + spacing;
+                rowDepth = 0 * mm;
+            }
+            opTransform(context, id + ("place" ~ toString(i)), { "bodies" : item.part,
+                    "transform" : transform(vector(x - box.minCorner[0], y - box.minCorner[1], -box.minCorner[2])) });
+            x += w + spacing;
+            rowDepth = max(rowDepth, dpt);
+        }
+    }
 }

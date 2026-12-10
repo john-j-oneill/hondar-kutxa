@@ -74,6 +74,20 @@ length and the range of belts the slots accept, screw lengths, the hex shaft
 length, and the two print pauses (the lower 6003 in the fork, the magnet in
 the servo pulley).
 
+### Exporting for printing
+
+Make a second Part Studio, add another **Swervo module** there and tick **Lay
+out for printing**. Every printed part is turned to its print orientation,
+set down on Z = 0 and spread out in rows. The mate connectors and the hex
+shaft are left out. Export from there; your assembly keeps using the
+assembled instance, so nothing it references moves. The two print pauses on
+the info line (the 6003 in the fork top, the magnet in the servo pulley) are
+measured from the bed in these orientations.
+
+The hex shaft is the one bought part the feature draws, because it's cut to
+a length only this design knows. Use real models for the bearings, motor,
+servo and screws, mated to the feature's connectors.
+
 ### Assembly in Onshape
 
 Mate connectors created by a custom feature go missing when a Part Studio is
