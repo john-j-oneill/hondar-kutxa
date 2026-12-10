@@ -9,7 +9,7 @@ by one custom feature:
   and the bevel gear, TPU treads, bevel pinion and the shaft parts inside the
   fork), then the parts that don't steer around it (lower and top plates, the
   sliding servo bracket, the hex bridge, the servo pulley, the drive gears, the
-  shaft collar and a replacement encoder cap for the motor).
+  shaft collar).
 - [`featurescript/BallRace.fs`](featurescript/BallRace.fs) ("Ball race"): an
   earlier printed thrust race for 3/16" balls. It isn't used in this design
   (the 6003s carry the thrust) and is kept in case it's useful later.
@@ -28,11 +28,11 @@ settings (58 mm wheel):
 | 59.5–69.5 | Fork top plate, with a 608 for the hex shaft |
 | 70.5–80.5 | Lower 6003 (locating): captured on the fork's tube during the print, held in the lower plate |
 | 86.8–95.8 | GT2 steering pulleys and belt; the module pulley is part of the fork (its hub sits on the lower 6003's inner ring), the servo pulley's base hangs down to 83.5 |
-| 115–127 | Top plate: upper 6003 (floating), motor (gearbox up in a pocket, 3 mm web), servo bracket slots |
-| about 13–44 | Replacement encoder cap at the bottom of the motor, wires leaving its sides |
-| 127.5–134.5 | Shaft collar on the hex |
-| 134.5–142.5 | Drive gears, 42T : 42T, module 1.25 |
-| 143.5–153.5 | Hex bridge with a 608 |
+| 112.25–124.25 | Top plate: upper 6003 (floating), motor (gearbox up in a pocket, 3 mm web), servo bracket slots |
+| 10–13 | Room kept under the end of REV's encoder cap for a future cap / wire guide (shown as a placeholder disc) |
+| 124.75–131.75 | Shaft collar on the hex |
+| 131.75–139.75 | Drive gears, 42T : 42T, module 1.25 |
+| 140.75–150.75 | Hex bridge with a 608 |
 
 The drive motor (REV HD Hex with one 5:1 UltraPlanetary stage) hangs upside
 down from the top plate beside the module, its gearbox up in a pocket. The
@@ -132,7 +132,7 @@ Bought parts:
 | 1 | REV HD Hex motor + UltraPlanetary, one 5:1 stage | 6 × M3 on a 32 mm circle; output disc 22 mm, 6 mm proud, 5 tapped M3 on a hex pattern (the 6th place is a set screw) |
 | 1 | MG995 servo with its round disc horn and centre screw | |
 | 1 | AS5600 board + 6 × 2.5 mm diametric magnet | magnet is printed into the servo pulley |
-| 1 | 5 mm aluminium hex shaft, about 113 mm | from the pinion toe to above the bridge 608: see the housing info line |
+| 1 | 5 mm aluminium hex shaft, about 110 mm | from the pinion toe to above the bridge 608: see the housing info line |
 | 1 | GT2 closed belt, 6 mm wide: 160 mm (80T) for 1:1 steering, 200 mm (100T) for 2:1 | the bracket's slots take 158–170 mm with 36T:36T and 197–209 mm with 36T:72T |
 | 19 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 2 bridge feet, 4 servo tabs, 2 bracket, 1 collar |
 | 2 | DIN 9021 (large) M3 washer | axle ends; each clamps a 608's inner ring |
@@ -148,7 +148,6 @@ Bought parts:
 | 1 | M3 × ~10 | shaft collar clamp |
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) |
 | 2 | M2 self-tapping | AS5600 board to its pad |
-| 1 | small zip tie | holds the replacement encoder cap on the motor |
 
 Printed parts (PETG unless noted):
 
@@ -169,7 +168,6 @@ Printed parts (PETG unless noted):
 | Shaft collar | |
 | Drive gear on the hex (42T) | |
 | Drive gear on the motor (42T) | |
-| Motor encoder cap | open end (sleeve) down |
 
 ## Assembly
 
@@ -198,12 +196,9 @@ Printed parts (PETG unless noted):
    bearing's outer ring presses up into the plate's seat. The lip's hole clears
    the pulley and bears on the outer ring.
 8. **Belt**: loop it over the module pulley.
-9. **Motor**: take REV's encoder cap off, plug both cables in, fit the
-   replacement cap with the wires through its side slots, and zip tie it on.
-   Put the gearbox up into the top plate's pocket (6 × M3 from the top), then
-   the motor gear onto the output (5 × M3; the gear has six holes, one sits over the output's set screw). The motor can go in any of its six
-   positions: pick the one that sends the cap's wire slots where you want them
-   (`capWireAngle`).
+9. **Motor**: put the gearbox up into the top plate's pocket (6 × M3 from
+   the top), then the motor gear onto the output (5 × M3; the gear has six
+   holes, one sits over the output's set screw).
 10. **Upper 6003**: press it into the top plate from below.
 11. **Servo**: fit the round horn and its centre screw, then the servo pulley
     over the horn (the kit's 4 self-tappers, down the sunk holes). Screw the
@@ -223,14 +218,13 @@ Printed parts (PETG unless noted):
 
 ## Outstanding issues
 
-- **Not regenerated yet**: bolt-on arms, split wheel with dog tabs, servo at
-  90°, posts on a circle, the gearbox pocket and the encoder cap are new since
-  the last good regeneration. Nothing has been printed or fitted.
-- **Encoder cap**: its sleeve and the header positions come from REV's model;
-  how REV's own cap is held on (snaps or the board screw) isn't modelled, so
-  this one is held by a zip tie round a slit sleeve. Check the plugs fit inside
-  (`plugAboveHeader`) and that the cap clears the wheels (its wall is about
-  1 mm where it faces the module).
+- **Not printed yet**: the feature regenerates in Onshape, but nothing has
+  been printed or fitted.
+- **Motor wires**: the HD Hex's power and encoder plugs point straight out of
+  the end of its encoder cap, which hangs 13 mm off the floor. A replacement
+  cap or a cap-over-the-cap that guides both cables back up the motor (and
+  reuses REV's mounting screws) still needs designing; the feature only
+  keeps `capAllowance` (3 mm) of room under REV's cap, 10 mm off the floor.
 - **Fit test**: print a collar, a servo pulley and a pinion, and the fork's
   tube with the 6003 dropped in, before a full module, to check the bearing seats, the GT2 grooves
   ("GT2 groove oversize"), the hex bores and the drive gear backlash.

@@ -132,12 +132,12 @@ const FORK_FIXED = {
     "wall" : 2.5 * millimeter,          // Wall around bearings
     "forkPlate" : 10 * millimeter,      // Top plate thickness
     "tubeDiameter" : 17 * millimeter,   // Swivel tube diameter (6003 bore)
-    "tubeTop" : 127 * millimeter       // Swivel tube top height (above the floor); set from the housing's top plate
+    "tubeTop" : 124.25 * millimeter    // Swivel tube top height (above the floor); set from the housing's top plate
 };
 
 const HOUSING_FIXED = {
     // ---- Stack
-    "topPlateZ" : 115 * millimeter,     // Top plate underside height: sets how high the hanging motor's encoder cap is off the floor
+    "topPlateZ" : 112.25 * millimeter,     // Top plate underside height: sets how high the hanging motor's encoder end is off the floor (10 mm at 112.25)
     "topPlateThickness" : 12 * millimeter, // Top plate thickness
     "lip" : 2 * millimeter,             // Bearing lip thickness
     "postRadius" : 38 * millimeter,     // Lower plate posts: distance from the axis
@@ -158,9 +158,8 @@ const HOUSING_FIXED = {
     "motorWeb" : 3 * millimeter,        // Top plate left over the gearbox, which sits up in a pocket from below
     "gearboxAcrossFlats" : 38 * millimeter, // The gearbox is a hexagon (its mounting bolts are on the flats): across its flats, for that pocket
     "gearboxLength" : 26.25 * millimeter, // Gearbox mounting face to the front of the motor can (32.25 measured from the top of the output, less outputRise)
-    "plugAboveHeader" : 7 * millimeter, // How far the power plug stands above its header on the encoder board (measure)
-    "capWireAngle" : 90 * degree,       // Direction of the power plug's exit in the encoder cap, from motorAngle (the encoder plug exits opposite)
-    "floorClearance" : 8 * millimeter,  // Least gap under the motor's encoder cap
+    "capAllowance" : 3 * millimeter,    // Room kept below REV's encoder cap for a future cap / wire guide (not designed yet)
+    "floorClearance" : 10 * millimeter, // Least gap under that room
     // ---- Steering (servo beside the module)
     "modulePulleyTeeth" : 36,           // Module pulley teeth (GT2)
     "maxServoPulleyTeeth" : 72,         // Servo bracket and posts leave room for servo pulleys up to (teeth)
@@ -244,7 +243,8 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
         if (params.printLayout)
         {
             // Mate connectors mean nothing in the print layout: drop them, then lay the parts out.
-            opDeleteBodies(context, id + "dropMates", { "entities" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.MATE_CONNECTOR) });
+            opDeleteBodies(context, id + "dropMates", { "entities" : qUnion([qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.MATE_CONNECTOR),
+                    qCreatedBy(id + "housing" + "capSpace", EntityType.BODY)]) });
             layOutForPrinting(context, id + "layout", concatenateArrays([forkOut.print, housingOut.print]));
         }
         reportFeatureInfo(context, id, "FORK: " ~ forkOut.info ~ "   HOUSING: " ~ housingOut.info);
@@ -1431,67 +1431,23 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "value" : "Drive gear on the motor (" ~ toString(definition.motorGearTeeth) ~ "T, bolts to the output)" });
         const gearScrewGrip = gearZ1 - counterbore - outputFace;
 
-        // ---- Replacement encoder cap for the motor ------------------------------------------------------
-        // REV's cap lets both plugs (JST VH power, JST PH encoder) and their wires stick straight out of
-        // the bottom. This one replaces it: the same sleeve over the end of the motor can, room inside for
-        // the plugs, and a slot each side so the wires turn 90 degrees and leave sideways, then run up
-        // the motor. It's held on by a zip tie round its slit sleeve. Sizes along the motor are from
-        // REV's model (REV-41-1291), measured from the front of the motor can.
+        // ---- Room under the motor's encoder cap -------------------------------------------------------
+        // A proper encoder cap / wire guide is still to be designed. For now keep capAllowance of room
+        // below the end of REV's cap (82 mm below the front of the motor can, from REV's model
+        // REV-41-1291) and check that stays floorClearance off the floor. Shown as a thin placeholder
+        // disc (not printed).
         const canFrontZ = mountZ - definition.gearboxLength;
-        const capTopZ = canFrontZ - 54 * mm;                         // where REV's cap starts on the can
-        const sleeveEndZ = canFrontZ - 62 * mm;
-        const headerTopZ = canFrontZ - 71.8 * mm;                    // top of the power header (the taller one)
-        const capInnerEndZ = headerTopZ - definition.plugAboveHeader - 4 * mm;   // room for the wires to turn
-        const capBottomZ = capInnerEndZ - 2 * mm;
-        const capOuterR = min(21 * mm, driveC - definition.sweepRadius - 1 * mm);
-        const capCavityR = 19 * mm;                                  // the power header reaches 18.7 mm out
-        const capSleeveR = 18.4 * mm;                                // over the necked end of the can
-        if (capOuterR - capCavityR < 0.8 * mm)
-            throw regenError("The motor's encoder cap would hit the wheels as they steer: use more drive gear teeth.", ["steeringRatio"]);
-        if (capBottomZ < definition.floorClearance)
-            throw regenError("The motor's encoder cap would be only " ~ toString(roundToPrecision(capBottomZ / mm, 1)) ~
+        const capEndZ = canFrontZ - 82 * mm;
+        const capBottomZ = capEndZ - definition.capAllowance;
+        if (capBottomZ < definition.floorClearance - TOLERANCE.zeroLength * meter)
+            throw regenError("The motor's encoder end would be only " ~ toString(roundToPrecision(capBottomZ / mm, 1)) ~
                 " mm off the floor: raise the top plate (topPlateZ).", ["steeringRatio"]);
-        const ma = definition.motorAngle;
-        const capPlane = plane(vector(motorXY[0], motorXY[1], 0 * mm), vector(sin(ma), -cos(ma), 0), vector(cos(ma), sin(ma), 0));
-        const capAxis = line(vector(motorXY[0], motorXY[1], 0 * mm), vector(0, 0, 1));
-        const capGroove0 = capTopZ - 2.5 * mm;
-        const capGroove1 = capTopZ - 6 * mm;
-        const cap = housingRevolve(context, id + "encoderCap", capPlane, [
-                vector(capSleeveR, capTopZ), vector(capOuterR, capTopZ),
-                vector(capOuterR, capGroove0), vector(capOuterR - 0.8 * mm, capGroove0),
-                vector(capOuterR - 0.8 * mm, capGroove1), vector(capOuterR, capGroove1),
-                vector(capOuterR, capBottomZ), vector(0 * mm, capBottomZ),
-                vector(0 * mm, capInnerEndZ), vector(capCavityR, capInnerEndZ),
-                vector(capCavityR, sleeveEndZ), vector(capSleeveR, sleeveEndZ)
-        ], capAxis, "Motor encoder cap (replaces REV's; wires leave the sides; zip tie round the sleeve)");
-        var capCuts = [];
-        const capToWorld = transform(vector(motorXY[0], motorXY[1], 0 * mm));
-        const zLine = line(vector(0, 0, 0) * meter, vector(0, 0, 1));
-        // Wire exits: a slot each side, from just above the header tops down to the inside of the end.
-        for (var j = 0; j < 2; j += 1)
-        {
-            const exitId = id + ("capExit" ~ toString(j));
-            fCuboid(context, exitId, {
-                    "corner1" : vector(capCavityR - 1 * mm, -3 * mm, capInnerEndZ),
-                    "corner2" : vector(capOuterR + 1 * mm, 3 * mm, headerTopZ + 1 * mm)
-            });
-            opTransform(context, exitId + "place", { "bodies" : qCreatedBy(exitId, EntityType.BODY),
-                    "transform" : capToWorld * rotationAround(zLine, ma + definition.capWireAngle + j * 180 * degree) });
-            capCuts = append(capCuts, qCreatedBy(exitId, EntityType.BODY));
-        }
-        // Four slits in the sleeve so the zip tie can squeeze it onto the can.
-        for (var j = 0; j < 4; j += 1)
-        {
-            const slitId = id + ("capSlit" ~ toString(j));
-            fCuboid(context, slitId, {
-                    "corner1" : vector(capSleeveR - 1 * mm, -0.75 * mm, sleeveEndZ + 1 * mm),
-                    "corner2" : vector(capOuterR + 1 * mm, 0.75 * mm, capTopZ + 1 * mm)
-            });
-            opTransform(context, slitId + "place", { "bodies" : qCreatedBy(slitId, EntityType.BODY),
-                    "transform" : capToWorld * rotationAround(zLine, ma + 45 * degree + j * 90 * degree) });
-            capCuts = append(capCuts, qCreatedBy(slitId, EntityType.BODY));
-        }
-        opBoolean(context, id + "encoderCapCuts", { "tools" : qUnion(capCuts), "targets" : cap, "operationType" : BooleanOperationType.SUBTRACTION });
+        fCylinder(context, id + "capSpace", {
+                "bottomCenter" : vector(motorXY[0], motorXY[1], capBottomZ), "topCenter" : vector(motorXY[0], motorXY[1], capEndZ),
+                "radius" : 18 * mm
+        });
+        setProperty(context, { "entities" : qCreatedBy(id + "capSpace", EntityType.BODY), "propertyType" : PropertyType.NAME,
+                "value" : "Room under the encoder cap (placeholder, not printed)" });
 
         // ---- Mate connectors for the bought parts (Z points into the part; flip in the mate if needed) ----
         const up = vector(0, 0, 1);
@@ -1579,8 +1535,6 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         // the motor gear on its output, and the servo pulley (mateServo + mateHorn above already pair).
         addMate(context, id + "mateSteering", vector(0 * mm, 0 * mm, lowerZ), ex, up, lowerPlate,
                 "Steering axis (housing side; pairs with the fork's lower 6003 connector)");
-        addMate(context, id + "mateEncoderCap", vector(motorXY[0], motorXY[1], capTopZ), motorX, up, cap,
-                "Encoder cap: top of its sleeve, where REV's cap starts on the motor can");
         addMate(context, id + "mateMotorAxisPlate", vector(motorXY[0], motorXY[1], outputFace), motorX, up, top, "Motor axis (plate side)");
         addMate(context, id + "mateMotorAxisGear", vector(motorXY[0], motorXY[1], outputFace), motorX, up, motorGearParts, "Motor axis (gear side)");
         addMate(context, id + "mateCollarScrew", vector(0 * mm, 0 * mm, (collarZ0 + collarZ1) / 2), ex, up, collar,
@@ -1588,6 +1542,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
 
         const xLine = line(vector(0, 0, 0) * meter, vector(1, 0, 0));
         const yLine = line(vector(0, 0, 0) * meter, vector(0, 1, 0));
+        const zLine = line(vector(0, 0, 0) * meter, vector(0, 0, 1));
         const housingPrint = [
                 { "part" : qUnion([forkOut.fork, modulePulley]), "rotation" : identityTransform(),
                   "name" : "fork top with the module pulley: upright (pause for the 6003)" },
@@ -1601,12 +1556,11 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 { "part" : collar, "rotation" : identityTransform(), "name" : "shaft collar" },
                 { "part" : shaftGear, "rotation" : identityTransform(), "name" : "drive gear on the hex: ring up" },
                 { "part" : bridgeSleeve, "rotation" : identityTransform(), "name" : "bridge hex sleeve" },
-                { "part" : motorGearParts, "rotation" : rotationAround(xLine, 180 * degree), "name" : "motor gear: gear face down, hub up" },
-                { "part" : cap, "rotation" : rotationAround(xLine, 180 * degree), "name" : "encoder cap: open end down" }
+                { "part" : motorGearParts, "rotation" : rotationAround(xLine, 180 * degree), "name" : "motor gear: gear face down, hub up" }
         ];
         const housingInfo =
                 "Motor " ~ toString(roundToPrecision(driveC / mm, 1)) ~ " mm from the axis (" ~ toString(roundToPrecision(motorClear / mm, 1)) ~ " mm clear of the wheels)" ~
-                "  |  Encoder cap " ~ toString(roundToPrecision(capBottomZ / mm, 1)) ~ " mm off the floor" ~
+                "  |  Motor's encoder end (with the room under it) " ~ toString(roundToPrecision(capBottomZ / mm, 1)) ~ " mm off the floor" ~
                 "  |  Motor mounting screws M3 x " ~ toString(roundToPrecision((definition.motorWeb + 4 * mm) / mm, 0)) ~
                 "  |  Servo clear of the wheels by " ~ toString(roundToPrecision(servoClear / mm, 1)) ~ " mm" ~
                 "  |  Steering belt: " ~ toString(roundToPrecision(beltLength / mm, 1)) ~ " mm (" ~
