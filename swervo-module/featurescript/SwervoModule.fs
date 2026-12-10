@@ -100,7 +100,7 @@ const SHOULDER_HEIGHT = 1.0 * millimeter;     // raised ring on the fork top und
 const TUBE_D = 17 * millimeter;
 const GT2_PITCH = 2 * millimeter;
 // Shallowest slope (from horizontal) the printer handles without supports: used for the
-// teardrop tops on horizontal holes and the slopes under the module pulley's flanges.
+// slopes under and over the module pulley's teeth.
 const OVERHANG = 30 * degree;
 
 const FORK_FIXED = {
@@ -599,12 +599,10 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         });
         opBoolean(context, id + "gearBackClearCut", { "tools" : qCreatedBy(id + "gearBackClear", EntityType.BODY), "targets" : gearBack,
                 "operationType" : BooleanOperationType.SUBTRACTION });
-        fCylinder(context, id + "gearBackDisc", {
-                "bottomCenter" : vector(0 * mm, gearHeelY + 0.01 * mm, axleZ), "topCenter" : vector(0 * mm, gearBackY, axleZ),
-                "radius" : bevelRadiusOnHeelPlane(rg, rp, -m * (1.25 + xs), gg)
-        });
         // The gear is printed as part of the -Y wheel half (it overlaps that half's axle tube).
-        halves[-1] = qUnion([halves[-1], gearTeethBody, gearBack, qCreatedBy(id + "gearBackDisc", EntityType.BODY)]);
+        // (No separate back disc: its edge would sit exactly on the extended teeth's roots and touch
+        // them only along lines, which Onshape can't union.)
+        halves[-1] = qUnion([halves[-1], gearTeethBody, gearBack]);
         opBoolean(context, id + "gearIntoWheel", { "tools" : halves[-1], "operationType" : BooleanOperationType.UNION });
         setProperty(context, { "entities" : halves[-1], "propertyType" : PropertyType.NAME,
                 "value" : "Wheel half -Y (with the " ~ toString(definition.gearTeeth) ~ "T bevel gear and the dog tabs)" });
@@ -1258,7 +1256,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             setProperty(context, { "entities" : modulePulley, "propertyType" : PropertyType.NAME,
                     "value" : "Module pulley (NOT joined to the fork: unite them by hand)" });
             pulleyJoin = "  |  COULD NOT JOIN the module pulley to the fork (" ~ toString(forkBodies) ~ " fork bodies, " ~
-                    toString(pulleyBodies) ~ " pulley bodies): it is a separate part, unite it in Onshape";
+                    toString(pulleyBodies) ~ " pulley bodies; " ~ toString(error) ~ "): it is a separate part, unite it in Onshape";
         }
         const bearingDropZ = hubZ - forkOut.bottomZ;
 
@@ -1948,29 +1946,6 @@ function beltPointClearance(x is ValueWithUnits, y is ValueWithUnits, r1 is Valu
         best = min(best, sqrt(ex * ex + ey * ey));
     }
     return best;
-}
-
-/**
- * The pointed top of a teardrop for a hole of radius r along Y (centre at x = 0, z = zc), from y0 to y1:
- * sides at OVERHANG from horizontal meeting above the hole, so it prints without supports. Subtract it with the hole.
- */
-function teardropTop(context is Context, id is Id, zc is ValueWithUnits, r is ValueWithUnits, y0 is ValueWithUnits, y1 is ValueWithUnits) returns Query
-{
-    const ya = min(y0, y1);
-    const yb = max(y0, y1);
-    // Sides at OVERHANG from horizontal, tangent to the hole, meeting above it.
-    const tx = r * sin(OVERHANG);
-    const tz = r * cos(OVERHANG);
-    const sketchId = id + "sketch";
-    // Sketch plane: x along X, y along Z.
-    const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : plane(vector(0 * meter, ya, 0 * meter), vector(0, -1, 0), vector(1, 0, 0)) });
-    skPolyline(sketch, "drop", { "points" : [vector(-tx, zc + tz), vector(0 * meter, zc + r / cos(OVERHANG)), vector(tx, zc + tz),
-            vector(0 * meter, zc), vector(-tx, zc + tz)] });
-    skSolve(sketch);
-    opExtrude(context, id + "extrude", { "entities" : qSketchRegion(sketchId), "direction" : vector(0, 1, 0),
-            "endBound" : BoundingType.BLIND, "endDepth" : yb - ya });
-    opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
-    return qCreatedBy(id + "extrude", EntityType.BODY);
 }
 
 /** Distance from point q to the segment a-b (2D length vectors). */
