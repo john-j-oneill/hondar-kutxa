@@ -452,28 +452,19 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                 "radius" : hexCorner + 0.4 * mm
         });
         forkCuts = concatenateArrays([forkCuts, [qCreatedBy(id + "hexSeat", EntityType.BODY), qCreatedBy(id + "hexBore", EntityType.BODY)]]);
-        if (!FLOATING_HOLE_CUTS)
-        {
-            // The inner race needs room to spin just above the bearing (the bridge layers give it that when they're on).
-            fCylinder(context, id + "hexRaceRelief", {
-                    "bottomCenter" : vector(0 * mm, 0 * mm, forkTop0 + B608_W - 0.1 * mm),
-                    "topCenter" : vector(0 * mm, 0 * mm, forkTop0 + B608_W + 0.6 * mm),
-                    "radius" : B608_INNER_RACE / 2
-            });
-            forkCuts = append(forkCuts, qCreatedBy(id + "hexRaceRelief", EntityType.BODY));
-        }
-        // Floating-hole bridge layers over the 608 seat (the fork top prints upright): a slot as wide as
-        // the inner ring, then a square, which also leaves the inner ring room to spin; then a slot
-        // and a square as wide as the hex bore.
+        // Floating-hole bridge layers over the 608 seat (the fork top prints upright), always cut here:
+        // the seat steps in twice (to the inner ring's relief, then the hex bore), which the slicer's
+        // counterbore bridging doesn't handle. A slot as wide as the inner ring, then a square (which
+        // also leaves the inner ring room to spin); then a slot and a square as wide as the hex bore.
         const seatTop = vector(0 * mm, 0 * mm, forkTop0 + B608_W);
         const seatR = (B608_OD + definition.seatOversize) / 2;
         const raceR = B608_INNER_RACE / 2;
         const boreR = hexCorner + 0.4 * mm;
         forkCuts = concatenateArrays([forkCuts, [
-                bridgeLayer(context, id + "seatBridge1", seatTop, vector(0, 0, 1), vector(1, 0, 0), seatR, raceR, LAYER),
-                bridgeLayer(context, id + "seatBridge2", seatTop + vector(0 * mm, 0 * mm, LAYER), vector(0, 0, 1), vector(1, 0, 0), raceR, raceR, LAYER),
-                bridgeLayer(context, id + "seatBridge3", seatTop + vector(0 * mm, 0 * mm, 2 * LAYER), vector(0, 0, 1), vector(0, 1, 0), raceR, boreR, LAYER),
-                bridgeLayer(context, id + "seatBridge4", seatTop + vector(0 * mm, 0 * mm, 3 * LAYER), vector(0, 0, 1), vector(0, 1, 0), boreR, boreR, LAYER)]]);
+                floatingHoleLayer(context, id + "seatBridge1", seatTop, vector(0, 0, 1), vector(1, 0, 0), seatR, raceR, LAYER),
+                floatingHoleLayer(context, id + "seatBridge2", seatTop + vector(0 * mm, 0 * mm, LAYER), vector(0, 0, 1), vector(1, 0, 0), raceR, raceR, LAYER),
+                floatingHoleLayer(context, id + "seatBridge3", seatTop + vector(0 * mm, 0 * mm, 2 * LAYER), vector(0, 0, 1), vector(0, 1, 0), raceR, boreR, LAYER),
+                floatingHoleLayer(context, id + "seatBridge4", seatTop + vector(0 * mm, 0 * mm, 3 * LAYER), vector(0, 0, 1), vector(0, 1, 0), boreR, boreR, LAYER)]]);
         // Over each arm slot: a slot across the pocket through both screw holes, then a square at each.
         for (var s in [-1, 1])
         {
@@ -2122,6 +2113,13 @@ function bridgeLayer(context is Context, id is Id, centre is Vector, up is Vecto
 {
     if (!FLOATING_HOLE_CUTS)
         return qNothing();
+    return floatingHoleLayer(context, id, centre, up, u, halfU, halfV, thickness);
+}
+
+/** The same box as bridgeLayer, cut whatever FLOATING_HOLE_CUTS says. */
+function floatingHoleLayer(context is Context, id is Id, centre is Vector, up is Vector, u is Vector, halfU is ValueWithUnits,
+    halfV is ValueWithUnits, thickness is ValueWithUnits) returns Query
+{
     const sketchId = id + "sketch";
     const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : plane(centre, up, u) });
     skRectangle(sketch, "box", { "firstCorner" : vector(-halfU, -halfV), "secondCorner" : vector(halfU, halfV) });
