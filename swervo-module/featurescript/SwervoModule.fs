@@ -264,7 +264,12 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
                     qCreatedBy(id + "housing" + "capSpace", EntityType.BODY)]) });
             layOutForPrinting(context, id + "layout", concatenateArrays([forkOut.print, housingOut.print]));
         }
-        reportFeatureInfo(context, id, forkOut.info ~ "  |  " ~ housingOut.info);
+        // Build numbers (screw lengths, belt, hex shaft, print pauses...) go into the Part Studio's
+        // variable table as #swervo_..., to look up when you need them, rather than a popup.
+        for (var entry in mergeMaps(forkOut.vars, housingOut.vars))
+            setVariable(context, "swervo_" ~ entry.key, entry.value);
+        if (housingOut.warning != "")
+            reportFeatureWarning(context, id, housingOut.warning);
     });
 
 /** The steering part. Returns the fork query, the lower 6003's height, the steering sweep and an info string. */
@@ -784,8 +789,9 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                 "bottomZ" : forkTop0,                 // lowest point of the fork top, on the bed when printed upright
                 "sweep" : steerSweep,
                 "shaftBottom" : pinionToeZ,
-                "info" : "Long axle screw M3 x " ~ screwSize(longScrew) ~
-                        "  |  Arm screws M3 x " ~ screwSize(forkTop1 - armHeadDepth - forkTop0 - slotDepth + 5 * mm)
+                "vars" : {
+                        "axleLongScrew" : screwSize(longScrew),
+                        "armScrew" : screwSize(forkTop1 - armHeadDepth - forkTop0 - slotDepth + 5 * mm) }
         };
 }
 
@@ -1339,7 +1345,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         {
             setProperty(context, { "entities" : modulePulley, "propertyType" : PropertyType.NAME,
                     "value" : "Module pulley (NOT joined to the fork: unite them by hand)" });
-            pulleyJoin = "  |  COULD NOT JOIN the module pulley to the fork (" ~ toString(forkBodies) ~ " fork bodies, " ~
+            pulleyJoin = "Could not join the module pulley to the fork (" ~ toString(forkBodies) ~ " fork bodies, " ~
                     toString(pulleyBodies) ~ " pulley bodies; " ~ toString(error) ~ "): it is a separate part, unite it in Onshape";
         }
         const bearingDropZ = hubZ - forkOut.bottomZ;
@@ -1653,17 +1659,19 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 { "part" : bridgeSleeve, "rotation" : identityTransform(), "name" : "bridge hex sleeve" },
                 { "part" : motorGearParts, "rotation" : rotationAround(xLine, 180 * degree), "name" : "motor gear: gear face down, hub up" }
         ];
-        const housingInfo =
-                "Belt " ~ toString(roundToPrecision(beltLength / mm, 0)) ~ " mm (the slots take " ~
-                toString(roundToPrecision(beltShortest / mm, 0)) ~ "-" ~ toString(roundToPrecision(beltLongest / mm, 0)) ~ ")" ~
-                "  |  Hex shaft " ~ toString(roundToPrecision((bridgeZ0 + B608_W + 1 * mm - forkOut.shaftBottom) / mm, 0)) ~ " mm" ~
-                "  |  Pauses: fork top at Z " ~ toString(roundToPrecision(bearingDropZ / mm, 1)) ~ " (6003), servo pulley at Z " ~
-                toString(roundToPrecision(magnetPauseZ / mm, 1)) ~ " (magnet)" ~
-                "  |  Motor M3 x " ~ screwSize(definition.motorWeb + 4 * mm) ~ ", motor gear M3 x " ~ screwSize(gearScrewGrip + 4 * mm) ~
-                ", collar M3 x " ~ screwSize(collarClampScrew) ~
-                "  |  Motor end " ~ toString(roundToPrecision(capBottomZ / mm, 0)) ~ " mm off the floor" ~
-                pulleyJoin;
-        return { "print" : housingPrint, "info" : housingInfo };
+        const housingVars = {
+                "beltLength" : roundToPrecision(beltLength / mm, 1) * mm,
+                "beltShortest" : roundToPrecision(beltShortest / mm, 1) * mm,
+                "beltLongest" : roundToPrecision(beltLongest / mm, 1) * mm,
+                "hexShaftLength" : roundToPrecision((bridgeZ0 + B608_W + 1 * mm - forkOut.shaftBottom) / mm, 1) * mm,
+                "pauseForkTop6003" : roundToPrecision(bearingDropZ / mm, 2) * mm,
+                "pauseServoPulleyMagnet" : roundToPrecision(magnetPauseZ / mm, 2) * mm,
+                "motorScrew" : screwSize(definition.motorWeb + 4 * mm),
+                "motorGearScrew" : screwSize(gearScrewGrip + 4 * mm),
+                "collarScrew" : screwSize(collarClampScrew),
+                "motorEndOffFloor" : roundToPrecision(capBottomZ / mm, 1) * mm
+        };
+        return { "print" : housingPrint, "vars" : housingVars, "warning" : pulleyJoin };
 }
 
 /** Revolves a closed polygon (2D points in the plane's coordinates) a full turn and names the body. */
@@ -2126,8 +2134,8 @@ function floatingHoleLayer(context is Context, id is Id, centre is Vector, up is
     return qCreatedBy(id + "extrude", EntityType.BODY);
 }
 
-/** The longest common M3 screw length (in mm, as text) that is no longer than len. */
-function screwSize(len is ValueWithUnits) returns string
+/** The longest common M3 screw length that is no longer than len. */
+function screwSize(len is ValueWithUnits) returns ValueWithUnits
 {
     var best = 4;
     for (var l in [4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 30, 35, 40, 45, 50])
@@ -2135,5 +2143,5 @@ function screwSize(len is ValueWithUnits) returns string
         if (l * millimeter <= len + 0.01 * millimeter)
             best = l;
     }
-    return toString(best);
+    return best * millimeter;
 }

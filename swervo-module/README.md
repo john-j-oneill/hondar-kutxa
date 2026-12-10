@@ -72,12 +72,15 @@ output, so 26.25 mm from its mounting face; output holes on a 16 mm circle)
 and the AS5600 board (holes on a 16 mm square). The motor diameter is still
 from the spec sheet.
 
-The feature's info line gives what you need while building: screw lengths
-(rounded down to a common size), the belt length and the range the slots
-take, the hex shaft length, the two print pauses (the lower 6003 in the fork
-top, the magnet in the servo pulley) and how far the motor's end is off the
-floor. Clearances are checked, not reported: the feature stops with an error
-if anything would hit.
+The numbers you need while building go into the Part Studio's variable table
+(the "Variables" panel), as `#swervo_...`: screw lengths rounded down to a
+common size (`axleLongScrew`, `armScrew`, `motorScrew`, `motorGearScrew`,
+`collarScrew`), the belt length and the range the slots take
+(`beltLength`, `beltShortest`, `beltLongest`), `hexShaftLength`, the two
+print pauses (`pauseForkTop6003`, `pauseServoPulleyMagnet`) and
+`motorEndOffFloor`. The feature shows no popup unless something's wrong.
+Clearances are checked, not reported: it stops with an error if anything
+would hit.
 
 ### Exporting for printing
 
@@ -86,7 +89,7 @@ out for printing**. Every printed part is turned to its print orientation,
 set down on Z = 0 and spread out in rows. The mate connectors and the hex
 shaft are left out. Export from there; your assembly keeps using the
 assembled instance, so nothing it references moves. The two print pauses on
-the info line (the 6003 in the fork top, the magnet in the servo pulley) are
+the variable table (the 6003 in the fork top, the magnet in the servo pulley) are
 measured from the bed in these orientations.
 
 Where a hole goes up through the ceiling of a bigger pocket in these
@@ -145,19 +148,19 @@ Bought parts:
 | 1 | REV HD Hex motor + UltraPlanetary, one 5:1 stage | 6 × M3 on a 32 mm circle; output disc 22 mm, 6 mm proud, 5 tapped M3 on a hex pattern (the 6th place is a set screw) |
 | 1 | MG995 servo with its round disc horn and centre screw | |
 | 1 | AS5600 board + 6 × 2.5 mm diametric magnet | magnet is printed into the servo pulley |
-| 1 | 5 mm aluminium hex shaft, about 110 mm | from the pinion toe to above the bridge 608: see the housing info line |
+| 1 | 5 mm aluminium hex shaft, about 110 mm | from the pinion toe to above the bridge 608: `#swervo_hexShaftLength` |
 | 1 | GT2 closed belt, 6 mm wide: 160 mm (80T) for 1:1 steering, 200 mm (100T) for 2:1 | the bracket's slots take 158–170 mm with 36T:36T and 197–209 mm with 36T:72T |
 | 23 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 2 bridge feet, 4 servo tabs, 2 bracket, 4 AS5600 bosses, 1 collar |
 | 2 | DIN 9021 (large) M3 washer | axle ends; each clamps a 608's inner ring |
 | 1 | M3 × ~8 | −Y axle end, into the −Y half's outer insert |
-| 1 | M3 × 20 (length on the info line) | through the +Y half into the insert in the end of the −Y half's axle tube: clamps the two halves together |
+| 1 | M3 × 20 (`#swervo_axleLongScrew`) | through the +Y half into the insert in the end of the −Y half's axle tube: clamps the two halves together |
 | 4 | M3 × ~10 | fork arms to fork top (heads sunk into the plate) |
 | 4 | M3 × ~16 | top plate to posts |
 | 2 | M3 × ~16 | hex bridge to top plate |
 | 4 | M3 | servo tabs into the bracket (length depends on the servo's tabs) |
 | 2 | M3 | servo bracket to top plate, through the slots |
 | 6 | M3 × ~7 | top plate (3 mm web) into the gearbox |
-| 5 | M3 socket head | motor gear into the gearbox output (length on the info line, about M3 × 20) |
+| 5 | M3 socket head | motor gear into the gearbox output (`#swervo_motorGearScrew`, about M3 × 12) |
 | 1 | M3 × ~10 | shaft collar clamp |
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) |
 | 4 | M3 × 6 | AS5600 board up into the bosses under its pad |
@@ -166,7 +169,7 @@ Printed parts (PETG unless noted):
 
 | Part | Print notes |
 |---|---|
-| Fork top (with the 36T module pulley) | upright, as it sits on the robot. Pause at the height on the info line, check the 6003 sits flat on the raised ring just below the printed tube's top, and resume: the pulley's hub prints 0.3 mm over the bearing's inner ring. Block supports under the hub (the slicer can't see the bearing). The pulley's slopes and the axle seats' teardrop tops are at 30° (`OVERHANG`). Supports under the fork's top plate, between the arms, are fine (PLA interface) |
+| Fork top (with the 36T module pulley) | upright, as it sits on the robot. Pause at `#swervo_pauseForkTop6003`, check the 6003 sits flat on the raised ring just below the printed tube's top, and resume: the pulley's hub prints 0.3 mm over the bearing's inner ring. Block supports under the hub (the slicer can't see the bearing). The pulley's slopes and the axle seats' teardrop tops are at 30° (`OVERHANG`). Supports under the fork's top plate, between the arms, are fine (PLA interface) |
 | 2 × fork arm | on the inner face, bearing seat opening upward (no supports) |
 | Wheel half −Y (with the 24T bevel gear and the dog tabs) | on its side, axle vertical, gear teeth up |
 | Wheel half +Y | on its side, axle vertical |
@@ -177,7 +180,7 @@ Printed parts (PETG unless noted):
 | Servo bracket | |
 | Hex bridge | |
 | Hex sleeve for the bridge 608 | |
-| Servo pulley (36T or 72T GT2) | top face up; pause at the height on the info line and drop the magnet in. The top of the teeth slopes out at 30° instead of a flat flange, so it needs no supports |
+| Servo pulley (36T or 72T GT2) | top face up; pause at `#swervo_pauseServoPulleyMagnet` and drop the magnet in. The top of the teeth slopes out at 30° instead of a flat flange, so it needs no supports |
 | Shaft collar | |
 | Drive gear on the hex (42T) | |
 | Drive gear on the motor (42T) | |
