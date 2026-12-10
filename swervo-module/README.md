@@ -28,11 +28,11 @@ settings (58 mm wheel):
 | 59.5–69.5 | Fork top plate, with a 608 for the hex shaft |
 | 70.5–80.5 | Lower 6003 (locating): captured on the fork's tube during the print, held in the lower plate |
 | 86.8–95.8 | GT2 steering pulleys and belt; the module pulley is part of the fork (its hub sits on the lower 6003's inner ring), the servo pulley's base hangs down to 83.5 |
-| 105–117 | Top plate: upper 6003 (floating), motor (gearbox up in a pocket, 3 mm web), servo bracket slots |
-| about 11–42 | Replacement encoder cap at the bottom of the motor, wires leaving its sides |
-| 117.5–124.5 | Shaft collar on the hex |
-| 124.5–132.5 | Drive gears, 42T : 42T, module 1.25 |
-| 133.5–143.5 | Hex bridge with a 608 |
+| 120–132 | Top plate: upper 6003 (floating), motor (gearbox up in a pocket, 3 mm web), servo bracket slots |
+| about 12–43 | Replacement encoder cap at the bottom of the motor, wires leaving its sides |
+| 132.5–139.5 | Shaft collar on the hex |
+| 139.5–147.5 | Drive gears, 42T : 42T, module 1.25 |
+| 148.5–158.5 | Hex bridge with a 608 |
 
 The drive motor (REV HD Hex with one 5:1 UltraPlanetary stage) hangs upside
 down from the top plate beside the module, its gearbox up in a pocket. The
@@ -132,7 +132,7 @@ Bought parts:
 | 1 | REV HD Hex motor + UltraPlanetary, one 5:1 stage | 6 × M3 on a 32 mm circle; output disc 22 mm, 6 mm proud, 5 tapped M3 on a hex pattern (the 6th place is a set screw) |
 | 1 | MG995 servo with its round disc horn and centre screw | |
 | 1 | AS5600 board + 6 × 2.5 mm diametric magnet | magnet is printed into the servo pulley |
-| 1 | 5 mm aluminium hex shaft, about 103 mm | from the pinion toe to above the bridge 608: see the housing info line |
+| 1 | 5 mm aluminium hex shaft, about 118 mm | from the pinion toe to above the bridge 608: see the housing info line |
 | 1 | GT2 closed belt, 6 mm wide: 160 mm (80T) for 1:1 steering, 200 mm (100T) for 2:1 | the bracket's slots take 158–170 mm with 36T:36T and 197–209 mm with 36T:72T |
 | 19 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 2 bridge feet, 4 servo tabs, 2 bracket, 1 collar |
 | 2 | DIN 9021 (large) M3 washer | axle ends; each clamps a 608's inner ring |
