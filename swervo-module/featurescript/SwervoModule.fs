@@ -178,7 +178,7 @@ const HOUSING_FIXED = {
     "hornBoltCircle" : 14.5 * millimeter, // Horn holes used for screws: bolt circle, centre to centre (measured)
     "hornScrews" : 4,                   // Horn screws (the small self-tappers from the servo kit)
     "hornScrewLength" : 11.5 * millimeter, // Horn screw length under the head (measured)
-    "hornScrewHole" : 2.4 * millimeter, // Horn screw clearance hole (measure the thread)
+    "hornScrewHole" : 2.3 * millimeter, // Horn screw clearance hole (thread measured 2.03 mm)
     "hornScrewHeadD" : 5 * millimeter,  // Horn screw head diameter (measured)
     "hornScrewPoke" : 1 * millimeter,   // How far the horn screws come out under the horn, so their taper is past it
     "hornUnderGap" : 6.4 * millimeter,  // Gap between the underside of the horn and the servo's case (measured)
