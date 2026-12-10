@@ -154,8 +154,7 @@ const HOUSING_FIXED = {
     "outputBoltAngle" : 0 * degree,     // Output: angle of the first hole
     "outputRise" : 6 * millimeter,      // Output face height above the mounting face (measure; minus if sunk)
     "motorWeb" : 3 * millimeter,        // Top plate left over the gearbox, which sits up in a pocket from below
-    "gearboxAcrossFlats" : 38 * millimeter, // The gearbox is a hexagon: across its flats, for that pocket
-    "gearboxHexAngle" : 0 * degree,     // Turn of the pocket's hexagon about the motor (a corner points along motorAngle at 0)
+    "gearboxAcrossFlats" : 38 * millimeter, // The gearbox is a hexagon (its mounting bolts are on the flats): across its flats, for that pocket
     "gearboxLength" : 18 * millimeter,  // Gearbox mounting face to the front of the motor can (measure)
     "plugAboveHeader" : 7 * millimeter, // How far the power plug stands above its header on the encoder board (measure)
     "capWireAngle" : 90 * degree,       // Direction of the power plug's exit in the encoder cap, from motorAngle (the encoder plug exits opposite)
@@ -1044,7 +1043,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         var pocketPts = [];
         for (var i = 0; i <= 6; i += 1)
         {
-            const pa = definition.gearboxHexAngle + (i % 6) * 60 * degree;
+            const pa = 30 * degree + (i % 6) * 60 * degree;          // corners between the bolts, which face the flats
             pocketPts = append(pocketPts, vector(pocketCornerR * cos(pa), pocketCornerR * sin(pa)));
         }
         skPolyline(pocketSketch, "pocket", { "points" : pocketPts });
