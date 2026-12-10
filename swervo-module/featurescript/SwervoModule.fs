@@ -493,17 +493,23 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
             // inner ring and an 8 mm journal through it, with a hole for a heat-set insert so an M3
             // screw and washer can clamp the inner ring from outside. The journal stops 0.3 mm short of
             // the bearing's outer face, so the washer clamps the inner ring rather than the plastic.
+            // The tube flares into the wheel's side with a 45 degree chamfer rather than a sharp corner.
+            const flare = 1.5 * mm;
             const tube = revolvePolygon(context, id + ("axleTube" ~ tag), axlePlane, [
                     vector(s * halfGap, 0 * mm), vector(s * hubOut, 0 * mm),
-                    vector(s * hubOut, definition.axleTubeRadius), vector(s * halfGap, definition.axleTubeRadius)
+                    vector(s * hubOut, definition.axleTubeRadius + flare), vector(s * dish, definition.axleTubeRadius + flare),
+                    vector(s * (dish - flare), definition.axleTubeRadius), vector(s * halfGap, definition.axleTubeRadius)
             ], axleAxis, "Axle tube");
             const journalEnd = armOut - 0.3 * mm;
             const journal = revolvePolygon(context, id + ("journal" ~ tag), axlePlane, [
                     vector(s * (hubOut - 0.5 * mm), 0 * mm), vector(s * journalEnd, 0 * mm),
                     vector(s * journalEnd, definition.journalDiameter / 2),
-                    vector(s * (armIn + definition.wall), definition.journalDiameter / 2),
+                    vector(s * (armIn + definition.wall + 0.3 * mm), definition.journalDiameter / 2),
+                    vector(s * (armIn + definition.wall), definition.journalDiameter / 2 + 0.3 * mm),   // under the ring's bore chamfer
                     vector(s * (armIn + definition.wall), definition.collarRadius),
-                    vector(s * (hubOut - 0.5 * mm), definition.collarRadius)
+                    vector(s * (hubOut + 1 * mm), definition.collarRadius),
+                    vector(s * hubOut, definition.collarRadius + 1 * mm),       // 45 degree chamfer into the side
+                    vector(s * (hubOut - 0.5 * mm), definition.collarRadius + 1 * mm)
             ], axleAxis, "Journal");
             const half = qUnion([wheel, tube, journal]);
             opBoolean(context, id + ("halfUnion" ~ tag), { "tools" : half, "operationType" : BooleanOperationType.UNION });
@@ -566,14 +572,24 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         // every tooth runs to the apex. The pinion has a tooth centred on the line where the two
         // pitch cones touch (towards -Y) and the gear a gap there, so they mesh as generated.
         const apex = vector(0 * mm, 0 * mm, axleZ);
+        // Behind the heel, the gear's teeth carry straight on out to the wheel's side (so there's no
+        // overhanging pocket behind them to print), except within reach of the pinion's heel.
         const gearTeethBody = bevelGear(context, id + "gear", apex, vector(0, -1, 0), vector(0, 0, 1), definition.gearTeeth, gg,
-                m, -xs, toeFraction, 180 * degree / definition.gearTeeth, definition.bevelBacklash);
+                m, -xs, toeFraction, 180 * degree / definition.gearTeeth, definition.bevelBacklash, dishNeg - rp + 0.2 * mm);
+        const gearBack = qCreatedBy(id + "gear" + "back", EntityType.BODY);
+        fCylinder(context, id + "gearBackClear", {
+                "bottomCenter" : vector(0 * mm, 0 * mm, axleZ + definition.axleTubeRadius + 0.5 * mm),
+                "topCenter" : vector(0 * mm, 0 * mm, axleZ + R),
+                "radius" : pinionOuter + gap
+        });
+        opBoolean(context, id + "gearBackClearCut", { "tools" : qCreatedBy(id + "gearBackClear", EntityType.BODY), "targets" : gearBack,
+                "operationType" : BooleanOperationType.SUBTRACTION });
         fCylinder(context, id + "gearBackDisc", {
                 "bottomCenter" : vector(0 * mm, gearHeelY + 0.01 * mm, axleZ), "topCenter" : vector(0 * mm, gearBackY, axleZ),
                 "radius" : bevelRadiusOnHeelPlane(rg, rp, -m * (1.25 + xs), gg)
         });
         // The gear is printed as part of the -Y wheel half (it overlaps that half's axle tube).
-        halves[-1] = qUnion([halves[-1], gearTeethBody, qCreatedBy(id + "gearBackDisc", EntityType.BODY)]);
+        halves[-1] = qUnion([halves[-1], gearTeethBody, gearBack, qCreatedBy(id + "gearBackDisc", EntityType.BODY)]);
         opBoolean(context, id + "gearIntoWheel", { "tools" : halves[-1], "operationType" : BooleanOperationType.UNION });
         setProperty(context, { "entities" : halves[-1], "propertyType" : PropertyType.NAME,
                 "value" : "Wheel half -Y (with the " ~ toString(definition.gearTeeth) ~ "T bevel gear and the dog tabs)" });
@@ -582,7 +598,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         // Pinion on the hex shaft: heel at axleZ + rg, toe nearer the apex, a back disc up to pinionBackZ.
         const pinionToeZ = axleZ + rg * toeFraction;
         const pinionTeethBody = bevelGear(context, id + "pinion", apex, vector(0, 0, 1), vector(0, -1, 0), definition.pinionTeeth, gp,
-                m, xs, toeFraction, 0 * degree, definition.bevelBacklash);
+                m, xs, toeFraction, 0 * degree, definition.bevelBacklash, 0 * mm);
         const pinionRootHeel = bevelRadiusOnHeelPlane(rp, rg, -m * (1.25 - xs), gp);
         if (pinionRootHeel * toeFraction - hexCorner < 0.6 * mm)
             throw regenError("The pinion's toe is too thin around the hex (" ~
@@ -1622,10 +1638,11 @@ function bevelRadiusOnHeelPlane(r is ValueWithUnits, a0 is ValueWithUnits, h is 
  * A straight bevel gear: heel outline on the heel plane, the same outline scaled by toeFraction on
  * the toe plane, lofted. apex: where the cone axes meet; axisDir: from the apex towards the heel;
  * xDir: perpendicular to it, the direction of the first tooth's centre at phase 0. x: profile shift.
+ * backDepth > 0 also extrudes the heel outline that far on back from the heel (body id + "back").
  */
 function bevelGear(context is Context, id is Id, apex is Vector, axisDir is Vector, xDir is Vector, teeth is number,
     delta is ValueWithUnits, m is ValueWithUnits, x is number, toeFraction is number, phase is ValueWithUnits,
-    backlash is ValueWithUnits) returns Query
+    backlash is ValueWithUnits, backDepth is ValueWithUnits) returns Query
 {
     const pa = 20 * degree;
     const r = m * teeth / 2;
@@ -1684,6 +1701,12 @@ function bevelGear(context is Context, id is Id, apex is Vector, axisDir is Vect
             "profileSubqueries" : [qSketchRegion(heelId), qSketchRegion(toeId)],
             "bodyType" : ToolBodyType.SOLID
     });
+    // Optionally the heel's tooth outline carried straight on back, away from the apex (id + "back").
+    if (backDepth > 0 * millimeter)
+    {
+        opExtrude(context, id + "back", { "entities" : qSketchRegion(heelId), "direction" : axisDir,
+                "endBound" : BoundingType.BLIND, "endDepth" : backDepth });
+    }
     opDeleteBodies(context, id + "deleteSketches", { "entities" : qUnion([qCreatedBy(heelId, EntityType.BODY), qCreatedBy(toeId, EntityType.BODY)]) });
     return qCreatedBy(id + "loft", EntityType.BODY);
 }
