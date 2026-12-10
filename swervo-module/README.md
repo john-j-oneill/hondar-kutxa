@@ -120,7 +120,7 @@ Bought parts:
 | 19 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 2 bridge feet, 4 servo tabs, 2 bracket, 1 collar |
 | 2 | DIN 9021 (large) M3 washer | axle ends; each clamps a 608's inner ring |
 | 1 | M3 × ~8 | −Y axle end, into the −Y half's outer insert |
-| 1 | M3 × 30 (length on the info line) | through the +Y half into the insert in the middle of the −Y half: clamps the two halves together |
+| 1 | M3 × 20 (length on the info line) | through the +Y half into the insert in the end of the −Y half's axle tube: clamps the two halves together |
 | 4 | M3 × ~10 | fork arms to fork top (heads sunk into the plate) |
 | 4 | M3 × ~16 | top plate to posts |
 | 2 | M3 × ~16 | hex bridge to top plate |
@@ -173,8 +173,9 @@ Printed parts (PETG unless noted):
    M3s from the top of the plate.
 6. **+Y arm**: the same from the +Y side; turn the wheel so the dog tabs line up
    with the notches as the halves meet. Then the long M3 and a large washer
-   from the +Y side, through the +Y half into the insert in the middle of the
-   −Y half. That clamps the halves together, so each bearing's lip stops the
+   from the +Y side, through the +Y half into the insert in the end of the −Y
+   half's axle tube (the joint is just inside the +Y wheel, so the screw is
+   only about 20 mm). That clamps the halves together, so each bearing's lip stops the
    pair moving towards the other side (including the bevel gear's push).
 7. **Lower plate**: lower it over the fork's pulley onto the lower 6003, so the
    bearing's outer ring presses up into the plate's seat. The lip's hole clears

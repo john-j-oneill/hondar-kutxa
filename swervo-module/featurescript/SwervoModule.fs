@@ -31,8 +31,10 @@ import(path : "onshape/std/common.fs", version : "2491.0");
  *   - Two wheel halves, each with an 8 mm journal through its arm's 608: an M3 and a
  *     large washer (DIN 9021) into a heat-set insert in the journal end clamp the
  *     inner ring, against a collar inside. The journal stops 0.3 mm short of the
- *     bearing face so the washer clamps the ring. The halves meet in the middle of the
- *     axle tube on three dog tabs, which carry the drive to the +Y wheel.
+ *     bearing face so the washer clamps the ring. The -Y half carries the axle tube
+ *     across to just short of the +Y wheel, where three dog tabs carry the drive into
+ *     the +Y half, and a long M3 from the +Y end into an insert in the tube's end
+ *     clamps the two together.
  *     Assembly: put the pinion part up into the fork top's 608; build each wheel half
  *     into its arm; slide the -Y arm and half in along the axle (the gear meshes as it
  *     comes in), screw it up; then the +Y arm and half (tabs into notches), screw it up.
@@ -460,11 +462,13 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         setProperty(context, { "entities" : arms[1], "propertyType" : PropertyType.NAME, "value" : "Fork arm +Y" });
 
         // ---- Wheel halves and treads -------------------------------------------------------
-        // Two printed halves, each with its own journal in its own arm. They meet at the middle of the
-        // axle tube, where dog tabs on the -Y half fit notches in the +Y half and carry the drive to the
-        // +Y wheel; each half is held along the axle by its own bearing (collar inside, screw and
-        // washer outside), so the tabs only have to take torque.
-        const halfGap = 0.1 * mm;                           // each half stops this far short of the middle
+        // Two printed halves, each with its own journal in its own arm. The -Y half (with the gear) carries
+        // the axle tube across, under the pinion, to just short of the +Y wheel's side, where its dog tabs
+        // fit notches in the +Y half and carry the drive to the +Y wheel. A long M3 from the +Y end into
+        // an insert in the end of the -Y half's tube clamps the two together; the joint sits well over to
+        // the +Y side so that screw stays short.
+        const halfGap = 0.1 * mm;                           // each half stops this far short of the joint
+        const jointY = dishPos - 1 * mm;                    // where the halves meet
         const tabLen = 3 * mm;
         const tabRIn = 2.5 * mm;
         const tabROut = definition.axleTubeRadius - 1.5 * mm;
@@ -495,11 +499,22 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
             // the bearing's outer face, so the washer clamps the inner ring rather than the plastic.
             // The tube flares into the wheel's side with a 45 degree chamfer rather than a sharp corner.
             const flare = 1.5 * mm;
-            const tube = revolvePolygon(context, id + ("axleTube" ~ tag), axlePlane, [
-                    vector(s * halfGap, 0 * mm), vector(s * hubOut, 0 * mm),
-                    vector(s * hubOut, definition.axleTubeRadius + flare), vector(s * dish, definition.axleTubeRadius + flare),
-                    vector(s * (dish - flare), definition.axleTubeRadius), vector(s * halfGap, definition.axleTubeRadius)
-            ], axleAxis, "Axle tube");
+            const tr = definition.axleTubeRadius;
+            var tubePts = [];
+            if (s < 0)
+            {
+                // From the -Y wheel's side right across to the joint.
+                tubePts = [vector(-hubOut, 0 * mm), vector(jointY - halfGap, 0 * mm), vector(jointY - halfGap, tr),
+                        vector(-(dish - flare), tr), vector(-dish, tr + flare), vector(-hubOut, tr + flare)];
+            }
+            else
+            {
+                // A short stub from the joint into the +Y wheel's side, flaring as it goes.
+                const y0 = jointY + halfGap;
+                tubePts = [vector(y0, 0 * mm), vector(hubOut, 0 * mm), vector(hubOut, tr + flare), vector(dish, tr + flare),
+                        vector(y0, max(tr, tr + flare - (dish - y0)))];
+            }
+            const tube = revolvePolygon(context, id + ("axleTube" ~ tag), axlePlane, tubePts, axleAxis, "Axle tube");
             const journalEnd = armOut - 0.3 * mm;
             const journal = revolvePolygon(context, id + ("journal" ~ tag), axlePlane, [
                     vector(s * (hubOut - 0.5 * mm), 0 * mm), vector(s * journalEnd, 0 * mm),
@@ -525,8 +540,8 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                         "radius" : definition.insertHole / 2
                 });
                 fCylinder(context, id + ("midInsert" ~ tag), {
-                        "bottomCenter" : vector(0 * mm, -halfGap - definition.insertDepth, axleZ),
-                        "topCenter" : vector(0 * mm, 1 * mm, axleZ),
+                        "bottomCenter" : vector(0 * mm, jointY - halfGap - definition.insertDepth, axleZ),
+                        "topCenter" : vector(0 * mm, jointY + 1 * mm, axleZ),
                         "radius" : definition.insertHole / 2
                 });
                 holes = [qCreatedBy(id + ("pilot" ~ tag), EntityType.BODY), qCreatedBy(id + ("midInsert" ~ tag), EntityType.BODY)];
@@ -534,7 +549,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
             else
             {
                 fCylinder(context, id + ("pilot" ~ tag), {
-                        "bottomCenter" : vector(0 * mm, -1 * mm, axleZ),
+                        "bottomCenter" : vector(0 * mm, jointY - 1 * mm, axleZ),
                         "topCenter" : vector(0 * mm, armOut + 1 * mm, axleZ),
                         "radius" : 1.7 * mm
                 });
@@ -550,9 +565,9 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         for (var i = 0; i < 3; i += 1)
         {
             const a0 = i * 120 * degree - 25 * degree;
-            tabs = append(tabs, sectorPrism(context, id + ("tab" ~ toString(i)), axleZ, -halfGap - 0.01 * mm, tabLen + halfGap,
+            tabs = append(tabs, sectorPrism(context, id + ("tab" ~ toString(i)), axleZ, jointY - halfGap - 0.01 * mm, tabLen + halfGap,
                     tabRIn, tabROut, a0, a0 + 50 * degree));
-            notches = append(notches, sectorPrism(context, id + ("notch" ~ toString(i)), axleZ, 0 * mm, tabLen + 0.4 * mm,
+            notches = append(notches, sectorPrism(context, id + ("notch" ~ toString(i)), axleZ, jointY, tabLen + 0.4 * mm,
                     tabRIn - 0.2 * mm, tabROut + 0.2 * mm, a0 - 4 * degree, a0 + 54 * degree));
         }
         // (A union joins everything in "tools"; it ignores "targets". After it, a query over all the
@@ -561,10 +576,10 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         opBoolean(context, id + "tabsOn", { "tools" : halves[-1], "operationType" : BooleanOperationType.UNION });
         opBoolean(context, id + "notchesIn", { "tools" : qUnion(notches), "targets" : halves[1], "operationType" : BooleanOperationType.SUBTRACTION });
 
-        addMate(context, id + "mateMidInsert", vector(0 * mm, -halfGap, axleZ), vector(1, 0, 0), vector(0, -1, 0), halves[-1],
-                "M3 insert in the middle of the axle (for the long screw)");
+        addMate(context, id + "mateMidInsert", vector(0 * mm, jointY - halfGap, axleZ), vector(1, 0, 0), vector(0, -1, 0), halves[-1],
+                "M3 insert in the end of the -Y half's axle tube (for the long screw)");
         // Long screw: head on the washer on the +Y bearing's outer face, tip just short of the insert's end.
-        const longScrew = armOut + 0.8 * mm + halfGap + definition.insertDepth - 0.5 * mm;
+        const longScrew = armOut + 0.8 * mm - (jointY - halfGap) + definition.insertDepth - 0.5 * mm;
 
         // ---- Bevel gears (straight teeth, Tredgold's approximation) -----------------------------
         // Each tooth outline is an involute spur tooth of the equivalent ("virtual") gear on the
