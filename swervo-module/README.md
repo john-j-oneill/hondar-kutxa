@@ -180,11 +180,8 @@ Printed parts (PETG unless noted):
 
 ## Outstanding issues
 
-- **Not yet regenerated**: the latest changes haven't been run in Onshape yet
-  (the merge into one feature, the pulley printed onto the fork over the
-  6003, involute drive gears, bevel teeth from a loft, sliding servo bracket,
-  printed-in magnet, fork trimming, mate connectors). Expect a round of
-  fixes.
+- **Not printed yet**: the feature regenerates in Onshape and the assembly
+  looks right, but nothing has been printed or fitted.
 - **Fit test**: print a collar, a servo pulley and a pinion, and the fork's
   tube with the 6003 dropped in, before a full module, to check the bearing seats, the GT2 grooves
   ("GT2 groove oversize"), the hex bores and the drive gear backlash.
