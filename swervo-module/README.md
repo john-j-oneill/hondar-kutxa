@@ -43,9 +43,10 @@ the motor and the servo bracket. The posts stand above the fork, where only
 the tube and the module pulley turn, so they can sit inside the wheels'
 sweep (31.6 mm). The top plate's two outer sides (away from the motor and
 the servo) are both exactly 30 mm from the steering axis (`outerEdge`), so
-every module has the same outline to build a frame on. The wheels' tread
-corners sweep 1.6 mm past that when the module is turned about 45°; set
-`outerEdge` to 32 if the plate edge has to cover them. The drive is a 160 mm GT2 belt
+every module has the same outline to build a frame on. Straight ahead the
+wheel reaches 29 mm. As it turns, its tread corners reach out to a peak of
+31.6 mm (counting them as square) at about 23.5°, and come back in to
+29.4 mm at 45°. Set `outerEdge` to 32 if the plate edge has to cover that peak. The drive is a 160 mm GT2 belt
 on two 28T pulleys (1:1), the same belt as the steering, so one belt does all
 eight jobs on the robot; 28T is what puts the motor just clear of the wheels'
 sweep (31.6 mm) on that belt. The motor slides ±0.8 mm in slots to tension it.
