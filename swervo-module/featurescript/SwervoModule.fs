@@ -132,12 +132,12 @@ const FORK_FIXED = {
     "wall" : 2.5 * millimeter,          // Wall around bearings
     "forkPlate" : 10 * millimeter,      // Top plate thickness
     "tubeDiameter" : 17 * millimeter,   // Swivel tube diameter (6003 bore)
-    "tubeTop" : 132 * millimeter       // Swivel tube top height (above the floor); set from the housing's top plate
+    "tubeTop" : 127 * millimeter       // Swivel tube top height (above the floor); set from the housing's top plate
 };
 
 const HOUSING_FIXED = {
     // ---- Stack
-    "topPlateZ" : 120 * millimeter,     // Top plate underside height: sets how high the hanging motor's encoder cap is off the floor
+    "topPlateZ" : 115 * millimeter,     // Top plate underside height: sets how high the hanging motor's encoder cap is off the floor
     "topPlateThickness" : 12 * millimeter, // Top plate thickness
     "lip" : 2 * millimeter,             // Bearing lip thickness
     "postRadius" : 38 * millimeter,     // Lower plate posts: distance from the axis
@@ -157,7 +157,7 @@ const HOUSING_FIXED = {
     "outputRise" : 6 * millimeter,      // Output face height above the mounting face (measure; minus if sunk)
     "motorWeb" : 3 * millimeter,        // Top plate left over the gearbox, which sits up in a pocket from below
     "gearboxAcrossFlats" : 38 * millimeter, // The gearbox is a hexagon (its mounting bolts are on the flats): across its flats, for that pocket
-    "gearboxLength" : 32.25 * millimeter, // Gearbox mounting face to the front of the motor can (measured, one 5:1 stage)
+    "gearboxLength" : 26.25 * millimeter, // Gearbox mounting face to the front of the motor can (32.25 measured from the top of the output, less outputRise)
     "plugAboveHeader" : 7 * millimeter, // How far the power plug stands above its header on the encoder board (measure)
     "capWireAngle" : 90 * degree,       // Direction of the power plug's exit in the encoder cap, from motorAngle (the encoder plug exits opposite)
     "floorClearance" : 8 * millimeter,  // Least gap under the motor's encoder cap
