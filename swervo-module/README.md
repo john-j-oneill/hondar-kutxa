@@ -90,11 +90,10 @@ measured from the bed in these orientations.
 Where a hole goes up through the ceiling of a bigger pocket in these
 orientations (the fork top's 608 seat and arm slots, the lower plate's 6003
 lip, the servo pulley's horn pocket, the motor gear's screw counterbores),
-the first layers over the pocket have "floating hole" cuts: a slot as wide as
-the hole right across the pocket, then a square, so every layer bridges wall
-to wall. They're sized for `LAYER` (0.2 mm); change it if you slice at a
-different layer height. The servo pulley's four horn screw holes start two
-layers above its pocket's ceiling: the screws pierce that thin skin.
+set Bambu Studio's **Bridge counterbore holes** to **Partially bridged**: it
+bridges round the hole itself. If your slicer can't, set `FLOATING_HOLE_CUTS`
+to true in the file and the feature cuts the same "floating hole" layers into
+the parts (a slot, then a square, each `LAYER` thick).
 
 The hex shaft is the one bought part the feature draws, because it's cut to
 a length only this design knows. Use real models for the bearings, motor,

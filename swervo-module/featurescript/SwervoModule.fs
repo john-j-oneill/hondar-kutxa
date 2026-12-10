@@ -102,9 +102,12 @@ const GT2_PITCH = 2 * millimeter;
 // Shallowest slope (from horizontal) the printer handles without supports: used for the
 // slopes under and over the module pulley's teeth.
 const OVERHANG = 30 * degree;
-// Layer height you slice at. Where a hole goes up through the ceiling of a bigger pocket (in the
-// print orientation), the first two layers over the pocket get "floating hole" cuts: a slot as wide
-// as the hole right across the pocket, then a square, so every layer can bridge wall to wall.
+// Where a hole goes up through the ceiling of a bigger pocket (in the print orientation), the
+// slicer has to bridge round the hole. Bambu Studio and OrcaSlicer can do that themselves
+// ("Bridge counterbore holes": Partially bridged), so the model leaves it to them by default. Set
+// FLOATING_HOLE_CUTS to true to cut the "floating hole" layers into the parts instead: a slot as
+// wide as the hole right across the pocket, then a square, each one LAYER (your layer height) thick.
+const FLOATING_HOLE_CUTS = false;
 const LAYER = 0.2 * millimeter;
 
 const FORK_FIXED = {
@@ -449,6 +452,16 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                 "radius" : hexCorner + 0.4 * mm
         });
         forkCuts = concatenateArrays([forkCuts, [qCreatedBy(id + "hexSeat", EntityType.BODY), qCreatedBy(id + "hexBore", EntityType.BODY)]]);
+        if (!FLOATING_HOLE_CUTS)
+        {
+            // The inner race needs room to spin just above the bearing (the bridge layers give it that when they're on).
+            fCylinder(context, id + "hexRaceRelief", {
+                    "bottomCenter" : vector(0 * mm, 0 * mm, forkTop0 + B608_W - 0.1 * mm),
+                    "topCenter" : vector(0 * mm, 0 * mm, forkTop0 + B608_W + 0.6 * mm),
+                    "radius" : B608_INNER_RACE / 2
+            });
+            forkCuts = append(forkCuts, qCreatedBy(id + "hexRaceRelief", EntityType.BODY));
+        }
         // Floating-hole bridge layers over the 608 seat (the fork top prints upright): a slot as wide as
         // the inner ring, then a square, which also leaves the inner ring room to spin; then a slot
         // and a square as wide as the hex bore.
@@ -1387,8 +1400,9 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             const hx = servoXY[0] + definition.hornBoltCircle / 2 * cos(a);
             const hy = servoXY[1] + definition.hornBoltCircle / 2 * sin(a);
             fCylinder(context, id + ("hornScrew" ~ toString(i)), {
-                    // Starts two layers above the horn pocket's ceiling: the screw pierces that thin skin.
-                    "bottomCenter" : vector(hx, hy, hornTop + 2 * LAYER), "topCenter" : vector(hx, hy, pulleyTop + 1 * mm),
+                    // With FLOATING_HOLE_CUTS, starts two layers above the horn pocket's ceiling (the screw pierces that skin).
+                    "bottomCenter" : vector(hx, hy, FLOATING_HOLE_CUTS ? hornTop + 2 * LAYER : hornTop - 0.5 * mm),
+                    "topCenter" : vector(hx, hy, pulleyTop + 1 * mm),
                     "radius" : definition.hornScrewHole / 2
             });
             fCylinder(context, id + ("hornHead" ~ toString(i)), {
@@ -2106,6 +2120,8 @@ function layOutForPrinting(context is Context, id is Id, items is array)
 function bridgeLayer(context is Context, id is Id, centre is Vector, up is Vector, u is Vector, halfU is ValueWithUnits,
     halfV is ValueWithUnits, thickness is ValueWithUnits) returns Query
 {
+    if (!FLOATING_HOLE_CUTS)
+        return qNothing();
     const sketchId = id + "sketch";
     const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : plane(centre, up, u) });
     skRectangle(sketch, "box", { "firstCorner" : vector(-halfU, -halfV), "secondCorner" : vector(halfU, halfV) });
