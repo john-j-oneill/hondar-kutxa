@@ -4,11 +4,12 @@ A mostly 3D-printed swerve module for Swervo the Blue Crab, generated in Onshape
 by one custom feature:
 
 - [`featurescript/SwervoModule.fs`](featurescript/SwervoModule.fs) ("Swervo
-  module"). It builds the part that steers (fork with the steering pulley
-  printed onto it, split wheel with a printed live axle and the bevel gear,
-  TPU treads, bevel pinion and the shaft parts inside the fork), then the parts
-  that don't steer around it (lower and top plates, the sliding servo bracket,
-  the hex bridge, the servo pulley, the drive gears and the shaft collar).
+  module"). It builds the part that steers (fork top with the steering pulley
+  printed onto it, two bolt-on arms, two wheel halves with printed journals
+  and the bevel gear, TPU treads, bevel pinion and the shaft parts inside the
+  fork), then the parts that don't steer around it (lower and top plates, the
+  sliding servo bracket, the hex bridge, the servo pulley, the drive gears, the
+  shaft collar and a replacement encoder cap for the motor).
 - [`featurescript/BallRace.fs`](featurescript/BallRace.fs) ("Ball race"): an
   earlier printed thrust race for 3/16" balls. It isn't used in this design
   (the 6003s carry the thrust) and is kept in case it's useful later.
@@ -23,19 +24,23 @@ settings (58 mm wheel):
 | 29 | Wheel axle; the bevel cone apex is here, under the steering axis |
 | 38.6–46 | Bevel pinion (12T) on the 5 mm hex, meshing with the 24T gear on the axle |
 | 46–59.5 | Pinion spacer: wide on the pinion, thin (7.8 mm) between the treads, flange under the 608 |
+| 15.5–61.5 | Fork arms (bolt-on), each with a 608 for its wheel half; their tongues run in slots under the fork top plate |
 | 59.5–69.5 | Fork top plate, with a 608 for the hex shaft |
 | 70.5–80.5 | Lower 6003 (locating): captured on the fork's tube during the print, held in the lower plate |
 | 86.8–95.8 | GT2 steering pulleys and belt; the module pulley is part of the fork (its hub sits on the lower 6003's inner ring), the servo pulley's base hangs down to 83.5 |
-| 105–117 | Top plate: upper 6003 (floating), motor, servo bracket slots |
+| 105–117 | Top plate: upper 6003 (floating), motor (gearbox up in a pocket, 3 mm web), servo bracket slots |
+| about 11–42 | Replacement encoder cap at the bottom of the motor, wires leaving its sides |
 | 117.5–124.5 | Shaft collar on the hex |
 | 124.5–132.5 | Drive gears, 42T : 42T, module 1.25 |
 | 133.5–143.5 | Hex bridge with a 608 |
 
 The drive motor (REV HD Hex with one 5:1 UltraPlanetary stage) hangs upside
-down under the top plate beside the module. The servo hangs output-up in a
-bracket on the other side; the bracket slides ±3 mm in slots in the top
-plate to tension the steering belt. The lower plate's four posts are spaced
-44 × 60 mm so they stay clear of the belt for both servo pulley sizes. Overall drive ratio is 5.23 × 1 × 2 ≈ 10.46:1.
+down from the top plate beside the module, its gearbox up in a pocket. The
+servo hangs output-up in a bracket at 90° to the motor, so the module can sit
+in a corner of the robot; the bracket slides ±3 mm in slots in the top plate
+to tension the steering belt. The lower plate is a disc round the 6003 with a
+spoke out to each of four posts, at 35°, 145°, 225° and 315° on a 38 mm
+radius, clear of the belt (both servo pulley sizes), the motor and the servo. Overall drive ratio is 5.23 × 1 × 2 ≈ 10.46:1.
 
 ## Using the feature in Onshape
 
@@ -79,8 +84,8 @@ Insert the Part Studio non-rigid, then use **Group** to hold parts together:
 | Group | Parts |
 |---|---|
 | Housing (fix this) | lower plate, top plate, hex bridge, servo bracket, motor, servo, AS5600, outer rings of the 6003s and the bridge 608 |
-| Fork (steers) | fork (with the module pulley), lower 6003 inner ring, fork-top and axle 608s |
-| Wheel | wheel assembly (includes the bevel gear), treads, axle washers, screws and inserts |
+| Fork (steers) | fork top (with the module pulley), both arms, lower 6003 inner ring, fork-top and axle 608s |
+| Wheel | both wheel halves (the −Y one includes the bevel gear), treads, axle washers, screws and inserts |
 | Drive shaft | pinion part, hex shaft, bridge sleeve, shaft collar, hex drive gear |
 | Motor gear | motor gear |
 | Servo pulley | servo pulley, horn, magnet |
@@ -90,7 +95,7 @@ Revolute mates between pairs of connectors at the same point:
 | Joint | Connectors |
 |---|---|
 | Steering | housing "Steering axis" on the lower plate ↔ fork's lower 6003 connector |
-| Wheel | axle axis on the fork ↔ axle axis on the wheel assembly |
+| Wheel | axle axis on an arm ↔ axle axis on its wheel half |
 | Drive shaft | drive shaft axis on the fork ↔ shaft connector on the pinion |
 | Motor gear | motor axis on the top plate ↔ motor axis on the motor gear |
 | Servo pulley | servo spline on the bracket ↔ horn on the servo pulley |
@@ -112,24 +117,28 @@ Bought parts:
 | 1 | AS5600 board + 6 × 2.5 mm diametric magnet | magnet is printed into the servo pulley |
 | 1 | 5 mm aluminium hex shaft, about 103 mm | from the pinion toe to above the bridge 608: see the housing info line |
 | 1 | GT2 closed belt, 6 mm wide: 160 mm (80T) for 1:1 steering, 200 mm (100T) for 2:1 | the bracket's slots take 158–170 mm with 36T:36T and 197–209 mm with 36T:72T |
-| 15 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 posts, 2 bridge feet, 4 servo tabs, 2 bracket, 1 collar |
+| 19 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 2 bridge feet, 4 servo tabs, 2 bracket, 1 collar |
 | 2 | M3 × ~8 + DIN 9021 (large) washer | axle; the washer clamps the 608 inner ring |
+| 4 | M3 × ~10 | fork arms to fork top (heads sunk into the plate) |
 | 4 | M3 × ~16 | top plate to posts |
 | 2 | M3 × ~16 | hex bridge to top plate |
 | 4 | M3 | servo tabs into the bracket (length depends on the servo's tabs) |
 | 2 | M3 | servo bracket to top plate, through the slots |
-| 6 | M3 × ~14–16 | top plate into the gearbox |
+| 6 | M3 × ~7 | top plate (3 mm web) into the gearbox |
 | 5 | M3 socket head | motor gear into the gearbox output (length on the info line, about M3 × 20) |
 | 1 | M3 × ~10 | shaft collar clamp |
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) |
 | 2 | M2 self-tapping | AS5600 board to its pad |
+| 1 | small zip tie | holds the replacement encoder cap on the motor |
 
 Printed parts (PETG unless noted):
 
 | Part | Print notes |
 |---|---|
-| Fork (with the 36T module pulley) | upright, as it sits on the robot. Pause at the height on the info line, check the 6003 sits flat on the raised ring just below the printed tube's top, and resume: the pulley's hub prints 0.3 mm over the bearing's inner ring. Block supports under the hub (the slicer can't see the bearing). The pulley's slopes and the axle seats' teardrop tops are at 30° (`OVERHANG`). Supports under the fork's top plate, between the arms, are fine (PLA interface) |
-| Wheel assembly (wheels, axle, 24T bevel gear) | on its side, axle vertical, so the gear teeth stand upright |
+| Fork top (with the 36T module pulley) | upright, as it sits on the robot. Pause at the height on the info line, check the 6003 sits flat on the raised ring just below the printed tube's top, and resume: the pulley's hub prints 0.3 mm over the bearing's inner ring. Block supports under the hub (the slicer can't see the bearing). The pulley's slopes and the axle seats' teardrop tops are at 30° (`OVERHANG`). Supports under the fork's top plate, between the arms, are fine (PLA interface) |
+| 2 × fork arm | flat on the outer face (the bearing seat opens onto the bed) |
+| Wheel half −Y (with the 24T bevel gear and the dog tabs) | on its side, axle vertical, gear teeth up |
+| Wheel half +Y | on its side, axle vertical |
 | 2 × tread | TPU, printed onto the wheel with a multi-material printer |
 | Bevel pinion + spacer + 608 sleeve (one part) | standing on the sleeve end, pinion teeth at the top; needs supports (PLA interface works well) |
 | Lower plate (with posts) | |
@@ -141,47 +150,63 @@ Printed parts (PETG unless noted):
 | Shaft collar | |
 | Drive gear on the hex (42T) | |
 | Drive gear on the motor (42T) | |
+| Motor encoder cap | open end (sleeve) down |
 
 ## Assembly
 
-1. **Heat-set inserts** first: axle journal ends (before any bearings), post
-   tops, top plate bridge feet, servo bracket (tabs and back wall top), shaft
-   collar.
-2. **Fork top 608**: press it into the fork's top plate from below. (The lower
-   6003 is already on the fork, printed in.)
-3. **Wheel**: put the pinion part inside the wheel assembly, meshed with the
-   gear. Push the two up into the fork together; the sleeve end goes up into
-   the fork-top 608.
-4. **Axle 608s**: press them into the arms from outside, then an M3 and a
-   large washer into each journal end. The journal stops 0.3 mm short so the
-   washer clamps the inner ring.
-5. **Lower plate**: lower it over the fork's pulley onto the lower 6003, so the
+1. **Heat-set inserts** first: axle journal ends (before any bearings), fork
+   arm tongues, post tops, top plate bridge feet, servo bracket (tabs and back
+   wall top), shaft collar.
+2. **Fork top 608**: press it into the fork top's plate from below. (The lower
+   6003 is already on the fork top, printed in.)
+3. **Pinion**: push the pinion part's sleeve up into the fork-top 608.
+4. **Wheel halves into their arms**: put each half's journal through its arm's
+   lip hole from the inside, press a 608 into the arm from the outside over the
+   journal, then an M3 and a large washer into the journal end. The journal
+   stops 0.3 mm short so the washer clamps the inner ring.
+5. **−Y arm**: slide it and its half in along the axle from the −Y side, the
+   arm's tongue running in its slot under the plate, until the tongue meets the
+   end of the slot. The bevel gear meshes with the pinion as it comes in. Two
+   M3s from the top of the plate.
+6. **+Y arm**: the same from the +Y side; turn the wheel so the dog tabs line up
+   with the notches as the halves meet.
+7. **Lower plate**: lower it over the fork's pulley onto the lower 6003, so the
    bearing's outer ring presses up into the plate's seat. The lip's hole clears
    the pulley and bears on the outer ring.
-6. **Belt**: loop it over the module pulley.
-7. **Motor**: bolt the gearbox to the underside of the top plate (6 × M3 from
-   the top), then the motor gear onto the output (5 × M3).
-8. **Upper 6003**: press it into the top plate from below.
-9. **Servo**: fit the round horn and its centre screw, then the servo pulley
-   over the horn (the kit's 4 self-tappers, down the sunk holes). Screw the
-   servo into the bracket by its tabs and the AS5600 onto the pad. Hang the
-   bracket under the top plate with 2 × M3 through the slots, finger tight.
-10. **Top plate**: lower it onto the posts with the tube going into the upper
+8. **Belt**: loop it over the module pulley.
+9. **Motor**: take REV's encoder cap off, plug both cables in, fit the
+   replacement cap with the wires through its side slots, and zip tie it on.
+   Put the gearbox up into the top plate's pocket (6 × M3 from the top), then
+   the motor gear onto the output (5 × M3). The motor can go in any of its six
+   positions: pick the one that sends the cap's wire slots where you want them
+   (`capWireAngle`).
+10. **Upper 6003**: press it into the top plate from below.
+11. **Servo**: fit the round horn and its centre screw, then the servo pulley
+    over the horn (the kit's 4 self-tappers, down the sunk holes). Screw the
+    servo into the bracket by its tabs and the AS5600 onto the pad. Hang the
+    bracket under the top plate with 2 × M3 through the slots, finger tight.
+12. **Top plate**: lower it onto the posts with the tube going into the upper
     6003 and the belt onto the servo pulley; 4 × M3 into the posts.
-11. **Drive shaft**: set the collar and the hex drive gear on the top plate
+13. **Drive shaft**: set the collar and the hex drive gear on the top plate
     over the tube, put the bridge (with its 608 and sleeve) on top and screw
     it down. Slide the hex shaft down from the top, through the bridge, gear,
     collar and tube, into the pinion. Push the collar up so the gear's ring
     is against the bridge 608's inner ring and tighten the collar.
-12. **Belt tension**: slide the servo bracket outward until the belt is snug
+14. **Belt tension**: slide the servo bracket outward until the belt is snug
     and tighten its two screws.
-13. Run the steering calibration in the robot code (the AS5600 zero is
+15. Run the steering calibration in the robot code (the AS5600 zero is
     whatever angle the magnet landed at).
 
 ## Outstanding issues
 
-- **Not printed yet**: the feature regenerates in Onshape and the assembly
-  looks right, but nothing has been printed or fitted.
+- **Not regenerated yet**: bolt-on arms, split wheel with dog tabs, servo at
+  90°, posts on a circle, the gearbox pocket and the encoder cap are new since
+  the last good regeneration. Nothing has been printed or fitted.
+- **Encoder cap**: its sleeve and the header positions come from REV's model;
+  how REV's own cap is held on (snaps or the board screw) isn't modelled, so
+  this one is held by a zip tie round a slit sleeve. Check the plugs fit inside
+  (`plugAboveHeader`) and that the cap clears the wheels (its wall is about
+  1 mm where it faces the module).
 - **Fit test**: print a collar, a servo pulley and a pinion, and the fork's
   tube with the 6003 dropped in, before a full module, to check the bearing seats, the GT2 grooves
   ("GT2 groove oversize"), the hex bores and the drive gear backlash.
