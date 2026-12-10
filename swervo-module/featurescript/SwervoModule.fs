@@ -527,7 +527,10 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
             notches = append(notches, sectorPrism(context, id + ("notch" ~ toString(i)), axleZ, 0 * mm, tabLen + 0.4 * mm,
                     tabRIn - 0.2 * mm, tabROut + 0.2 * mm, a0 - 4 * degree, a0 + 54 * degree));
         }
-        opBoolean(context, id + "tabsOn", { "tools" : qUnion(tabs), "targets" : halves[-1], "operationType" : BooleanOperationType.UNION });
+        // (A union joins everything in "tools"; it ignores "targets". After it, a query over all the
+        // pieces finds the merged body, whichever piece's identity it kept.)
+        halves[-1] = qUnion([halves[-1], qUnion(tabs)]);
+        opBoolean(context, id + "tabsOn", { "tools" : halves[-1], "operationType" : BooleanOperationType.UNION });
         opBoolean(context, id + "notchesIn", { "tools" : qUnion(notches), "targets" : halves[1], "operationType" : BooleanOperationType.SUBTRACTION });
 
         // ---- Bevel gears (straight teeth, Tredgold's approximation) -----------------------------
@@ -543,11 +546,8 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                 "radius" : bevelRadiusOnHeelPlane(rg, rp, -m * (1.25 + xs), gg)
         });
         // The gear is printed as part of the -Y wheel half (it overlaps that half's axle tube).
-        opBoolean(context, id + "gearIntoWheel", {
-                "tools" : qUnion([gearTeethBody, qCreatedBy(id + "gearBackDisc", EntityType.BODY)]),
-                "targets" : halves[-1],
-                "operationType" : BooleanOperationType.UNION
-        });
+        halves[-1] = qUnion([halves[-1], gearTeethBody, qCreatedBy(id + "gearBackDisc", EntityType.BODY)]);
+        opBoolean(context, id + "gearIntoWheel", { "tools" : halves[-1], "operationType" : BooleanOperationType.UNION });
         setProperty(context, { "entities" : halves[-1], "propertyType" : PropertyType.NAME,
                 "value" : "Wheel half -Y (with the " ~ toString(definition.gearTeeth) ~ "T bevel gear and the dog tabs)" });
         setProperty(context, { "entities" : halves[1], "propertyType" : PropertyType.NAME, "value" : "Wheel half +Y" });
@@ -607,12 +607,9 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         });
         // Pinion, spacer and sleeve print as one part: it goes into the wheel with the pinion, and the
         // sleeve end slides up into the fork-top 608 as the wheel assembly goes up into the fork.
-        opBoolean(context, id + "pinionOnePiece", {
-                "tools" : qUnion([spacer, shaftSleeve]),
-                "targets" : pinion,
-                "operationType" : BooleanOperationType.UNION
-        });
-        setProperty(context, { "entities" : pinion, "propertyType" : PropertyType.NAME,
+        const pinionPart = qUnion([pinion, spacer, shaftSleeve]);
+        opBoolean(context, id + "pinionOnePiece", { "tools" : pinionPart, "operationType" : BooleanOperationType.UNION });
+        setProperty(context, { "entities" : pinionPart, "propertyType" : PropertyType.NAME,
                 "value" : "Bevel pinion + spacer + 608 sleeve (" ~ toString(definition.pinionTeeth) ~ "T, one print)" });
 
         // ---- Reference shafts ----------------------------------------------------------------------
@@ -654,7 +651,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         addMate(context, id + "mateShaftFork", vector(0 * mm, 0 * mm, pinionToeZ), vector(1, 0, 0), vector(0, 0, 1), fork,
                 "Drive shaft axis (fork side; pairs with the shaft connector on the pinion)");
         addMate(context, id + "mateShaft", vector(0 * mm, 0 * mm, pinionToeZ), vector(1, 0, 0), vector(0, 0, 1),
-                pinion, "Hex shaft bottom end (flush with the pinion toe, a flat facing X)");
+                pinionPart, "Hex shaft bottom end (flush with the pinion toe, a flat facing X)");
 
         const steerSweep = max(forkSweep, max(sqrt(R * R + t1 * t1), sqrt(rimInner * rimInner + hubOut * hubOut)));
         return {
