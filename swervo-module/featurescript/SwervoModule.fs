@@ -102,13 +102,7 @@ const GT2_PITCH = 2 * millimeter;
 // Shallowest slope (from horizontal) the printer handles without supports: used for the
 // slopes under and over the module pulley's teeth.
 const OVERHANG = 30 * degree;
-// Where a hole goes up through the ceiling of a bigger pocket (in the print orientation), the
-// slicer has to bridge round the hole. Bambu Studio and OrcaSlicer can do that themselves
-// ("Bridge counterbore holes": Partially bridged), so the model leaves it to them by default. Set
-// FLOATING_HOLE_CUTS to true to cut the "floating hole" layers into the parts instead: a slot as
-// wide as the hole right across the pocket, then a square, each one LAYER (your layer height) thick.
-const FLOATING_HOLE_CUTS = false;
-const LAYER = 0.2 * millimeter;
+const LAYER_BOUNDS = { (millimeter) : [0.04, 0.2, 0.6] } as LengthBoundSpec;
 
 const FORK_FIXED = {
     // ---- Wheel
@@ -123,6 +117,7 @@ const FORK_FIXED = {
     "collarRadius" : 5.5 * millimeter,  // Collar radius (presses on the 608 inner ring)
     "insertHole" : 4.0 * millimeter,    // Heat-set insert hole diameter (journal ends)
     "insertDepth" : 6.0 * millimeter,   // Heat-set insert hole depth
+    "layerHeight" : 0.2 * millimeter,   // (replaced by the dialog's layer height when floating-hole layers are ticked)
     // ---- Bevel gears
     "bevelModule" : 1.25 * millimeter,  // Module
     "pinionTeeth" : 12,                 // Pinion teeth (on the hex shaft)
@@ -195,6 +190,7 @@ const HOUSING_FIXED = {
     "magnetGap" : 1.5 * millimeter,     // Chip face to the top of the magnet (the AS5600 wants about 0.5 to 3 mm)
     "sensorBoss" : 3 * millimeter,      // Bosses the board is screwed to, so its pins and solder clear the pad
     // ---- Fasteners
+    "layerHeight" : 0.2 * millimeter,   // (replaced by the dialog's layer height when floating-hole layers are ticked)
     "clearanceHole" : 3.4 * millimeter, // M3 clearance hole
     "insertHole" : 4.0 * millimeter    // M3 heat-set insert hole
 };
@@ -232,6 +228,17 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
             isLength(params.backlash, BACKLASH_BOUNDS);
             annotation { "Name" : "GT2 groove oversize" }
             isLength(params.gt2Adjust, GT2_ADJ_BOUNDS);
+            // Where a hole goes up through the ceiling of a bigger pocket (as printed), Bambu Studio and
+            // OrcaSlicer can bridge round it themselves ("Bridge counterbore holes"). Ticked, the parts
+            // get "floating hole" layers instead: a slot as wide as the hole across the pocket, then a
+            // square, each one layer thick.
+            annotation { "Name" : "Model floating-hole bridge layers (if your slicer can't bridge counterbores)", "Default" : false }
+            params.floatingHoleCuts is boolean;
+            if (params.floatingHoleCuts)
+            {
+                annotation { "Name" : "Layer height" }
+                isLength(params.layerHeight, LAYER_BOUNDS);
+            }
         }
         annotation { "Name" : "Show the hex drive shaft", "Default" : true }
         params.showShafts is boolean;
@@ -257,7 +264,7 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
                     qCreatedBy(id + "housing" + "capSpace", EntityType.BODY)]) });
             layOutForPrinting(context, id + "layout", concatenateArrays([forkOut.print, housingOut.print]));
         }
-        reportFeatureInfo(context, id, "FORK: " ~ forkOut.info ~ "   HOUSING: " ~ housingOut.info);
+        reportFeatureInfo(context, id, forkOut.info ~ "  |  " ~ housingOut.info);
     });
 
 /** The steering part. Returns the fork query, the lower 6003's height, the steering sweep and an info string. */
@@ -453,10 +460,10 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         });
         forkCuts = concatenateArrays([forkCuts, [qCreatedBy(id + "hexSeat", EntityType.BODY), qCreatedBy(id + "hexBore", EntityType.BODY)]]);
         // Over the 608 seat (the fork top prints upright) the slicer bridges the two steps (to the inner
-        // ring's relief, then the hex bore). With FLOATING_HOLE_CUTS: a slot as wide as the inner ring,
+        // ring's relief, then the hex bore). With floating-hole layers ticked: a slot as wide as the inner ring,
         // then a square (which also leaves the inner ring room to spin), then a slot and a square as
         // wide as the hex bore. Without: a plain relief over the inner ring.
-        if (!FLOATING_HOLE_CUTS)
+        if (!definition.floatingHoleCuts)
         {
             fCylinder(context, id + "hexRaceRelief", {
                     "bottomCenter" : vector(0 * mm, 0 * mm, forkTop0 + B608_W - 0.1 * mm),
@@ -470,20 +477,20 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         const raceR = B608_INNER_RACE / 2;
         const boreR = hexCorner + 0.4 * mm;
         forkCuts = concatenateArrays([forkCuts, [
-                bridgeLayer(context, id + "seatBridge1", seatTop, vector(0, 0, 1), vector(1, 0, 0), seatR, raceR, LAYER),
-                bridgeLayer(context, id + "seatBridge2", seatTop + vector(0 * mm, 0 * mm, LAYER), vector(0, 0, 1), vector(1, 0, 0), raceR, raceR, LAYER),
-                bridgeLayer(context, id + "seatBridge3", seatTop + vector(0 * mm, 0 * mm, 2 * LAYER), vector(0, 0, 1), vector(0, 1, 0), raceR, boreR, LAYER),
-                bridgeLayer(context, id + "seatBridge4", seatTop + vector(0 * mm, 0 * mm, 3 * LAYER), vector(0, 0, 1), vector(0, 1, 0), boreR, boreR, LAYER)]]);
+                bridgeLayer(context, definition, id + "seatBridge1", seatTop, vector(0, 0, 1), vector(1, 0, 0), seatR, raceR, definition.layerHeight),
+                bridgeLayer(context, definition, id + "seatBridge2", seatTop + vector(0 * mm, 0 * mm, definition.layerHeight), vector(0, 0, 1), vector(1, 0, 0), raceR, raceR, definition.layerHeight),
+                bridgeLayer(context, definition, id + "seatBridge3", seatTop + vector(0 * mm, 0 * mm, 2 * definition.layerHeight), vector(0, 0, 1), vector(0, 1, 0), raceR, boreR, definition.layerHeight),
+                bridgeLayer(context, definition, id + "seatBridge4", seatTop + vector(0 * mm, 0 * mm, 3 * definition.layerHeight), vector(0, 0, 1), vector(0, 1, 0), boreR, boreR, definition.layerHeight)]]);
         // Over each arm slot: a slot across the pocket through both screw holes, then a square at each.
         for (var s in [-1, 1])
         {
             const slotTop = vector(0 * mm, s * armScrewY, forkTop0 + slotDepth);
-            forkCuts = append(forkCuts, bridgeLayer(context, id + ("slotBridge" ~ (s > 0 ? "P" : "N")), slotTop, vector(0, 0, 1), vector(1, 0, 0),
-                    tongueHalfX + slotFit, 1.7 * mm, LAYER));
+            forkCuts = append(forkCuts, bridgeLayer(context, definition, id + ("slotBridge" ~ (s > 0 ? "P" : "N")), slotTop, vector(0, 0, 1), vector(1, 0, 0),
+                    tongueHalfX + slotFit, 1.7 * mm, definition.layerHeight));
             for (var sx in [-1, 1])
             {
-                forkCuts = append(forkCuts, bridgeLayer(context, id + ("slotBridgeSq" ~ (s > 0 ? "P" : "N") ~ (sx > 0 ? "P" : "N")),
-                        slotTop + vector(sx * armScrewX, 0 * mm, LAYER), vector(0, 0, 1), vector(1, 0, 0), 1.7 * mm, 1.7 * mm, LAYER));
+                forkCuts = append(forkCuts, bridgeLayer(context, definition, id + ("slotBridgeSq" ~ (s > 0 ? "P" : "N") ~ (sx > 0 ? "P" : "N")),
+                        slotTop + vector(sx * armScrewX, 0 * mm, definition.layerHeight), vector(0, 0, 1), vector(1, 0, 0), 1.7 * mm, 1.7 * mm, definition.layerHeight));
             }
         }
         opBoolean(context, id + "forkCuts", { "tools" : qUnion(forkCuts), "targets" : fork, "operationType" : BooleanOperationType.SUBTRACTION });
@@ -776,20 +783,9 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                 "lowerZ" : forkTop1 + SHOULDER_HEIGHT,
                 "bottomZ" : forkTop0,                 // lowest point of the fork top, on the bed when printed upright
                 "sweep" : steerSweep,
-                "info" :
-                "Bevel: module " ~ toString(roundToPrecision(m / mm, 2)) ~ ", " ~ toString(definition.pinionTeeth) ~ "T / " ~
-                toString(definition.gearTeeth) ~ "T, face " ~ toString(roundToPrecision(definition.faceWidth / mm, 1)) ~ " mm" ~
-                "  |  Axle at " ~ toString(roundToPrecision(axleZ / mm, 1)) ~ " mm; long axle screw M3 x " ~
-                toString(roundToPrecision(longScrew / mm, 1)) ~ " (the next size down)" ~
-                "  |  Fork arms +/-" ~ toString(roundToPrecision(armOut / mm, 1)) ~ " mm, each held by 2 x M3 x " ~
-                toString(roundToPrecision((forkTop1 - armHeadDepth - forkTop0 - slotDepth + 5 * mm) / mm, 0)) ~ " (or the next size down)" ~
-                "  |  Fork top plate " ~ toString(roundToPrecision(forkTop0 / mm, 1)) ~ "-" ~ toString(roundToPrecision(forkTop1 / mm, 1)) ~ " mm" ~
-                "  |  Pinion clears the rim by " ~ toString(roundToPrecision((rimInner - pinionCorner) / mm, 1)) ~ " mm" ~
-                "  |  Spacer " ~ toString(roundToPrecision(2 * spacerNarrowR / mm, 2)) ~ " mm across between the treads; tread gap could be " ~
-                toString(roundToPrecision(minTreadGap / mm, 2)) ~ " mm" ~
-                "  |  Steering sweep radius " ~ toString(roundToPrecision(max(forkSweep,
-                        max(sqrt(R * R + t1 * t1), sqrt(rimInner * rimInner + hubOut * hubOut))) / mm, 1)) ~ " mm" ~
-                "  |  Lower 6003 sits at " ~ toString(roundToPrecision((forkTop1 + SHOULDER_HEIGHT) / mm, 1)) ~ " mm"
+                "shaftBottom" : pinionToeZ,
+                "info" : "Long axle screw M3 x " ~ screwSize(longScrew) ~
+                        "  |  Arm screws M3 x " ~ screwSize(forkTop1 - armHeadDepth - forkTop0 - slotDepth + 5 * mm)
         };
 }
 
@@ -968,9 +964,9 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "radius" : lowerLipHoleR
         });
         const lipBridges = [
-                bridgeLayer(context, id + "lipBridge1", vector(0 * mm, 0 * mm, lowerZ + B6003_W), vector(0, 0, 1), vector(1, 0, 0), seatR, lowerLipHoleR, LAYER),
-                bridgeLayer(context, id + "lipBridge2", vector(0 * mm, 0 * mm, lowerZ + B6003_W + LAYER), vector(0, 0, 1), vector(1, 0, 0),
-                        lowerLipHoleR, lowerLipHoleR, LAYER)];
+                bridgeLayer(context, definition, id + "lipBridge1", vector(0 * mm, 0 * mm, lowerZ + B6003_W), vector(0, 0, 1), vector(1, 0, 0), seatR, lowerLipHoleR, definition.layerHeight),
+                bridgeLayer(context, definition, id + "lipBridge2", vector(0 * mm, 0 * mm, lowerZ + B6003_W + definition.layerHeight), vector(0, 0, 1), vector(1, 0, 0),
+                        lowerLipHoleR, lowerLipHoleR, definition.layerHeight)];
         opBoolean(context, id + "lowerCuts", {
                 "tools" : qUnion(concatenateArrays([[qCreatedBy(id + "lowerSeat", EntityType.BODY), qCreatedBy(id + "lowerLipHole", EntityType.BODY)], postHoles, lipBridges])),
                 "targets" : lowerPlate,
@@ -1403,8 +1399,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             const hx = servoXY[0] + definition.hornBoltCircle / 2 * cos(a);
             const hy = servoXY[1] + definition.hornBoltCircle / 2 * sin(a);
             fCylinder(context, id + ("hornScrew" ~ toString(i)), {
-                    // With FLOATING_HOLE_CUTS, starts two layers above the horn pocket's ceiling (the screw pierces that skin).
-                    "bottomCenter" : vector(hx, hy, FLOATING_HOLE_CUTS ? hornTop + 2 * LAYER : hornTop - 0.5 * mm),
+                    // With floating-hole layers ticked, starts two layers above the horn pocket's ceiling (the screw pierces that skin).
+                    "bottomCenter" : vector(hx, hy, definition.floatingHoleCuts ? hornTop + 2 * definition.layerHeight : hornTop - 0.5 * mm),
                     "topCenter" : vector(hx, hy, pulleyTop + 1 * mm),
                     "radius" : definition.hornScrewHole / 2
             });
@@ -1419,8 +1415,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const hornCeiling = vector(servoXY[0], servoXY[1], hornTop);
         const servoU = vector(cos(sa), sin(sa), 0);
         servoCuts = concatenateArrays([servoCuts, [
-                bridgeLayer(context, id + "hornBridge1", hornCeiling, vector(0, 0, 1), servoU, hornPocketR, headR, LAYER),
-                bridgeLayer(context, id + "hornBridge2", hornCeiling + vector(0 * mm, 0 * mm, LAYER), vector(0, 0, 1), servoU, headR, headR, LAYER)]]);
+                bridgeLayer(context, definition, id + "hornBridge1", hornCeiling, vector(0, 0, 1), servoU, hornPocketR, headR, definition.layerHeight),
+                bridgeLayer(context, definition, id + "hornBridge2", hornCeiling + vector(0 * mm, 0 * mm, definition.layerHeight), vector(0, 0, 1), servoU, headR, headR, definition.layerHeight)]]);
         opBoolean(context, id + "servoPulleyCuts", { "tools" : qUnion(servoCuts), "targets" : servoPulley,
                 "operationType" : BooleanOperationType.SUBTRACTION });
 
@@ -1508,10 +1504,10 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             const floorPt = vector(hx, hy, gearZ1 - counterbore);
             const radial = vector(cos(a), sin(a), 0);
             gearScrewCuts = concatenateArrays([gearScrewCuts, [
-                    bridgeLayer(context, id + ("gearBridge1" ~ toString(i)), floorPt, vector(0, 0, -1), radial, 2.9 * mm,
-                            definition.clearanceHole / 2, LAYER),
-                    bridgeLayer(context, id + ("gearBridge2" ~ toString(i)), floorPt - vector(0 * mm, 0 * mm, LAYER), vector(0, 0, -1), radial,
-                            definition.clearanceHole / 2, definition.clearanceHole / 2, LAYER)]]);
+                    bridgeLayer(context, definition, id + ("gearBridge1" ~ toString(i)), floorPt, vector(0, 0, -1), radial, 2.9 * mm,
+                            definition.clearanceHole / 2, definition.layerHeight),
+                    bridgeLayer(context, definition, id + ("gearBridge2" ~ toString(i)), floorPt - vector(0 * mm, 0 * mm, definition.layerHeight), vector(0, 0, -1), radial,
+                            definition.clearanceHole / 2, definition.clearanceHole / 2, definition.layerHeight)]]);
         }
         opBoolean(context, id + "motorGearScrews", { "tools" : qUnion(gearScrewCuts), "targets" : motorGearParts,
                 "operationType" : BooleanOperationType.SUBTRACTION });
@@ -1658,27 +1654,15 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 { "part" : motorGearParts, "rotation" : rotationAround(xLine, 180 * degree), "name" : "motor gear: gear face down, hub up" }
         ];
         const housingInfo =
-                "Motor " ~ toString(roundToPrecision(driveC / mm, 1)) ~ " mm from the axis (" ~ toString(roundToPrecision(motorClear / mm, 1)) ~ " mm clear of the wheels)" ~
-                "  |  Motor's encoder end (with the room under it) " ~ toString(roundToPrecision(capBottomZ / mm, 1)) ~ " mm off the floor" ~
-                "  |  Motor mounting screws M3 x " ~ toString(roundToPrecision((definition.motorWeb + 4 * mm) / mm, 0)) ~
-                "  |  Servo clear of the wheels by " ~ toString(roundToPrecision(servoClear / mm, 1)) ~ " mm" ~
-                "  |  Steering belt: " ~ toString(roundToPrecision(beltLength / mm, 1)) ~ " mm (" ~
-                toString(roundToPrecision(beltLength / GT2_PITCH, 1)) ~ " teeth) with the bracket centred; any belt from " ~
-                toString(roundToPrecision(beltShortest / mm, 1)) ~ " to " ~ toString(roundToPrecision(beltLongest / mm, 1)) ~ " mm fits the slots" ~
-                "  |  Posts clear the belt, pulleys and motor by " ~ toString(roundToPrecision(postClear / mm, 1)) ~ " mm" ~
-                "  |  Pulleys " ~ toString(roundToPrecision(pulleyBottom / mm, 1)) ~ "-" ~ toString(roundToPrecision(pulleyTop / mm, 1)) ~ " mm" ~
-                "  |  Drive gears " ~ toString(roundToPrecision(gearZ0 / mm, 1)) ~ "-" ~ toString(roundToPrecision(gearZ1 / mm, 1)) ~ " mm" ~
-                "  |  Motor gear screws: M3 x " ~ toString(roundToPrecision((gearScrewGrip + 4 * mm) / mm, 1)) ~
-                " (4 mm into the output; use the next size down)" ~
-                pulleyJoin ~
-                "  |  Fork (printed upright): pause at Z " ~ toString(roundToPrecision(bearingDropZ / mm, 2)) ~
-                " mm (the first layer at or above it) and drop the lower 6003 over the tube" ~
-                "  |  Screws: collar clamp M3 x " ~ toString(roundToPrecision(collarClampScrew / mm, 0)) ~
-                " (or the next size down); horn screws sunk " ~ toString(roundToPrecision(hornScrewHead / mm, 1)) ~ " mm into the pulley" ~
-                "  |  Hex shaft must reach " ~ toString(roundToPrecision((bridgeZ0 + B608_W + 1 * mm) / mm, 1)) ~ " mm" ~
-                "  |  Servo pulley (printed top up): pause at Z " ~ toString(roundToPrecision(magnetPauseZ / mm, 2)) ~
-                " mm, before the first layer over the magnet pocket, and drop the magnet in" ~
-                "  |  Top of bridge " ~ toString(roundToPrecision(bridgeZ1 / mm, 1)) ~ " mm";
+                "Belt " ~ toString(roundToPrecision(beltLength / mm, 0)) ~ " mm (the slots take " ~
+                toString(roundToPrecision(beltShortest / mm, 0)) ~ "-" ~ toString(roundToPrecision(beltLongest / mm, 0)) ~ ")" ~
+                "  |  Hex shaft " ~ toString(roundToPrecision((bridgeZ0 + B608_W + 1 * mm - forkOut.shaftBottom) / mm, 0)) ~ " mm" ~
+                "  |  Pauses: fork top at Z " ~ toString(roundToPrecision(bearingDropZ / mm, 1)) ~ " (6003), servo pulley at Z " ~
+                toString(roundToPrecision(magnetPauseZ / mm, 1)) ~ " (magnet)" ~
+                "  |  Motor M3 x " ~ screwSize(definition.motorWeb + 4 * mm) ~ ", motor gear M3 x " ~ screwSize(gearScrewGrip + 4 * mm) ~
+                ", collar M3 x " ~ screwSize(collarClampScrew) ~
+                "  |  Motor end " ~ toString(roundToPrecision(capBottomZ / mm, 0)) ~ " mm off the floor" ~
+                pulleyJoin;
         return { "print" : housingPrint, "info" : housingInfo };
 }
 
@@ -2120,15 +2104,15 @@ function layOutForPrinting(context is Context, id is Id, items is array)
  * A box for floating-hole bridge layers: centred on centre, halfU along u and halfV across it,
  * running `thickness` from centre along up (up and u are unitless and perpendicular).
  */
-function bridgeLayer(context is Context, id is Id, centre is Vector, up is Vector, u is Vector, halfU is ValueWithUnits,
+function bridgeLayer(context is Context, definition is map, id is Id, centre is Vector, up is Vector, u is Vector, halfU is ValueWithUnits,
     halfV is ValueWithUnits, thickness is ValueWithUnits) returns Query
 {
-    if (!FLOATING_HOLE_CUTS)
+    if (!definition.floatingHoleCuts)
         return qNothing();
     return floatingHoleLayer(context, id, centre, up, u, halfU, halfV, thickness);
 }
 
-/** The box itself (bridgeLayer only cuts it with FLOATING_HOLE_CUTS on). */
+/** The box itself (bridgeLayer only cuts it with "Model floating-hole bridge layers" ticked). */
 function floatingHoleLayer(context is Context, id is Id, centre is Vector, up is Vector, u is Vector, halfU is ValueWithUnits,
     halfV is ValueWithUnits, thickness is ValueWithUnits) returns Query
 {
@@ -2140,4 +2124,16 @@ function floatingHoleLayer(context is Context, id is Id, centre is Vector, up is
             "endBound" : BoundingType.BLIND, "endDepth" : thickness });
     opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
     return qCreatedBy(id + "extrude", EntityType.BODY);
+}
+
+/** The longest common M3 screw length (in mm, as text) that is no longer than len. */
+function screwSize(len is ValueWithUnits) returns string
+{
+    var best = 4;
+    for (var l in [4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 30, 35, 40, 45, 50])
+    {
+        if (l * millimeter <= len + 0.01 * millimeter)
+            best = l;
+    }
+    return toString(best);
 }

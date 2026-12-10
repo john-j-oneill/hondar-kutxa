@@ -72,10 +72,12 @@ output, so 26.25 mm from its mounting face; output holes on a 16 mm circle)
 and the AS5600 board (holes on a 16 mm square). The motor diameter is still
 from the spec sheet.
 
-The feature's info line gives the derived numbers: clearances, the belt
-length and the range of belts the slots accept, screw lengths, the hex shaft
-length, and the two print pauses (the lower 6003 in the fork, the magnet in
-the servo pulley).
+The feature's info line gives what you need while building: screw lengths
+(rounded down to a common size), the belt length and the range the slots
+take, the hex shaft length, the two print pauses (the lower 6003 in the fork
+top, the magnet in the servo pulley) and how far the motor's end is off the
+floor. Clearances are checked, not reported: the feature stops with an error
+if anything would hit.
 
 ### Exporting for printing
 
@@ -91,9 +93,10 @@ Where a hole goes up through the ceiling of a bigger pocket in these
 orientations (the fork top's 608 seat and arm slots, the lower plate's 6003
 lip, the servo pulley's horn pocket, the motor gear's screw counterbores),
 set Bambu Studio's **Bridge counterbore holes** to **Partially bridged**: it
-bridges round the hole itself. If your slicer can't, set `FLOATING_HOLE_CUTS`
-to true in the file and the feature cuts the same "floating hole" layers into
-the parts (a slot, then a square, each `LAYER` thick). Recent Bambu Studio
+bridges round the hole itself. If your slicer can't, tick **Model
+floating-hole bridge layers** in the feature dialog and give your layer
+height: the feature cuts the same "floating hole" layers into the parts (a
+slot, then a square, each one layer thick). Recent Bambu Studio
 versions bridge the fork top's 608 seat too, which steps in twice; older ones
 didn't. You still have to paint those spots as no-supports.
 
