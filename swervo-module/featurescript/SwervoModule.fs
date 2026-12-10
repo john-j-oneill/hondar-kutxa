@@ -2044,9 +2044,9 @@ function layOutForPrinting(context is Context, id is Id, items is array)
         if (size(evaluateQuery(context, item.part)) > 0)
         {
             opTransform(context, id + ("turn" ~ toString(i)), { "bodies" : item.part, "transform" : item.rotation });
-            const box = evBox3d(context, { "topology" : item.part, "tight" : true });
-            const w = box.maxCorner[0] - box.minCorner[0];
-            const dpt = box.maxCorner[1] - box.minCorner[1];
+            const bb = evBox3d(context, { "topology" : item.part, "tight" : true });
+            const w = bb.maxCorner[0] - bb.minCorner[0];
+            const dpt = bb.maxCorner[1] - bb.minCorner[1];
             if (x > 0 * mm && x + w > rowWidth)
             {
                 x = 0 * mm;
@@ -2054,7 +2054,7 @@ function layOutForPrinting(context is Context, id is Id, items is array)
                 rowDepth = 0 * mm;
             }
             opTransform(context, id + ("place" ~ toString(i)), { "bodies" : item.part,
-                    "transform" : transform(vector(x - box.minCorner[0], y - box.minCorner[1], -box.minCorner[2])) });
+                    "transform" : transform(vector(x - bb.minCorner[0], y - bb.minCorner[1], -bb.minCorner[2])) });
             x += w + spacing;
             rowDepth = max(rowDepth, dpt);
         }
