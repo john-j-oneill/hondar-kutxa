@@ -1521,15 +1521,18 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         var motorPillarDepth = pillarLen;
         if (motorPillarDx < motorEnvelope)
             motorPillarDepth = min(pillarLen, motorXY[1] - sqrt(motorEnvelope * motorEnvelope - motorPillarDx * motorPillarDx) + oE);
-        // Servo-side outer corner: up to 2 mm short of the bracket's side.
+        // Servo-side outer corner (the same, mirrored): up to 2 mm short of the bracket's side.
         const bracketSideX = -(yMid + plateHalfY);
         const servoPillarDepth = min(pillarLen, bracketSideX - 2 * mm + oE);
-        if (motorPillarDepth < 6 * mm || servoPillarDepth < 6 * mm)
+        // The two outer-corner pillars are mirror images (across the module's diagonal): the tighter of
+        // the two limits sets both, rounded down to 0.5 mm.
+        const outerPillarDepth = floor(min(motorPillarDepth, servoPillarDepth) / (0.5 * mm)) * 0.5 * mm;
+        if (outerPillarDepth < 6 * mm)
             throw regenError("No room for a frame pillar beside the motor or the servo bracket.", ["cornerPillar"]);
         const pillars = [
                 { "name" : "Inner", "c1" : vector(iE - pillarLen, iE - pillarLen), "c2" : vector(iE, iE) },
-                { "name" : "Motor", "c1" : vector(motorPillarX0, -oE), "c2" : vector(iE, -oE + motorPillarDepth) },
-                { "name" : "Servo", "c1" : vector(-oE, iE - pillarLen), "c2" : vector(-oE + servoPillarDepth, iE) }];
+                { "name" : "Motor", "c1" : vector(motorPillarX0, -oE), "c2" : vector(iE, -oE + outerPillarDepth) },
+                { "name" : "Servo", "c1" : vector(-oE, motorPillarX0), "c2" : vector(-oE + outerPillarDepth, iE) }];
         var topBodies = [qCreatedBy(id + "topPlate", EntityType.BODY), qCreatedBy(id + "upperBoss", EntityType.BODY)];
         for (var pl in pillars)
         {

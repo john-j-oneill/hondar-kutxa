@@ -55,8 +55,9 @@ for the frame to bolt to: so a frame member joins a module along the whole
 100 mm edge and down the module's depth, not just at the plate. Each pillar
 face on an inner edge has two M3 inserts going in sideways, one near the
 bottom and one under the plate (8 in all). The inner-corner pillar is 14 mm
-square; the one beside the motor is 10 × 7.2 mm and the one beside the servo
-bracket 7.4 × 14 mm, to stay clear of them (`cornerPillar` sets the 14). Straight ahead the
+square (`cornerPillar`); the two outer-corner ones are mirror images, 10 mm
+along the edge and 7 mm in from the outer edge, which is what the motor's
+gearbox leaves (the servo bracket would leave 7.4). Straight ahead the
 wheel reaches 29 mm. As it turns, its tread corners reach out to a peak of
 31.6 mm (counting them as square) at about 23.5°, and come back in to
 29.4 mm at 45°. Set `outerEdge` to 32 if the plate edge has to cover that peak. The drive is a 160 mm GT2 belt
