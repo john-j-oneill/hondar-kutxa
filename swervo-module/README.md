@@ -93,10 +93,9 @@ lip, the servo pulley's horn pocket, the motor gear's screw counterbores),
 set Bambu Studio's **Bridge counterbore holes** to **Partially bridged**: it
 bridges round the hole itself. If your slicer can't, set `FLOATING_HOLE_CUTS`
 to true in the file and the feature cuts the same "floating hole" layers into
-the parts (a slot, then a square, each `LAYER` thick). The fork top's 608
-seat always gets the modelled layers: it steps in twice (to the inner ring's
-relief, then the hex bore), which the slicer's option doesn't handle, so set
-`LAYER` to your layer height.
+the parts (a slot, then a square, each `LAYER` thick). Recent Bambu Studio
+versions bridge the fork top's 608 seat too, which steps in twice; older ones
+didn't. You still have to paint those spots as no-supports.
 
 The hex shaft is the one bought part the feature draws, because it's cut to
 a length only this design knows. Use real models for the bearings, motor,
