@@ -43,7 +43,11 @@ the motor and the servo bracket. The posts stand above the fork, where only
 the tube and the module pulley turn, so they can sit inside the wheels'
 sweep (31.6 mm). The top plate's two outer sides (away from the motor and
 the servo) are both exactly 30 mm from the steering axis (`outerEdge`), so
-every module has the same outline to build a frame on. Straight ahead the
+every module has the same outline to build a frame on; the inner sides are
+at 70 mm (`innerEdge`), so the top plate is a 100 mm square. The motor's
+outermost bolt slot opens through the inner edge, the gearbox pocket's outer
+flat is cut back by 1–2 mm, and the servo bracket's back wall pokes up to
+1.8 mm past the edge (under the plate) when slid all the way out. Straight ahead the
 wheel reaches 29 mm. As it turns, its tread corners reach out to a peak of
 31.6 mm (counting them as square) at about 23.5°, and come back in to
 29.4 mm at 45°. Set `outerEdge` to 32 if the plate edge has to cover that peak. The drive is a 160 mm GT2 belt
