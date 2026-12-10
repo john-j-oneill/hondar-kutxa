@@ -27,7 +27,7 @@ settings (58 mm wheel):
 | 46–59.5 | Pinion spacer: wide on the pinion, thin (7.8 mm) between the treads, flange under the 608 |
 | 59.5–69.5 | Fork top plate, with a 608 for the hex shaft |
 | 70.5–80.5 | Lower 6003 (locating), in the lower plate |
-| 83.5–92.5 | GT2 steering pulleys and belt, then the module pulley's clamp up to 99.5 |
+| 86.8–95.8 | GT2 steering pulleys and belt (the servo pulley's base hangs down to 83.5), then the module pulley's clamp up to 102.8 |
 | 105–117 | Top plate: upper 6003 (floating), motor, servo bracket slots |
 | 117.5–124.5 | Shaft collar on the hex |
 | 124.5–132.5 | Drive gears, 42T : 42T, module 1.25 |

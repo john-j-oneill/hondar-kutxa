@@ -139,7 +139,9 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
         const pulleyPd = definition.modulePulleyTeeth * GT2_PITCH / PI;
         const servoPd = definition.servoPulleyTeeth * GT2_PITCH / PI;
         const lowerPlateTop = lowerZ + B6003_W + lip;
-        const pulleyBottom = lowerPlateTop + 1 * mm;               // toothed part starts here
+        // The servo pulley's base (with the horn pocket) hangs below the teeth; keep all of it above
+        // the lower plate, since a 72T pulley reaches in over the plate.
+        const pulleyBottom = lowerPlateTop + 1 * mm + definition.hornThickness + 0.8 * mm;   // toothed part starts here
         const pulleyTop = pulleyBottom + definition.beltWidth + 2 * flange;
         const topZ = definition.topPlateZ;
         const topPlateTop = topZ + definition.topPlateThickness;
