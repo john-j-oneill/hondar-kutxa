@@ -1,23 +1,21 @@
 # Swervo swerve module (Onshape FeatureScript)
 
 A mostly 3D-printed swerve module for Swervo the Blue Crab, generated in Onshape
-by two custom features:
+by one custom feature:
 
-- [`featurescript/SwervoFork.fs`](featurescript/SwervoFork.fs) ("Swervo fork"):
-  the part that steers. Fork, split wheel with a printed live axle and the bevel
-  gear, TPU treads, bevel pinion, and the shaft parts inside the fork.
-- [`featurescript/SwervoHousing.fs`](featurescript/SwervoHousing.fs) ("Swervo
-  housing"): the parts that don't steer, plus the belt and gear drive above
-  them. Lower and top plates, the sliding servo bracket, the hex bridge, the
-  GT2 pulleys, the drive gears and the shaft collar.
+- [`featurescript/SwervoModule.fs`](featurescript/SwervoModule.fs) ("Swervo
+  module"). It builds the part that steers (fork with the steering pulley
+  printed onto it, split wheel with a printed live axle and the bevel gear,
+  TPU treads, bevel pinion and the shaft parts inside the fork), then the parts
+  that don't steer around it (lower and top plates, the sliding servo bracket,
+  the hex bridge, the servo pulley, the drive gears and the shaft collar).
 - [`featurescript/BallRace.fs`](featurescript/BallRace.fs) ("Ball race"): an
   earlier printed thrust race for 3/16" balls. It isn't used in this design
   (the 6003s carry the thrust) and is kept in case it's useful later.
 
 ## Layout
 
-Z is up from the floor and the steering axis is Z. Both features use the same
-coordinates, so with matching settings they line up. Heights with the default
+Z is up from the floor and the steering axis is Z. Heights with the default
 settings (58 mm wheel):
 
 | Height (mm) | What |
@@ -26,8 +24,8 @@ settings (58 mm wheel):
 | 38.6–46 | Bevel pinion (12T) on the 5 mm hex, meshing with the 24T gear on the axle |
 | 46–59.5 | Pinion spacer: wide on the pinion, thin (7.8 mm) between the treads, flange under the 608 |
 | 59.5–69.5 | Fork top plate, with a 608 for the hex shaft |
-| 70.5–80.5 | Lower 6003 (locating), in the lower plate |
-| 86.8–95.8 | GT2 steering pulleys and belt (the servo pulley's base hangs down to 83.5), then the module pulley's clamp up to 102.8 |
+| 70.5–80.5 | Lower 6003 (locating): captured on the fork's tube during the print, held in the lower plate |
+| 86.8–95.8 | GT2 steering pulleys and belt; the module pulley is part of the fork (its hub sits on the lower 6003's inner ring), the servo pulley's base hangs down to 83.5 |
 | 105–117 | Top plate: upper 6003 (floating), motor, servo bracket slots |
 | 117.5–124.5 | Shaft collar on the hex |
 | 124.5–132.5 | Drive gears, 42T : 42T, module 1.25 |
@@ -39,40 +37,37 @@ bracket on the other side; the bracket slides ±3 mm in slots in the top
 plate to tension the steering belt. The lower plate's four posts are spaced
 44 × 60 mm so they stay clear of the belt for both servo pulley sizes. Overall drive ratio is 5.23 × 1 × 2 ≈ 10.46:1.
 
-## Using the features in Onshape
+## Using the feature in Onshape
 
-1. Make two Feature Studios, one per feature. Paste in the file, then replace
-   its first two lines (`FeatureScript …;` and `import(…)`) with the two lines
-   Onshape put at the top of the new Feature Studio, so the versions match.
-2. In a Part Studio, add **Swervo fork**, then **Swervo housing**.
+1. Make a Feature Studio and paste in `SwervoModule.fs`. Replace its first two
+   lines (`FeatureScript …;` and `import(…)`) with the two lines Onshape put at
+   the top of the new Feature Studio, so the versions match.
+2. In a Part Studio, add **Swervo module**.
 
-Almost every number is a constant in a map at the top of each file
-(`FORK_FIXED` and `HOUSING_FIXED`), each with a comment saying what it is.
-Change those in the file, so the change is tracked in git. The feature dialogs
-only hold what you are expected to change per Part Studio:
+Almost every number is a constant in a map at the top of the file
+(`FORK_FIXED` for the steering part, `HOUSING_FIXED` for the rest), each with a
+comment saying what it is. Change those in the file, so the change is tracked
+in git. The housing takes the lower 6003's height, the steering sweep and the
+hex size from the fork, so nothing is copied by hand. The feature dialog only
+holds what you are expected to change per Part Studio:
 
-| Feature | Setting | Why |
-|---|---|---|
-| Housing | Steering ratio: 1:1 (36T servo pulley, 160 mm belt) or 1:2 (72T, 200 mm belt) | the only two ratios the bracket is built for |
-| Both | Hex bore clearance, bearing seat oversize | printer fits |
-| Fork | Bevel backlash, pinion profile shift | printer fits for the bevel teeth |
-| Housing | Drive gear backlash, GT2 groove oversize | printer fits for the drive gears and pulleys |
-| Fork | Show the hex drive shaft | display only |
+| Setting | Why |
+|---|---|
+| Steering ratio: 1:1 (36T servo pulley, 160 mm belt) or 1:2 (72T, 200 mm belt) | the only two ratios the bracket is built for |
+| Hex bore clearance, bearing seat oversize | printer fits |
+| Bevel backlash, pinion profile shift | printer fits for the bevel teeth |
+| Drive gear backlash, GT2 groove oversize | printer fits for the drive gears and pulleys |
+| Show the hex drive shaft | display only |
 
-Constants to check:
+The constants marked "(measure)" in `HOUSING_FIXED` are guesses still to be
+checked against the parts: motor diameter, gearbox output bolt circle and the
+hole angle, servo spline-top-to-tab height, the round horn (diameter, disc
+thickness, bolt circle) and its screws, and the AS5600 board's hole spacing.
 
-- Marked "(measure)" in `HOUSING_FIXED`: guesses still to be checked against
-  the parts. Motor diameter, gearbox output bolt circle and the hole angle,
-  servo spline-top-to-tab height, the round horn (diameter, disc thickness,
-  bolt circle) and its screws, and the AS5600 board's hole spacing.
-- `lowerBearingZ` and `sweepRadius` in `HOUSING_FIXED` come from the fork. If
-  you change the wheel, bevel or fork constants, copy "Lower 6003 sits at"
-  and "Steering sweep radius" from the fork's feature info into them.
-- `hexAcrossFlats` is in both files; keep them the same.
-
-Each feature's info line gives the derived numbers: clearances, the belt
+The feature's info line gives the derived numbers: clearances, the belt
 length and the range of belts the slots accept, screw lengths, the hex shaft
-length, and the pause height for the servo pulley's magnet.
+length, and the two print pauses (the lower 6003 in the fork, the magnet in
+the servo pulley).
 
 ### Assembly in Onshape
 
@@ -84,7 +79,7 @@ Insert the Part Studio non-rigid, then use **Group** to hold parts together:
 | Group | Parts |
 |---|---|
 | Housing (fix this) | lower plate, top plate, hex bridge, servo bracket, motor, servo, AS5600, outer rings of the 6003s and the bridge 608 |
-| Fork (steers) | fork, module pulley, fork-top and axle 608s |
+| Fork (steers) | fork (with the module pulley), lower 6003 inner ring, fork-top and axle 608s |
 | Wheel | wheel assembly (includes the bevel gear), treads, axle washers, screws and inserts |
 | Drive shaft | pinion part, hex shaft, bridge sleeve, shaft collar, hex drive gear |
 | Motor gear | motor gear |
@@ -117,7 +112,7 @@ Bought parts:
 | 1 | AS5600 board + 6 × 2.5 mm diametric magnet | magnet is printed into the servo pulley |
 | 1 | 5 mm aluminium hex shaft, about 103 mm | from the pinion toe to above the bridge 608: see the housing info line |
 | 1 | GT2 closed belt, 6 mm wide: 160 mm (80T) for 1:1 steering, 200 mm (100T) for 2:1 | the bracket's slots take 158–170 mm with 36T:36T and 197–209 mm with 36T:72T |
-| 16 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 posts, 2 bridge feet, 4 servo tabs, 2 bracket, 1 pulley clamp, 1 collar |
+| 15 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 posts, 2 bridge feet, 4 servo tabs, 2 bracket, 1 collar |
 | 2 | M3 × ~8 + DIN 9021 (large) washer | axle; the washer clamps the 608 inner ring |
 | 4 | M3 × ~16 | top plate to posts |
 | 2 | M3 × ~16 | hex bridge to top plate |
@@ -125,7 +120,6 @@ Bought parts:
 | 2 | M3 | servo bracket to top plate, through the slots |
 | 6 | M3 × ~14–16 | top plate into the gearbox |
 | 5 | M3 socket head | motor gear into the gearbox output (length on the info line, about M3 × 20) |
-| 1 | M3 × ~14 | module pulley clamp |
 | 1 | M3 × ~10 | shaft collar clamp |
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) |
 | 2 | M2 self-tapping | AS5600 board to its pad |
@@ -134,7 +128,7 @@ Printed parts (PETG unless noted):
 
 | Part | Print notes |
 |---|---|
-| Fork | |
+| Fork (with the 36T module pulley) | upright, as it sits on the robot. Pause at the height on the info line, drop the lower 6003 over the tube onto the raised ring, and resume: the pulley prints onto the bearing's inner ring. The bearing seats have teardrop tops and the pulley 45° slopes, so it needs no supports |
 | Wheel assembly (wheels, axle, 24T bevel gear) | on its side, axle vertical, so the gear teeth stand upright |
 | 2 × tread | TPU, printed onto the wheel with a multi-material printer |
 | Bevel pinion + spacer + 608 sleeve (one part) | standing on the sleeve end, pinion teeth at the top; needs supports (PLA interface works well) |
@@ -143,7 +137,6 @@ Printed parts (PETG unless noted):
 | Servo bracket | |
 | Hex bridge | |
 | Hex sleeve for the bridge 608 | |
-| Module pulley (36T GT2, with clamp) | |
 | Servo pulley (36T GT2) | top face up; pause at the height on the info line and drop the magnet in |
 | Shaft collar | |
 | Drive gear on the hex (42T) | |
@@ -152,28 +145,27 @@ Printed parts (PETG unless noted):
 ## Assembly
 
 1. **Heat-set inserts** first: axle journal ends (before any bearings), post
-   tops, top plate bridge feet, servo bracket (tabs and back wall top), module
-   pulley clamp, shaft collar.
-2. **Fork top 608**: press it into the fork's top plate from below.
+   tops, top plate bridge feet, servo bracket (tabs and back wall top), shaft
+   collar.
+2. **Fork top 608**: press it into the fork's top plate from below. (The lower
+   6003 is already on the fork, printed in.)
 3. **Wheel**: put the pinion part inside the wheel assembly, meshed with the
    gear. Push the two up into the fork together; the sleeve end goes up into
    the fork-top 608.
 4. **Axle 608s**: press them into the arms from outside, then an M3 and a
    large washer into each journal end. The journal stops 0.3 mm short so the
    washer clamps the inner ring.
-5. **Lower 6003**: press it into the lower plate from below (lip on top).
-   Slide the plate down over the fork's tube until the bearing sits on the
-   fork's raised ring.
-6. **Module pulley**: slide it down the tube onto the 6003's inner ring, loop
-   the belt over it, and tighten the clamp. This locates the fork: the ring
-   below and the pulley hub above clamp the 6003's inner ring.
+5. **Lower plate**: lower it over the fork's pulley onto the lower 6003, so the
+   bearing's outer ring presses up into the plate's seat. The lip's hole clears
+   the pulley and bears on the outer ring.
+6. **Belt**: loop it over the module pulley.
 7. **Motor**: bolt the gearbox to the underside of the top plate (6 × M3 from
    the top), then the motor gear onto the output (5 × M3).
 8. **Upper 6003**: press it into the top plate from below.
 9. **Servo**: fit the round horn and its centre screw, then the servo pulley
-   over the horn (the kit's 4 self-tappers, down the sunk holes). Screw the servo into the bracket by its
-   tabs and the AS5600 onto the pad. Hang the bracket under the top plate with
-   2 × M3 through the slots, finger tight.
+   over the horn (the kit's 4 self-tappers, down the sunk holes). Screw the
+   servo into the bracket by its tabs and the AS5600 onto the pad. Hang the
+   bracket under the top plate with 2 × M3 through the slots, finger tight.
 10. **Top plate**: lower it onto the posts with the tube going into the upper
     6003 and the belt onto the servo pulley; 4 × M3 into the posts.
 11. **Drive shaft**: set the collar and the hex drive gear on the top plate
@@ -189,11 +181,12 @@ Printed parts (PETG unless noted):
 ## Outstanding issues
 
 - **Not yet regenerated**: the latest changes haven't been run in Onshape yet
-  (involute drive gears, bevel teeth from a loft, sliding servo bracket,
+  (the merge into one feature, the pulley printed onto the fork over the
+  6003, involute drive gears, bevel teeth from a loft, sliding servo bracket,
   printed-in magnet, fork trimming, mate connectors). Expect a round of
   fixes.
-- **Fit test**: print a short tube section, a module pulley, a collar and a
-  pinion before a full module, to check the bearing seats, the GT2 grooves
+- **Fit test**: print a collar, a servo pulley and a pinion, and the fork's
+  tube with the 6003 dropped in, before a full module, to check the bearing seats, the GT2 grooves
   ("GT2 groove oversize"), the hex bores and the drive gear backlash.
 - **Thin pinion tips**: with the default 0.25 profile shift the pinion's tips
   are about 0.5 mm wide at the heel. If they print badly, try 0.2 (below that
@@ -204,9 +197,15 @@ Printed parts (PETG unless noted):
 - **Tread gap**: 8.6 mm, set by the thin part of the pinion spacer (two 0.4 mm
   nozzle lines). With a 4 mm steel hex (a cut-down Allen key) it could drop to
   about 7.3 mm.
-- **6003 retention**: the lower 6003 is held down only by its press fit (the
-  robot's weight pushes it up against its lip); the upper one floats in a
-  press fit. Watch for them walking out.
+- **6003 retention**: the lower 6003's inner ring is captured on the fork,
+  but its outer ring is held in the lower plate only by the press fit when
+  the robot is lifted (its weight pushes the plate's lip down onto the ring);
+  the upper one floats in a press fit. Watch for them walking out.
+- **Lower plate lip**: its hole is 28 mm across so the plate can go on over
+  the module pulley (26 mm across its flanges). The 6003's outer ring face
+  starts about 29.4 mm across, so the lip covers the whole ring face and
+  overhangs the seal by about 0.7 mm. Seals are normally recessed, but check
+  the lip doesn't rub yours.
 - **Steering ratio**: 1:1 (36T servo pulley, 160 mm belt) by default. For
   1:2, pick it in the housing's "Steering ratio" dropdown and fit a 200 mm
   belt: only the servo pulley changes. The servo bracket and the lower
