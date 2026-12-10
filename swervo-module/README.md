@@ -52,9 +52,14 @@ flat is cut back by 1–2 mm, and the servo bracket's back wall pokes up to
 At three corners of the square (all but the outer corner over the wheel) the
 top plate carries a pillar down to the bottom of the lower plate, about 53 mm,
 for the frame to bolt to: so a frame member joins a module along the whole
-100 mm edge and down the module's depth, not just at the plate. Each pillar
-face on an inner edge has two M3 inserts going in sideways, one near the
-bottom and one under the plate (8 in all). The inner-corner pillar is 14 mm
+100 mm edge and down the module's depth, not just at the plate. The frame is held
+by M3 through-bolts, not inserts: two through each pillar from its face on
+an inner edge, with a washer and nylock nut on the pillar's back face (no
+threadlocker needed, and there's at least 2 mm round each nut). On the +X
+faces they're 8 mm from the pillar's bottom and from the plate; on the +Y
+faces 15 mm, so the two pairs through the inner pillar don't cross. Every
+frame member runs from one module's +X face to the next module's +Y face,
+so all four come out the same. The inner-corner pillar is 14 mm
 square (`cornerPillar`); the two outer-corner ones are mirror images, 10 mm
 along the edge and 7 mm in from the outer edge, which is what the motor's
 gearbox leaves (the servo bracket would leave 7.4). Straight ahead the
@@ -206,7 +211,7 @@ Bought parts:
 | 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength` |
 | 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength` |
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–170 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) |
-| 30 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 4 servo tabs, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 8 frame pillars |
+| 22 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 4 servo tabs, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps |
 | 2 | DIN 9021 (large) M3 washer | axle ends; each clamps a 608's inner ring |
 | 1 | M3 × ~8 | −Y axle end, into the −Y half's outer insert |
 | 1 | M3 × 20 (`#swervo_axleLongScrew`) | through the +Y half into the insert in the end of the −Y half's axle tube: clamps the two halves together |
@@ -218,6 +223,7 @@ Bought parts:
 | 2 | M3 × ~8 (`#swervo_pulleyClampScrew`) | drive pulley clamps |
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) |
 | 4 | M3 × 6 | AS5600 board up into the bosses under its pad |
+| 8 | M3 bolt, washer and nylock nut | frame to the corner pillars (length: the frame's wall plus 10 mm through an outer pillar or 14 mm through the inner one, plus about 5 mm for washer and nut) |
 
 Printed parts (PETG unless noted):
 

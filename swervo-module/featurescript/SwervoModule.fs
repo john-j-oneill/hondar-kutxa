@@ -1542,8 +1542,10 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         }
         const top = qUnion(topBodies);
         opBoolean(context, id + "topPlateBoss", { "tools" : top, "operationType" : BooleanOperationType.UNION });
-        // Frame screws: two M3 inserts in each pillar face on an inner edge (x = innerEdge or y = innerEdge),
-        // one near the bottom and one near the top plate.
+        // Frame bolts: two M3 clearance holes through each pillar from its face on an inner edge
+        // (x = innerEdge or y = innerEdge), one near the bottom and one near the top plate. The bolt goes
+        // through the frame and the pillar, with a washer and a nylock nut on the pillar's back face
+        // (room checked: the motor and bracket are further in than the nut and washer reach, at least 2 mm).
         var frameInserts = [];
         for (var pl in pillars)
         {
@@ -1554,10 +1556,15 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                     continue;
                 const n = vector(face[0], face[1], 0);
                 const along = (pl.c1 + pl.c2) / 2;
-                for (var hz in [pillarZ0 + 8 * mm, topZ - 8 * mm])
+                // The inner pillar has bolts through both ways, so the +Y faces' bolts sit 7 mm further in
+                // from the top and bottom than the +X faces' so they don't cross. Every frame member joins one
+                // module's +X face and the next one's +Y face, so they all come out the same.
+                const zInset = face[0] == 1 ? 8 * mm : 15 * mm;
+                for (var hz in [pillarZ0 + zInset, topZ - zInset])
                 {
                     const mouth = face[0] == 1 ? vector(iE, along[1], hz) : vector(along[0], iE, hz);
-                    frameInserts = append(frameInserts, { "mouth" : mouth, "n" : n });
+                    const len = face[0] == 1 ? pl.c2[0] - pl.c1[0] : pl.c2[1] - pl.c1[1];
+                    frameInserts = append(frameInserts, { "mouth" : mouth, "n" : n, "len" : len });
                 }
             }
         }
@@ -1566,8 +1573,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         {
             fCylinder(context, id + ("frameInsert" ~ toString(fi)), {
                     "bottomCenter" : frameInserts[fi].mouth + frameInserts[fi].n * 1 * mm,
-                    "topCenter" : frameInserts[fi].mouth - frameInserts[fi].n * 6 * mm,
-                    "radius" : definition.insertHole / 2 });
+                    "topCenter" : frameInserts[fi].mouth - frameInserts[fi].n * (frameInserts[fi].len + 1 * mm),
+                    "radius" : definition.clearanceHole / 2 });
             topCuts = append(topCuts, qCreatedBy(id + ("frameInsert" ~ toString(fi)), EntityType.BODY));
         }
         // Upper 6003: seat from below (it floats on the tube) up to the lip, which is relieved over the
@@ -1938,8 +1945,12 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                     "M3 insert (servo bracket; the screw comes down through the top plate's slot)");
         }
         for (var fi = 0; fi < size(frameInserts); fi += 1)
-            addMate(context, id + ("mateFrameInsert" ~ toString(fi)), frameInserts[fi].mouth, vector(0, 0, 1), -frameInserts[fi].n, top,
-                    "M3 insert (frame pillar; the frame's screw goes in sideways)");
+        {
+            addMate(context, id + ("mateFrameBolt" ~ toString(fi)), frameInserts[fi].mouth, vector(0, 0, 1), -frameInserts[fi].n, top,
+                    "Frame bolt hole (pillar's frame face; the bolt goes in here, through the frame first)");
+            addMate(context, id + ("mateFrameNut" ~ toString(fi)), frameInserts[fi].mouth - frameInserts[fi].n * frameInserts[fi].len,
+                    vector(0, 0, 1), frameInserts[fi].n, top, "Washer and nylock nut (pillar's back face)");
+        }
         for (var i = 0; i < 6; i += 1)
         {
             const a = i * 60 * degree + definition.motorAngle;
