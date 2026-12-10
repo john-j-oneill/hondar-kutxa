@@ -129,7 +129,7 @@ Bought parts:
 |---|---|---|
 | 4 | 608-2RS bearing (8×22×7) | 2 axle, 1 fork top, 1 hex bridge |
 | 2 | 6003-2RS bearing (17×35×10) | steering: lower (locating) and upper (floating) |
-| 1 | REV HD Hex motor + UltraPlanetary, one 5:1 stage | 6 × M3 on a 32 mm circle; output disc 22 mm, 6 mm proud, 5 tapped M3 |
+| 1 | REV HD Hex motor + UltraPlanetary, one 5:1 stage | 6 × M3 on a 32 mm circle; output disc 22 mm, 6 mm proud, 5 tapped M3 on a hex pattern (the 6th place is a set screw) |
 | 1 | MG995 servo with its round disc horn and centre screw | |
 | 1 | AS5600 board + 6 × 2.5 mm diametric magnet | magnet is printed into the servo pulley |
 | 1 | 5 mm aluminium hex shaft, about 103 mm | from the pinion toe to above the bridge 608: see the housing info line |
@@ -201,7 +201,7 @@ Printed parts (PETG unless noted):
 9. **Motor**: take REV's encoder cap off, plug both cables in, fit the
    replacement cap with the wires through its side slots, and zip tie it on.
    Put the gearbox up into the top plate's pocket (6 × M3 from the top), then
-   the motor gear onto the output (5 × M3). The motor can go in any of its six
+   the motor gear onto the output (5 × M3; the gear has six holes, one sits over the output's set screw). The motor can go in any of its six
    positions: pick the one that sends the cap's wire slots where you want them
    (`capWireAngle`).
 10. **Upper 6003**: press it into the top plate from below.

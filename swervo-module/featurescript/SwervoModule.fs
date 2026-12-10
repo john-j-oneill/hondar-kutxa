@@ -151,7 +151,7 @@ const HOUSING_FIXED = {
     "motorDiameter" : 37 * millimeter,  // Motor body diameter (measure)
     "motorBoss" : 22 * millimeter,      // Gearbox turning output disc diameter (measure)
     "motorBoltCircle" : 32 * millimeter, // Gearbox bolt circle (6 x M3)
-    "outputBolts" : 5,                  // Output: tapped M3 holes in the turning part
+    "outputBolts" : 6,                  // Output: holes on a hex pattern (5 are tapped M3; the 6th place has a set screw, drilled anyway)
     "outputBoltCircle" : 16 * millimeter, // Output: their bolt circle (measure)
     "outputBoltAngle" : 0 * degree,     // Output: angle of the first hole
     "outputRise" : 6 * millimeter,      // Output face height above the mounting face (measure; minus if sunk)
