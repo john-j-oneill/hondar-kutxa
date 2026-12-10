@@ -149,6 +149,7 @@ const HOUSING_FIXED = {
     "postRadius" : 30 * millimeter,     // Lower plate posts: distance from the axis. They stand above the fork, where only the tube
                                         // and the module pulley turn, so they can sit inside the wheels' sweep; 30 keeps the top
                                         // plate's outer sides inside it too
+    "outerEdge" : 30 * millimeter,      // Top plate's two outer sides (away from the motor and the servo): distance from the steering axis
     "postAngles" : [35 * degree, 138 * degree, 225 * degree, 315 * degree], // ... and their directions (clear of the belt, motor and servo bracket;
                                         // the two outer sides, away from the motor and servo, only get the diagonal post)
     // ---- Drive (motor beside the module)
@@ -1479,6 +1480,13 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         var x0 = xs[0]; var x1 = xs[0]; var y0 = ys[0]; var y1 = ys[0];
         for (var v in xs) { x0 = min(x0, v); x1 = max(x1, v); }
         for (var v in ys) { y0 = min(y0, v); y1 = max(y1, v); }
+        // The two outer sides (-X and -Y: away from the motor at 0 degrees and the servo at 90) sit at
+        // outerEdge from the steering axis, so every module has the same outline to build a frame on.
+        if (x0 < -definition.outerEdge - TOLERANCE.zeroLength * meter || y0 < -definition.outerEdge - TOLERANCE.zeroLength * meter)
+            throw regenError("Part of the top plate's contents reaches " ~ toString(roundToPrecision(-min(x0, y0) / mm, 1)) ~
+                " mm out on an outer side, past outerEdge: move the posts in or raise outerEdge.", ["outerEdge"]);
+        x0 = -definition.outerEdge;
+        y0 = -definition.outerEdge;
         fCuboid(context, id + "topPlate", {
                 "corner1" : vector(x0, y0, topZ),
                 "corner2" : vector(x1, y1, topPlateTop)

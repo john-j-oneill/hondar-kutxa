@@ -41,9 +41,11 @@ round the 6003 with a spoke (as wide as the posts) out to each of four posts,
 at 35°, 138°, 225° and 315° on a 30 mm radius, clear of the steering belt,
 the motor and the servo bracket. The posts stand above the fork, where only
 the tube and the module pulley turn, so they can sit inside the wheels'
-sweep (31.6 mm). On the two outer sides (away from the motor and the servo)
-the top plate stops about 28–29 mm from the steering axis, inside that
-sweep, so the wheel itself is the module's outer corner. The drive is a 160 mm GT2 belt
+sweep (31.6 mm). The top plate's two outer sides (away from the motor and
+the servo) are both exactly 30 mm from the steering axis (`outerEdge`), so
+every module has the same outline to build a frame on. The wheels' tread
+corners sweep 1.6 mm past that when the module is turned about 45°; set
+`outerEdge` to 32 if the plate edge has to cover them. The drive is a 160 mm GT2 belt
 on two 28T pulleys (1:1), the same belt as the steering, so one belt does all
 eight jobs on the robot; 28T is what puts the motor just clear of the wheels'
 sweep (31.6 mm) on that belt. The motor slides ±0.8 mm in slots to tension it.
