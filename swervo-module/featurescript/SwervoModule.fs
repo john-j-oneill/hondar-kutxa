@@ -146,7 +146,9 @@ const HOUSING_FIXED = {
     "topPlateZ" : 112.25 * millimeter,     // Top plate underside height: sets how high the hanging motor's encoder end is off the floor (10 mm at 112.25)
     "topPlateThickness" : 12 * millimeter, // Top plate thickness
     "lip" : 2 * millimeter,             // Bearing lip thickness
-    "postRadius" : 38 * millimeter,     // Lower plate posts: distance from the axis
+    "postRadius" : 30 * millimeter,     // Lower plate posts: distance from the axis. They stand above the fork, where only the tube
+                                        // and the module pulley turn, so they can sit inside the wheels' sweep; 30 keeps the top
+                                        // plate's outer sides inside it too
     "postAngles" : [35 * degree, 138 * degree, 225 * degree, 315 * degree], // ... and their directions (clear of the belt, motor and servo bracket;
                                         // the two outer sides, away from the motor and servo, only get the diagonal post)
     // ---- Drive (motor beside the module)
@@ -1174,7 +1176,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         // ---- Lower plate (with posts up to the top plate) -----------------------------------------
         // Posts on a circle at postAngles; the lower plate is a disc round the 6003 with a spoke out to each post.
         const postR = 5 * mm;
-        const spokeHalf = 6 * mm;
+        const spokeHalf = postR;                                    // spokes no wider than the posts
         const discR = seatR + 4 * mm;
         var posts = [];
         for (var a in definition.postAngles)
@@ -1219,6 +1221,11 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         plateClear = min(plateClear, norm(motorXY) - discR - definition.motorDiameter / 2);
         for (var q in servoBodyPts)
             plateClear = min(plateClear, norm(q) - discR);
+        for (var p in posts)
+        {
+            if (norm(p) - postR < seatR + 4 * mm + 1 * mm)
+                throw regenError("A post would hit the 6003 bosses: increase postRadius.", ["postRadius"]);
+        }
         if (postClear < 1 * mm)
             throw regenError("A post would hit the steering belt or the servo pulley (" ~
                 toString(roundToPrecision(postClear / mm, 1)) ~ " mm): change postAngles or postRadius.", []);
@@ -1251,7 +1258,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             lowerParts = append(lowerParts, qCreatedBy(spokeId, EntityType.BODY));
             fCylinder(context, id + (tag ~ "Foot"), {
                     "bottomCenter" : vector(px, py, lowerZ), "topCenter" : vector(px, py, lowerPlateTop),
-                    "radius" : postR + 2 * mm
+                    "radius" : postR
             });
             lowerParts = append(lowerParts, qCreatedBy(id + (tag ~ "Foot"), EntityType.BODY));
             fCylinder(context, id + tag, {
