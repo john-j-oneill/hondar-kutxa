@@ -8,8 +8,7 @@ by one custom feature:
   printed onto it, two bolt-on arms, two wheel halves with printed journals
   and the bevel gear, TPU treads, bevel pinion and the shaft parts inside the
   fork), then the parts that don't steer around it (lower and top plates, the
-  sliding servo bracket, the hex bridge, the servo pulley, the two drive
-  pulleys, the shaft collar).
+  sliding servo bracket, the servo pulley, the two drive pulleys).
 - [`featurescript/BallRace.fs`](featurescript/BallRace.fs) ("Ball race"): an
   earlier printed thrust race for 3/16" balls. It isn't used in this design
   (the 6003s carry the thrust) and is kept in case it's useful later.
@@ -28,11 +27,9 @@ settings (58 mm wheel):
 | 60–70 | Fork top plate, with a 608 for the hex shaft |
 | 71–81 | Lower 6003 (locating): captured on the fork's tube during the print, held in the lower plate |
 | 87.3–96.3 | GT2 steering pulleys and belt; the module pulley is part of the fork (its hub sits on the lower 6003's inner ring), the servo pulley's base hangs down to 84 |
-| 112.25–124.25 | Top plate: upper 6003 (floating), motor (gearbox up in a pocket, 3 mm web), servo bracket slots |
+| 105.25–124.25 | Top plate (112.25–124.25): the drive shaft's 608 in its top (117.25–124.25), a 2 mm lip, and the upper 6003 (floating; 105.25–115.25, where the swivel tube ends) in a boss hanging under the plate; motor (gearbox up in a pocket, 3 mm web), servo bracket slots |
 | 10–13 | Room kept under the end of REV's encoder cap for a future cap / wire guide (shown as a placeholder disc) |
-| 124.75–131.75 | Shaft collar on the hex |
-| 131.75–142.3 | Drive pulleys, 28T : 28T GT2 on a 160 mm belt, motor axis 52 mm from the steering axis (teeth 133.25–140.25) |
-| 143.3–153.3 | Hex bridge with a 608 |
+| 127.25–144.85 | Drive pulleys, 28T : 28T GT2 on a 160 mm belt, motor axis 52 mm from the steering axis (teeth 128.75–135.75), each with an M3 clamp hub on top (137.85–144.85); the shaft pulley's sleeve reaches down into the 608 |
 
 The drive motor (REV HD Hex with one 5:1 UltraPlanetary stage) hangs upside
 down from the top plate beside the module, its gearbox up in a pocket. The
@@ -41,8 +38,8 @@ back toward the motor's side, so the module can sit in a corner of the robot
 with the motor and servo on the two inward sides; the bracket slides ±3 mm in
 slots in the top plate to tension the steering belt. The lower plate is a disc
 round the 6003 with a spoke out to each of four posts, at 35°, 138°, 225° and
-315° on a 38 mm radius, clear of the belt (both servo pulley sizes), the motor
-and the servo bracket. The hex bridge's feet are on the 45° diagonal. On the
+315° on a 38 mm radius, clear of the steering belt, the motor
+and the servo bracket. On the
 two outer sides (away from the motor and the servo) the top plate stops about
 34–35 mm from the steering axis, against about 29 mm for the wheels' sweep, so
 the wheel sits close to the robot's corner. The drive is a 160 mm GT2 belt
@@ -90,8 +87,8 @@ from the spec sheet, and the depth of the output's 5 mm hex socket
 
 The numbers you need while building go into the Part Studio's variable table
 (the "Variables" panel), as `#swervo_...`: screw lengths rounded down to a
-common size (`axleLongScrew`, `armScrew`, `motorScrew`, `collarScrew` for
-the collar and the motor pulley's clamp), the steering belt length and the
+common size (`axleLongScrew`, `armScrew`, `motorScrew`, `pulleyClampScrew` for
+the two drive pulleys' clamps), the steering belt length and the
 range the slots take (`beltLength`, `beltShortest`, `beltLongest`),
 `hexShaftLength`, `motorStubLength` (the 5 mm hex under the motor pulley),
 `driveCentre` (motor axis to steering axis), the two
@@ -156,10 +153,10 @@ Insert the Part Studio non-rigid, then use **Group** to hold parts together:
 
 | Group | Parts |
 |---|---|
-| Housing (fix this) | lower plate, top plate, hex bridge, servo bracket, motor, servo, AS5600, outer rings of the 6003s and the bridge 608 |
+| Housing (fix this) | lower plate, top plate, servo bracket, motor, servo, AS5600, outer rings of the 6003s and the drive shaft's 608 |
 | Fork (steers) | fork top (with the module pulley), both arms, lower 6003 inner ring, fork-top and axle 608s |
 | Wheel | both wheel halves (the −Y one includes the bevel gear), treads, axle washers, screws and inserts |
-| Drive shaft | pinion part, hex shaft, bridge sleeve, shaft collar, drive pulley on the hex |
+| Drive shaft | pinion part, hex shaft, drive pulley on the hex |
 | Motor pulley | motor pulley, its hex stub |
 | Servo pulley | servo pulley, horn, magnet |
 
@@ -183,25 +180,24 @@ Bought parts:
 
 | Qty | Part | Notes |
 |---|---|---|
-| 4 | 608-2RS bearing (8×22×7) | 2 axle, 1 fork top, 1 hex bridge |
+| 4 | 608-2RS bearing (8×22×7) | 2 axle, 1 fork top, 1 top plate (drive shaft) |
 | 2 | 6003-2RS bearing (17×35×10) | steering: lower (locating) and upper (floating) |
 | 1 | REV HD Hex motor + UltraPlanetary, one 5:1 stage | 6 × M3 on a 32 mm circle; output disc 22 mm, 6 mm proud, with a 5 mm hex socket |
 | 1 | MG995 servo with its round disc horn and centre screw | |
 | 1 | AS5600 board + 6 × 2.5 mm diametric magnet | magnet is printed into the servo pulley |
-| 1 | 5 mm aluminium hex shaft, about 113 mm | from the pinion toe to above the bridge 608: `#swervo_hexShaftLength` |
-| 1 | 5 mm hex stub, about 28 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength` |
+| 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength` |
+| 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength` |
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–170 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) |
-| 24 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 2 bridge feet, 4 servo tabs, 2 bracket, 4 AS5600 bosses, 1 collar, 1 motor pulley clamp |
+| 22 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 4 servo tabs, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps |
 | 2 | DIN 9021 (large) M3 washer | axle ends; each clamps a 608's inner ring |
 | 1 | M3 × ~8 | −Y axle end, into the −Y half's outer insert |
 | 1 | M3 × 20 (`#swervo_axleLongScrew`) | through the +Y half into the insert in the end of the −Y half's axle tube: clamps the two halves together |
 | 4 | M3 × ~10 | fork arms to fork top (heads sunk into the plate) |
 | 4 | M3 × ~16 | top plate to posts |
-| 2 | M3 × ~16 | hex bridge to top plate |
 | 4 | M3 | servo tabs into the bracket (length depends on the servo's tabs) |
 | 2 | M3 | servo bracket to top plate, through the slots |
 | 6 | M3 × ~7 | top plate (3 mm web) into the gearbox |
-| 2 | M3 × ~8 (`#swervo_collarScrew`) | shaft collar clamp, motor pulley clamp |
+| 2 | M3 × ~8 (`#swervo_pulleyClampScrew`) | drive pulley clamps |
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) |
 | 4 | M3 × 6 | AS5600 board up into the bosses under its pad |
 
@@ -218,18 +214,15 @@ Printed parts (PETG unless noted):
 | Lower plate (with posts) | |
 | Top plate | upside down, so the gearbox pocket and 6003 seat open upward (no supports) |
 | Servo bracket | |
-| Hex bridge | |
-| Hex sleeve for the bridge 608 | |
 | Servo pulley (36T GT2) | top face up; pause at `#swervo_pauseServoPulleyMagnet` and drop the magnet in. The top of the teeth slopes out at 30° instead of a flat flange, so it needs no supports |
-| Shaft collar | |
-| Drive pulley on the hex (28T) | flat flange down, ring up; the top flange slopes at 30° |
+| Drive pulley on the hex (28T) | upside down, clamp hub on the bed and sleeve up: the cone under its flange and the sloped top flange both print without supports |
 | Drive pulley on the motor (28T) | flat flange down, clamp hub up; the top flange slopes at 30° |
 
 ## Assembly
 
 1. **Heat-set inserts** first: axle journal ends (before any bearings), fork
-   arm tongues, post tops, top plate bridge feet, servo bracket (tabs and back
-   wall top), shaft collar.
+   arm tongues, post tops, servo bracket (tabs and back wall top), both
+   drive pulley clamps.
 2. **Fork top 608**: press it into the fork top's plate from below. (The lower
    6003 is already on the fork top, printed in.)
 3. **Pinion**: push the pinion part's sleeve up into the fork-top 608.
@@ -255,7 +248,8 @@ Printed parts (PETG unless noted):
 9. **Motor**: put the gearbox up into the top plate's pocket (6 × M3 from
    the top, finger tight: the pocket and holes are slots so the motor can
    slide to tension the drive belt).
-10. **Upper 6003**: press it into the top plate from below.
+10. **Top plate bearings**: press the upper 6003 into the boss from below
+    and the drive shaft's 608 into the top.
 11. **Servo**: fit the round horn and its centre screw, then the servo pulley
     over the horn (the kit's 4 self-tappers, down the sunk holes). Screw the
     servo into the bracket by its tabs and the AS5600 onto the pad. Hang the
@@ -263,13 +257,11 @@ Printed parts (PETG unless noted):
 12. **Top plate**: lower it onto the posts with the tube going into the upper
     6003 and the belt onto the servo pulley; 4 × M3 into the posts.
 13. **Drive shaft**: loop the drive belt over both drive pulleys, then set
-    the collar on the top plate over the tube, and the two pulleys (belt
-    between them) on the collar and on the gearbox output, with the hex stub
-    down through the motor pulley into the output's socket. Put the bridge
-    (with its 608 and sleeve) on top and screw it down. Slide the hex shaft
-    down from the top, through the bridge, pulley, collar and tube, into the
-    pinion. Push the collar up so the pulley's ring is against the bridge
-    608's inner ring and tighten the collar, then the motor pulley's clamp.
+    them down together: the shaft pulley's sleeve into the top plate's 608
+    (its ring on the inner ring), the motor pulley on the gearbox output
+    with the hex stub down through it into the output's socket. Slide the
+    hex shaft down through the shaft pulley and the tube into the pinion,
+    flush with the top of the clamp, and tighten both clamps.
 14. **Belt tension**: slide the servo bracket outward until the steering belt
     is snug and tighten its two screws; slide the motor outward until the
     drive belt is snug and tighten its six.
@@ -319,6 +311,11 @@ Printed parts (PETG unless noted):
 - **Steering ratio**: 1:1 only now (36T servo pulley, 160 mm belt), so the
   bracket only leaves room for a 36T pulley. `servoPulleyTeeth` and
   `maxServoPulleyTeeth` in `HOUSING_FIXED` set it if that ever changes.
+- **Drive shaft axial hold**: the hex shaft hangs from the drive pulley's
+  clamp, and the pulley rests on the top plate's 608 inner ring; nothing
+  holds it down from above. The bevel's push on the pinion goes into the
+  fork-top 608 through the pinion spacer, not into the shaft, so this should
+  be fine; if the shaft walks up, a printed cap over the clamp would stop it.
 - **Drive belt**: a 6 mm GT2 on 28T pulleys carries about 60 N at the motor's
   stall. That's within the belt, but a slack belt can skip; keep it snug.
   With the motor's 0.8 mm slide each way the belt has little range, so if the

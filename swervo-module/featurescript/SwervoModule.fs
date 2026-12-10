@@ -73,7 +73,8 @@ import(path : "onshape/std/common.fs", version : "2491.0");
  * Bottom to top along the steering axis:
  *   fork top -> lower 6003 (held in the lower plate; locating) -> steering pulley
  *   (its hub clamps the lower 6003's inner ring from above) -> upper 6003 (in the
- *   top plate; floats on the tube) -> drive pulley on the hex -> 608 in the hex bridge.
+ *   top plate's boss; floats on the tube) -> 608 for the hex shaft in the top of the plate -> drive
+ *   pulley on the hex (its sleeve down in that 608, its clamp on top).
  *
  * The drive motor hangs upside down under the top plate (output up) beside the
  * module, and the servo hangs upside down in a bracket at 90 degrees to it that slides
@@ -137,7 +138,7 @@ const FORK_FIXED = {
     "wall" : 2.5 * millimeter,          // Wall around bearings
     "forkPlate" : 10 * millimeter,      // Top plate thickness
     "tubeDiameter" : 17 * millimeter,   // Swivel tube diameter (6003 bore)
-    "tubeTop" : 124.25 * millimeter    // Swivel tube top height (above the floor); set from the housing's top plate
+    "tubeTop" : 115.25 * millimeter    // Swivel tube top height (above the floor); set from the housing's top plate
 };
 
 const HOUSING_FIXED = {
@@ -170,7 +171,6 @@ const HOUSING_FIXED = {
     "beltWidth" : 6 * millimeter,       // Belt width
     "servoAngle" : 90 * degree,         // Servo direction from the axis (motor is at motorAngle; 90 apart keeps the wheel near a corner)
     "servoTowardMotor" : true,          // Servo body runs from its shaft toward the motor's side (false: away from it, onto an outer side)
-    "bridgeLegAngle" : 90 * degree,     // Hex bridge: direction of one foot (the other is opposite); square to the drive belt so the feet miss it
     "servoDistance" : 46 * millimeter,  // Servo shaft distance from the axis (sets the belt length)
     "servoSlide" : 3 * millimeter,      // Servo bracket slide each way (belt tension)
     "servoLength" : 40.7 * millimeter,  // Servo body length
@@ -234,10 +234,10 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
         params.printLayout is boolean;
     }
     {
-        // The swivel tube goes up to the top of the housing's top plate (through the upper 6003).
+        // The swivel tube goes up through the upper 6003, which sits under the drive shaft's 608 in the top plate.
         const forkOut = swervoFork(context, id + "fork", mergeMaps(mergeMaps(FORK_FIXED, params),
                 { "showShafts" : params.showShafts && !params.printLayout,
-                  "tubeTop" : HOUSING_FIXED.topPlateZ + HOUSING_FIXED.topPlateThickness }));
+                  "tubeTop" : HOUSING_FIXED.topPlateZ + HOUSING_FIXED.topPlateThickness - B608_W - HOUSING_FIXED.lip }));
         const housingDefinition = mergeMaps(mergeMaps(HOUSING_FIXED, params), {
                 "hexAcrossFlats" : FORK_FIXED.hexAcrossFlats,
                 "hexRelief" : FORK_FIXED.hexRelief,
@@ -1037,7 +1037,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         if (definition.showShafts)
         {
             const shaft = hexPrism(context, id + "shaft", vector(0 * mm, 0 * mm, pinionToeZ),
-                    vector(0, 0, 1), definition.tubeTop + 25 * mm - pinionToeZ, definition.hexAcrossFlats, 0 * mm);
+                    vector(0, 0, 1), definition.tubeTop + 30 * mm - pinionToeZ, definition.hexAcrossFlats, 0 * mm);   // to about the drive pulley's clamp
             setProperty(context, { "entities" : shaft, "propertyType" : PropertyType.NAME, "value" : "Drive shaft (5 mm hex)" });
         }
 
@@ -1136,8 +1136,14 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const modulePulleyTop = pulleyTop - flange + (moduleFlR - moduleSlopeR0) * tan(OVERHANG) + 0.5 * mm;
         if (modulePulleyTop + 1 * mm > topZ)
             throw regenError("The steering pulley doesn't fit under the top plate: raise the top plate.", ["topPlateZ"]);
-        if (definition.topPlateThickness < B6003_W + lip)
-            throw regenError("The top plate must be at least the 6003's width plus the lip.", ["topPlateThickness", "lip"]);
+        // Centre of the top plate, top down: the drive shaft's 608 (flush with the top), a lip, then the
+        // upper 6003 in a boss hanging under the plate. The swivel tube stops at the 6003's top.
+        const upperZ1 = topPlateTop - B608_W - lip;                  // top of the upper 6003 (and of the tube)
+        const upperZ0 = upperZ1 - B6003_W;
+        if (upperZ1 < topZ + 1 * mm)
+            throw regenError("The top plate is too thin for the drive shaft's 608 and its lip.", ["topPlateThickness"]);
+        if (upperZ0 < modulePulleyTop + 1 * mm)
+            throw regenError("The upper 6003's boss would hit the steering pulley: raise the top plate.", ["topPlateZ"]);
 
         // ---- Motor and servo positions -------------------------------------------------------
         // Drive: GT2 belt between equal pulleys on the motor and the hex shaft. The motor sits where the
@@ -1443,22 +1449,14 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         opTransform(context, id + "slotTurn", { "bodies" : qUnion(slotTools), "transform" : rotationAround(line(vector(0, 0, 0) * meter, vector(0, 0, 1)), sa) });
 
         // ---- Top plate -----------------------------------------------------------------------------
-        // Sized to cover the module, the motor (plus its bolts), the servo bracket and the bridge feet.
+        // Sized to cover the module, the motor (plus its bolts) and the servo bracket.
         const drivePulleyFl = (drivePd - 0.508 * mm) / 2 + 1.8 * mm;    // drive pulley flange radius
-        // Feet clear of the shaft pulley and the collar, with their inserts (legY + 3 out) clear of the upper 6003's seat.
-        const legY = max(max(drivePulleyFl, 9 * mm) + 4 * mm, seatR + definition.insertHole / 2 + 1.5 * mm - 3 * mm);
         var xs = [-discR, discR];
         var ys = [-discR, discR];
         for (var p in posts)
         {
             xs = concatenateArrays([xs, [p[0] - postR - 2 * mm, p[0] + postR + 2 * mm]]);
             ys = concatenateArrays([ys, [p[1] - postR - 2 * mm, p[1] + postR + 2 * mm]]);
-        }
-        for (var s in [-1, 1])
-        {
-            const far = s * (legY + 9 * mm);
-            xs = append(xs, far * cos(definition.bridgeLegAngle));
-            ys = append(ys, far * sin(definition.bridgeLegAngle));
         }
         const motorR = max(definition.motorDiameter / 2, definition.motorBoltCircle / 2 + 4 * mm) + 2 * mm;
         xs = concatenateArrays([xs, [motorXY[0] - motorR, motorXY[0] + motorR]]);
@@ -1478,21 +1476,42 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "corner1" : vector(x0, y0, topZ),
                 "corner2" : vector(x1, y1, topPlateTop)
         });
-        const topPlate = qCreatedBy(id + "topPlate", EntityType.BODY);
-        const top = topPlate;
+        // The boss under the plate for the upper 6003.
+        fCylinder(context, id + "upperBoss", {
+                "bottomCenter" : vector(0 * mm, 0 * mm, upperZ0), "topCenter" : vector(0 * mm, 0 * mm, topZ + 0.5 * mm),
+                "radius" : seatR + 4 * mm
+        });
+        const top = qUnion([qCreatedBy(id + "topPlate", EntityType.BODY), qCreatedBy(id + "upperBoss", EntityType.BODY)]);
+        opBoolean(context, id + "topPlateBoss", { "tools" : top, "operationType" : BooleanOperationType.UNION });
         var topCuts = concatenateArrays([topPostHoles, slotTools]);
-        // Upper 6003: seat from below (it floats on the tube), lip on top.
+        // Upper 6003: seat from below (it floats on the tube) up to the lip, which is relieved over the
+        // spinning inner ring and tube end. The drive shaft's 608 presses in from the top onto the lip.
+        // Printed upside down, the 608's seat is a pocket from the bed with the lip's hole in its
+        // ceiling: floating-hole layers.
+        const seat608R = (B608_OD + definition.seatOversize) / 2;
+        const raceR = B608_INNER_RACE / 2;
         fCylinder(context, id + "upperSeat", {
-                "bottomCenter" : vector(0 * mm, 0 * mm, topZ - 1 * mm),
-                "topCenter" : vector(0 * mm, 0 * mm, topZ + B6003_W),
+                "bottomCenter" : vector(0 * mm, 0 * mm, upperZ0 - 1 * mm), "topCenter" : vector(0 * mm, 0 * mm, upperZ1),
                 "radius" : seatR
         });
-        fCylinder(context, id + "upperLipHole", {
-                "bottomCenter" : vector(0 * mm, 0 * mm, topZ),
-                "topCenter" : vector(0 * mm, 0 * mm, topPlateTop + 1 * mm),
+        fCylinder(context, id + "upperRelief", {
+                "bottomCenter" : vector(0 * mm, 0 * mm, upperZ1 - 0.1 * mm), "topCenter" : vector(0 * mm, 0 * mm, upperZ1 + 0.5 * mm),
                 "radius" : lipHoleR
         });
-        topCuts = concatenateArrays([topCuts, [qCreatedBy(id + "upperSeat", EntityType.BODY), qCreatedBy(id + "upperLipHole", EntityType.BODY)]]);
+        fCylinder(context, id + "shaft608Seat", {
+                "bottomCenter" : vector(0 * mm, 0 * mm, topPlateTop - B608_W), "topCenter" : vector(0 * mm, 0 * mm, topPlateTop + 1 * mm),
+                "radius" : seat608R
+        });
+        fCylinder(context, id + "shaft608Hole", {
+                "bottomCenter" : vector(0 * mm, 0 * mm, upperZ1), "topCenter" : vector(0 * mm, 0 * mm, topPlateTop),
+                "radius" : raceR
+        });
+        const seat608Floor = vector(0 * mm, 0 * mm, topPlateTop - B608_W);
+        topCuts = concatenateArrays([topCuts, [qCreatedBy(id + "upperSeat", EntityType.BODY), qCreatedBy(id + "upperRelief", EntityType.BODY),
+                qCreatedBy(id + "shaft608Seat", EntityType.BODY), qCreatedBy(id + "shaft608Hole", EntityType.BODY),
+                bridgeLayer(context, definition, id + "seat608Bridge1", seat608Floor, vector(0, 0, -1), vector(1, 0, 0), seat608R, raceR, definition.layerHeight),
+                bridgeLayer(context, definition, id + "seat608Bridge2", seat608Floor - vector(0 * mm, 0 * mm, definition.layerHeight), vector(0, 0, -1),
+                        vector(1, 0, 0), raceR, raceR, definition.layerHeight)]]);
         // Motor: the gearbox sits up in a pocket from below, leaving motorWeb of plate over it; the
         // output boss goes through the web, and 6 x M3 on the bolt circle come down through the web.
         const pocketSketchId = id + "gearboxPocketSketch";
@@ -1535,76 +1554,24 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             topCuts = concatenateArrays([topCuts, slotTool(context, id + ("motorBolt" ~ toString(i)), vector(hx, hy), motorDir, ms,
                     definition.clearanceHole / 2, topZ - 1 * mm, topPlateTop + 1 * mm)]);
         }
-        // Hex bridge legs land on the top plate, along bridgeLegAngle: insert holes for them.
-        for (var s in [-1, 1])
-        {
-            const lx = s * (legY + 3 * mm) * cos(definition.bridgeLegAngle);
-            const ly = s * (legY + 3 * mm) * sin(definition.bridgeLegAngle);
-            fCylinder(context, id + ("bridgeInsert" ~ (s > 0 ? "P" : "N")), {
-                    "bottomCenter" : vector(lx, ly, topPlateTop - 6 * mm),
-                    "topCenter" : vector(lx, ly, topPlateTop + 1 * mm),
-                    "radius" : definition.insertHole / 2
-            });
-            topCuts = append(topCuts, qCreatedBy(id + ("bridgeInsert" ~ (s > 0 ? "P" : "N")), EntityType.BODY));
-        }
         opBoolean(context, id + "topCuts", { "tools" : qUnion(topCuts), "targets" : top, "operationType" : BooleanOperationType.SUBTRACTION });
-        setProperty(context, { "entities" : top, "propertyType" : PropertyType.NAME, "value" : "Top plate (upper 6003, motor, servo bracket slots)" });
+        setProperty(context, { "entities" : top, "propertyType" : PropertyType.NAME, "value" : "Top plate (upper 6003, drive shaft 608, motor, servo bracket slots)" });
 
-        // ---- Hex bridge over the drive pulleys -----------------------------------------------------
-        // Clamp collar on the hex just above the plate, the drive pulley resting on it, and a ring on
-        // the pulley's top pushing on the bridge 608's inner ring: the bevel's upward push ends here.
-        // Each pulley has one flat flange and one sloped at OVERHANG, so both print without supports:
-        // the shaft pulley flat flange down, the motor pulley flat flange up (its clamp hub on top).
-        const collarZ0 = topPlateTop + 0.5 * mm;
-        const collarZ1 = collarZ0 + 7 * mm;
+        // ---- Drive pulley heights -----------------------------------------------------------------
+        // Both drive pulleys start at the gearbox output's face: the motor pulley sits on it, the shaft
+        // pulley stands on the 608's inner ring on a ring (and a sleeve down into the 608) under its
+        // flange. Each has a flat flange, the teeth, a flange sloped at OVERHANG, and an M3 clamp hub on
+        // top gripping the hex.
+        const outputFace = mountZ + definition.outputRise;
+        if (outputFace < topPlateTop + 0.5 * mm)
+            throw regenError("The gearbox output doesn't stand clear of the top plate.", ["outputRise", "motorWeb"]);
         const driveFlange = 1.5 * mm;
-        const driveTeethZ0 = collarZ1 + driveFlange;                     // belt teeth from here...
+        const driveTeethZ0 = outputFace + driveFlange;                   // belt teeth from here...
         const driveTeethZ1 = driveTeethZ0 + definition.beltWidth + 1 * mm; // ...to here
         const driveGrooveR = (drivePd - 0.508 * mm) / 2 - 0.75 * mm - 0.2 * mm;
         const driveSlope = (drivePulleyFl - driveGrooveR) * tan(OVERHANG);
-        const shaftPulleyTop = driveTeethZ1 + driveSlope + 0.5 * mm;
-        const bridgeZ0 = shaftPulleyTop + 1 * mm;
-        const bridgeZ1 = bridgeZ0 + B608_W + 3 * mm;
-        var bridgeParts = [];
-        for (var s in [-1, 1])
-        {
-            fCuboid(context, id + ("leg" ~ (s > 0 ? "P" : "N")), {
-                    "corner1" : vector(-6 * mm, s > 0 ? legY : -legY - 6 * mm, topPlateTop),
-                    "corner2" : vector(6 * mm, s > 0 ? legY + 6 * mm : -legY, bridgeZ1)
-            });
-            bridgeParts = append(bridgeParts, qCreatedBy(id + ("leg" ~ (s > 0 ? "P" : "N")), EntityType.BODY));
-        }
-        fCuboid(context, id + "bridgeBeam", {
-                "corner1" : vector(-B608_OD / 2 - 3 * mm, -(legY + 6 * mm), bridgeZ0),
-                "corner2" : vector(B608_OD / 2 + 3 * mm, legY + 6 * mm, bridgeZ1)
-        });
-        bridgeParts = append(bridgeParts, qCreatedBy(id + "bridgeBeam", EntityType.BODY));
-        opBoolean(context, id + "bridgeUnion", { "tools" : qUnion(bridgeParts), "operationType" : BooleanOperationType.UNION });
-        const bridge = qUnion(bridgeParts);
-        fCylinder(context, id + "bridgeSeat", {
-                "bottomCenter" : vector(0 * mm, 0 * mm, bridgeZ0 - 1 * mm),
-                "topCenter" : vector(0 * mm, 0 * mm, bridgeZ0 + B608_W),
-                "radius" : (B608_OD + definition.seatOversize) / 2
-        });
-        fCylinder(context, id + "bridgeHole", {
-                "bottomCenter" : vector(0 * mm, 0 * mm, bridgeZ0),
-                "topCenter" : vector(0 * mm, 0 * mm, bridgeZ1 + 1 * mm),
-                "radius" : B608_INNER_RACE / 2
-        });
-        var bridgeCuts = [qCreatedBy(id + "bridgeSeat", EntityType.BODY), qCreatedBy(id + "bridgeHole", EntityType.BODY)];
-        for (var s in [-1, 1])
-        {
-            fCylinder(context, id + ("legScrew" ~ (s > 0 ? "P" : "N")), {
-                    "bottomCenter" : vector(0 * mm, s * (legY + 3 * mm), topPlateTop - 1 * mm),
-                    "topCenter" : vector(0 * mm, s * (legY + 3 * mm), bridgeZ1 + 1 * mm),
-                    "radius" : definition.clearanceHole / 2
-            });
-            bridgeCuts = append(bridgeCuts, qCreatedBy(id + ("legScrew" ~ (s > 0 ? "P" : "N")), EntityType.BODY));
-        }
-        opBoolean(context, id + "bridgeCuts", { "tools" : qUnion(bridgeCuts), "targets" : bridge, "operationType" : BooleanOperationType.SUBTRACTION });
-        opTransform(context, id + "bridgeTurn", { "bodies" : bridge,
-                "transform" : rotationAround(line(vector(0, 0, 0) * meter, vector(0, 0, 1)), definition.bridgeLegAngle - 90 * degree) });
-        setProperty(context, { "entities" : bridge, "propertyType" : PropertyType.NAME, "value" : "Hex bridge (608 for the drive shaft)" });
+        const drivePulleyTop = driveTeethZ1 + driveSlope + 0.5 * mm;
+        const driveClampZ1 = drivePulleyTop + 7 * mm;                    // clamp hubs' tops (and the hex shaft's)
 
         // ---- Pulleys and drive pulleys ------------------------------------------------------------
         const zAxis = line(vector(0, 0, 0) * meter, vector(0, 0, 1));
@@ -1752,52 +1719,39 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         opBoolean(context, id + "servoPulleyCuts", { "tools" : qUnion(servoCuts), "targets" : servoPulley,
                 "operationType" : BooleanOperationType.SUBTRACTION });
 
-        // Drive shaft parts: clamp collar, drive pulley (resting on the collar, ring on top), bridge sleeve.
+        // Drive pulley on the hex: a sleeve down in the 608, a ring on its inner ring, a cone up to the flat
+        // flange (prints upside down, clamp hub on the bed), teeth, a sloped flange, and the clamp hub.
         const hexTool = definition.hexAcrossFlats + definition.hexClearance;
         const hexCorner = hexTool / sqrt(3) + definition.hexRelief / 2;
-        const collarR = 9 * mm;
+        const collarR = 9 * mm;                                          // clamp hub radius
         const collarScrewX = hexCorner + definition.clearanceHole / 2 + 0.8 * mm;
-        fCylinder(context, id + "collar", {
-                "bottomCenter" : vector(0 * mm, 0 * mm, collarZ0), "topCenter" : vector(0 * mm, 0 * mm, collarZ1), "radius" : collarR
-        });
-        const collar = qCreatedBy(id + "collar", EntityType.BODY);
-        // Drive pulley on the hex: flat flange down (on the collar), teeth, a sloped top flange, then a
-        // ring up to the bridge 608's inner ring.
         const driveOd = drivePd - 0.508 * mm;
-        const shaftPulleyBody = housingRevolve(context, id + "shaftPulley", steerPlane, [
-                vector(0 * mm, collarZ1), vector(drivePulleyFl, collarZ1), vector(drivePulleyFl, driveTeethZ0),
+        const ringR = raceR - 0.5 * mm;
+        const coneZ0 = max(topPlateTop + 0.1 * mm, outputFace - (drivePulleyFl - ringR) * tan(OVERHANG));
+        const shaftGear = housingRevolve(context, id + "shaftPulley", steerPlane, [
+                vector(0 * mm, topPlateTop - B608_W), vector(4 * mm, topPlateTop - B608_W), vector(4 * mm, topPlateTop),
+                vector(ringR, topPlateTop), vector(ringR, coneZ0), vector(drivePulleyFl, outputFace), vector(drivePulleyFl, driveTeethZ0),
                 vector(driveOd / 2, driveTeethZ0), vector(driveOd / 2, driveTeethZ1), vector(driveGrooveR, driveTeethZ1),
-                vector(drivePulleyFl, driveTeethZ1 + driveSlope), vector(drivePulleyFl, shaftPulleyTop),
-                vector(B608_INNER_RACE / 2 - 0.5 * mm, shaftPulleyTop), vector(B608_INNER_RACE / 2 - 0.5 * mm, bridgeZ0),
-                vector(0 * mm, bridgeZ0)
-        ], zAxis, "Drive pulley on the hex (" ~ toString(definition.drivePulleyTeeth) ~ "T GT2, ring on top for the 608)");
-        opBoolean(context, id + "shaftPulleyGrooves", { "tools" : qUnion(gt2Grooves(context, id + "shaftPulleyTeeth", vector(0 * mm, 0 * mm),
-                definition.drivePulleyTeeth, driveOd, driveTeethZ0, driveTeethZ1, definition.gt2Adjust)),
-                "targets" : shaftPulleyBody, "operationType" : BooleanOperationType.SUBTRACTION });
-        const shaftGear = shaftPulleyBody;
-        const bridgeSleeve = housingRevolve(context, id + "bridgeSleeve", steerPlane, [
-                vector(0 * mm, bridgeZ0), vector(4 * mm, bridgeZ0), vector(4 * mm, bridgeZ0 + B608_W), vector(0 * mm, bridgeZ0 + B608_W)
-        ], zAxis, "Hex sleeve (bridge 608)");
-        const shaftHexTool = housingHex(context, id + "shaftHex", collarZ0 - 1 * mm, bridgeZ0 + B608_W + 1 * mm, hexTool, definition.hexRelief);
-        var collarCuts = clampCuts(context, id + "collarClamp", vector(0 * mm, 0 * mm), 0 * degree,
-                collarZ0, collarZ1, collarScrewX, collarR, definition);
-        opBoolean(context, id + "collarCuts", { "tools" : qUnion(collarCuts), "targets" : collar,
+                vector(drivePulleyFl, driveTeethZ1 + driveSlope), vector(drivePulleyFl, drivePulleyTop),
+                vector(collarR, drivePulleyTop), vector(collarR, driveClampZ1), vector(0 * mm, driveClampZ1)
+        ], zAxis, "Drive pulley on the hex (" ~ toString(definition.drivePulleyTeeth) ~ "T GT2, sleeve into the 608, clamp on top)");
+        var shaftPulleyCuts = gt2Grooves(context, id + "shaftPulleyTeeth", vector(0 * mm, 0 * mm), definition.drivePulleyTeeth,
+                driveOd, driveTeethZ0, driveTeethZ1, definition.gt2Adjust);
+        shaftPulleyCuts = append(shaftPulleyCuts, housingHex(context, id + "shaftHex", topPlateTop - B608_W - 1 * mm, driveClampZ1 + 1 * mm,
+                hexTool, definition.hexRelief));
+        shaftPulleyCuts = concatenateArrays([shaftPulleyCuts, clampCuts(context, id + "shaftClamp", vector(0 * mm, 0 * mm),
+                definition.motorAngle + 180 * degree, drivePulleyTop, driveClampZ1, collarScrewX, collarR, definition)]);
+        opBoolean(context, id + "shaftPulleyCuts", { "tools" : qUnion(shaftPulleyCuts), "targets" : shaftGear,
                 "operationType" : BooleanOperationType.SUBTRACTION });
-        opBoolean(context, id + "shaftHexCut", { "tools" : shaftHexTool, "targets" : qUnion([collar, shaftGear, bridgeSleeve]),
-                "operationType" : BooleanOperationType.SUBTRACTION });
-        setProperty(context, { "entities" : collar, "propertyType" : PropertyType.NAME, "value" : "Shaft collar (clamps the hex)" });
         const collarClampScrew = 2 * sqrt(collarR * collarR - collarScrewX * collarScrewX) - 4 * mm;
 
         // Motor pulley: on a short 5 mm hex stub in the gearbox output's hex socket. The gearbox's tapped
         // holes are too far out to bolt through a pulley this small. Flat flange down on the output face,
-        // teeth, a sloped flange, then a clamp hub (M3 and insert, like the collar) that grips the stub.
-        const outputFace = mountZ + definition.outputRise;
-        if (outputFace > collarZ1 - 0.5 * mm)
-            throw regenError("The gearbox output stands above the drive pulleys' bottom flange.", ["outputRise"]);
+        // teeth, a sloped flange, then a clamp hub (M3 and insert) that grips the stub.
         const mx = motorXY[0];
         const my = motorXY[1];
-        const motorPulleyTop = driveTeethZ1 + driveSlope + 0.5 * mm;
-        const motorClampZ1 = motorPulleyTop + 7 * mm;
+        const motorPulleyTop = drivePulleyTop;
+        const motorClampZ1 = driveClampZ1;
         const motorPulleyPlane = plane(vector(mx, my, 0 * mm), vector(0, -1, 0), vector(1, 0, 0));
         const motorPulleyAxis = line(vector(mx, my, 0 * mm), vector(0, 0, 1));
         const motorGearParts = housingRevolve(context, id + "motorPulley", motorPulleyPlane, [
@@ -1840,10 +1794,10 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const ex = vector(1, 0, 0);
         addMate(context, id + "mateLower6003", vector(0 * mm, 0 * mm, lowerZ + B6003_W), ex, down, lowerPlate,
                 "Lower 6003 (under the lip, bearing goes down)");
-        addMate(context, id + "mateUpper6003", vector(0 * mm, 0 * mm, topZ + B6003_W), ex, down, top,
+        addMate(context, id + "mateUpper6003", vector(0 * mm, 0 * mm, upperZ1), ex, down, top,
                 "Upper 6003 (under the lip, bearing goes down)");
-        addMate(context, id + "mateBridge608", vector(0 * mm, 0 * mm, bridgeZ0 + B608_W), ex, down, bridge,
-                "Bridge 608 (under the lip, bearing goes down)");
+        addMate(context, id + "mateShaft608", vector(0 * mm, 0 * mm, topPlateTop - B608_W), ex, up, top,
+                "Drive shaft 608 (on the lip, bearing goes up)");
         const motorX = vector(cos(definition.motorAngle), sin(definition.motorAngle), 0);
         addMate(context, id + "mateMotor", vector(motorXY[0], motorXY[1], mountZ), motorX, down, top,
                 "Motor gearbox face (motor hangs down; X toward a mounting hole)");
@@ -1866,12 +1820,6 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             const py = p[1];
             addMate(context, id + ("matePostInsert" ~ toString(n)), vector(px, py, topZ), ex, down, lowerPlate, "M3 insert (post top)");
             n += 1;
-        }
-        for (var s in [-1, 1])
-        {
-            const lx = s * (legY + 3 * mm) * cos(definition.bridgeLegAngle);
-            const ly = s * (legY + 3 * mm) * sin(definition.bridgeLegAngle);
-            addMate(context, id + ("mateBridgeInsert" ~ (s > 0 ? "P" : "N")), vector(lx, ly, topPlateTop), ex, down, top, "M3 insert (bridge foot)");
         }
         n = 0;
         for (var ty in [yMid - tabHalf, yMid + tabHalf])
@@ -1918,8 +1866,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                     servoXY[1] + definition.hornBoltCircle / 2 * sin(a), pulleyTop - hornScrewHead), ex, down, servoPulley,
                     "Horn screw (servo pulley into the horn)");
         }
-        clampMates(context, id + "collarClampMates", vector(0 * mm, 0 * mm), 0 * degree, collarZ0, collarZ1,
-                collarScrewX, collarR, collar, "shaft collar");
+        clampMates(context, id + "shaftClampMates", vector(0 * mm, 0 * mm), definition.motorAngle + 180 * degree, drivePulleyTop, driveClampZ1,
+                collarScrewX, collarR, shaftGear, "drive pulley on the hex");
         // Pairs for revolute mates between groups:
         // steering (pairs with the fork's lower 6003 connector, Z up at the same height),
         // the motor pulley on its output, and the servo pulley (mateServo + mateHorn above already pair).
@@ -1927,8 +1875,6 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "Steering axis (housing side; pairs with the fork's lower 6003 connector)");
         addMate(context, id + "mateMotorAxisPlate", vector(motorXY[0], motorXY[1], outputFace), motorX, up, top, "Motor axis (plate side)");
         addMate(context, id + "mateMotorAxisGear", vector(motorXY[0], motorXY[1], outputFace), motorX, up, motorGearParts, "Motor axis (pulley side)");
-        addMate(context, id + "mateCollarScrew", vector(0 * mm, 0 * mm, (collarZ0 + collarZ1) / 2), ex, up, collar,
-                "Shaft collar (middle; the clamp screw is across +X)");
 
         const xLine = line(vector(0, 0, 0) * meter, vector(1, 0, 0));
         const yLine = line(vector(0, 0, 0) * meter, vector(0, 1, 0));
@@ -1941,22 +1887,19 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 // Bracket: on its back wall, so the mount plate and sensor pad stand straight up from it.
                 { "part" : bracket, "rotation" : rotationAround(yLine, 90 * degree) * rotationAround(zLine, -sa),
                   "name" : "servo bracket: on its back wall" },
-                { "part" : bridge, "rotation" : rotationAround(xLine, 180 * degree) * rotationAround(zLine, 90 * degree - definition.bridgeLegAngle), "name" : "hex bridge: upside down, beam on the bed" },
                 { "part" : servoPulley, "rotation" : identityTransform(), "name" : "servo pulley: top up (pause for the magnet)" },
-                { "part" : collar, "rotation" : identityTransform(), "name" : "shaft collar" },
-                { "part" : shaftGear, "rotation" : identityTransform(), "name" : "drive pulley on the hex: ring up" },
-                { "part" : bridgeSleeve, "rotation" : identityTransform(), "name" : "bridge hex sleeve" },
+                { "part" : shaftGear, "rotation" : rotationAround(xLine, 180 * degree), "name" : "drive pulley on the hex: clamp hub down, sleeve up" },
                 { "part" : motorGearParts, "rotation" : identityTransform(), "name" : "drive pulley on the motor: clamp hub up" }
         ];
         const housingVars = {
                 "beltLength" : roundToPrecision(beltLength / mm, 1) * mm,
                 "beltShortest" : roundToPrecision(beltShortest / mm, 1) * mm,
                 "beltLongest" : roundToPrecision(beltLongest / mm, 1) * mm,
-                "hexShaftLength" : roundToPrecision((bridgeZ0 + B608_W + 1 * mm - forkOut.shaftBottom) / mm, 1) * mm,
+                "hexShaftLength" : roundToPrecision((driveClampZ1 - forkOut.shaftBottom) / mm, 1) * mm,
                 "pauseForkTop6003" : roundToPrecision(bearingDropZ / mm, 2) * mm,
                 "pauseServoPulleyMagnet" : roundToPrecision(magnetPauseZ / mm, 2) * mm,
                 "motorScrew" : screwSize(definition.motorWeb + 4 * mm),
-                "collarScrew" : screwSize(collarClampScrew),           // the shaft collar and the motor pulley's clamp
+                "pulleyClampScrew" : screwSize(collarClampScrew),      // both drive pulleys' clamps
                 "motorStubLength" : roundToPrecision(motorStubLength / mm, 1) * mm,
                 "driveCentre" : roundToPrecision(driveC / mm, 2) * mm,
                 "motorEndOffFloor" : roundToPrecision(capBottomZ / mm, 1) * mm
