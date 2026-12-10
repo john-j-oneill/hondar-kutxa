@@ -118,7 +118,9 @@ Bought parts:
 | 1 | 5 mm aluminium hex shaft, about 103 mm | from the pinion toe to above the bridge 608: see the housing info line |
 | 1 | GT2 closed belt, 6 mm wide: 160 mm (80T) for 1:1 steering, 200 mm (100T) for 2:1 | the bracket's slots take 158–170 mm with 36T:36T and 197–209 mm with 36T:72T |
 | 19 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 2 bridge feet, 4 servo tabs, 2 bracket, 1 collar |
-| 2 | M3 × ~8 + DIN 9021 (large) washer | axle; the washer clamps the 608 inner ring |
+| 2 | DIN 9021 (large) M3 washer | axle ends; each clamps a 608's inner ring |
+| 1 | M3 × ~8 | −Y axle end, into the −Y half's outer insert |
+| 1 | M3 × 30 (length on the info line) | through the +Y half into the insert in the middle of the −Y half: clamps the two halves together |
 | 4 | M3 × ~10 | fork arms to fork top (heads sunk into the plate) |
 | 4 | M3 × ~16 | top plate to posts |
 | 2 | M3 × ~16 | hex bridge to top plate |
@@ -161,15 +163,19 @@ Printed parts (PETG unless noted):
    6003 is already on the fork top, printed in.)
 3. **Pinion**: push the pinion part's sleeve up into the fork-top 608.
 4. **Wheel halves into their arms**: put each half's journal through its arm's
-   lip hole from the inside, press a 608 into the arm from the outside over the
-   journal, then an M3 and a large washer into the journal end. The journal
-   stops 0.3 mm short so the washer clamps the inner ring.
+   lip hole from the inside and press a 608 into the arm from the outside over
+   the journal. On the −Y side, a short M3 and a large washer go into the
+   journal's insert; the journal stops 0.3 mm short so the washer clamps the
+   inner ring.
 5. **−Y arm**: slide it and its half in along the axle from the −Y side, the
    arm's tongue running in its slot under the plate, until the tongue meets the
    end of the slot. The bevel gear meshes with the pinion as it comes in. Two
    M3s from the top of the plate.
 6. **+Y arm**: the same from the +Y side; turn the wheel so the dog tabs line up
-   with the notches as the halves meet.
+   with the notches as the halves meet. Then the long M3 and a large washer
+   from the +Y side, through the +Y half into the insert in the middle of the
+   −Y half. That clamps the halves together, so each bearing's lip stops the
+   pair moving towards the other side (including the bevel gear's push).
 7. **Lower plate**: lower it over the fork's pulley onto the lower 6003, so the
    bearing's outer ring presses up into the plate's seat. The lip's hole clears
    the pulley and bears on the outer ring.

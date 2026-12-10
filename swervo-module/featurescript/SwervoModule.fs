@@ -507,12 +507,34 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
             ], axleAxis, "Journal");
             const half = qUnion([wheel, tube, journal]);
             opBoolean(context, id + ("halfUnion" ~ tag), { "tools" : half, "operationType" : BooleanOperationType.UNION });
-            fCylinder(context, id + ("pilot" ~ tag), {
-                    "bottomCenter" : vector(0 * mm, s * (armOut - definition.insertDepth), axleZ),
-                    "topCenter" : vector(0 * mm, s * (armOut + 1 * mm), axleZ),
-                    "radius" : definition.insertHole / 2
-            });
-            opBoolean(context, id + ("pilotCut" ~ tag), { "tools" : qCreatedBy(id + ("pilot" ~ tag), EntityType.BODY), "targets" : half,
+            // -Y half: a heat-set insert in each end (outer end for its own short screw and washer, inner
+            // end at the middle of the axle for the long screw). +Y half: a clearance hole right through
+            // for the long screw, which clamps the two halves together and the +Y bearing's inner ring.
+            var holes = [];
+            if (s < 0)
+            {
+                fCylinder(context, id + ("pilot" ~ tag), {
+                        "bottomCenter" : vector(0 * mm, s * (armOut - definition.insertDepth), axleZ),
+                        "topCenter" : vector(0 * mm, s * (armOut + 1 * mm), axleZ),
+                        "radius" : definition.insertHole / 2
+                });
+                fCylinder(context, id + ("midInsert" ~ tag), {
+                        "bottomCenter" : vector(0 * mm, -halfGap - definition.insertDepth, axleZ),
+                        "topCenter" : vector(0 * mm, 1 * mm, axleZ),
+                        "radius" : definition.insertHole / 2
+                });
+                holes = [qCreatedBy(id + ("pilot" ~ tag), EntityType.BODY), qCreatedBy(id + ("midInsert" ~ tag), EntityType.BODY)];
+            }
+            else
+            {
+                fCylinder(context, id + ("pilot" ~ tag), {
+                        "bottomCenter" : vector(0 * mm, -1 * mm, axleZ),
+                        "topCenter" : vector(0 * mm, armOut + 1 * mm, axleZ),
+                        "radius" : 1.7 * mm
+                });
+                holes = [qCreatedBy(id + ("pilot" ~ tag), EntityType.BODY)];
+            }
+            opBoolean(context, id + ("pilotCut" ~ tag), { "tools" : qUnion(holes), "targets" : half,
                     "operationType" : BooleanOperationType.SUBTRACTION });
             halves[s] = half;
         }
@@ -532,6 +554,11 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         halves[-1] = qUnion([halves[-1], qUnion(tabs)]);
         opBoolean(context, id + "tabsOn", { "tools" : halves[-1], "operationType" : BooleanOperationType.UNION });
         opBoolean(context, id + "notchesIn", { "tools" : qUnion(notches), "targets" : halves[1], "operationType" : BooleanOperationType.SUBTRACTION });
+
+        addMate(context, id + "mateMidInsert", vector(0 * mm, -halfGap, axleZ), vector(1, 0, 0), vector(0, -1, 0), halves[-1],
+                "M3 insert in the middle of the axle (for the long screw)");
+        // Long screw: head on the washer on the +Y bearing's outer face, tip just short of the insert's end.
+        const longScrew = armOut + 0.8 * mm + halfGap + definition.insertDepth - 0.5 * mm;
 
         // ---- Bevel gears (straight teeth, Tredgold's approximation) -----------------------------
         // Each tooth outline is an involute spur tooth of the equivalent ("virtual") gear on the
@@ -629,7 +656,8 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                     vector(1, 0, 0), vector(0, s, 0), arms[s], "608 axle bearing (" ~ (s > 0 ? "+Y" : "-Y") ~ " arm)");
             // Washer + M3 screw: on the bearing's outer face, pointing out of the fork.
             addMate(context, id + ("mateWasher" ~ tag), vector(0 * mm, s * armOut, axleZ),
-                    vector(1, 0, 0), vector(0, s, 0), halves[s], "Axle washer, M3 and insert (" ~ (s > 0 ? "+Y" : "-Y") ~ " side)");
+                    vector(1, 0, 0), vector(0, s, 0), halves[s], s > 0 ? "Axle washer and the long M3 (through the +Y half into the -Y half)" :
+                    "Axle washer, short M3 and insert (-Y side)");
             // Axle axis pair for a revolute between this arm and its wheel half.
             addMate(context, id + ("mateAxleArm" ~ tag), vector(0 * mm, 0 * mm, axleZ), vector(1, 0, 0), vector(0, 1, 0), arms[s],
                     "Axle axis (arm side)");
@@ -662,7 +690,8 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                 "info" :
                 "Bevel: module " ~ toString(roundToPrecision(m / mm, 2)) ~ ", " ~ toString(definition.pinionTeeth) ~ "T / " ~
                 toString(definition.gearTeeth) ~ "T, face " ~ toString(roundToPrecision(definition.faceWidth / mm, 1)) ~ " mm" ~
-                "  |  Axle at " ~ toString(roundToPrecision(axleZ / mm, 1)) ~ " mm" ~
+                "  |  Axle at " ~ toString(roundToPrecision(axleZ / mm, 1)) ~ " mm; long axle screw M3 x " ~
+                toString(roundToPrecision(longScrew / mm, 1)) ~ " (the next size down)" ~
                 "  |  Fork arms +/-" ~ toString(roundToPrecision(armOut / mm, 1)) ~ " mm, each held by 2 x M3 x " ~
                 toString(roundToPrecision((forkTop1 - armHeadDepth - forkTop0 - slotDepth + 5 * mm) / mm, 0)) ~ " (or the next size down)" ~
                 "  |  Fork top plate " ~ toString(roundToPrecision(forkTop0 / mm, 1)) ~ "-" ~ toString(roundToPrecision(forkTop1 / mm, 1)) ~ " mm" ~
