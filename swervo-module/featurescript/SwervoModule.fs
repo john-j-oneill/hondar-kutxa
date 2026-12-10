@@ -181,6 +181,8 @@ const HOUSING_FIXED = {
     "hornScrewLength" : 11.5 * millimeter, // Horn screw length under the head (measured)
     "hornScrewHole" : 2.4 * millimeter, // Horn screw clearance hole (measure the thread)
     "hornScrewHeadD" : 5 * millimeter,  // Horn screw head diameter (measured)
+    "hornScrewPoke" : 1 * millimeter,   // How far the horn screws come out under the horn, so their taper is past it
+    "hornUnderGap" : 6.4 * millimeter,  // Gap between the underside of the horn and the servo's case (measured)
     "sensorHoleSpacing" : 17 * millimeter, // AS5600 board hole spacing (measure)
     "sensorStandoff" : 4 * millimeter,  // Pulley top to sensor pad (board + chip + air gap)
     // ---- Fasteners
@@ -1309,14 +1311,16 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         servoCuts = append(servoCuts, qCreatedBy(id + "magnetPocket", EntityType.BODY));
         // Printed top face up, the pulley's lowest point is the bottom of the horn pocket.
         const magnetPauseZ = magnetPocketTop - splineTop;
-        // The kit's screws are short: sink their heads so each one passes through just enough
-        // pulley to reach through the horn (tip flush with the horn's underside).
-        const hornScrewSeat = hornTop + definition.hornScrewLength - definition.hornThickness;
+        // Sink the screw heads so each screw reaches through the horn and pokes out underneath by
+        // hornScrewPoke, so its tapered tip is past the horn and the full thread grips it.
+        if (definition.hornScrewPoke > definition.hornUnderGap - 1 * mm)
+            throw regenError("The horn screws would poke down into the servo's case.", ["steeringRatio"]);
+        const hornScrewSeat = hornTop + definition.hornScrewLength - definition.hornThickness - definition.hornScrewPoke;
         if (hornScrewSeat - hornTop < 1.5 * mm)
             throw regenError("The horn screws are too short to hold the pulley (they need at least 1.5 mm of pulley under the head).",
                 ["hornScrewLength", "hornThickness"]);
         if (hornScrewSeat > pulleyTop)
-            throw regenError("The horn screws are longer than the pulley: their tips would poke out under the horn into the servo.",
+            throw regenError("The horn screws are longer than the pulley plus the horn: their heads would stand above the pulley.",
                 ["hornScrewLength"]);
         const hornScrewHead = pulleyTop - hornScrewSeat;           // depth of the counterbore
         for (var i = 0; i < definition.hornScrews; i += 1)
