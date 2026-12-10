@@ -102,6 +102,10 @@ const GT2_PITCH = 2 * millimeter;
 // Shallowest slope (from horizontal) the printer handles without supports: used for the
 // slopes under and over the module pulley's teeth.
 const OVERHANG = 30 * degree;
+// Layer height you slice at. Where a hole goes up through the ceiling of a bigger pocket (in the
+// print orientation), the first two layers over the pocket get "floating hole" cuts: a slot as wide
+// as the hole right across the pocket, then a square, so every layer can bridge wall to wall.
+const LAYER = 0.2 * millimeter;
 
 const FORK_FIXED = {
     // ---- Wheel
@@ -444,14 +448,31 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                 "topCenter" : vector(0 * mm, 0 * mm, definition.tubeTop + 1 * mm),
                 "radius" : hexCorner + 0.4 * mm
         });
-        // The inner race needs room to spin just above the bearing.
-        fCylinder(context, id + "hexRaceRelief", {
-                "bottomCenter" : vector(0 * mm, 0 * mm, forkTop0 + B608_W - 0.1 * mm),
-                "topCenter" : vector(0 * mm, 0 * mm, forkTop0 + B608_W + 0.6 * mm),
-                "radius" : B608_INNER_RACE / 2
-        });
-        forkCuts = concatenateArrays([forkCuts, [qCreatedBy(id + "hexSeat", EntityType.BODY),
-                qCreatedBy(id + "hexBore", EntityType.BODY), qCreatedBy(id + "hexRaceRelief", EntityType.BODY)]]);
+        forkCuts = concatenateArrays([forkCuts, [qCreatedBy(id + "hexSeat", EntityType.BODY), qCreatedBy(id + "hexBore", EntityType.BODY)]]);
+        // Floating-hole bridge layers over the 608 seat (the fork top prints upright): a slot as wide as
+        // the inner ring, then a square, which also leaves the inner ring room to spin; then a slot
+        // and a square as wide as the hex bore.
+        const seatTop = vector(0 * mm, 0 * mm, forkTop0 + B608_W);
+        const seatR = (B608_OD + definition.seatOversize) / 2;
+        const raceR = B608_INNER_RACE / 2;
+        const boreR = hexCorner + 0.4 * mm;
+        forkCuts = concatenateArrays([forkCuts, [
+                bridgeLayer(context, id + "seatBridge1", seatTop, vector(0, 0, 1), vector(1, 0, 0), seatR, raceR, LAYER),
+                bridgeLayer(context, id + "seatBridge2", seatTop + vector(0 * mm, 0 * mm, LAYER), vector(0, 0, 1), vector(1, 0, 0), raceR, raceR, LAYER),
+                bridgeLayer(context, id + "seatBridge3", seatTop + vector(0 * mm, 0 * mm, 2 * LAYER), vector(0, 0, 1), vector(0, 1, 0), raceR, boreR, LAYER),
+                bridgeLayer(context, id + "seatBridge4", seatTop + vector(0 * mm, 0 * mm, 3 * LAYER), vector(0, 0, 1), vector(0, 1, 0), boreR, boreR, LAYER)]]);
+        // Over each arm slot: a slot across the pocket through both screw holes, then a square at each.
+        for (var s in [-1, 1])
+        {
+            const slotTop = vector(0 * mm, s * armScrewY, forkTop0 + slotDepth);
+            forkCuts = append(forkCuts, bridgeLayer(context, id + ("slotBridge" ~ (s > 0 ? "P" : "N")), slotTop, vector(0, 0, 1), vector(1, 0, 0),
+                    tongueHalfX + slotFit, 1.7 * mm, LAYER));
+            for (var sx in [-1, 1])
+            {
+                forkCuts = append(forkCuts, bridgeLayer(context, id + ("slotBridgeSq" ~ (s > 0 ? "P" : "N") ~ (sx > 0 ? "P" : "N")),
+                        slotTop + vector(sx * armScrewX, 0 * mm, LAYER), vector(0, 0, 1), vector(1, 0, 0), 1.7 * mm, 1.7 * mm, LAYER));
+            }
+        }
         opBoolean(context, id + "forkCuts", { "tools" : qUnion(forkCuts), "targets" : fork, "operationType" : BooleanOperationType.SUBTRACTION });
         for (var s in [-1, 1])
         {
@@ -930,8 +951,12 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "topCenter" : vector(0 * mm, 0 * mm, lowerPlateTop + 1 * mm),
                 "radius" : lowerLipHoleR
         });
+        const lipBridges = [
+                bridgeLayer(context, id + "lipBridge1", vector(0 * mm, 0 * mm, lowerZ + B6003_W), vector(0, 0, 1), vector(1, 0, 0), seatR, lowerLipHoleR, LAYER),
+                bridgeLayer(context, id + "lipBridge2", vector(0 * mm, 0 * mm, lowerZ + B6003_W + LAYER), vector(0, 0, 1), vector(1, 0, 0),
+                        lowerLipHoleR, lowerLipHoleR, LAYER)];
         opBoolean(context, id + "lowerCuts", {
-                "tools" : qUnion(concatenateArrays([[qCreatedBy(id + "lowerSeat", EntityType.BODY), qCreatedBy(id + "lowerLipHole", EntityType.BODY)], postHoles])),
+                "tools" : qUnion(concatenateArrays([[qCreatedBy(id + "lowerSeat", EntityType.BODY), qCreatedBy(id + "lowerLipHole", EntityType.BODY)], postHoles, lipBridges])),
                 "targets" : lowerPlate,
                 "operationType" : BooleanOperationType.SUBTRACTION
         });
@@ -1362,7 +1387,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             const hx = servoXY[0] + definition.hornBoltCircle / 2 * cos(a);
             const hy = servoXY[1] + definition.hornBoltCircle / 2 * sin(a);
             fCylinder(context, id + ("hornScrew" ~ toString(i)), {
-                    "bottomCenter" : vector(hx, hy, hornTop - 0.5 * mm), "topCenter" : vector(hx, hy, pulleyTop + 1 * mm),
+                    // Starts two layers above the horn pocket's ceiling: the screw pierces that thin skin.
+                    "bottomCenter" : vector(hx, hy, hornTop + 2 * LAYER), "topCenter" : vector(hx, hy, pulleyTop + 1 * mm),
                     "radius" : definition.hornScrewHole / 2
             });
             fCylinder(context, id + ("hornHead" ~ toString(i)), {
@@ -1372,6 +1398,12 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             servoCuts = concatenateArrays([servoCuts, [qCreatedBy(id + ("hornScrew" ~ toString(i)), EntityType.BODY),
                     qCreatedBy(id + ("hornHead" ~ toString(i)), EntityType.BODY)]]);
         }
+        // The horn pocket's ceiling, with the head relief through it: floating-hole bridge layers.
+        const hornCeiling = vector(servoXY[0], servoXY[1], hornTop);
+        const servoU = vector(cos(sa), sin(sa), 0);
+        servoCuts = concatenateArrays([servoCuts, [
+                bridgeLayer(context, id + "hornBridge1", hornCeiling, vector(0, 0, 1), servoU, hornPocketR, headR, LAYER),
+                bridgeLayer(context, id + "hornBridge2", hornCeiling + vector(0 * mm, 0 * mm, LAYER), vector(0, 0, 1), servoU, headR, headR, LAYER)]]);
         opBoolean(context, id + "servoPulleyCuts", { "tools" : qUnion(servoCuts), "targets" : servoPulley,
                 "operationType" : BooleanOperationType.SUBTRACTION });
 
@@ -1455,6 +1487,14 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             });
             gearScrewCuts = concatenateArrays([gearScrewCuts, [qCreatedBy(id + ("gearScrew" ~ toString(i)), EntityType.BODY),
                     qCreatedBy(id + ("gearHead" ~ toString(i)), EntityType.BODY)]]);
+            // Printed gear face down, the counterbore's floor is a ceiling: bridge layers "above" it are below it here.
+            const floorPt = vector(hx, hy, gearZ1 - counterbore);
+            const radial = vector(cos(a), sin(a), 0);
+            gearScrewCuts = concatenateArrays([gearScrewCuts, [
+                    bridgeLayer(context, id + ("gearBridge1" ~ toString(i)), floorPt, vector(0, 0, -1), radial, 2.9 * mm,
+                            definition.clearanceHole / 2, LAYER),
+                    bridgeLayer(context, id + ("gearBridge2" ~ toString(i)), floorPt - vector(0 * mm, 0 * mm, LAYER), vector(0, 0, -1), radial,
+                            definition.clearanceHole / 2, definition.clearanceHole / 2, LAYER)]]);
         }
         opBoolean(context, id + "motorGearScrews", { "tools" : qUnion(gearScrewCuts), "targets" : motorGearParts,
                 "operationType" : BooleanOperationType.SUBTRACTION });
@@ -2057,4 +2097,21 @@ function layOutForPrinting(context is Context, id is Id, items is array)
             rowDepth = max(rowDepth, dpt);
         }
     }
+}
+
+/**
+ * A box for floating-hole bridge layers: centred on centre, halfU along u and halfV across it,
+ * running `thickness` from centre along up (up and u are unitless and perpendicular).
+ */
+function bridgeLayer(context is Context, id is Id, centre is Vector, up is Vector, u is Vector, halfU is ValueWithUnits,
+    halfV is ValueWithUnits, thickness is ValueWithUnits) returns Query
+{
+    const sketchId = id + "sketch";
+    const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : plane(centre, up, u) });
+    skRectangle(sketch, "box", { "firstCorner" : vector(-halfU, -halfV), "secondCorner" : vector(halfU, halfV) });
+    skSolve(sketch);
+    opExtrude(context, id + "extrude", { "entities" : qSketchRegion(sketchId), "direction" : up,
+            "endBound" : BoundingType.BLIND, "endDepth" : thickness });
+    opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
+    return qCreatedBy(id + "extrude", EntityType.BODY);
 }

@@ -87,6 +87,15 @@ assembled instance, so nothing it references moves. The two print pauses on
 the info line (the 6003 in the fork top, the magnet in the servo pulley) are
 measured from the bed in these orientations.
 
+Where a hole goes up through the ceiling of a bigger pocket in these
+orientations (the fork top's 608 seat and arm slots, the lower plate's 6003
+lip, the servo pulley's horn pocket, the motor gear's screw counterbores),
+the first layers over the pocket have "floating hole" cuts: a slot as wide as
+the hole right across the pocket, then a square, so every layer bridges wall
+to wall. They're sized for `LAYER` (0.2 mm); change it if you slice at a
+different layer height. The servo pulley's four horn screw holes start two
+layers above its pocket's ceiling: the screws pierce that thin skin.
+
 The hex shaft is the one bought part the feature draws, because it's cut to
 a length only this design knows. Use real models for the bearings, motor,
 servo and screws, mated to the feature's connectors.
