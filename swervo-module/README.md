@@ -110,7 +110,7 @@ from the spec sheet, and the depth of the output's 5 mm hex socket
 
 The numbers you need while building go into the Part Studio's variable table
 (the "Variables" panel), as `#swervo_...`: screw lengths rounded down to a
-common size (`axleLongScrew`, `armScrew`, `motorScrew`, `pulleyClampScrew` for
+common size (`axleBolt`, rounded up as it takes a nut, `armScrew`, `motorScrew`, `pulleyClampScrew` for
 the two drive pulleys' clamps), the steering belt length and the
 range the slots take (`beltLength`, `beltShortest`, `beltLongest`),
 `hexShaftLength`, `motorStubLength` (the 5 mm hex under the motor pulley),
@@ -195,7 +195,7 @@ Revolute mates between pairs of connectors at the same point:
 
 FeatureScript can't name mate connectors: they show as "Mate connector of
 &lt;part&gt;". Each heat-set insert and screw pair shares one connector at the
-insert's mouth.
+insert's mouth; through-bolts get one at each end (bolt and nut).
 
 ## Bill of materials (one module)
 
@@ -211,13 +211,12 @@ Bought parts:
 | 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength` |
 | 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength` |
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–170 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) |
-| 22 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 4 servo tabs, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps |
+| 16 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps |
 | 2 | DIN 9021 (large) M3 washer | axle ends; each clamps a 608's inner ring |
-| 1 | M3 × ~8 | −Y axle end, into the −Y half's outer insert |
-| 1 | M3 × 20 (`#swervo_axleLongScrew`) | through the +Y half into the insert in the end of the −Y half's axle tube: clamps the two halves together |
+| 1 | M3 × 60 (`#swervo_axleBolt`) and nylock | right through the axle: clamps both 608 inner rings and the two halves together |
 | 4 | M3 × ~10 | fork arms to fork top (heads sunk into the plate) |
 | 4 | M3 × ~16 | top plate to posts |
-| 4 | M3 | servo tabs into the bracket (length depends on the servo's tabs) |
+| 4 | M3 × ~12 and nylocks | servo tabs down through the bracket's mount, nuts underneath (length: the tab plus the 4 mm mount plus about 5 mm) |
 | 2 | M3 | servo bracket to top plate, through the slots |
 | 6 | M3 × ~7 | top plate (3 mm web) into the gearbox |
 | 2 | M3 × ~8 (`#swervo_pulleyClampScrew`) | drive pulley clamps |
@@ -244,27 +243,25 @@ Printed parts (PETG unless noted):
 
 ## Assembly
 
-1. **Heat-set inserts** first: axle journal ends (before any bearings), fork
-   arm tongues, post tops, servo bracket (tabs and back wall top), both
-   drive pulley clamps.
+1. **Heat-set inserts** first: fork arm tongues, post tops, servo bracket
+   (back wall top and AS5600 bosses), both drive pulley clamps.
 2. **Fork top 608**: press it into the fork top's plate from below. (The lower
    6003 is already on the fork top, printed in.)
 3. **Pinion**: push the pinion part's sleeve up into the fork-top 608.
 4. **Wheel halves into their arms**: put each half's journal through its arm's
    lip hole from the inside and press a 608 into the arm from the outside over
-   the journal. On the −Y side, a short M3 and a large washer go into the
-   journal's insert; the journal stops 0.3 mm short so the washer clamps the
-   inner ring.
+   the journal.
 5. **−Y arm**: slide it and its half in along the axle from the −Y side, the
    arm's tongue running in its slot under the plate, until the tongue meets the
    end of the slot. The bevel gear meshes with the pinion as it comes in. Two
    M3s from the top of the plate.
 6. **+Y arm**: the same from the +Y side; turn the wheel so the dog tabs line up
-   with the notches as the halves meet. Then the long M3 and a large washer
-   from the +Y side, through the +Y half into the insert in the end of the −Y
-   half's axle tube (the joint is just inside the +Y wheel, so the screw is
-   only about 20 mm). That clamps the halves together, so each bearing's lip stops the
-   pair moving towards the other side (including the bevel gear's push).
+   with the notches as the halves meet. Then the axle bolt with a large washer
+   from the +Y side right through the axle, and a large washer and nylock on
+   the −Y end. The journals stop 0.3 mm short of the bearing faces, so the
+   washers clamp the inner rings and the halves together, and each bearing's
+   lip stops the pair moving towards the other side (including the bevel
+   gear's push).
 7. **Lower plate**: lower it over the fork's pulley onto the lower 6003, so the
    bearing's outer ring presses up into the plate's seat. The lip's hole clears
    the pulley and bears on the outer ring.
@@ -275,8 +272,9 @@ Printed parts (PETG unless noted):
 10. **Top plate bearings**: press the upper 6003 into the boss from below
     and the drive shaft's 608 into the top.
 11. **Servo**: fit the round horn and its centre screw, then the servo pulley
-    over the horn (the kit's 4 self-tappers, down the sunk holes). Screw the
-    servo into the bracket by its tabs and the AS5600 onto the pad. Hang the
+    over the horn (the kit's 4 self-tappers, down the sunk holes). Bolt the
+    servo into the bracket by its tabs (4 × M3 down through tab and mount,
+    nylocks underneath) and screw the AS5600 onto the pad. Hang the
     bracket under the top plate with 2 × M3 through the slots, finger tight.
 12. **Top plate**: lower it onto the posts with the tube going into the upper
     6003 and the belt onto the servo pulley; 4 × M3 into the posts.

@@ -31,13 +31,12 @@ import(path : "onshape/std/common.fs", version : "2491.0");
  *   - Two bolt-on fork arms, each holding a 608 for its wheel half's journal. An arm's
  *     tongue slides into a slot under the plate (open outward, closed inward, so it
  *     sets the bevel mesh) and two M3s from the top of the plate hold it.
- *   - Two wheel halves, each with an 8 mm journal through its arm's 608: an M3 and a
- *     large washer (DIN 9021) into a heat-set insert in the journal end clamp the
- *     inner ring, against a collar inside. The journal stops 0.3 mm short of the
- *     bearing face so the washer clamps the ring. The -Y half carries the axle tube
- *     across to just short of the +Y wheel, where three dog tabs carry the drive into
- *     the +Y half, and a long M3 from the +Y end into an insert in the tube's end
- *     clamps the two together.
+ *   - Two wheel halves, each with an 8 mm journal through its arm's 608, against a
+ *     collar inside. The -Y half carries the axle tube across to just short of the
+ *     +Y wheel, where three dog tabs carry the drive into the +Y half. One M3 bolt
+ *     right through the axle, with a large washer (DIN 9021) on each end and a
+ *     nylock, clamps both bearings' inner rings and the two halves together. The
+ *     journals stop 0.3 mm short of the bearing faces so the washers clamp the rings.
  *     Assembly: put the pinion part up into the fork top's 608; build each wheel half
  *     into its arm; slide the -Y arm and half in along the axle (the gear meshes as it
  *     comes in), screw it up; then the +Y arm and half (tabs into notches), screw it up.
@@ -118,7 +117,7 @@ const FORK_FIXED = {
     "axleTubeRadius" : 7 * millimeter,  // Axle tube radius (between the wheels, under the pinion)
     "journalDiameter" : 8 * millimeter, // Journal diameter (into the 608s)
     "collarRadius" : 5.5 * millimeter,  // Collar radius (presses on the 608 inner ring)
-    "insertHole" : 4.0 * millimeter,    // Heat-set insert hole diameter (journal ends)
+    "insertHole" : 4.0 * millimeter,    // Heat-set insert hole diameter (fork arm tongues)
     "insertDepth" : 6.0 * millimeter,   // Heat-set insert hole depth
     "layerHeight" : 0.2 * millimeter,   // (replaced by the dialog's layer height when floating-hole layers are ticked)
     // ---- Bevel gears
@@ -625,9 +624,8 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         if (definition.axleTubeRadius > rg * (1 - definition.faceWidth / coneDist) - gap)
             throw regenError("The axle tube would hit the pinion: make it at most " ~
                 toString(roundToPrecision((rg * (1 - definition.faceWidth / coneDist) - gap) / mm, 1)) ~ " mm in radius.", ["axleTubeRadius"]);
-        if ((definition.journalDiameter - definition.insertHole) / 2 < 1.25 * mm)
-            throw regenError("Less than 1.25 mm of wall around the heat-set insert: use a smaller insert or a bigger journal.",
-                ["insertHole", "journalDiameter"]);
+        if ((definition.journalDiameter - 3.4 * mm) / 2 < 1.25 * mm)
+            throw regenError("Less than 1.25 mm of wall around the axle bolt: use a bigger journal.", ["journalDiameter"]);
         if (definition.collarRadius >= B608_INNER_RACE / 2)
             throw regenError("The collar must be smaller than the 608's inner ring (" ~
                 toString(roundToPrecision(B608_INNER_RACE / 2 / mm, 1)) ~ " mm radius) so it clears the arm's lip.", ["collarRadius"]);
@@ -837,9 +835,9 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         // ---- Wheel halves and treads -------------------------------------------------------
         // Two printed halves, each with its own journal in its own arm. The -Y half (with the gear) carries
         // the axle tube across, under the pinion, to just short of the +Y wheel's side, where its dog tabs
-        // fit notches in the +Y half and carry the drive to the +Y wheel. A long M3 from the +Y end into
-        // an insert in the end of the -Y half's tube clamps the two together; the joint sits well over to
-        // the +Y side so that screw stays short.
+        // fit notches in the +Y half and carry the drive to the +Y wheel. One M3 bolt right through the
+        // axle, with a large washer on each bearing's inner ring and a nylock on one end, clamps both
+        // inner rings and pulls the halves together over the tabs.
         const halfGap = 0.1 * mm;                           // each half stops this far short of the joint
         const jointY = dishPos - 1 * mm;                    // where the halves meet
         const tabLen = 3 * mm;
@@ -868,8 +866,8 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
             ];
             treads[s] = revolvePolygon(context, id + ("tread" ~ tag), axlePlane, treadPoints, axleAxis, "Tread (TPU)");
             // This half of the axle tube (under the pinion), then a collar that presses on the 608's
-            // inner ring and an 8 mm journal through it, with a hole for a heat-set insert so an M3
-            // screw and washer can clamp the inner ring from outside. The journal stops 0.3 mm short of
+            // inner ring and an 8 mm journal through it, bored for the axle bolt, whose washer clamps the
+            // inner ring from outside. The journal stops 0.3 mm short of
             // the bearing's outer face, so the washer clamps the inner ring rather than the plastic.
             // The tube flares into the wheel's side with a 45 degree chamfer rather than a sharp corner.
             const flare = 1.5 * mm;
@@ -902,34 +900,13 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
             ], axleAxis, "Journal");
             const half = qUnion([wheel, tube, journal]);
             opBoolean(context, id + ("halfUnion" ~ tag), { "tools" : half, "operationType" : BooleanOperationType.UNION });
-            // -Y half: a heat-set insert in each end (outer end for its own short screw and washer, inner
-            // end at the middle of the axle for the long screw). +Y half: a clearance hole right through
-            // for the long screw, which clamps the two halves together and the +Y bearing's inner ring.
-            var holes = [];
-            if (s < 0)
-            {
-                fCylinder(context, id + ("pilot" ~ tag), {
-                        "bottomCenter" : vector(0 * mm, s * (armOut - definition.insertDepth), axleZ),
-                        "topCenter" : vector(0 * mm, s * (armOut + 1 * mm), axleZ),
-                        "radius" : definition.insertHole / 2
-                });
-                fCylinder(context, id + ("midInsert" ~ tag), {
-                        "bottomCenter" : vector(0 * mm, jointY - halfGap - definition.insertDepth, axleZ),
-                        "topCenter" : vector(0 * mm, jointY + 1 * mm, axleZ),
-                        "radius" : definition.insertHole / 2
-                });
-                holes = [qCreatedBy(id + ("pilot" ~ tag), EntityType.BODY), qCreatedBy(id + ("midInsert" ~ tag), EntityType.BODY)];
-            }
-            else
-            {
-                fCylinder(context, id + ("pilot" ~ tag), {
-                        "bottomCenter" : vector(0 * mm, jointY - 1 * mm, axleZ),
-                        "topCenter" : vector(0 * mm, armOut + 1 * mm, axleZ),
-                        "radius" : 1.7 * mm
-                });
-                holes = [qCreatedBy(id + ("pilot" ~ tag), EntityType.BODY)];
-            }
-            opBoolean(context, id + ("pilotCut" ~ tag), { "tools" : qUnion(holes), "targets" : half,
+            // A clearance hole right through for the axle bolt.
+            fCylinder(context, id + ("pilot" ~ tag), {
+                    "bottomCenter" : vector(0 * mm, s > 0 ? jointY - 1 * mm : -(armOut + 1 * mm), axleZ),
+                    "topCenter" : vector(0 * mm, s > 0 ? armOut + 1 * mm : jointY + 1 * mm, axleZ),
+                    "radius" : 1.7 * mm
+            });
+            opBoolean(context, id + ("pilotCut" ~ tag), { "tools" : qCreatedBy(id + ("pilot" ~ tag), EntityType.BODY), "targets" : half,
                     "operationType" : BooleanOperationType.SUBTRACTION });
             halves[s] = half;
         }
@@ -950,10 +927,9 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         opBoolean(context, id + "tabsOn", { "tools" : halves[-1], "operationType" : BooleanOperationType.UNION });
         opBoolean(context, id + "notchesIn", { "tools" : qUnion(notches), "targets" : halves[1], "operationType" : BooleanOperationType.SUBTRACTION });
 
-        addMate(context, id + "mateMidInsert", vector(0 * mm, jointY - halfGap, axleZ), vector(1, 0, 0), vector(0, -1, 0), halves[-1],
-                "M3 insert in the end of the -Y half's axle tube (for the long screw)");
-        // Long screw: head on the washer on the +Y bearing's outer face, tip just short of the insert's end.
-        const longScrew = armOut + 0.8 * mm - (jointY - halfGap) + definition.insertDepth - 0.5 * mm;
+        // Axle bolt: under the head, both large washers (0.8 mm), the axle from bearing face to bearing face,
+        // a nylock (4 mm) and a thread or two past it.
+        const longScrew = screwSizeUp(2 * armOut + 2 * 0.8 * mm + 4 * mm + 0.5 * mm);
 
         // ---- Bevel gears (straight teeth, Tredgold's approximation) -----------------------------
         // Each tooth outline is an involute spur tooth of the equivalent ("virtual") gear on the
@@ -1055,8 +1031,8 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                     vector(1, 0, 0), vector(0, s, 0), arms[s], "608 axle bearing (" ~ (s > 0 ? "+Y" : "-Y") ~ " arm)");
             // Washer + M3 screw: on the bearing's outer face, pointing out of the fork.
             addMate(context, id + ("mateWasher" ~ tag), vector(0 * mm, s * armOut, axleZ),
-                    vector(1, 0, 0), vector(0, s, 0), halves[s], s > 0 ? "Axle washer and the long M3 (through the +Y half into the -Y half)" :
-                    "Axle washer, short M3 and insert (-Y side)");
+                    vector(1, 0, 0), vector(0, s, 0), halves[s], s > 0 ? "Axle washer and the axle bolt's head (+Y side)" :
+                    "Axle washer and nylock nut (-Y side)");
             // Axle axis pair for a revolute between this arm and its wheel half.
             addMate(context, id + ("mateAxleArm" ~ tag), vector(0 * mm, 0 * mm, axleZ), vector(1, 0, 0), vector(0, 1, 0), arms[s],
                     "Axle axis (arm side)");
@@ -1101,7 +1077,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                 "sweep" : steerSweep,
                 "shaftBottom" : pinionToeZ,
                 "vars" : {
-                        "axleLongScrew" : screwSize(longScrew),
+                        "axleBolt" : longScrew,
                         "armScrew" : screwSize(forkTop1 - armHeadDepth - forkTop0 - slotDepth + 5 * mm) }
         };
 }
@@ -1392,10 +1368,11 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         {
             for (var tx in [d - definition.servoTabAcross / 2, d + definition.servoTabAcross / 2])
             {
+                // M3 bolt down through the tab and the mount, nylock underneath.
                 fCylinder(context, id + ("tabHole" ~ toString(k)), {
                         "bottomCenter" : vector(tx, ty, mountBottom - 1 * mm),
                         "topCenter" : vector(tx, ty, mountTop + 1 * mm),
-                        "radius" : definition.insertHole / 2
+                        "radius" : definition.clearanceHole / 2
                 });
                 bracketCuts = append(bracketCuts, qCreatedBy(id + ("tabHole" ~ toString(k)), EntityType.BODY));
                 k += 1;
@@ -1921,8 +1898,10 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             {
                 const wx = tx * cos(sa) - ty * sin(sa);
                 const wy = tx * sin(sa) + ty * cos(sa);
-                addMate(context, id + ("mateServoInsert" ~ toString(n)), vector(wx, wy, mountTop), ex, down, bracket,
-                        "M3 insert (servo tab; the screw goes down through the tab)");
+                addMate(context, id + ("mateServoBolt" ~ toString(n)), vector(wx, wy, mountTop), ex, down, bracket,
+                        "Servo tab bolt hole (top of the mount; the bolt goes down through the tab first)");
+                addMate(context, id + ("mateServoNut" ~ toString(n)), vector(wx, wy, mountBottom), ex, up, bracket,
+                        "Nylock nut (under the servo mount)");
                 n += 1;
             }
         }
@@ -2443,6 +2422,17 @@ function floatingHoleLayer(context is Context, id is Id, centre is Vector, up is
             "endBound" : BoundingType.BLIND, "endDepth" : thickness });
     opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
     return qCreatedBy(id + "extrude", EntityType.BODY);
+}
+
+/** The shortest common M3 bolt length that is at least len (for a bolt with a nut). */
+function screwSizeUp(len is ValueWithUnits) returns ValueWithUnits
+{
+    for (var l in [4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80])
+    {
+        if (l * millimeter >= len - 0.01 * millimeter)
+            return l * millimeter;
+    }
+    return len;
 }
 
 /** The longest common M3 screw length that is no longer than len. */
