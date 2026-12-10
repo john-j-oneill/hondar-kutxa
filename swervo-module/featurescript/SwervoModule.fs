@@ -1065,8 +1065,25 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "targets" : qCreatedBy(id + "dropReliefOuter", EntityType.BODY), "operationType" : BooleanOperationType.SUBTRACTION });
         opBoolean(context, id + "dropRelief", { "tools" : qCreatedBy(id + "dropReliefOuter", EntityType.BODY),
                 "targets" : forkOut.fork, "operationType" : BooleanOperationType.SUBTRACTION });
-        opBoolean(context, id + "pulleyIntoFork", { "tools" : modulePulley, "targets" : forkOut.fork,
-                "operationType" : BooleanOperationType.UNION });
+        // Join the pulley to the fork. If Onshape refuses, leave it as its own part (in place) and say so
+        // in the feature info, with how many bodies each query found, rather than failing the feature.
+        const forkBodies = size(evaluateQuery(context, forkOut.fork));
+        const pulleyBodies = size(evaluateQuery(context, modulePulley));
+        var pulleyJoin = "";
+        try
+        {
+            opBoolean(context, id + "pulleyIntoFork", { "tools" : qUnion([forkOut.fork, modulePulley]),
+                    "operationType" : BooleanOperationType.UNION });
+            setProperty(context, { "entities" : qUnion([forkOut.fork, modulePulley]), "propertyType" : PropertyType.NAME,
+                    "value" : "Fork (with the module pulley)" });
+        }
+        catch (error)
+        {
+            setProperty(context, { "entities" : modulePulley, "propertyType" : PropertyType.NAME,
+                    "value" : "Module pulley (NOT joined to the fork: unite them by hand)" });
+            pulleyJoin = "  |  COULD NOT JOIN the module pulley to the fork (" ~ toString(forkBodies) ~ " fork bodies, " ~
+                    toString(pulleyBodies) ~ " pulley bodies): it is a separate part, unite it in Onshape";
+        }
         const bearingDropZ = hubZ - forkOut.bottomZ;
 
         // Servo pulley: pocket underneath for the round horn (screw the horn onto the spline first),
@@ -1320,6 +1337,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "  |  Drive gears " ~ toString(roundToPrecision(gearZ0 / mm, 1)) ~ "-" ~ toString(roundToPrecision(gearZ1 / mm, 1)) ~ " mm" ~
                 "  |  Motor gear screws: M3 x " ~ toString(roundToPrecision((gearScrewGrip + 4 * mm) / mm, 1)) ~
                 " (4 mm into the output; use the next size down)" ~
+                pulleyJoin ~
                 "  |  Fork (printed upright): pause at Z " ~ toString(roundToPrecision(bearingDropZ / mm, 2)) ~
                 " mm (the first layer at or above it) and drop the lower 6003 over the tube" ~
                 "  |  Screws: collar clamp M3 x " ~ toString(roundToPrecision(collarClampScrew / mm, 0)) ~
