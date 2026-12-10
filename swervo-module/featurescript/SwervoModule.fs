@@ -82,7 +82,7 @@ import(path : "onshape/std/common.fs", version : "2491.0");
  * parts and edit them there.
  */
 
-const FIT_BOUNDS = { (millimeter) : [0, 0.15, 2] } as LengthBoundSpec;
+const FIT_BOUNDS = { (millimeter) : [0, 0.1, 2] } as LengthBoundSpec;
 const SEAT_BOUNDS = { (millimeter) : [-0.5, 0.1, 1] } as LengthBoundSpec;
 const SHIFT_BOUNDS = { (unitless) : [-0.6, 0.25, 0.6] } as RealBoundSpec;
 const BEVEL_BACKLASH_BOUNDS = { (millimeter) : [0, 0.1, 1] } as LengthBoundSpec;
@@ -108,7 +108,7 @@ const FORK_FIXED = {
     // ---- Wheel
     "wheelDiameter" : 58 * millimeter,  // Wheel diameter
     "treadWidth" : 8 * millimeter,      // Width of each tread
-    "treadGap" : 8.6 * millimeter,      // Gap between the treads (the hex shaft passes through)
+    "treadGap" : 9.2 * millimeter,      // Gap between the treads (the hex shaft passes through)
     "treadThickness" : 4 * millimeter,  // TPU tread thickness
     "rimThickness" : 3 * millimeter,    // Rim thickness
     "hubExtra" : 3 * millimeter,        // Wheel side thickness (beyond the gears)
@@ -126,7 +126,8 @@ const FORK_FIXED = {
     "gearBack" : 2 * millimeter,        // Back thickness behind the teeth
     // ---- Shafts and fits
     "hexAcrossFlats" : 5 * millimeter,  // Hex shaft across flats
-    "spacerWall" : 0.85 * millimeter,   // Pinion spacer wall at the hex corners (2 lines of your nozzle)
+    "hexRelief" : 0.8 * millimeter,     // Hex bore corner reliefs: holes this diameter on each corner (0 for none)
+    "spacerWall" : 0.85 * millimeter,   // Pinion spacer wall outside the hex corner reliefs (2 lines of your nozzle)
     "spacerClearance" : 0.4 * millimeter, // Pinion spacer clearance to the treads
     "sleeveDiameter" : 8 * millimeter,  // Drive shaft sleeve outside diameter (608 bore)
     // ---- Fork
@@ -216,7 +217,7 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
         }
         annotation { "Group Name" : "Printer fits", "Collapsed By Default" : false }
         {
-            annotation { "Name" : "Hex bore clearance" }
+            annotation { "Name" : "Hex bore clearance (added to across flats)" }
             isLength(params.hexClearance, FIT_BOUNDS);
             annotation { "Name" : "Bearing seat oversize (diameter)" }
             isLength(params.seatOversize, SEAT_BOUNDS);
@@ -253,6 +254,7 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
         const housingDefinition = mergeMaps(mergeMaps(HOUSING_FIXED, params), {
                 "servoPulleyTeeth" : params.steeringRatio == SteeringRatio.ONE_TO_TWO ? 72 : 36,
                 "hexAcrossFlats" : FORK_FIXED.hexAcrossFlats,
+                "hexRelief" : FORK_FIXED.hexRelief,
                 "lowerBearingZ" : forkOut.lowerZ,
                 "sweepRadius" : forkOut.sweep
         });
@@ -310,7 +312,8 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                 ["bevelModule", "pinionTeeth", "gearTeeth", "wheelDiameter"]);
         if (gearOuter > axleZ - 2 * mm)
             throw regenError("The bevel gear on the axle would touch the floor.", ["gearTeeth", "bevelModule"]);
-        const hexCorner = definition.hexAcrossFlats / sqrt(3) + definition.hexClearance;
+        // Outermost point of the hex bore: its corner relief.
+        const hexCorner = (definition.hexAcrossFlats + definition.hexClearance) / sqrt(3) + definition.hexRelief / 2;
         if (definition.axleTubeRadius > rg * (1 - definition.faceWidth / coneDist) - gap)
             throw regenError("The axle tube would hit the pinion: make it at most " ~
                 toString(roundToPrecision((rg * (1 - definition.faceWidth / coneDist) - gap) / mm, 1)) ~ " mm in radius.", ["axleTubeRadius"]);
@@ -351,7 +354,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         const axlePlane = plane(axleOrigin, vector(1, 0, 0), vector(0, 1, 0));
         const steerPlane = plane(origin, vector(0, -1, 0), vector(1, 0, 0));
 
-        const hexTool = definition.hexAcrossFlats + 2 * definition.hexClearance;
+        const hexTool = definition.hexAcrossFlats + definition.hexClearance;
 
         // ---- Fork top and bolt-on arms ----------------------------------------------------------
         // The fork top (plate, tube, raised ring; the housing adds the module pulley) prints upright.
@@ -714,7 +717,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
 
         // ---- Hex bore through the pinion, the spacer and the sleeve ----------------------------------
         const shaftHex = hexPrism(context, id + "shaftHexTool", vector(0 * mm, 0 * mm, pinionToeZ - 5 * mm),
-                vector(0, 0, 1), definition.tubeTop - pinionToeZ + 10 * mm, hexTool);
+                vector(0, 0, 1), definition.tubeTop - pinionToeZ + 10 * mm, hexTool, definition.hexRelief);
         opBoolean(context, id + "shaftHexCut", {
                 "tools" : shaftHex,
                 "targets" : qUnion([pinion, spacer, shaftSleeve]),
@@ -731,7 +734,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         if (definition.showShafts)
         {
             const shaft = hexPrism(context, id + "shaft", vector(0 * mm, 0 * mm, pinionToeZ),
-                    vector(0, 0, 1), definition.tubeTop + 25 * mm - pinionToeZ, definition.hexAcrossFlats);
+                    vector(0, 0, 1), definition.tubeTop + 25 * mm - pinionToeZ, definition.hexAcrossFlats, 0 * mm);
             setProperty(context, { "entities" : shaft, "propertyType" : PropertyType.NAME, "value" : "Drive shaft (5 mm hex)" });
         }
 
@@ -1427,8 +1430,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "operationType" : BooleanOperationType.SUBTRACTION });
 
         // Drive shaft parts: clamp collar, drive gear (resting on the collar, ring on top), bridge sleeve.
-        const hexTool = definition.hexAcrossFlats + 2 * definition.hexClearance;
-        const hexCorner = hexTool / sqrt(3);
+        const hexTool = definition.hexAcrossFlats + definition.hexClearance;
+        const hexCorner = hexTool / sqrt(3) + definition.hexRelief / 2;
         const collarR = 9 * mm;
         const collarScrewX = hexCorner + definition.clearanceHole / 2 + 0.8 * mm;
         fCylinder(context, id + "collar", {
@@ -1452,7 +1455,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const bridgeSleeve = housingRevolve(context, id + "bridgeSleeve", steerPlane, [
                 vector(0 * mm, bridgeZ0), vector(4 * mm, bridgeZ0), vector(4 * mm, bridgeZ0 + B608_W), vector(0 * mm, bridgeZ0 + B608_W)
         ], zAxis, "Hex sleeve (bridge 608)");
-        const shaftHexTool = housingHex(context, id + "shaftHex", collarZ0 - 1 * mm, bridgeZ0 + B608_W + 1 * mm, hexTool);
+        const shaftHexTool = housingHex(context, id + "shaftHex", collarZ0 - 1 * mm, bridgeZ0 + B608_W + 1 * mm, hexTool, definition.hexRelief);
         var collarCuts = clampCuts(context, id + "collarClamp", vector(0 * mm, 0 * mm), 0 * degree,
                 collarZ0, collarZ1, collarScrewX, collarR, definition);
         opBoolean(context, id + "collarCuts", { "tools" : qUnion(collarCuts), "targets" : collar,
@@ -1692,8 +1695,13 @@ function revolvePolygon(context is Context, id is Id, sketchPlane is Plane, poin
     return body;
 }
 
-/** A hexagonal prism starting at `start` and running `length` along `direction`. */
-function hexPrism(context is Context, id is Id, start is Vector, direction is Vector, length is ValueWithUnits, acrossFlats is ValueWithUnits) returns Query
+/**
+ * A hexagonal prism starting at `start` and running `length` along `direction`. reliefDiameter > 0 adds
+ * a round hole of that diameter on each corner (as a cutting tool: printed corners round off, and the
+ * reliefs let the shaft's sharp corners in without opening up the flats).
+ */
+function hexPrism(context is Context, id is Id, start is Vector, direction is Vector, length is ValueWithUnits, acrossFlats is ValueWithUnits,
+    reliefDiameter is ValueWithUnits) returns Query
 {
     const dir = normalize(direction);
     const sketchId = id + "sketch";
@@ -1706,6 +1714,7 @@ function hexPrism(context is Context, id is Id, start is Vector, direction is Ve
         points = append(points, vector(cornerRadius * cos(a), cornerRadius * sin(a)));
     }
     skPolyline(sketch, "hex", { "points" : points });
+    hexReliefCircles(sketch, cornerRadius, reliefDiameter, 60 * degree);
     skSolve(sketch);
     opExtrude(context, id + "extrude", {
             "entities" : qSketchRegion(sketchId),
@@ -1896,7 +1905,8 @@ function clampCuts(context is Context, id is Id, center is Vector, angle is Valu
 }
 
 /** A hex prism on the steering axis from z0 to z1. */
-function housingHex(context is Context, id is Id, z0 is ValueWithUnits, z1 is ValueWithUnits, acrossFlats is ValueWithUnits) returns Query
+function housingHex(context is Context, id is Id, z0 is ValueWithUnits, z1 is ValueWithUnits, acrossFlats is ValueWithUnits,
+    reliefDiameter is ValueWithUnits) returns Query
 {
     const sketchId = id + "sketch";
     const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : plane(vector(0, 0, 0) * meter + vector(0 * meter, 0 * meter, z0), vector(0, 0, 1), vector(1, 0, 0)) });
@@ -1908,11 +1918,24 @@ function housingHex(context is Context, id is Id, z0 is ValueWithUnits, z1 is Va
         points = append(points, vector(cornerRadius * cos(a), cornerRadius * sin(a)));
     }
     skPolyline(sketch, "hex", { "points" : points });
+    hexReliefCircles(sketch, cornerRadius, reliefDiameter, 60 * degree);
     skSolve(sketch);
     opExtrude(context, id + "extrude", { "entities" : qSketchRegion(sketchId), "direction" : vector(0, 0, 1),
             "endBound" : BoundingType.BLIND, "endDepth" : z1 - z0 });
     opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
     return qCreatedBy(id + "extrude", EntityType.BODY);
+}
+
+/** Corner relief circles for a hex sketched with its corners at k * step from the sketch's x axis. */
+function hexReliefCircles(sketch is Sketch, cornerRadius is ValueWithUnits, reliefDiameter is ValueWithUnits, step is ValueWithUnits)
+{
+    if (reliefDiameter <= 0 * millimeter)
+        return;
+    for (var k = 0; k < 6; k += 1)
+    {
+        const a = k * step;
+        skCircle(sketch, "relief" ~ toString(k), { "center" : vector(cornerRadius * cos(a), cornerRadius * sin(a)), "radius" : reliefDiameter / 2 });
+    }
 }
 
 function clampPoint(c3 is Vector, u is Vector, v is Vector, x is ValueWithUnits, y is ValueWithUnits, z is ValueWithUnits) returns Vector

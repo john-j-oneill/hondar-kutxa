@@ -60,6 +60,12 @@ holds what you are expected to change per Part Studio:
 |---|---|
 | Steering ratio: 1:1 (36T servo pulley, 160 mm belt) or 1:2 (72T, 200 mm belt) | the only two ratios the bracket is built for |
 | Hex bore clearance, bearing seat oversize | printer fits |
+
+The hex bores use the fit tuned on the flap wheels (PETG, 0.6 mm nozzle): the
+clearance is added to the across-flats (default 0.1 mm), and each corner gets a
+round relief (`hexRelief` in `FORK_FIXED`, 0.8 mm for a 0.4 mm nozzle; it was 1 mm
+at 0.6). Print a set of the flap-wheel project's hex bore test coupons with the
+0.4 mm nozzle to confirm the clearance before printing the pinion.
 | Bevel backlash, pinion profile shift | printer fits for the bevel teeth |
 | Drive gear backlash, GT2 groove oversize | printer fits for the drive gears and pulleys |
 | Show the hex drive shaft | display only |
@@ -257,9 +263,13 @@ Printed parts (PETG unless noted):
 - **Pinion overhang**: the pinion sits about 17 mm below the nearest bearing.
   Fine with an aluminium shaft (about 0.05 mm deflection at stall), but it is
   the softest point of the drive.
-- **Tread gap**: 8.6 mm, set by the thin part of the pinion spacer (two 0.4 mm
-  nozzle lines). With a 4 mm steel hex (a cut-down Allen key) it could drop to
-  about 7.3 mm.
+- **Tread gap**: 9.2 mm, set by the thin part of the pinion spacer (two 0.4 mm
+  nozzle lines outside the hex corner reliefs). Without the reliefs it could
+  drop to about 8.4 mm.
+- **Thin walls round the hex**: with the corner reliefs, the pinion's toe has
+  about 0.6 mm of plastic between a relief and the tooth roots (the feature's
+  limit), and the 608 sleeve about 0.65 mm. A bigger relief or more clearance
+  trips the toe check.
 - **6003 retention**: the lower 6003's inner ring is captured on the fork,
   but its outer ring is held in the lower plate only by the press fit when
   the robot is lifted (its weight pushes the plate's lip down onto the ring);
