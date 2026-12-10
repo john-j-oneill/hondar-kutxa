@@ -151,6 +151,7 @@ const HOUSING_FIXED = {
                                         // plate's outer sides inside it too
     "outerEdge" : 30 * millimeter,      // Top plate's two outer sides (away from the motor and the servo): distance from the steering axis
     "innerEdge" : 70 * millimeter,      // ... and its two inner sides (past the motor and the servo): 100 mm square with outerEdge
+    "cornerPillar" : 14 * millimeter,   // Frame pillars at three corners, down to the bottom of the lower plate: size along the edges
     "postAngles" : [35 * degree, 138 * degree, 225 * degree, 315 * degree], // ... and their directions (clear of the belt, motor and servo bracket;
                                         // the two outer sides, away from the motor and servo, only get the diagonal post)
     // ---- Drive (motor beside the module)
@@ -1503,9 +1504,69 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "bottomCenter" : vector(0 * mm, 0 * mm, upperZ0), "topCenter" : vector(0 * mm, 0 * mm, topZ + 0.5 * mm),
                 "radius" : seatR + 4 * mm
         });
-        const top = qUnion([qCreatedBy(id + "topPlate", EntityType.BODY), qCreatedBy(id + "upperBoss", EntityType.BODY)]);
+        // Corner pillars from the top plate down to the bottom of the lower plate, at the three corners
+        // the frame joins (all but the outer corner over the wheel): the frame bolts to their outer faces,
+        // so each frame joint is 100 mm wide and as deep as the module. Like outerEdge, this assumes the
+        // motor at 0 degrees and the servo at 90. The outer-corner ones are sized to stay clear of the
+        // motor (slid toward them) and the servo bracket.
+        const pillarZ0 = lowerZ;
+        const iE = definition.innerEdge;
+        const oE = definition.outerEdge;
+        const pillarLen = definition.cornerPillar;
+        // Motor-side outer corner: 10 mm along the edge, and as deep in from the outer edge as the
+        // gearbox (a hexagon, taken as its corner circle) and the motor can allow, slid toward it, 1 mm clear.
+        const motorPillarX0 = iE - 10 * mm;
+        const motorEnvelope = max(definition.motorDiameter / 2, definition.gearboxAcrossFlats / 2 / cos(30 * degree)) + 1 * mm;
+        const motorPillarDx = max(0 * mm, motorPillarX0 - (motorXY[0] + definition.motorSlide));
+        var motorPillarDepth = pillarLen;
+        if (motorPillarDx < motorEnvelope)
+            motorPillarDepth = min(pillarLen, motorXY[1] - sqrt(motorEnvelope * motorEnvelope - motorPillarDx * motorPillarDx) + oE);
+        // Servo-side outer corner: up to 2 mm short of the bracket's side.
+        const bracketSideX = -(yMid + plateHalfY);
+        const servoPillarDepth = min(pillarLen, bracketSideX - 2 * mm + oE);
+        if (motorPillarDepth < 6 * mm || servoPillarDepth < 6 * mm)
+            throw regenError("No room for a frame pillar beside the motor or the servo bracket.", ["cornerPillar"]);
+        const pillars = [
+                { "name" : "Inner", "c1" : vector(iE - pillarLen, iE - pillarLen), "c2" : vector(iE, iE) },
+                { "name" : "Motor", "c1" : vector(motorPillarX0, -oE), "c2" : vector(iE, -oE + motorPillarDepth) },
+                { "name" : "Servo", "c1" : vector(-oE, iE - pillarLen), "c2" : vector(-oE + servoPillarDepth, iE) }];
+        var topBodies = [qCreatedBy(id + "topPlate", EntityType.BODY), qCreatedBy(id + "upperBoss", EntityType.BODY)];
+        for (var pl in pillars)
+        {
+            fCuboid(context, id + ("pillar" ~ pl.name), { "corner1" : vector(pl.c1[0], pl.c1[1], pillarZ0),
+                    "corner2" : vector(pl.c2[0], pl.c2[1], topZ + 0.5 * mm) });
+            topBodies = append(topBodies, qCreatedBy(id + ("pillar" ~ pl.name), EntityType.BODY));
+        }
+        const top = qUnion(topBodies);
         opBoolean(context, id + "topPlateBoss", { "tools" : top, "operationType" : BooleanOperationType.UNION });
+        // Frame screws: two M3 inserts in each pillar face on an inner edge (x = innerEdge or y = innerEdge),
+        // one near the bottom and one near the top plate.
+        var frameInserts = [];
+        for (var pl in pillars)
+        {
+            for (var face in [[1, 0], [0, 1]])
+            {
+                const onFace = (face[0] == 1 && pl.c2[0] >= iE - 0.01 * mm) || (face[1] == 1 && pl.c2[1] >= iE - 0.01 * mm);
+                if (!onFace)
+                    continue;
+                const n = vector(face[0], face[1], 0);
+                const along = (pl.c1 + pl.c2) / 2;
+                for (var hz in [pillarZ0 + 8 * mm, topZ - 8 * mm])
+                {
+                    const mouth = face[0] == 1 ? vector(iE, along[1], hz) : vector(along[0], iE, hz);
+                    frameInserts = append(frameInserts, { "mouth" : mouth, "n" : n });
+                }
+            }
+        }
         var topCuts = concatenateArrays([topPostHoles, slotTools]);
+        for (var fi = 0; fi < size(frameInserts); fi += 1)
+        {
+            fCylinder(context, id + ("frameInsert" ~ toString(fi)), {
+                    "bottomCenter" : frameInserts[fi].mouth + frameInserts[fi].n * 1 * mm,
+                    "topCenter" : frameInserts[fi].mouth - frameInserts[fi].n * 6 * mm,
+                    "radius" : definition.insertHole / 2 });
+            topCuts = append(topCuts, qCreatedBy(id + ("frameInsert" ~ toString(fi)), EntityType.BODY));
+        }
         // Upper 6003: seat from below (it floats on the tube) up to the lip, which is relieved over the
         // spinning inner ring and tube end. The drive shaft's 608 presses in from the top onto the lip.
         // Printed upside down, the 608's seat is a pocket from the bed with the lip's hole in its
@@ -1873,6 +1934,9 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             addMate(context, id + ("mateBracketInsert" ~ toString(j)), vector(wx, wy, topZ), ex, down, bracket,
                     "M3 insert (servo bracket; the screw comes down through the top plate's slot)");
         }
+        for (var fi = 0; fi < size(frameInserts); fi += 1)
+            addMate(context, id + ("mateFrameInsert" ~ toString(fi)), frameInserts[fi].mouth, vector(0, 0, 1), -frameInserts[fi].n, top,
+                    "M3 insert (frame pillar; the frame's screw goes in sideways)");
         for (var i = 0; i < 6; i += 1)
         {
             const a = i * 60 * degree + definition.motorAngle;

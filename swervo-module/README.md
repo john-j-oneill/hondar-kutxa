@@ -47,7 +47,16 @@ every module has the same outline to build a frame on; the inner sides are
 at 70 mm (`innerEdge`), so the top plate is a 100 mm square. The motor's
 outermost bolt slot opens through the inner edge, the gearbox pocket's outer
 flat is cut back by 1–2 mm, and the servo bracket's back wall pokes up to
-1.8 mm past the edge (under the plate) when slid all the way out. Straight ahead the
+1.8 mm past the edge (under the plate) when slid all the way out.
+
+At three corners of the square (all but the outer corner over the wheel) the
+top plate carries a pillar down to the bottom of the lower plate, about 53 mm,
+for the frame to bolt to: so a frame member joins a module along the whole
+100 mm edge and down the module's depth, not just at the plate. Each pillar
+face on an inner edge has two M3 inserts going in sideways, one near the
+bottom and one under the plate (8 in all). The inner-corner pillar is 14 mm
+square; the one beside the motor is 10 × 7.2 mm and the one beside the servo
+bracket 7.4 × 14 mm, to stay clear of them (`cornerPillar` sets the 14). Straight ahead the
 wheel reaches 29 mm. As it turns, its tread corners reach out to a peak of
 31.6 mm (counting them as square) at about 23.5°, and come back in to
 29.4 mm at 45°. Set `outerEdge` to 32 if the plate edge has to cover that peak. The drive is a 160 mm GT2 belt
@@ -196,7 +205,7 @@ Bought parts:
 | 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength` |
 | 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength` |
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–170 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) |
-| 22 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 4 servo tabs, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps |
+| 30 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 2 axle journals, 4 fork arms, 4 posts, 4 servo tabs, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 8 frame pillars |
 | 2 | DIN 9021 (large) M3 washer | axle ends; each clamps a 608's inner ring |
 | 1 | M3 × ~8 | −Y axle end, into the −Y half's outer insert |
 | 1 | M3 × 20 (`#swervo_axleLongScrew`) | through the +Y half into the insert in the end of the −Y half's axle tube: clamps the two halves together |
@@ -220,7 +229,7 @@ Printed parts (PETG unless noted):
 | 2 × tread | TPU, printed onto the wheel with a multi-material printer |
 | Bevel pinion + spacer + 608 sleeve (one part) | pinion toe down on the bed (use a brim): the teeth widen upward and the lip under the 608 is chamfered, so no supports |
 | Lower plate (with posts) | |
-| Top plate | upside down, so the gearbox pocket and 6003 seat open upward (no supports) |
+| Top plate | upside down, so the gearbox pocket and 6003 seat open upward and the frame pillars stand straight up (no supports; the pillars' side inserts are plain 4 mm holes printed sideways) |
 | Servo bracket | |
 | Servo pulley (36T GT2) | top face up; pause at `#swervo_pauseServoPulleyMagnet` and drop the magnet in. The top of the teeth slopes out at 30° instead of a flat flange, so it needs no supports |
 | Drive pulley on the hex (28T) | upside down, clamp hub on the bed and sleeve up: the cone under its flange and the sloped top flange both print without supports |
