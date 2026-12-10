@@ -228,11 +228,11 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
             isLength(params.backlash, BACKLASH_BOUNDS);
             annotation { "Name" : "GT2 groove oversize" }
             isLength(params.gt2Adjust, GT2_ADJ_BOUNDS);
-            // Where a hole goes up through the ceiling of a bigger pocket (as printed), Bambu Studio and
-            // OrcaSlicer can bridge round it themselves ("Bridge counterbore holes"). Ticked, the parts
-            // get "floating hole" layers instead: a slot as wide as the hole across the pocket, then a
-            // square, each one layer thick.
-            annotation { "Name" : "Model floating-hole bridge layers (if your slicer can't bridge counterbores)", "Default" : false }
+            // Where a hole goes up through the ceiling of a bigger pocket (as printed), the parts get
+            // "floating hole" layers: a slot as wide as the hole across the pocket, then a square, each
+            // one layer thick. (Bambu Studio's "Bridge counterbore holes" tries the same, less reliably;
+            // untick this to leave it to the slicer.)
+            annotation { "Name" : "Model floating-hole bridge layers", "Default" : true }
             params.floatingHoleCuts is boolean;
             if (params.floatingHoleCuts)
             {
