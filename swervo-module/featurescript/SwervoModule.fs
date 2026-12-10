@@ -6,13 +6,13 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 /*
  * Swervo module: one feature for a whole Swervo swerve module. It builds the
  * steering part (fork, wheel, bevel gears; see "Swervo fork" below) and then the
- * fixed part around it (plates, motor and servo mounts, pulleys, drive gears; see
+ * fixed part around it (plates, motor and servo mounts, pulleys, drive belt; see
  * "Swervo housing" below). The housing takes the lower 6003's height, the
  * steering sweep and the hex size from the fork, so nothing is copied by hand.
  *
  * Almost every number is a constant in FORK_FIXED or HOUSING_FIXED below: edit
  * them there, so changes show up in git. The feature dialog holds only the
- * steering ratio and the printer fits.
+ * printer fits.
  *
  * A second feature, "Swervo test coupons", prints small test pieces at stepped
  * sizes for setting those printer fits (see the README).
@@ -66,19 +66,19 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 
 /*
  * Swervo housing (the fixed part): the parts that don't turn with steering, plus placeholders for
- * the pulleys and drive gears. Uses the same coordinates as the Swervo fork
+ * the pulleys and the drive belt. Uses the same coordinates as the Swervo fork
  * feature (Z up from the floor, steering axis = Z), so with both at their
  * defaults they line up.
  *
  * Bottom to top along the steering axis:
  *   fork top -> lower 6003 (held in the lower plate; locating) -> steering pulley
  *   (its hub clamps the lower 6003's inner ring from above) -> upper 6003 (in the
- *   top plate; floats on the tube) -> drive gear on the hex -> 608 in the hex bridge.
+ *   top plate; floats on the tube) -> drive pulley on the hex -> 608 in the hex bridge.
  *
  * The drive motor hangs upside down under the top plate (output up) beside the
  * module, and the servo hangs upside down in a bracket at 90 degrees to it that slides
  * in slots in the top plate to tension the steering belt. Their
- * distances from the axis come from the drive gears and the steering belt, and
+ * distances from the axis come from the drive and steering belts, and
  * the feature checks they clear the circle the wheels sweep.
  *
  * Sizes marked (measure) in HOUSING_FIXED below are guesses: check them against your
@@ -89,7 +89,6 @@ const FIT_BOUNDS = { (millimeter) : [0, 0.1, 2] } as LengthBoundSpec;
 const SEAT_BOUNDS = { (millimeter) : [-0.5, 0.1, 1] } as LengthBoundSpec;
 const SHIFT_BOUNDS = { (unitless) : [-0.6, 0.25, 0.6] } as RealBoundSpec;
 const BEVEL_BACKLASH_BOUNDS = { (millimeter) : [0, 0.1, 1] } as LengthBoundSpec;
-const BACKLASH_BOUNDS = { (millimeter) : [0, 0.1, 1] } as LengthBoundSpec;
 const GT2_ADJ_BOUNDS = { (millimeter) : [-0.3, 0.05, 0.5] } as LengthBoundSpec;
 
 // Bearings and belts.
@@ -150,17 +149,14 @@ const HOUSING_FIXED = {
     "postAngles" : [35 * degree, 138 * degree, 225 * degree, 315 * degree], // ... and their directions (clear of the belt, motor and servo bracket;
                                         // the two outer sides, away from the motor and servo, only get the diagonal post)
     // ---- Drive (motor beside the module)
-    "driveModule" : 1.25 * millimeter,  // Drive gear module
-    "shaftGearTeeth" : 42,              // Gear teeth on the hex shaft
-    "motorGearTeeth" : 42,              // Gear teeth on the motor
-    "driveFace" : 8 * millimeter,       // Drive gear face width
+    "driveBelt" : 160 * millimeter,     // Drive belt (GT2, same as the steering belt): sets the motor's distance
+    "drivePulleyTeeth" : 28,            // Drive pulleys, motor and hex shaft alike (1:1); 28T puts the motor just clear of the wheels
+    "motorSlide" : 0.8 * millimeter,    // Motor slides this far each way in the top plate to tension the drive belt
+    "outputSocketDepth" : 6 * millimeter, // Depth of the 5 mm hex socket in the gearbox output (measure); the hex stub goes in it
     "motorAngle" : 0 * degree,          // Motor direction from the axis
     "motorDiameter" : 37 * millimeter,  // Motor body diameter (measure)
     "motorBoss" : 22 * millimeter,      // Gearbox turning output disc diameter (measure)
     "motorBoltCircle" : 32 * millimeter, // Gearbox bolt circle (6 x M3)
-    "outputBolts" : 6,                  // Output: holes on a hex pattern (5 are tapped M3; the 6th place has a set screw, drilled anyway)
-    "outputBoltCircle" : 16 * millimeter, // Output: their bolt circle (measured)
-    "outputBoltAngle" : 30 * degree,    // Output: angle of the first hole (the output turns, so this only lines the gear up with REV's model)
     "outputRise" : 6 * millimeter,      // Output face height above the mounting face (measure; minus if sunk)
     "motorWeb" : 3 * millimeter,        // Top plate left over the gearbox, which sits up in a pocket from below
     "gearboxAcrossFlats" : 38 * millimeter, // The gearbox is a hexagon (its mounting bolts are on the flats): across its flats, for that pocket
@@ -169,11 +165,12 @@ const HOUSING_FIXED = {
     "floorClearance" : 10 * millimeter, // Least gap under that room
     // ---- Steering (servo beside the module)
     "modulePulleyTeeth" : 36,           // Module pulley teeth (GT2)
-    "maxServoPulleyTeeth" : 72,         // Servo bracket and posts leave room for servo pulleys up to (teeth)
+    "servoPulleyTeeth" : 36,            // Servo pulley teeth (GT2): 1:1 steering on a 160 mm belt
+    "maxServoPulleyTeeth" : 36,         // Servo bracket and posts leave room for servo pulleys up to (teeth)
     "beltWidth" : 6 * millimeter,       // Belt width
     "servoAngle" : 90 * degree,         // Servo direction from the axis (motor is at motorAngle; 90 apart keeps the wheel near a corner)
     "servoTowardMotor" : true,          // Servo body runs from its shaft toward the motor's side (false: away from it, onto an outer side)
-    "bridgeLegAngle" : 45 * degree,     // Hex bridge: direction of one foot (the other is opposite); on the diagonal, the outer foot stays off the outer sides
+    "bridgeLegAngle" : 90 * degree,     // Hex bridge: direction of one foot (the other is opposite); square to the drive belt so the feet miss it
     "servoDistance" : 46 * millimeter,  // Servo shaft distance from the axis (sets the belt length)
     "servoSlide" : 3 * millimeter,      // Servo bracket slide each way (belt tension)
     "servoLength" : 40.7 * millimeter,  // Servo body length
@@ -202,25 +199,11 @@ const HOUSING_FIXED = {
     "insertHole" : 4.0 * millimeter    // M3 heat-set insert hole
 };
 
-/** The two steering ratios: the module pulley is 36T, the servo pulley 36T or 72T. */
-export enum SteeringRatio
-{
-    annotation { "Name" : "1:1 (36T servo pulley, 160 mm belt)" }
-    ONE_TO_ONE,
-    annotation { "Name" : "1:2 (72T servo pulley, 200 mm belt)" }
-    ONE_TO_TWO
-}
-
 annotation { "Feature Type Name" : "Swervo module",
-             "Feature Type Description" : "A whole Swervo swerve module: fork, wheel, bevel gears, plates, motor and servo mounts, pulleys and drive gears" }
+             "Feature Type Description" : "A whole Swervo swerve module: fork, wheel, bevel gears, plates, motor and servo mounts, pulleys and drive belt" }
 export const swervoModule = defineFeature(function(context is Context, id is Id, params is map)
     precondition
     {
-        annotation { "Group Name" : "Steering ratio", "Collapsed By Default" : false }
-        {
-            annotation { "Name" : "Steering ratio (module : servo)", "Default" : SteeringRatio.ONE_TO_ONE }
-            params.steeringRatio is SteeringRatio;
-        }
         annotation { "Group Name" : "Printer fits", "Collapsed By Default" : false }
         {
             annotation { "Name" : "Hex bore clearance (added to across flats)" }
@@ -231,8 +214,6 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
             isLength(params.bevelBacklash, BEVEL_BACKLASH_BOUNDS);
             annotation { "Name" : "Pinion profile shift (gear gets the opposite; avoids undercut on a small pinion)" }
             isReal(params.profileShift, SHIFT_BOUNDS);
-            annotation { "Name" : "Drive gear backlash (tooth thinning)" }
-            isLength(params.backlash, BACKLASH_BOUNDS);
             annotation { "Name" : "GT2 groove oversize" }
             isLength(params.gt2Adjust, GT2_ADJ_BOUNDS);
             // Where a hole goes up through the ceiling of a bigger pocket (as printed), the parts get
@@ -258,7 +239,6 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
                 { "showShafts" : params.showShafts && !params.printLayout,
                   "tubeTop" : HOUSING_FIXED.topPlateZ + HOUSING_FIXED.topPlateThickness }));
         const housingDefinition = mergeMaps(mergeMaps(HOUSING_FIXED, params), {
-                "servoPulleyTeeth" : params.steeringRatio == SteeringRatio.ONE_TO_TWO ? 72 : 36,
                 "hexAcrossFlats" : FORK_FIXED.hexAcrossFlats,
                 "hexRelief" : FORK_FIXED.hexRelief,
                 "lowerBearingZ" : forkOut.lowerZ,
@@ -1136,7 +1116,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const servoPd = definition.servoPulleyTeeth * GT2_PITCH / PI;
         const lowerPlateTop = lowerZ + B6003_W + lip;
         // The servo pulley's base (with the horn pocket) hangs below the teeth; keep all of it above
-        // the lower plate, since a 72T pulley reaches in over the plate.
+        // the lower plate, (a bigger servo pulley would reach in over the plate).
         const pulleyBottom = lowerPlateTop + 1 * mm + definition.hornThickness + 0.8 * mm;   // toothed part starts here
         const pulleyTop = pulleyBottom + definition.beltWidth + 2 * flange;
         const topZ = definition.topPlateZ;
@@ -1160,12 +1140,15 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             throw regenError("The top plate must be at least the 6003's width plus the lip.", ["topPlateThickness", "lip"]);
 
         // ---- Motor and servo positions -------------------------------------------------------
-        const driveC = definition.driveModule * (definition.shaftGearTeeth + definition.motorGearTeeth) / 2;
+        // Drive: GT2 belt between equal pulleys on the motor and the hex shaft. The motor sits where the
+        // belt is just snug, and slides motorSlide either way (slots in the top plate) to tension it.
+        const drivePd = definition.drivePulleyTeeth * GT2_PITCH / PI;
+        const driveC = (definition.driveBelt - PI * drivePd) / 2;
         const motorXY = vector(driveC * cos(definition.motorAngle), driveC * sin(definition.motorAngle));
-        const motorClear = driveC - definition.motorDiameter / 2 - definition.sweepRadius;
+        const motorClear = driveC - definition.motorSlide - definition.motorDiameter / 2 - definition.sweepRadius;
         if (motorClear < 1 * mm)
             throw regenError("The motor would hit the wheels as they steer (" ~ toString(roundToPrecision(motorClear / mm, 1)) ~
-                " mm): use more drive gear teeth.", ["shaftGearTeeth", "motorGearTeeth"]);
+                " mm): use fewer drive pulley teeth or a longer drive belt.", []);
         const travel = definition.servoSlide;
         const servoClear = definition.servoDistance - travel - definition.servoWidth / 2 - definition.sweepRadius;
         if (servoClear < 1 * mm)
@@ -1178,7 +1161,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const beltShortest = openBeltLength(pulleyPd, servoPd, c - travel);   // the bracket slides +/- travel
         const beltLongest = openBeltLength(pulleyPd, servoPd, c + travel);
         if (definition.servoPulleyTeeth > definition.maxServoPulleyTeeth)
-            throw regenError("The servo pulley is bigger than the bracket leaves room for.", ["steeringRatio"]);
+            throw regenError("The servo pulley is bigger than the bracket leaves room for.", []);
         const maxServoPd = definition.maxServoPulleyTeeth * GT2_PITCH / PI;
         const maxServoFl = (maxServoPd - 0.508 * mm) / 2 + 1.8 * mm;          // flange radius of the biggest pulley
 
@@ -1232,10 +1215,10 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             plateClear = min(plateClear, norm(q) - discR);
         if (postClear < 1 * mm)
             throw regenError("A post would hit the steering belt or the servo pulley (" ~
-                toString(roundToPrecision(postClear / mm, 1)) ~ " mm): change postAngles or postRadius.", ["steeringRatio"]);
+                toString(roundToPrecision(postClear / mm, 1)) ~ " mm): change postAngles or postRadius.", []);
         if (plateClear < 1 * mm)
             throw regenError("The lower plate or a post would hit the motor or the servo (" ~
-                toString(roundToPrecision(plateClear / mm, 1)) ~ " mm): change postAngles or postRadius.", ["steeringRatio"]);
+                toString(roundToPrecision(plateClear / mm, 1)) ~ " mm): change postAngles or postRadius.", []);
         fCylinder(context, id + "lowerPlate", {
                 "bottomCenter" : vector(0 * mm, 0 * mm, lowerZ), "topCenter" : vector(0 * mm, 0 * mm, lowerPlateTop),
                 "radius" : discR
@@ -1356,7 +1339,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const sensorHalf = definition.sensorHoleSpacing / 2;
         const sensorBossR = definition.insertHole / 2 + 2.5 * mm;
         if (padBottom + 3 * mm > topZ)
-            throw regenError("No room for the AS5600's pad under the top plate.", ["steeringRatio"]);
+            throw regenError("No room for the AS5600's pad under the top plate.", []);
         fCuboid(context, id + "sensorPad", {
                 "corner1" : vector(d - sensorHalf - sensorBossR, -sensorHalf - sensorBossR, padBottom),
                 "corner2" : vector(xOut, sensorHalf + sensorBossR, topZ)
@@ -1461,8 +1444,9 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
 
         // ---- Top plate -----------------------------------------------------------------------------
         // Sized to cover the module, the motor (plus its bolts), the servo bracket and the bridge feet.
-        const gearOuterShaft = definition.driveModule * (definition.shaftGearTeeth / 2 + 1);
-        const legY = gearOuterShaft + 4 * mm;
+        const drivePulleyFl = (drivePd - 0.508 * mm) / 2 + 1.8 * mm;    // drive pulley flange radius
+        // Feet clear of the shaft pulley and the collar, with their inserts (legY + 3 out) clear of the upper 6003's seat.
+        const legY = max(max(drivePulleyFl, 9 * mm) + 4 * mm, seatR + definition.insertHole / 2 + 1.5 * mm - 3 * mm);
         var xs = [-discR, discR];
         var ys = [-discR, discR];
         for (var p in posts)
@@ -1515,35 +1499,41 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const pocketSketch = newSketchOnPlane(context, pocketSketchId, { "sketchPlane" :
                 plane(vector(motorXY[0], motorXY[1], topZ - 1 * mm), vector(0, 0, 1), vector(cos(definition.motorAngle), sin(definition.motorAngle), 0)) });
         const pocketCornerR = (definition.gearboxAcrossFlats / 2 + 0.3 * mm) / cos(30 * degree);
+        const ms = definition.motorSlide;
+        // The hex pocket stretched by motorSlide each way along the motor direction (local x).
         var pocketPts = [];
-        for (var i = 0; i <= 6; i += 1)
+        for (var i = 0; i < 6; i += 1)
         {
-            const pa = 30 * degree + (i % 6) * 60 * degree;          // corners between the bolts, which face the flats
-            pocketPts = append(pocketPts, vector(pocketCornerR * cos(pa), pocketCornerR * sin(pa)));
+            const pa = 30 * degree + i * 60 * degree;               // corners between the bolts, which face the flats
+            const cx = pocketCornerR * cos(pa);
+            const cy = pocketCornerR * sin(pa);
+            if (abs(cx) < 0.01 * mm)
+            {
+                // corner on the local y axis: split it, keeping the outline going round the same way
+                const first = cy > 0 * mm ? ms : -ms;
+                pocketPts = concatenateArrays([pocketPts, [vector(cx + first, cy), vector(cx - first, cy)]]);
+            }
+            else
+                pocketPts = append(pocketPts, vector(cx + (cx > 0 * mm ? ms : -ms), cy));
         }
+        pocketPts = append(pocketPts, pocketPts[0]);
         skPolyline(pocketSketch, "pocket", { "points" : pocketPts });
         skSolve(pocketSketch);
         opExtrude(context, id + "gearboxPocket", { "entities" : qSketchRegion(pocketSketchId), "direction" : vector(0, 0, 1),
                 "endBound" : BoundingType.BLIND, "endDepth" : mountZ - (topZ - 1 * mm) });
         opDeleteBodies(context, id + "deleteGearboxPocketSketch", { "entities" : qCreatedBy(pocketSketchId, EntityType.BODY) });
         topCuts = append(topCuts, qCreatedBy(id + "gearboxPocket", EntityType.BODY));
-        fCylinder(context, id + "motorBoss", {
-                "bottomCenter" : vector(motorXY[0], motorXY[1], topZ - 1 * mm),
-                "topCenter" : vector(motorXY[0], motorXY[1], topPlateTop + 1 * mm),
-                "radius" : definition.motorBoss / 2 + 0.5 * mm          // the output disc spins in here
-        });
-        topCuts = append(topCuts, qCreatedBy(id + "motorBoss", EntityType.BODY));
+        const motorDir = vector(cos(definition.motorAngle), sin(definition.motorAngle));
+        // the output disc spins in here
+        topCuts = concatenateArrays([topCuts, slotTool(context, id + "motorBoss", motorXY, motorDir, ms,
+                definition.motorBoss / 2 + 0.5 * mm, topZ - 1 * mm, topPlateTop + 1 * mm)]);
         for (var i = 0; i < 6; i += 1)
         {
             const a = i * 60 * degree + definition.motorAngle;
             const hx = motorXY[0] + definition.motorBoltCircle / 2 * cos(a);
             const hy = motorXY[1] + definition.motorBoltCircle / 2 * sin(a);
-            fCylinder(context, id + ("motorBolt" ~ toString(i)), {
-                    "bottomCenter" : vector(hx, hy, topZ - 1 * mm),
-                    "topCenter" : vector(hx, hy, topPlateTop + 1 * mm),
-                    "radius" : definition.clearanceHole / 2
-            });
-            topCuts = append(topCuts, qCreatedBy(id + ("motorBolt" ~ toString(i)), EntityType.BODY));
+            topCuts = concatenateArrays([topCuts, slotTool(context, id + ("motorBolt" ~ toString(i)), vector(hx, hy), motorDir, ms,
+                    definition.clearanceHole / 2, topZ - 1 * mm, topPlateTop + 1 * mm)]);
         }
         // Hex bridge legs land on the top plate, along bridgeLegAngle: insert holes for them.
         for (var s in [-1, 1])
@@ -1560,14 +1550,20 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         opBoolean(context, id + "topCuts", { "tools" : qUnion(topCuts), "targets" : top, "operationType" : BooleanOperationType.SUBTRACTION });
         setProperty(context, { "entities" : top, "propertyType" : PropertyType.NAME, "value" : "Top plate (upper 6003, motor, servo bracket slots)" });
 
-        // ---- Hex bridge over the drive gears -------------------------------------------------------
-        // Clamp collar on the hex just above the plate, the drive gear resting on it, and a ring on
-        // the gear's top pushing on the bridge 608's inner ring: the bevel's upward push ends here.
+        // ---- Hex bridge over the drive pulleys -----------------------------------------------------
+        // Clamp collar on the hex just above the plate, the drive pulley resting on it, and a ring on
+        // the pulley's top pushing on the bridge 608's inner ring: the bevel's upward push ends here.
+        // Each pulley has one flat flange and one sloped at OVERHANG, so both print without supports:
+        // the shaft pulley flat flange down, the motor pulley flat flange up (its clamp hub on top).
         const collarZ0 = topPlateTop + 0.5 * mm;
         const collarZ1 = collarZ0 + 7 * mm;
-        const gearZ0 = collarZ1;
-        const gearZ1 = gearZ0 + definition.driveFace;
-        const bridgeZ0 = gearZ1 + 1 * mm;
+        const driveFlange = 1.5 * mm;
+        const driveTeethZ0 = collarZ1 + driveFlange;                     // belt teeth from here...
+        const driveTeethZ1 = driveTeethZ0 + definition.beltWidth + 1 * mm; // ...to here
+        const driveGrooveR = (drivePd - 0.508 * mm) / 2 - 0.75 * mm - 0.2 * mm;
+        const driveSlope = (drivePulleyFl - driveGrooveR) * tan(OVERHANG);
+        const shaftPulleyTop = driveTeethZ1 + driveSlope + 0.5 * mm;
+        const bridgeZ0 = shaftPulleyTop + 1 * mm;
         const bridgeZ1 = bridgeZ0 + B608_W + 3 * mm;
         var bridgeParts = [];
         for (var s in [-1, 1])
@@ -1610,7 +1606,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "transform" : rotationAround(line(vector(0, 0, 0) * meter, vector(0, 0, 1)), definition.bridgeLegAngle - 90 * degree) });
         setProperty(context, { "entities" : bridge, "propertyType" : PropertyType.NAME, "value" : "Hex bridge (608 for the drive shaft)" });
 
-        // ---- Pulleys and drive gears --------------------------------------------------------------
+        // ---- Pulleys and drive pulleys ------------------------------------------------------------
         const zAxis = line(vector(0, 0, 0) * meter, vector(0, 0, 1));
         const steerPlane = plane(vector(0, 0, 0) * meter, vector(0, -1, 0), vector(1, 0, 0));
         const teethZ0 = pulleyBottom + flange;
@@ -1720,7 +1716,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         // Sink the screw heads so each screw reaches through the horn and pokes out underneath by
         // hornScrewPoke, so its tapered tip is past the horn and the full thread grips it.
         if (definition.hornScrewPoke > definition.hornUnderGap - 1 * mm)
-            throw regenError("The horn screws would poke down into the servo's case.", ["steeringRatio"]);
+            throw regenError("The horn screws would poke down into the servo's case.", []);
         const hornScrewSeat = hornTop + definition.hornScrewLength - definition.hornThickness - definition.hornScrewPoke;
         if (hornScrewSeat - hornTop < 1.5 * mm)
             throw regenError("The horn screws are too short to hold the pulley (they need at least 1.5 mm of pulley under the head).",
@@ -1756,7 +1752,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         opBoolean(context, id + "servoPulleyCuts", { "tools" : qUnion(servoCuts), "targets" : servoPulley,
                 "operationType" : BooleanOperationType.SUBTRACTION });
 
-        // Drive shaft parts: clamp collar, drive gear (resting on the collar, ring on top), bridge sleeve.
+        // Drive shaft parts: clamp collar, drive pulley (resting on the collar, ring on top), bridge sleeve.
         const hexTool = definition.hexAcrossFlats + definition.hexClearance;
         const hexCorner = hexTool / sqrt(3) + definition.hexRelief / 2;
         const collarR = 9 * mm;
@@ -1765,20 +1761,20 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "bottomCenter" : vector(0 * mm, 0 * mm, collarZ0), "topCenter" : vector(0 * mm, 0 * mm, collarZ1), "radius" : collarR
         });
         const collar = qCreatedBy(id + "collar", EntityType.BODY);
-        const rShaft = definition.driveModule * definition.shaftGearTeeth / 2;
-        const rMotor = definition.driveModule * definition.motorGearTeeth / 2;
-        // Involute spur gears, 20 degree pressure angle. The shaft gear has a tooth pointing at the
-        // motor; the motor gear has a gap pointing back, so they mesh as generated.
-        const shaftGearTeeth = involuteGear(context, id + "shaftGear", vector(0 * mm, 0 * mm, gearZ0), definition.shaftGearTeeth,
-                definition.driveModule, definition.driveFace, definition.motorAngle, definition.backlash);
-        fCylinder(context, id + "shaftGearRing", {
-                "bottomCenter" : vector(0 * mm, 0 * mm, gearZ1 - 0.5 * mm), "topCenter" : vector(0 * mm, 0 * mm, bridgeZ0),
-                "radius" : B608_INNER_RACE / 2 - 0.5 * mm
-        });
-        const shaftGear = qUnion([shaftGearTeeth, qCreatedBy(id + "shaftGearRing", EntityType.BODY)]);
-        opBoolean(context, id + "shaftGearUnion", { "tools" : shaftGear, "operationType" : BooleanOperationType.UNION });
-        setProperty(context, { "entities" : shaftGear, "propertyType" : PropertyType.NAME,
-                "value" : "Drive gear on the hex (" ~ toString(definition.shaftGearTeeth) ~ "T, ring on top for the 608)" });
+        // Drive pulley on the hex: flat flange down (on the collar), teeth, a sloped top flange, then a
+        // ring up to the bridge 608's inner ring.
+        const driveOd = drivePd - 0.508 * mm;
+        const shaftPulleyBody = housingRevolve(context, id + "shaftPulley", steerPlane, [
+                vector(0 * mm, collarZ1), vector(drivePulleyFl, collarZ1), vector(drivePulleyFl, driveTeethZ0),
+                vector(driveOd / 2, driveTeethZ0), vector(driveOd / 2, driveTeethZ1), vector(driveGrooveR, driveTeethZ1),
+                vector(drivePulleyFl, driveTeethZ1 + driveSlope), vector(drivePulleyFl, shaftPulleyTop),
+                vector(B608_INNER_RACE / 2 - 0.5 * mm, shaftPulleyTop), vector(B608_INNER_RACE / 2 - 0.5 * mm, bridgeZ0),
+                vector(0 * mm, bridgeZ0)
+        ], zAxis, "Drive pulley on the hex (" ~ toString(definition.drivePulleyTeeth) ~ "T GT2, ring on top for the 608)");
+        opBoolean(context, id + "shaftPulleyGrooves", { "tools" : qUnion(gt2Grooves(context, id + "shaftPulleyTeeth", vector(0 * mm, 0 * mm),
+                definition.drivePulleyTeeth, driveOd, driveTeethZ0, driveTeethZ1, definition.gt2Adjust)),
+                "targets" : shaftPulleyBody, "operationType" : BooleanOperationType.SUBTRACTION });
+        const shaftGear = shaftPulleyBody;
         const bridgeSleeve = housingRevolve(context, id + "bridgeSleeve", steerPlane, [
                 vector(0 * mm, bridgeZ0), vector(4 * mm, bridgeZ0), vector(4 * mm, bridgeZ0 + B608_W), vector(0 * mm, bridgeZ0 + B608_W)
         ], zAxis, "Hex sleeve (bridge 608)");
@@ -1792,64 +1788,33 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         setProperty(context, { "entities" : collar, "propertyType" : PropertyType.NAME, "value" : "Shaft collar (clamps the hex)" });
         const collarClampScrew = 2 * sqrt(collarR * collarR - collarScrewX * collarScrewX) - 4 * mm;
 
-        // Motor gear: bolted straight to the gearbox's turning output face with M3s from the top.
-        // A hub reaches down through the top plate to the output face, and a round pilot
-        // drops into the output's 5 mm hex socket to centre it.
+        // Motor pulley: on a short 5 mm hex stub in the gearbox output's hex socket. The gearbox's tapped
+        // holes are too far out to bolt through a pulley this small. Flat flange down on the output face,
+        // teeth, a sloped flange, then a clamp hub (M3 and insert, like the collar) that grips the stub.
         const outputFace = mountZ + definition.outputRise;
-        const hubR = definition.motorBoss / 2 - 0.5 * mm;
-        if (hubR + 2 * mm > rMotor - 1.25 * definition.driveModule)
-            throw regenError("The motor gear is too small for its hub: use more teeth on the motor gear.", ["motorGearTeeth"]);
-        const hubWall = hubR - definition.outputBoltCircle / 2 - definition.clearanceHole / 2;
-        if (hubWall < 0.6 * mm - TOLERANCE.zeroLength * meter)
-            throw regenError("Only " ~ toString(roundToPrecision(hubWall / mm, 2)) ~ " mm of hub outside the motor gear's screw holes (need 0.6): " ~
-                "check the output disc diameter and bolt circle.",
-                ["motorBoss", "outputBoltCircle"]);
+        if (outputFace > collarZ1 - 0.5 * mm)
+            throw regenError("The gearbox output stands above the drive pulleys' bottom flange.", ["outputRise"]);
         const mx = motorXY[0];
         const my = motorXY[1];
-        involuteGear(context, id + "motorGear", vector(mx, my, gearZ0), definition.motorGearTeeth, definition.driveModule,
-                definition.driveFace, definition.motorAngle + 180 * degree + 180 * degree / definition.motorGearTeeth, definition.backlash);
-        fCylinder(context, id + "motorGearHub", {
-                "bottomCenter" : vector(mx, my, outputFace), "topCenter" : vector(mx, my, gearZ0 + 0.5 * mm),
-                "radius" : hubR
-        });
-        fCylinder(context, id + "motorGearPilot", {
-                "bottomCenter" : vector(mx, my, outputFace - 3 * mm), "topCenter" : vector(mx, my, outputFace + 0.5 * mm),
-                "radius" : 2.4 * mm          // round, fits the 5 mm hex socket's flats
-        });
-        const motorGearParts = qUnion([qCreatedBy(id + "motorGear", EntityType.BODY), qCreatedBy(id + "motorGearHub", EntityType.BODY),
-                qCreatedBy(id + "motorGearPilot", EntityType.BODY)]);
-        opBoolean(context, id + "motorGearUnion", { "tools" : motorGearParts, "operationType" : BooleanOperationType.UNION });
-        const counterbore = 3.2 * mm;        // M3 socket head
-        var gearScrewCuts = [];
-        for (var i = 0; i < definition.outputBolts; i += 1)
-        {
-            const a = definition.outputBoltAngle + definition.motorAngle + i * 360 / definition.outputBolts * degree;
-            const hx = mx + definition.outputBoltCircle / 2 * cos(a);
-            const hy = my + definition.outputBoltCircle / 2 * sin(a);
-            fCylinder(context, id + ("gearScrew" ~ toString(i)), {
-                    "bottomCenter" : vector(hx, hy, outputFace - 1 * mm), "topCenter" : vector(hx, hy, gearZ1 + 1 * mm),
-                    "radius" : definition.clearanceHole / 2
-            });
-            fCylinder(context, id + ("gearHead" ~ toString(i)), {
-                    "bottomCenter" : vector(hx, hy, gearZ1 - counterbore), "topCenter" : vector(hx, hy, gearZ1 + 1 * mm),
-                    "radius" : 2.9 * mm
-            });
-            gearScrewCuts = concatenateArrays([gearScrewCuts, [qCreatedBy(id + ("gearScrew" ~ toString(i)), EntityType.BODY),
-                    qCreatedBy(id + ("gearHead" ~ toString(i)), EntityType.BODY)]]);
-            // Printed gear face down, the counterbore's floor is a ceiling: bridge layers "above" it are below it here.
-            const floorPt = vector(hx, hy, gearZ1 - counterbore);
-            const radial = vector(cos(a), sin(a), 0);
-            gearScrewCuts = concatenateArrays([gearScrewCuts, [
-                    bridgeLayer(context, definition, id + ("gearBridge1" ~ toString(i)), floorPt, vector(0, 0, -1), radial, 2.9 * mm,
-                            definition.clearanceHole / 2, definition.layerHeight),
-                    bridgeLayer(context, definition, id + ("gearBridge2" ~ toString(i)), floorPt - vector(0 * mm, 0 * mm, definition.layerHeight), vector(0, 0, -1), radial,
-                            definition.clearanceHole / 2, definition.clearanceHole / 2, definition.layerHeight)]]);
-        }
-        opBoolean(context, id + "motorGearScrews", { "tools" : qUnion(gearScrewCuts), "targets" : motorGearParts,
+        const motorPulleyTop = driveTeethZ1 + driveSlope + 0.5 * mm;
+        const motorClampZ1 = motorPulleyTop + 7 * mm;
+        const motorPulleyPlane = plane(vector(mx, my, 0 * mm), vector(0, -1, 0), vector(1, 0, 0));
+        const motorPulleyAxis = line(vector(mx, my, 0 * mm), vector(0, 0, 1));
+        const motorGearParts = housingRevolve(context, id + "motorPulley", motorPulleyPlane, [
+                vector(0 * mm, outputFace), vector(drivePulleyFl, outputFace), vector(drivePulleyFl, driveTeethZ0),
+                vector(driveOd / 2, driveTeethZ0), vector(driveOd / 2, driveTeethZ1), vector(driveGrooveR, driveTeethZ1),
+                vector(drivePulleyFl, driveTeethZ1 + driveSlope), vector(drivePulleyFl, motorPulleyTop),
+                vector(collarR, motorPulleyTop), vector(collarR, motorClampZ1), vector(0 * mm, motorClampZ1)
+        ], motorPulleyAxis, "Drive pulley on the motor (" ~ toString(definition.drivePulleyTeeth) ~ "T GT2, on a 5 mm hex stub)");
+        var motorPulleyCuts = gt2Grooves(context, id + "motorPulleyTeeth", vector(mx, my), definition.drivePulleyTeeth,
+                driveOd, driveTeethZ0, driveTeethZ1, definition.gt2Adjust);
+        motorPulleyCuts = append(motorPulleyCuts, hexPrism(context, id + "motorStubHex", vector(mx, my, outputFace - 1 * mm),
+                vector(0, 0, 1), motorClampZ1 - outputFace + 2 * mm, hexTool, definition.hexRelief));
+        motorPulleyCuts = concatenateArrays([motorPulleyCuts, clampCuts(context, id + "motorClamp", vector(mx, my), definition.motorAngle + 180 * degree,
+                motorPulleyTop, motorClampZ1, collarScrewX, collarR, definition)]);
+        opBoolean(context, id + "motorPulleyCuts", { "tools" : qUnion(motorPulleyCuts), "targets" : motorGearParts,
                 "operationType" : BooleanOperationType.SUBTRACTION });
-        setProperty(context, { "entities" : motorGearParts, "propertyType" : PropertyType.NAME,
-                "value" : "Drive gear on the motor (" ~ toString(definition.motorGearTeeth) ~ "T, bolts to the output)" });
-        const gearScrewGrip = gearZ1 - counterbore - outputFace;
+        const motorStubLength = motorClampZ1 - (outputFace - definition.outputSocketDepth);
 
         // ---- Room under the motor's encoder cap -------------------------------------------------------
         // A proper encoder cap / wire guide is still to be designed. For now keep capAllowance of room
@@ -1861,7 +1826,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const capBottomZ = capEndZ - definition.capAllowance;
         if (capBottomZ < definition.floorClearance - TOLERANCE.zeroLength * meter)
             throw regenError("The motor's encoder end would be only " ~ toString(roundToPrecision(capBottomZ / mm, 1)) ~
-                " mm off the floor: raise the top plate (topPlateZ).", ["steeringRatio"]);
+                " mm off the floor: raise the top plate (topPlateZ).", []);
         fCylinder(context, id + "capSpace", {
                 "bottomCenter" : vector(motorXY[0], motorXY[1], capBottomZ), "topCenter" : vector(motorXY[0], motorXY[1], capEndZ),
                 "radius" : 18 * mm
@@ -1882,9 +1847,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const motorX = vector(cos(definition.motorAngle), sin(definition.motorAngle), 0);
         addMate(context, id + "mateMotor", vector(motorXY[0], motorXY[1], mountZ), motorX, down, top,
                 "Motor gearbox face (motor hangs down; X toward a mounting hole)");
-        const outX = vector(cos(definition.motorAngle + definition.outputBoltAngle), sin(definition.motorAngle + definition.outputBoltAngle), 0);
-        addMate(context, id + "mateOutput", vector(motorXY[0], motorXY[1], outputFace), outX, down, motorGearParts,
-                "Gearbox output face (X toward the first tapped hole)");
+        addMate(context, id + "mateOutput", vector(motorXY[0], motorXY[1], outputFace), motorX, down, motorGearParts,
+                "Gearbox output face (the motor pulley sits on it, on the hex stub)");
         const servoAlong = vector(-sin(sa), cos(sa), 0) * (definition.servoTowardMotor ? -1 : 1);   // along the servo body, toward its far end
         addMate(context, id + "mateServo", vector(servoXY[0], servoXY[1], splineTop), servoAlong, up, bracket,
                 "Servo output spline top (Z up the spline, X along the body)");
@@ -1945,13 +1909,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             addMate(context, id + ("mateMotorScrew" ~ toString(i)), vector(motorXY[0] + definition.motorBoltCircle / 2 * cos(a),
                     motorXY[1] + definition.motorBoltCircle / 2 * sin(a), topPlateTop), ex, down, top, "M3 screw (top plate into the gearbox)");
         }
-        for (var i = 0; i < definition.outputBolts; i += 1)
-        {
-            const a = definition.outputBoltAngle + definition.motorAngle + i * 360 / definition.outputBolts * degree;
-            addMate(context, id + ("mateGearScrew" ~ toString(i)), vector(motorXY[0] + definition.outputBoltCircle / 2 * cos(a),
-                    motorXY[1] + definition.outputBoltCircle / 2 * sin(a), gearZ1 - counterbore), ex, down, motorGearParts,
-                    "M3 socket head (motor gear into the output)");
-        }
+        clampMates(context, id + "motorClampMates", vector(motorXY[0], motorXY[1]), definition.motorAngle + 180 * degree,
+                motorPulleyTop, motorClampZ1, collarScrewX, collarR, motorGearParts, "motor pulley");
         for (var i = 0; i < definition.hornScrews; i += 1)
         {
             const a = sa + 45 * degree + i * 360 / definition.hornScrews * degree;
@@ -1963,11 +1922,11 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 collarScrewX, collarR, collar, "shaft collar");
         // Pairs for revolute mates between groups:
         // steering (pairs with the fork's lower 6003 connector, Z up at the same height),
-        // the motor gear on its output, and the servo pulley (mateServo + mateHorn above already pair).
+        // the motor pulley on its output, and the servo pulley (mateServo + mateHorn above already pair).
         addMate(context, id + "mateSteering", vector(0 * mm, 0 * mm, lowerZ), ex, up, lowerPlate,
                 "Steering axis (housing side; pairs with the fork's lower 6003 connector)");
         addMate(context, id + "mateMotorAxisPlate", vector(motorXY[0], motorXY[1], outputFace), motorX, up, top, "Motor axis (plate side)");
-        addMate(context, id + "mateMotorAxisGear", vector(motorXY[0], motorXY[1], outputFace), motorX, up, motorGearParts, "Motor axis (gear side)");
+        addMate(context, id + "mateMotorAxisGear", vector(motorXY[0], motorXY[1], outputFace), motorX, up, motorGearParts, "Motor axis (pulley side)");
         addMate(context, id + "mateCollarScrew", vector(0 * mm, 0 * mm, (collarZ0 + collarZ1) / 2), ex, up, collar,
                 "Shaft collar (middle; the clamp screw is across +X)");
 
@@ -1985,9 +1944,9 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 { "part" : bridge, "rotation" : rotationAround(xLine, 180 * degree) * rotationAround(zLine, 90 * degree - definition.bridgeLegAngle), "name" : "hex bridge: upside down, beam on the bed" },
                 { "part" : servoPulley, "rotation" : identityTransform(), "name" : "servo pulley: top up (pause for the magnet)" },
                 { "part" : collar, "rotation" : identityTransform(), "name" : "shaft collar" },
-                { "part" : shaftGear, "rotation" : identityTransform(), "name" : "drive gear on the hex: ring up" },
+                { "part" : shaftGear, "rotation" : identityTransform(), "name" : "drive pulley on the hex: ring up" },
                 { "part" : bridgeSleeve, "rotation" : identityTransform(), "name" : "bridge hex sleeve" },
-                { "part" : motorGearParts, "rotation" : rotationAround(xLine, 180 * degree), "name" : "motor gear: gear face down, hub up" }
+                { "part" : motorGearParts, "rotation" : identityTransform(), "name" : "drive pulley on the motor: clamp hub up" }
         ];
         const housingVars = {
                 "beltLength" : roundToPrecision(beltLength / mm, 1) * mm,
@@ -1997,8 +1956,9 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "pauseForkTop6003" : roundToPrecision(bearingDropZ / mm, 2) * mm,
                 "pauseServoPulleyMagnet" : roundToPrecision(magnetPauseZ / mm, 2) * mm,
                 "motorScrew" : screwSize(definition.motorWeb + 4 * mm),
-                "motorGearScrew" : screwSize(gearScrewGrip + 4 * mm),
-                "collarScrew" : screwSize(collarClampScrew),
+                "collarScrew" : screwSize(collarClampScrew),           // the shaft collar and the motor pulley's clamp
+                "motorStubLength" : roundToPrecision(motorStubLength / mm, 1) * mm,
+                "driveCentre" : roundToPrecision(driveC / mm, 2) * mm,
                 "motorEndOffFloor" : roundToPrecision(capBottomZ / mm, 1) * mm
         };
         return { "print" : housingPrint, "vars" : housingVars, "warning" : pulleyJoin };
@@ -2253,6 +2213,31 @@ function housingHex(context is Context, id is Id, z0 is ValueWithUnits, z1 is Va
     return qCreatedBy(id + "extrude", EntityType.BODY);
 }
 
+/**
+ * Tools for a slot of radius r through z0..z1, centred on center (2D) and running halfLen either way along
+ * dir (unitless 2D). halfLen 0 gives a plain round hole.
+ */
+function slotTool(context is Context, id is Id, center is Vector, dir is Vector, halfLen is ValueWithUnits, r is ValueWithUnits,
+    z0 is ValueWithUnits, z1 is ValueWithUnits) returns array
+{
+    const sketchId = id + "sketch";
+    const u = vector(dir[0], dir[1], 0);
+    const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : plane(vector(center[0], center[1], z0), vector(0, 0, 1), u) });
+    if (halfLen > 0 * millimeter)
+    {
+        skCircle(sketch, "end1", { "center" : vector(-halfLen, 0 * millimeter), "radius" : r });
+        skCircle(sketch, "end2", { "center" : vector(halfLen, 0 * millimeter), "radius" : r });
+        skRectangle(sketch, "middle", { "firstCorner" : vector(-halfLen, -r), "secondCorner" : vector(halfLen, r) });
+    }
+    else
+        skCircle(sketch, "hole", { "center" : vector(0, 0) * millimeter, "radius" : r });
+    skSolve(sketch);
+    opExtrude(context, id + "extrude", { "entities" : qSketchRegion(sketchId), "direction" : vector(0, 0, 1),
+            "endBound" : BoundingType.BLIND, "endDepth" : z1 - z0 });
+    opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
+    return [qCreatedBy(id + "extrude", EntityType.BODY)];
+}
+
 /** Corner relief circles for a hex sketched with its corners at k * step from the sketch's x axis. */
 function hexReliefCircles(sketch is Sketch, cornerRadius is ValueWithUnits, reliefDiameter is ValueWithUnits, step is ValueWithUnits)
 {
@@ -2282,73 +2267,6 @@ function clampMates(context is Context, id is Id, center is Vector, angle is Val
     const c3 = vector(center[0], center[1], 0 * millimeter);
     addMate(context, id + "insert", clampPoint(c3, u, v, screwX, chord, zm), vector(0, 0, 1), -v, owner,
             "M3 insert (" ~ label ~ ")");
-}
-
-/**
- * An involute spur gear (20 degree pressure angle, no profile shift) extruded up from center
- * (its bottom face). phase is the direction of the first tooth's centre line; backlash thins
- * every tooth by that much at the pitch circle. Flanks are polylines, fine for printing.
- */
-function involuteGear(context is Context, id is Id, center is Vector, teeth is number, m is ValueWithUnits,
-    height is ValueWithUnits, phase is ValueWithUnits, backlash is ValueWithUnits) returns Query
-{
-    const pa = 20 * degree;
-    const r = m * teeth / 2;
-    const rb = r * cos(pa);
-    const ra = r + m;
-    const rf = r - 1.25 * m;
-    const rs = max(rb, rf);                      // flanks start here (no undercut modelled)
-    const halfPitchAngle = (PI / (2 * teeth) - backlash / (2 * r)) * radian;
-    const invP = tan(pa) - pa / radian;
-    const n = 8;
-    var pts = [];
-    for (var k = 0; k < teeth; k += 1)
-    {
-        const th = phase + k * 360 / teeth * degree;
-        const psiS = gearHalfAngle(rs, rb, halfPitchAngle, invP);
-        const psiA = gearHalfAngle(ra, rb, halfPitchAngle, invP);
-        if (rs > rf + 0.001 * millimeter)
-            pts = append(pts, gearPolar(rf, th - psiS));
-        for (var i = 0; i <= n; i += 1)
-        {
-            const rho = rs + (ra - rs) * i / n;
-            pts = append(pts, gearPolar(rho, th - gearHalfAngle(rho, rb, halfPitchAngle, invP)));
-        }
-        for (var i = 1; i <= 2; i += 1)
-            pts = append(pts, gearPolar(ra, th - psiA + 2 * psiA * i / 3));
-        for (var i = n; i >= 0; i -= 1)
-        {
-            const rho = rs + (ra - rs) * i / n;
-            pts = append(pts, gearPolar(rho, th + gearHalfAngle(rho, rb, halfPitchAngle, invP)));
-        }
-        if (rs > rf + 0.001 * millimeter)
-            pts = append(pts, gearPolar(rf, th + psiS));
-        const a0 = th + psiS;
-        const a1 = th + 360 / teeth * degree - psiS;
-        for (var i = 1; i <= 2; i += 1)
-            pts = append(pts, gearPolar(rf, a0 + (a1 - a0) * i / 3));
-    }
-    pts = append(pts, pts[0]);
-    const sketchId = id + "sketch";
-    const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : plane(center, vector(0, 0, 1), vector(1, 0, 0)) });
-    skPolyline(sketch, "teeth", { "points" : pts });
-    skSolve(sketch);
-    opExtrude(context, id + "extrude", { "entities" : qSketchRegion(sketchId), "direction" : vector(0, 0, 1),
-            "endBound" : BoundingType.BLIND, "endDepth" : height });
-    opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
-    return qCreatedBy(id + "extrude", EntityType.BODY);
-}
-
-/** Half the angular thickness of an involute tooth at radius rho. */
-function gearHalfAngle(rho is ValueWithUnits, rb is ValueWithUnits, halfPitchAngle is ValueWithUnits, invP is number) returns ValueWithUnits
-{
-    const alpha = acos(min(1, rb / rho));
-    return halfPitchAngle + (invP - (tan(alpha) - alpha / radian)) * radian;
-}
-
-function gearPolar(rho is ValueWithUnits, a is ValueWithUnits) returns Vector
-{
-    return vector(rho * cos(a), rho * sin(a));
 }
 
 /** Length of an open belt around two pulleys (pitch diameters) at centre distance c. */
