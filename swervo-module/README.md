@@ -23,11 +23,11 @@ settings (58 mm wheel):
 |---|---|
 | 29 | Wheel axle; the bevel cone apex is here, under the steering axis |
 | 38.6–46 | Bevel pinion (12T) on the 5 mm hex, meshing with the 24T gear on the axle |
-| 46–59.5 | Pinion spacer: wide on the pinion, thin (7.8 mm) between the treads, flange under the 608 |
+| 46–60 | Pinion spacer: wide on the pinion, thin (7.8 mm) between the treads, a chamfered lip under the 608 |
 | 15.5–61.5 | Fork arms (bolt-on), each with a 608 for its wheel half; their tongues run in slots under the fork top plate |
-| 59.5–69.5 | Fork top plate, with a 608 for the hex shaft |
-| 70.5–80.5 | Lower 6003 (locating): captured on the fork's tube during the print, held in the lower plate |
-| 86.8–95.8 | GT2 steering pulleys and belt; the module pulley is part of the fork (its hub sits on the lower 6003's inner ring), the servo pulley's base hangs down to 83.5 |
+| 60–70 | Fork top plate, with a 608 for the hex shaft |
+| 71–81 | Lower 6003 (locating): captured on the fork's tube during the print, held in the lower plate |
+| 87.3–96.3 | GT2 steering pulleys and belt; the module pulley is part of the fork (its hub sits on the lower 6003's inner ring), the servo pulley's base hangs down to 84 |
 | 112.25–124.25 | Top plate: upper 6003 (floating), motor (gearbox up in a pocket, 3 mm web), servo bracket slots |
 | 10–13 | Room kept under the end of REV's encoder cap for a future cap / wire guide (shown as a placeholder disc) |
 | 124.75–131.75 | Shaft collar on the hex |
@@ -168,7 +168,7 @@ Printed parts (PETG unless noted):
 | Wheel half −Y (with the 24T bevel gear and the dog tabs) | on its side, axle vertical, gear teeth up |
 | Wheel half +Y | on its side, axle vertical |
 | 2 × tread | TPU, printed onto the wheel with a multi-material printer |
-| Bevel pinion + spacer + 608 sleeve (one part) | standing on the sleeve end, pinion teeth at the top; needs supports (PLA interface works well) |
+| Bevel pinion + spacer + 608 sleeve (one part) | pinion toe down on the bed (use a brim): the teeth widen upward and the lip under the 608 is chamfered, so no supports |
 | Lower plate (with posts) | |
 | Top plate | upside down, so the gearbox pocket and 6003 seat open upward (no supports) |
 | Servo bracket | |

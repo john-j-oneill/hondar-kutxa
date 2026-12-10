@@ -325,7 +325,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         const armIn = hubOut + gap;
         const armOut = armIn + B608_W + definition.wall;
         const armHalfX = B608_OD / 2 + definition.wall;
-        const forkTop0 = max(definition.wheelDiameter, pinionBackZ) + gap;
+        const forkTop0 = max(definition.wheelDiameter, pinionBackZ) + gap + 0.5 * mm;   // + room for the spacer's chamfered lip
         const forkTop1 = forkTop0 + definition.forkPlate;
         if (definition.tubeTop <= forkTop1 + 10 * mm)
             throw regenError("The swivel tube top must be well above the fork's top plate (" ~
@@ -674,21 +674,24 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         // Wide on the pinion while it's still inside the rims' inner circle, thin between the treads,
         // and a flange under the 608's inner ring (narrower than the ring so it can't rub the outer one).
         const wideR = B608_INNER_RACE / 2 - 0.5 * mm;
-        const flangeT = gap - 0.5 * mm;
+        // The lip under the 608's inner ring: chamfered underneath at OVERHANG so it prints without supports.
+        const flangeR = B608_INNER_RACE / 2 - 1 * mm;
+        const flangeT = 0.6 * mm;
         const wheelTop = definition.wheelDiameter;
         const flangeBottom = forkTop0 - flangeT;
-        if (flangeBottom - wheelTop < 0.4 * mm)
-            throw regenError("No room for the spacer's flange between the wheels and the 608: increase the gap.", ["gap"]);
+        const flangeCone = flangeBottom - (flangeR - spacerNarrowR) * tan(OVERHANG);
+        if (flangeCone - wheelTop < 0.4 * mm)
+            throw regenError("No room for the spacer's lip between the wheels and the 608: increase the gap.", ["gap"]);
         const insideRim = rimInner - gap;
         var wideTop = pinionBackZ;
         if (insideRim > wideR)
-            wideTop = max(pinionBackZ, min(flangeBottom, axleZ + sqrt(insideRim * insideRim - wideR * wideR)));
+            wideTop = max(pinionBackZ, min(flangeCone, axleZ + sqrt(insideRim * insideRim - wideR * wideR)));
         var spacerPoints = [vector(0 * mm, pinionBackZ)];
         if (wideTop > pinionBackZ)
             spacerPoints = concatenateArrays([spacerPoints, [vector(wideR, pinionBackZ), vector(wideR, wideTop)]]);
         spacerPoints = concatenateArrays([spacerPoints, [
-                vector(spacerNarrowR, wideTop), vector(spacerNarrowR, flangeBottom),
-                vector(wideR, flangeBottom), vector(wideR, forkTop0), vector(0 * mm, forkTop0)]]);
+                vector(spacerNarrowR, wideTop), vector(spacerNarrowR, flangeCone),
+                vector(flangeR, flangeBottom), vector(flangeR, forkTop0), vector(0 * mm, forkTop0)]]);
         const spacer = revolvePolygon(context, id + "pinionSpacer", steerPlane, spacerPoints, zAxis, "Pinion spacer");
 
         // ---- Drive shaft sleeve (hex inside, 608 bore outside) ---------------------------------
@@ -765,7 +768,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                   "name" : "wheel half -Y: journal down, gear teeth up (supports under the side)" },
                 { "part" : qUnion([halves[1], treads[1]]), "rotation" : rotationAround(xAxisLine, -90 * degree),
                   "name" : "wheel half +Y: journal down (supports under the side)" },
-                { "part" : pinionPart, "rotation" : rotationAround(xAxisLine, 180 * degree), "name" : "pinion part: sleeve end down" }
+                { "part" : pinionPart, "rotation" : identityTransform(), "name" : "pinion part: pinion toe down (brim), teeth need no supports" }
         ];
         return {
                 "print" : printList,
