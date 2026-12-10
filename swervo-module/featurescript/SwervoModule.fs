@@ -173,8 +173,8 @@ const HOUSING_FIXED = {
     "servoShaftOffset" : 10.2 * millimeter, // Servo shaft distance from the body's end
     "servoTabSpacing" : 49.5 * millimeter, // Servo tab hole spacing (along the body)
     "servoTabAcross" : 10 * millimeter, // Servo tab hole spacing (across the body)
-    "servoTabDrop" : 17 * millimeter,   // Spline top to underside of tabs (measure)
-    "hornDiameter" : 20 * millimeter,   // Round servo horn diameter (measure)
+    "hornTopAboveTabs" : 19.1 * millimeter, // With the round horn on: top of the horn to the underside of the servo's tabs (measured)
+    "hornDiameter" : 20.7 * millimeter, // Round servo horn diameter (measured)
     "hornThickness" : 2.5 * millimeter, // Horn disc thickness (measure)
     "hornBoltCircle" : 14 * millimeter, // Horn holes used for screws: bolt circle (measure)
     "hornScrews" : 4,                   // Horn screws (the small self-tappers from the servo kit)
@@ -941,7 +941,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const yMid = (yEndA + yEndB) / 2;
         // The round horn goes on the spline first; the pulley sits over it (horn in a pocket underneath).
         const splineTop = pulleyBottom - definition.hornThickness - 0.8 * mm;
-        const mountTop = splineTop - definition.servoTabDrop;         // tabs rest on this
+        const mountTop = splineTop + definition.hornThickness - definition.hornTopAboveTabs;   // tabs rest on this
         const mountBottom = mountTop - 4 * mm;
         const tabHalf = definition.servoTabSpacing / 2;
         const plateHalfY = tabHalf + 6 * mm;

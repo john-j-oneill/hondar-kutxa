@@ -66,8 +66,10 @@ holds what you are expected to change per Part Studio:
 
 The constants marked "(measure)" in `HOUSING_FIXED` are guesses still to be
 checked against the parts: motor diameter, gearbox output bolt circle and the
-hole angle, servo spline-top-to-tab height, the round horn (diameter, disc
-thickness, bolt circle) and its screws, and the AS5600 board's hole spacing.
+hole angle, the round horn's disc thickness and hole ring, its screws, and the
+AS5600 board's hole spacing. Measured so far: the horn's diameter (20.7 mm)
+and the height from the top of the horn to the underside of the servo's tabs
+(19.1 mm), marked "(measured)".
 
 The feature's info line gives the derived numbers: clearances, the belt
 length and the range of belts the slots accept, screw lengths, the hex shaft
