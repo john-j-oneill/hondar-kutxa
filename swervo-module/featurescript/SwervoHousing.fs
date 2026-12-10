@@ -26,7 +26,6 @@ import(path : "onshape/std/common.fs", version : "2491.0");
  */
 
 const SEAT_BOUNDS = { (millimeter) : [-0.5, 0.1, 1] } as LengthBoundSpec;
-const PULLEY_TEETH_BOUNDS = { (unitless) : [12, 36, 120] } as IntegerBoundSpec;
 const GT2_ADJ_BOUNDS = { (millimeter) : [-0.3, 0.05, 0.5] } as LengthBoundSpec;
 const FIT_BOUNDS = { (millimeter) : [0, 0.15, 1] } as LengthBoundSpec;
 const BACKLASH_BOUNDS = { (millimeter) : [0, 0.1, 1] } as LengthBoundSpec;
@@ -95,6 +94,15 @@ const HOUSING_FIXED = {
     "insertHole" : 4.0 * millimeter    // M3 heat-set insert hole
 };
 
+/** The two steering ratios: the module pulley is 36T, the servo pulley 36T or 72T. */
+export enum SteeringRatio
+{
+    annotation { "Name" : "1:1 (36T servo pulley, 160 mm belt)" }
+    ONE_TO_ONE,
+    annotation { "Name" : "1:2 (72T servo pulley, 200 mm belt)" }
+    ONE_TO_TWO
+}
+
 annotation { "Feature Type Name" : "Swervo housing",
              "Feature Type Description" : "Plates, bearing seats, motor and servo mounts, hex bridge, GT2 pulleys and drive gears for a Swervo module" }
 export const swervoHousing = defineFeature(function(context is Context, id is Id, params is map)
@@ -102,8 +110,8 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
     {
         annotation { "Group Name" : "Steering ratio", "Collapsed By Default" : false }
         {
-            annotation { "Name" : "Servo pulley teeth (GT2)" }
-            isInteger(params.servoPulleyTeeth, PULLEY_TEETH_BOUNDS);
+            annotation { "Name" : "Steering ratio (module : servo)", "Default" : SteeringRatio.ONE_TO_ONE }
+            params.steeringRatio is SteeringRatio;
         }
         annotation { "Group Name" : "Printer fits", "Collapsed By Default" : false }
         {
@@ -118,7 +126,8 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
         }
     }
     {
-        const definition = mergeMaps(HOUSING_FIXED, params);
+        const definition = mergeMaps(mergeMaps(HOUSING_FIXED, params),
+                { "servoPulleyTeeth" : params.steeringRatio == SteeringRatio.ONE_TO_TWO ? 72 : 36 });
         const mm = millimeter;
         const lowerZ = definition.lowerBearingZ;
         const lip = definition.lip;
@@ -159,7 +168,7 @@ export const swervoHousing = defineFeature(function(context is Context, id is Id
         const beltShortest = openBeltLength(pulleyPd, servoPd, c - travel);   // the bracket slides +/- travel
         const beltLongest = openBeltLength(pulleyPd, servoPd, c + travel);
         if (definition.servoPulleyTeeth > definition.maxServoPulleyTeeth)
-            throw regenError("The servo pulley is bigger than the bracket leaves room for.", ["servoPulleyTeeth", "maxServoPulleyTeeth"]);
+            throw regenError("The servo pulley is bigger than the bracket leaves room for.", ["steeringRatio"]);
         const maxServoPd = definition.maxServoPulleyTeeth * GT2_PITCH / PI;
         const maxServoFl = (maxServoPd - 0.508 * mm) / 2 + 1.8 * mm;          // flange radius of the biggest pulley
 

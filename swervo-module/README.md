@@ -53,7 +53,7 @@ only hold what you are expected to change per Part Studio:
 
 | Feature | Setting | Why |
 |---|---|---|
-| Housing | Servo pulley teeth (36 or 72) | steering ratio: 1:1 with the 160 mm belt, 2:1 with the 200 mm belt |
+| Housing | Steering ratio: 1:1 (36T servo pulley, 160 mm belt) or 1:2 (72T, 200 mm belt) | the only two ratios the bracket is built for |
 | Both | Hex bore clearance, bearing seat oversize | printer fits |
 | Fork | Bevel backlash, pinion profile shift | printer fits for the bevel teeth |
 | Housing | Drive gear backlash, GT2 groove oversize | printer fits for the drive gears and pulleys |
@@ -207,12 +207,12 @@ Printed parts (PETG unless noted):
 - **6003 retention**: the lower 6003 is held down only by its press fit (the
   robot's weight pushes it up against its lip); the upper one floats in a
   press fit. Watch for them walking out.
-- **Servo ratio**: 36T:36T (1:1) with a 160 mm belt by default. For 2:1,
-  set the servo pulley to 72T and fit a 200 mm belt: nothing else changes.
-  The servo bracket and the lower plate's posts are sized to clear a 72T
-  pulley and its belt ("leave room for servo pulleys up to" setting), which
-  makes the bracket bigger than 1:1 alone needs. Set that to 36 for a
-  smaller bracket if you settle on 1:1.
+- **Steering ratio**: 1:1 (36T servo pulley, 160 mm belt) by default. For
+  1:2, pick it in the housing's "Steering ratio" dropdown and fit a 200 mm
+  belt: only the servo pulley changes. The servo bracket and the lower
+  plate's posts are sized to clear the 72T pulley and its belt
+  (`maxServoPulleyTeeth`), which makes the bracket bigger than 1:1 alone
+  needs. Set that constant to 36 for a smaller bracket if you settle on 1:1.
 - **Several AS5600s**: the AS5600's I2C address is fixed (0x36), so four
   modules can't share one I2C bus. Use the analog output into the hub's
   analog ports, or an I2C multiplexer.
