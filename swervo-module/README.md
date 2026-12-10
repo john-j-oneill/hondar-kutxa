@@ -217,6 +217,12 @@ Printed parts (PETG unless noted):
 - **Fit test**: print a collar, a servo pulley and a pinion, and the fork's
   tube with the 6003 dropped in, before a full module, to check the bearing seats, the GT2 grooves
   ("GT2 groove oversize"), the hex bores and the drive gear backlash.
+- **Gear teeth behind the heel**: the −Y half's bevel teeth carry straight
+  back to the wheel side (so nothing overhangs). The pinion's tips stand
+  about 1.8 mm proud of the gear's heel plane, right where those extended
+  teeth start. It looks fine, but run an interference check between the
+  pinion and the −Y half (or turn them by hand). If they touch, chamfer the
+  extended teeth's tips back at 30°.
 - **Thin pinion tips**: with the default 0.25 profile shift the pinion's tips
   are about 0.5 mm wide at the heel. If they print badly, try 0.2 (below that
   the teeth get undercut).
