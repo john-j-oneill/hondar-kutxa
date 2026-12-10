@@ -97,6 +97,9 @@ const B6003_INNER_RING_OD = 21 * millimeter;
 const SHOULDER_HEIGHT = 1.0 * millimeter;     // raised ring on the fork top under the lower 6003's inner ring
 const TUBE_D = 17 * millimeter;
 const GT2_PITCH = 2 * millimeter;
+// Shallowest slope (from horizontal) the printer handles without supports: used for the
+// teardrop tops on horizontal holes and the slopes under the module pulley's flanges.
+const OVERHANG = 30 * degree;
 
 const FORK_FIXED = {
     // ---- Wheel
@@ -648,7 +651,10 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         if (lowerLipHoleR > 14.7 * mm)
             throw regenError("The module pulley is too big for the lower plate to go on over it and still hold the 6003's outer ring.",
                 ["modulePulleyTeeth"]);
-        const modulePulleyTop = pulleyTop - flange + (moduleFlR - (definition.modulePulleyTeeth * GT2_PITCH / PI - 0.508 * mm) / 2) + 0.5 * mm;
+        // Above the teeth the module pulley has no flat flange: a slope at OVERHANG starts just inside the
+        // groove bottoms and widens out to the flange radius (the belt can ride up it a little).
+        const moduleSlopeR0 = (definition.modulePulleyTeeth * GT2_PITCH / PI - 0.508 * mm) / 2 - 0.75 * mm - 0.2 * mm;
+        const modulePulleyTop = pulleyTop - flange + (moduleFlR - moduleSlopeR0) * tan(OVERHANG) + 0.5 * mm;
         if (modulePulleyTop + 1 * mm > topZ)
             throw regenError("The steering pulley doesn't fit under the top plate: raise the top plate.", ["topPlateZ"]);
         if (definition.topPlateThickness < B6003_W + lip)
@@ -1033,19 +1039,22 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
 
         // Module pulley: printed as part of the fork, standing upright. Print the fork up to the top of the
         // lower 6003, pause, drop the 6003 over the tube onto the fork's raised ring, and carry on: the
-        // pulley's hub prints straight onto the bearing's inner ring, so the ring is held between the
-        // fork's ring below and the hub above. Above the hub, a 45 degree cone widens out to the bottom
-        // flange and a 45 degree chamfer under the top flange, so nothing needs supports (and the slicer
-        // never puts any inside the bearing).
-        const hubZ = lowerZ + B6003_W + 0.1 * mm;                 // one thin layer of air over the bearing
+        // pulley's hub prints over the bearing's inner ring, so the ring is held between the fork's
+        // ring below and the hub above. Above the hub, a slope at OVERHANG widens out to the bottom flange,
+        // and the top of the teeth slopes out the same way, so nothing above the bearing needs supports.
+        // (The slicer can't see the bearing: block supports under the hub.)
+        // The hub starts 0.3 mm over the bearing, so a bearing sitting a little high (layer rounding, a
+        // proud ring) can't meet the nozzle. Its first layer is a short (1.7 mm) overhang out from the
+        // tube; if it droops, it droops onto the bearing's inner ring, which is where it's meant to bear.
+        const hubZ = lowerZ + B6003_W + 0.3 * mm;
         const pulleyHubR = B6003_INNER_RING_OD / 2 - 0.3 * mm;
-        const coneStart = max(hubZ, pulleyBottom - (moduleFl - pulleyHubR));
-        const ledge = moduleOd / 2 + 0.5 * mm;                    // short flat over the grooves, then the chamfer
+        const coneStart = max(hubZ, pulleyBottom - (moduleFl - pulleyHubR) * tan(OVERHANG));
         const modulePulley = housingRevolve(context, id + "modulePulley", steerPlane, [
                 vector(TUBE_D / 2 - 0.5 * mm, hubZ), vector(pulleyHubR, hubZ),
                 vector(pulleyHubR, coneStart), vector(moduleFl, pulleyBottom),
                 vector(moduleFl, teethZ0), vector(moduleOd / 2, teethZ0),
-                vector(moduleOd / 2, teethZ1), vector(ledge, teethZ1), vector(moduleFl, teethZ1 + (moduleFl - ledge)),
+                vector(moduleOd / 2, teethZ1), vector(moduleSlopeR0, teethZ1),
+                vector(moduleFl, teethZ1 + (moduleFl - moduleSlopeR0) * tan(OVERHANG)),
                 vector(moduleFl, modulePulleyTop), vector(TUBE_D / 2 - 0.5 * mm, modulePulleyTop)
         ], zAxis, "Module pulley");
         var moduleCuts = gt2Grooves(context, id + "moduleTeeth", vector(0 * mm, 0 * mm), definition.modulePulleyTeeth,
@@ -1703,18 +1712,20 @@ function beltPointClearance(x is ValueWithUnits, y is ValueWithUnits, r1 is Valu
 
 /**
  * The pointed top of a teardrop for a hole of radius r along Y (centre at x = 0, z = zc), from y0 to y1:
- * 45 degree sides meeting above the hole, so it prints without supports. Subtract it with the hole.
+ * sides at OVERHANG from horizontal meeting above the hole, so it prints without supports. Subtract it with the hole.
  */
 function teardropTop(context is Context, id is Id, zc is ValueWithUnits, r is ValueWithUnits, y0 is ValueWithUnits, y1 is ValueWithUnits) returns Query
 {
     const ya = min(y0, y1);
     const yb = max(y0, y1);
-    const c = r / sqrt(2);
+    // Sides at OVERHANG from horizontal, tangent to the hole, meeting above it.
+    const tx = r * sin(OVERHANG);
+    const tz = r * cos(OVERHANG);
     const sketchId = id + "sketch";
     // Sketch plane: x along X, y along Z.
     const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : plane(vector(0 * meter, ya, 0 * meter), vector(0, -1, 0), vector(1, 0, 0)) });
-    skPolyline(sketch, "drop", { "points" : [vector(-c, zc + c), vector(0 * meter, zc + r * sqrt(2)), vector(c, zc + c),
-            vector(0 * meter, zc), vector(-c, zc + c)] });
+    skPolyline(sketch, "drop", { "points" : [vector(-tx, zc + tz), vector(0 * meter, zc + r / cos(OVERHANG)), vector(tx, zc + tz),
+            vector(0 * meter, zc), vector(-tx, zc + tz)] });
     skSolve(sketch);
     opExtrude(context, id + "extrude", { "entities" : qSketchRegion(sketchId), "direction" : vector(0, 1, 0),
             "endBound" : BoundingType.BLIND, "endDepth" : yb - ya });

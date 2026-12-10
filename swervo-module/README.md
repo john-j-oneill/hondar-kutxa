@@ -128,7 +128,7 @@ Printed parts (PETG unless noted):
 
 | Part | Print notes |
 |---|---|
-| Fork (with the 36T module pulley) | upright, as it sits on the robot. Pause at the height on the info line, drop the lower 6003 over the tube onto the raised ring, and resume: the pulley prints onto the bearing's inner ring. The bearing seats have teardrop tops and the pulley 45° slopes, so it needs no supports |
+| Fork (with the 36T module pulley) | upright, as it sits on the robot. Pause at the height on the info line, check the 6003 sits flat on the raised ring just below the printed tube's top, and resume: the pulley's hub prints 0.3 mm over the bearing's inner ring. Block supports under the hub (the slicer can't see the bearing). The pulley's slopes and the axle seats' teardrop tops are at 30° (`OVERHANG`). Supports under the fork's top plate, between the arms, are fine (PLA interface) |
 | Wheel assembly (wheels, axle, 24T bevel gear) | on its side, axle vertical, so the gear teeth stand upright |
 | 2 × tread | TPU, printed onto the wheel with a multi-material printer |
 | Bevel pinion + spacer + 608 sleeve (one part) | standing on the sleeve end, pinion teeth at the top; needs supports (PLA interface works well) |
