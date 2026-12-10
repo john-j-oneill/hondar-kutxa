@@ -588,32 +588,10 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         // pitch cones touch (towards -Y) and the gear a gap there, so they mesh as generated.
         const apex = vector(0 * mm, 0 * mm, axleZ);
         // Behind the heel, the gear's teeth carry straight on out to the wheel's side, so there's no
-        // overhanging pocket behind them to print. But as the wheel turns, every tooth passes the
-        // pinion, so that extension is trimmed to a shape turned about the axle that the pinion never
-        // reaches: near the heel it stays inside the pinion's lowest reach, then widens out along a
-        // slope (about 30 degrees, printable) to full size once it's clear of the pinion's tips.
+        // overhanging pocket behind them to print.
         const gearTeethBody = bevelGear(context, id + "gear", apex, vector(0, -1, 0), vector(0, 0, 1), definition.gearTeeth, gg,
                 m, -xs, toeFraction, 180 * degree / definition.gearTeeth, definition.bevelBacklash, dishNeg - rp + 0.2 * mm);
-        const gearBackRaw = qCreatedBy(id + "gear" + "back", EntityType.BODY);
-        // The pinion's tips run from rToe at its toe (pinionToeZ) to pinionOuter at its heel; at a
-        // distance yy from the steering axis, the nearest the pinion comes to the axle is where its
-        // tips reach out that far. Keep backClear from it.
-        const backClear = 0.8 * mm;
-        const rToe = pinionOuter * toeFraction;
-        const yNear = rp;                                   // the gear's heel plane
-        const yClear = pinionOuter + backClear;             // beyond this the pinion can't reach
-        const reachAtHeel = max(0, min(1, (yNear - backClear - rToe) / (pinionOuter - rToe)));
-        const toeZ = axleZ + rg * toeFraction;              // the pinion's toe
-        const fNear = toeZ + reachAtHeel * (pinionHeelZ - toeZ) - axleZ - backClear;
-        const fFar = pinionHeelZ - axleZ - backClear;
-        const backFar = dishNeg + 0.5 * mm;
-        revolvePolygon(context, id + "gearBackAllowed", axlePlane, [
-                vector(-yNear, 0 * mm), vector(-yNear, fNear), vector(-yClear, fFar), vector(-yClear, R),
-                vector(-backFar, R), vector(-backFar, 0 * mm)
-        ], axleAxis, "gear back region");
-        opBoolean(context, id + "gearBackTrim", { "tools" : qUnion([gearBackRaw, qCreatedBy(id + "gearBackAllowed" + "revolve", EntityType.BODY)]),
-                "operationType" : BooleanOperationType.INTERSECTION });
-        const gearBack = qUnion([gearBackRaw, qCreatedBy(id + "gearBackAllowed" + "revolve", EntityType.BODY)]);
+        const gearBack = qCreatedBy(id + "gear" + "back", EntityType.BODY);
         // The gear is printed as part of the -Y wheel half (it overlaps that half's axle tube).
         // (No separate back disc: its edge would sit exactly on the extended teeth's roots and touch
         // them only along lines, which Onshape can't union.)
