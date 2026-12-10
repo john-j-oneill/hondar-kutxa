@@ -147,7 +147,8 @@ const HOUSING_FIXED = {
     "topPlateThickness" : 12 * millimeter, // Top plate thickness
     "lip" : 2 * millimeter,             // Bearing lip thickness
     "postRadius" : 38 * millimeter,     // Lower plate posts: distance from the axis
-    "postAngles" : [35 * degree, 145 * degree, 225 * degree, 315 * degree], // ... and their directions (clear of the belt and motor)
+    "postAngles" : [35 * degree, 138 * degree, 225 * degree, 315 * degree], // ... and their directions (clear of the belt, motor and servo bracket;
+                                        // the two outer sides, away from the motor and servo, only get the diagonal post)
     // ---- Drive (motor beside the module)
     "driveModule" : 1.25 * millimeter,  // Drive gear module
     "shaftGearTeeth" : 42,              // Gear teeth on the hex shaft
@@ -171,6 +172,8 @@ const HOUSING_FIXED = {
     "maxServoPulleyTeeth" : 72,         // Servo bracket and posts leave room for servo pulleys up to (teeth)
     "beltWidth" : 6 * millimeter,       // Belt width
     "servoAngle" : 90 * degree,         // Servo direction from the axis (motor is at motorAngle; 90 apart keeps the wheel near a corner)
+    "servoTowardMotor" : true,          // Servo body runs from its shaft toward the motor's side (false: away from it, onto an outer side)
+    "bridgeLegAngle" : 45 * degree,     // Hex bridge: direction of one foot (the other is opposite); on the diagonal, the outer foot stays off the outer sides
     "servoDistance" : 46 * millimeter,  // Servo shaft distance from the axis (sets the belt length)
     "servoSlide" : 3 * millimeter,      // Servo bracket slide each way (belt tension)
     "servoLength" : 40.7 * millimeter,  // Servo body length
@@ -1193,13 +1196,15 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         // ratios the bracket allows, slid in and out), the servo pulley and the motor.
         const sa0 = definition.servoAngle;
         const servoIn = definition.servoDistance - travel;
+        // Servo body along the bracket's local Y: from servoBodyStart to servoBodyStart + servoLength.
+        const servoBodyStart = definition.servoTowardMotor ? definition.servoShaftOffset - definition.servoLength : -definition.servoShaftOffset;
         var servoBodyPts = [];
         for (var i = 0; i <= 10; i += 1)
         {
             for (var e in [[0, i / 10], [1, i / 10], [i / 10, 0], [i / 10, 1]])
             {
                 const lx = servoIn - definition.servoWidth / 2 + e[0] * definition.servoWidth;
-                const ly = -definition.servoShaftOffset + e[1] * definition.servoLength;
+                const ly = servoBodyStart + e[1] * definition.servoLength;
                 servoBodyPts = append(servoBodyPts, vector(lx * cos(sa0) - ly * sin(sa0), lx * sin(sa0) + ly * cos(sa0)));
             }
         }
@@ -1309,8 +1314,10 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         // plate, so the servo, its pulley and the AS5600 all slide together to tension the belt.
         const d = definition.servoDistance;
         const sw = definition.servoWidth;
-        const yEndA = -definition.servoShaftOffset;                   // body from yEndA to yEndB
-        const yEndB = definition.servoLength - definition.servoShaftOffset;
+        // Local +Y is a quarter turn on from the servo's direction, which is away from the motor when
+        // servoAngle = motorAngle + 90: servoTowardMotor runs the body along local -Y instead.
+        const yEndA = servoBodyStart;                                 // body from yEndA to yEndB
+        const yEndB = servoBodyStart + definition.servoLength;
         const yMid = (yEndA + yEndB) / 2;
         // The round horn goes on the spline first; the pulley sits over it (horn in a pocket underneath).
         const splineTop = pulleyBottom - definition.hornThickness - 0.8 * mm;
@@ -1460,14 +1467,14 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         var ys = [-discR, discR];
         for (var p in posts)
         {
-            xs = concatenateArrays([xs, [p[0] - postR - 4 * mm, p[0] + postR + 4 * mm]]);
-            ys = concatenateArrays([ys, [p[1] - postR - 4 * mm, p[1] + postR + 4 * mm]]);
+            xs = concatenateArrays([xs, [p[0] - postR - 2 * mm, p[0] + postR + 2 * mm]]);
+            ys = concatenateArrays([ys, [p[1] - postR - 2 * mm, p[1] + postR + 2 * mm]]);
         }
         for (var s in [-1, 1])
         {
             const far = s * (legY + 9 * mm);
-            xs = append(xs, -far * sin(definition.motorAngle));
-            ys = append(ys, far * cos(definition.motorAngle));
+            xs = append(xs, far * cos(definition.bridgeLegAngle));
+            ys = append(ys, far * sin(definition.bridgeLegAngle));
         }
         const motorR = max(definition.motorDiameter / 2, definition.motorBoltCircle / 2 + 4 * mm) + 2 * mm;
         xs = concatenateArrays([xs, [motorXY[0] - motorR, motorXY[0] + motorR]]);
@@ -1538,11 +1545,11 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             });
             topCuts = append(topCuts, qCreatedBy(id + ("motorBolt" ~ toString(i)), EntityType.BODY));
         }
-        // Hex bridge legs land on the top plate, at right angles to the motor: insert holes for them.
+        // Hex bridge legs land on the top plate, along bridgeLegAngle: insert holes for them.
         for (var s in [-1, 1])
         {
-            const lx = -s * (legY + 3 * mm) * sin(definition.motorAngle);
-            const ly = s * (legY + 3 * mm) * cos(definition.motorAngle);
+            const lx = s * (legY + 3 * mm) * cos(definition.bridgeLegAngle);
+            const ly = s * (legY + 3 * mm) * sin(definition.bridgeLegAngle);
             fCylinder(context, id + ("bridgeInsert" ~ (s > 0 ? "P" : "N")), {
                     "bottomCenter" : vector(lx, ly, topPlateTop - 6 * mm),
                     "topCenter" : vector(lx, ly, topPlateTop + 1 * mm),
@@ -1600,7 +1607,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         }
         opBoolean(context, id + "bridgeCuts", { "tools" : qUnion(bridgeCuts), "targets" : bridge, "operationType" : BooleanOperationType.SUBTRACTION });
         opTransform(context, id + "bridgeTurn", { "bodies" : bridge,
-                "transform" : rotationAround(line(vector(0, 0, 0) * meter, vector(0, 0, 1)), definition.motorAngle) });
+                "transform" : rotationAround(line(vector(0, 0, 0) * meter, vector(0, 0, 1)), definition.bridgeLegAngle - 90 * degree) });
         setProperty(context, { "entities" : bridge, "propertyType" : PropertyType.NAME, "value" : "Hex bridge (608 for the drive shaft)" });
 
         // ---- Pulleys and drive gears --------------------------------------------------------------
@@ -1878,7 +1885,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const outX = vector(cos(definition.motorAngle + definition.outputBoltAngle), sin(definition.motorAngle + definition.outputBoltAngle), 0);
         addMate(context, id + "mateOutput", vector(motorXY[0], motorXY[1], outputFace), outX, down, motorGearParts,
                 "Gearbox output face (X toward the first tapped hole)");
-        const servoAlong = vector(-sin(sa), cos(sa), 0);       // along the servo body, toward its far end
+        const servoAlong = vector(-sin(sa), cos(sa), 0) * (definition.servoTowardMotor ? -1 : 1);   // along the servo body, toward its far end
         addMate(context, id + "mateServo", vector(servoXY[0], servoXY[1], splineTop), servoAlong, up, bracket,
                 "Servo output spline top (Z up the spline, X along the body)");
         addMate(context, id + "mateHorn", vector(servoXY[0], servoXY[1], splineTop), servoAlong, up, servoPulley,
@@ -1898,8 +1905,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         }
         for (var s in [-1, 1])
         {
-            const lx = -s * (legY + 3 * mm) * sin(definition.motorAngle);
-            const ly = s * (legY + 3 * mm) * cos(definition.motorAngle);
+            const lx = s * (legY + 3 * mm) * cos(definition.bridgeLegAngle);
+            const ly = s * (legY + 3 * mm) * sin(definition.bridgeLegAngle);
             addMate(context, id + ("mateBridgeInsert" ~ (s > 0 ? "P" : "N")), vector(lx, ly, topPlateTop), ex, down, top, "M3 insert (bridge foot)");
         }
         n = 0;
@@ -1975,7 +1982,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 // Bracket: on its back wall, so the mount plate and sensor pad stand straight up from it.
                 { "part" : bracket, "rotation" : rotationAround(yLine, 90 * degree) * rotationAround(zLine, -sa),
                   "name" : "servo bracket: on its back wall" },
-                { "part" : bridge, "rotation" : rotationAround(xLine, 180 * degree), "name" : "hex bridge: upside down, beam on the bed" },
+                { "part" : bridge, "rotation" : rotationAround(xLine, 180 * degree) * rotationAround(zLine, 90 * degree - definition.bridgeLegAngle), "name" : "hex bridge: upside down, beam on the bed" },
                 { "part" : servoPulley, "rotation" : identityTransform(), "name" : "servo pulley: top up (pause for the magnet)" },
                 { "part" : collar, "rotation" : identityTransform(), "name" : "shaft collar" },
                 { "part" : shaftGear, "rotation" : identityTransform(), "name" : "drive gear on the hex: ring up" },

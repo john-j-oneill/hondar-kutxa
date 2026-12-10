@@ -36,11 +36,17 @@ settings (58 mm wheel):
 
 The drive motor (REV HD Hex with one 5:1 UltraPlanetary stage) hangs upside
 down from the top plate beside the module, its gearbox up in a pocket. The
-servo hangs output-up in a bracket at 90° to the motor, so the module can sit
-in a corner of the robot; the bracket slides ±3 mm in slots in the top plate
-to tension the steering belt. The lower plate is a disc round the 6003 with a
-spoke out to each of four posts, at 35°, 145°, 225° and 315° on a 38 mm
-radius, clear of the belt (both servo pulley sizes), the motor and the servo. Overall drive ratio is 5.23 × 1 × 2 ≈ 10.46:1.
+servo hangs output-up in a bracket at 90° to the motor, its body running
+back toward the motor's side, so the module can sit in a corner of the robot
+with the motor and servo on the two inward sides; the bracket slides ±3 mm in
+slots in the top plate to tension the steering belt. The lower plate is a disc
+round the 6003 with a spoke out to each of four posts, at 35°, 138°, 225° and
+315° on a 38 mm radius, clear of the belt (both servo pulley sizes), the motor
+and the servo bracket. The hex bridge's feet are on the 45° diagonal. On the
+two outer sides (away from the motor and the servo) the top plate stops about
+34–35 mm from the steering axis, against about 29 mm for the wheels' sweep, so
+the wheel sits close to the robot's corner. Overall drive ratio is
+5.23 × 1 × 2 ≈ 10.46:1.
 
 ## Using the feature in Onshape
 
