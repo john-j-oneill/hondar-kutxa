@@ -164,7 +164,7 @@ Printed parts (PETG unless noted):
 | Servo bracket | |
 | Hex bridge | |
 | Hex sleeve for the bridge 608 | |
-| Servo pulley (36T GT2) | top face up; pause at the height on the info line and drop the magnet in |
+| Servo pulley (36T or 72T GT2) | top face up; pause at the height on the info line and drop the magnet in. The top of the teeth slopes out at 30° instead of a flat flange, so it needs no supports |
 | Shaft collar | |
 | Drive gear on the hex (42T) | |
 | Drive gear on the motor (42T) | |

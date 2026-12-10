@@ -1322,11 +1322,15 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const magnetSkin = 0.6 * mm;              // plastic over the magnet (the sensor reads through it)
         const magnetPocketTop = pulleyTop - magnetSkin;
         const magnetPocketBottom = magnetPocketTop - magnetDepth;
+        // Printed top up, so like the module pulley there's no flat flange over the teeth: a slope at
+        // OVERHANG from just inside the groove bottoms, as wide as fits in the flange's height.
+        const servoSlopeR0 = servoOd / 2 - 0.75 * mm - 0.2 * mm;
+        const servoTopFlR = min(servoFl, servoSlopeR0 + flange / tan(OVERHANG));
         const servoPulley = housingRevolve(context, id + "servoPulley", servoPulleyPlane, [
                 vector(hornPocketR, splineTop), vector(servoBaseR, splineTop),
                 vector(servoBaseR, teethZ0), vector(servoOd / 2, teethZ0),
-                vector(servoOd / 2, teethZ1), vector(servoFl, teethZ1),
-                vector(servoFl, pulleyTop), vector(0 * mm, pulleyTop),
+                vector(servoOd / 2, teethZ1), vector(servoSlopeR0, teethZ1),
+                vector(servoTopFlR, pulleyTop), vector(0 * mm, pulleyTop),
                 vector(0 * mm, hornTop + headH), vector(headR, hornTop + headH),
                 vector(headR, hornTop), vector(hornPocketR, hornTop)
         ], servoAxis, "Servo pulley (" ~ toString(definition.servoPulleyTeeth) ~ "T GT2, on the round horn; magnet printed in)");
