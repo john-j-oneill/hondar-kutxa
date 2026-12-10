@@ -725,8 +725,8 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         // The fork top (with the pulley the housing adds) is joined later, so the housing lists it.
         const xAxisLine = line(origin, vector(1, 0, 0));
         const printList = [
-                { "part" : arms[-1], "rotation" : rotationAround(xAxisLine, 90 * degree), "name" : "arm -Y: outer face down" },
-                { "part" : arms[1], "rotation" : rotationAround(xAxisLine, -90 * degree), "name" : "arm +Y: outer face down" },
+                { "part" : arms[-1], "rotation" : rotationAround(xAxisLine, -90 * degree), "name" : "arm -Y: inner face down, bearing seat opening up" },
+                { "part" : arms[1], "rotation" : rotationAround(xAxisLine, 90 * degree), "name" : "arm +Y: inner face down, bearing seat opening up" },
                 { "part" : qUnion([halves[-1], treads[-1]]), "rotation" : rotationAround(xAxisLine, 90 * degree),
                   "name" : "wheel half -Y: journal down, gear teeth up (supports under the side)" },
                 { "part" : qUnion([halves[1], treads[1]]), "rotation" : rotationAround(xAxisLine, -90 * degree),
@@ -1585,7 +1585,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 { "part" : qUnion([forkOut.fork, modulePulley]), "rotation" : identityTransform(),
                   "name" : "fork top with the module pulley: upright (pause for the 6003)" },
                 { "part" : lowerPlate, "rotation" : identityTransform(), "name" : "lower plate: as it sits" },
-                { "part" : top, "rotation" : identityTransform(), "name" : "top plate: as it sits" },
+                { "part" : top, "rotation" : rotationAround(xLine, 180 * degree), "name" : "top plate: upside down, pockets opening up" },
                 // Bracket: on its back wall, so the mount plate and sensor pad stand straight up from it.
                 { "part" : bracket, "rotation" : rotationAround(yLine, 90 * degree) * rotationAround(zLine, -sa),
                   "name" : "servo bracket: on its back wall" },
