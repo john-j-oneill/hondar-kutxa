@@ -154,7 +154,8 @@ const HOUSING_FIXED = {
     "outputBoltAngle" : 0 * degree,     // Output: angle of the first hole
     "outputRise" : 6 * millimeter,      // Output face height above the mounting face (measure; minus if sunk)
     "motorWeb" : 3 * millimeter,        // Top plate left over the gearbox, which sits up in a pocket from below
-    "gearboxSquare" : 41 * millimeter,  // Gearbox body across its flats, for that pocket (measure)
+    "gearboxAcrossFlats" : 38 * millimeter, // The gearbox is a hexagon: across its flats, for that pocket
+    "gearboxHexAngle" : 0 * degree,     // Turn of the pocket's hexagon about the motor (a corner points along motorAngle at 0)
     "gearboxLength" : 18 * millimeter,  // Gearbox mounting face to the front of the motor can (measure)
     "plugAboveHeader" : 7 * millimeter, // How far the power plug stands above its header on the encoder board (measure)
     "capWireAngle" : 90 * degree,       // Direction of the power plug's exit in the encoder cap, from motorAngle (the encoder plug exits opposite)
@@ -1039,8 +1040,14 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const pocketSketchId = id + "gearboxPocketSketch";
         const pocketSketch = newSketchOnPlane(context, pocketSketchId, { "sketchPlane" :
                 plane(vector(motorXY[0], motorXY[1], topZ - 1 * mm), vector(0, 0, 1), vector(cos(definition.motorAngle), sin(definition.motorAngle), 0)) });
-        skRectangle(pocketSketch, "pocket", { "firstCorner" : vector(-definition.gearboxSquare / 2 - 0.3 * mm, -definition.gearboxSquare / 2 - 0.3 * mm),
-                "secondCorner" : vector(definition.gearboxSquare / 2 + 0.3 * mm, definition.gearboxSquare / 2 + 0.3 * mm) });
+        const pocketCornerR = (definition.gearboxAcrossFlats / 2 + 0.3 * mm) / cos(30 * degree);
+        var pocketPts = [];
+        for (var i = 0; i <= 6; i += 1)
+        {
+            const pa = definition.gearboxHexAngle + (i % 6) * 60 * degree;
+            pocketPts = append(pocketPts, vector(pocketCornerR * cos(pa), pocketCornerR * sin(pa)));
+        }
+        skPolyline(pocketSketch, "pocket", { "points" : pocketPts });
         skSolve(pocketSketch);
         opExtrude(context, id + "gearboxPocket", { "entities" : qSketchRegion(pocketSketchId), "direction" : vector(0, 0, 1),
                 "endBound" : BoundingType.BLIND, "endDepth" : mountZ - (topZ - 1 * mm) });
