@@ -152,8 +152,8 @@ const HOUSING_FIXED = {
     "motorBoss" : 22 * millimeter,      // Gearbox turning output disc diameter (measure)
     "motorBoltCircle" : 32 * millimeter, // Gearbox bolt circle (6 x M3)
     "outputBolts" : 6,                  // Output: holes on a hex pattern (5 are tapped M3; the 6th place has a set screw, drilled anyway)
-    "outputBoltCircle" : 16 * millimeter, // Output: their bolt circle (measure)
-    "outputBoltAngle" : 0 * degree,     // Output: angle of the first hole
+    "outputBoltCircle" : 16 * millimeter, // Output: their bolt circle (measured)
+    "outputBoltAngle" : 30 * degree,    // Output: angle of the first hole (the output turns, so this only lines the gear up with REV's model)
     "outputRise" : 6 * millimeter,      // Output face height above the mounting face (measure; minus if sunk)
     "motorWeb" : 3 * millimeter,        // Top plate left over the gearbox, which sits up in a pocket from below
     "gearboxAcrossFlats" : 38 * millimeter, // The gearbox is a hexagon (its mounting bolts are on the flats): across its flats, for that pocket
