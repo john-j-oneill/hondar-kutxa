@@ -529,11 +529,14 @@ function holeBar(context is Context, id is Id, nominal is ValueWithUnits, depth 
     return couponItem(bar);
 }
 
-/** Overhang coupon: a post flaring out at `angle` from horizontal to a 24 mm cap, like the pulley undersides. */
+/**
+ * Overhang coupon: a post flaring out at `angle` from horizontal to a 24 mm cap, like the pulley
+ * undersides. The post is 14 mm across so it stays stuck to the bed under the cap.
+ */
 function overhangCoupon(context is Context, id is Id, angle is ValueWithUnits) returns map
 {
     const mm = millimeter;
-    const r0 = 4 * mm;
+    const r0 = 7 * mm;
     const r1 = 12 * mm;
     const z0 = 2 * mm;
     const z1 = z0 + (r1 - r0) * tan(angle);
