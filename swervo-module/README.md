@@ -138,8 +138,10 @@ in against the blocks. Then one M3 per tail, through the basket's end wall
 into a heat-set insert in the tail, keeps it snug and stops it twisting.
 Both ends of a basket are the same, so it goes in either way round.
 
-The feature dialog has the dovetail clearance (each side, default 0.2 mm:
-print one basket end and check it slides on with a push) and a placeholder
+The feature dialog has the dovetail clearance (each side, default 0.2 mm,
+which the test coupons settled: 0.1 fits but barely); the bottom 5 mm of
+each slot is 1 mm wider a side as a lead-in, so a basket finds all four
+tails as it's lowered, and a placeholder
 box, on edge, to check what fits: a Control or Expansion Hub (143 × 103 ×
 32, from memory of REV's figures: check yours) or the slim battery (113.5 ×
 90.5 × 23). The

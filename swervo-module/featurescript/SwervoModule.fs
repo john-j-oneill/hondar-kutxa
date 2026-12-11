@@ -762,6 +762,10 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
             {
                 cuts = append(cuts, dovetailSolid(context, id + ("slot" ~ toString(e) ~ toString(k)), vector(face, uSpots[k], bottom - 1 * mm), n,
                         c, 2 * mm, tailTop + c));
+                // Lead-in: the bottom 5 mm of the slot 1 mm wider a side, so the tails find their slots as a
+                // basket is lowered onto two modules at once.
+                cuts = append(cuts, dovetailSolid(context, id + ("leadIn" ~ toString(e) ~ toString(k)), vector(face, uSpots[k], bottom - 1 * mm), n,
+                        c + 1 * mm, 2 * mm, bottom + 5 * mm));
             }
             // A screw through each slot's backing into the insert in its tail.
             var boltSpots = [];
