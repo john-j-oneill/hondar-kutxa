@@ -214,22 +214,47 @@ basket's ends (`FACE.recess`), leaving room in front of it for the eyebrows
 - **Servos**: printed cradles behind the eyes; each SG90 goes in from inside,
   its body through the cradle (body up, out of the webcam's way), its tabs
   screwed to the cradle's back.
-- **Webcam**: low in the middle, behind the eyes' lower halves. It slides
-  down in from the top just behind the servo cradles (fit it after the
-  servos), between side walls with lips front and back, onto two posts up
-  from the basket floor, and looks out through a 22 mm window below and
-  between the eyes, sized for the lens's glass (6 mm, `FACE.camLens`) and a
-  50° field of view across (`FACE.camFov`), the lens being 16 mm back. It reaches about
-  43 mm in from the face, so a sled on the face basket's inner wall has
-  about 29 mm there.
+- **Webcam**: low in the middle, 1 mm behind the eyes' lower halves, looking
+  out through an 11 mm window below and between them (sized for the lens's
+  6 mm glass, `FACE.camLens`, and a 50° view across, `FACE.camFov`). It goes
+  in from behind: lower it into the basket behind the eyebrow servo, slide
+  it forward onto two posts up from the floor, between side walls, against
+  lips on the wall below the eyes. A strap across its back (printed) takes
+  an M3 × 8 into an insert at each side wall's back.
+- **Eyebrows**: a brow over each eye, 9 mm tall and 3 mm thick (print face
+  down in a dark colour), 1.5 mm inside the robot's side. Each turns on an
+  M3 × 12 countersunk screw through the wall at its outer end (washer and
+  nylock behind: snug but free). Its inner end has an M3 × 18 countersunk
+  screw through a slot in the wall and a short slot in a **lift bar** behind
+  the wall (washer and nylock behind the bar). The bar slides up and down on
+  a key up the wall's back, so it can't tilt and both brows move together:
+  inner ends down for angry, up for surprised (they may go a little above the
+  rim). A pin on the bar's back rides in a slotted **crank** on a third SG90's
+  spline; its plate sits between the eye cradles, tied to them underneath
+  (the cradles are cut down in the middle, out of the crank's way). Turning
+  the servo about 27° each way moves the inner ends 6 mm up or down; past
+  about 40° the pin leaves the crank's slot (it's open at the end), so keep
+  the servo to ±27°.
+
+  Fitting it: mount the brow servo (from inside, like the eye servos) and
+  press the crank onto its spline, pointing up and to the right (about 45°). Lower the
+  bar in behind the wall onto its key; its pin drops into the crank's open
+  slot (turn the crank by hand as the bar goes down). Then put the brows on
+  from the front and do up the four nylocks (an open-ended 5.5 mm spanner
+  reaches the inner two from above). The bar keeps the crank on its spline.
 - The face's outer wall has no rails or accessory holes; the inner wall's
-  rails still take a sled (the Servo Hub, say).
+  rails still take a sled (the Servo Hub, say); the eyebrow servo reaches
+  about 39 mm in from the face, and the webcam goes in behind that.
+
+Hardware for the face: 3 × SG90 (M2 self-tappers for their tabs, and the
+eyes' spline screws), 2 × M3 × 12 and 2 × M3 × 18 countersunk screws, 4 ×
+M3 washers, 4 × M3 nylocks (eyebrows), 2 × M3 × 8 socket head screws and 2 ×
+inserts (webcam strap). Printed: 2 eyes (3 colours each), 2 eyebrows, the
+lift bar, the crank, the webcam strap.
 
 Guessed and marked (measure) in `FACE`: the SG90's tab hole spacing, spline
 height above its tabs and spline position, and the webcam (a C270 without its
-clip assumed, lens in the middle). Next: eyebrows, pivoting at their outer
-ends with their inner ends raised and lowered together by one servo (angry,
-neutral, surprised), moving in a channel in the face so they stay flush.
+clip assumed, lens in the middle).
 
 ### Test coupons
 

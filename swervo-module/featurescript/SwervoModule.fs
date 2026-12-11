@@ -399,7 +399,18 @@ const FACE = {
     "camD" : 24 * millimeter,
     "camZ" : 38 * millimeter,           // its lens centre's height off the floor (lens assumed in the middle: measure)
     "camLens" : 6 * millimeter,         // the lens's glass (not its bezel) diameter (measure)
-    "camFov" : 50 * degree              // the window is sized for this field of view, across (C270: 60 diagonal, about 50 across)
+    "camFov" : 50 * degree,             // the window is sized for this field of view, across (C270: 60 diagonal, about 50 across)
+    // Eyebrows: each pivots at its outer end on an M3 through the wall; their inner ends ride on M3s through
+    // slots in the wall into a bar behind it, which a third SG90 lifts and lowers (angry / neutral / surprised).
+    "browDrop" : 10.5 * millimeter,     // the brows' inner screws, at rest, below the rim (the brows lie level)
+    "browPivotOut" : 31 * millimeter,   // pivot outboard of the eye's centre
+    "browInner" : 11.5 * millimeter,    // inner screw from the face's middle
+    "browHeight" : 9 * millimeter,
+    "browThick" : 3 * millimeter,       // + a 0.5 mm standoff ring round each screw: 1.5 mm inside the robot's side
+    "browTravel" : 6 * millimeter,      // inner ends up or down from rest (the servo turns about 27 degrees each way)
+    "browCrank" : 12 * millimeter,      // the bar's pin from the brow servo's spline, across
+    "browScrewAbovePin" : 10 * millimeter, // the bar's brow screws above its pin (clear of the crank)
+    "browBarThick" : 4.5 * millimeter
 };
 
 annotation { "Feature Type Name" : "Swervo module",
@@ -1005,16 +1016,42 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             faceParts = append(faceParts, qCreatedBy(id + "faceWall", EntityType.BODY));
             if (eyeXs[0] - holeR - 2 * mm - cradleT < fx0 || eyeZ + holeR > top - 3 * mm)
                 throw regenError("The eyes don't fit on the face: make FACE.disc smaller.", []);
+            // Eyebrow layout, in from the face (n): wall 0-3, the lift bar, the crank, the brow servo's plate.
+            const browZ = top - FACE.browDrop;                        // the brows' inner screws at rest
+            const zs = browZ - FACE.browScrewAbovePin;                // the brow servo's spline
+            const innerXs = [xMid - FACE.browInner, xMid + FACE.browInner];
+            const pivotXs = [eyeXs[0] - FACE.browPivotOut, eyeXs[1] + FACE.browPivotOut];
+            const barN0 = wall + 0.3 * mm;
+            const barN1 = barN0 + FACE.browBarThick;
+            const crankN0 = barN1 + 0.3 * mm;
+            const crankN1 = crankN0 + 5 * mm;
+            const bTabN = crankN1 - FACE.splineEngage + FACE.sg90SplineToTab;   // the brow servo's tabs' top face
+            const bBodyZ = zs + FACE.sg90SplineFromEnd - FACE.sg90Length / 2;  // its body hangs down from the spline
+            const capTop = zs - 14.5 * mm;      // the eye cradles' middles stop here, below the crank's sweep...
+            const capHalf = 20 * mm;            // ... this far either side of the middle
+            const halfZ = FACE.sg90TabSpan / 2 + 3 * mm;
+            if (capTop < eyeZ + bodyZOff - halfZ + 5 * mm)
+                throw regenError("The eyebrow crank runs into the eye servos' cradles: make FACE.browDrop smaller or the eyes smaller.", []);
             for (var ei = 0; ei < 2; ei += 1)
             {
                 const ex = eyeXs[ei];
                 const bz = eyeZ + bodyZOff;
-                const halfZ = FACE.sg90TabSpan / 2 + 3 * mm;
                 const ribU = holeR + 2 * mm;                 // ribs land on the wall outside the eye's hole
-                faceParts = append(faceParts, faceBox(context, id + ("cradle" ~ toString(ei)), faceY, ex - ribU - cradleT, ex + ribU + cradleT, tabN - cradleT, tabN, bz - halfZ, bz + halfZ));
+                // The plate in two parts: the outer one full height, the inner one (toward the middle) cut down
+                // to capTop, out of the eyebrow crank's way.
+                const capU = ei == 0 ? xMid - capHalf : xMid + capHalf;
+                const u0 = ex - ribU - cradleT;
+                const u1 = ex + ribU + cradleT;
+                faceParts = append(faceParts, faceBox(context, id + ("cradle" ~ toString(ei)), faceY, ei == 0 ? u0 : capU, ei == 0 ? capU : u1,
+                        tabN - cradleT, tabN, bz - halfZ, bz + halfZ));
+                faceParts = append(faceParts, faceBox(context, id + ("cradleIn" ~ toString(ei)), faceY, ei == 0 ? capU - 0.01 * mm : u0, ei == 0 ? u1 : capU + 0.01 * mm,
+                        tabN - cradleT, tabN, bz - halfZ, capTop));
                 for (var sgn in [-1, 1])
+                {
+                    const inner = (sgn > 0) == (ei == 0);
                     faceParts = append(faceParts, faceBox(context, id + ("rib" ~ toString(ei) ~ (sgn > 0 ? "P" : "N")), faceY, ex + sgn * ribU - (sgn > 0 ? 0 * mm : cradleT),
-                            ex + sgn * ribU + (sgn > 0 ? cradleT : 0 * mm), wall - 0.5 * mm, tabN, bz - halfZ, bz + halfZ));
+                            ex + sgn * ribU + (sgn > 0 ? cradleT : 0 * mm), wall - 0.5 * mm, tabN, bz - halfZ, inner ? capTop : bz + halfZ));
+                }
                 // the servo's body passes through the plate; its tabs screw to the plate's back (M2 self-tappers)
                 faceCuts = append(faceCuts, faceBox(context, id + ("servoCut" ~ toString(ei)), faceY, ex - FACE.sg90Width / 2 - 0.3 * mm, ex + FACE.sg90Width / 2 + 0.3 * mm,
                         tabN - cradleT - 1 * mm, tabN + 1 * mm, bz - FACE.sg90Length / 2 - 0.3 * mm, bz + FACE.sg90Length / 2 + 0.3 * mm));
@@ -1028,33 +1065,42 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 fCylinder(context, id + ("eyeHole" ~ toString(ei)), { "bottomCenter" : vector(ex, faceY - 1 * mm, eyeZ), "topCenter" : vector(ex, faceY + wall + 0.5 * mm, eyeZ), "radius" : holeR });
                 faceCuts = append(faceCuts, qCreatedBy(id + ("eyeHole" ~ toString(ei)), EntityType.BODY));
             }
-            // Webcam bay, low in the middle, under the eyes' lower halves: it slides down in from the top behind
-            // the servo cradles (so its front is just behind them), between side walls with lips front and
-            // back, onto two posts up from the basket floor. Nothing of it touches the wall where the eyes are.
-            // The lens looks out through a window in the wall that opens out for its field of view.
+            // Webcam bay, low in the middle, behind the eyes' lower halves (1 mm behind the discs). The webcam goes in
+            // from behind: lower it in behind the brow servo, slide it forward onto two posts up from the floor,
+            // between side walls, against lips on the wall below the eyes; a strap across its back screws into
+            // inserts in the side walls' backs. The lens looks out through a window that opens for its field of view.
             const cw = FACE.camW / 2 + 0.5 * mm;
             const cz0 = FACE.camZ - FACE.camH / 2 - 0.3 * mm;
             const cz1 = FACE.camZ + FACE.camH / 2 + 2 * mm;
-            const cf = tabN + 1 * mm;                       // the webcam's front, in from the face
-            const cd = cf + FACE.camD + 0.5 * mm;           // its back
+            const cf = wall + 1 * mm;                       // the webcam's front, in from the face
+            const cd = cf + FACE.camD + 0.5 * mm;           // its back: the strap goes on here
             const sideZ0 = max(cz0 - 3 * mm, bottom + FRAME.basketFloor - 0.01 * mm);
+            const sideT = 4 * mm;
             for (var sgn in [-1, 1])
             {
                 const tag = sgn > 0 ? "P" : "N";
-                const su0 = sgn > 0 ? xMid + cw : xMid - cw - 2.5 * mm;
-                const su1 = su0 + 2.5 * mm;
-                faceParts = append(faceParts, faceBox(context, id + ("camSide" ~ tag), faceY, su0, su1, cf - 2.5 * mm, cd + 2.5 * mm, sideZ0, cz1));
-                // lips: from the side wall 6 mm in, in front of and behind the webcam
-                const lu0 = sgn > 0 ? xMid + cw - 6 * mm : xMid - cw - 2.5 * mm;
-                const lu1 = sgn > 0 ? xMid + cw + 2.5 * mm : xMid - cw + 6 * mm;
-                faceParts = append(faceParts, faceBox(context, id + ("camLip" ~ tag), faceY, lu0, lu1, cd, cd + 2.5 * mm, sideZ0, cz1));
-                faceParts = append(faceParts, faceBox(context, id + ("camFrontLip" ~ tag), faceY, lu0, lu1, cf - 2.5 * mm, cf, sideZ0, cz1));
-                // post: floor to the webcam's underside, from the wall (below the eyes) to the back lip
-                const pu0 = sgn > 0 ? xMid + cw - 8 * mm : xMid - cw - 2.5 * mm;
-                const pu1 = sgn > 0 ? xMid + cw + 2.5 * mm : xMid - cw + 8 * mm;
+                const uIn = xMid + sgn * cw;                // the side wall's inside face
+                faceParts = append(faceParts, faceBox(context, id + ("camSide" ~ tag), faceY, min(uIn, uIn + sgn * sideT), max(uIn, uIn + sgn * sideT), cf - 0.01 * mm, cd,
+                        sideZ0, cz1));
+                // front lip: on the wall, 6 mm in from the side wall, stopping 1 mm below the eye's hole
+                const lu0 = min(uIn - sgn * 6 * mm, uIn + sgn * sideT);
+                const lu1 = max(uIn - sgn * 6 * mm, uIn + sgn * sideT);
+                const eyeX = eyeXs[sgn > 0 ? 1 : 0];
+                const lipDx = (eyeX >= lu0 && eyeX <= lu1) ? 0 * mm : min(abs(lu0 - eyeX), abs(lu1 - eyeX));
+                const lipTop = lipDx >= holeR ? cz1 : min(cz1, eyeZ - sqrt(holeR * holeR - lipDx * lipDx) - 1 * mm);
+                if (lipTop < cz0 + 5 * mm)
+                    throw regenError("The eyes come down too far for the webcam's lips: lower FACE.camZ or raise the eyes.", []);
+                faceParts = append(faceParts, faceBox(context, id + ("camLip" ~ tag), faceY, lu0, lu1, wall - 0.5 * mm, cf, sideZ0, lipTop));
+                // post: floor to the webcam's underside
                 if (cz0 > bottom + FRAME.basketFloor + 0.5 * mm)
-                    faceParts = append(faceParts, faceBox(context, id + ("camPost" ~ tag), faceY, pu0, pu1, wall - 0.5 * mm, cd + 2.5 * mm,
-                            bottom + FRAME.basketFloor - 0.01 * mm, cz0));
+                    faceParts = append(faceParts, faceBox(context, id + ("camPost" ~ tag), faceY, min(uIn - sgn * 8 * mm, uIn + sgn * sideT),
+                            max(uIn - sgn * 8 * mm, uIn + sgn * sideT), wall - 0.5 * mm, cd, bottom + FRAME.basketFloor - 0.01 * mm, cz0));
+                // boss at the side wall's back for the strap's insert
+                faceParts = append(faceParts, faceBox(context, id + ("camBoss" ~ tag), faceY, min(uIn, uIn + sgn * 7 * mm), max(uIn, uIn + sgn * 7 * mm),
+                        cd - 8 * mm, cd, FACE.camZ - 4 * mm, FACE.camZ + 4 * mm));
+                fCylinder(context, id + ("camInsert" ~ tag), { "bottomCenter" : vector(uIn + sgn * 3.5 * mm, faceY + cd + 0.1 * mm, FACE.camZ),
+                        "topCenter" : vector(uIn + sgn * 3.5 * mm, faceY + cd - HOUSING_FIXED.insertDepth, FACE.camZ), "radius" : HOUSING_FIXED.insertHole / 2 });
+                faceCuts = append(faceCuts, qCreatedBy(id + ("camInsert" ~ tag), EntityType.BODY));
             }
             const windowR = FACE.camLens / 2 + cf * tan(FACE.camFov / 2) + 0.5 * mm;
             fCylinder(context, id + "camWindow", { "bottomCenter" : vector(xMid, faceY - 1 * mm, FACE.camZ), "topCenter" : vector(xMid, faceY + wall + 1 * mm, FACE.camZ),
@@ -1062,12 +1108,55 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             faceCuts = append(faceCuts, qCreatedBy(id + "camWindow", EntityType.BODY));
             if (cz0 < bottom + FRAME.basketFloor)
                 throw regenError("The webcam sits too low in the face.", []);
-            if (cz1 + 1 * mm > eyeZ + bodyZOff - (FACE.sg90TabSpan / 2 + 3 * mm))
+            if (cz1 + 1 * mm > eyeZ + bodyZOff - halfZ)
                 reportFeatureWarning(context, id, "The webcam bay runs into the eyes' servo cradles: lower FACE.camZ or the eyes.");
             if (norm(vector(eyeXs[1] - xMid, eyeZ - FACE.camZ)) < holeR + windowR + 1.5 * mm)
                 reportFeatureWarning(context, id, "The webcam's window runs into the eyes' holes: lower FACE.camZ or the eyes.");
-            if (xMid + FACE.camW / 2 > eyeXs[1] - FACE.sg90Width / 2 - 0.5 * mm)
-                reportFeatureWarning(context, id, "The webcam won't pass the eye servos on its way in: check the face.");
+            if (bTabN - 4 * mm + FACE.sg90Height + FACE.camD + 1 * mm > FRAME.basketWidth - FACE.recess - 2 * wall)
+                reportFeatureWarning(context, id, "There's no room to lower the webcam in behind the eyebrow servo.");
+
+            // ---- Eyebrow mechanism (fixed parts) ----
+            // A key up the wall's back that the lift bar slides on (keeps it level, so both brows move together).
+            const keyU = xMid - 6 * mm;
+            faceParts = append(faceParts, faceBox(context, id + "browKey", faceY, keyU - 1 * mm, keyU + 1 * mm, wall - 0.5 * mm, wall + 1.8 * mm,
+                    zs - FACE.browTravel - 5.5 * mm, top));
+            // The brow servo's plate (body through it, spline toward the face, tabs screwed to its back), two
+            // ribs behind it, and a block under it tying it to the eye cradles.
+            const bp0 = xMid - FACE.sg90Width / 2 - 3 * mm;
+            const bp1 = xMid + FACE.sg90Width / 2 + 3 * mm;
+            const bpz0 = bBodyZ - halfZ;
+            const bpz1 = bBodyZ + halfZ;
+            faceParts = append(faceParts, faceBox(context, id + "browPlate", faceY, bp0, bp1, bTabN - cradleT, bTabN, bpz0, bpz1));
+            faceParts = append(faceParts, faceBox(context, id + "browRibN", faceY, bp0, bp0 + 2 * mm, bTabN - 0.01 * mm, bTabN + 6 * mm, bpz0, bpz1));
+            faceParts = append(faceParts, faceBox(context, id + "browRibP", faceY, bp1 - 2 * mm, bp1, bTabN - 0.01 * mm, bTabN + 6 * mm, bpz0, bpz1));
+            faceParts = append(faceParts, faceBox(context, id + "browBlock", faceY, bp0, bp1, tabN - 1 * mm, bTabN + 6 * mm, bpz0, bpz0 + 6 * mm));
+            if (bpz0 + 6 * mm > bBodyZ - FACE.sg90Length / 2 - 1 * mm || bpz0 + 1 * mm > capTop)
+                throw regenError("The eyebrow servo's plate doesn't meet the eye cradles: check the face.", []);
+            faceCuts = append(faceCuts, faceBox(context, id + "browServoCut", faceY, xMid - FACE.sg90Width / 2 - 0.3 * mm, xMid + FACE.sg90Width / 2 + 0.3 * mm,
+                    bTabN - cradleT - 1 * mm, bTabN + 1 * mm, bBodyZ - FACE.sg90Length / 2 - 0.3 * mm, bBodyZ + FACE.sg90Length / 2 + 0.3 * mm));
+            for (var sgn in [-1, 1])
+            {
+                fCylinder(context, id + ("browTabHole" ~ (sgn > 0 ? "P" : "N")), { "bottomCenter" : vector(xMid, faceY + bTabN - cradleT - 1 * mm, bBodyZ + sgn * FACE.sg90TabHoles / 2),
+                        "topCenter" : vector(xMid, faceY + bTabN + 1 * mm, bBodyZ + sgn * FACE.sg90TabHoles / 2), "radius" : 0.8 * mm });
+                faceCuts = append(faceCuts, qCreatedBy(id + ("browTabHole" ~ (sgn > 0 ? "P" : "N")), EntityType.BODY));
+            }
+            // Through the wall: the pivots' holes, and slots for the inner screws.
+            for (var ei = 0; ei < 2; ei += 1)
+            {
+                fCylinder(context, id + ("browPivot" ~ toString(ei)), { "bottomCenter" : vector(pivotXs[ei], faceY - 1 * mm, browZ),
+                        "topCenter" : vector(pivotXs[ei], faceY + wall + 1 * mm, browZ), "radius" : HOUSING_FIXED.clearanceHole / 2 });
+                faceCuts = append(faceCuts, qCreatedBy(id + ("browPivot" ~ toString(ei)), EntityType.BODY));
+                faceCuts = append(faceCuts, faceBox(context, id + ("browSlot" ~ toString(ei)), faceY, innerXs[ei] - 2.2 * mm, innerXs[ei] + 2.2 * mm, -1 * mm, wall + 1 * mm,
+                        browZ - FACE.browTravel - 2 * mm, browZ + FACE.browTravel + 2 * mm));
+                // wall left round the slot: above, to the rim; below, to the eye's hole
+                const sdx = abs(innerXs[ei] - eyeXs[ei]) - 2.2 * mm;
+                const holeTop = sdx >= holeR ? eyeZ : eyeZ + sqrt(holeR * holeR - sdx * sdx);
+                if (top - (browZ + FACE.browTravel + 2 * mm) < 1.5 * mm || browZ - FACE.browTravel - 2 * mm - holeTop < 1.5 * mm)
+                    throw regenError("The eyebrows' wall slots run into the rim or the eyes: check FACE.browDrop and FACE.browInner.", []);
+                const pdx = abs(pivotXs[ei] - eyeXs[ei]);
+                if (pdx < holeR + 3.5 * mm && browZ - 3.5 * mm < eyeZ + sqrt(holeR * holeR - min(pdx, holeR) * min(pdx, holeR)))
+                    throw regenError("The eyebrows' pivots run into the eyes: check FACE.browPivotOut.", []);
+            }
         }
         basket = qUnion(concatenateArrays([solids, bosses, rails, faceParts]));
         opBoolean(context, id + "bossesOn", { "tools" : basket, "operationType" : BooleanOperationType.UNION });
@@ -1129,6 +1218,25 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
         {
             for (var ei = 0; ei < 2; ei += 1)
                 eyeDisc(context, id + ("eye" ~ toString(ei)), vector(eyeXs[ei], faceY, eyeZ));
+            browParts(context, id + "brows", faceY, xMid, top, eyeXs, params.includeCots);
+            // Webcam strap: across the webcam's back, an M3 x 8 into each side wall's insert.
+            const sw = FACE.camW / 2 + 0.5 * mm + 7 * mm;
+            const cd = wall + 1 * mm + FACE.camD + 0.5 * mm;
+            const strap = faceBox(context, id + "camStrap", faceY, xMid - sw, xMid + sw, cd + 0.1 * mm, cd + 3.1 * mm, FACE.camZ - 5 * mm, FACE.camZ + 5 * mm);
+            for (var sgn in [-1, 1])
+            {
+                const hu = xMid + sgn * (FACE.camW / 2 + 0.5 * mm + 3.5 * mm);
+                fCylinder(context, id + ("strapHole" ~ (sgn > 0 ? "P" : "N")), { "bottomCenter" : vector(hu, faceY + cd, FACE.camZ),
+                        "topCenter" : vector(hu, faceY + cd + 3.2 * mm, FACE.camZ), "radius" : HOUSING_FIXED.clearanceHole / 2 });
+                opBoolean(context, id + ("strapCut" ~ (sgn > 0 ? "P" : "N")), { "tools" : qCreatedBy(id + ("strapHole" ~ (sgn > 0 ? "P" : "N")), EntityType.BODY),
+                        "targets" : strap, "operationType" : BooleanOperationType.SUBTRACTION });
+                if (params.includeCots)
+                {
+                    cotsInsert(context, id + ("strapInsert" ~ (sgn > 0 ? "P" : "N")), vector(hu, faceY + cd, FACE.camZ), vector(0, -1, 0));
+                    cotsScrew(context, id + ("strapScrew" ~ (sgn > 0 ? "P" : "N")), vector(hu, faceY + cd + 3.1 * mm, FACE.camZ), vector(0, -1, 0), 8 * mm);
+                }
+            }
+            setProperty(context, { "entities" : strap, "propertyType" : PropertyType.NAME, "value" : "Webcam strap" });
             if (params.includeCots)
             {
                 for (var ei = 0; ei < 2; ei += 1)
@@ -1139,7 +1247,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                     setProperty(context, { "entities" : servo, "propertyType" : PropertyType.NAME, "value" : "SG90 servo (placeholder)" });
                     setProperty(context, { "entities" : servo, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.15, 0.3, 0.8) });
                 }
-                const cam = faceBox(context, id + "webcam", faceY, xMid - FACE.camW / 2, xMid + FACE.camW / 2, tabN + 1 * mm, tabN + 1 * mm + FACE.camD,
+                const cam = faceBox(context, id + "webcam", faceY, xMid - FACE.camW / 2, xMid + FACE.camW / 2, wall + 1 * mm, wall + 1 * mm + FACE.camD,
                         FACE.camZ - FACE.camH / 2, FACE.camZ + FACE.camH / 2);
                 setProperty(context, { "entities" : cam, "propertyType" : PropertyType.NAME, "value" : "Webcam (placeholder)" });
                 setProperty(context, { "entities" : cam, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.1, 0.1, 0.1) });
@@ -3355,6 +3463,113 @@ function faceBox(context is Context, id is Id, faceY is ValueWithUnits, u0 is Va
 {
     fCuboid(context, id, { "corner1" : vector(u0, faceY + n0, z0), "corner2" : vector(u1, faceY + n1, z1) });
     return qCreatedBy(id, EntityType.BODY);
+}
+
+/**
+ * The eyebrows' moving parts, at rest: two brows, the lift bar behind the wall and the crank on the brow
+ * servo's spline (see the face in basketBody for where everything is). With cots, the brow servo, the
+ * screws, washers and nylocks.
+ *
+ * Each brow (printed face down: the countersinks are on its face) turns on an M3 x 12 countersunk screw
+ * through the wall at its outer end, a washer and nylock behind, snug but free. Its inner end has an
+ * M3 x 18 countersunk screw through a slot in the wall and a short slot in the bar (the brow's end swings
+ * on an arc, the bar only goes up and down), a washer and nylock behind the bar. A 0.5 mm ring round each
+ * screw on the brow's back keeps it off the wall and the eyes. The bar slides on a key up the wall's back,
+ * so it can't tilt, and its pin rides in the crank's slot (open at the end, for fitting it); the crank
+ * presses onto the spline and the bar in front keeps it there.
+ */
+function browParts(context is Context, id is Id, faceY is ValueWithUnits, xMid is ValueWithUnits, top is ValueWithUnits, eyeXs is array, cots is boolean)
+{
+    const mm = millimeter;
+    const wall = FRAME.basketWall;
+    const browZ = top - FACE.browDrop;
+    const zs = browZ - FACE.browScrewAbovePin;
+    const innerXs = [xMid - FACE.browInner, xMid + FACE.browInner];
+    const pivotXs = [eyeXs[0] - FACE.browPivotOut, eyeXs[1] + FACE.browPivotOut];
+    const pinX = xMid + FACE.browCrank;
+    const barN0 = wall + 0.3 * mm;
+    const barN1 = barN0 + FACE.browBarThick;
+    const crankN0 = barN1 + 0.3 * mm;
+    const crankN1 = crankN0 + 5 * mm;
+    const n0 = -0.5 * mm - FACE.browThick;                  // the brow's face
+    const hr = FACE.browHeight / 2;
+    // ---- brows ----
+    for (var ei = 0; ei < 2; ei += 1)
+    {
+        const bid = id + ("brow" ~ toString(ei));
+        const ends = [pivotXs[ei], innerXs[ei]];
+        var bits = [faceBox(context, bid + "bar", faceY, min(ends[0], ends[1]), max(ends[0], ends[1]), n0, -0.5 * mm, browZ - hr, browZ + hr)];
+        var holes = [];
+        for (var k = 0; k < 2; k += 1)
+        {
+            const kk = toString(k);
+            fCylinder(context, bid + ("end" ~ kk), { "bottomCenter" : vector(ends[k], faceY + n0, browZ), "topCenter" : vector(ends[k], faceY - 0.5 * mm, browZ), "radius" : hr });
+            fCylinder(context, bid + ("ring" ~ kk), { "bottomCenter" : vector(ends[k], faceY - 0.51 * mm, browZ), "topCenter" : vector(ends[k], faceY, browZ), "radius" : 3.5 * mm });
+            bits = concatenateArrays([bits, [qCreatedBy(bid + ("end" ~ kk), EntityType.BODY), qCreatedBy(bid + ("ring" ~ kk), EntityType.BODY)]]);
+            fCone(context, bid + ("sink" ~ kk), { "bottomCenter" : vector(ends[k], faceY + n0 - 0.01 * mm, browZ), "topCenter" : vector(ends[k], faceY + n0 + 1.6 * mm, browZ),
+                    "bottomRadius" : 3.25 * mm, "topRadius" : 1.65 * mm });
+            fCylinder(context, bid + ("hole" ~ kk), { "bottomCenter" : vector(ends[k], faceY + n0 - 1 * mm, browZ), "topCenter" : vector(ends[k], faceY + 1 * mm, browZ),
+                    "radius" : HOUSING_FIXED.clearanceHole / 2 });
+            holes = concatenateArrays([holes, [qCreatedBy(bid + ("sink" ~ kk), EntityType.BODY), qCreatedBy(bid + ("hole" ~ kk), EntityType.BODY)]]);
+        }
+        opBoolean(context, bid + "join", { "tools" : qUnion(bits), "operationType" : BooleanOperationType.UNION });
+        opBoolean(context, bid + "holes", { "tools" : qUnion(holes), "targets" : bits[0], "operationType" : BooleanOperationType.SUBTRACTION });
+        setProperty(context, { "entities" : bits[0], "propertyType" : PropertyType.NAME, "value" : "Eyebrow (print face down)" });
+        setProperty(context, { "entities" : bits[0], "propertyType" : PropertyType.APPEARANCE, "value" : color(0.22, 0.13, 0.07) });
+    }
+    // ---- lift bar: slots for the brows' inner screws, a groove for the key, a pin back into the crank ----
+    const bar = faceBox(context, id + "bar", faceY, innerXs[0] - 5.2 * mm, innerXs[1] + 5.2 * mm, barN0, barN1, zs - 4.5 * mm, browZ + 1.7 * mm + 2.5 * mm);
+    fCylinder(context, id + "pin", { "bottomCenter" : vector(pinX, faceY + barN1 - 0.01 * mm, zs), "topCenter" : vector(pinX, faceY + crankN1 - 0.5 * mm, zs), "radius" : 2 * mm });
+    opBoolean(context, id + "barPin", { "tools" : qUnion([bar, qCreatedBy(id + "pin", EntityType.BODY)]), "operationType" : BooleanOperationType.UNION });
+    var barCuts = [faceBox(context, id + "groove", faceY, xMid - 7.3 * mm, xMid - 4.7 * mm, barN0 - 1 * mm, wall + 2.1 * mm, zs - 20 * mm, browZ + 20 * mm)];
+    for (var ei = 0; ei < 2; ei += 1)
+        barCuts = append(barCuts, faceBox(context, id + ("barSlot" ~ toString(ei)), faceY, innerXs[ei] - 2.2 * mm, innerXs[ei] + 2.2 * mm, barN0 - 1 * mm, barN1 + 1 * mm,
+                browZ - 1.7 * mm, browZ + 1.7 * mm));
+    opBoolean(context, id + "barCuts", { "tools" : qUnion(barCuts), "targets" : bar, "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : bar, "propertyType" : PropertyType.NAME, "value" : "Eyebrow lift bar (print flat, pin up)" });
+    // ---- crank: on the spline, a slot open at its end for the bar's pin ----
+    fCylinder(context, id + "hub", { "bottomCenter" : vector(xMid, faceY + crankN0, zs), "topCenter" : vector(xMid, faceY + crankN1, zs), "radius" : 4.7 * mm });
+    const arm = faceBox(context, id + "arm", faceY, xMid, xMid + 16.5 * mm, crankN0, crankN1, zs - 4.2 * mm, zs + 4.2 * mm);
+    opBoolean(context, id + "crank", { "tools" : qUnion([qCreatedBy(id + "hub", EntityType.BODY), arm]), "operationType" : BooleanOperationType.UNION });
+    const slot = faceBox(context, id + "crankSlot", faceY, xMid + 9 * mm, xMid + 17 * mm, crankN0 - 1 * mm, crankN1 + 1 * mm, zs - 2.2 * mm, zs + 2.2 * mm);
+    fCylinder(context, id + "socket", { "bottomCenter" : vector(xMid, faceY + crankN1 + 0.1 * mm, zs), "topCenter" : vector(xMid, faceY + crankN1 - FACE.splineEngage, zs),
+            "radius" : FACE.splineHole / 2 });
+    opBoolean(context, id + "crankCuts", { "tools" : qUnion([slot, qCreatedBy(id + "socket", EntityType.BODY)]), "targets" : qCreatedBy(id + "hub", EntityType.BODY),
+            "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : qCreatedBy(id + "hub", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : "Eyebrow crank (print face down)" });
+    if (!cots)
+        return;
+    // ---- COTS ----
+    const bTabN = crankN1 - FACE.splineEngage + FACE.sg90SplineToTab;
+    const bBodyZ = zs + FACE.sg90SplineFromEnd - FACE.sg90Length / 2;
+    const servo = faceBox(context, id + "sg90", faceY, xMid - FACE.sg90Width / 2, xMid + FACE.sg90Width / 2, bTabN - 4 * mm, bTabN - 4 * mm + FACE.sg90Height,
+            bBodyZ - FACE.sg90Length / 2, bBodyZ + FACE.sg90Length / 2);
+    setProperty(context, { "entities" : servo, "propertyType" : PropertyType.NAME, "value" : "SG90 servo, eyebrows (placeholder)" });
+    setProperty(context, { "entities" : servo, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.15, 0.3, 0.8) });
+    const y = vector(0, 1, 0);
+    for (var ei = 0; ei < 2; ei += 1)
+    {
+        const e = toString(ei);
+        cotsFlatScrew(context, id + ("pivotScrew" ~ e), vector(pivotXs[ei], faceY + n0, browZ), y, 12 * mm);
+        cotsRing(context, id + ("pivotWasher" ~ e), vector(pivotXs[ei], faceY + wall, browZ), y, 7 * mm, 3.2 * mm, 0.5 * mm, "M3 washer", COTS_STEEL);
+        cotsNut(context, id + ("pivotNut" ~ e), vector(pivotXs[ei], faceY + wall + 0.5 * mm, browZ), y);
+        cotsFlatScrew(context, id + ("innerScrew" ~ e), vector(innerXs[ei], faceY + n0, browZ), y, 18 * mm);
+        cotsRing(context, id + ("innerWasher" ~ e), vector(innerXs[ei], faceY + barN1, browZ), y, 7 * mm, 3.2 * mm, 0.5 * mm, "M3 washer", COTS_STEEL);
+        cotsNut(context, id + ("innerNut" ~ e), vector(innerXs[ei], faceY + barN1 + 0.5 * mm, browZ), y);
+    }
+}
+
+/** An M3 countersunk (flat head) screw: head's top face at headTop, shank along dir; length overall. */
+function cotsFlatScrew(context is Context, id is Id, headTop is Vector, dir is Vector, length is ValueWithUnits)
+{
+    const mm = millimeter;
+    fCone(context, id + "head", { "bottomCenter" : headTop, "topCenter" : headTop + dir * 1.5 * mm, "bottomRadius" : 3 * mm, "topRadius" : 1.5 * mm });
+    fCylinder(context, id + "shank", { "bottomCenter" : headTop + dir * 1.49 * mm, "topCenter" : headTop + dir * length, "radius" : 1.5 * mm });
+    const screw = qUnion([qCreatedBy(id + "head", EntityType.BODY), qCreatedBy(id + "shank", EntityType.BODY)]);
+    opBoolean(context, id + "join", { "tools" : screw, "operationType" : BooleanOperationType.UNION });
+    setProperty(context, { "entities" : screw, "propertyType" : PropertyType.NAME,
+            "value" : "M3 x " ~ toString(roundToPrecision(length / mm, 1)) ~ " countersunk screw" });
+    setProperty(context, { "entities" : screw, "propertyType" : PropertyType.APPEARANCE, "value" : COTS_STEEL });
 }
 
 /**
