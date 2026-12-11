@@ -370,6 +370,8 @@ function basketPlacement(pos is BasketPosition) returns Transform
  * the robot "looks" that way. Sizes marked (measure) are guesses.
  */
 const FACE = {
+    "recess" : 5 * millimeter,          // The face wall sits this far in from the robot's side (between the basket's ends), so the
+                                        //   eyebrows can move on its surface and still be inside the frame
     "eyeSpacing" : 110 * millimeter,    // Eye centres apart
     "eyeDrop" : 30 * millimeter,        // Eye centres below the rim
     "disc" : 42 * millimeter,           // Eye disc diameter (the hole is 1 mm bigger all round)
@@ -961,29 +963,39 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         const bodyZOff = FACE.sg90Length / 2 - FACE.sg90SplineFromEnd;           // servo body centre below the spline
         const cradleT = 3 * mm;
         const holeR = FACE.disc / 2 + FACE.gap;
+        const faceY = params.face ? yOut + FACE.recess : yOut;   // the face's outside
         if (params.face)
         {
+            // Set the outer wall back by FACE.recess between the end walls' thick parts: cut the front away
+            // and put a new wall there.
+            const fx0 = xA + endThick;
+            const fx1 = xB - endThick;
+            fCuboid(context, id + "recessCut", { "corner1" : vector(fx0, yOut - 1 * mm, bottom - 1 * mm), "corner2" : vector(fx1, faceY, top + 1 * mm) });
+            opBoolean(context, id + "recess", { "tools" : qCreatedBy(id + "recessCut", EntityType.BODY), "targets" : qUnion(solids),
+                    "operationType" : BooleanOperationType.SUBTRACTION });
+            fCuboid(context, id + "faceWall", { "corner1" : vector(fx0 - 0.01 * mm, faceY, bottom), "corner2" : vector(fx1 + 0.01 * mm, faceY + wall, top) });
+            faceParts = append(faceParts, qCreatedBy(id + "faceWall", EntityType.BODY));
             for (var ei = 0; ei < 2; ei += 1)
             {
                 const ex = eyeXs[ei];
                 const bz = eyeZ - bodyZOff;
                 const halfZ = FACE.sg90TabSpan / 2 + 3 * mm;
                 const ribU = holeR + 2 * mm;                 // ribs land on the wall outside the eye's hole
-                faceParts = append(faceParts, faceBox(context, id + ("cradle" ~ toString(ei)), yOut, ex - ribU - cradleT, ex + ribU + cradleT, tabN - cradleT, tabN, bz - halfZ, bz + halfZ));
+                faceParts = append(faceParts, faceBox(context, id + ("cradle" ~ toString(ei)), faceY, ex - ribU - cradleT, ex + ribU + cradleT, tabN - cradleT, tabN, bz - halfZ, bz + halfZ));
                 for (var sgn in [-1, 1])
-                    faceParts = append(faceParts, faceBox(context, id + ("rib" ~ toString(ei) ~ (sgn > 0 ? "P" : "N")), yOut, ex + sgn * ribU - (sgn > 0 ? 0 * mm : cradleT),
+                    faceParts = append(faceParts, faceBox(context, id + ("rib" ~ toString(ei) ~ (sgn > 0 ? "P" : "N")), faceY, ex + sgn * ribU - (sgn > 0 ? 0 * mm : cradleT),
                             ex + sgn * ribU + (sgn > 0 ? cradleT : 0 * mm), wall - 0.5 * mm, tabN, bz - halfZ, bz + halfZ));
                 // the servo's body passes through the plate; its tabs screw to the plate's back (M2 self-tappers)
-                faceCuts = append(faceCuts, faceBox(context, id + ("servoCut" ~ toString(ei)), yOut, ex - FACE.sg90Width / 2 - 0.3 * mm, ex + FACE.sg90Width / 2 + 0.3 * mm,
+                faceCuts = append(faceCuts, faceBox(context, id + ("servoCut" ~ toString(ei)), faceY, ex - FACE.sg90Width / 2 - 0.3 * mm, ex + FACE.sg90Width / 2 + 0.3 * mm,
                         tabN - cradleT - 1 * mm, tabN + 1 * mm, bz - FACE.sg90Length / 2 - 0.3 * mm, bz + FACE.sg90Length / 2 + 0.3 * mm));
                 for (var sgn in [-1, 1])
                 {
-                    fCylinder(context, id + ("tabHole" ~ toString(ei) ~ (sgn > 0 ? "P" : "N")), { "bottomCenter" : vector(ex, yOut + tabN - cradleT - 1 * mm, bz + sgn * FACE.sg90TabHoles / 2),
-                            "topCenter" : vector(ex, yOut + tabN + 1 * mm, bz + sgn * FACE.sg90TabHoles / 2), "radius" : 0.8 * mm });
+                    fCylinder(context, id + ("tabHole" ~ toString(ei) ~ (sgn > 0 ? "P" : "N")), { "bottomCenter" : vector(ex, faceY + tabN - cradleT - 1 * mm, bz + sgn * FACE.sg90TabHoles / 2),
+                            "topCenter" : vector(ex, faceY + tabN + 1 * mm, bz + sgn * FACE.sg90TabHoles / 2), "radius" : 0.8 * mm });
                     faceCuts = append(faceCuts, qCreatedBy(id + ("tabHole" ~ toString(ei) ~ (sgn > 0 ? "P" : "N")), EntityType.BODY));
                 }
                 // the eye's hole through the wall
-                fCylinder(context, id + ("eyeHole" ~ toString(ei)), { "bottomCenter" : vector(ex, yOut - 1 * mm, eyeZ), "topCenter" : vector(ex, yOut + wall + 0.5 * mm, eyeZ), "radius" : holeR });
+                fCylinder(context, id + ("eyeHole" ~ toString(ei)), { "bottomCenter" : vector(ex, faceY - 1 * mm, eyeZ), "topCenter" : vector(ex, faceY + wall + 0.5 * mm, eyeZ), "radius" : holeR });
                 faceCuts = append(faceCuts, qCreatedBy(id + ("eyeHole" ~ toString(ei)), EntityType.BODY));
             }
             // Webcam bay: side walls with lips at the back, a 45 degree ledge under it; it slides down in from
@@ -995,22 +1007,22 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
             for (var sgn in [-1, 1])
             {
                 const tag = sgn > 0 ? "P" : "N";
-                faceParts = append(faceParts, faceBox(context, id + ("camSide" ~ tag), yOut, xMid + sgn * cw - (sgn > 0 ? 0 * mm : 2.5 * mm),
+                faceParts = append(faceParts, faceBox(context, id + ("camSide" ~ tag), faceY, xMid + sgn * cw - (sgn > 0 ? 0 * mm : 2.5 * mm),
                         xMid + sgn * cw + (sgn > 0 ? 2.5 * mm : 0 * mm), wall - 0.5 * mm, cd + 2.5 * mm, cz0 - 3 * mm, cz1));
                 // lip: from the side wall 6 mm in, behind the webcam
                 const lu0 = sgn > 0 ? xMid + cw - 6 * mm : xMid - cw - 2.5 * mm;
                 const lu1 = sgn > 0 ? xMid + cw + 2.5 * mm : xMid - cw + 6 * mm;
-                faceParts = append(faceParts, faceBox(context, id + ("camLip" ~ tag), yOut, lu0, lu1, cd, cd + 2.5 * mm, cz0 - 3 * mm, cz1));
+                faceParts = append(faceParts, faceBox(context, id + ("camLip" ~ tag), faceY, lu0, lu1, cd, cd + 2.5 * mm, cz0 - 3 * mm, cz1));
             }
             const ledgeId = id + "camLedge";
             const ledgeSketch = newSketchOnPlane(context, ledgeId + "sketch", { "sketchPlane" : plane(vector(xMid - cw, 0 * mm, 0 * mm), vector(1, 0, 0), vector(0, 1, 0)) });
-            skPolyline(ledgeSketch, "ledge", { "points" : [vector(yOut + wall - 0.5 * mm, cz0), vector(yOut + cd, cz0), vector(yOut + wall - 0.5 * mm, cz0 - (cd - wall + 0.5 * mm)),
-                    vector(yOut + wall - 0.5 * mm, cz0)] });
+            skPolyline(ledgeSketch, "ledge", { "points" : [vector(faceY + wall - 0.5 * mm, cz0), vector(faceY + cd, cz0), vector(faceY + wall - 0.5 * mm, cz0 - (cd - wall + 0.5 * mm)),
+                    vector(faceY + wall - 0.5 * mm, cz0)] });
             skSolve(ledgeSketch);
             opExtrude(context, ledgeId, { "entities" : qSketchRegion(ledgeId + "sketch"), "direction" : vector(1, 0, 0), "endBound" : BoundingType.BLIND, "endDepth" : 2 * cw });
             opDeleteBodies(context, ledgeId + "deleteSketch", { "entities" : qCreatedBy(ledgeId + "sketch", EntityType.BODY) });
             faceParts = append(faceParts, qCreatedBy(ledgeId, EntityType.BODY));
-            fCylinder(context, id + "camWindow", { "bottomCenter" : vector(xMid, yOut - 1 * mm, FACE.camZ), "topCenter" : vector(xMid, yOut + wall + 1 * mm, FACE.camZ),
+            fCylinder(context, id + "camWindow", { "bottomCenter" : vector(xMid, faceY - 1 * mm, FACE.camZ), "topCenter" : vector(xMid, faceY + wall + 1 * mm, FACE.camZ),
                     "radius" : FACE.camWindow / 2 });
             faceCuts = append(faceCuts, qCreatedBy(id + "camWindow", EntityType.BODY));
             if (cz0 - (cd - wall) < bottom + FRAME.basketFloor)
@@ -1077,18 +1089,18 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         if (params.face)
         {
             for (var ei = 0; ei < 2; ei += 1)
-                eyeDisc(context, id + ("eye" ~ toString(ei)), vector(eyeXs[ei], yOut, eyeZ));
+                eyeDisc(context, id + ("eye" ~ toString(ei)), vector(eyeXs[ei], faceY, eyeZ));
             if (params.includeCots)
             {
                 for (var ei = 0; ei < 2; ei += 1)
                 {
                     const bz = eyeZ - bodyZOff;
-                    const servo = faceBox(context, id + ("sg90" ~ toString(ei)), yOut, eyeXs[ei] - FACE.sg90Width / 2, eyeXs[ei] + FACE.sg90Width / 2,
+                    const servo = faceBox(context, id + ("sg90" ~ toString(ei)), faceY, eyeXs[ei] - FACE.sg90Width / 2, eyeXs[ei] + FACE.sg90Width / 2,
                             tabN - 4 * mm, tabN - 4 * mm + FACE.sg90Height, bz - FACE.sg90Length / 2, bz + FACE.sg90Length / 2);
                     setProperty(context, { "entities" : servo, "propertyType" : PropertyType.NAME, "value" : "SG90 servo (placeholder)" });
                     setProperty(context, { "entities" : servo, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.15, 0.3, 0.8) });
                 }
-                const cam = faceBox(context, id + "webcam", yOut, xMid - FACE.camW / 2, xMid + FACE.camW / 2, wall, wall + FACE.camD,
+                const cam = faceBox(context, id + "webcam", faceY, xMid - FACE.camW / 2, xMid + FACE.camW / 2, wall, wall + FACE.camD,
                         FACE.camZ - FACE.camH / 2, FACE.camZ + FACE.camH / 2);
                 setProperty(context, { "entities" : cam, "propertyType" : PropertyType.NAME, "value" : "Webcam (placeholder)" });
                 setProperty(context, { "entities" : cam, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.1, 0.1, 0.1) });
