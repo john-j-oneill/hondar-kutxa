@@ -195,6 +195,33 @@ feature warns if a sled reaches past the far wall. "Show the part it holds" (off
 placeholder (not printed) to check fit. Still to do: a catch to hold sleds
 down if the robot tips over, and the eyes and webcam.
 
+### The face: eyes and webcam
+
+Tick **Face** on the front basket (its own Swervo basket feature, ticked
+Front) and its outer wall becomes the robot's face; nothing sticks out of the
+frame:
+
+- **Eyes**: two 42 mm white discs in holes through the wall, flush with it,
+  each turned by an SG90 behind it. An iris and pupil sit off-centre on each
+  disc, so as the servo turns the disc the pupil swings round and the robot
+  looks that way (as built, looking down; the servo swings it left and right
+  from there). Each disc is three parts, inlaid 0.6 mm: white disc, blue iris,
+  black pupil; print face down and give each its filament. The disc presses
+  onto the servo's spline (and its M2 screw from the front).
+- **Servos**: printed cradles behind the eyes; each SG90 goes in from inside,
+  its body through the cradle, its tabs screwed to the cradle's back.
+- **Webcam**: a bay below between the eyes, lens against a window in the
+  wall; it slides down in from the top between side walls with lips behind
+  it, onto a 45° ledge.
+- The face's outer wall has no rails or accessory holes; the inner wall's
+  rails still take a sled (the Servo Hub, say).
+
+Guessed and marked (measure) in `FACE`: the SG90's tab hole spacing, spline
+height above its tabs and spline position, and the webcam (a C270 without its
+clip assumed, lens in the middle). Next: eyebrows, pivoting at their outer
+ends with their inner ends raised and lowered together by one servo (angry,
+neutral, surprised), moving in a channel in the face so they stay flush.
+
 ### Test coupons
 
 The file has a second feature, **Swervo test coupons**, for setting the
