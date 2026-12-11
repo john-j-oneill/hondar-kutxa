@@ -121,7 +121,7 @@ const FORK_FIXED = {
     "journalDiameter" : 8 * millimeter, // Journal diameter (into the 608s)
     "collarRadius" : 5.5 * millimeter,  // Collar radius (presses on the 608 inner ring)
     "insertHole" : 4.0 * millimeter,    // Heat-set insert hole diameter (fork arm tongues)
-    "insertDepth" : 6.0 * millimeter,   // Heat-set insert hole depth
+    "insertDepth" : 7.0 * millimeter,   // Heat-set insert hole depth (M3 x 5.7 inserts, OD 4.6: 1 mm spare for the plastic they push down)
     "layerHeight" : 0.2 * millimeter,   // (replaced by the dialog's layer height when floating-hole layers are ticked)
     // ---- Bevel gears
     "bevelModule" : 1.25 * millimeter,  // Module
@@ -203,7 +203,8 @@ const HOUSING_FIXED = {
     // ---- Fasteners
     "layerHeight" : 0.2 * millimeter,   // (replaced by the dialog's layer height when floating-hole layers are ticked)
     "clearanceHole" : 3.4 * millimeter, // M3 clearance hole
-    "insertHole" : 4.0 * millimeter    // M3 heat-set insert hole
+    "insertHole" : 4.0 * millimeter,   // M3 heat-set insert hole (M3 x 5.7, OD 4.6)
+    "insertDepth" : 7.0 * millimeter   // ... and its depth where blind
 };
 
 /**
@@ -569,7 +570,7 @@ function dovetailTailCoupon(context is Context, id is Id) returns map
     const part = qUnion([qCreatedBy(id + "block", EntityType.BODY), tail]);
     opBoolean(context, id + "join", { "tools" : part, "operationType" : BooleanOperationType.UNION });
     fCylinder(context, id + "insert", { "bottomCenter" : vector(FRAME.tailDepth + 1 * mm, 0 * mm, 9 * mm),
-            "topCenter" : vector(FRAME.tailDepth - 6 * mm, 0 * mm, 9 * mm), "radius" : HOUSING_FIXED.insertHole / 2 });
+            "topCenter" : vector(FRAME.tailDepth - HOUSING_FIXED.insertDepth, 0 * mm, 9 * mm), "radius" : HOUSING_FIXED.insertHole / 2 });
     opBoolean(context, id + "hole", { "tools" : qCreatedBy(id + "insert", EntityType.BODY), "targets" : part,
             "operationType" : BooleanOperationType.SUBTRACTION });
     setProperty(context, { "entities" : part, "propertyType" : PropertyType.NAME, "value" : "Dovetail test tail" });
@@ -1496,7 +1497,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             });
             lowerParts = append(lowerParts, qCreatedBy(id + tag, EntityType.BODY));
             fCylinder(context, id + (tag ~ "Insert"), {
-                    "bottomCenter" : vector(px, py, topZ - 6 * mm),
+                    "bottomCenter" : vector(px, py, topZ - definition.insertDepth),
                     "topCenter" : vector(px, py, topZ + 1 * mm),
                     "radius" : definition.insertHole / 2
             });
@@ -1649,7 +1650,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         for (var j = 0; j < 2; j += 1)
         {
             fCylinder(context, id + ("wallInsert" ~ toString(j)), {
-                    "bottomCenter" : vector(wallScrewX, wallScrewYs[j], topZ - 6 * mm),
+                    "bottomCenter" : vector(wallScrewX, wallScrewYs[j], topZ - definition.insertDepth),
                     "topCenter" : vector(wallScrewX, wallScrewYs[j], topZ + 1 * mm),
                     "radius" : definition.insertHole / 2
             });
@@ -1807,7 +1808,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         {
             fCylinder(context, id + ("frameInsert" ~ toString(fi)), {
                     "bottomCenter" : frameInserts[fi].mouth + frameInserts[fi].n * 1 * mm,
-                    "topCenter" : frameInserts[fi].mouth - frameInserts[fi].n * 6 * mm,
+                    "topCenter" : frameInserts[fi].mouth - frameInserts[fi].n * definition.insertDepth,
                     "radius" : definition.insertHole / 2 });
             topCuts = append(topCuts, qCreatedBy(id + ("frameInsert" ~ toString(fi)), EntityType.BODY));
         }
