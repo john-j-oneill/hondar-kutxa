@@ -142,8 +142,10 @@ The feature dialog has the dovetail clearance (each side, default 0.2 mm,
 which the test coupons settled: 0.1 fits but barely); the bottom 5 mm of
 each slot is 1 mm wider a side as a lead-in, so a basket finds all four
 tails as it's lowered. Inside, both long walls carry small vertical
-dovetail rails (4 mm at the neck, 6 at the tip, 2.5 deep) every 20 mm for
-the sleds below. The outer wall has two rows of M3 holes, between the
+dovetail rails (4 mm at the neck, 6 at the tip, 2.5 deep), 7 a wall, every
+25.6 mm, for the sleds below. That spacing is chosen so a hub's 128 mm
+mounting holes are exactly 5 rails apart, and its bolts land midway
+between two slots. The outer wall has two rows of M3 holes, between the
 rails, for bolting things on (the bolt carries on through a sled's outer
 flange, which has the same holes, to a nylock inside), and each end wall an
 opening between the dovetails, in its top 50 mm, for wiring into the
@@ -162,9 +164,9 @@ out by the plate. Sizes come from REV's STEP models.
 
 | Sled | Rails | Reaches across the basket | Holds |
 |---|---|---|---|
-| Battery and power switch | 9 (170 mm) | 31.5 mm (the switch tower 52.5) | a sleeve round the battery (floor, far side and ends, 45 mm high) so it lifts out with the sled, the battery on edge with its lead end toward the switch, lead at the top; a tower at the other end with the REV switch's plate on top, flush with the rim and rocker up (3 M3s into inserts), its body in a pocket and a window for the leads |
-| Control or Expansion Hub | 8 (150 mm) | 34.8 mm, to its lid (the plugs are on the ledge round the lid, below it) | two brackets, each on the pair of rails at one end, with the hub bridging between them, on edge, USB edge up, its back flat on the brackets; 4 × M3 × 14 through its own mounting holes (88 × 128 mm) and the brackets, between each pair's slots, into hex nuts in pockets in the brackets' backs (the basket wall keeps them in once they're in); the brackets run up past the rim to the hub's top holes |
-| Servo Hub | 6 (110 mm, so its bolts miss the slots) | 19.8 mm, plus its servo plugs | the same two brackets, smaller, on the 76.2 × 38.1 mm (3 × 1.5 in) pattern from REV's docs (not in the STEP model: check one); its holes are #10 clearance, so use washers under the M3 heads |
+| Battery and power switch | all 7 (164 mm; about 10 mm between the battery's sleeve and the switch tower for its lead, which goes up over the lowered end of the sleeve) | 31.5 mm (the switch tower 52.5) | a sleeve round the battery (floor, far side and ends, 45 mm high) so it lifts out with the sled, the battery on edge with its lead end toward the switch, lead at the top; a tower at the other end with the REV switch's plate on top, flush with the rim and rocker up (3 M3s into inserts), its body in a pocket and a window for the leads |
+| Control or Expansion Hub | all 7, as two brackets on rails 1–2 and 6–7, bolts midway between each pair | 34.8 mm, to its lid (the plugs are on the ledge round the lid, below it) | two brackets, each on the pair of rails at one end, with the hub bridging between them, on edge, USB edge up, its back flat on the brackets; 4 × M3 × 14 through its own mounting holes (88 × 128 mm) and the brackets, between each pair's slots, into hex nuts in pockets in the brackets' backs (the basket wall keeps them in once they're in); the brackets run up past the rim to the hub's top holes |
+| Servo Hub | 5, as two brackets on rails 1–2 and 4–5 (from "First rail") | 19.8 mm, plus its servo plugs | the same two brackets, smaller, on the 76.2 × 38.1 mm (3 × 1.5 in) pattern from REV's docs (not in the STEP model: check one); its holes are #10 clearance, so use washers under the M3 heads |
 
 A basket is 74 mm inside. Two hubs face to face take about 70 mm (their
 lids 4 mm apart, with the plugs on the ledges round them); the battery and

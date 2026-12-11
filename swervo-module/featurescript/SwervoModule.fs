@@ -827,7 +827,8 @@ const SLED = {
     "railNeck" : 4 * millimeter,        // Basket rails: dovetail width at the wall
     "railFlare" : 6 * millimeter,       // ... at the tip
     "railDepth" : 2.5 * millimeter,     // ... how far they stand out
-    "railPitch" : 20 * millimeter,      // ... and how far apart
+    "railPitch" : 25.6 * millimeter,    // ... and how far apart: the hubs' 128 mm hole spacing is 5 of these, so their bolts land midway
+                                        //   between two slots (the Servo Hub's 76.2 is 3, to 0.6 mm, which its #10 holes take up)
     "flange" : 5 * millimeter,          // Sled side flanges (the slots go in these)
     "floor" : 3 * millimeter,           // Sled floor
     "wallGap" : 0.3 * millimeter,       // Sled flange to basket wall
@@ -901,8 +902,8 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         const mm = millimeter;
         const g = basketGeometry();
         const c = params.dovetailFit;
-        // (The Servo Hub's sled takes 6 rails so its mounting bolts land between the slots.)
-        const nSlots = params.sledType == SledType.BATTERY_SWITCH ? 9 : (params.sledType == SledType.HUB ? 8 : 6);
+        // Rails each sled spans: a hub's bolts are then midway between the two rails of each end bracket.
+        const nSlots = params.sledType == SledType.BATTERY_SWITCH ? 7 : (params.sledType == SledType.HUB ? 7 : 5);
         const f = params.firstRail - 1;
         if (f + nSlots > size(g.railXs))
             throw regenError("This sled needs " ~ toString(nSlots) ~ " rails and the basket has " ~ toString(size(g.railXs)) ~
@@ -977,7 +978,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
             parts = append(parts, sledBox(context, id + "sleeveEnd1", bx1, bx1 + w, wallY, nY, face - 0.5 * mm, bt + w, z0, z0 + keep - 15 * mm));
             // Switch tower at the other end: the switch's plate on top, flush with the basket's rim, rocker
             // up; its body in a pocket; a window lets its leads out toward the battery.
-            const tx0 = x1 - (SWITCH.plateAlong + 4 * mm);
+            const tx0 = x1 - (SWITCH.plateAlong + 3 * mm);
             if (tx0 < bx1 + w + 10 * mm)
                 throw regenError("No room between the battery and the switch for the battery's lead.", []);
             const deck = zTop - SWITCH.plateThick;
