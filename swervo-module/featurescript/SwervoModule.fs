@@ -89,7 +89,7 @@ import(path : "onshape/std/common.fs", version : "2491.0");
  */
 
 const FIT_BOUNDS = { (millimeter) : [0, 0.1, 2] } as LengthBoundSpec;
-const SEAT_BOUNDS = { (millimeter) : [-0.5, 0.1, 1] } as LengthBoundSpec;
+const SEAT_BOUNDS = { (millimeter) : [-0.5, 0.15, 1] } as LengthBoundSpec;   // 0.1 pressed in snugly on a thin coupon ring; stiffer real seats grip harder
 const SHIFT_BOUNDS = { (unitless) : [-0.6, 0.25, 0.6] } as RealBoundSpec;
 const BEVEL_BACKLASH_BOUNDS = { (millimeter) : [0, 0.1, 1] } as LengthBoundSpec;
 const GT2_ADJ_BOUNDS = { (millimeter) : [-0.3, 0.05, 0.5] } as LengthBoundSpec;
