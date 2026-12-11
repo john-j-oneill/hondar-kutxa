@@ -440,8 +440,7 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
         if (!params.printLayout)
         {
             // Mate connectors: only the motor's and the servo's (to mate REV's models to), made after the
-            // copies so each copy's belong to its own parts.
-            opDeleteBodies(context, id + "noMates", { "entities" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.MATE_CONNECTOR) });
+            // copies so each copy's belong to its own parts (no others are made: addMate does nothing now).
             var places = [];
             for (var pp in [[params.atFL, ModulePosition.FL], [params.atFR, ModulePosition.FR], [params.atBL, ModulePosition.BL], [params.atBR, ModulePosition.BR]])
             {
@@ -986,7 +985,6 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
                 cotsScrew(context, id + ("frameScrew" ~ toString(mi)), head, into, 10 * mm);
             }
         }
-        opDeleteBodies(context, id + "noMates", { "entities" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.MATE_CONNECTOR) });
         placeCopies(context, id, basketPlacements(params));
     });
 
