@@ -20,22 +20,20 @@ and 50 mm of slack, rounded up to 50 mm. Check each against the robot before cri
 | N1 | FL block: RJ45 | Interface board J1 | encoder, AS5600 and steering servo PWM (a whole patch cable, nothing cut) | Ethernet patch cable (stranded, booted) | RJ45 : RJ45 | 600 mm | 5 mm |
 | V1 | FL block: servo pair | Interface board P1 | steering servo power, 6 V (stall about 2.5 A), from Servo Hub channel 0 through the board | 20 AWG pair | Powerpole (15 A contacts) (white 6 V, blue GND; in the 2 x 2 block) : Powerpole pigtail on the board | 600 mm | 5 mm |
 | H1 | Interface board E1 | Control Hub encoder 0 | encoder (over the rear wall) | 26 AWG, 4-wire | JST-PH 4 : JST-PH 4 | 300 mm | 5 mm |
-| H5 | Interface board A1 | Control Hub analog 0 | AS5600 (over the rear wall) | 26 AWG, 4-wire | JST-PH 4 : JST-PH 4 | 350 mm | 5 mm |
+| H5 | Interface board A1 | Control Hub analog port 0-1 | two AS5600s (over the rear wall) | 26 AWG, 4-wire | JST-PH 4 : JST-PH 4 | 350 mm | 5 mm |
 | M2 | FR block: motor pair | Control Hub motor 1 | motor power (stall about 8.5 A, briefly) | 16 AWG pair | Powerpole (15 A contacts) (red, black; in the 2 x 2 block) : Powerpole-to-JST-VH adapter at the hub | 650 mm | 8 mm |
 | N2 | FR block: RJ45 | Interface board J2 | encoder, AS5600 and steering servo PWM (a whole patch cable, nothing cut) | Ethernet patch cable (stranded, booted) | RJ45 : RJ45 | 700 mm | 5 mm |
 | V2 | FR block: servo pair | Interface board P2 | steering servo power, 6 V (stall about 2.5 A), from Servo Hub channel 1 through the board | 20 AWG pair | Powerpole (15 A contacts) (white 6 V, blue GND; in the 2 x 2 block) : Powerpole pigtail on the board | 550 mm | 5 mm |
 | H2 | Interface board E2 | Control Hub encoder 1 | encoder (over the rear wall) | 26 AWG, 4-wire | JST-PH 4 : JST-PH 4 | 300 mm | 5 mm |
-| H6 | Interface board A2 | Control Hub analog 1 | AS5600 (over the rear wall) | 26 AWG, 4-wire | JST-PH 4 : JST-PH 4 | 300 mm | 5 mm |
 | M3 | BL block: motor pair | Control Hub motor 2 | motor power (stall about 8.5 A, briefly) | 16 AWG pair | Powerpole (15 A contacts) (red, black; in the 2 x 2 block) : Powerpole-to-JST-VH adapter at the hub | 350 mm | 8 mm |
 | N3 | BL block: RJ45 | Interface board J3 | encoder, AS5600 and steering servo PWM (a whole patch cable, nothing cut) | Ethernet patch cable (stranded, booted) | RJ45 : RJ45 | 400 mm | 5 mm |
 | V3 | BL block: servo pair | Interface board P3 | steering servo power, 6 V (stall about 2.5 A), from Servo Hub channel 2 through the board | 20 AWG pair | Powerpole (15 A contacts) (white 6 V, blue GND; in the 2 x 2 block) : Powerpole pigtail on the board | 400 mm | 5 mm |
 | H3 | Interface board E3 | Control Hub encoder 2 | encoder (over the rear wall) | 26 AWG, 4-wire | JST-PH 4 : JST-PH 4 | 300 mm | 5 mm |
-| H7 | Interface board A3 | Control Hub analog 2 | AS5600 (over the rear wall) | 26 AWG, 4-wire | JST-PH 4 : JST-PH 4 | 300 mm | 5 mm |
+| H6 | Interface board A2 | Control Hub analog port 2-3 | two AS5600s (over the rear wall) | 26 AWG, 4-wire | JST-PH 4 : JST-PH 4 | 300 mm | 5 mm |
 | M4 | BR block: motor pair | Control Hub motor 3 | motor power (stall about 8.5 A, briefly) | 16 AWG pair | Powerpole (15 A contacts) (red, black; in the 2 x 2 block) : Powerpole-to-JST-VH adapter at the hub | 400 mm | 8 mm |
 | N4 | BR block: RJ45 | Interface board J4 | encoder, AS5600 and steering servo PWM (a whole patch cable, nothing cut) | Ethernet patch cable (stranded, booted) | RJ45 : RJ45 | 400 mm | 5 mm |
 | V4 | BR block: servo pair | Interface board P4 | steering servo power, 6 V (stall about 2.5 A), from Servo Hub channel 3 through the board | 20 AWG pair | Powerpole (15 A contacts) (white 6 V, blue GND; in the 2 x 2 block) : Powerpole pigtail on the board | 350 mm | 5 mm |
 | H4 | Interface board E4 | Control Hub encoder 3 | encoder (over the rear wall) | 26 AWG, 4-wire | JST-PH 4 : JST-PH 4 | 300 mm | 5 mm |
-| H8 | Interface board A4 | Control Hub analog 3 | AS5600 (over the rear wall) | 26 AWG, 4-wire | JST-PH 4 : JST-PH 4 | 300 mm | 5 mm |
 | K1 | Servo Hub channel 0 | Interface board S1 | servo channel to the board | servo extension, 22 AWG | servo 3-pin : servo 3-pin | 150 mm | 5 mm |
 | K2 | Servo Hub channel 1 | Interface board S2 | servo channel to the board | servo extension, 22 AWG | servo 3-pin : servo 3-pin | 150 mm | 5 mm |
 | K3 | Servo Hub channel 2 | Interface board S3 | servo channel to the board | servo extension, 22 AWG | servo 3-pin : servo 3-pin | 150 mm | 5 mm |

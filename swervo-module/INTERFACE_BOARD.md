@@ -22,7 +22,7 @@ first one on proto board with RJ45 breakout modules if you like, since the pinou
 | Edge | Faces | Connectors |
 |---|---|---|
 | Front (toward the robot's middle) | where the patch cables come in | J1–J4 (modules FL, FR, BL, BR), J5 (face): RJ45, through-hole, latch up |
-| Back (toward the wall) | over the wall to the Control Hub | E1–E4 (encoders), A1–A4 (AS5600s): JST-PH 4, through-hole, vertical |
+| Back (toward the wall) | over the wall to the Control Hub | E1–E4 (encoders), A1–A2 (AS5600s, two to a port): JST-PH 4, through-hole, vertical |
 | Left (toward the Servo Hub) | the Servo Hub's six channels | S1–S6: 3-pin 0.1" servo headers |
 | Right | the modules' servo power | P1–P4: two pads each for a Powerpole pigtail (or a 5.08 mm 2-way screw terminal) |
 | Middle | Teensy mode only | U1 Teensy 3.2 socket (2 × 14, 0.1"), I2C header to the PCA9685, motor-driver header, 5 V buck module, 6 V servo-power input |
@@ -64,8 +64,8 @@ For module *n* (1–4: FL, FR, BL, BR), with *k* = *n* − 1 as the Control Hub'
 | `ENC_3V3_n` | Jn.1, En 3.3 V pin, JP*n*E (to `+3V3_T`) | from the hub's encoder port k in hub mode; from the Teensy (jumper closed) in Teensy mode |
 | `ENC_A_n` | Jn.3, En A pin, U1 pin (Teensy map) | |
 | `ENC_B_n` | Jn.6, En B pin, U1 pin | |
-| `AS_3V3_n` | Jn.7, An 3.3 V pin, JP*n*A (to `+3V3_T`) | the analog port's own 3.3 V: never joined to the encoder's (R613 B) |
-| `AS_OUT_n` | Jn.5, An signal pin (the port's lower channel), U1 analog pin | |
+| `AS_3V3_A1`, `AS_3V3_A2` | A1 3.3 V pin, J1.7, J2.7, JP1A (to `+3V3_T`); A2 3.3 V pin, J3.7, J4.7, JP2A | the analog port's own 3.3 V, shared by the two AS5600s plugged into that port (allowed, R613 B); never joined to an encoder's |
+| `AS_OUT_n` | Jn.5, the signal pin for channel *k* on A1 (FL, FR: channels 0, 1) or A2 (BL, BR: 2, 3), U1 analog pin | |
 | `GND` | Jn.2, Jn.4, En GND, An GND, U1 GND | logic ground: a pour |
 | `SRV_PWM_n` | Jn.8, Sn signal pin | |
 | `SRV_6V_n` | Sn 6 V pin, Pn +, JP*n*V (to `VSERVO`) | from Servo Hub channel k in hub mode; from the servo supply in Teensy mode |
@@ -85,7 +85,7 @@ The face, on Servo Hub channels 4 and 5:
 | Jumper | Joins | Why |
 |---|---|---|
 | JP1E–JP4E | `ENC_3V3_n` to `+3V3_T` | the Teensy powers the encoders |
-| JP1A–JP4A | `AS_3V3_n` to `+3V3_T` | the Teensy powers the AS5600s |
+| JP1A–JP2A | `AS_3V3_A1`, `AS_3V3_A2` to `+3V3_T` | the Teensy powers the AS5600s |
 | JP1V–JP6V | `SRV_6V_n` to `VSERVO` | the servo supply powers all six channels |
 | JPG | `SGND` to `GND` | the servo signals need a common ground with the Teensy |
 
@@ -94,12 +94,11 @@ board joins them. The hubs' grounds already meet at the battery, so JPG stays op
 
 ## Hub-side connectors
 
-- **E1–E4 → Control Hub encoder ports 0–3:** JST-PH 4. Wire them so a straight JST-PH cable lands
-  3.3 V, GND, A and B on the hub's pins. Check the pin order against REV's encoder-port diagram
-  before you lay it out.
-- **A1–A4 → Control Hub analog ports 0–3:** JST-PH 4 (3.3 V, GND, and the port's two channels;
-  use the lower one, which REV numbers *n*, and leave the other open). Check REV's analog-port
-  diagram too.
+- **E1–E4 → Control Hub encoder ports 0–3:** JST-PH 4. REV's pin order is Ch B, Ch A, 3.3 V,
+  GND. Wire them so a straight JST-PH cable lands them that way.
+- **A1–A2 → Control Hub analog ports 0–1 and 2–3:** the Control Hub has only two analog ports, two
+  channels each. REV's pin order is GND, 3.3 V, the odd channel, the even channel. A1 carries FL on
+  channel 0 and FR on channel 1; A2 carries BL on 2 and BR on 3.
 - **S1–S6 → Servo Hub channels 0–5:** 3-pin servo headers (GND, 6 V, signal), with servo-to-servo
   cables. Channels 0–3 are the steering servos, 4 the eyes and 5 the eyebrows.
 - **P1–P4 → each module's servo pair:** 6 V and GND, about 2.5 A at a stall. Use traces 2 mm wide
@@ -143,7 +142,7 @@ and its ADC reads the AS5600s' 0–3.3 V directly. Its pins are 5 V tolerant.
 | Ref | Part | Mode |
 |---|---|---|
 | J1–J5 | RJ45 jack, through-hole, unshielded, latch up | both |
-| E1–E4, A1–A4 | JST-PH 4-pin vertical header (B4B-PH-K-S) | hub |
+| E1–E4, A1–A2 | JST-PH 4-pin vertical header (B4B-PH-K-S) | hub |
 | S1–S6 | 1 × 3 0.1" header | both |
 | P1–P4 | pads for Powerpole pigtails (20 AWG), or 5.08 mm 2-way terminals | both |
 | U1 | Teensy 3.2 on 2 × 14 0.1" sockets | Teensy |

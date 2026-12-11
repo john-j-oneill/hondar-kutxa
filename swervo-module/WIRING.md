@@ -32,7 +32,7 @@ every basket, the e-deck (the Swervo e-deck feature) and its holes, and the face
 
 **One hub, not two.** The Control Hub alone has what the robot needs:
 - 4 motor ports and 4 encoder ports for the drive motors.
-- 8 analog inputs (4 ports, 2 each) for the four AS5600s.
+- 4 analog inputs (2 ports, 2 channels each) for the four AS5600s, two to a port.
 - USB for the webcam, and RS-485 for the Servo Hub.
 
 The Servo Hub takes all the servos: the four steering servos, the two eyes (on one channel), and
@@ -164,7 +164,7 @@ go to the three SG90s.
 |---|---|---|
 | Motor 0, 1, 2, 3 | drive motors FL, FR, BL, BR | M1–M4 |
 | Encoder 0, 1, 2, 3 | the same motors' encoders (from the board's E1–E4) | N1–N4, then H1–H4 |
-| Analog 0, 1, 2, 3 | AS5600 FL, FR, BL, BR (from the board's A1–A4) | N1–N4, then H5–H8 |
+| Analog 0–1, 2–3 (channels 0, 1, 2, 3) | AS5600 FL, FR on port 0–1; BL, BR on port 2–3 (from the board's A1, A2) | N1–N4, then H5, H6 |
 | USB | webcam | D2 |
 | RS-485 | Servo Hub | D1 |
 
@@ -261,7 +261,7 @@ so its output stays within the hub's 0–3.3 V analog range.
 | 1 | interface board ([INTERFACE_BOARD.md](INTERFACE_BOARD.md)), with 5 RJ45 jacks, 8 JST-PH 4 headers, 6 servo headers |
 | 4 | 20 AWG Powerpole pigtails, soldered to the board's P1–P4 |
 | 6 | servo-to-servo cables, about 150 mm (Servo Hub to the board) |
-| 8 | JST-PH 4 cables, about 250 mm (the board to the Control Hub; REV's encoder and analog cables) |
+| 6 | JST-PH 4 cables, about 250 mm (the board to the Control Hub; REV's encoder and analog cables) |
 | 8 | JST-VH to Powerpole adapter cables (one at each motor, inside the module; one at each hub motor port) |
 | 5 | RJ45 keystone jacks (Cat5e or Cat6, punch-down): one per module, one for the face |
 | 5 | stranded patch cables, booted (lengths in cables.md) |

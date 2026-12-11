@@ -152,7 +152,8 @@ for i, (name, port) in enumerate([("FL", 0), ("FR", 1), ("BL", 2), ("BR", 3)]):
           via(from_block(name), [rr(BOARD_RIGHT - 4 - 6 * i), (BOARD_RIGHT - 4 - 6 * i, -95 + 8 * i), (BOARD_RIGHT, -95 + 8 * i)]), vert=120)
     cable("H%d" % (i + 1), SIGNAL, "Interface board E%d" % (i + 1), "Control Hub encoder %d" % port, "encoder (over the rear wall)", "26 AWG, 4-wire",
           "JST-PH 4 : JST-PH 4", [(BOARD_LEFT + 10 + 10 * i, BOARD_BACK), (BOARD_LEFT + 10 + 10 * i, -124), (hx + 4, CH[1])], vert=150)
-    cable("H%d" % (i + 5), SIGNAL, "Interface board A%d" % (i + 1), "Control Hub analog %d" % port, "AS5600 (over the rear wall)", "26 AWG, 4-wire",
+    if i % 2 == 0:
+      cable("H%d" % (i // 2 + 5), SIGNAL, "Interface board A%d" % (i // 2 + 1), "Control Hub analog port %d-%d" % (port, port + 1), "two AS5600s (over the rear wall)", "26 AWG, 4-wire",
           "JST-PH 4 : JST-PH 4", [(BOARD_LEFT + 50 + 10 * i, BOARD_BACK), (BOARD_LEFT + 50 + 10 * i, -124), (hx + 8, CH[1])], vert=150)
 for ch in range(6):
     cable("K%d" % (ch + 1), SERVO, "Servo Hub channel %d" % ch, "Interface board S%d" % (ch + 1), "servo channel to the board", "servo extension, 22 AWG",
@@ -304,7 +305,7 @@ def top_view():
              "servo PWM). Unplug both to swap a module.",
              "",
              "Expansion Hub: not needed (the Control Hub has",
-             "the 4 motor, 4 encoder and 4 analog ports);",
+             "the 4 motor and 4 encoder ports, and 4 analog channels);",
              "two hubs face to face leave no room for plugs."]
     for n in notes:
         out.append('<text x="%.1f" y="%.1f" font-size="11" fill="#333">%s</text>' % (lx, y, n))
