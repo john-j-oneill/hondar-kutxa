@@ -1373,6 +1373,25 @@ const SLED = {
 // REV parts, from their STEP models (mm).
 const BATTERY = { "length" : 113.5 * millimeter, "height" : 90.5 * millimeter, "thick" : 23 * millimeter };   // REV-31-1302, lead out of one end at a corner
 const BIOENNO_6AH = { "length" : 108 * millimeter, "thick" : 64 * millimeter, "height" : 69 * millimeter };  // Bioenno BLF-1206A LiFePO4 (their figures: measure)
+/**
+ * The module's connector block (see WIRING.md): everything electrical on a module comes to one block
+ * in the L's cut-away inner corner, so a module unplugs with two pulls. Four Powerpoles (motor + and -,
+ * servo 6 V and GND), bonded 2 x 2, and an RJ45 keystone jack above them (encoder, AS5600 and the
+ * servo's PWM), both facing +x (along the motor's inner face, into the robot's open middle, beside
+ * the end of that face's basket). Keystone sizes are the usual panel cut-out: print the coupon first.
+ */
+const MODULE_PORT = {
+    "face" : 90 * millimeter,          // the block's face, x (module coordinates; the inner faces are at innerEdge)
+    "wall" : 2 * millimeter,           // face wall (the keystone clips over it: 1.5-2.2 mm)
+    "side" : 1.5 * millimeter,
+    "basketGap" : 1 * millimeter,      // clear of the basket's inner wall (it drops in past the block)
+    "keystoneW" : 14.8 * millimeter,   // keystone jack cut-out (measure)
+    "keystoneH" : 16.2 * millimeter,
+    "ppFit" : 0.2 * millimeter,        // Powerpole housings' pocket clearance (each side)
+    "ppProud" : 2 * millimeter,        // housings stand this far out of the face
+    "ledge" : 1.5 * millimeter         // behind the housings, with a hole for their wires
+};
+
 const POWERPOLE_PAIR = { "long" : 15.9 * millimeter, "short" : 7.9 * millimeter, "length" : 24.6 * millimeter };   // two bonded PP15/30/45 housings
 const HUB = { "length" : 143 * millimeter, "height" : 103 * millimeter, "thick" : 29.5 * millimeter,          // REV-31-1595 / -1153 case
               "holeAlong" : 128 * millimeter, "holeAcross" : 88 * millimeter,                                // flange slots (3.4 wide)...
@@ -1590,7 +1609,8 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
             // way across. The plate (and panel) run 6 mm further toward the A end than the rails need.
             const sh = SWITCH.panel;
             const deck = zTop;
-            const reach = SWITCH.bezelShort + 4 * mm;
+            // (with the charge port, as far across as its pocket: the pair stands across the basket)
+            const reach = withPort ? POWERPOLE_PAIR.long + 0.4 * mm + 1.5 * mm + 2 * mm : SWITCH.bezelShort + 4 * mm;
             const px0 = x0 - 6 * mm;
             const px1 = x1;
             parts = append(parts, sledBox(context, id + "shelf", px0, px1, wallY, nY, face - 0.5 * mm, face + reach, deck - sh, deck));
@@ -1615,24 +1635,25 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
             if (withPort)
             {
                 // Charge / shore power port: a bonded Powerpole pair (red and black, 15.9 x 7.9) standing in a
-                // pocket under the panel, mating face flush with the panel's top; it drops in from above onto a
-                // ledge at the pocket's bottom (the wires go on through). A drop of CA in the pocket keeps it
+                // pocket under the panel, the two housings one behind the other across the basket (so the port
+                // takes only 12 mm along it), mating face flush with the panel's top. It drops in from above onto
+                // a ledge at the pocket's bottom (the wires go on through). A drop of CA in the pocket keeps it
                 // from pulling out with the charger's plug.
                 const pp = POWERPOLE_PAIR;
-                const ppx = px1 - 3 * mm - 1 * mm - pp.long / 2 - 2 * mm;
+                const ppx = px1 - 3 * mm - 1 * mm - pp.short / 2 - 2 * mm;
                 const pz0 = deck - pp.length - 2 * mm;               // the ledge's underside
-                if (ppx - pp.long / 2 - 2 * mm < sx + SWITCH.tabSpan / 2 + 0.5 * mm)
+                if (ppx - pp.short / 2 - 2 * mm < sx + SWITCH.tabSpan / 2 + 0.5 * mm)
                     throw regenError("The charge port's pocket would hit the switch's snap tabs.", []);
-                parts = append(parts, sledBox(context, id + "portPocket", ppx - pp.long / 2 - 2 * mm, ppx + pp.long / 2 + 2 * mm, wallY, nY,
-                        face - 0.5 * mm, face + reach / 2 + pp.short / 2 + 0.2 * mm + 2 * mm, pz0, deck));
-                const hy0 = face + reach / 2 - pp.short / 2 - 0.2 * mm;
-                const hy1 = face + reach / 2 + pp.short / 2 + 0.2 * mm;
-                cuts = append(cuts, sledBox(context, id + "portHole", ppx - pp.long / 2 - 0.2 * mm, ppx + pp.long / 2 + 0.2 * mm, wallY, nY, hy0, hy1,
+                const hy0 = face + 1.5 * mm;                         // the hole, across
+                const hy1 = hy0 + pp.long + 0.4 * mm;
+                parts = append(parts, sledBox(context, id + "portPocket", ppx - pp.short / 2 - 2 * mm, ppx + pp.short / 2 + 2 * mm, wallY, nY,
+                        face - 0.5 * mm, hy1 + 2 * mm, pz0, deck));
+                cuts = append(cuts, sledBox(context, id + "portHole", ppx - pp.short / 2 - 0.2 * mm, ppx + pp.short / 2 + 0.2 * mm, wallY, nY, hy0, hy1,
                         pz0 + 2 * mm, deck + 1 * mm));
-                cuts = append(cuts, sledBox(context, id + "portWires", ppx - pp.long / 2 + 2 * mm, ppx + pp.long / 2 - 2 * mm, wallY, nY, hy0 + 1.5 * mm, hy1 - 1.5 * mm,
+                cuts = append(cuts, sledBox(context, id + "portWires", ppx - pp.short / 2 + 1.5 * mm, ppx + pp.short / 2 - 1.5 * mm, wallY, nY, hy0 + 2 * mm, hy1 - 2 * mm,
                         pz0 - 1 * mm, pz0 + 2.5 * mm));
-                contents = append(contents, [vector(ppx - pp.long / 2, min(wallY + nY * hy0, wallY + nY * hy1), deck - pp.length),
-                        vector(ppx + pp.long / 2, max(wallY + nY * hy0, wallY + nY * hy1), deck), "Powerpole pair, charge port (placeholder)"]);
+                contents = append(contents, [vector(ppx - pp.short / 2, min(wallY + nY * hy0, wallY + nY * hy1), deck - pp.length),
+                        vector(ppx + pp.short / 2, max(wallY + nY * hy0, wallY + nY * hy1), deck), "Powerpole pair, charge port (placeholder)"]);
             }
             fCuboid(context, id + "switchCut", {
                     "corner1" : vector(sx - SWITCH.cutLong / 2, sy - SWITCH.cutShort / 2, deck - sh - 1 * mm),
@@ -2842,7 +2863,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                     definition.clearanceHole / 2, topZ - 1 * mm, topPlateTop + 1 * mm)]);
         }
         opBoolean(context, id + "topCuts", { "tools" : qUnion(topCuts), "targets" : top, "operationType" : BooleanOperationType.SUBTRACTION });
-        setProperty(context, { "entities" : top, "propertyType" : PropertyType.NAME, "value" : "Top plate (upper 6003, drive shaft 608, motor, servo bracket slots)" });
+        moduleConnectorBlock(context, id + "connBlock", top, armEdge, iE, topZ, topPlateTop);
+        setProperty(context, { "entities" : top, "propertyType" : PropertyType.NAME, "value" : "Top plate (upper 6003, drive shaft 608, motor, servo bracket slots, connector block)" });
 
         // ---- Drive pulley heights -----------------------------------------------------------------
         // Both drive pulleys start at the gearbox output's face: the motor pulley sits on it, the shaft
@@ -3605,6 +3627,55 @@ function faceBox(context is Context, id is Id, faceY is ValueWithUnits, u0 is Va
 {
     fCuboid(context, id, { "corner1" : vector(u0, faceY + n0, z0), "corner2" : vector(u1, faceY + n1, z1) });
     return qCreatedBy(id, EntityType.BODY);
+}
+
+/**
+ * The module's connector block (MODULE_PORT), joined to the top plate in its cut-away corner:
+ * open underneath, so the module's own leads come up the corner into the backs of the connectors.
+ * Prints with the plate, upside down.
+ */
+function moduleConnectorBlock(context is Context, id is Id, top is Query, armEdge is ValueWithUnits, iE is ValueWithUnits,
+    topZ is ValueWithUnits, topPlateTop is ValueWithUnits)
+{
+    const mm = millimeter;
+    const mp = MODULE_PORT;
+    const pp = POWERPOLE_PAIR;
+    const xf = mp.face;
+    const y0 = armEdge + mp.basketGap;
+    const ppIn = pp.long + 2 * mp.ppFit;                    // the 2 x 2 Powerpoles' pocket, square
+    const y1 = y0 + 2 * mp.side + max(ppIn, mp.keystoneW + 2 * mm);
+    const yc = (y0 + y1) / 2;
+    const ppDepth = pp.length - mp.ppProud;                 // pocket depth behind the face
+    const zk1 = topPlateTop - 2 * mm;                       // keystone cut-out, top...
+    const zk0 = zk1 - mp.keystoneH;
+    const zp1 = zk0 - 2 * mm;                               // Powerpoles below it
+    const zp0 = zp1 - ppIn;
+    const zb = zp0 - 2 * mm;                                // the block's bottom
+    if (xf - mp.wall - 30 * mm < armEdge + 3 * mm || xf - ppDepth - mp.ledge - 10 * mm < armEdge)
+        throw regenError("The module's connector block is too shallow: move MODULE_PORT.face out.", []);
+    // The block: from the corner's x = armEdge face out to the face; in the corner (x up to innerEdge) it
+    // also fills over to y = armEdge, so it joins both arms of the plate.
+    const blk = [qCreatedBy(id + "body", EntityType.BODY), qCreatedBy(id + "corner", EntityType.BODY)];
+    fCuboid(context, id + "body", { "corner1" : vector(armEdge - 0.01 * mm, y0, zb), "corner2" : vector(xf, y1, topPlateTop) });
+    fCuboid(context, id + "corner", { "corner1" : vector(armEdge - 0.01 * mm, armEdge - 0.01 * mm, topZ), "corner2" : vector(iE, y1, topPlateTop) });
+    opBoolean(context, id + "join", { "tools" : qUnion(concatenateArrays([[top], blk])), "operationType" : BooleanOperationType.UNION });
+    var cuts = [];
+    // inside: hollow behind the connectors, open at the bottom (the leads come up the corner)
+    fCuboid(context, id + "hollow", { "corner1" : vector(armEdge + 1.5 * mm, y0 + mp.side, zb - 1 * mm), "corner2" : vector(xf - mp.wall, y1 - mp.side, topZ) });
+    cuts = append(cuts, qCreatedBy(id + "hollow", EntityType.BODY));
+    // keystone cut-out through the face wall
+    fCuboid(context, id + "keystone", { "corner1" : vector(xf - mp.wall - 1 * mm, yc - mp.keystoneW / 2, zk0), "corner2" : vector(xf + 1 * mm, yc + mp.keystoneW / 2, zk1) });
+    cuts = append(cuts, qCreatedBy(id + "keystone", EntityType.BODY));
+    opBoolean(context, id + "cuts", { "tools" : qUnion(cuts), "targets" : top, "operationType" : BooleanOperationType.SUBTRACTION });
+    // Powerpole pocket: a square tube from the face back ppDepth, ending in a ledge with a hole for the wires
+    // (put back inside the hollow, then cut)
+    fCuboid(context, id + "ppTube", { "corner1" : vector(xf - ppDepth - mp.ledge, y0, zp0 - 2 * mm), "corner2" : vector(xf, y1, zp1 + 2 * mm) });
+    opBoolean(context, id + "ppTubeOn", { "tools" : qUnion([top, qCreatedBy(id + "ppTube", EntityType.BODY)]), "operationType" : BooleanOperationType.UNION });
+    fCuboid(context, id + "ppHole", { "corner1" : vector(xf - ppDepth, yc - ppIn / 2, zp0), "corner2" : vector(xf + 1 * mm, yc + ppIn / 2, zp1) });
+    fCuboid(context, id + "ppWires", { "corner1" : vector(xf - ppDepth - mp.ledge - 1 * mm, yc - ppIn / 2 + 2 * mm, zp0 + 2 * mm),
+            "corner2" : vector(xf - ppDepth + 0.5 * mm, yc + ppIn / 2 - 2 * mm, zp1 - 2 * mm) });
+    opBoolean(context, id + "ppCuts", { "tools" : qUnion([qCreatedBy(id + "ppHole", EntityType.BODY), qCreatedBy(id + "ppWires", EntityType.BODY)]),
+            "targets" : top, "operationType" : BooleanOperationType.SUBTRACTION });
 }
 
 /** A prism: a closed polygon of (x, z) points (absolute), from y0 to y1. */

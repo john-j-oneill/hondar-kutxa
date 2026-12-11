@@ -17,13 +17,20 @@
 <rect x="485.0" y="80.0" width="145.0" height="145.0" fill="#e8eef7" stroke="#5577aa" stroke-width="1.2"/>
 <rect x="485.0" y="196.0" width="29.0" height="29.0" fill="#fff" stroke="#5577aa" stroke-dasharray="3,2"/>
 <text x="557.5" y="158.3" font-size="11" text-anchor="middle" fill="#335">FR module</text>
-<rect x="50.0" y="515.0" width="145.0" height="145.0" fill="#e8eef7" stroke="#5577aa" stroke-width="1.2"/>
-<rect x="166.0" y="515.0" width="29.0" height="29.0" fill="#fff" stroke="#5577aa" stroke-dasharray="3,2"/>
-<text x="122.5" y="593.3" font-size="11" text-anchor="middle" fill="#335">BL module</text>
 <rect x="485.0" y="515.0" width="145.0" height="145.0" fill="#e8eef7" stroke="#5577aa" stroke-width="1.2"/>
 <rect x="485.0" y="515.0" width="29.0" height="29.0" fill="#fff" stroke="#5577aa" stroke-dasharray="3,2"/>
 <text x="557.5" y="593.3" font-size="11" text-anchor="middle" fill="#335">BR module</text>
-<text x="180.5" y="184.4" font-size="8" text-anchor="middle" fill="#5577aa">corner pass</text>
+<rect x="50.0" y="515.0" width="145.0" height="145.0" fill="#e8eef7" stroke="#5577aa" stroke-width="1.2"/>
+<rect x="166.0" y="515.0" width="29.0" height="29.0" fill="#fff" stroke="#5577aa" stroke-dasharray="3,2"/>
+<text x="122.5" y="593.3" font-size="11" text-anchor="middle" fill="#335">BL module</text>
+<rect x="167.5" y="227.9" width="29.0" height="29.0" fill="#cfe8cf" stroke="#373" stroke-width="1.2"/>
+<text x="182.0" y="246.0" font-size="8" text-anchor="middle" fill="#373">block</text>
+<rect x="453.1" y="197.5" width="29.0" height="29.0" fill="#cfe8cf" stroke="#373" stroke-width="1.2"/>
+<text x="467.6" y="215.6" font-size="8" text-anchor="middle" fill="#373">block</text>
+<rect x="483.5" y="483.1" width="29.0" height="29.0" fill="#cfe8cf" stroke="#373" stroke-width="1.2"/>
+<text x="498.0" y="501.2" font-size="8" text-anchor="middle" fill="#373">block</text>
+<rect x="197.9" y="513.5" width="29.0" height="29.0" fill="#cfe8cf" stroke="#373" stroke-width="1.2"/>
+<text x="212.4" y="531.7" font-size="8" text-anchor="middle" fill="#373">block</text>
 <rect x="64.5" y="341.0" width="92.8" height="156.6" fill="#fde2e2" stroke="#c33"/>
 <text x="110.9" y="428.0" font-size="10" text-anchor="middle" transform="rotate(-90 110.9 428.0)">Bioenno 6 Ah</text>
 <rect x="522.7" y="341.0" width="92.8" height="156.6" fill="#fde2e2" stroke="#c33"/>
@@ -57,36 +64,31 @@
 <text x="340.0" y="370.0" font-size="12" text-anchor="middle" fill="#999">FRONT is up</text>
 <polyline points="110.9,419.3 110.9,312.0 110.9,280.1" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
 <polyline points="570.0,418.4 570.0,311.1 570.0,279.2" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="112.6,278.4 159.0,232.0 182.2,208.8 196.7,152.2 408.4,152.2 408.4,178.3" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="571.7,277.5 525.3,231.1 502.1,207.9 487.6,151.3 426.7,151.3 426.7,177.4" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="112.6,278.4 161.9,278.4 176.4,278.4 176.4,203.0 408.4,203.0 408.4,188.5 408.4,178.3" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="571.7,277.5 522.4,277.5 507.9,277.5 507.9,202.1 426.7,202.1 426.7,187.6 426.7,177.4" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
 <polyline points="415.4,184.4 441.5,184.4 429.9,180.1" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
 <polyline points="416.3,179.2 396.0,183.5" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
 <polyline points="396.8,182.7 414.2,172.5" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="418.0,177.4 418.0,151.3 262.9,151.3 262.9,177.4" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="415.4,180.1 415.4,154.0 485.0,154.0 499.5,210.5 522.7,233.7 522.7,506.3 499.5,529.5 485.0,561.4 419.8,561.4 419.8,629.5" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="126.1,148.9 126.1,227.2 160.9,230.1 160.9,502.7 184.1,525.9 198.6,557.8 268.2,557.8 268.2,625.9" fill="none" stroke="#ff7f0e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="118.9,156.1 118.9,234.4 153.7,237.3 153.7,509.9 176.9,533.1 191.4,565.0 266.8,565.0 266.8,633.2" fill="none" stroke="#2ca02c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="119.7,155.3 119.7,233.6 154.5,236.5 154.5,509.1 177.7,532.3 192.2,564.2 273.4,564.2 273.4,632.3" fill="none" stroke="#2ca02c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="562.0,148.0 562.0,226.3 527.2,229.2 527.2,501.8 504.0,525.0 489.5,556.9 312.6,556.9 312.6,625.1" fill="none" stroke="#ff7f0e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="555.6,154.4 555.6,232.7 520.8,235.6 520.8,508.2 497.6,531.4 483.1,563.3 312.0,563.3 312.0,631.4" fill="none" stroke="#2ca02c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="556.5,153.5 556.5,231.8 521.7,234.7 521.7,507.3 498.5,530.5 484.0,562.4 318.7,562.4 318.7,630.6" fill="none" stroke="#2ca02c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="127.9,582.1 206.2,582.1 206.2,556.0 357.0,556.0 357.0,624.2" fill="none" stroke="#ff7f0e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="118.9,591.1 197.2,591.1 197.2,565.0 353.8,565.0 353.8,633.2" fill="none" stroke="#2ca02c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="119.7,590.3 198.0,590.3 198.0,564.2 360.4,564.2 360.4,632.3" fill="none" stroke="#2ca02c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="563.7,581.3 485.4,581.3 485.4,555.2 401.3,555.2 401.3,623.3" fill="none" stroke="#ff7f0e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="555.6,589.4 477.3,589.4 477.3,563.3 399.0,563.3 399.0,631.4" fill="none" stroke="#2ca02c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="556.5,588.5 478.2,588.5 478.2,562.4 405.7,562.4 405.7,630.6" fill="none" stroke="#2ca02c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="129.8,145.2 208.1,145.2 208.1,146.7 253.0,146.7 253.0,172.8" fill="none" stroke="#1f77b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="565.6,144.4 487.3,144.4 487.3,145.8 259.7,145.8 259.7,171.9" fill="none" stroke="#1f77b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="131.5,578.5 131.5,500.2 166.3,497.3 166.3,224.7 189.5,201.5 204.0,145.0 266.3,145.0 266.3,171.1" fill="none" stroke="#1f77b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="567.4,577.6 567.4,499.3 532.6,496.4 532.6,223.8 509.4,200.6 494.9,144.1 273.0,144.1 273.0,170.2" fill="none" stroke="#1f77b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="284.9,113.4 284.9,146.7 279.1,146.7 279.1,172.8" fill="none" stroke="#1f77b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="410.5,112.5 410.5,145.8 282.9,145.8 282.9,171.9" fill="none" stroke="#1f77b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="349.0,105.8 349.0,145.0 494.0,145.0 508.5,201.5 531.7,224.7 531.7,497.3 508.5,520.5 494.0,552.4 407.0,552.4 407.0,620.6" fill="none" stroke="#1f77b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="253.0,187.3 253.0,161.2 187.8,161.2 173.2,217.8 150.1,241.0 150.1,513.5 173.2,536.8 187.8,568.6 239.9,568.6 239.9,636.8" fill="none" stroke="#9467bd" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<polyline points="333.6,112.5 333.6,160.3 188.6,160.3 174.1,216.9 150.9,240.1 150.9,512.7 174.1,535.9 188.6,567.8 232.1,567.8 232.1,635.9" fill="none" stroke="#9467bd" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-<text x="177.6" y="326.5" font-size="10" text-anchor="middle" fill="#333" transform="rotate(-90 177.6 326.5)">left trunk</text>
-<text x="502.4" y="326.5" font-size="10" text-anchor="middle" fill="#333" transform="rotate(90 502.4 326.5)">right trunk</text>
+<polyline points="418.0,177.4 418.0,155.7 262.9,155.7 262.9,177.4" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="415.4,180.1 415.4,190.2 415.4,204.7 505.3,204.7 505.3,535.3 419.8,535.3 419.8,549.8 419.8,629.5" fill="none" stroke="#d62728" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="185.6,238.8 178.3,256.2 178.3,531.7 268.2,531.7 268.2,546.2 268.2,625.9" fill="none" stroke="#ff7f0e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="178.3,246.0 171.1,263.4 171.1,538.9 269.7,538.9 269.7,553.4 269.7,633.2" fill="none" stroke="#2ca02c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="472.1,207.5 454.7,200.2 509.8,200.2 509.8,530.8 312.6,530.8 312.6,545.3 312.6,625.1" fill="none" stroke="#ff7f0e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="464.8,214.7 447.4,207.5 502.5,207.5 502.5,538.1 314.0,538.1 314.0,552.6 314.0,632.3" fill="none" stroke="#2ca02c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="217.8,522.7 235.2,529.9 357.0,529.9 357.0,544.4 357.0,624.2" fill="none" stroke="#ff7f0e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="210.5,529.9 227.9,537.2 358.4,537.2 358.4,551.7 358.4,631.4" fill="none" stroke="#2ca02c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="504.3,491.4 511.5,474.0 511.5,529.1 401.3,529.1 401.3,543.6 401.3,623.3" fill="none" stroke="#ff7f0e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="497.0,498.6 504.3,481.2 504.3,536.3 402.8,536.3 402.8,550.8 402.8,630.6" fill="none" stroke="#2ca02c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="189.2,235.2 182.0,252.6 182.0,197.5 253.0,197.5 253.0,183.0 253.0,172.8" fill="none" stroke="#1f77b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="475.7,203.8 458.3,196.6 259.7,196.6 259.7,182.1 259.7,171.9" fill="none" stroke="#1f77b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="221.4,519.1 238.8,526.3 183.7,526.3 183.7,195.7 266.3,195.7 266.3,181.2 266.3,171.1" fill="none" stroke="#1f77b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="507.9,487.7 515.2,470.3 515.2,194.8 273.0,194.8 273.0,180.3 273.0,170.2" fill="none" stroke="#1f77b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="284.9,113.4 284.9,151.1 279.1,151.1 279.1,172.8" fill="none" stroke="#1f77b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="410.5,112.5 410.5,150.2 282.9,150.2 282.9,171.9" fill="none" stroke="#1f77b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="349.0,105.8 363.5,181.2 363.5,195.7 514.3,195.7 514.3,526.3 407.0,526.3 407.0,540.8 407.0,620.6" fill="none" stroke="#1f77b4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="253.0,187.3 253.0,197.5 253.0,212.0 167.5,212.0 167.5,542.5 239.9,542.5 239.9,557.0 239.9,636.8" fill="none" stroke="#9467bd" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<polyline points="333.6,112.5 319.1,196.6 319.1,211.1 168.3,211.1 168.3,541.7 232.1,541.7 232.1,556.2 232.1,635.9" fill="none" stroke="#9467bd" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<text x="195.0" y="326.5" font-size="10" text-anchor="middle" fill="#333" transform="rotate(-90 195.0 326.5)">cable ring</text>
 <text x="660.0" y="80.0" font-size="13" font-weight="bold">Key</text>
 <line x1="660.0" y1="96.0" x2="688.0" y2="96.0" stroke="#d62728" stroke-width="3"/>
 <text x="696.0" y="100.0" font-size="11">Battery power (red +, black -)</text>
@@ -98,21 +100,26 @@
 <text x="696.0" y="154.0" font-size="11">Servo (PWM, 3-wire)</text>
 <line x1="660.0" y1="168.0" x2="688.0" y2="168.0" stroke="#9467bd" stroke-width="3"/>
 <text x="696.0" y="172.0" font-size="11">Data (RS-485, USB)</text>
-<text x="660.0" y="210.0" font-size="12" font-weight="bold">Left trunk (left basket, above the battery)</text>
-<text x="660.0" y="226.0" font-size="11">P3, M1, E1, A1, S3, D1, D2</text>
-<text x="660.0" y="250.0" font-size="12" font-weight="bold">Right trunk (right basket, above the battery)</text>
-<text x="660.0" y="266.0" font-size="11">P4, P9, M2, E2, A2, S4, S7</text>
-<text x="660.0" y="290.0" font-size="11" fill="#333">Trunks run along each side basket's inner wall,</text>
-<text x="660.0" y="305.0" font-size="11" fill="#333">between 100 and 116 mm up, tied through the</text>
-<text x="660.0" y="320.0" font-size="11" fill="#333">zip-tie slot pairs (2.5 mm ties) every 25.6 mm.</text>
-<text x="660.0" y="335.0" font-size="11" fill="#333">Between baskets they turn through the open</text>
-<text x="660.0" y="350.0" font-size="11" fill="#333">20 mm corner square of each module (corner pass).</text>
-<text x="660.0" y="365.0" font-size="11" fill="#333">Bundle each module's motor, encoder and AS5600</text>
-<text x="660.0" y="380.0" font-size="11" fill="#333">cables together from the module to the hub.</text>
-<text x="660.0" y="395.0" font-size="11" fill="#333">Separate motor power from the sensor and data</text>
-<text x="660.0" y="410.0" font-size="11" fill="#333">cables by the width of the bundle where you can.</text>
-<text x="660.0" y="425.0" font-size="11" fill="#333"></text>
-<text x="660.0" y="440.0" font-size="11" fill="#333">Expansion Hub: not needed (the Control Hub has</text>
-<text x="660.0" y="455.0" font-size="11" fill="#333">the 4 motor, 4 encoder and 4 analog ports);</text>
-<text x="660.0" y="470.0" font-size="11" fill="#333">two hubs face to face leave no room for plugs.</text>
+<text x="660.0" y="210.0" font-size="12" font-weight="bold">Ring, front side</text>
+<text x="660.0" y="225.0" font-size="11">P3, P4, P9, M2, N2, V1, V2, V3, V4, S7, D1, D2</text>
+<text x="660.0" y="245.0" font-size="12" font-weight="bold">Ring, left side</text>
+<text x="660.0" y="260.0" font-size="11">P3, M1, N1, V1, V3, D1, D2</text>
+<text x="660.0" y="280.0" font-size="12" font-weight="bold">Ring, right side</text>
+<text x="660.0" y="295.0" font-size="11">P4, P9, M2, N2, M4, N4, V4, S7</text>
+<text x="660.0" y="315.0" font-size="12" font-weight="bold">Ring, rear side</text>
+<text x="660.0" y="330.0" font-size="11">P9, M1, N1, M2, N2, M3, N3, M4, N4, V3, S7, D1, D2</text>
+<text x="660.0" y="350.0" font-size="11" fill="#333">The ring runs round the robot's open middle,</text>
+<text x="660.0" y="365.0" font-size="11" fill="#333">against the middle-side faces of the baskets'</text>
+<text x="660.0" y="380.0" font-size="11" fill="#333">inner walls, 100-116 mm up, tied through the</text>
+<text x="660.0" y="395.0" font-size="11" fill="#333">walls' zip-tie slot pairs (2.5 mm ties).</text>
+<text x="660.0" y="410.0" font-size="11" fill="#333">Cables leave it only to go over a basket's inner</text>
+<text x="660.0" y="425.0" font-size="11" fill="#333">wall to their device.</text>
+<text x="660.0" y="440.0" font-size="11" fill="#333">Each module's harness starts at its connector</text>
+<text x="660.0" y="455.0" font-size="11" fill="#333">block (green): a 2 x 2 Powerpole block (motor,</text>
+<text x="660.0" y="470.0" font-size="11" fill="#333">servo power) and a patch cable (encoder, AS5600,</text>
+<text x="660.0" y="485.0" font-size="11" fill="#333">servo PWM). Unplug both to swap a module.</text>
+<text x="660.0" y="500.0" font-size="11" fill="#333"></text>
+<text x="660.0" y="515.0" font-size="11" fill="#333">Expansion Hub: not needed (the Control Hub has</text>
+<text x="660.0" y="530.0" font-size="11" fill="#333">the 4 motor, 4 encoder and 4 analog ports);</text>
+<text x="660.0" y="545.0" font-size="11" fill="#333">two hubs face to face leave no room for plugs.</text>
 </svg>

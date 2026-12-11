@@ -18,11 +18,8 @@ def P(x, y):
     return (CX + x * S, CY - y * S)
 
 # ---- places (mm) ----
-# corner passes: the 20 mm square at each module's inner corner, open top to floor
-FLc, FRc, BLc, BRc = (-110, 110), (110, 110), (-110, -110), (110, -110)
-LT, RT = -126, 126           # side trunks: along each side basket's inner wall, above the battery
-FT = 149                     # front basket: between the inner-wall sleds and the face's insides
-RRT = -132                   # rear basket: inside of the Control Hub's lid
+RING = 114                   # the cable ring: along the middle-side faces of the baskets' inner walls (at +-120),
+                             # tied through the walls' zip-tie slots, 100-116 mm up
 SERVO_HUB = (-55, 131)
 BUS = (52, 131)              # splitters and fuses, hanging under the power panel
 PANEL = (52, 128)
@@ -32,35 +29,59 @@ EYES = [(-43, 172), (43, 172)]
 BROW = (0, 176)
 FUSE_L, FUSE_R = (-158, 62), (158, 62)
 BATT_L, BATT_R = (-158, -34), (158, -34)
-# where each module's cables leave it (motor bundle: motor power, encoder, AS5600; servo: MG995)
+# Each module's connector block (2 x 2 Powerpoles + RJ45 keystone), in its cut-away inner corner, sticking
+# out into the middle along one basket's inner wall (the module's motor-side face: the modules turn by 90
+# degrees round the robot). Module centre, block centre, and where its harness joins the ring.
 MOD = {
-    "FL": {"c": (-150, 150), "motor": (-150, 96), "servo": (-96, 150)},
-    "FR": {"c": (150, 150), "motor": (150, 96), "servo": (96, 150)},
-    "BL": {"c": (-150, -150), "motor": (-96, -150), "servo": (-150, -96)},
-    "BR": {"c": (150, -150), "motor": (96, -150), "servo": (150, -96)},
+    "FL": {"c": (-150, 150), "block": (-109, 88), "ring": (-RING, 76)},
+    "FR": {"c": (150, 150), "block": (88, 109), "ring": (76, RING)},
+    "BR": {"c": (150, -150), "block": (109, -88), "ring": (RING, -76)},
+    "BL": {"c": (-150, -150), "block": (-88, -109), "ring": (-76, -RING)},
 }
 
-def route_front_to_rear(side, start, end, front_y=FT, rear_y=RRT):
-    """A run from the front basket to the rear basket down one side trunk."""
-    s = -1 if side == "L" else 1
-    t = LT if side == "L" else RT
-    return [start, (start[0], front_y), (s * 100, front_y), (s * 110, 110), (t, 94), (t, -94), (s * 110, -110), (s * 100, rear_y), (end[0], rear_y), end]
+def ring_pos(p):
+    """Distance round the ring, counter-clockwise (looking down) from its front-right corner."""
+    x, y = p
+    R = RING
+    if abs(y - R) < 1e-6:
+        return R - x
+    if abs(x + R) < 1e-6:
+        return 2 * R + (R - y)
+    if abs(y + R) < 1e-6:
+        return 4 * R + (x + R)
+    return 6 * R + (y + R)
 
-def module_to_rear(name, end):
-    m = MOD[name]
-    if name in ("BL", "BR"):
-        return [m["c"], m["motor"], (m["motor"][0], RRT), (end[0], RRT), end]
-    s = -1 if name == "FL" else 1
-    t = LT if name == "FL" else RT
-    return [m["c"], m["motor"], (t, 94), (t, -94), (s * 110, -110), (s * 100, RRT), (end[0], RRT), end]
+def ring_path(a, b):
+    """The shorter way round the ring from a to b (both on it)."""
+    R = RING
+    corners = [(R, R), (-R, R), (-R, -R), (R, -R)]
+    per = 8 * R
+    pa, pb = ring_pos(a), ring_pos(b)
+    fwd = (pb - pa) % per
+    if fwd <= per / 2:
+        cs = sorted([c for c in corners if 0 < (ring_pos(c) - pa) % per < fwd], key=lambda c: (ring_pos(c) - pa) % per)
+    else:
+        back = (pa - pb) % per
+        cs = sorted([c for c in corners if 0 < (pa - ring_pos(c)) % per < back], key=lambda c: (pa - ring_pos(c)) % per)
+    return [a] + cs + [b]
 
-def servo_to_front(name, end):
+def dev(point, x=None):
+    """From the ring, over a basket's inner wall, to a device in it (x: where along the basket to cross)."""
+    if abs(point[1]) > 100:
+        x = point[0] if x is None else x
+        s_ = 1 if point[1] > 0 else -1
+        return [(x, s_ * RING), (x, s_ * 124), point]
+    y = point[1] if x is None else x
+    s_ = 1 if point[0] > 0 else -1
+    return [(s_ * RING, y), (s_ * 124, y), point]
+
+def via(a, b):
+    """Route a (ending on the ring) then round the ring to route b (starting on it)."""
+    return a[:-1] + ring_path(a[-1], b[0]) + b[1:]
+
+def from_block(name):
     m = MOD[name]
-    if name in ("FL", "FR"):
-        return [m["c"], m["servo"], (m["servo"][0], FT), (end[0], FT), end]
-    s = -1 if name == "BL" else 1
-    t = LT if name == "BL" else RT
-    return [m["c"], m["servo"], (t, -94), (t, 94), (s * 110, 110), (s * 100, FT), (end[0], FT), end]
+    return [m["block"], m["ring"]]
 
 # ---- the cables ----
 # id, group, from, to, what, gauge, ends, route, vertical allowance (mm: drops/rises at the ends), min bend radius
@@ -84,14 +105,15 @@ def cable(cid, group, frm, to, what, gauge, ends, route, vert=150, bend=None, no
 
 PP30 = "Powerpole (30 A contacts)"
 PP15 = "Powerpole (15 A contacts)"
+rev = lambda r: list(reversed(r))
 cable("P1", POWER, "Left battery", "Left fuse", "battery lead, 15 A fuse", "battery's own lead", "Powerpole : fused Powerpole pigtail",
       [BATT_L, (BATT_L[0], 40), FUSE_L], vert=60)
 cable("P2", POWER, "Right battery", "Right fuse", "battery lead, 15 A fuse", "battery's own lead", "Powerpole : fused Powerpole pigtail",
       [BATT_R, (BATT_R[0], 40), FUSE_R], vert=60)
 cable("P3", POWER, "Left fuse", "Battery bus (B1)", "left battery to the bus", "14 AWG pair", PP30 + " both ends",
-      [FUSE_L, (LT, 94), FLc, (-100, FT), (BUS[0] - 6, FT), (BUS[0] - 6, BUS[1])])
+      via(rev(dev(FUSE_L)), dev((BUS[0] - 6, BUS[1]))))
 cable("P4", POWER, "Right fuse", "Battery bus (B1)", "right battery to the bus", "14 AWG pair", PP30 + " both ends",
-      [FUSE_R, (RT, 94), FRc, (100, FT), (BUS[0] + 6, FT), (BUS[0] + 6, BUS[1])])
+      via(rev(dev(FUSE_R)), dev((BUS[0] + 6, BUS[1]))))
 cable("P5", POWER, "Charge port (power panel)", "Battery bus (B1)", "charge / shore power in, 15 A fuse", "14 AWG pair",
       "panel Powerpole pair : fused " + PP30, [PANEL, (PANEL[0] + 18, PANEL[1]), (BUS[0] + 10, BUS[1])], vert=80)
 cable("P6", POWER, "Battery bus (B1)", "Power switch", "bus to switch, 20 A main fuse", "14 AWG pair",
@@ -99,31 +121,34 @@ cable("P6", POWER, "Battery bus (B1)", "Power switch", "bus to switch, 20 A main
 cable("P7", POWER, "Power switch", "Switched bus (B2)", "switch to the switched splitter", "14 AWG pair",
       "XT30 : " + PP30, [(PANEL[0] - 14, PANEL[1]), (BUS[0] - 2, BUS[1] + 4)], vert=80)
 cable("P8", POWER, "Switched bus (B2)", "Servo Hub", "Servo Hub power", "16 AWG pair", PP30 + " : XT30",
-      [BUS, (BUS[0], FT), (SERVO_HUB[0], FT), SERVO_HUB], vert=120)
+      [BUS, (BUS[0], 146), (SERVO_HUB[0], 146), SERVO_HUB], vert=120)
 cable("P9", POWER, "Switched bus (B2)", "Control Hub", "Control Hub power", "14 AWG pair", PP30 + " : XT30",
-      route_front_to_rear("R", BUS, (CH[0] + 55, CH[1])), vert=200)
+      via(rev(dev(BUS)), dev((CH[0] + 55, CH[1]))), vert=200)
 for i, (name, port) in enumerate([("FL", 0), ("FR", 1), ("BL", 2), ("BR", 3)]):
-    end = (CH[0] - 52 + 30 * port, CH[1])
-    cable("M%d" % (i + 1), MOTOR, name + " drive motor", "Control Hub motor %d" % port, "motor power (stall about 8.5 A, briefly)",
-          "16 AWG pair", "motor JST-VH : JST-VH-to-Powerpole adapter : " + PP15 + " extension : Powerpole-to-JST-VH at the hub",
-          module_to_rear(name, end), vert=180)
-    cable("E%d" % (i + 1), SIGNAL, name + " motor encoder", "Control Hub encoder %d" % port, "quadrature encoder", "26 AWG, 4-wire",
-          "JST-PH 4 : JST-PH 4 (REV encoder cable, or an extension)", module_to_rear(name, (end[0] + 4, end[1])), vert=180)
-    cable("A%d" % (i + 1), SIGNAL, name + " AS5600", "Control Hub analog %d" % port, "steering angle (0-3.3 V)", "26 AWG, 3 used of 4",
-          "AS5600 header (3.3 V, GND, OUT) : JST-PH 4 (3.3 V, GND, signal)", module_to_rear(name, (end[0] + 8, end[1])), vert=120)
+    hx = CH[0] - 52 + 30 * port
+    blk = from_block(name)
+    cable("M%d" % (i + 1), MOTOR, name + " block: motor pair", "Control Hub motor %d" % port, "motor power (stall about 8.5 A, briefly)",
+          "16 AWG pair", PP15 + " (red, black; in the 2 x 2 block) : Powerpole-to-JST-VH adapter at the hub",
+          via(blk, dev((hx, CH[1]))), vert=120)
+    cable("N%d" % (i + 1), SIGNAL, name + " block: RJ45", "Control Hub encoder %d + analog %d" % (port, port),
+          "encoder (4 wires) and AS5600 (3 wires); the 8th wire, the PWM, peels off into V%d just past the plug" % (i + 1),
+          "Ethernet patch cable (stranded, 24-26 AWG), cut", "RJ45, booted : JST-PH 4 (encoder) + JST-PH 4 (analog)",
+          via(blk, dev((hx + 6, CH[1]))), vert=120)
 for i, (name, ch) in enumerate([("FL", 0), ("FR", 1), ("BL", 2), ("BR", 3)]):
-    cable("S%d" % (i + 1), SERVO, name + " steering servo (MG995)", "Servo Hub channel %d" % ch, "steering servo, 6 V (stall about 2.5 A)",
-          "22 AWG servo extension", "servo 3-pin : servo 3-pin", servo_to_front(name, (SERVO_HUB[0] - 10 + 4 * ch, SERVO_HUB[1])), vert=150)
+    cable("V%d" % (i + 1), SERVO, name + " block: servo pair + PWM", "Servo Hub channel %d" % ch,
+          "steering servo, 6 V (stall about 2.5 A): power on the Powerpoles, PWM from N%d" % (i + 1),
+          "20 AWG pair + N%d's PWM wire" % (i + 1), PP15 + " (white 6 V, blue GND; in the 2 x 2 block) : servo 3-pin at the Servo Hub",
+          via(from_block(name), dev((SERVO_HUB[0] - 10 + 4 * ch, SERVO_HUB[1]))), vert=120)
 cable("S5", SERVO, "Left eye SG90", "Servo Hub channel 4", "eye", "servo lead (+ extension)", "servo 3-pin : servo 3-pin",
-      [EYES[0], (EYES[0][0], FT), (SERVO_HUB[0] + 8, FT), (SERVO_HUB[0] + 8, SERVO_HUB[1])], vert=60)
+      [EYES[0], (EYES[0][0], 146), (SERVO_HUB[0] + 8, 146), (SERVO_HUB[0] + 8, SERVO_HUB[1])], vert=60)
 cable("S6", SERVO, "Right eye SG90", "Servo Hub channel 5", "eye", "servo lead + extension", "servo 3-pin : servo 3-pin",
-      [EYES[1], (EYES[1][0], FT), (SERVO_HUB[0] + 10, FT), (SERVO_HUB[0] + 10, SERVO_HUB[1])], vert=60)
-cable("S7", SERVO, "Eyebrow SG90", "Control Hub servo 0 (5 V)", "eyebrows", "26 AWG servo extension", "servo 3-pin : servo 3-pin",
-      route_front_to_rear("R", BROW, (CH[0] + 40, CH[1])), vert=150)
+      [EYES[1], (EYES[1][0], 146), (SERVO_HUB[0] + 10, 146), (SERVO_HUB[0] + 10, SERVO_HUB[1])], vert=60)
+cable("S7", SERVO, "Eyebrow SG90", "Control Hub servo 0 (5 V)", "eyebrows", "22 AWG servo extension", "servo 3-pin : servo 3-pin",
+      via(rev(dev(BROW, 10)), dev((CH[0] + 40, CH[1]))), vert=150)
 cable("D1", DATA, "Control Hub RS-485", "Servo Hub RS-485", "Servo Hub link", "JST-PH 3", "JST-PH 3 : JST-PH 3 (REV RS-485 cable)",
-      route_front_to_rear("L", SERVO_HUB, (CH[0] - 64, CH[1])), vert=150)
+      via(rev(dev(SERVO_HUB)), dev((CH[0] - 64, CH[1]))), vert=150)
 cable("D2", DATA, "Webcam (C920)", "Control Hub USB", "camera", "the webcam's own USB lead (about 1.5 m)", "USB-A : Control Hub USB",
-      route_front_to_rear("L", WEBCAM, (CH[0] - 70, CH[1])), vert=150, bend="25 mm (about 6 x its OD)",
+      via(rev(dev(WEBCAM, -10)), dev((CH[0] - 70, CH[1]))), vert=150, bend="25 mm (about 6 x its OD)",
       note="coil the spare in the rear basket (hook-and-loop), loops 50 mm or more across")
 
 def length(route):
@@ -174,7 +199,12 @@ def top_view():
         out.append(rect(min(sx * 100, sx * 120), min(sy * 100, sy * 120), max(sx * 100, sx * 120), max(sy * 100, sy * 120),
                         fill="#fff", stroke="#5577aa", stroke_dasharray="3,2"))
         out.append(text(m["c"][0], m["c"][1] - 4, name + " module", 11, fill="#335"))
-    out.append(text(-110, 128, "corner pass", 8, fill="#5577aa"))
+    for name, m in MOD.items():
+        bx, by = m["block"]
+        horiz = abs(by) > abs(bx)
+        w, h = (20, 20) if True else (20, 20)
+        out.append(rect(bx - 10, by - 10, bx + 10, by + 10, fill="#cfe8cf", stroke="#373", stroke_width=1.2))
+        out.append(text(bx, by - 2.5, "block", 8, fill="#373"))
     # contents
     out.append(rect(BATT_L[0] - 32, -88, BATT_L[0] + 32, 20, fill="#fde2e2", stroke="#c33"))
     out.append(text(BATT_L[0], -40, "Bioenno 6 Ah", 10, transform="rotate(-90 %.1f %.1f)" % P(BATT_L[0], -40)))
@@ -215,9 +245,7 @@ def top_view():
         offs[g] = k + 1
         o = {POWER: 0, MOTOR: 2.5, SIGNAL: -2.5, SERVO: 5, DATA: -5}[g] + (k % 4) * 0.6
         out.append(poly(c["route"], COL[g], 2.4 if g == POWER else 1.6, None, (o, o)))
-    # labels on the trunks
-    out.append(text(LT + 14, 30, "left trunk", 10, fill="#333", transform="rotate(-90 %.1f %.1f)" % P(LT + 14, 30)))
-    out.append(text(RT - 14, 30, "right trunk", 10, fill="#333", transform="rotate(90 %.1f %.1f)" % P(RT - 14, 30)))
+    out.append(text(-RING + 14, 30, "cable ring", 10, fill="#333", transform="rotate(-90 %.1f %.1f)" % P(-RING + 14, 30)))
     # legend and trunk contents
     lx = CX + W_ROBOT / 2 * S + 30
     ly = CY - W_ROBOT / 2 * S
@@ -226,25 +254,29 @@ def top_view():
         y = ly + 20 + i * 18
         out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="3"/>' % (lx, y - 4, lx + 28, y - 4, COL[g]))
         out.append('<text x="%.1f" y="%.1f" font-size="11">%s</text>' % (lx + 36, y, GROUP_NAME[g]))
-    def in_trunk(c, side):
-        t = LT if side == "L" else RT
-        return any(abs(x - t) < 0.1 and abs(y) < 95 for x, y in c["route"])
+    def on_side(c, side):
+        R = RING
+        test = {"L": lambda x, y: abs(x + R) < 0.1, "R": lambda x, y: abs(x - R) < 0.1,
+                "F": lambda x, y: abs(y - R) < 0.1, "B": lambda x, y: abs(y + R) < 0.1}[side]
+        pts = c["route"]
+        return any(test(*p) and test(*q) for p, q in zip(pts, pts[1:]))
     y = ly + 130
-    for side, lab in [("L", "Left trunk (left basket, above the battery)"), ("R", "Right trunk (right basket, above the battery)")]:
-        ids = [c["id"] for c in CABLES if in_trunk(c, side)]
+    for side, lab in [("F", "Ring, front side"), ("L", "Ring, left side"), ("R", "Ring, right side"), ("B", "Ring, rear side")]:
+        ids = [c["id"] for c in CABLES if on_side(c, side)]
         out.append('<text x="%.1f" y="%.1f" font-size="12" font-weight="bold">%s</text>' % (lx, y, lab))
-        y += 16
-        out.append('<text x="%.1f" y="%.1f" font-size="11">%s</text>' % (lx, y, ", ".join(ids)))
-        y += 24
-    notes = ["Trunks run along each side basket's inner wall,",
-             "between 100 and 116 mm up, tied through the",
-             "zip-tie slot pairs (2.5 mm ties) every 25.6 mm.",
-             "Between baskets they turn through the open",
-             "20 mm corner square of each module (corner pass).",
-             "Bundle each module's motor, encoder and AS5600",
-             "cables together from the module to the hub.",
-             "Separate motor power from the sensor and data",
-             "cables by the width of the bundle where you can.",
+        y += 15
+        out.append('<text x="%.1f" y="%.1f" font-size="11">%s</text>' % (lx, y, ", ".join(ids) or "-"))
+        y += 20
+    notes = ["The ring runs round the robot's open middle,",
+             "against the middle-side faces of the baskets'",
+             "inner walls, 100-116 mm up, tied through the",
+             "walls' zip-tie slot pairs (2.5 mm ties).",
+             "Cables leave it only to go over a basket's inner",
+             "wall to their device.",
+             "Each module's harness starts at its connector",
+             "block (green): a 2 x 2 Powerpole block (motor,",
+             "servo power) and a patch cable (encoder, AS5600,",
+             "servo PWM). Unplug both to swap a module.",
              "",
              "Expansion Hub: not needed (the Control Hub has",
              "the 4 motor, 4 encoder and 4 analog ports);",
