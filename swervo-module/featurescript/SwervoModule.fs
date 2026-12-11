@@ -1296,7 +1296,8 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
             name = params.sledType == SledType.HUB ? "Swervo sled: Control or Expansion Hub" : "Swervo sled: Servo Hub";
         }
         const sled = qUnion(parts);
-        opBoolean(context, id + "join", { "tools" : sled, "operationType" : BooleanOperationType.UNION });
+        if (size(parts) > 1)                                 // (a union of one body is an error)
+            opBoolean(context, id + "join", { "tools" : sled, "operationType" : BooleanOperationType.UNION });
         opBoolean(context, id + "cuts", { "tools" : qUnion(cuts), "targets" : sled, "operationType" : BooleanOperationType.SUBTRACTION });
         setProperty(context, { "entities" : sled, "propertyType" : PropertyType.NAME, "value" : name });
         if (used > room)
