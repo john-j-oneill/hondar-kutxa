@@ -128,9 +128,11 @@ vertical dovetail tail (6 mm at the neck, 9 at the tip, 4 deep, 42 tall)
 whose top slopes down 45° to the tip. A basket's end walls have matching
 slots, open at the bottom. Lowered from above between two modules, the
 slots drop over the tails until the basket hangs on their sloped tops,
-which also pull it in against the blocks. Then two M3 bolts per end go
-through the basket's wall, the inner tail and the inner pillar, with a
-washer and nylock on the pillar's back face. Those bolts sit at different
+which also pull it in against the blocks. Then three M3 bolts per end, to
+keep it snug and stop it twisting: two through the basket's wall, the inner
+tail and the inner pillar, and one at the outer corner through the
+basket's wall, the block and the outer pillar (just beside the outer tail),
+each with a washer and nylock on the pillar's back face. Those bolts sit at different
 heights on a module's +X face (6 and 26 mm under the plate) and +Y face (13
 and 19), so the pairs through the inner pillar miss each other; so each
 basket has an A end (module's +X face) and a B end (the next module's +Y
@@ -251,7 +253,8 @@ Bought parts:
 | 2 | M3 × ~8 (`#swervo_pulleyClampScrew`) | drive pulley clamps |
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) |
 | 4 | M3 × 6 | AS5600 board up into the bosses under its pad |
-| 4 | M3 × 35, washer and nylock nut | baskets to the module (2 per inner face: basket wall 3 mm, tail 4, block 6, inner pillar 14, washer and nut) |
+| 4 | M3 × 35, washer and nylock nut | baskets to the module, through the inner pillar (2 per inner face: basket wall 3 mm, tail 4, block 6, pillar 14, washer and nut) |
+| 2 | M3 × 30, washer and nylock nut | baskets to the module at the outer corners (1 per inner face: basket wall 7, block 6, pillar 10, washer and nut) |
 
 Printed parts (PETG unless noted):
 
