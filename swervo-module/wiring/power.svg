@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="28" font-size="18" font-weight="bold">Swervo outreach robot: power one-line</text>
+<text x="20" y="46" font-size="11" fill="#555">Red: battery side (always live). Orange: switched. Fuses are inline ATC/ATO blade holders with Powerpole ends.</text>
+<rect x="20" y="80" width="150" height="50" rx="6" fill="#fde2e2" stroke="#333"/>
+<text x="95" y="102" font-size="12" text-anchor="middle" font-weight="bold">Left Bioenno 6 Ah</text>
+<text x="95" y="117" font-size="10" text-anchor="middle" fill="#444">12 A cont., 24 A 2 s</text>
+<rect x="20" y="180" width="150" height="50" rx="6" fill="#fde2e2" stroke="#333"/>
+<text x="95" y="202" font-size="12" text-anchor="middle" font-weight="bold">Right Bioenno 6 Ah</text>
+<text x="95" y="217" font-size="10" text-anchor="middle" fill="#444">12 A cont., 24 A 2 s</text>
+<rect x="20" y="300" width="150" height="50" rx="6" fill="#fff3c4" stroke="#333"/>
+<text x="95" y="322" font-size="12" text-anchor="middle" font-weight="bold">Charge / shore port</text>
+<text x="95" y="337" font-size="10" text-anchor="middle" fill="#444">panel Powerpole pair</text>
+<rect x="330" y="170" width="120" height="70" rx="6" fill="#fde2e2" stroke="#333"/>
+<text x="390" y="202" font-size="12" text-anchor="middle" font-weight="bold">Bus B1</text>
+<text x="390" y="217" font-size="10" text-anchor="middle" fill="#444">Powerpole 4-way</text>
+<rect x="520" y="180" width="110" height="50" rx="6" fill="#fff3c4" stroke="#333"/>
+<text x="575" y="202" font-size="12" text-anchor="middle" font-weight="bold">REV switch</text>
+<text x="575" y="217" font-size="10" text-anchor="middle" fill="#444">XT30, power panel</text>
+<rect x="700" y="170" width="120" height="70" rx="6" fill="#ffe8cc" stroke="#333"/>
+<text x="760" y="202" font-size="12" text-anchor="middle" font-weight="bold">Bus B2</text>
+<text x="760" y="217" font-size="10" text-anchor="middle" fill="#444">Powerpole 3-way</text>
+<rect x="850" y="80" width="120" height="50" rx="6" fill="#e5e5e5" stroke="#333"/>
+<text x="910" y="102" font-size="12" text-anchor="middle" font-weight="bold">Servo Hub</text>
+<text x="910" y="117" font-size="10" text-anchor="middle" fill="#444">XT30, 6 V servos</text>
+<rect x="850" y="280" width="120" height="50" rx="6" fill="#e5e5e5" stroke="#333"/>
+<text x="910" y="302" font-size="12" text-anchor="middle" font-weight="bold">Control Hub</text>
+<text x="910" y="317" font-size="10" text-anchor="middle" fill="#444">XT30, own fuse</text>
+<polyline points="170,105 250,105 250,190 330,190" fill="none" stroke="#d62728" stroke-width="3"/>
+<text x="256" y="98" font-size="10" fill="#333">P1, P3: 14 AWG</text>
+<rect x="198" y="97" width="34" height="16" rx="3" fill="#fff3c4" stroke="#b80"/>
+<text x="215" y="109" font-size="10" text-anchor="middle">F1 15A</text>
+<polyline points="170,205 330,205" fill="none" stroke="#d62728" stroke-width="3"/>
+<text x="256" y="198" font-size="10" fill="#333">P2, P4: 14 AWG</text>
+<rect x="198" y="197" width="34" height="16" rx="3" fill="#fff3c4" stroke="#b80"/>
+<text x="215" y="209" font-size="10" text-anchor="middle">F2 15A</text>
+<polyline points="170,325 250,325 250,222 330,222" fill="none" stroke="#d62728" stroke-width="3"/>
+<text x="256" y="318" font-size="10" fill="#333">P5: 14 AWG</text>
+<rect x="198" y="317" width="34" height="16" rx="3" fill="#fff3c4" stroke="#b80"/>
+<text x="215" y="329" font-size="10" text-anchor="middle">F3 15A</text>
+<polyline points="450,205 520,205" fill="none" stroke="#d62728" stroke-width="3"/>
+<text x="470" y="198" font-size="10" fill="#333">P6</text>
+<rect x="470" y="212" width="34" height="16" rx="3" fill="#fff3c4" stroke="#b80"/>
+<text x="487" y="224" font-size="10" text-anchor="middle">F4 20A</text>
+<polyline points="630,205 700,205" fill="none" stroke="#ff7f0e" stroke-width="3"/>
+<text x="650" y="198" font-size="10" fill="#333">P7</text>
+<polyline points="820,190 835,190 835,105 850,105" fill="none" stroke="#ff7f0e" stroke-width="3"/>
+<text x="760" y="140" font-size="10" fill="#333">P8 16 AWG</text>
+<polyline points="820,222 835,222 835,305 850,305" fill="none" stroke="#ff7f0e" stroke-width="3"/>
+<text x="760" y="270" font-size="10" fill="#333">P9 14 AWG</text>
+<text x="700" y="160" font-size="10" fill="#555">3rd leg: spare (lights, etc.)</text>
+<text x="20" y="378" font-size="11" fill="#333">Charging: switch OFF; a 14.6 V LiFePO4 charger (6 A max) in the charge port charges both packs through F1-F3.</text>
+<text x="20" y="392" font-size="11" fill="#333">Shore power: switch ON with a regulated 13.6 V supply (10 A or more) in the charge port: it runs the robot and floats the packs.</text>
+<text x="20" y="406" font-size="11" fill="#333">Never drive with the 14.6 V charger plugged in: the hubs' absolute maximum is 15 V.</text>
+<text x="20" y="420" font-size="11" fill="#333">Before the two packs first meet on the bus, charge each one full on its own (their own DC jacks), so they start level.</text>
+</svg>

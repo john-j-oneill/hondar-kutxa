@@ -185,7 +185,7 @@ out by the plate. Sizes come from REV's STEP models.
 |---|---|---|---|
 | Battery | 5 (rails 1–5 with the switch on 6–7) | 31.5 mm | a sleeve round the battery (floor, far side and ends, 45 mm high, one end lower for the lead) so it lifts out with the sled; the battery on edge, lead at the top of one end |
 | Bioenno 12 V 6 Ah (BLF-1206A LiFePO4, 108 × 64 × 69 mm) | 5 | the whole basket (it fills it) | the battery on its side against the plate, 64 mm across, on a 5 mm floor with 20 mm stops at its ends; the far wall's rail tips (1.5 mm away) keep it against the plate, so nothing wraps round it. A 20 mm hook-and-loop strap holds it down: under the floor in a channel, up through a slot at each end (between battery and stop) and over the top. Not FTC-legal: outreach only |
-| Power switch | 2 | 23 mm (at the rim only) | a 3 mm panel at the rim with a rib under each end; the sled runs 6 mm further toward the A end (the battery side) than its rails need, so the switch fits between the ribs; the REV switch (without its bracket) snaps down into a 26.0 × 10.5 mm hole lying along the basket, rocker up, bezel on the panel, body hanging below. Prints on its back |
+| Power switch (and charge port) | 2, or 3 with the charge port (on by default) | 23 mm (at the rim only) | with the charge port: the switch at the A end and a Powerpole pair (charge / shore power) at the B end, standing in a pocket under the panel, its mating face flush with the panel's top; it drops in from above onto a ledge (wires on through) and a drop of CA keeps it from pulling out with the charger's plug (see WIRING.md). Otherwise: a 3 mm panel at the rim with a rib under each end; the sled runs 6 mm further toward the A end (the battery side) than its rails need, so the switch fits between the ribs; the REV switch (without its bracket) snaps down into a 26.0 × 10.5 mm hole lying along the basket, rocker up, bezel on the panel, body hanging below. Prints on its back |
 | Control or Expansion Hub | all 7, as two brackets on rails 1–2 and 6–7, bolts midway between each pair | 35.8 mm, to its lid (the plugs are on the ledge round the lid, below it) | two brackets, each on the pair of rails at one end, with the hub bridging between them, on edge, USB edge up, its back flat on the brackets (6 mm thick); 4 × M3 × 18 socket head screws (`#swervo_hubScrew`), heads sunk in counterbores in the brackets' backs (tighten them with a hex key before the brackets go in; the basket wall then stops them backing out), through the brackets, between each pair's slots, and the hub's own mounting holes (88 × 128 mm) to nylocks on the hub's flange; the brackets run up past the rim to the hub's top holes |
 | Servo Hub | 3 | 20.8 mm, plus its servo plugs | the Servo Hub on end (85.7 mm up, 47.6 along the basket) on a 3-rail plate that backs all of it, held by one column of its holes (2 bolts, 76.2 mm apart, midway between the first two slots; its other column would land on the third slot). M3 × 14 (`#swervo_servoHubScrew`) through the 6.35 mm case to nylocks; the holes are #10 clearance, so use washers |
 
@@ -197,10 +197,16 @@ placeholder (not printed) to check fit. Still to do: a catch to hold sleds
 down if the robot tips over.
 
 The outreach layout: a Bioenno 6 Ah sled in the left and right baskets (in
-parallel), the Control Hub and Expansion Hub on the rear basket's two walls,
-and the face on the front basket with the Servo Hub (rails 1–3) and the power
-switch (rails 5–6) on its inner wall. The webcam goes in past the inner wall's
-sleds, so fit it first.
+parallel, on the outer wall, on the 5 rails nearer the rear), the Control Hub
+alone on the rear basket's outer wall (two hubs face to face leave no room for
+their plugs; one hub has all the ports this robot needs), and the face on the
+front basket with the Servo Hub (rails 1–3) and the power panel (switch and
+charge port, rails 5–7) on its inner wall. The webcam goes in past the inner
+wall's sleds, so fit it first. How it's all wired: [WIRING.md](WIRING.md).
+
+Every basket's inner wall has pairs of zip-tie slots (3.5 × 1.8 mm) midway
+between its rails, 8 and 24 mm below the rim, for the cable trunks
+(`FRAME.tieSlotZs`).
 
 ### The face: eyes and webcam
 

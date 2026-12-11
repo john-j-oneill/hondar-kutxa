@@ -231,6 +231,9 @@ const FRAME = {
     "basketWall" : 3 * millimeter,
     "basketFloor" : 3 * millimeter,
     "slotBacking" : 3 * millimeter,     // Basket wall left behind each slot (the bolts go through it)
+    "tieSlotZs" : [8 * millimeter, 24 * millimeter],   // Zip-tie slot pairs in the baskets' inner walls: centres this far below the rim
+    "tieSlotWidth" : 3.5 * millimeter,  // ... for ties up to 2.5 mm wide
+    "tieSlotHeight" : 1.8 * millimeter, // ... and 1.2 thick
     "basketWidth" : 80 * millimeter,    // Basket tub's width in from the robot's side (hubs and battery stand on edge in it);
                                         // its end walls still reach across the module's face to the inner dovetail
     "accessoryPitch" : 16 * millimeter  // M3 holes along the basket's outer wall for bolting things on
@@ -1257,6 +1260,19 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             cuts = append(cuts, prismYZ(context, oid, xw0, xw0 + wall + 2 * mm, [vector(wy0, wz0), vector(wy1, wz0), vector(wy1, wzr),
                     vector((wy0 + wy1) / 2, wz1), vector(wy0, wzr), vector(wy0, wz0)]));
         }
+        // Zip-tie slots through the inner wall, between the rails, near the rim: a small tie through a pair
+        // (one above the other) holds a cable bundle running along the basket against the wall, above
+        // whatever sits in it (see WIRING.md).
+        for (var ti = 0; ti < size(g.accessoryXs); ti += 1)
+        {
+            for (var tz in FRAME.tieSlotZs)
+            {
+                const tid = id + ("tie" ~ toString(ti) ~ "_" ~ toString(roundToPrecision(tz / mm, 0)));
+                fCuboid(context, tid, { "corner1" : vector(g.accessoryXs[ti] - FRAME.tieSlotWidth / 2, yIn - wall - 1 * mm, top - tz - FRAME.tieSlotHeight / 2),
+                        "corner2" : vector(g.accessoryXs[ti] + FRAME.tieSlotWidth / 2, yIn + 1 * mm, top - tz + FRAME.tieSlotHeight / 2) });
+                cuts = append(cuts, qCreatedBy(tid, EntityType.BODY));
+            }
+        }
         // M3 holes along the outer wall, between the rails, two rows, for bolting accessories on: the bolt
         // goes on through a sled's outer flange (which has the same holes) to a nylock inside the sled.
         var ai = 0;
@@ -1357,6 +1373,7 @@ const SLED = {
 // REV parts, from their STEP models (mm).
 const BATTERY = { "length" : 113.5 * millimeter, "height" : 90.5 * millimeter, "thick" : 23 * millimeter };   // REV-31-1302, lead out of one end at a corner
 const BIOENNO_6AH = { "length" : 108 * millimeter, "thick" : 64 * millimeter, "height" : 69 * millimeter };  // Bioenno BLF-1206A LiFePO4 (their figures: measure)
+const POWERPOLE_PAIR = { "long" : 15.9 * millimeter, "short" : 7.9 * millimeter, "length" : 24.6 * millimeter };   // two bonded PP15/30/45 housings
 const HUB = { "length" : 143 * millimeter, "height" : 103 * millimeter, "thick" : 29.5 * millimeter,          // REV-31-1595 / -1153 case
               "holeAlong" : 128 * millimeter, "holeAcross" : 88 * millimeter,                                // flange slots (3.4 wide)...
               "flange" : 9.6 * millimeter };                                                                 // ...through this much case
@@ -1423,6 +1440,11 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
     {
         annotation { "Name" : "Holds" }
         params.sledType is SledType;
+        if (params.sledType == SledType.SWITCH)
+        {
+            annotation { "Name" : "Charge / shore power port beside it (Powerpole pair)", "Default" : true }
+            params.chargePort is boolean;
+        }
         annotation { "Group Name" : "In which baskets (none ticked: at the origin)", "Collapsed By Default" : false }
         {
             basketCheckboxes(params);
@@ -1443,7 +1465,9 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         const g = basketGeometry();
         const c = params.dovetailFit;
         // Rails each sled spans: a hub's bolts are then midway between the two rails of each end bracket.
-        const nSlots = (params.sledType == SledType.BATTERY || params.sledType == SledType.BIOENNO_6AH) ? 5 : (params.sledType == SledType.HUB ? 7 : (params.sledType == SledType.SERVO_HUB ? 3 : 2));
+        const withPort = params.sledType == SledType.SWITCH && params.chargePort;
+        const nSlots = (params.sledType == SledType.BATTERY || params.sledType == SledType.BIOENNO_6AH) ? 5 : (params.sledType == SledType.HUB ? 7 :
+                (params.sledType == SledType.SERVO_HUB || withPort ? 3 : 2));
         const f = params.firstRail - 1;
         if (f + nSlots > size(g.railXs))
             throw regenError("This sled needs " ~ toString(nSlots) ~ " rails and the basket has " ~ toString(size(g.railXs)) ~
@@ -1584,20 +1608,44 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
                 opDeleteBodies(context, ribId + "deleteSketch", { "entities" : qCreatedBy(ribId + "sketch", EntityType.BODY) });
                 parts = append(parts, qCreatedBy(ribId, EntityType.BODY));
             }
-            const sx = (px0 + px1) / 2;
+            // With the charge port, the switch sits at the A end (between the A rib and the port's pocket) and the
+            // Powerpole pair at the B end.
+            const sx = withPort ? px0 + 3 * mm + 1 * mm + SWITCH.tabSpan / 2 : (px0 + px1) / 2;
             const sy = wallY + nY * (face + reach / 2);
+            if (withPort)
+            {
+                // Charge / shore power port: a bonded Powerpole pair (red and black, 15.9 x 7.9) standing in a
+                // pocket under the panel, mating face flush with the panel's top; it drops in from above onto a
+                // ledge at the pocket's bottom (the wires go on through). A drop of CA in the pocket keeps it
+                // from pulling out with the charger's plug.
+                const pp = POWERPOLE_PAIR;
+                const ppx = px1 - 3 * mm - 1 * mm - pp.long / 2 - 2 * mm;
+                const pz0 = deck - pp.length - 2 * mm;               // the ledge's underside
+                if (ppx - pp.long / 2 - 2 * mm < sx + SWITCH.tabSpan / 2 + 0.5 * mm)
+                    throw regenError("The charge port's pocket would hit the switch's snap tabs.", []);
+                parts = append(parts, sledBox(context, id + "portPocket", ppx - pp.long / 2 - 2 * mm, ppx + pp.long / 2 + 2 * mm, wallY, nY,
+                        face - 0.5 * mm, face + reach / 2 + pp.short / 2 + 0.2 * mm + 2 * mm, pz0, deck));
+                const hy0 = face + reach / 2 - pp.short / 2 - 0.2 * mm;
+                const hy1 = face + reach / 2 + pp.short / 2 + 0.2 * mm;
+                cuts = append(cuts, sledBox(context, id + "portHole", ppx - pp.long / 2 - 0.2 * mm, ppx + pp.long / 2 + 0.2 * mm, wallY, nY, hy0, hy1,
+                        pz0 + 2 * mm, deck + 1 * mm));
+                cuts = append(cuts, sledBox(context, id + "portWires", ppx - pp.long / 2 + 2 * mm, ppx + pp.long / 2 - 2 * mm, wallY, nY, hy0 + 1.5 * mm, hy1 - 1.5 * mm,
+                        pz0 - 1 * mm, pz0 + 2.5 * mm));
+                contents = append(contents, [vector(ppx - pp.long / 2, min(wallY + nY * hy0, wallY + nY * hy1), deck - pp.length),
+                        vector(ppx + pp.long / 2, max(wallY + nY * hy0, wallY + nY * hy1), deck), "Powerpole pair, charge port (placeholder)"]);
+            }
             fCuboid(context, id + "switchCut", {
                     "corner1" : vector(sx - SWITCH.cutLong / 2, sy - SWITCH.cutShort / 2, deck - sh - 1 * mm),
                     "corner2" : vector(sx + SWITCH.cutLong / 2, sy + SWITCH.cutShort / 2, deck + 1 * mm) });
             cuts = append(cuts, qCreatedBy(id + "switchCut", EntityType.BODY));
-            if ((px1 - px0) / 2 - 3 * mm < SWITCH.tabSpan / 2 + 0.5 * mm)
+            if (!withPort && (px1 - px0) / 2 - 3 * mm < SWITCH.tabSpan / 2 + 0.5 * mm)
                 throw regenError("The switch's ribs would hit its snap tabs.", []);
-            contents = [[vector(sx - SWITCH.bezelLong / 2, sy - SWITCH.bezelShort / 2, deck), vector(sx + SWITCH.bezelLong / 2, sy + SWITCH.bezelShort / 2, deck + SWITCH.bezelHeight),
+            contents = concatenateArrays([contents, [[vector(sx - SWITCH.bezelLong / 2, sy - SWITCH.bezelShort / 2, deck), vector(sx + SWITCH.bezelLong / 2, sy + SWITCH.bezelShort / 2, deck + SWITCH.bezelHeight),
                          "Switch bezel and rocker (placeholder)"],
                         [vector(sx - SWITCH.cutLong / 2, sy - SWITCH.cutShort / 2, deck - SWITCH.bodyDepth), vector(sx + SWITCH.cutLong / 2, sy + SWITCH.cutShort / 2, deck - sh),
-                         "Switch body (placeholder)"]];
+                         "Switch body (placeholder)"]]]);
             used = face + reach;
-            name = "Swervo sled: power switch";
+            name = withPort ? "Swervo sled: power switch and charge port" : "Swervo sled: power switch";
         }
         else
         {
