@@ -228,8 +228,8 @@ const FRAME = {
     "basketWall" : 3 * millimeter,
     "basketFloor" : 3 * millimeter,
     "slotBacking" : 3 * millimeter,     // Basket wall left behind each slot (the bolts go through it)
-    "bulge" : 12 * millimeter,          // Basket's inner wall bulges this far into the robot's middle...
-    "bulgeLength" : 160 * millimeter,   // ...over this length, so a Control Hub (103 mm across) fits flat
+    "basketWidth" : 80 * millimeter,    // Basket tub's width in from the robot's side (hubs and battery stand on edge in it);
+                                        // its end walls still reach across the module's face to the inner dovetail
     "accessoryPitch" : 16 * millimeter  // M3 holes along the basket's outer wall for bolting things on
 };
 
@@ -614,7 +614,8 @@ function couponLabel(context is Context, id is Id, text is string, centre is Vec
 // =====================================================================================
 // Swervo basket: the frame between two modules. Four of these and four modules make the
 // robot (FRAME.robotSize square). Each is a U-section tub as long as the gap between two
-// modules, top flush with their top plates, hanging on the modules' dovetails: lowered
+// modules and basketWidth wide (its end walls reach on across the module's face to the
+// inner dovetail), top flush with their top plates, hanging on the modules' dovetails: lowered
 // from above, its end walls' slots drop over the tails until it hangs on their 45 degree
 // tops. Three M3s at each end (two bolts through the inner tail, one screw into an insert in
 // the outer tail) keep it snug and stop it twisting; the dovetails carry the load.
@@ -636,8 +637,9 @@ export enum BasketContents
 }
 
 const DOVETAIL_FIT_BOUNDS = { (millimeter) : [0, 0.2, 1] } as LengthBoundSpec;
-const HUB_SIZE = [143 * millimeter, 103 * millimeter, 32 * millimeter];      // REV Control / Expansion Hub (approximate: check)
-const BATTERY_SIZE = [113.5 * millimeter, 90.5 * millimeter, 23 * millimeter]; // REV slim battery (measured)
+// Placeholders stand on edge: [along the basket, across it, up].
+const HUB_SIZE = [143 * millimeter, 32 * millimeter, 103 * millimeter];      // REV Control / Expansion Hub (approximate: check)
+const BATTERY_SIZE = [113.5 * millimeter, 23 * millimeter, 90.5 * millimeter]; // REV slim battery (measured)
 
 annotation { "Feature Type Name" : "Swervo basket",
              "Feature Type Description" : "The frame between two Swervo modules: a tub hanging on their dovetails" }
@@ -663,39 +665,44 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         const xB = wheelbase - iE - FRAME.blockJut;
         const xMid = (xA + xB) / 2;
         const yOut = -oE;                                    // flush with the robot's side
-        const yIn = iE;
-        const yBulge = iE + FRAME.bulge;
-        const halfBulge = FRAME.bulgeLength / 2;
+        const yIn = yOut + FRAME.basketWidth;               // the tub's inner wall
+        const yEnd = iE;                                     // the end walls reach to here (the inner dovetail)
         const tailTop = top - FRAME.tailTopBelowPlate;
         const c = params.dovetailFit;
         const endThick = FRAME.tailDepth + c + FRAME.slotBacking;   // end wall where the slots are
         const boss = FRAME.tailFlare / 2 + c + 2.5 * mm;            // half-width of the thick part round each slot
         const uSpots = [iE - pillarLen / 2, FRAME.outerTailU];
-        if (xB - xA < FRAME.bulgeLength + 2 * endThick)
-            throw regenError("The robot is too small for these baskets: raise robotSize or shorten the bulge.", []);
+        if (xB - xA < 2 * endThick + 50 * mm)
+            throw regenError("The robot is too small for these baskets: raise robotSize.", []);
+        if (yIn > yEnd)
+            throw regenError("The basket is wider than the module.", []);
 
         // ---- Shell: outer solid less the cavity ----
         fCuboid(context, id + "body", { "corner1" : vector(xA, yOut, bottom), "corner2" : vector(xB, yIn, top) });
-        fCuboid(context, id + "bulge", { "corner1" : vector(xMid - halfBulge, yIn - 0.01 * mm, bottom), "corner2" : vector(xMid + halfBulge, yBulge, top) });
-        var solids = [qCreatedBy(id + "body", EntityType.BODY), qCreatedBy(id + "bulge", EntityType.BODY)];
+        var solids = [qCreatedBy(id + "body", EntityType.BODY)];
         var basket = qUnion(solids);
-        opBoolean(context, id + "shell", { "tools" : basket, "operationType" : BooleanOperationType.UNION });
         fCuboid(context, id + "cavity", { "corner1" : vector(xA + wall, yOut + wall, bottom + FRAME.basketFloor),
                 "corner2" : vector(xB - wall, yIn - wall, top + 1 * mm) });
-        fCuboid(context, id + "bulgeCavity", { "corner1" : vector(xMid - halfBulge + wall, yIn - wall - 0.01 * mm, bottom + FRAME.basketFloor),
-                "corner2" : vector(xMid + halfBulge - wall, yBulge - wall, top + 1 * mm) });
-        opBoolean(context, id + "hollow", { "tools" : qUnion([qCreatedBy(id + "cavity", EntityType.BODY), qCreatedBy(id + "bulgeCavity", EntityType.BODY)]),
+        opBoolean(context, id + "hollow", { "tools" : qCreatedBy(id + "cavity", EntityType.BODY),
                 "targets" : basket, "operationType" : BooleanOperationType.SUBTRACTION });
 
-        // ---- Thick end-wall bosses round each slot, at both ends ----
+        // ---- Thick end walls: a flange from the tub's inner wall across to the inner dovetail, and a
+        // boss round each slot, at both ends ----
         var bosses = [];
+        for (var e in [0, 1])
+        {
+            const fid = id + ("flange" ~ toString(e));
+            const x0 = e == 0 ? xA : xB - endThick;
+            fCuboid(context, fid, { "corner1" : vector(x0, yIn - wall, bottom), "corner2" : vector(x0 + endThick, yEnd, top) });
+            bosses = append(bosses, qCreatedBy(fid, EntityType.BODY));
+        }
         for (var u in uSpots)
         {
             for (var e in [0, 1])
             {
                 const bid = id + ("boss" ~ toString(e) ~ "_" ~ toString(size(bosses)));
                 const x0 = e == 0 ? xA : xB - endThick;
-                fCuboid(context, bid, { "corner1" : vector(x0, max(yOut, u - boss), bottom), "corner2" : vector(x0 + endThick, min(yIn, u + boss), top) });
+                fCuboid(context, bid, { "corner1" : vector(x0, max(yOut, u - boss), bottom), "corner2" : vector(x0 + endThick, min(yEnd, u + boss), top) });
                 bosses = append(bosses, qCreatedBy(bid, EntityType.BODY));
             }
         }
@@ -734,7 +741,7 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
             const oid = id + ("wires" ~ toString(e));
             const xw0 = e == 0 ? xA - 1 * mm : xB - wall - 1 * mm;
             fCuboid(context, oid, { "corner1" : vector(xw0, FRAME.outerTailU + boss + 2 * mm, bottom + FRAME.basketFloor + 5 * mm),
-                    "corner2" : vector(xw0 + wall + 2 * mm, uSpots[0] - boss - 2 * mm, top - 8 * mm) });
+                    "corner2" : vector(xw0 + wall + 2 * mm, min(uSpots[0] - boss, yIn - wall) - 2 * mm, top - 8 * mm) });
             cuts = append(cuts, qCreatedBy(oid, EntityType.BODY));
         }
         // M3 holes along the outer wall, two rows, for bolting accessories on (bolt and nylock).
@@ -766,13 +773,13 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         if (params.contents != BasketContents.NONE)
         {
             const sz = params.contents == BasketContents.HUB ? HUB_SIZE : BATTERY_SIZE;
-            const yc = params.contents == BasketContents.HUB ? (yOut + wall + yBulge - wall) / 2 : (yOut + yIn) / 2;
+            const yc = (yOut + yIn) / 2;
             fCuboid(context, id + "contents", {
                     "corner1" : vector(xMid - sz[0] / 2, yc - sz[1] / 2, bottom + FRAME.basketFloor),
                     "corner2" : vector(xMid + sz[0] / 2, yc + sz[1] / 2, bottom + FRAME.basketFloor + sz[2]) });
             setProperty(context, { "entities" : qCreatedBy(id + "contents", EntityType.BODY), "propertyType" : PropertyType.NAME,
-                    "value" : (params.contents == BasketContents.HUB ? "Hub" : "Battery") ~ " placeholder (not printed)" });
-            const room = params.contents == BasketContents.HUB ? (yBulge - wall) - (yOut + wall) : (yIn - wall) - (yOut + wall);
+                    "value" : (params.contents == BasketContents.HUB ? "Hub" : "Battery") ~ " placeholder, on edge (not printed)" });
+            const room = (yIn - wall) - (yOut + wall);
             if (room < sz[1] + 1 * mm)
                 reportFeatureWarning(context, id, "The placeholder is tighter than 0.5 mm a side across the basket.");
         }

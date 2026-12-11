@@ -116,10 +116,12 @@ would hit.
 
 The robot is four modules in the corners of a 400 mm square
 (`FRAME.robotSize`) and four **Swervo basket**s between them, each a tub
-188 mm long and 100 mm wide (112 mm at a bulge in the middle of its inner
-wall, so a Control Hub fits flat), 55 mm deep, its top flush with the top
-plates. All four are the same part, and each prints as built, floor down,
-without supports.
+188 mm long, 80 mm wide in from the robot's side (`basketWidth`) and 55 mm
+deep, its top flush with the top plates. Its end walls carry on across the
+module's face to the inner dovetail, so the joint is still 100 mm wide. The
+hubs and battery stand on edge in it (a hub then stands about 50 mm above
+the basket). All four baskets are the same part, and each prints as built,
+floor down, without supports.
 
 **The joint is a dovetail; the bolts only keep it snug.** On both inner
 faces of a module's top plate, a block juts 6 mm into the bay at the inner
@@ -140,8 +142,9 @@ face), and goes in one way round.
 
 The feature dialog has the dovetail clearance (each side, default 0.2 mm:
 print one basket end and check it slides on with a push) and a placeholder
-box to check what fits: a Control or Expansion Hub (143 × 103 × 32, from
-REV's figures: check yours) or the slim battery (113.5 × 90.5 × 23). The
+box, on edge, to check what fits: a Control or Expansion Hub (143 × 103 ×
+32, from memory of REV's figures: check yours) or the slim battery (113.5 ×
+90.5 × 23). The
 outer wall has two rows of M3 holes every 16 mm for bolting things on, and
 each end wall a big opening between the dovetails for wiring into the
 modules. Mate connectors at the bolt holes pair with the modules' "Frame
