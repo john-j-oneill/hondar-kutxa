@@ -1055,7 +1055,6 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 const xOut = ex - sIn * (ribU + cradleT);              // the plate's outer end
                 const xOf = function(t) { return xOut + sIn * t; };
                 const slopeK = tan(BASKET_SLOPE);
-                const zb0 = bz - halfZ - abs(ex - colIn) * tan(BASKET_SLOPE);   // the column's top
                 const zTop = bz + halfZ;
                 const tR = cradleT;                                    // the rib's inside
                 // column: 8 mm wide, ending 1 mm outboard of the servo's centre or 1 mm outside the webcam bay;
@@ -1064,6 +1063,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 const colIn = ei == 0 ? min(ex - 1 * mm, xMid - bayOut - 1 * mm) : max(ex + 1 * mm, xMid + bayOut + 1 * mm);
                 const tC1 = abs(colIn - xOut);
                 const tC0 = tC1 - 8 * mm;
+                const zb0 = bz - halfZ - abs(ex - colIn) * tan(BASKET_SLOPE);   // the column's top
                 const tCap = abs(xMid - sIn * capHalf - xOut);
                 const tEnd = abs(xMid - xOut);
                 var pts = [vector(xOf(0 * mm), zb0), vector(xOf(tR), zb0), vector(xOf((tR + tC0) / 2), zb0 + (tC0 - tR) / 2 * slopeK),
