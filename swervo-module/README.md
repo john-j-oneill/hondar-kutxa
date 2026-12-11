@@ -252,7 +252,8 @@ and webcam window are pointed at the top (the eye holes flat 2 mm under the
 rim, a 10 mm bridge), and everything behind the face wall starts from the
 floor or slopes up from the wall at 35° (`BASKET_SLOPE`): each eye's servo
 plate stands on a rib at its outer end and a column under the servo, its
-underside peaked or rising between them; the eyebrow servo's plate stands on
+underside peaked between them and rising past the column to the plate's
+inner end, 3 mm past the servo; the eyebrow servo's plate stands on
 a fin up the middle of the wall above the webcam; the webcam's strap bosses
 go down to the floor. The dovetail slots' roofs (9 mm across) are left as
 short bridges.

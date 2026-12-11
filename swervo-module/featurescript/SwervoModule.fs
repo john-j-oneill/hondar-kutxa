@@ -1034,11 +1034,9 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             const crankN1 = crankN0 + 5 * mm;
             const bTabN = crankN1 - FACE.splineEngage + FACE.sg90SplineToTab;   // the brow servo's tabs' top face
             const bBodyZ = zs + FACE.sg90SplineFromEnd - FACE.sg90Length / 2;  // its body hangs down from the spline
-            const capTop = zs - 14.5 * mm;      // the eye cradles' middles stop here, below the crank's sweep...
-            const capHalf = 20 * mm;            // ... this far either side of the middle
+            const capTop = zs - 14.5 * mm;      // below the crank's sweep: nothing fixed above this...
+            const capHalf = 20 * mm;            // ... this far either side of the middle (but the eyebrow servo's plate)
             const halfZ = FACE.sg90TabSpan / 2 + 3 * mm;
-            if (capTop < eyeZ + bodyZOff - halfZ + 5 * mm)
-                throw regenError("The eyebrow crank runs into the eye servos' cradles: make FACE.browDrop smaller or the eyes smaller.", []);
             for (var ei = 0; ei < 2; ei += 1)
             {
                 const ex = eyeXs[ei];
@@ -1048,8 +1046,8 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 //   - a rib at its outer end, from the floor up, on the wall outside the eye's hole;
                 //   - a column under the servo's outer side, from the floor (outside the webcam bay);
                 //   - between rib and column the plate's underside peaks at BASKET_SLOPE; past the column, toward
-                //     the middle, it rises at BASKET_SLOPE until it meets the top, which in the middle is cut down
-                //     to capTop, out of the eyebrow crank's way.
+                //     the middle, it rises at BASKET_SLOPE to the plate's inner end, 3 mm past the servo's body
+                //     (nothing further in: the eyebrow mechanism has its own fin).
                 // t runs from the plate's outer end toward the middle.
                 const sIn = ei == 0 ? 1 : -1;
                 const xOut = ex - sIn * (ribU + cradleT);              // the plate's outer end
@@ -1064,18 +1062,14 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 const tC1 = abs(colIn - xOut);
                 const tC0 = tC1 - 8 * mm;
                 const zb0 = bz - halfZ - abs(ex - colIn) * tan(BASKET_SLOPE);   // the column's top
-                const tCap = abs(xMid - sIn * capHalf - xOut);
-                const tEnd = abs(xMid - xOut);
+                const tIn = abs(ex - xOut) + FACE.sg90Width / 2 + 0.3 * mm + 3 * mm;   // the plate's inner end
+                if (tIn > abs(xMid - sIn * capHalf - xOut))
+                    throw regenError("The eye servo cradles run into the eyebrow mechanism: check the face.", []);
+                const zIn = zb0 + (tIn - tC1) * slopeK;
+                if (zb0 + (abs(ex - xOut) + FACE.sg90Width / 2 + 0.3 * mm - tC1) * slopeK > bz - FACE.sg90Length / 2 - 0.3 * mm - 2 * mm)
+                    throw regenError("The eye servo cradles' undersides come up into the servos: check the face.", []);
                 var pts = [vector(xOf(0 * mm), zb0), vector(xOf(tR), zb0), vector(xOf((tR + tC0) / 2), zb0 + (tC0 - tR) / 2 * slopeK),
-                        vector(xOf(tC0), zb0), vector(xOf(tC1), zb0)];
-                const tMeetCap = tC1 + (capTop - zb0) / slopeK;             // where the rising underside meets capTop
-                const tMeetTop = tC1 + (zTop - zb0) / slopeK;               // ... or the full-height top
-                if (tMeetTop <= tCap)
-                    pts = concatenateArrays([pts, [vector(xOf(tMeetTop), zTop)]]);
-                else if (tMeetCap >= tCap)
-                    pts = concatenateArrays([pts, [vector(xOf(min(tMeetCap, tEnd)), capTop), vector(xOf(tCap), capTop), vector(xOf(tCap), zTop)]]);
-                else
-                    pts = concatenateArrays([pts, [vector(xOf(tCap), zb0 + (tCap - tC1) * slopeK), vector(xOf(tCap), zTop)]]);
+                        vector(xOf(tC0), zb0), vector(xOf(tC1), zb0), vector(xOf(tIn), zIn), vector(xOf(tIn), zTop)];
                 pts = concatenateArrays([pts, [vector(xOf(0 * mm), zTop), vector(xOf(0 * mm), zb0)]]);
                 faceParts = append(faceParts, prismXZ(context, id + ("cradle" ~ toString(ei)), faceY + tabN - cradleT, faceY + tabN, pts));
                 faceParts = append(faceParts, faceBox(context, id + ("rib" ~ toString(ei)), faceY, min(xOf(0 * mm), xOf(tR)), max(xOf(0 * mm), xOf(tR)),
