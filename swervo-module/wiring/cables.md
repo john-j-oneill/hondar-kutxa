@@ -9,29 +9,29 @@ and 50 mm of slack, rounded up to 50 mm. Check each against the robot before cri
 |---|---|---|---|---|---|---|---|
 | P1 | Left battery | Left fuse | battery lead, 15 A fuse | battery's own lead | Powerpole : fused Powerpole pigtail | 250 mm | 5 mm |
 | P2 | Right battery | Right fuse | battery lead, 15 A fuse | battery's own lead | Powerpole : fused Powerpole pigtail | 250 mm | 5 mm |
-| P3 | Left fuse | Battery bus (B1, under the deck) | left battery to the bus | 14 AWG pair | Powerpole (30 A contacts) both ends | 650 mm | 10 mm |
-| P4 | Right fuse | Battery bus (B1, under the deck) | right battery to the bus | 14 AWG pair | Powerpole (30 A contacts) both ends | 600 mm | 10 mm |
-| P5 | Charge port (deck) | Battery bus (B1) | charge / shore power in, 15 A fuse | 14 AWG pair | panel Powerpole pair : fused Powerpole (30 A contacts) | 200 mm | 10 mm |
-| P6 | Battery bus (B1) | Power switch (deck) | bus to switch, 20 A main fuse | 14 AWG pair | Powerpole (30 A contacts) : XT30 (to suit the REV switch) | 150 mm | 10 mm |
-| P7 | Power switch | Switched bus (B2, under the deck) | switch to the switched splitter | 14 AWG pair | XT30 : Powerpole (30 A contacts) | 150 mm | 10 mm |
-| P9 | Switched bus (B2) | Control Hub | Control Hub power (over the rear wall) | 14 AWG pair | Powerpole (30 A contacts) : XT30 | 400 mm | 10 mm |
-| P8 | Control Hub (2nd XT30) | Servo Hub | Servo Hub power, daisy-chained through the Control Hub | 16 AWG pair | XT30 : Servo Hub power terminals | 300 mm | 8 mm |
-| M1 | FL block: motor pair | Hub hat: Control Hub motor 0's cable | motor power (stall about 8.5 A, briefly) | 16 AWG pair | Powerpole (15 A contacts) (red, black; in the 2 x 2 block) : the Powerpole end of REV's JST-VH cable, whose plug is in the hat's carrier | 600 mm | 8 mm |
+| P3 | Left fuse | Battery bus (B1, front basket) | left battery to the bus | 14 AWG pair | Powerpole (30 A contacts) both ends | 500 mm | 10 mm |
+| P4 | Right fuse | Battery bus (B1, front basket) | right battery to the bus | 14 AWG pair | Powerpole (30 A contacts) both ends | 400 mm | 10 mm |
+| P5 | Charge port (power panel) | Battery bus (B1) | charge / shore power in, 15 A fuse | 14 AWG pair | panel Powerpole pair : fused Powerpole (30 A contacts) | 150 mm | 10 mm |
+| P6 | Battery bus (B1) | Power switch | bus to switch, 20 A main fuse | 14 AWG pair | Powerpole (30 A contacts) : XT30 (to suit the REV switch) | 150 mm | 10 mm |
+| P7 | Power switch | Switched bus (B2) | switch to the switched splitter | 14 AWG pair | XT30 : Powerpole (30 A contacts) | 150 mm | 10 mm |
+| P9 | Switched bus (B2) | Control Hub | Control Hub power | 14 AWG pair | Powerpole (30 A contacts) : XT30 | 700 mm | 10 mm |
+| P8 | Control Hub (2nd XT30) | Servo Hub | Servo Hub power, daisy-chained through the Control Hub | 16 AWG pair | XT30 : Servo Hub power terminals | 250 mm | 8 mm |
+| M1 | FL block: motor pair | Hub hat M1 (on to Control Hub motor 0) | motor power (stall about 8.5 A, briefly) | 16 AWG pair | Powerpole (15 A contacts) (red, black; in the 2 x 2 block) : Powerpole pigtail on the hat | 600 mm | 8 mm |
 | N1 | FL block: RJ45 | Hub hat J1 | encoder, AS5600 and steering servo PWM (a whole patch cable, nothing cut) | Ethernet patch cable (stranded, booted) | RJ45 : RJ45 | 550 mm | 5 mm |
 | V1 | FL block: servo pair | Hub hat P1 | steering servo power, 6 V (stall about 2.5 A), from Servo Hub channel 0 through the hat | 20 AWG pair | Powerpole (15 A contacts) (white 6 V, blue GND; in the 2 x 2 block) : Powerpole pigtail on the hat | 550 mm | 5 mm |
 | K1 | Hub hat S1 | Servo Hub channel 0 | steering servo: Servo Hub power out, PWM in (over the rear wall) | servo extension, 22 AWG | servo 3-pin : servo 3-pin | 250 mm | 5 mm |
-| M2 | FR block: motor pair | Hub hat: Control Hub motor 1's cable | motor power (stall about 8.5 A, briefly) | 16 AWG pair | Powerpole (15 A contacts) (red, black; in the 2 x 2 block) : the Powerpole end of REV's JST-VH cable, whose plug is in the hat's carrier | 600 mm | 8 mm |
+| M2 | FR block: motor pair | Hub hat M2 (on to Control Hub motor 1) | motor power (stall about 8.5 A, briefly) | 16 AWG pair | Powerpole (15 A contacts) (red, black; in the 2 x 2 block) : Powerpole pigtail on the hat | 600 mm | 8 mm |
 | N2 | FR block: RJ45 | Hub hat J2 | encoder, AS5600 and steering servo PWM (a whole patch cable, nothing cut) | Ethernet patch cable (stranded, booted) | RJ45 : RJ45 | 650 mm | 5 mm |
 | V2 | FR block: servo pair | Hub hat P2 | steering servo power, 6 V (stall about 2.5 A), from Servo Hub channel 1 through the hat | 20 AWG pair | Powerpole (15 A contacts) (white 6 V, blue GND; in the 2 x 2 block) : Powerpole pigtail on the hat | 650 mm | 5 mm |
 | K2 | Hub hat S2 | Servo Hub channel 1 | steering servo: Servo Hub power out, PWM in (over the rear wall) | servo extension, 22 AWG | servo 3-pin : servo 3-pin | 250 mm | 5 mm |
-| M3 | BL block: motor pair | Hub hat: Control Hub motor 2's cable | motor power (stall about 8.5 A, briefly) | 16 AWG pair | Powerpole (15 A contacts) (red, black; in the 2 x 2 block) : the Powerpole end of REV's JST-VH cable, whose plug is in the hat's carrier | 400 mm | 8 mm |
+| M3 | BL block: motor pair | Hub hat M3 (on to Control Hub motor 2) | motor power (stall about 8.5 A, briefly) | 16 AWG pair | Powerpole (15 A contacts) (red, black; in the 2 x 2 block) : Powerpole pigtail on the hat | 400 mm | 8 mm |
 | N3 | BL block: RJ45 | Hub hat J3 | encoder, AS5600 and steering servo PWM (a whole patch cable, nothing cut) | Ethernet patch cable (stranded, booted) | RJ45 : RJ45 | 350 mm | 5 mm |
 | V3 | BL block: servo pair | Hub hat P3 | steering servo power, 6 V (stall about 2.5 A), from Servo Hub channel 2 through the hat | 20 AWG pair | Powerpole (15 A contacts) (white 6 V, blue GND; in the 2 x 2 block) : Powerpole pigtail on the hat | 350 mm | 5 mm |
-| K3 | Hub hat S3 | Servo Hub channel 2 | steering servo: Servo Hub power out, PWM in (over the rear wall) | servo extension, 22 AWG | servo 3-pin : servo 3-pin | 300 mm | 5 mm |
-| M4 | BR block: motor pair | Hub hat: Control Hub motor 3's cable | motor power (stall about 8.5 A, briefly) | 16 AWG pair | Powerpole (15 A contacts) (red, black; in the 2 x 2 block) : the Powerpole end of REV's JST-VH cable, whose plug is in the hat's carrier | 350 mm | 8 mm |
+| K3 | Hub hat S3 | Servo Hub channel 2 | steering servo: Servo Hub power out, PWM in (over the rear wall) | servo extension, 22 AWG | servo 3-pin : servo 3-pin | 250 mm | 5 mm |
+| M4 | BR block: motor pair | Hub hat M4 (on to Control Hub motor 3) | motor power (stall about 8.5 A, briefly) | 16 AWG pair | Powerpole (15 A contacts) (red, black; in the 2 x 2 block) : Powerpole pigtail on the hat | 350 mm | 8 mm |
 | N4 | BR block: RJ45 | Hub hat J4 | encoder, AS5600 and steering servo PWM (a whole patch cable, nothing cut) | Ethernet patch cable (stranded, booted) | RJ45 : RJ45 | 400 mm | 5 mm |
 | V4 | BR block: servo pair | Hub hat P4 | steering servo power, 6 V (stall about 2.5 A), from Servo Hub channel 3 through the hat | 20 AWG pair | Powerpole (15 A contacts) (white 6 V, blue GND; in the 2 x 2 block) : Powerpole pigtail on the hat | 350 mm | 5 mm |
-| K4 | Hub hat S4 | Servo Hub channel 3 | steering servo: Servo Hub power out, PWM in (over the rear wall) | servo extension, 22 AWG | servo 3-pin : servo 3-pin | 300 mm | 5 mm |
+| K4 | Hub hat S4 | Servo Hub channel 3 | steering servo: Servo Hub power out, PWM in (over the rear wall) | servo extension, 22 AWG | servo 3-pin : servo 3-pin | 250 mm | 5 mm |
 | F1 | Hub hat J5 | Face keystone (front basket inner wall) | the face's servos: 3 x 5 V, 3 x GND (Control Hub servo ports 0-2), eye PWM, eyebrow PWM | Ethernet patch cable (stranded, booted) | RJ45 : RJ45 | 700 mm | 5 mm |
 | F2 | Face keystone | Eye SG90s and eyebrow SG90 | inside the face: each servo its own power and GND pair; both eyes on one PWM | the servos' own leads (+ 22 AWG extensions) | keystone punch-down : three servo 3-pin plugs | 200 mm | 5 mm |
 | D1 | Control Hub RS-485 | Servo Hub RS-485 | Servo Hub link (over the rear wall) | JST-PH 3 | JST-PH 3 : JST-PH 3 (REV RS-485 cable) | 300 mm | 5 mm |

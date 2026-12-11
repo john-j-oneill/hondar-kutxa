@@ -4,13 +4,13 @@ A board that sits on the Control Hub and takes its plugs. The hub stands on its 
 basket, lid facing in, and the hat pushes onto it as one piece. It gathers the robot's five patch
 cables (one from each module, one from the face) and turns them into the hub's motor, encoder,
 analog and servo connections. It also takes the four steering servos' power and PWM over to the
-Servo Hub on the e-deck.
+Servo Hub, which is bolted flat to the robot's middle side of the rear basket's inner wall.
 
 The hat has two parts:
 
 - **Carrier:** a printed L, the "Swervo hub hat" feature. It holds ordinary crimped plugs exactly
   over the hub's ports:
-  - motor 0–3 (JST-VH), using REV's JST-VH-to-Powerpole cables as they come;
+  - motor 0–3 (JST-VH plugs, VHR-2N, on short 18 AWG leads to the PCB);
   - encoder 0–3 (JST-PH 4);
   - servo 0–2 (0.1" 3-pin).
 - **PCB:** a plain rectangle, 96 × 85 mm, two layers, glued to the carrier's top, just over the
@@ -47,12 +47,10 @@ themselves up on the hub, not on the print:
    standoff.
 3. Fill each pocket round its plug with hot glue or epoxy. Once it's set, the carrier and all its
    plugs come off and go on together.
-4. Glue the PCB to the carrier and solder the encoder and servo leads to their pads. The motor
-   cables don't touch the PCB: their Powerpole ends mate with the modules' motor pairs directly,
-   so no motor current crosses the board.
+4. Glue the PCB to the carrier and solder all the plugs' leads to their pads.
 
-REV's motor plugs latch. Trim the latch tabs off the four in the carrier, so the hat pulls straight
-off; the screw holds it on instead.
+JST-VH plugs latch. Trim the latch tabs off the four in the carrier, so the hat pulls straight off;
+the screw holds it on instead.
 
 ## The patch cables (T568B, straight through)
 
@@ -98,6 +96,7 @@ Module *n* (1–4: FL, FR, BL, BR); its Control Hub motor and encoder port and S
 | `SRV_PWM_n` | Jn.8 → Sn signal pin | to Servo Hub channel *n* − 1 |
 | `SRV_6V_n` | Sn 6 V pin ↔ Pn +, JP*n*V (to `VSERVO`) | from the Servo Hub, through the board, to module *n*'s servo pair |
 | `SGND` | every Sn GND pin, every Pn −, `VSERVO` −, JPG (to `GND`) | servo ground: its own copper |
+| `MOT_n+`, `MOT_n−` | Mn Powerpole pigtail (module *n*'s motor pair) ↔ motor plug *n*'s two leads ↔ driver pads Dn+, Dn− | motor current, up to about 8.5 A at a stall: on the hub, the Control Hub drives it through the carrier's plug; in Teensy mode, a motor driver's outputs on Dn (and leave motor plug *n* off the hub) |
 
 The face, on the Control Hub's own servo ports 0–2 (5 V; each SG90 has its own port's power):
 
@@ -128,11 +127,18 @@ code anyway, or leave it unconfigured.
 | Top edge (under the rim, facing up) | J1–J4 (FL, FR, BL, BR), J5 (face): RJ45, through-hole, 16 mm apart |
 | Over the carrier | pads for the four encoder plugs' leads (4 each) and servo plugs 0–2's leads (3 each) |
 | Toward the hub's far end | pads for the two analog pigtails (4 leads each, about 60 mm, JST-PH 4 into analog ports 0–1 and 2–3) |
-| Bottom edge (toward the inner wall) | S1–S4: 3-pin 0.1" headers, servo cables over the wall to Servo Hub channels 0–3; P1–P4: pads for the modules' servo-power Powerpole pigtails (20 AWG) |
+| Bottom edge (toward the inner wall) | S1–S4: 3-pin 0.1" headers, servo cables over the wall to Servo Hub channels 0–3; P1–P4: pads for the modules' servo-power Powerpole pigtails (20 AWG); M1–M4: pads for the modules' motor Powerpole pigtails (16 AWG) |
+| Over the motor plugs' end | pads for motor plugs 0–3's leads (18 AWG), and D1–D4: pads or 5.08 mm 2-way terminals for motor drivers (Teensy mode) |
 | Middle (Teensy mode) | U1 Teensy 3.2 socket, S5–S6 (face PWM from the PCA9685), I2C header, motor-driver header, `VSERVO` and battery terminals, 5 V buck footprint |
 
-`SRV_6V_n` and `SGND` carry up to about 2.5 A per steering servo at a stall: use traces 2 mm wide
-or more (1 oz) from Sn to Pn. Everything else is signal.
+Two kinds of net carry real current:
+- `SRV_6V_n` and `SGND`: up to about 2.5 A per steering servo at a stall. Use traces 2 mm wide or
+  more (1 oz) from Sn to Pn.
+- `MOT_n±`: a drive motor stalls at about 8.5 A, for seconds at a time. Run each as a short, wide
+  path from Mn to motor plug *n*'s pads: 4 mm or more on both layers with plenty of vias, or order
+  2 oz copper.
+
+Everything else is signal.
 
 ## Teensy mode
 
@@ -158,8 +164,10 @@ the face don't change.
   - Its channels 0–3 plug into S1–S4 (steering), and 4 and 5 into S5 and S6 (eyes, eyebrows).
   - Feed a 6 V UBEC (10 A or more for four MG995s) into `VSERVO`, not through the PCA9685.
 - **Motors:** four PWM-and-direction drivers rated for the HD Hex's stall (about 8.5 A), with
-  3.3 V logic inputs, such as a Cytron MD13S (check its logic level). The modules' motor pairs go to
-  the drivers instead of the hub.
+  3.3 V logic inputs, such as a Cytron MD13S (check its logic level). Their outputs go on D1–D4, so
+  the modules' motor pairs reach them through the board just as they reach the hub. They take
+  battery power from B2's spare legs, and fit in the rear basket's free end or anywhere in the
+  open middle.
 - **5 V:** a small buck module (battery in, 5 V out, 1 A) on footprint pads, fed from B2.
 - **Code:**
   - the Teensy Encoder library (every pin on a 3.2 can interrupt);
@@ -173,7 +181,8 @@ the face don't change.
 | Ref | Part | Mode |
 |---|---|---|
 | J1–J5 | RJ45 jack, through-hole, unshielded | both |
-| – | 4 × REV JST-VH-to-Powerpole cables (motor), latches trimmed | hub |
+| – | 4 × JST-VH 2-pin plugs (VHR-2N) with 18 AWG leads, latches trimmed | hub |
+| M1–M4 | 16 AWG Powerpole pigtails (motor pairs) | both |
 | – | 4 × JST-PH 4 plugs (PHR-4) and 2 more for the analog pigtails, with 26 AWG leads | hub |
 | – | 3 × 0.1" 3-pin servo plugs, with 22 AWG leads | hub |
 | – | M3 standoff, 7 mm, female-female; M3 × 16 | hub |
@@ -189,7 +198,8 @@ the face don't change.
 - **Fabrication:** a two-layer rectangle this size is a few dollars for five from the usual fabs.
 - **Pours:** a `GND` pour on the bottom layer. `SGND` is its own copper, joined to `GND` only at
   JPG.
-- **Separation:** keep `SRV_6V_n` and `SGND` away from the encoder and AS5600 traces where you can.
+- **Separation:** keep the motor and servo-power traces away from the encoder and AS5600 traces
+  where you can.
 - **Labels:** silkscreen each jack with its module (FL, FR, BL, BR, FACE), and each jumper with its
   mode.
 - **First try:** a proto-board version, with RJ45 breakout modules wired to the carrier's leads,
