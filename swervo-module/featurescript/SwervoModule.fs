@@ -1356,6 +1356,7 @@ const SLED = {
 
 // REV parts, from their STEP models (mm).
 const BATTERY = { "length" : 113.5 * millimeter, "height" : 90.5 * millimeter, "thick" : 23 * millimeter };   // REV-31-1302, lead out of one end at a corner
+const BIOENNO_6AH = { "length" : 108 * millimeter, "thick" : 64 * millimeter, "height" : 69 * millimeter };  // Bioenno BLF-1206A LiFePO4 (their figures: measure)
 const HUB = { "length" : 143 * millimeter, "height" : 103 * millimeter, "thick" : 29.5 * millimeter,          // REV-31-1595 / -1153 case
               "holeAlong" : 128 * millimeter, "holeAcross" : 88 * millimeter,                                // flange slots (3.4 wide)...
               "flange" : 9.6 * millimeter };                                                                 // ...through this much case
@@ -1403,8 +1404,10 @@ export enum SledWall
 
 export enum SledType
 {
-    annotation { "Name" : "Battery" }
+    annotation { "Name" : "Battery (REV)" }
     BATTERY,
+    annotation { "Name" : "Battery (Bioenno 12 V 6 Ah, BLF-1206A)" }
+    BIOENNO_6AH,
     annotation { "Name" : "Power switch" }
     SWITCH,
     annotation { "Name" : "Control or Expansion Hub" }
@@ -1440,7 +1443,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         const g = basketGeometry();
         const c = params.dovetailFit;
         // Rails each sled spans: a hub's bolts are then midway between the two rails of each end bracket.
-        const nSlots = params.sledType == SledType.BATTERY ? 5 : (params.sledType == SledType.HUB ? 7 : (params.sledType == SledType.SERVO_HUB ? 3 : 2));
+        const nSlots = (params.sledType == SledType.BATTERY || params.sledType == SledType.BIOENNO_6AH) ? 5 : (params.sledType == SledType.HUB ? 7 : (params.sledType == SledType.SERVO_HUB ? 3 : 2));
         const f = params.firstRail - 1;
         if (f + nSlots > size(g.railXs))
             throw regenError("This sled needs " ~ toString(nSlots) ~ " rails and the basket has " ~ toString(size(g.railXs)) ~
@@ -1454,7 +1457,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         const room = (g.yIn - g.wall) - (g.yOut + g.wall);
         const z0 = g.floorTop + 0.2 * mm;
         const zTop = g.top;
-        const pl = (params.sledType == SledType.BATTERY || params.sledType == SledType.SWITCH) ? SLED.flange : SLED.bracket;   // the plate against the wall
+        const pl = (params.sledType == SledType.BATTERY || params.sledType == SledType.BIOENNO_6AH || params.sledType == SledType.SWITCH) ? SLED.flange : SLED.bracket;   // the plate against the wall
         // A box given as along-x, in-from-the-wall and z ranges.
         var parts = [];
         var cuts = [];
@@ -1522,6 +1525,37 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
                          "Battery (placeholder)"]];
             used = bt + w;
             name = "Swervo sled: battery";
+        }
+        else if (params.sledType == SledType.BIOENNO_6AH)
+        {
+            // The Bioenno, on its side against the plate (64 mm across the basket), on a floor with low stops at
+            // its ends; the rail tips on the basket's far wall keep it against the plate, so nothing wraps round
+            // it. A 20 mm hook-and-loop strap holds it down: under the floor in a channel, up through a slot at
+            // each end (between the battery and its stop) and over the top.
+            const b = BIOENNO_6AH;
+            const endGap = 2.5 * mm;                         // at each end: room for the strap
+            const stopT = 2.5 * mm;
+            const fl = 5 * mm;                               // floor, with a 2 mm channel under it for the strap
+            const bx0 = xc - b.length / 2 - 0.5 * mm;
+            const bx1 = xc + b.length / 2 + 0.5 * mm;
+            const bt0 = face + 0.5 * mm;                     // the battery's near side
+            const far = room - SLED.railDepth - 0.5 * mm;    // just short of the far wall's rail tips
+            if (bt0 + b.thick > far)
+                throw regenError("The Bioenno is too thick for the basket with this sled's plate: check BIOENNO_6AH.", []);
+            const sx0 = bx0 - endGap - stopT;
+            const sx1 = bx1 + endGap + stopT;
+            parts = append(parts, sledBox(context, id + "bFloor", sx0, sx1, wallY, nY, face - 0.5 * mm, far, z0, z0 + fl));
+            parts = append(parts, sledBox(context, id + "bStop0", sx0, sx0 + stopT, wallY, nY, face - 0.5 * mm, far, z0, z0 + fl + 20 * mm));
+            parts = append(parts, sledBox(context, id + "bStop1", sx1 - stopT, sx1, wallY, nY, face - 0.5 * mm, far, z0, z0 + fl + 20 * mm));
+            const tm = bt0 + b.thick / 2;                    // the strap's centre, across
+            cuts = append(cuts, sledBox(context, id + "bChannel", sx0 - 1 * mm, sx1 + 1 * mm, wallY, nY, tm - 11 * mm, tm + 11 * mm, z0 - 1 * mm, z0 + 2 * mm));
+            cuts = append(cuts, sledBox(context, id + "bSlot0", bx0 - endGap, bx0, wallY, nY, tm - 11 * mm, tm + 11 * mm, z0 + 1 * mm, z0 + fl + 1 * mm));
+            cuts = append(cuts, sledBox(context, id + "bSlot1", bx1, bx1 + endGap, wallY, nY, tm - 11 * mm, tm + 11 * mm, z0 + 1 * mm, z0 + fl + 1 * mm));
+            contents = [[vector(bx0 + 0.5 * mm, min(wallY + nY * bt0, wallY + nY * (bt0 + b.thick)), z0 + fl),
+                         vector(bx1 - 0.5 * mm, max(wallY + nY * bt0, wallY + nY * (bt0 + b.thick)), z0 + fl + b.height),
+                         "Bioenno 12 V 6 Ah battery (placeholder)"]];
+            used = far;
+            name = "Swervo sled: Bioenno 6 Ah battery";
         }
         else if (params.sledType == SledType.SWITCH)
         {
