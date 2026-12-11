@@ -12,5 +12,8 @@ stable or meant to be depended on.
   swerve robot, ready to drop into the FTC SDK's TeamCode.
 - [`robotics-buttons/`](robotics-buttons/): generates name buttons (SVG and a
   print-ready PDF) for a robotics team from a CSV of names and pronouns.
+- [`swervo-module/`](swervo-module/): Onshape FeatureScripts that generate a
+  mostly 3D-printed swerve module for Swervo the Blue Crab, with a BOM and
+  assembly notes.
 - [`unraid/`](unraid/): Docker build scripts and container templates for
   running things on an Unraid server (currently [Strata](unraid/strata/)).
