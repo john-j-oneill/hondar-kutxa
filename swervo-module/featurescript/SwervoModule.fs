@@ -223,7 +223,8 @@ const FRAME = {
     "outerTailU" : -21 * millimeter,    // Tail centre along the face, outer end (the block runs from the outer edge to -14); the
     "outerBlockEnd" : -14 * millimeter, //   inner end is the same mirrored about the basket strip's middle (block 34 to 50, tail at 41)
     "screwDrop" : 12 * millimeter,      // Frame screws (one into an insert in each tail) this far under the top plate's underside
-    "basketDepth" : 55 * millimeter,    // Basket: top flush with the top plate, this deep
+    "basketBottom" : 25 * millimeter,   // Basket: top flush with the top plate, bottom this far off the floor (about 100 deep:
+                                        //   the battery fits standing on edge, a hub on edge stands about 7 mm proud)
     "basketWall" : 3 * millimeter,
     "basketFloor" : 3 * millimeter,
     "slotBacking" : 3 * millimeter,     // Basket wall left behind each slot (the bolts go through it)
@@ -705,7 +706,9 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         const pillarLen = HOUSING_FIXED.cornerPillar;
         const topZ = HOUSING_FIXED.topPlateZ;
         const top = topZ + HOUSING_FIXED.topPlateThickness;
-        const bottom = top - FRAME.basketDepth;
+        const bottom = FRAME.basketBottom;
+        if (bottom > top - FRAME.tailLength - FRAME.tailTopBelowPlate - 5 * mm)
+            throw regenError("The basket must reach below the dovetails.", []);
         const wall = FRAME.basketWall;
         const wheelbase = FRAME.robotSize - 2 * oE;
         const xA = iE + FRAME.blockJut;                      // the basket's end faces, against the modules' blocks
@@ -776,7 +779,7 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
             // Wire opening through the thin end wall between the two bosses.
             const oid = id + ("wires" ~ toString(e));
             const xw0 = e == 0 ? xA - 1 * mm : xB - wall - 1 * mm;
-            fCuboid(context, oid, { "corner1" : vector(xw0, FRAME.outerTailU + boss + 2 * mm, bottom + FRAME.basketFloor + 5 * mm),
+            fCuboid(context, oid, { "corner1" : vector(xw0, FRAME.outerTailU + boss + 2 * mm, top - 50 * mm),
                     "corner2" : vector(xw0 + wall + 2 * mm, min(uSpots[0] - boss, yIn - wall) - 2 * mm, top - 8 * mm) });
             cuts = append(cuts, qCreatedBy(oid, EntityType.BODY));
         }
