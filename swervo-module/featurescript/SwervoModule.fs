@@ -1016,11 +1016,10 @@ const HUB = { "length" : 143 * millimeter, "height" : 103 * millimeter, "thick" 
               "holeAlong" : 128 * millimeter, "holeAcross" : 88 * millimeter };                              // flange slots (3.4 wide)
 const SERVO_HUB = { "length" : 85.7 * millimeter, "height" : 47.6 * millimeter, "thick" : 14.5 * millimeter,  // REV-11-1855
                     "holeAlong" : 76.2 * millimeter, "holeAcross" : 38.1 * millimeter };                     // 3 x 1.5 in (REV's docs: check)
-const SWITCH = { "plateAcross" : 45 * millimeter, "plateAlong" : 31.5 * millimeter, "plateThick" : 3 * millimeter,  // REV-31-1387
-                 "bodyAcross" : 32.4 * millimeter, "bodyAlong" : 13.6 * millimeter, "bodyDepth" : 28 * millimeter,
-                 "bodyOffset" : -5.4 * millimeter,   // body centre from the plate centre, along the plate's short side
-                 "holeOffset" : 8.35 * millimeter,   // its 3 mounting slots: this far the other way...
-                 "holeSpacing" : 16 * millimeter };  // ...16 mm apart
+const SWITCH = { "cutLong" : 26.0 * millimeter, "cutShort" : 10.5 * millimeter,   // REV-31-1387 rocker: snaps into this hole (body 25.8 x 10.3)...
+                 "panel" : 3 * millimeter,                                          // ...in a panel this thick (as REV's bracket)
+                 "bezelLong" : 30.2 * millimeter, "bezelShort" : 13.6 * millimeter, "bezelHeight" : 2 * millimeter,
+                 "bodyDepth" : 28 * millimeter };                                   // body and leads below the panel
 
 /** Where a basket is, and its rails and accessory holes (shared by Swervo basket and Swervo sled). */
 function basketGeometry() returns map
@@ -1176,16 +1175,16 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         }
         else if (params.sledType == SledType.SWITCH)
         {
-            // The power switch: a shelf at the rim, reaching across from the plate, two ribs under it; the
-            // switch's plate on top (flush with the rim, rocker up), its body hanging below through a cut-out,
-            // 3 M3s through the switch plate's slots and the shelf, nylocks underneath. Prints on its back.
-            const sh = 4 * mm;                               // shelf thickness
-            const deck = zTop - SWITCH.plateThick;
-            const reach = SWITCH.plateAcross + 2 * mm;
+            // The power switch: a 3 mm panel at the rim, reaching across from the plate, two ribs under it.
+            // The switch snaps down into a hole in it (rocker up, its bezel on the panel) and hangs below in
+            // open air. Prints on its back.
+            const sh = SWITCH.panel;
+            const deck = zTop;
+            const reach = SWITCH.bezelLong + 4 * mm;
             parts = append(parts, sledBox(context, id + "shelf", x0, x1, wallY, nY, face - 0.5 * mm, face + reach, deck - sh, deck));
             for (var e in [0, 1])
             {
-                // Rib: a triangle under each end of the shelf, 45 degrees back down to the plate.
+                // Rib: a triangle under each end of the panel, 45 degrees back down to the plate.
                 const rx = e == 0 ? x0 : x1 - 3 * mm;
                 const ribId = id + ("rib" ~ toString(e));
                 const ribSketch = newSketchOnPlane(context, ribId + "sketch", { "sketchPlane" : plane(vector(rx, 0 * mm, 0 * mm), vector(1, 0, 0), vector(0, 1, 0)) });
@@ -1200,27 +1199,15 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
             const sx = xc;
             const sy = wallY + nY * (face + reach / 2);
             fCuboid(context, id + "switchCut", {
-                    "corner1" : vector(sx + SWITCH.bodyOffset - SWITCH.bodyAlong / 2 - 0.5 * mm, sy - SWITCH.bodyAcross / 2 - 0.5 * mm, deck - sh - 1 * mm),
-                    "corner2" : vector(sx + SWITCH.bodyOffset + SWITCH.bodyAlong / 2 + 0.5 * mm, sy + SWITCH.bodyAcross / 2 + 0.5 * mm, deck + 1 * mm) });
+                    "corner1" : vector(sx - SWITCH.cutShort / 2, sy - SWITCH.cutLong / 2, deck - sh - 1 * mm),
+                    "corner2" : vector(sx + SWITCH.cutShort / 2, sy + SWITCH.cutLong / 2, deck + 1 * mm) });
             cuts = append(cuts, qCreatedBy(id + "switchCut", EntityType.BODY));
-            for (var h = -1; h <= 1; h += 1)
-            {
-                const hp = vector(sx + SWITCH.holeOffset, sy + h * SWITCH.holeSpacing);
-                fCylinder(context, id + ("switchHole" ~ toString(h + 1)), { "bottomCenter" : vector(hp[0], hp[1], deck - sh - 1 * mm),
-                        "topCenter" : vector(hp[0], hp[1], deck + 1 * mm), "radius" : HOUSING_FIXED.clearanceHole / 2 });
-                cuts = append(cuts, qCreatedBy(id + ("switchHole" ~ toString(h + 1)), EntityType.BODY));
-                if (params.includeCots)
-                {
-                    cotsScrew(context, id + ("cotsSwitchScrew" ~ toString(h + 1)), vector(hp[0], hp[1], zTop), vector(0, 0, -1), 10 * mm);
-                    cotsNut(context, id + ("cotsSwitchNut" ~ toString(h + 1)), vector(hp[0], hp[1], deck - sh), vector(0, 0, -1));
-                }
-            }
-            if (sy - SWITCH.bodyAcross / 2 < min(wallY, wallY + nY * room) || sy + SWITCH.bodyAcross / 2 > max(wallY, wallY + nY * room))
-                throw regenError("The switch is wider than the basket.", []);
-            contents = [[vector(sx - SWITCH.plateAlong / 2, sy - SWITCH.plateAcross / 2, deck), vector(sx + SWITCH.plateAlong / 2, sy + SWITCH.plateAcross / 2, zTop),
-                         "Switch plate (placeholder)"],
-                        [vector(sx + SWITCH.bodyOffset - SWITCH.bodyAlong / 2, sy - SWITCH.bodyAcross / 2, deck - SWITCH.bodyDepth),
-                         vector(sx + SWITCH.bodyOffset + SWITCH.bodyAlong / 2, sy + SWITCH.bodyAcross / 2, deck), "Switch body (placeholder)"]];
+            if ((x1 - x0) / 2 - 3 * mm < SWITCH.bezelShort / 2)
+                throw regenError("The switch's ribs would hit it.", []);
+            contents = [[vector(sx - SWITCH.bezelShort / 2, sy - SWITCH.bezelLong / 2, deck), vector(sx + SWITCH.bezelShort / 2, sy + SWITCH.bezelLong / 2, deck + SWITCH.bezelHeight),
+                         "Switch bezel and rocker (placeholder)"],
+                        [vector(sx - SWITCH.cutShort / 2, sy - SWITCH.cutLong / 2, deck - SWITCH.bodyDepth), vector(sx + SWITCH.cutShort / 2, sy + SWITCH.cutLong / 2, deck - sh),
+                         "Switch body (placeholder)"]];
             used = face + reach;
             name = "Swervo sled: power switch";
         }
