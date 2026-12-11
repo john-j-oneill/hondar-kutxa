@@ -182,7 +182,7 @@ wall's upper row of holes, nylocks on the deck side.
 - **Servo Hub:** at the deck's left end, its long side out from the wall, screwed into four
   heat-set inserts.
 - **Free space:** at the right end (for Teensy mode's motor drivers, say).
-- **Switch:** snaps into the shelf (thinned to 3 mm round it) in front of the board, its body
+- **Switch:** snaps into the shelf (thinned to 3 mm round it) near the deck's front, its body
   hanging below.
 - **Charge port:** a Powerpole pair stands in a tower beside the switch, mating face up.
 - **Underneath:** the bus and fuses hang under the shelf.
@@ -215,12 +215,14 @@ so its output stays within the hub's 0–3.3 V analog range.
 - **Front basket:** only the face's own leads (F2, from its keystone to the three SG90s) and the
   webcam's USB. Keep them off the eyebrow crank's sweep (above 92 mm, in the middle 40 mm). Fit the
   webcam before the keystone jack; the jack's body reaches into its way in.
-- **E-deck:** the patch cables come down off the ring onto the deck's front edge, into the board's
-  jacks. The servo pairs land on the board's right edge, and the Servo Hub's six short cables (K)
-  on its left. Tie B1, B2 and the fuse holders to the deck's gussets, under the shelf.
-- **Rear basket:** cables come over the inner wall from the e-deck and plug straight down into the
-  hub, with about 38 mm of room between its lid and the wall. These are the eight JST-PH cables
-  (H), the motor pairs (M), the hub's power (P9), the Servo Hub's power (P8) and the RS-485 (D1).
+- **E-deck:** only the battery leads, the switch and port, and the four steering-servo cables
+  coming over the wall from the hat (K1–K4). Tie B1, B2 and the fuse holders to the deck's gussets,
+  under the shelf.
+- **Rear basket:** cables come over the inner wall and drop onto the hub hat. These are the patch
+  cables into its jacks just under the rim, the motor pairs (M) onto the REV motor cables rising off
+  its carrier, and the servo pairs (V) onto its pigtails. Then there's the hub's power (P9), the
+  Servo Hub's power (P8) and the RS-485 (D1). The hat sits in the 38 mm between the hub's lid and
+  the wall.
   Coil the spare USB lead there in loops 50 mm or more across, held with hook-and-loop.
 - **Keep apart where you can:** motor power from the patch cables and the RS-485, by a bundle's
   width or more. Where they must share a tie, twist each motor pair (a turn every 50 mm or so).
@@ -261,9 +263,8 @@ so its output stays within the hub's 0–3.3 V analog range.
 | 4 | M3 × 6 (Servo Hub into the deck's inserts) |
 | 8 | M3 heat-set inserts (the deck) |
 | 1 | hub hat ([INTERFACE_BOARD.md](INTERFACE_BOARD.md)): PCB, 5 RJ45 jacks, the printed carrier, its plugs (4 REV motor cables, 6 JST-PH 4, 3 servo plugs), a 7 mm M3 standoff |
-| 4 | 20 AWG Powerpole pigtails, soldered to the board's P1–P4 |
-| 6 | servo-to-servo cables, about 150 mm (Servo Hub to the board) |
-| 6 | JST-PH 4 cables, about 250 mm (the board to the Control Hub; REV's encoder and analog cables) |
+| 4 | 20 AWG Powerpole pigtails, soldered to the hat's P1–P4 |
+| 4 | servo-to-servo cables, about 250 mm (the hat to the Servo Hub) |
 | 8 | JST-VH to Powerpole adapter cables (one at each motor, inside the module; one at each hub motor port) |
 | 5 | RJ45 keystone jacks (Cat5e or Cat6, punch-down): one per module, one for the face |
 | 5 | stranded patch cables, booted (lengths in cables.md) |
