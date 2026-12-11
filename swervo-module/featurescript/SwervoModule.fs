@@ -1094,7 +1094,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         const g = basketGeometry();
         const c = params.dovetailFit;
         // Rails each sled spans: a hub's bolts are then midway between the two rails of each end bracket.
-        const nSlots = params.sledType == SledType.BATTERY ? 5 : (params.sledType == SledType.SWITCH ? 2 : (params.sledType == SledType.HUB ? 7 : 5));
+        const nSlots = params.sledType == SledType.BATTERY ? 5 : (params.sledType == SledType.HUB ? 7 : 2);
         const f = params.firstRail - 1;
         if (f + nSlots > size(g.railXs))
             throw regenError("This sled needs " ~ toString(nSlots) ~ " rails and the basket has " ~ toString(size(g.railXs)) ~
@@ -1118,8 +1118,8 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         // length; for a hub, two brackets, each on the pair of rails at one end, with the hub bridging
         // between them (its mounting holes land between each pair's slots). ----
         const plateTop = params.sledType == SledType.HUB ? max(zTop, z0 + 3 * mm + HUB.height) :
-                (params.sledType == SledType.SERVO_HUB ? z0 + 3 * mm + SERVO_HUB.height + 3 * mm : zTop);
-        const spans = (params.sledType == SledType.BATTERY || params.sledType == SledType.SWITCH) ? [[f, f + nSlots - 1]] : [[f, f + 1], [f + nSlots - 2, f + nSlots - 1]];
+                (params.sledType == SledType.SERVO_HUB ? min(zTop, z0 + 3 * mm + SERVO_HUB.length + 3 * mm) : zTop);   // Servo Hub stands on end
+        const spans = params.sledType == SledType.HUB ? [[f, f + 1], [f + nSlots - 2, f + nSlots - 1]] : [[f, f + nSlots - 1]];
         for (var si = 0; si < size(spans); si += 1)
         {
             const sx0 = g.railXs[spans[si][0]] - SLED.endPad;
@@ -1226,18 +1226,35 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
             // them backing out); the screws go through the brackets, between the rail slots, and the hub's
             // own mounting holes to nylocks on the hub's flange. Its plugs are on the ledge round its raised
             // lid, so the lid is the furthest it reaches across.
-            const part = params.sledType == SledType.HUB ? HUB : SERVO_HUB;
+            // The Servo Hub stands on end (its long side up) on one 2-rail plate, held by one column of its
+            // holes (2 bolts) midway between the plate's two slots; its other half hangs free beside the next
+            // rail (the plate holds it off the wall). Its other column of holes would land on a slot.
+            const isHub = params.sledType == SledType.HUB;
+            const part = isHub ? HUB : SERVO_HUB;
+            const lenX = isHub ? HUB.length : SERVO_HUB.height;          // along the basket
+            const hgt = isHub ? HUB.height : SERVO_HUB.length;           // up
             const hz0 = z0 + 3 * mm;
-            const hzc = hz0 + part.height / 2;
+            const hzc = hz0 + hgt / 2;
+            const boltCol = (g.railXs[f] + g.railXs[f + 1]) / 2;
+            const hubCx = isHub ? xc : boltCol + SERVO_HUB.holeAcross / 2;
+            var holes = [];
+            if (isHub)
+            {
+                for (var sa in [-1, 1])
+                    for (var sc in [-1, 1])
+                        holes = append(holes, vector(xc + sa * HUB.holeAlong / 2, hzc + sc * HUB.holeAcross / 2));
+            }
+            else
+                holes = [vector(boltCol, hzc - SERVO_HUB.holeAlong / 2), vector(boltCol, hzc + SERVO_HUB.holeAlong / 2)];
+
             const headR = 3 * mm;                         // M3 socket head (5.5) and a bit
             const headDepth = 3.2 * mm;
             var b = 0;
-            for (var sa in [-1, 1])
+            for (var hp in holes)
             {
-                for (var sc in [-1, 1])
                 {
-                    const px = xc + sa * part.holeAlong / 2;
-                    const pz = hzc + sc * part.holeAcross / 2;
+                    const px = hp[0];
+                    const pz = hp[1];
                     for (var k = f; k < f + nSlots; k += 1)
                     {
                         if (abs(px - g.railXs[k]) < SLED.railFlare / 2 + c + HOUSING_FIXED.clearanceHole / 2 + 0.6 * mm)
@@ -1255,26 +1272,25 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
             if (params.includeCots)
             {
                 var ci = 0;
-                for (var sa in [-1, 1])
+                for (var hp in holes)
                 {
-                    for (var sc in [-1, 1])
                     {
-                        const px = xc + sa * part.holeAlong / 2;
-                        const pz = hzc + sc * part.holeAcross / 2;
+                        const px = hp[0];
+                        const pz = hp[1];
                         // Head in the counterbore, through bracket and the hub's 9.6 mm flange, nylock on top.
                         cotsScrew(context, id + ("cotsHubScrew" ~ toString(ci)), vector(px, wallY + nY * (SLED.wallGap + headDepth), pz), vector(0, nY, 0), 20 * mm);
-                        cotsNut(context, id + ("cotsHubNut" ~ toString(ci)), vector(px, wallY + nY * (face + 9.6 * mm), pz), vector(0, nY, 0));
+                        cotsNut(context, id + ("cotsHubNut" ~ toString(ci)), vector(px, wallY + nY * (face + (isHub ? 9.6 * mm : 1.5 * mm)), pz), vector(0, nY, 0));
                         ci += 1;
                     }
                 }
             }
             const h0 = face;
             const h1 = h0 + part.thick;
-            hubMates = [{ "origin" : vector(xc, wallY + nY * h0, hzc), "x" : vector(1, 0, 0), "z" : vector(0, nY, 0),
+            hubMates = [{ "origin" : vector(hubCx, wallY + nY * h0, hzc), "x" : vector(1, 0, 0), "z" : vector(0, nY, 0),
                           "inside" : vector(g.railXs[f], wallY + nY * (SLED.wallGap + pl - 1 * mm), z0 + 10 * mm),
                           "name" : "Hub's back, centred (Z out through the hub, X along it)" }];
-            contents = [[vector(xc - part.length / 2, min(wallY + nY * h0, wallY + nY * h1), hz0),
-                         vector(xc + part.length / 2, max(wallY + nY * h0, wallY + nY * h1), hz0 + part.height),
+            contents = [[vector(hubCx - lenX / 2, min(wallY + nY * h0, wallY + nY * h1), hz0),
+                         vector(hubCx + lenX / 2, max(wallY + nY * h0, wallY + nY * h1), hz0 + hgt),
                          (params.sledType == SledType.HUB ? "Hub" : "Servo Hub") ~ " (placeholder)"]];
             used = h1;
             name = params.sledType == SledType.HUB ? "Swervo sled: Control or Expansion Hub" : "Swervo sled: Servo Hub";
