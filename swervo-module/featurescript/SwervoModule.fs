@@ -333,6 +333,27 @@ function placeCopies(context is Context, id is Id, places is array)
     }
 }
 
+/**
+ * Mate connectors from specs ({origin, x, z, inside, name}, as built at the origin), one set per
+ * placement, each owned by the part (of this feature) that holds its "inside" point there.
+ */
+function keyMates(context is Context, id is Id, specs is array, places is array)
+{
+    const solids = qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID);
+    for (var p = 0; p < size(places); p += 1)
+    {
+        const T = places[p];
+        for (var i = 0; i < size(specs); i += 1)
+        {
+            const sp = specs[i];
+            const owner = qContainsPoint(solids, T * sp.inside);
+            if (size(evaluateQuery(context, owner)) == 0)
+                continue;
+            addMate(context, id + ("key" ~ toString(p) ~ "_" ~ toString(i)), T * sp.origin, T.linear * sp.x, T.linear * sp.z, owner, sp.name);
+        }
+    }
+}
+
 /** A basket (or sled) is built off its A module's +X face, so it goes where that module goes. */
 function basketPlacement(pos is BasketPosition) returns Transform
 {
@@ -373,7 +394,7 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
         }
         annotation { "Name" : "Show the hex drive shaft", "Default" : true }
         params.showShafts is boolean;
-        annotation { "Name" : "Mate connectors (only for putting it together in an Assembly)", "Default" : false }
+        annotation { "Name" : "Mate connectors for the motor and servo", "Default" : false }
         params.mateConnectors is boolean;
         annotation { "Name" : "Lay out for printing (use a separate instance, not the one your assembly uses)", "Default" : false }
         params.printLayout is boolean;
@@ -417,10 +438,11 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
             setVariable(context, "swervo_" ~ entry.key, entry.value);
         if (housingOut.warning != "")
             reportFeatureWarning(context, id, housingOut.warning);
-        if (!params.printLayout && !params.mateConnectors)
-            opDeleteBodies(context, id + "noMates", { "entities" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.MATE_CONNECTOR) });
         if (!params.printLayout)
         {
+            // Mate connectors: only the motor's and the servo's (to mate REV's models to), made after the
+            // copies so each copy's belong to its own parts.
+            opDeleteBodies(context, id + "noMates", { "entities" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.MATE_CONNECTOR) });
             var places = [];
             for (var pp in [[params.atFL, ModulePosition.FL], [params.atFR, ModulePosition.FR], [params.atBL, ModulePosition.BL], [params.atBR, ModulePosition.BR]])
             {
@@ -428,6 +450,8 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
                     places = append(places, modulePlacement(pp[1]));
             }
             placeCopies(context, id, places);
+            if (params.mateConnectors)
+                keyMates(context, id, housingOut.keyMates, size(places) == 0 ? [identityTransform()] : places);
         }
     });
 
@@ -824,8 +848,6 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
     {
         annotation { "Name" : "Dovetail clearance (each side)" }
         isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
-        annotation { "Name" : "Mate connectors (only for putting it together in an Assembly)", "Default" : false }
-        params.mateConnectors is boolean;
         annotation { "Group Name" : "Where on the robot (none ticked: at the origin)", "Collapsed By Default" : false }
         {
             basketCheckboxes(params);
@@ -954,8 +976,7 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         for (var m = 0; m < size(mates); m += 1)
             addMate(context, id + ("mateBolt" ~ toString(m)), mates[m].at, vector(0, 0, 1), mates[m].z, basket,
                     m < 2 ? "Frame screw (A end; pairs with module A's insert)" : "Frame screw (B end; pairs with module B's insert)");
-        if (!params.mateConnectors)
-            opDeleteBodies(context, id + "noMates", { "entities" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.MATE_CONNECTOR) });
+        opDeleteBodies(context, id + "noMates", { "entities" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.MATE_CONNECTOR) });
         placeCopies(context, id, basketPlacements(params));
     });
 
@@ -1055,6 +1076,8 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
         annotation { "Name" : "Show the part it holds (not printed)", "Default" : true }
         params.showContents is boolean;
+        annotation { "Name" : "Mate connector for the hub", "Default" : false }
+        params.mateConnectors is boolean;
     }
     {
         const mm = millimeter;
@@ -1119,6 +1142,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         }
         const face = SLED.wallGap + pl;                      // the plate's working face, in from the wall
         var name = "";
+        var hubMates = [];
         var used = face;                                     // how far across the basket the sled reaches
         if (params.sledType == SledType.BATTERY_SWITCH)
         {
@@ -1203,6 +1227,9 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
             }
             const h0 = face;
             const h1 = h0 + part.thick;
+            hubMates = [{ "origin" : vector(xc, wallY + nY * h0, hzc), "x" : vector(1, 0, 0), "z" : vector(0, nY, 0),
+                          "inside" : vector(g.railXs[f], wallY + nY * (SLED.wallGap + pl - 1 * mm), z0 + 10 * mm),
+                          "name" : "Hub's back, centred (Z out through the hub, X along it)" }];
             contents = [[vector(xc - part.length / 2, min(wallY + nY * h0, wallY + nY * h1), hz0),
                          vector(xc + part.length / 2, max(wallY + nY * h0, wallY + nY * h1), hz0 + part.height),
                          (params.sledType == SledType.HUB ? "Hub" : "Servo Hub") ~ " (placeholder)"]];
@@ -1226,6 +1253,11 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
             }
         }
         placeCopies(context, id, basketPlacements(params));
+        if (params.mateConnectors && size(hubMates) > 0)
+        {
+            const places = basketPlacements(params);
+            keyMates(context, id, hubMates, size(places) == 0 ? [identityTransform()] : places);
+        }
     });
 
 /**
@@ -2650,7 +2682,15 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "driveCentre" : roundToPrecision(driveC / mm, 2) * mm,
                 "motorEndOffFloor" : roundToPrecision(capBottomZ / mm, 1) * mm
         };
-        return { "print" : housingPrint, "vars" : housingVars, "warning" : pulleyJoin };
+        // The mate connectors worth keeping (for mating REV's models of the motor and servo): each with a
+        // point inside the part that owns it, so a copy can find its own.
+        const bracketInside = vector((wallIn + 2 * mm) * cos(sa) - yMid * sin(sa), (wallIn + 2 * mm) * sin(sa) + yMid * cos(sa), topZ - 2 * mm);
+        const keyMateSpecs = [
+                { "origin" : vector(motorXY[0], motorXY[1], mountZ), "x" : motorX, "z" : vector(0, 0, -1),
+                  "inside" : vector(0 * mm, -definition.outerEdge + 5 * mm, topZ + 6 * mm), "name" : "Motor gearbox face (motor hangs down; X toward a mounting hole)" },
+                { "origin" : vector(servoXY[0], servoXY[1], splineTop), "x" : servoAlong, "z" : vector(0, 0, 1),
+                  "inside" : bracketInside, "name" : "Servo output spline top (Z up the spline, X along the body)" }];
+        return { "print" : housingPrint, "vars" : housingVars, "warning" : pulleyJoin, "keyMates" : keyMateSpecs };
 }
 
 /** Revolves a closed polygon (2D points in the plane's coordinates) a full turn and names the body. */

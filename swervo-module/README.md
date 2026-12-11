@@ -163,10 +163,13 @@ and BR, one **Swervo basket** ticked Front, Left, Back and Right, and a
 each spot. Robot coordinates: the origin in the middle of the robot on the
 floor, +Y to the front, +X to the right. With nothing ticked a part is built
 at the origin, as before, for printing or on its own; the module's print
-layout ignores the boxes. Mate connectors are off by default (tick "Mate
-connectors" on a module or basket to put one together in an Assembly
-instead); copies to the other spots never carry them, only the first one
-does.
+layout ignores the boxes. Mate connectors: only the ones worth having, and
+off by default: tick "Mate connectors for the motor and servo" on a module
+(the gearbox face on the top plate and the servo's spline on its bracket)
+or "Mate connector for the hub" on a hub sled (the hub's back), to mate
+REV's models to. Each copy gets its own, on its own parts, so K shows and
+hides them all. The bearings, screws and inserts get none: leave them out,
+or model them if you want them in the picture.
 
 ### Sleds: what goes in a basket
 
