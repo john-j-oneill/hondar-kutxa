@@ -1013,9 +1013,11 @@ const SLED = {
 // REV parts, from their STEP models (mm).
 const BATTERY = { "length" : 113.5 * millimeter, "height" : 90.5 * millimeter, "thick" : 23 * millimeter };   // REV-31-1302, lead out of one end at a corner
 const HUB = { "length" : 143 * millimeter, "height" : 103 * millimeter, "thick" : 29.5 * millimeter,          // REV-31-1595 / -1153 case
-              "holeAlong" : 128 * millimeter, "holeAcross" : 88 * millimeter };                              // flange slots (3.4 wide)
+              "holeAlong" : 128 * millimeter, "holeAcross" : 88 * millimeter,                                // flange slots (3.4 wide)...
+              "flange" : 9.6 * millimeter };                                                                 // ...through this much case
 const SERVO_HUB = { "length" : 85.7 * millimeter, "height" : 47.6 * millimeter, "thick" : 14.5 * millimeter,  // REV-11-1855
-                    "holeAlong" : 76.2 * millimeter, "holeAcross" : 38.1 * millimeter };                     // 3 x 1.5 in (REV's docs: check)
+                    "holeAlong" : 76.2 * millimeter, "holeAcross" : 38.1 * millimeter,                       // 3 x 1.5 in (REV's docs: check)...
+                    "flange" : 6.35 * millimeter };                                                          // ...through this much case (measured)
 const SWITCH = { "cutLong" : 26.0 * millimeter, "cutShort" : 10.5 * millimeter,   // REV-31-1387 rocker: snaps into this hole (body 25.8 x 10.3)...
                  "panel" : 3 * millimeter,                                          // ...in a panel this thick (as REV's bracket)
                  "bezelLong" : 30.2 * millimeter, "bezelShort" : 13.6 * millimeter, "bezelHeight" : 2 * millimeter,
@@ -1269,6 +1271,10 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
                     b += 1;
                 }
             }
+            // Screw: from the head (sunk in the plate) through the rest of the plate and the hub's case, a nylock
+            // and a thread past it.
+            const hubScrew = screwSizeUp(pl - headDepth + part.flange + 4 * mm + 0.5 * mm);
+            setVariable(context, isHub ? "swervo_hubScrew" : "swervo_servoHubScrew", hubScrew);
             if (params.includeCots)
             {
                 var ci = 0;
@@ -1278,8 +1284,8 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
                         const px = hp[0];
                         const pz = hp[1];
                         // Head in the counterbore, through bracket and the hub's 9.6 mm flange, nylock on top.
-                        cotsScrew(context, id + ("cotsHubScrew" ~ toString(ci)), vector(px, wallY + nY * (SLED.wallGap + headDepth), pz), vector(0, nY, 0), 20 * mm);
-                        cotsNut(context, id + ("cotsHubNut" ~ toString(ci)), vector(px, wallY + nY * (face + (isHub ? 9.6 * mm : 1.5 * mm)), pz), vector(0, nY, 0));
+                        cotsScrew(context, id + ("cotsHubScrew" ~ toString(ci)), vector(px, wallY + nY * (SLED.wallGap + headDepth), pz), vector(0, nY, 0), hubScrew);
+                        cotsNut(context, id + ("cotsHubNut" ~ toString(ci)), vector(px, wallY + nY * (face + part.flange), pz), vector(0, nY, 0));
                         ci += 1;
                     }
                 }
