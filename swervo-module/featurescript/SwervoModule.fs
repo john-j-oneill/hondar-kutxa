@@ -1129,8 +1129,10 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             faceParts = append(faceParts, faceBox(context, id + "browPlate", faceY, bp0, bp1, bTabN - cradleT, bTabN, bpz0, bpz1));
             faceParts = append(faceParts, faceBox(context, id + "browRibN", faceY, bp0, bp0 + 2 * mm, bTabN - 0.01 * mm, bTabN + 6 * mm, bpz0, bpz1));
             faceParts = append(faceParts, faceBox(context, id + "browRibP", faceY, bp1 - 2 * mm, bp1, bTabN - 0.01 * mm, bTabN + 6 * mm, bpz0, bpz1));
-            faceParts = append(faceParts, faceBox(context, id + "browBlock", faceY, bp0, bp1, tabN - 1 * mm, bTabN + 6 * mm, bpz0, bpz0 + 6 * mm));
-            if (bpz0 + 6 * mm > bBodyZ - FACE.sg90Length / 2 - 1 * mm || bpz0 + 1 * mm > capTop)
+            // (in front of the plate only: behind it are the servo's lower tab; and short of the lower tab hole's top,
+            // which a block top flush with it would just touch)
+            faceParts = append(faceParts, faceBox(context, id + "browBlock", faceY, bp0, bp1, tabN - 1 * mm, bTabN - cradleT + 0.01 * mm, bpz0, bpz0 + 4.5 * mm));
+            if (bpz0 + 4.5 * mm > bBodyZ - FACE.sg90Length / 2 - 1 * mm || bpz0 + 1 * mm > capTop)
                 throw regenError("The eyebrow servo's plate doesn't meet the eye cradles: check the face.", []);
             faceCuts = append(faceCuts, faceBox(context, id + "browServoCut", faceY, xMid - FACE.sg90Width / 2 - 0.3 * mm, xMid + FACE.sg90Width / 2 + 0.3 * mm,
                     bTabN - cradleT - 1 * mm, bTabN + 1 * mm, bBodyZ - FACE.sg90Length / 2 - 0.3 * mm, bBodyZ + FACE.sg90Length / 2 + 0.3 * mm));
