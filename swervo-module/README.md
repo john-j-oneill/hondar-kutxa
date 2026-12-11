@@ -85,7 +85,7 @@ holds what you are expected to change per Part Studio:
 | Hex bore clearance, bearing seat oversize | printer fits |
 | Bevel backlash, pinion profile shift | printer fits for the bevel teeth |
 | GT2 groove oversize | printer fit for all four GT2 pulleys |
-| Show the hex drive shaft | display only |
+| Include COTS parts | display only: simplified bearings (steel), screws and nylocks (steel), heat-set inserts (brass) and the hex shaft and stub (aluminium); never in the print layout |
 
 The hex bores use the fit tuned on the flap wheels (PETG, 0.6 mm nozzle): the
 clearance is added to the across-flats (default 0.08 mm: on the coupons 0.05 needed coaxing and 0.10 was a little loose), and each corner gets a
@@ -163,13 +163,13 @@ and BR, one **Swervo basket** ticked Front, Left, Back and Right, and a
 each spot. Robot coordinates: the origin in the middle of the robot on the
 floor, +Y to the front, +X to the right. With nothing ticked a part is built
 at the origin, as before, for printing or on its own; the module's print
-layout ignores the boxes. Mate connectors: only the ones worth having, and
-off by default: tick "Mate connectors for the motor and servo" on a module
-(the gearbox face on the top plate and the servo's spline on its bracket)
-or "Mate connector for the hub" on a hub sled (the hub's back), to mate
-REV's models to. Each copy gets its own, on its own parts, so K shows and
-hides them all. The bearings, screws and inserts get none: leave them out,
-or model them if you want them in the picture.
+layout ignores the boxes. Mate connectors: only the ones worth having, always
+made: the motor's gearbox face (on the top plate), the servo's output spline
+(on its bracket) and each hub's back (on its sled), to mate REV's models to.
+Each copy gets its own, on its own parts, so K shows and hides them all.
+"Include COTS parts" (module, basket and sled) adds simplified bearings,
+screws, nylocks and inserts in place, coloured steel and brass, and the hex
+shaft and motor stub; they're copied with the parts.
 
 ### Sleds: what goes in a basket
 

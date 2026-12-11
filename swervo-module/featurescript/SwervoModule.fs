@@ -349,7 +349,7 @@ function keyMates(context is Context, id is Id, specs is array, places is array)
             const owner = qContainsPoint(solids, T * sp.inside);
             if (size(evaluateQuery(context, owner)) == 0)
                 continue;
-            addMate(context, id + ("key" ~ toString(p) ~ "_" ~ toString(i)), T * sp.origin, T.linear * sp.x, T.linear * sp.z, owner, sp.name);
+            opMateConnector(context, id + ("key" ~ toString(p) ~ "_" ~ toString(i)), { "coordSystem" : coordSystem(T * sp.origin, T.linear * sp.x, T.linear * sp.z), "owner" : owner });
         }
     }
 }
@@ -392,10 +392,8 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
                 isLength(params.layerHeight, LAYER_BOUNDS);
             }
         }
-        annotation { "Name" : "Show the hex drive shaft", "Default" : true }
-        params.showShafts is boolean;
-        annotation { "Name" : "Mate connectors for the motor and servo", "Default" : false }
-        params.mateConnectors is boolean;
+        annotation { "Name" : "Include COTS parts (bearings, screws, inserts, hex shaft; not in the print layout)", "Default" : true }
+        params.includeCots is boolean;
         annotation { "Name" : "Lay out for printing (use a separate instance, not the one your assembly uses)", "Default" : false }
         params.printLayout is boolean;
         if (!params.printLayout)
@@ -416,12 +414,13 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
     {
         // The swivel tube goes up through the upper 6003, which sits under the drive shaft's 608 in the top plate.
         const forkOut = swervoFork(context, id + "fork", mergeMaps(mergeMaps(FORK_FIXED, params),
-                { "showShafts" : params.showShafts && !params.printLayout,
+                { "showShafts" : params.includeCots && !params.printLayout, "includeCots" : params.includeCots && !params.printLayout,
                   "tubeTop" : HOUSING_FIXED.topPlateZ + HOUSING_FIXED.topPlateThickness - B608_W - HOUSING_FIXED.lip }));
         const housingDefinition = mergeMaps(mergeMaps(HOUSING_FIXED, params), {
                 "hexAcrossFlats" : FORK_FIXED.hexAcrossFlats,
                 "hexRelief" : FORK_FIXED.hexRelief,
                 "lowerBearingZ" : forkOut.lowerZ,
+                "includeCots" : params.includeCots && !params.printLayout,
                 "sweepRadius" : forkOut.sweep
         });
         const housingOut = swervoHousing(context, id + "housing", housingDefinition, forkOut);
@@ -450,8 +449,7 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
                     places = append(places, modulePlacement(pp[1]));
             }
             placeCopies(context, id, places);
-            if (params.mateConnectors)
-                keyMates(context, id, housingOut.keyMates, size(places) == 0 ? [identityTransform()] : places);
+            keyMates(context, id, housingOut.keyMates, size(places) == 0 ? [identityTransform()] : places);
         }
     });
 
@@ -848,6 +846,8 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
     {
         annotation { "Name" : "Dovetail clearance (each side)" }
         isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
+        annotation { "Name" : "Include COTS parts (the frame screws)", "Default" : true }
+        params.includeCots is boolean;
         annotation { "Group Name" : "Where on the robot (none ticked: at the origin)", "Collapsed By Default" : false }
         {
             basketCheckboxes(params);
@@ -976,6 +976,16 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         for (var m = 0; m < size(mates); m += 1)
             addMate(context, id + ("mateBolt" ~ toString(m)), mates[m].at, vector(0, 0, 1), mates[m].z, basket,
                     m < 2 ? "Frame screw (A end; pairs with module A's insert)" : "Frame screw (B end; pairs with module B's insert)");
+        // Frame screws: head against the end wall's inside, through it into the tail's insert.
+        if (params.includeCots)
+        {
+            for (var mi = 0; mi < size(mates); mi += 1)
+            {
+                const into = mates[mi].z;                    // toward the module
+                const head = mates[mi].at - into * (endThick - FRAME.tailDepth);
+                cotsScrew(context, id + ("frameScrew" ~ toString(mi)), head, into, 10 * mm);
+            }
+        }
         opDeleteBodies(context, id + "noMates", { "entities" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.MATE_CONNECTOR) });
         placeCopies(context, id, basketPlacements(params));
     });
@@ -1076,8 +1086,8 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
         annotation { "Name" : "Show the part it holds (not printed)", "Default" : true }
         params.showContents is boolean;
-        annotation { "Name" : "Mate connector for the hub", "Default" : false }
-        params.mateConnectors is boolean;
+        annotation { "Name" : "Include COTS parts (screws and nuts)", "Default" : true }
+        params.includeCots is boolean;
     }
     {
         const mm = millimeter;
@@ -1225,6 +1235,22 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
                     b += 1;
                 }
             }
+            if (params.includeCots)
+            {
+                var ci = 0;
+                for (var sa in [-1, 1])
+                {
+                    for (var sc in [-1, 1])
+                    {
+                        const px = xc + sa * part.holeAlong / 2;
+                        const pz = hzc + sc * part.holeAcross / 2;
+                        // Head in the counterbore, through bracket and the hub's 9.6 mm flange, nylock on top.
+                        cotsScrew(context, id + ("cotsHubScrew" ~ toString(ci)), vector(px, wallY + nY * (SLED.wallGap + headDepth), pz), vector(0, nY, 0), 20 * mm);
+                        cotsNut(context, id + ("cotsHubNut" ~ toString(ci)), vector(px, wallY + nY * (face + 9.6 * mm), pz), vector(0, nY, 0));
+                        ci += 1;
+                    }
+                }
+            }
             const h0 = face;
             const h1 = h0 + part.thick;
             hubMates = [{ "origin" : vector(xc, wallY + nY * h0, hzc), "x" : vector(1, 0, 0), "z" : vector(0, nY, 0),
@@ -1253,7 +1279,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
             }
         }
         placeCopies(context, id, basketPlacements(params));
-        if (params.mateConnectors && size(hubMates) > 0)
+        if (size(hubMates) > 0)
         {
             const places = basketPlacements(params);
             keyMates(context, id, hubMates, size(places) == 0 ? [identityTransform()] : places);
@@ -1710,6 +1736,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
             const shaft = hexPrism(context, id + "shaft", vector(0 * mm, 0 * mm, pinionToeZ),
                     vector(0, 0, 1), definition.tubeTop + 30 * mm - pinionToeZ, definition.hexAcrossFlats, 0 * mm);   // to about the drive pulley's clamp
             setProperty(context, { "entities" : shaft, "propertyType" : PropertyType.NAME, "value" : "Drive shaft (5 mm hex)" });
+            setProperty(context, { "entities" : shaft, "propertyType" : PropertyType.APPEARANCE, "value" : COTS_ALUMINIUM });
         }
 
         // ---- Mate connectors for the bought parts (Z points into the part; flip in the mate if needed) ----
@@ -1739,6 +1766,29 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                 fork, "608 drive shaft bearing (top of its seat, bearing goes down)");
         addMate(context, id + "mate6003", vector(0 * mm, 0 * mm, forkTop1 + SHOULDER_HEIGHT), vector(1, 0, 0), vector(0, 0, 1),
                 fork, "Lower 6003 (on the fork's ring)");
+        // ---- COTS parts (simplified, for the picture) ----
+        if (definition.includeCots == true)
+        {
+            for (var s in [-1, 1])
+            {
+                const tag = s > 0 ? "Pos" : "Neg";
+                const out = vector(0, s, 0);
+                cotsRing(context, id + ("cots608" ~ tag), vector(0 * mm, s * (armIn + definition.wall), axleZ), out, B608_OD, 8 * mm, B608_W, "608 bearing", COTS_STEEL);
+                cotsRing(context, id + ("cotsWasher" ~ tag), vector(0 * mm, s * armOut, axleZ), out, 9 * mm, 3.2 * mm, 0.8 * mm, "M3 large washer (DIN 9021)", COTS_STEEL);
+                if (s > 0)
+                    cotsScrew(context, id + "cotsAxleBolt", vector(0 * mm, armOut + 0.8 * mm, axleZ), -out, longScrew);
+                else
+                    cotsNut(context, id + "cotsAxleNut", vector(0 * mm, -armOut - 0.8 * mm, axleZ), out);
+                for (var sx in [-1, 1])
+                {
+                    const st = tag ~ (sx > 0 ? "P" : "N");
+                    cotsInsert(context, id + ("cotsArmInsert" ~ st), vector(sx * armScrewX, s * armScrewY, forkTop0 + slotDepth), vector(0, 0, -1));
+                    cotsScrew(context, id + ("cotsArmScrew" ~ st), vector(sx * armScrewX, s * armScrewY, forkTop1 - armHeadDepth), vector(0, 0, -1),
+                            screwSize(forkTop1 - armHeadDepth - forkTop0 - slotDepth + 5 * mm));
+                }
+            }
+            cotsRing(context, id + "cots608Top", vector(0 * mm, 0 * mm, forkTop0 + B608_W), vector(0, 0, -1), B608_OD, 8 * mm, B608_W, "608 bearing", COTS_STEEL);
+        }
         // Pairs for revolute mates between groups (each pair is at the same point, same Z):
         // wheel on the fork's axle, and the drive shaft (pinion group) in the fork.
         addMate(context, id + "mateShaftFork", vector(0 * mm, 0 * mm, pinionToeZ), vector(1, 0, 0), vector(0, 0, 1), fork,
@@ -2654,6 +2704,73 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         addMate(context, id + "mateMotorAxisPlate", vector(motorXY[0], motorXY[1], outputFace), motorX, up, top, "Motor axis (plate side)");
         addMate(context, id + "mateMotorAxisGear", vector(motorXY[0], motorXY[1], outputFace), motorX, up, motorGearParts, "Motor axis (pulley side)");
 
+        // ---- COTS parts (simplified, for the picture) ----
+        if (definition.includeCots == true)
+        {
+            const zUp = vector(0, 0, 1);
+            const zDown = vector(0, 0, -1);
+            cotsRing(context, id + "cotsLower6003", vector(0 * mm, 0 * mm, lowerZ + B6003_W), zDown, B6003_OD, TUBE_D, B6003_W, "6003 bearing", COTS_STEEL);
+            cotsRing(context, id + "cotsUpper6003", vector(0 * mm, 0 * mm, upperZ1), zDown, B6003_OD, TUBE_D, B6003_W, "6003 bearing", COTS_STEEL);
+            cotsRing(context, id + "cotsShaft608", vector(0 * mm, 0 * mm, topPlateTop - B608_W), zUp, B608_OD, 8 * mm, B608_W, "608 bearing", COTS_STEEL);
+            // Posts: insert in each post's top, screw down through the top plate.
+            for (var pi = 0; pi < size(posts); pi += 1)
+            {
+                cotsInsert(context, id + ("cotsPostInsert" ~ toString(pi)), vector(posts[pi][0], posts[pi][1], topZ), zDown);
+                cotsScrew(context, id + ("cotsPostScrew" ~ toString(pi)), vector(posts[pi][0], posts[pi][1], topPlateTop), zDown,
+                        screwSize(topPlateTop - topZ + 5.5 * mm));
+            }
+            // Servo bracket: inserts in its back wall, screws down through the plate's slots.
+            for (var j = 0; j < 2; j += 1)
+            {
+                const wp = vector(wallScrewX * cos(sa) - wallScrewYs[j] * sin(sa), wallScrewX * sin(sa) + wallScrewYs[j] * cos(sa));
+                cotsInsert(context, id + ("cotsBracketInsert" ~ toString(j)), vector(wp[0], wp[1], topZ), zDown);
+                cotsScrew(context, id + ("cotsBracketScrew" ~ toString(j)), vector(wp[0], wp[1], topPlateTop), zDown, screwSize(topPlateTop - topZ + 5.5 * mm));
+            }
+            // Servo tabs: bolts down through the tabs (about 2.5 mm) and the mount, nylocks underneath.
+            var ti = 0;
+            for (var ty in [yMid - tabHalf, yMid + tabHalf])
+            {
+                for (var tx in [d - definition.servoTabAcross / 2, d + definition.servoTabAcross / 2])
+                {
+                    const wp = vector(tx * cos(sa) - ty * sin(sa), tx * sin(sa) + ty * cos(sa));
+                    cotsScrew(context, id + ("cotsTabBolt" ~ toString(ti)), vector(wp[0], wp[1], mountTop + 2.5 * mm), zDown, 12 * mm);
+                    cotsNut(context, id + ("cotsTabNut" ~ toString(ti)), vector(wp[0], wp[1], mountBottom), zDown);
+                    ti += 1;
+                }
+            }
+            // AS5600: inserts in the bosses, screws up through the board.
+            ti = 0;
+            for (var sx in [-1, 1])
+            {
+                for (var sy in [-1, 1])
+                {
+                    const lx = d + sx * sensorHalf;
+                    const ly = sy * sensorHalf;
+                    const wp = vector(lx * cos(sa) - ly * sin(sa), lx * sin(sa) + ly * cos(sa));
+                    cotsInsert(context, id + ("cotsSensorInsert" ~ toString(ti)), vector(wp[0], wp[1], boardBack), zUp);
+                    cotsScrew(context, id + ("cotsSensorScrew" ~ toString(ti)), vector(wp[0], wp[1], boardBack - definition.sensorBoard), zUp, 6 * mm);
+                    ti += 1;
+                }
+            }
+            // Frame dovetails: an insert in each tail (the basket brings the screws).
+            for (var fi = 0; fi < size(frameInserts); fi += 1)
+                cotsInsert(context, id + ("cotsFrameInsert" ~ toString(fi)), frameInserts[fi].mouth, -frameInserts[fi].n);
+            // Motor: 6 screws down through the top plate into the gearbox.
+            for (var i = 0; i < 6; i += 1)
+            {
+                const a = i * 60 * degree + definition.motorAngle;
+                cotsScrew(context, id + ("cotsMotorScrew" ~ toString(i)), vector(motorXY[0] + definition.motorBoltCircle / 2 * cos(a),
+                        motorXY[1] + definition.motorBoltCircle / 2 * sin(a), topPlateTop), zDown, screwSize(definition.motorWeb + 4 * mm));
+            }
+            // The two drive pulleys' clamps, and the motor pulley's hex stub.
+            cotsClamp(context, id + "cotsShaftClamp", vector(0 * mm, 0 * mm), definition.motorAngle + 180 * degree, drivePulleyTop, driveClampZ1, collarScrewX, collarR);
+            cotsClamp(context, id + "cotsMotorClamp", vector(motorXY[0], motorXY[1]), definition.motorAngle + 180 * degree, motorPulleyTop, motorClampZ1, collarScrewX, collarR);
+            const stub = hexPrism(context, id + "cotsStub", vector(motorXY[0], motorXY[1], outputFace - definition.outputSocketDepth), zUp,
+                    motorClampZ1 - (outputFace - definition.outputSocketDepth), definition.hexAcrossFlats, 0 * mm);
+            setProperty(context, { "entities" : stub, "propertyType" : PropertyType.NAME, "value" : "Motor hex stub (5 mm hex)" });
+            setProperty(context, { "entities" : stub, "propertyType" : PropertyType.APPEARANCE, "value" : COTS_ALUMINIUM });
+        }
+
         const xLine = line(vector(0, 0, 0) * meter, vector(1, 0, 0));
         const yLine = line(vector(0, 0, 0) * meter, vector(0, 1, 0));
         const zLine = line(vector(0, 0, 0) * meter, vector(0, 0, 1));
@@ -2745,7 +2862,8 @@ function hexPrism(context is Context, id is Id, start is Vector, direction is Ve
 /** A mate connector owned by a part: origin, X direction and Z direction (unitless vectors). The name is only for reading the code: FeatureScript can't name these. */
 function addMate(context is Context, id is Id, origin is Vector, xAxis is Vector, zAxis is Vector, owner is Query, name is string)
 {
-    opMateConnector(context, id, { "coordSystem" : coordSystem(origin, xAxis, zAxis), "owner" : owner });
+    // Only the motor's, the servo's and the hubs' mate connectors are made now (keyMates); the others
+    // are kept in the code as a record of where things go, and the COTS parts are built from them.
 }
 
 /**
@@ -3013,6 +3131,67 @@ function dovetailSolidSized(context is Context, id is Id, base is Vector, n is V
     opBoolean(context, id + "slope", { "tools" : qCreatedBy(id + "wedge", EntityType.BODY), "targets" : tail,
             "operationType" : BooleanOperationType.SUBTRACTION });
     return tail;
+}
+
+// Appearances for the COTS parts.
+const COTS_STEEL = color(0.78, 0.79, 0.80);
+const COTS_BRASS = color(0.78, 0.50, 0.22);
+const COTS_ALUMINIUM = color(0.85, 0.86, 0.88);
+
+/** A ring (bearing, washer, insert): from origin along dir, w long. */
+function cotsRing(context is Context, id is Id, origin is Vector, dir is Vector, od is ValueWithUnits, idia is ValueWithUnits,
+    w is ValueWithUnits, name is string, look is Color)
+{
+    fCylinder(context, id + "o", { "bottomCenter" : origin, "topCenter" : origin + dir * w, "radius" : od / 2 });
+    fCylinder(context, id + "i", { "bottomCenter" : origin - dir * 0.1 * millimeter, "topCenter" : origin + dir * (w + 0.1 * millimeter), "radius" : idia / 2 });
+    opBoolean(context, id + "cut", { "tools" : qCreatedBy(id + "i", EntityType.BODY), "targets" : qCreatedBy(id + "o", EntityType.BODY),
+            "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : qCreatedBy(id + "o", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : name });
+    setProperty(context, { "entities" : qCreatedBy(id + "o", EntityType.BODY), "propertyType" : PropertyType.APPEARANCE, "value" : look });
+}
+
+/** An M3 heat-set insert (4.6 x 5.7) from its mouth along dir. */
+function cotsInsert(context is Context, id is Id, mouth is Vector, dir is Vector)
+{
+    cotsRing(context, id, mouth, dir, 4.6 * millimeter, 3 * millimeter, 5.7 * millimeter, "M3 heat-set insert", COTS_BRASS);
+}
+
+/** An M3 socket head screw: head behind underHead, shank length along dir. */
+function cotsScrew(context is Context, id is Id, underHead is Vector, dir is Vector, length is ValueWithUnits)
+{
+    const mm = millimeter;
+    fCylinder(context, id + "head", { "bottomCenter" : underHead - dir * 3 * mm, "topCenter" : underHead, "radius" : 2.75 * mm });
+    fCylinder(context, id + "shank", { "bottomCenter" : underHead - dir * 0.01 * mm, "topCenter" : underHead + dir * length, "radius" : 1.5 * mm });
+    const screw = qUnion([qCreatedBy(id + "head", EntityType.BODY), qCreatedBy(id + "shank", EntityType.BODY)]);
+    opBoolean(context, id + "join", { "tools" : screw, "operationType" : BooleanOperationType.UNION });
+    fCylinder(context, id + "socket", { "bottomCenter" : underHead - dir * 3.1 * mm, "topCenter" : underHead - dir * 1.5 * mm, "radius" : 1.25 * mm });
+    opBoolean(context, id + "hex", { "tools" : qCreatedBy(id + "socket", EntityType.BODY), "targets" : screw, "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : screw, "propertyType" : PropertyType.NAME,
+            "value" : "M3 x " ~ toString(roundToPrecision(length / mm, 1)) ~ " socket head screw" });
+    setProperty(context, { "entities" : screw, "propertyType" : PropertyType.APPEARANCE, "value" : COTS_STEEL });
+}
+
+/** An M3 nylock nut, from start along dir. */
+function cotsNut(context is Context, id is Id, start is Vector, dir is Vector)
+{
+    const nut = hexPrism(context, id + "hex", start, dir, 4 * millimeter, 5.5 * millimeter, 0 * millimeter);
+    fCylinder(context, id + "bore", { "bottomCenter" : start - dir * 0.1 * millimeter, "topCenter" : start + dir * 4.1 * millimeter, "radius" : 1.5 * millimeter });
+    opBoolean(context, id + "cut", { "tools" : qCreatedBy(id + "bore", EntityType.BODY), "targets" : nut, "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : nut, "propertyType" : PropertyType.NAME, "value" : "M3 nylock nut" });
+    setProperty(context, { "entities" : nut, "propertyType" : PropertyType.APPEARANCE, "value" : COTS_STEEL });
+}
+
+/** The insert and screw of a clamp made by clampCuts (same arguments). */
+function cotsClamp(context is Context, id is Id, center is Vector, angle is ValueWithUnits, z0 is ValueWithUnits, z1 is ValueWithUnits,
+    screwX is ValueWithUnits, outerR is ValueWithUnits)
+{
+    const zm = (z0 + z1) / 2;
+    const chord = sqrt(outerR * outerR - screwX * screwX);
+    const u = vector(cos(angle), sin(angle), 0);
+    const v = vector(-sin(angle), cos(angle), 0);
+    const c3 = vector(center[0], center[1], 0 * millimeter);
+    cotsInsert(context, id + "insert", clampPoint(c3, u, v, screwX, chord, zm), -v);
+    cotsScrew(context, id + "screw", clampPoint(c3, u, v, screwX, -(chord - 2.5 * millimeter), zm), v, screwSize(2 * chord - 4 * millimeter));
 }
 
 /** Corner relief circles for a hex sketched with its corners at k * step from the sketch's x axis. */
