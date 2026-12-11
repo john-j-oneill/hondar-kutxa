@@ -398,8 +398,8 @@ const FACE = {
     "camH" : 31 * millimeter,
     "camD" : 24 * millimeter,
     "camZ" : 38 * millimeter,           // its lens centre's height off the floor (lens assumed in the middle: measure)
-    "camWindow" : 16 * millimeter,      // lens diameter (measure)
-    "camFov" : 70 * degree              // the window opens out for this field of view (C270: about 60 diagonal)
+    "camLens" : 6 * millimeter,         // the lens's glass (not its bezel) diameter (measure)
+    "camFov" : 50 * degree              // the window is sized for this field of view, across (C270: 60 diagonal, about 50 across)
 };
 
 annotation { "Feature Type Name" : "Swervo module",
@@ -1056,7 +1056,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                     faceParts = append(faceParts, faceBox(context, id + ("camPost" ~ tag), faceY, pu0, pu1, wall - 0.5 * mm, cd + 2.5 * mm,
                             bottom + FRAME.basketFloor - 0.01 * mm, cz0));
             }
-            const windowR = FACE.camWindow / 2 + cf * tan(FACE.camFov / 2);
+            const windowR = FACE.camLens / 2 + cf * tan(FACE.camFov / 2) + 0.5 * mm;
             fCylinder(context, id + "camWindow", { "bottomCenter" : vector(xMid, faceY - 1 * mm, FACE.camZ), "topCenter" : vector(xMid, faceY + wall + 1 * mm, FACE.camZ),
                     "radius" : windowR });
             faceCuts = append(faceCuts, qCreatedBy(id + "camWindow", EntityType.BODY));

@@ -217,8 +217,9 @@ basket's ends (`FACE.recess`), leaving room in front of it for the eyebrows
 - **Webcam**: low in the middle, behind the eyes' lower halves. It slides
   down in from the top just behind the servo cradles (fit it after the
   servos), between side walls with lips front and back, onto two posts up
-  from the basket floor, and looks out through a 38 mm window below and
-  between the eyes that opens out for a 70° field of view. It reaches about
+  from the basket floor, and looks out through a 22 mm window below and
+  between the eyes, sized for the lens's glass (6 mm, `FACE.camLens`) and a
+  50° field of view across (`FACE.camFov`), the lens being 16 mm back. It reaches about
   43 mm in from the face, so a sled on the face basket's inner wall has
   about 29 mm there.
 - The face's outer wall has no rails or accessory holes; the inner wall's
