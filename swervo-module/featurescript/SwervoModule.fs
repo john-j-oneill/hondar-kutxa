@@ -283,6 +283,54 @@ function modulePlacement(pos is ModulePosition) returns Transform
     return transform(vector(sx * c, sy * c, 0 * millimeter)) * rotationAround(zLine, turn);
 }
 
+/** The Front/Left/Back/Right checkboxes (for baskets and sleds). */
+predicate basketCheckboxes(params is map)
+{
+    annotation { "Name" : "Front", "Default" : false }
+    params.atFront is boolean;
+    annotation { "Name" : "Left", "Default" : false }
+    params.atLeft is boolean;
+    annotation { "Name" : "Back", "Default" : false }
+    params.atBack is boolean;
+    annotation { "Name" : "Right", "Default" : false }
+    params.atRight is boolean;
+}
+
+/** The placements the Front/Left/Back/Right checkboxes ask for. */
+function basketPlacements(params is map) returns array
+{
+    var places = [];
+    for (var pp in [[params.atFront, BasketPosition.FRONT], [params.atLeft, BasketPosition.LEFT], [params.atBack, BasketPosition.BACK],
+            [params.atRight, BasketPosition.RIGHT]])
+    {
+        if (pp[0])
+            places = append(places, basketPlacement(pp[1]));
+    }
+    return places;
+}
+
+/**
+ * Moves everything a feature built to the first placement and copies it to the others (nothing
+ * if there are none: it stays at the origin).
+ */
+function placeCopies(context is Context, id is Id, places is array)
+{
+    if (size(places) == 0)
+        return;
+    opTransform(context, id + "place", { "bodies" : qCreatedBy(id, EntityType.BODY), "transform" : places[0] });
+    if (size(places) > 1)
+    {
+        var transforms = [];
+        var names = [];
+        for (var i = 1; i < size(places); i += 1)
+        {
+            transforms = append(transforms, places[i] * inverse(places[0]));
+            names = append(names, "copy" ~ toString(i));
+        }
+        opPattern(context, id + "copies", { "entities" : qCreatedBy(id, EntityType.BODY), "transforms" : transforms, "instanceNames" : names });
+    }
+}
+
 /** A basket (or sled) is built off its A module's +X face, so it goes where that module goes. */
 function basketPlacement(pos is BasketPosition) returns Transform
 {
@@ -327,8 +375,17 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
         params.printLayout is boolean;
         if (!params.printLayout)
         {
-            annotation { "Name" : "Where on the robot", "Default" : ModulePosition.ORIGIN }
-            params.position is ModulePosition;
+            annotation { "Group Name" : "Where on the robot (none ticked: at the origin)", "Collapsed By Default" : false }
+            {
+                annotation { "Name" : "Front left (FL)", "Default" : false }
+                params.atFL is boolean;
+                annotation { "Name" : "Front right (FR)", "Default" : false }
+                params.atFR is boolean;
+                annotation { "Name" : "Back left (BL)", "Default" : false }
+                params.atBL is boolean;
+                annotation { "Name" : "Back right (BR)", "Default" : false }
+                params.atBR is boolean;
+            }
         }
     }
     {
@@ -356,8 +413,16 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
             setVariable(context, "swervo_" ~ entry.key, entry.value);
         if (housingOut.warning != "")
             reportFeatureWarning(context, id, housingOut.warning);
-        if (!params.printLayout && params.position != ModulePosition.ORIGIN)
-            opTransform(context, id + "place", { "bodies" : qCreatedBy(id, EntityType.BODY), "transform" : modulePlacement(params.position) });
+        if (!params.printLayout)
+        {
+            var places = [];
+            for (var pp in [[params.atFL, ModulePosition.FL], [params.atFR, ModulePosition.FR], [params.atBL, ModulePosition.BL], [params.atBR, ModulePosition.BR]])
+            {
+                if (pp[0])
+                    places = append(places, modulePlacement(pp[1]));
+            }
+            placeCopies(context, id, places);
+        }
     });
 
 // =====================================================================================
@@ -753,8 +818,10 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
     {
         annotation { "Name" : "Dovetail clearance (each side)" }
         isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
-        annotation { "Name" : "Where on the robot", "Default" : BasketPosition.ORIGIN }
-        params.position is BasketPosition;
+        annotation { "Group Name" : "Where on the robot (none ticked: at the origin)", "Collapsed By Default" : false }
+        {
+            basketCheckboxes(params);
+        }
     }
     {
         const mm = millimeter;
@@ -879,8 +946,7 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         for (var m = 0; m < size(mates); m += 1)
             addMate(context, id + ("mateBolt" ~ toString(m)), mates[m].at, vector(0, 0, 1), mates[m].z, basket,
                     m < 2 ? "Frame screw (A end; pairs with module A's insert)" : "Frame screw (B end; pairs with module B's insert)");
-        if (params.position != BasketPosition.ORIGIN)
-            opTransform(context, id + "place", { "bodies" : qCreatedBy(id, EntityType.BODY), "transform" : basketPlacement(params.position) });
+        placeCopies(context, id, basketPlacements(params));
     });
 
 // =====================================================================================
@@ -967,8 +1033,10 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
     {
         annotation { "Name" : "Holds" }
         params.sledType is SledType;
-        annotation { "Name" : "In which basket", "Default" : BasketPosition.ORIGIN }
-        params.position is BasketPosition;
+        annotation { "Group Name" : "In which baskets (none ticked: at the origin)", "Collapsed By Default" : false }
+        {
+            basketCheckboxes(params);
+        }
         annotation { "Name" : "On which wall", "Default" : SledWall.OUTER }
         params.wall is SledWall;
         annotation { "Name" : "First rail (1 = the A end)" }
@@ -1147,8 +1215,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
                         "value" : contents[i][2] ~ " (not printed)" });
             }
         }
-        if (params.position != BasketPosition.ORIGIN)
-            opTransform(context, id + "place", { "bodies" : qCreatedBy(id, EntityType.BODY), "transform" : basketPlacement(params.position) });
+        placeCopies(context, id, basketPlacements(params));
     });
 
 /**

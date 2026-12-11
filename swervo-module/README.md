@@ -154,13 +154,16 @@ insert in a frame dovetail" connectors.
 
 ### Building the whole robot in one Part Studio
 
-Each feature has a "Where on the robot" dropdown, so the robot can be built
-up in one Part Studio without an assembly: four **Swervo module**s (front
-left, front right, back left, back right), four **Swervo basket**s (front,
-left, back, right) and the sleds ("In which basket"). Robot coordinates:
-the origin in the middle of the robot on the floor, +Y to the front, +X to
-the right. "At the origin" (the default) builds the part as before, for
-printing or on its own. The module's print layout ignores the position.
+Each feature has checkboxes for where on the robot it goes, so the robot
+can be built up in one Part Studio without an assembly, and all the copies
+share one set of settings: one **Swervo module** feature ticked FL, FR, BL
+and BR, one **Swervo basket** ticked Front, Left, Back and Right, and a
+**Swervo sled** feature per kind of sled, ticked for the baskets it goes in
+(with "On which wall" for all of them). The part is built once and copied to
+each spot. Robot coordinates: the origin in the middle of the robot on the
+floor, +Y to the front, +X to the right. With nothing ticked a part is built
+at the origin, as before, for printing or on its own; the module's print
+layout ignores the boxes.
 
 ### Sleds: what goes in a basket
 
