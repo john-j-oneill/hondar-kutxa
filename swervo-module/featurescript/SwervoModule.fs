@@ -222,7 +222,6 @@ const FRAME = {
                                         // 45 degrees to the tip, the basket hangs on that slope and it pulls the basket in
     "outerTailU" : -21 * millimeter,    // Tail centre along the face, outer corner (the block runs from the outer edge to -14)
     "outerBlockEnd" : -14 * millimeter, //   (clear of the gearbox, which reaches the inner edge at about -12)
-    "outerBoltU" : -26.5 * millimeter,  // One more frame bolt per face at the outer corner, through block and outer pillar (not the tail), here
     "boltDropsX" : [6 * millimeter, 26 * millimeter],   // Frame bolts through the inner tail, below the top plate's underside:
     "boltDropsY" : [13 * millimeter, 19 * millimeter],  //   on +X faces and on +Y faces (staggered so they miss each other)
     "basketDepth" : 55 * millimeter,    // Basket: top flush with the top plate, this deep
@@ -617,8 +616,8 @@ function couponLabel(context is Context, id is Id, text is string, centre is Vec
 // robot (FRAME.robotSize square). Each is a U-section tub as long as the gap between two
 // modules, top flush with their top plates, hanging on the modules' dovetails: lowered
 // from above, its end walls' slots drop over the tails until it hangs on their 45 degree
-// tops. Three M3s at each end (two through the inner tail, one at the outer corner) keep it
-// snug and stop it twisting; the dovetails carry the load.
+// tops. Three M3s at each end (two bolts through the inner tail, one screw into an insert in
+// the outer tail) keep it snug and stop it twisting; the dovetails carry the load.
 //
 // Built in module A's coordinates (A at the origin, the basket off its +X face). Module B
 // sits at (wheelbase, 0), turned 90 degrees so its +Y face looks back at A. All four
@@ -716,12 +715,12 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
                         c, 2 * mm, tailTop + c));
             }
             // Bolts through the inner slot: module A's +X face heights at this end, B's +Y face at the other;
-            // and one at the outer corner (beside the outer slot, into the outer pillar) so it can't twist.
+            // and one through the outer slot, into an insert in the outer tail, so it can't twist.
             const drops = e == 0 ? FRAME.boltDropsX : FRAME.boltDropsY;
             var boltSpots = [];
             for (var d in drops)
                 boltSpots = append(boltSpots, { "u" : uSpots[0], "z" : topZ - d, "meet" : FRAME.tailDepth });
-            boltSpots = append(boltSpots, { "u" : FRAME.outerBoltU, "z" : topZ - drops[0], "meet" : 0 * mm });
+            boltSpots = append(boltSpots, { "u" : FRAME.outerTailU, "z" : topZ - drops[0], "meet" : FRAME.tailDepth });
             for (var d = 0; d < size(boltSpots); d += 1)
             {
                 const bs = boltSpots[d];
@@ -1743,11 +1742,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         opBoolean(context, id + "topPlateBoss", { "tools" : top, "operationType" : BooleanOperationType.UNION });
         // Frame bolts: to keep the baskets snug and stop them twisting (the dovetails carry the load). Two
         // M3 clearance holes through the inner tail, its block and the inner pillar, each way, at FRAME's
-        // heights (the +Y ones between the +X ones, so they miss), and one at the outer corner through the
-        // block and the outer pillar beside the tail. Washer and nylock on each pillar's back face.
-        if (FRAME.outerBoltU - definition.clearanceHole / 2 < -oE + 0.5 * mm ||
-            FRAME.outerBoltU + definition.clearanceHole / 2 > -oE + outerPillarDepth - 0.5 * mm)
-            throw regenError("The outer frame bolt misses the outer pillar.", []);
+        // heights (the +Y ones between the +X ones, so they miss), washer and nylock on the pillar's back
+        // face; and one M3 into a heat-set insert in the outer tail (blind: there's no room behind it).
         var frameInserts = [];
         for (var face in [[1, 0], [0, 1]])
         {
@@ -1757,20 +1753,19 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             for (var drop in (face[0] == 1 ? FRAME.boltDropsX : FRAME.boltDropsY))
             {
                 const mouth = face[0] == 1 ? vector(tip, uc, topZ - drop) : vector(uc, tip, topZ - drop);
-                frameInserts = append(frameInserts, { "mouth" : mouth, "n" : n, "len" : tip - (iE - pillarLen), "lead" : 1 * mm });
+                frameInserts = append(frameInserts, { "mouth" : mouth, "n" : n, "len" : tip - (iE - pillarLen), "insert" : false });
             }
-            const blockFace = iE + FRAME.blockJut;
             const outerZ = topZ - (face[0] == 1 ? FRAME.boltDropsX : FRAME.boltDropsY)[0];
-            const outerMouth = face[0] == 1 ? vector(blockFace, FRAME.outerBoltU, outerZ) : vector(FRAME.outerBoltU, blockFace, outerZ);
-            frameInserts = append(frameInserts, { "mouth" : outerMouth, "n" : n, "len" : blockFace - motorPillarX0, "lead" : 0 * mm });   // no lead: the tail is just beside it
+            const outerMouth = face[0] == 1 ? vector(tip, FRAME.outerTailU, outerZ) : vector(FRAME.outerTailU, tip, outerZ);
+            frameInserts = append(frameInserts, { "mouth" : outerMouth, "n" : n, "len" : 6 * mm, "insert" : true });
         }
         var topCuts = concatenateArrays([topPostHoles, slotTools]);
         for (var fi = 0; fi < size(frameInserts); fi += 1)
         {
             fCylinder(context, id + ("frameInsert" ~ toString(fi)), {
-                    "bottomCenter" : frameInserts[fi].mouth + frameInserts[fi].n * frameInserts[fi].lead,
-                    "topCenter" : frameInserts[fi].mouth - frameInserts[fi].n * (frameInserts[fi].len + 1 * mm),
-                    "radius" : definition.clearanceHole / 2 });
+                    "bottomCenter" : frameInserts[fi].mouth + frameInserts[fi].n * 1 * mm,
+                    "topCenter" : frameInserts[fi].mouth - frameInserts[fi].n * (frameInserts[fi].insert ? frameInserts[fi].len : frameInserts[fi].len + 1 * mm),
+                    "radius" : (frameInserts[fi].insert ? definition.insertHole : definition.clearanceHole) / 2 });
             topCuts = append(topCuts, qCreatedBy(id + ("frameInsert" ~ toString(fi)), EntityType.BODY));
         }
         // Upper 6003: seat from below (it floats on the tube) up to the lip, which is relieved over the
@@ -2145,9 +2140,11 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         for (var fi = 0; fi < size(frameInserts); fi += 1)
         {
             addMate(context, id + ("mateFrameBolt" ~ toString(fi)), frameInserts[fi].mouth, vector(0, 0, 1), -frameInserts[fi].n, top,
-                    "Frame bolt hole (where the basket meets it; the bolt comes through the basket first)");
-            addMate(context, id + ("mateFrameNut" ~ toString(fi)), frameInserts[fi].mouth - frameInserts[fi].n * frameInserts[fi].len,
-                    vector(0, 0, 1), frameInserts[fi].n, top, "Washer and nylock nut (pillar's back face)");
+                    frameInserts[fi].insert ? "M3 insert in the outer dovetail (the screw comes through the basket)" :
+                    "Frame bolt hole (tip of the inner dovetail; the bolt comes through the basket first)");
+            if (!frameInserts[fi].insert)
+                addMate(context, id + ("mateFrameNut" ~ toString(fi)), frameInserts[fi].mouth - frameInserts[fi].n * frameInserts[fi].len,
+                        vector(0, 0, 1), frameInserts[fi].n, top, "Washer and nylock nut (pillar's back face)");
         }
         for (var i = 0; i < 6; i += 1)
         {

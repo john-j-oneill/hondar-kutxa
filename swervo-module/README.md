@@ -130,9 +130,9 @@ slots, open at the bottom. Lowered from above between two modules, the
 slots drop over the tails until the basket hangs on their sloped tops,
 which also pull it in against the blocks. Then three M3 bolts per end, to
 keep it snug and stop it twisting: two through the basket's wall, the inner
-tail and the inner pillar, and one at the outer corner through the
-basket's wall, the block and the outer pillar (just beside the outer tail),
-each with a washer and nylock on the pillar's back face. Those bolts sit at different
+tail and the inner pillar, with a washer and nylock on the pillar's back
+face, and one through the basket's wall into a heat-set insert in the outer
+tail (blind: the servo bracket is right behind it on one face). Those bolts sit at different
 heights on a module's +X face (6 and 26 mm under the plate) and +Y face (13
 and 19), so the pairs through the inner pillar miss each other; so each
 basket has an A end (module's +X face) and a B end (the next module's +Y
@@ -242,7 +242,7 @@ Bought parts:
 | 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength` |
 | 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength` |
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–164 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) |
-| 16 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps |
+| 18 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 2 outer dovetails |
 | 2 | DIN 9021 (large) M3 washer | axle ends; each clamps a 608's inner ring |
 | 1 | M3 × 60 (`#swervo_axleBolt`) and nylock | right through the axle: clamps both 608 inner rings and the two halves together |
 | 4 | M3 × ~10 | fork arms to fork top (heads sunk into the plate) |
@@ -254,7 +254,7 @@ Bought parts:
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) |
 | 4 | M3 × 6 | AS5600 board up into the bosses under its pad |
 | 4 | M3 × 35, washer and nylock nut | baskets to the module, through the inner pillar (2 per inner face: basket wall 3 mm, tail 4, block 6, pillar 14, washer and nut) |
-| 2 | M3 × 30, washer and nylock nut | baskets to the module at the outer corners (1 per inner face: basket wall 7, block 6, pillar 10, washer and nut) |
+| 2 | M3 × 10 and an insert (threadlocker) | baskets into the outer dovetails (1 per inner face: basket wall 3 mm, then about 6 into the insert) |
 
 Printed parts (PETG unless noted):
 
