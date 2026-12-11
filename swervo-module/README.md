@@ -197,9 +197,9 @@ down if the robot tips over, and the eyes and webcam.
 
 ### The face: eyes and webcam
 
-Tick **Face** on the front basket (its own Swervo basket feature, ticked
-Front) and its outer wall becomes the robot's face; nothing sticks out of the
-frame: the face wall is set 5 mm back from the robot's side between the
+Tick **Face** on the Swervo basket feature and the front basket's outer wall
+becomes the robot's face (the other ticked spots still get plain baskets, so
+one feature still does all four); nothing sticks out of the frame: the face wall is set 5 mm back from the robot's side between the
 basket's ends (`FACE.recess`), leaving room in front of it for the eyebrows
 (and, later, eyes that bulge a little).
 

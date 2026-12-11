@@ -884,7 +884,7 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
         annotation { "Name" : "Include COTS parts (the frame screws)", "Default" : true }
         params.includeCots is boolean;
-        annotation { "Name" : "Face: eyes and webcam in the outer wall (for the front basket)", "Default" : false }
+        annotation { "Name" : "Face (eyes and webcam) on the front basket", "Default" : false }
         params.face is boolean;
         annotation { "Group Name" : "Where on the robot (none ticked: at the origin)", "Collapsed By Default" : false }
         {
@@ -892,6 +892,32 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         }
     }
     {
+        // The face goes on the front basket only: with Face and Front ticked, the front one is built
+        // with the face and the other ticked spots get plain baskets.
+        if (params.face)
+        {
+            if (params.atFront || !(params.atLeft || params.atBack || params.atRight))
+            {
+                basketBody(context, id + "face", params, true);
+                placeCopies(context, id + "face", params.atFront ? [basketPlacement(BasketPosition.FRONT)] : []);
+            }
+            const others = basketPlacements(mergeMaps(params, { "atFront" : false }));
+            if (size(others) > 0)
+            {
+                basketBody(context, id + "plain", params, false);
+                placeCopies(context, id + "plain", others);
+            }
+        }
+        else
+        {
+            basketBody(context, id, params, false);
+            placeCopies(context, id, basketPlacements(params));
+        }
+    });
+
+/** Builds one basket at the origin (see Swervo basket), with or without the face. */
+function basketBody(context is Context, id is Id, params is map, face is boolean)
+{
         const mm = millimeter;
         const iE = HOUSING_FIXED.innerEdge;
         const oE = HOUSING_FIXED.outerEdge;
@@ -933,7 +959,7 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         var rails = [];
         for (var k = 0; k < size(g.railXs); k += 1)
         {
-            for (var side in (params.face ? [1] : [0, 1]))
+            for (var side in (face ? [1] : [0, 1]))
             {
                 const base = side == 0 ? vector(g.railXs[k], yOut + wall, g.floorTop - 0.01 * mm) : vector(g.railXs[k], yIn - wall, g.floorTop - 0.01 * mm);
                 rails = append(rails, dovetailSolidSized(context, id + ("rail" ~ toString(side) ~ "_" ~ toString(k)), base,
@@ -963,8 +989,8 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         const bodyZOff = FACE.sg90Length / 2 - FACE.sg90SplineFromEnd;           // servo body centre below the spline
         const cradleT = 3 * mm;
         const holeR = FACE.disc / 2 + FACE.gap;
-        const faceY = params.face ? yOut + FACE.recess : yOut;   // the face's outside
-        if (params.face)
+        const faceY = face ? yOut + FACE.recess : yOut;   // the face's outside
+        if (face)
         {
             // Set the outer wall back by FACE.recess between the end walls' thick parts: cut the front away
             // and put a new wall there.
@@ -1072,7 +1098,7 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         // M3 holes along the outer wall, between the rails, two rows, for bolting accessories on: the bolt
         // goes on through a sled's outer flange (which has the same holes) to a nylock inside the sled.
         var ai = 0;
-        for (var ax in (params.face ? [] : g.accessoryXs))
+        for (var ax in (face ? [] : g.accessoryXs))
         {
             for (var z in g.accessoryZs)
             {
@@ -1085,8 +1111,8 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         }
         cuts = concatenateArrays([cuts, faceCuts]);
         opBoolean(context, id + "cuts", { "tools" : qUnion(cuts), "targets" : basket, "operationType" : BooleanOperationType.SUBTRACTION });
-        setProperty(context, { "entities" : basket, "propertyType" : PropertyType.NAME, "value" : params.face ? "Swervo basket (face)" : "Swervo basket" });
-        if (params.face)
+        setProperty(context, { "entities" : basket, "propertyType" : PropertyType.NAME, "value" : face ? "Swervo basket (face)" : "Swervo basket" });
+        if (face)
         {
             for (var ei = 0; ei < 2; ei += 1)
                 eyeDisc(context, id + ("eye" ~ toString(ei)), vector(eyeXs[ei], faceY, eyeZ));
@@ -1122,8 +1148,8 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
                 cotsScrew(context, id + ("frameScrew" ~ toString(mi)), head, into, 10 * mm);
             }
         }
-        placeCopies(context, id, basketPlacements(params));
-    });
+}
+
 
 // =====================================================================================
 // Swervo sleds: what goes in the baskets. A basket's long walls have small vertical
