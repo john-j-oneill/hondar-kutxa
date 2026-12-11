@@ -224,8 +224,8 @@ const FRAME = {
     "outerTailU" : -21 * millimeter,    // Tail centre along the face, outer end (the block runs from the outer edge to -14); the
     "outerBlockEnd" : -14 * millimeter, //   inner end is the same mirrored about the basket strip's middle (block 34 to 50, tail at 41)
     "screwDrop" : 12 * millimeter,      // Frame screws (one into an insert in each tail) this far under the top plate's underside
-    "basketBottom" : 25 * millimeter,   // Basket: top flush with the top plate, bottom this far off the floor (about 100 deep:
-                                        //   the battery fits standing on edge, a hub on edge stands about 7 mm proud)
+    "basketBottom" : 15 * millimeter,   // Basket: top flush with the top plate, bottom this far off the floor (about 110 deep:
+                                        //   a hub on edge fits under the rim; 5 mm above the motors' encoder ends)
     "basketWall" : 3 * millimeter,
     "basketFloor" : 3 * millimeter,
     "slotBacking" : 3 * millimeter,     // Basket wall left behind each slot (the bolts go through it)
