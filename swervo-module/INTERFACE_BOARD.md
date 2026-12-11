@@ -128,7 +128,7 @@ code anyway, or leave it unconfigured.
 | Over the carrier | pads for the four encoder plugs' leads (4 each) and servo plugs 0–2's leads (3 each) |
 | Toward the hub's far end | pads for the two analog pigtails (4 leads each, about 60 mm, JST-PH 4 into analog ports 0–1 and 2–3) |
 | Bottom edge (toward the inner wall) | S1–S4: 3-pin 0.1" headers, servo cables over the wall to Servo Hub channels 0–3; P1–P4: pads for the modules' servo-power Powerpole pigtails (20 AWG); M1–M4: pads for the modules' motor Powerpole pigtails (16 AWG) |
-| Over the motor plugs' end | pads for motor plugs 0–3's leads (18 AWG), and D1–D4: pads or 5.08 mm 2-way terminals for motor drivers (Teensy mode) |
+| Over the motor plugs' end | pads for motor plugs 0–3's leads (18 AWG), and D1–D4: 5.08 mm 2-way screw terminals for motor drivers (Teensy mode) |
 | Middle (Teensy mode) | U1 Teensy 3.2 socket, S5–S6 (face PWM from the PCA9685), I2C header, motor-driver header, `VSERVO` and battery terminals, 5 V buck footprint |
 
 Two kinds of net carry real current:
@@ -139,6 +139,25 @@ Two kinds of net carry real current:
   2 oz copper.
 
 Everything else is signal.
+
+### Solder or screw terminals
+
+Solder, mostly. Every wire that's part of the hat itself goes through plated holes and is soldered:
+- the carrier plugs' leads;
+- the analog pigtails;
+- the Powerpole pigtails for the modules' motor and servo pairs (M1–M4, P1–P4).
+
+The Powerpoles at their ends are already the place things come apart, and on a robot that's driven
+into things, screw terminals work loose. Next to each group of soldered leads, put a pair of 3 mm
+slots through the board. A zip tie through them holds the wires to the board, so a tug on a
+harness pulls on the tie, not the solder joint.
+
+Screw terminals (5.08 mm) are only where you'd swap things in the field, all of them Teensy mode:
+- the motor drivers' outputs (D1–D4);
+- `VSERVO` in;
+- battery in.
+
+Use ferrules on the wires there.
 
 ## Teensy mode
 
