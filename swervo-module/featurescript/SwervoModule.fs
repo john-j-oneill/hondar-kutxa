@@ -451,6 +451,8 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
         }
         annotation { "Name" : "Include COTS parts (bearings, screws, inserts, hex shaft; not in the print layout)", "Default" : true }
         params.includeCots is boolean;
+        annotation { "Name" : "Custom wiring: connector block (2 x 2 Powerpoles + RJ45 keystone; see WIRING.md). Unticked: zip-tie slots round the open corner, for REV's own cables", "Default" : true }
+        params.customWiring is boolean;
         annotation { "Name" : "Lay out for printing (use a separate instance, not the one your assembly uses)", "Default" : false }
         params.printLayout is boolean;
         if (!params.printLayout)
@@ -3017,7 +3019,10 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                     definition.clearanceHole / 2, topZ - 1 * mm, topPlateTop + 1 * mm)]);
         }
         opBoolean(context, id + "topCuts", { "tools" : qUnion(topCuts), "targets" : top, "operationType" : BooleanOperationType.SUBTRACTION });
-        moduleConnectorBlock(context, id + "connBlock", top, armEdge, iE, topZ, topPlateTop);
+        if (definition.customWiring)
+            moduleConnectorBlock(context, id + "connBlock", top, armEdge, iE, topZ, topPlateTop);
+        else
+            moduleCornerTies(context, id + "cornerTies", top, armEdge, iE, topZ, topPlateTop);
         setProperty(context, { "entities" : top, "propertyType" : PropertyType.NAME, "value" : "Top plate (upper 6003, drive shaft 608, motor, servo bracket slots, connector block)" });
 
         // ---- Drive pulley heights -----------------------------------------------------------------
@@ -3781,6 +3786,37 @@ function faceBox(context is Context, id is Id, faceY is ValueWithUnits, u0 is Va
 {
     fCuboid(context, id, { "corner1" : vector(u0, faceY + n0, z0), "corner2" : vector(u1, faceY + n1, z1) });
     return qCreatedBy(id, EntityType.BODY);
+}
+
+/**
+ * Without the connector block (stock wiring: REV's own cables run straight to the hubs), the L's cut-away
+ * corner stays open as the way out for the module's cables, and the top plate gets zip-tie slots round
+ * it: two through the plate beside each of the corner's two faces, 3 mm in from it. A small tie down
+ * through a slot and back round the edge holds a bundle coming up the corner against the plate.
+ */
+function moduleCornerTies(context is Context, id is Id, top is Query, armEdge is ValueWithUnits, iE is ValueWithUnits,
+    topZ is ValueWithUnits, topPlateTop is ValueWithUnits)
+{
+    const mm = millimeter;
+    const w = FRAME.tieSlotWidth;
+    const t = FRAME.tieSlotHeight;
+    const inset = 3 * mm + t / 2;                            // slot centre in from the corner's face
+    var cuts = [];
+    var k = 0;
+    // (along each face, in the half of the corner nearer the module's middle: the other half has a frame
+    // pillar under the plate)
+    for (var u in [armEdge + 3 * mm, armEdge + 7 * mm])
+    {
+        // in the arm along y (the corner's x = armEdge face): slot long along y
+        fCuboid(context, id + ("a" ~ toString(k)), { "corner1" : vector(armEdge - inset - t / 2, u - w / 2, topZ - 1 * mm),
+                "corner2" : vector(armEdge - inset + t / 2, u + w / 2, topPlateTop + 1 * mm) });
+        // in the arm along x (the corner's y = armEdge face): slot long along x
+        fCuboid(context, id + ("b" ~ toString(k)), { "corner1" : vector(u - w / 2, armEdge - inset - t / 2, topZ - 1 * mm),
+                "corner2" : vector(u + w / 2, armEdge - inset + t / 2, topPlateTop + 1 * mm) });
+        cuts = concatenateArrays([cuts, [qCreatedBy(id + ("a" ~ toString(k)), EntityType.BODY), qCreatedBy(id + ("b" ~ toString(k)), EntityType.BODY)]]);
+        k += 1;
+    }
+    opBoolean(context, id + "cuts", { "tools" : qUnion(cuts), "targets" : top, "operationType" : BooleanOperationType.SUBTRACTION });
 }
 
 /**
