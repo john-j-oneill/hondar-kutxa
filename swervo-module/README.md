@@ -153,21 +153,25 @@ insert in a frame dovetail" connectors.
 ### Sleds: what goes in a basket
 
 **Swervo sled** builds a sled in a basket's place (add it in the same Part
-Studio as a basket). A sled is a light frame, the basket's width, with
-slots in its two side flanges that drop over the basket's rails at any
-rail ("First rail", 1 = the A end) and rest on the basket floor. Gravity
-and the dovetails hold it; lift it out by its frame. Sizes come from REV's
-STEP models.
+Studio as a basket). A sled is a plate against one of the basket's long
+walls ("On the basket's inner wall", else the outer one), slotted over that
+wall's rails at any rail ("First rail", 1 = the A end) and resting on the
+basket floor, with just enough on it to hold its part, so two sleds can
+share a basket, one on each wall. Gravity and the dovetails hold it; lift it
+out by the plate. Sizes come from REV's STEP models.
 
-| Sled | Rails | Holds |
-|---|---|---|
-| Battery and power switch | all 9 (170 mm) | the slim battery on edge against the outer flange, a low wall on its inner side and at one end; at the other end a tower with the REV switch's plate on top, flush with the basket's rim and rocker up (3 M3s into inserts), its body in a pocket and a window for the leads. Put the battery's lead end toward the tower, lead at the top. |
-| Control or Expansion Hub | 8 (150 mm) | the hub on edge, its back on four bosses on the outer flange, M3s through its own mounting holes (88 × 128 mm) into inserts; its plugs face the inner flange (about 30 mm for them) and its USB edge is on top. A hub on edge is taller than the basket, so the outer flange carries on up past the rim to its top holes. |
-| Servo Hub | 5 (90 mm) | the same, smaller, on the 76.2 × 38.1 mm (3 × 1.5 in) pattern from REV's docs (not in the STEP model: check one); its holes are #10 clearance, so use a washer under the M3 heads |
+| Sled | Rails | Reaches across the basket | Holds |
+|---|---|---|---|
+| Battery and power switch | 9 (170 mm) | 30.5 mm (the switch tower 52) | a sleeve round the battery (floor, far side and ends, 45 mm high) so it lifts out with the sled, the battery on edge with its lead end toward the switch, lead at the top; a tower at the other end with the REV switch's plate on top, flush with the rim and rocker up (3 M3s into inserts), its body in a pocket and a window for the leads |
+| Control or Expansion Hub | 8 (150 mm) | 37.5 mm, plus about 20 for its plugs | the hub on edge, USB edge up, its back on four bosses, M3s through its own mounting holes (88 × 128 mm) into inserts; the plate runs up past the rim to the hub's top holes |
+| Servo Hub | 5 (90 mm) | 22.5 mm, plus about 20 for its plugs | the same on the 76.2 × 38.1 mm (3 × 1.5 in) pattern from REV's docs (not in the STEP model: check one); its holes are #10 clearance, so use washers under the M3 heads |
 
-"Show the part it holds" adds a placeholder (not printed) to check fit.
-Still to do: a catch to hold a sled down if the robot tips over, and the
-eyes and webcam.
+A basket is 74 mm inside, so one hub per basket (two, back to back or face
+to face, would need about 104 mm, and lengthwise only one 143 mm hub fits);
+the battery and the Servo Hub share one (about 73 mm). The feature warns if
+a sled reaches past the far wall. "Show the part it holds" adds a
+placeholder (not printed) to check fit. Still to do: a catch to hold sleds
+down if the robot tips over, and the eyes and webcam.
 
 ### Test coupons
 
