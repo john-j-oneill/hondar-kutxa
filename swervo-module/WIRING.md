@@ -206,8 +206,8 @@ so its output stays within the hub's 0–3.3 V analog range.
   joins the ring there. A module's own leads stay inside it, from the motor, the servo and the
   AS5600 to the back of the block. Nothing on a module turns with the wheel (only the fork turns,
   and the AS5600 reads a magnet through the air), so no cable needs slack for steering.
-- **Front basket:** only the face's own leads (F2, from its keystone to the three SG90s) and the
-  webcam's USB. Keep them off the eyebrow crank's sweep (above 92 mm, in the middle 40 mm). Fit the
+- **Front basket:** the face's own leads (F2, from its keystone to the three SG90s), the webcam's
+  USB, and the power panel's battery leads in and Control Hub feed out. Keep them off the eyebrow crank's sweep (above 92 mm, in the middle 40 mm). Fit the
   webcam before the keystone jack; the jack's body reaches into its way in.
   - Tie B1, B2 and the fuse holders to the power panel's ribs.
 - **Rear basket:** cables come over the inner wall and drop onto the hub hat. These are the patch
