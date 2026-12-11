@@ -829,7 +829,8 @@ const SLED = {
     "railDepth" : 2.5 * millimeter,     // ... how far they stand out
     "railPitch" : 25.6 * millimeter,    // ... and how far apart: the hubs' 128 mm hole spacing is 5 of these, so their bolts land midway
                                         //   between two slots (the Servo Hub's 76.2 is 3, to 0.6 mm, which its #10 holes take up)
-    "flange" : 5 * millimeter,          // Sled side flanges (the slots go in these)
+    "flange" : 5 * millimeter,          // Sled plate against the wall (the slots go in it)
+    "bracket" : 6 * millimeter,         // ... for a hub's brackets: room for a socket head sunk in its back
     "floor" : 3 * millimeter,           // Sled floor
     "wallGap" : 0.3 * millimeter,       // Sled flange to basket wall
     "endPad" : 5 * millimeter           // Sled runs this far past its end slots' centres
@@ -917,7 +918,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         const room = (g.yIn - g.wall) - (g.yOut + g.wall);
         const z0 = g.floorTop + 0.2 * mm;
         const zTop = g.top;
-        const pl = SLED.flange;                              // the plate against the wall
+        const pl = params.sledType == SledType.BATTERY_SWITCH ? SLED.flange : SLED.bracket;   // the plate against the wall
         // A box given as along-x, in-from-the-wall and z ranges.
         var parts = [];
         var cuts = [];
@@ -1012,15 +1013,16 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         }
         else
         {
-            // A hub standing on edge, its back flat on the plate. M3s go through its own mounting holes and
-            // the plate, between the rail slots, into hex nuts in pockets in the plate's back; once the sled
-            // is in the basket, the wall keeps the nuts in. Its plugs are on the ledge round its raised lid,
-            // so the lid is the furthest it reaches across.
+            // A hub standing on edge, its back flat on the brackets. M3 socket heads sit in counterbores in the
+            // brackets' backs, tightened with a hex key before the brackets go in (then the basket wall stops
+            // them backing out); the screws go through the brackets, between the rail slots, and the hub's
+            // own mounting holes to nylocks on the hub's flange. Its plugs are on the ledge round its raised
+            // lid, so the lid is the furthest it reaches across.
             const part = params.sledType == SledType.HUB ? HUB : SERVO_HUB;
             const hz0 = z0 + 3 * mm;
             const hzc = hz0 + part.height / 2;
-            const nutAF = 5.5 * mm + 0.3 * mm;
-            const nutDepth = 2.6 * mm;
+            const headR = 3 * mm;                         // M3 socket head (5.5) and a bit
+            const headDepth = 3.2 * mm;
             var b = 0;
             for (var sa in [-1, 1])
             {
@@ -1036,8 +1038,9 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
                     fCylinder(context, id + ("bolt" ~ toString(b)), { "bottomCenter" : vector(px, wallY - 1 * mm, pz),
                             "topCenter" : vector(px, wallY + nY * (face + 1 * mm), pz), "radius" : HOUSING_FIXED.clearanceHole / 2 });
                     cuts = append(cuts, qCreatedBy(id + ("bolt" ~ toString(b)), EntityType.BODY));
-                    cuts = append(cuts, hexPrism(context, id + ("nut" ~ toString(b)), vector(px, wallY + nY * (SLED.wallGap - 0.5 * mm), pz),
-                            vector(0, nY, 0), nutDepth + 0.5 * mm, nutAF, 0 * mm));
+                    fCylinder(context, id + ("head" ~ toString(b)), { "bottomCenter" : vector(px, wallY + nY * (SLED.wallGap - 0.5 * mm), pz),
+                            "topCenter" : vector(px, wallY + nY * (SLED.wallGap + headDepth), pz), "radius" : headR });
+                    cuts = append(cuts, qCreatedBy(id + ("head" ~ toString(b)), EntityType.BODY));
                     b += 1;
                 }
             }
