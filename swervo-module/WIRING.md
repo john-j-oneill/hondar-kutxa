@@ -1,7 +1,9 @@
 # Swervo outreach robot: wiring
 
 How to wire the outreach robot: two Bioenno 6 Ah packs in the side baskets, the Control
-Hub in the rear basket with the Servo Hub just outside it, and the face and the power panel in
+Hub in the rear basket, and everything else electrical on the **e-deck**, a shelf just outside
+the rear basket's inner wall: the Servo Hub, the interface board
+([INTERFACE_BOARD.md](INTERFACE_BOARD.md)), the power switch and the charge port. The face is in
 the front basket.
 It is not FTC-legal (the batteries, the charge port and the fuses all break the rules); it is
 meant for outreach.
@@ -15,7 +17,7 @@ meant for outreach.
 All three come out of [`wiring/make_wiring.py`](wiring/make_wiring.py). To move a cable, change
 its route there and rerun it, so the drawing and the lengths stay in step. The cables aren't in
 the CAD. The CAD has the parts they need: a connector block on every module, zip-tie slots in
-every basket, the Servo Hub's holes, the face's keystone, and the charge port in the power panel.
+every basket, the e-deck (the Swervo e-deck feature) and its holes, and the face's keystone.
 
 ![Top view](wiring/robot-wiring.svg)
 
@@ -23,9 +25,10 @@ every basket, the Servo Hub's holes, the face's keystone, and the charge port in
 
 | Basket | Holds | Wiring there |
 |---|---|---|
-| Front | the face (eyes, eyebrows, webcam); the power panel (switch, with the charge port beside it) on the inner wall, rails 5–7 | battery bus B1, main fuse F4 and switched bus B2 hang under the power panel; the face's servos are wired to a keystone jack in the inner wall (between rails 2 and 3), and the face's patch cable plugs into it from the middle |
+| Front | the face (eyes, eyebrows, webcam) | the face's servos are wired to a keystone jack in the inner wall (between rails 2 and 3); the face's patch cable plugs into it from the middle |
 | Left, right | a Bioenno 6 Ah each, on the outer wall, on the 5 rails nearer the rear | each pack's fuse (F1, F2) sits in the free 2-rail end nearer the front |
-| Rear | the Control Hub on the outer wall, its lid facing in; the Servo Hub outside, lying against the inner wall's middle side | every harness ends here (both hubs, side by side through the wall); the spare webcam lead coils here |
+| Rear | the Control Hub on the outer wall, its lid facing in | short cables come in over the inner wall from the e-deck; the spare webcam lead coils here |
+| E-deck (the robot's middle, on the rear basket's inner wall) | the Servo Hub, the interface board, the power switch and the charge port | every harness ends here; battery bus B1, fuses F3 and F4 and switched bus B2 hang under the shelf |
 
 **One hub, not two.** The Control Hub alone has what the robot needs:
 - 4 motor ports and 4 encoder ports for the drive motors.
@@ -72,15 +75,15 @@ Swapping a module takes two pulls and four screws:
   - The MG995's lead is cut: its red and brown go to the bottom two Powerpoles, its orange (signal)
     to the keystone.
   - The encoder's JST-PH and the AS5600's header go to the keystone.
-- **On the robot side**, each module's harness runs whole round the ring to the hubs, and splits
-  only there:
-  - **M:** the motor pair, round the ring to the Control Hub (REV's Powerpole-to-JST-VH adapter at
-    the hub end).
-  - **N:** a stranded patch cable with a booted RJ45 at the block. Its far end is cut and crimped
-    into two JST-PH 4 plugs, for the Control Hub's encoder and analog ports. The encoder and the
-    AS5600 each keep their own 3.3 V and ground, from their own port.
-  - **V:** the servo pair, to the Servo Hub. There it meets the patch cable's PWM wire (brown) in
-    a servo plug.
+- **On the robot side**, each module's harness runs round the ring to the rear:
+  - **M:** the motor pair, to the Control Hub (REV's Powerpole-to-JST-VH adapter at the hub end).
+  - **N:** a whole stranded patch cable, booted RJ45s at both ends, from the block to its jack on
+    the interface board. Nothing is cut or crimped.
+  - **V:** the servo pair, to its Powerpole pigtail on the interface board.
+
+  The board does the splitting. It sends each encoder and AS5600 on to its own Control Hub port
+  with its own 3.3 V and ground. It also brings the Servo Hub channel's 6 V, ground and PWM
+  together for the module. See [INTERFACE_BOARD.md](INTERFACE_BOARD.md).
 
 **Mixing and matching.** The servo's PWM on a 24–26 AWG patch-cable wire breaks FTC's wire-size
 rule (R609: servo wires, PWM included, 22 AWG or thicker). The encoder and AS5600 wires are legal
@@ -91,9 +94,9 @@ beside the patch cable.
 
 ## The face's patch cable
 
-The face gets a module-style plug too, so the whole front basket unplugs with the patch cable and
-the power panel's leads. One patch cable (F1) runs from the Servo Hub round the ring to a keystone
-jack in the front basket's inner wall. The jack sits between rails 2 and 3, plugged from the
+The face gets a module-style plug too, so the whole front basket unplugs with one patch cable (and
+the webcam's USB). One patch cable (F1) runs from the interface board's J5 round the ring to a
+keystone jack in the front basket's inner wall. The jack sits between rails 2 and 3, plugged from the
 robot's middle, and the wall is thinned to 2 mm round it for its latch. Inside, short leads (F2)
 go to the three SG90s.
 
@@ -106,13 +109,9 @@ go to the three SG90s.
 
 - **One PWM for both eyes:** no boss-eyed allowed. They follow one signal, split in a Y at the
   jack, and so they're on one Servo Hub channel (4). That's allowed: two servos per port.
-- **Power:** each servo gets its own twisted power and ground pair. At the hub end, cut the patch
-  cable into two servo plugs:
-  - **channel 4:** both eyes' 6 V wires together, both GND wires together, and the eye PWM;
-  - **channel 5:** the eyebrows' 6 V, GND and PWM.
-
-  No power goes from one port to another. An SG90 stalls at well under 1 A, and each has its own
-  wire.
+- **Power:** each servo gets its own twisted power and ground pair. On the board, channel 4 feeds
+  both eyes' pairs and channel 5 the eyebrows'. No power goes from one port to another. An SG90
+  stalls at well under 1 A, and each has its own wire.
 - Snap the jack in after the webcam is fitted: its body reaches into the webcam's way in.
 
 ## Power
@@ -142,8 +141,8 @@ go to the three SG90s.
   - Four drive motors stalled at once can pull more than that, and more than the packs' BMSs
     like.
   - So ramp the drive and cap its current in the code. That's normal practice on one hub anyway.
-- **Charge / shore power port:** a Powerpole pair in the power panel, flush with the front
-  basket's rim beside the switch, the two housings one behind the other across the basket. It is wired to the battery side of the switch (B1), through
+- **Charge / shore power port:** a Powerpole pair standing in a tower on the e-deck, beside the
+  switch, mating face up. It is wired to the battery side of the switch (B1), through
   its own 15 A fuse (F3).
   - **Charging:** switch OFF. Plug in a 12 V LiFePO4 charger (14.6 V, 6 A or less, with a
     Powerpole lead). It charges both packs at once through F1–F3. Bioenno says either of the
@@ -164,22 +163,28 @@ go to the three SG90s.
 | Control Hub port | Goes to | Cables |
 |---|---|---|
 | Motor 0, 1, 2, 3 | drive motors FL, FR, BL, BR | M1–M4 |
-| Encoder 0, 1, 2, 3 | the same motors' encoders | N1–N4 |
-| Analog 0, 1, 2, 3 | AS5600 FL, FR, BL, BR (3.3 V, GND, signal) | N1–N4 |
+| Encoder 0, 1, 2, 3 | the same motors' encoders (from the board's E1–E4) | N1–N4, then H1–H4 |
+| Analog 0, 1, 2, 3 | AS5600 FL, FR, BL, BR (from the board's A1–A4) | N1–N4, then H5–H8 |
 | USB | webcam | D2 |
 | RS-485 | Servo Hub | D1 |
 
 | Servo Hub channel | Goes to | Cables |
 |---|---|---|
-| 0, 1, 2, 3 | steering servos (MG995) FL, FR, BL, BR (PWM in N1–N4) | V1–V4 |
-| 4 | both eyes (SG90 × 2, one PWM) | F1, F2 |
-| 5 | eyebrows (SG90) | F1, F2 |
+| 0, 1, 2, 3 | steering servos (MG995) FL, FR, BL, BR | K1–K4 to the board's S1–S4, then V1–V4 (power) and N1–N4 (PWM) |
+| 4 | both eyes (SG90 × 2, one PWM) | K5 to S5, then F1, F2 |
+| 5 | eyebrows (SG90) | K6 to S6, then F1, F2 |
 
-The Servo Hub lies against the rear basket's inner wall on the middle side, under the ring,
-bolted through the wall's M3 holes (two rows 38.1 mm apart, every rail gap; its #10 holes take the
-0.6 mm difference over its 76.2) with M3 × 16 and washers to nylocks inside the basket. It sits
-between the BL module's connector block and the right-hand end, with its servo ports facing up or
-toward the middle (check which face they're on before you bolt it down).
+**The e-deck** (Swervo e-deck feature) is a printed shelf on the middle side of the rear basket's
+inner wall, 99 mm deep and 170 mm long, 52–58 mm up. It's bolted with three M3 × 16 through the
+wall's upper row of holes, nylocks on the deck side.
+- **Servo Hub:** at the deck's left end, its long side out from the wall, screwed into four
+  heat-set inserts.
+- **Interface board:** at the right end, on 6 mm spacers into four more inserts.
+- **Switch:** snaps into the shelf (thinned to 3 mm round it) in front of the board, its body
+  hanging below.
+- **Charge port:** a Powerpole pair stands in a tower beside the switch, mating face up.
+- **Underneath:** the bus and fuses hang under the shelf.
+- **Clearance:** everything stays under the cable ring.
 
 Set each AS5600 board to 3.3 V (on most boards that's a jumper or which pin you power it from),
 so its output stays within the hub's 0–3.3 V analog range.
@@ -195,10 +200,9 @@ so its output stays within the hub's 0–3.3 V analog range.
     Nothing sticks out of the frame.
   - The legend on the top view lists which cables share each side of the ring.
 - **Into a basket:** a cable leaves the ring only to go over a basket's inner wall to its device:
-  - the Control Hub and the webcam's spare loop in the rear basket (the Servo Hub is on the ring's
-    side of that wall already);
-  - the power panel and its buses in the front basket (the face's servos come in through their
-    keystone);
+  - the e-deck, which sits right under the ring's rear side;
+  - the Control Hub and the webcam's spare loop in the rear basket, over its inner wall from the
+    e-deck;
   - the battery fuses in the side baskets.
 
   Tie it at the rim so it doesn't rub there.
@@ -206,18 +210,19 @@ so its output stays within the hub's 0–3.3 V analog range.
   joins the ring there. A module's own leads stay inside it, from the motor, the servo and the
   AS5600 to the back of the block. Nothing on a module turns with the wheel (only the fork turns,
   and the AS5600 reads a magnet through the air), so no cable needs slack for steering.
-- **Front basket:** cables run between the inner-wall sleds and the backs of the face's parts
-  (about 10 mm of room, at the eyebrow servo's height and below). Keep them off the eyebrow
-  crank's sweep (above 92 mm, in the middle 40 mm).
-  - Fit the webcam before the inner-wall sleds; it goes in past them.
-  - Tie B1, B2 and the fuse holders to the power panel's ribs.
-- **Rear basket:** cables come in over the inner wall and plug straight down into the hub, with
-  about 38 mm of room between its lid and the wall. Coil the spare USB lead there in loops 50 mm or
-  more across, held with hook-and-loop.
+- **Front basket:** only the face's own leads (F2, from its keystone to the three SG90s) and the
+  webcam's USB. Keep them off the eyebrow crank's sweep (above 92 mm, in the middle 40 mm). Fit the
+  webcam before the keystone jack; the jack's body reaches into its way in.
+- **E-deck:** the patch cables come down off the ring onto the deck's front edge, into the board's
+  jacks. The servo pairs land on the board's right edge, and the Servo Hub's six short cables (K)
+  on its left. Tie B1, B2 and the fuse holders to the deck's gussets, under the shelf.
+- **Rear basket:** cables come over the inner wall from the e-deck and plug straight down into the
+  hub, with about 38 mm of room between its lid and the wall. These are the eight JST-PH cables
+  (H), the motor pairs (M), the hub's power (P9), the Servo Hub's power (P8) and the RS-485 (D1).
+  Coil the spare USB lead there in loops 50 mm or more across, held with hook-and-loop.
 - **Keep apart where you can:** motor power from the patch cables and the RS-485, by a bundle's
   width or more. Where they must share a tie, twist each motor pair (a turn every 50 mm or so).
-- **Sleds still lift out:** every cable to something on a sled (the batteries, the power panel,
-  the hub) has its 50 mm of slack at the sled's end. A sled then comes up and
+- **Sleds still lift out:** every cable to something on a sled (the batteries, the hub) has its 50 mm of slack at the sled's end. A sled then comes up and
   out of its basket without unplugging anything else.
 
 ## Wire, bends and ties
@@ -228,7 +233,8 @@ so its output stays within the hub's 0–3.3 V analog range.
 | 16 AWG silicone pair | motor harnesses, Servo Hub feed | a motor stalls at about 8.5 A, briefly | 8 mm |
 | 20 AWG silicone pair | steering servo power (6 V, GND) | stall about 2.5 A at 6 V | 5 mm |
 | stranded patch cable (24–26 AWG) | encoders, AS5600s, servo PWM; the face's servos | the face: under 1 A a wire | 4 × its OD (about 25 mm) |
-| 26 AWG / JST-PH | SG90 leads, RS-485 | small | 5 mm |
+| 22 AWG servo extension | Servo Hub to the board (K1–K6) | stall about 2.5 A | 5 mm |
+| 26 AWG / JST-PH | SG90 leads, board to hub (H1–H8), RS-485 | small | 5 mm |
 | webcam USB (jacketed, about 4 mm) | webcam to hub | – | 25 mm |
 
 - Don't bend a cable within 10 mm of a crimp or a connector's back. Tie it to something just
@@ -246,19 +252,24 @@ so its output stays within the hub's 0–3.3 V analog range.
 | 3 | inline blade fuse holders, Powerpole both ends, 14 AWG (F1, F2, F3), with 15 A blades |
 | 1 | the same, with a 20 A blade (F4) |
 | 1 | Powerpole splitter, 1 to 3 (B1: two batteries, charge port, out to the switch) |
-| 1 | Powerpole splitter, 1 to 3 (B2: Control Hub, two spares) |
+| 1 | Powerpole splitter, 1 to 3 (B2: Control Hub, two spares; in Teensy mode the motor drivers) |
 | 3 | XT30-to-Powerpole pigtails (switch in, switch out, Control Hub) |
 | 1 | XT30 pigtail, 16 AWG, about 150 mm (Control Hub's second XT30 to the Servo Hub's power terminals) |
-| 4 | M3 × 16, washers and nylocks (Servo Hub through the rear wall) |
+| 3 | M3 × 16 and nylocks (the e-deck through the rear wall) |
+| 8 | M3 × 6 and 6 mm M3 spacers (Servo Hub and interface board into the deck's inserts; four spacers) |
+| 8 | M3 heat-set inserts (the deck) |
+| 1 | interface board ([INTERFACE_BOARD.md](INTERFACE_BOARD.md)), with 5 RJ45 jacks, 8 JST-PH 4 headers, 6 servo headers |
+| 4 | 20 AWG Powerpole pigtails, soldered to the board's P1–P4 |
+| 6 | servo-to-servo cables, about 150 mm (Servo Hub to the board) |
+| 8 | JST-PH 4 cables, about 250 mm (the board to the Control Hub; REV's encoder and analog cables) |
 | 8 | JST-VH to Powerpole adapter cables (one at each motor, inside the module; one at each hub motor port) |
 | 5 | RJ45 keystone jacks (Cat5e or Cat6, punch-down): one per module, one for the face |
-| 5 | stranded patch cables, booted, about 1 m (cut at the hub end) |
+| 5 | stranded patch cables, booted (lengths in cables.md) |
 | 1 | servo Y lead (the eyes' PWM) |
 | 4 m | 14 AWG silicone, red and black (or bonded pair) |
 | 3 m | 16 AWG silicone, red and black (or bonded pair) |
 | 3 m | 20 AWG silicone, white and blue (servo power) |
-| 1 kit | JST-PH 4-pin housings and crimps (8 plugs, for the patch cables' hub ends) |
-| 1 | REV RS-485 cable, about 650 mm |
+| 1 | REV RS-485 cable, about 250 mm |
 | 1 pack | 2.5 mm zip ties, 100 mm long |
 | 3 | 20 mm hook-and-loop straps (the two batteries, the USB coil) |
 | 1 | 12 V LiFePO4 charger, 14.6 V, 6 A or less, Powerpole lead |
@@ -272,14 +283,16 @@ so its output stays within the hub's 0–3.3 V analog range.
 2. Charge each pack full on its own.
 3. Make the power cables (P1–P9) and check each with a meter: polarity end to end, no short
    between red and black, each fuse in.
-4. Fit the power panel and buses, then the batteries, with the switch off. Check B1 reads the
-   pack voltage and B2 reads nothing; switch on and check B2.
+4. Bolt the e-deck to the rear wall, fit the switch, the charge port and the buses, then the
+   batteries, with the switch off. Check B1 reads the pack voltage and B2 reads nothing; switch on
+   and check B2.
 5. Switch off, plug in the hubs. Check that the Control Hub and the Servo Hub light up.
-6. Set the Servo Hub to 6 V (REV Hardware Client, Servo Hub alone on USB), bolt it to the rear
-   wall, then connect it to the Control Hub over RS-485.
-7. Make each module's harness (M, N, V) and its inside leads; then, module by module, plug in,
+6. Set the Servo Hub to 6 V (REV Hardware Client, Servo Hub alone on USB), screw it to the deck,
+   then connect it to the Control Hub over RS-485. Fit the interface board (hub mode: jumpers
+   open) and its cables to both hubs (H1–H8, K1–K6).
+7. Make each module's harness (M, V; N is a bought patch cable) and its inside leads; then, module by module, plug in,
    tie the harness into the ring, and check that module's motor, encoder, AS5600 and servo in the
    configuration before the next.
-8. The face: fit the webcam (before the front basket's inner sleds and the face's keystone jack),
+8. The face: fit the webcam (before the face's keystone jack),
    snap the jack in, wire the three SG90s to it (F2), and run the face's patch cable (F1) and the
    webcam's USB round the ring to the rear basket. Coil the spare USB lead.

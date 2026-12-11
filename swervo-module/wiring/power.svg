@@ -16,7 +16,7 @@
 <text x="390" y="217" font-size="10" text-anchor="middle" fill="#444">Powerpole 4-way</text>
 <rect x="520" y="180" width="110" height="50" rx="6" fill="#fff3c4" stroke="#333"/>
 <text x="575" y="202" font-size="12" text-anchor="middle" font-weight="bold">REV switch</text>
-<text x="575" y="217" font-size="10" text-anchor="middle" fill="#444">XT30, power panel</text>
+<text x="575" y="217" font-size="10" text-anchor="middle" fill="#444">XT30, on the e-deck</text>
 <rect x="700" y="170" width="120" height="70" rx="6" fill="#ffe8cc" stroke="#333"/>
 <text x="760" y="202" font-size="12" text-anchor="middle" font-weight="bold">Bus B2</text>
 <text x="760" y="217" font-size="10" text-anchor="middle" fill="#444">Powerpole 3-way</text>
@@ -44,11 +44,11 @@
 <text x="487" y="224" font-size="10" text-anchor="middle">F4 20A</text>
 <polyline points="630,205 700,205" fill="none" stroke="#ff7f0e" stroke-width="3"/>
 <text x="650" y="198" font-size="10" fill="#333">P7</text>
-<polyline points="820,190 835,190 835,105 850,105" fill="none" stroke="#ff7f0e" stroke-width="3"/>
-<text x="760" y="140" font-size="10" fill="#333">P8 16 AWG</text>
+<polyline points="910,280 910,130" fill="none" stroke="#ff7f0e" stroke-width="3"/>
+<text x="800" y="210" font-size="10" fill="#333">P8 16 AWG (CH's 2nd XT30)</text>
 <polyline points="820,222 835,222 835,305 850,305" fill="none" stroke="#ff7f0e" stroke-width="3"/>
 <text x="760" y="270" font-size="10" fill="#333">P9 14 AWG</text>
-<text x="700" y="160" font-size="10" fill="#555">3rd leg: spare (lights, etc.)</text>
+<text x="700" y="160" font-size="10" fill="#555">2 legs spare (lights, motor drivers in Teensy mode)</text>
 <text x="20" y="378" font-size="11" fill="#333">Charging: switch OFF; a 14.6 V LiFePO4 charger (6 A max) in the charge port charges both packs through F1-F3.</text>
 <text x="20" y="392" font-size="11" fill="#333">Shore power: switch ON with a regulated 13.6 V supply (10 A or more) in the charge port: it runs the robot and floats the packs.</text>
 <text x="20" y="406" font-size="11" fill="#333">Never drive with the 14.6 V charger plugged in: the hubs' absolute maximum is 15 V.</text>

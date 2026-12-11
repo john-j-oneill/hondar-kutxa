@@ -1484,6 +1484,140 @@ export enum SledType
     SERVO_HUB
 }
 
+// =====================================================================================
+// Swervo e-deck: a shelf on the robot's middle side of the rear basket's inner wall, beside the
+// Control Hub (which stands in the basket behind the wall). It carries the Servo Hub, the
+// interface board (see INTERFACE_BOARD.md), the power switch and the charge / shore power port;
+// the battery bus and fuses hang under it. Bolted through the wall's M3 holes (nylocks inside the
+// basket). Prints shelf down (its underside on the bed).
+// =====================================================================================
+
+const DECK = {
+    "x0" : 92 * millimeter,             // along the rear basket (basket coordinates): clear of the BL module's connector block...
+    "x1" : 262 * millimeter,            // ...and of the B end
+    "depth" : 99 * millimeter,          // out from the wall
+    "shelfZ" : 52 * millimeter,         // shelf underside
+    "shelfT" : 6 * millimeter,
+    "plateT" : 4 * millimeter,          // back plate, against the wall...
+    "plateTop" : 98 * millimeter,       // ...up to just under the cable ring
+    "boltIs" : [0, 2, 5]                // which of the wall's hole columns it bolts through (upper row)
+};
+const INTERFACE_BOARD = { "w" : 100 * millimeter, "d" : 70 * millimeter, "holeIn" : 3.5 * millimeter,   // see INTERFACE_BOARD.md
+                          "standoff" : 6 * millimeter };                                                 // M3 spacers under it
+
+annotation { "Feature Type Name" : "Swervo e-deck",
+             "Feature Type Description" : "Electronics shelf on the middle side of the rear basket's inner wall: Servo Hub, interface board, power switch and charge port" }
+export const swervoDeck = defineFeature(function(context is Context, id is Id, params is map)
+    precondition
+    {
+        annotation { "Name" : "On the back basket (unticked: at the origin)", "Default" : true }
+        params.placed is boolean;
+        annotation { "Name" : "Show the Servo Hub, the interface board and the switch (not printed)", "Default" : false }
+        params.showContents is boolean;
+        annotation { "Name" : "Include COTS parts (screws and nuts)", "Default" : true }
+        params.includeCots is boolean;
+    }
+    {
+        const mm = millimeter;
+        const g = basketGeometry();
+        const D = DECK;
+        const B = INTERFACE_BOARD;
+        const yW = g.yIn;                                    // the wall's middle-side face
+        const sTop = D.shelfZ + D.shelfT;
+        const sk = tan(BASKET_SLOPE);
+        var parts = [];
+        var cuts = [];
+        parts = append(parts, faceBoxXY(context, id + "shelf", D.x0, D.x1, yW, yW + D.depth, D.shelfZ, sTop));
+        parts = append(parts, faceBoxXY(context, id + "plate", D.x0, D.x1, yW, yW + D.plateT, D.shelfZ, D.plateTop));
+        // Where things sit (basket coordinates): the Servo Hub turned with its long side out from the wall,
+        // at the A end; the interface board at the B end; switch and charge port in front of the board.
+        const shX = D.x0 + 4 * mm + SERVO_HUB.height / 2;
+        const shY = yW + D.plateT + 3.7 * mm + SERVO_HUB.length / 2;
+        const bx0 = D.x1 - 5 * mm - B.w;
+        const by0 = yW + D.plateT + 2 * mm;
+        const swX = bx0 + 25 * mm;
+        const swY = yW + D.depth - 11 * mm;
+        const ppX = bx0 + 68 * mm;
+        const ppY = swY;
+        if (shY + SERVO_HUB.length / 2 > yW + D.depth - 2 * mm || bx0 < shX + SERVO_HUB.height / 2 + 8 * mm || by0 + B.d > swY - 8 * mm)
+            throw regenError("The Servo Hub, the interface board and the switch don't fit on the deck: check DECK and INTERFACE_BOARD.", []);
+        // gussets (above the shelf, so it prints shelf down): at both ends and between the Servo Hub and the board
+        const gxs = [D.x0, (shX + SERVO_HUB.height / 2 + bx0) / 2 - 2 * mm, D.x1 - 4 * mm];
+        for (var gi = 0; gi < size(gxs); gi += 1)
+            parts = append(parts, prismYZ(context, id + ("gusset" ~ toString(gi)), gxs[gi], gxs[gi] + 4 * mm,
+                    [vector(yW + D.plateT - 0.01 * mm, sTop - 0.01 * mm), vector(yW + 60 * mm, sTop - 0.01 * mm), vector(yW + D.plateT - 0.01 * mm, D.plateTop),
+                     vector(yW + D.plateT - 0.01 * mm, sTop - 0.01 * mm)]));
+        // charge port: a tower on the shelf, the bonded Powerpole pair standing in it, mating face up (2 mm proud);
+        // the shelf under it is its ledge, with a hole for the wires
+        const pp = POWERPOLE_PAIR;
+        const hx = pp.short / 2 + 0.2 * mm;
+        const hy = pp.long / 2 + 0.2 * mm;
+        const towerTop = sTop + pp.length - 2 * mm;
+        parts = append(parts, faceBoxXY(context, id + "portTower", ppX - hx - 2 * mm, ppX + hx + 2 * mm, ppY - hy - 2 * mm, ppY + hy + 2 * mm, sTop - 0.01 * mm, towerTop));
+        opBoolean(context, id + "join", { "tools" : qUnion(parts), "operationType" : BooleanOperationType.UNION });
+        const deck = parts[0];
+        cuts = append(cuts, faceBoxXY(context, id + "portHole", ppX - hx, ppX + hx, ppY - hy, ppY + hy, sTop, towerTop + 1 * mm));
+        cuts = append(cuts, faceBoxXY(context, id + "portWires", ppX - hx + 1.5 * mm, ppX + hx - 1.5 * mm, ppY - hy + 2 * mm, ppY + hy - 2 * mm, D.shelfZ - 1 * mm, sTop + 1 * mm));
+        // switch: snaps down into a hole in the shelf, thinned to its 3 mm panel underneath; its body hangs below
+        cuts = append(cuts, faceBoxXY(context, id + "switchCut", swX - SWITCH.cutLong / 2, swX + SWITCH.cutLong / 2, swY - SWITCH.cutShort / 2, swY + SWITCH.cutShort / 2,
+                D.shelfZ - 1 * mm, sTop + 1 * mm));
+        cuts = append(cuts, faceBoxXY(context, id + "switchThin", swX - SWITCH.tabSpan / 2 - 1 * mm, swX + SWITCH.tabSpan / 2 + 1 * mm, swY - 7.5 * mm, swY + 7.5 * mm,
+                D.shelfZ - 1 * mm, sTop - SWITCH.panel));
+        // heat-set inserts: the Servo Hub's four holes (76.2 x 38.1) and the board's four corners
+        var ins = [];
+        for (var sx in [-1, 1])
+            for (var sy in [-1, 1])
+            {
+                ins = append(ins, vector(shX + sx * SERVO_HUB.holeAcross / 2, shY + sy * SERVO_HUB.holeAlong / 2));
+                ins = append(ins, vector(bx0 + B.w / 2 + sx * (B.w / 2 - B.holeIn), by0 + B.d / 2 + sy * (B.d / 2 - B.holeIn)));
+            }
+        for (var ii = 0; ii < size(ins); ii += 1)
+        {
+            fCylinder(context, id + ("insert" ~ toString(ii)), { "bottomCenter" : vector(ins[ii][0], ins[ii][1], D.shelfZ - 1 * mm),
+                    "topCenter" : vector(ins[ii][0], ins[ii][1], sTop + 1 * mm), "radius" : HOUSING_FIXED.insertHole / 2 });
+            cuts = append(cuts, qCreatedBy(id + ("insert" ~ toString(ii)), EntityType.BODY));
+        }
+        // bolts through the wall's upper row of holes
+        const boltZ = FRAME.innerHoleZs[1];
+        if (boltZ < sTop + 6 * mm || boltZ > D.plateTop - 5 * mm)
+            throw regenError("The deck's back plate doesn't reach the wall's holes: check DECK.", []);
+        for (var bi in D.boltIs)
+        {
+            const bx = g.accessoryXs[bi];
+            fCylinder(context, id + ("bolt" ~ toString(bi)), { "bottomCenter" : vector(bx, yW - 1 * mm, boltZ), "topCenter" : vector(bx, yW + D.plateT + 1 * mm, boltZ),
+                    "radius" : HOUSING_FIXED.clearanceHole / 2 });
+            cuts = append(cuts, qCreatedBy(id + ("bolt" ~ toString(bi)), EntityType.BODY));
+            if (params.includeCots)
+            {
+                cotsScrew(context, id + ("boltScrew" ~ toString(bi)), vector(bx, yW - g.wall, boltZ), vector(0, 1, 0), 16 * mm);
+                cotsNut(context, id + ("boltNut" ~ toString(bi)), vector(bx, yW + D.plateT, boltZ), vector(0, 1, 0));
+            }
+        }
+        opBoolean(context, id + "cuts", { "tools" : qUnion(cuts), "targets" : deck, "operationType" : BooleanOperationType.SUBTRACTION });
+        setProperty(context, { "entities" : deck, "propertyType" : PropertyType.NAME, "value" : "Swervo e-deck (print shelf down)" });
+        if (params.showContents)
+        {
+            const shown = [[vector(shX - SERVO_HUB.height / 2, shY - SERVO_HUB.length / 2, sTop), vector(shX + SERVO_HUB.height / 2, shY + SERVO_HUB.length / 2, sTop + SERVO_HUB.thick), "Servo Hub"],
+                           [vector(bx0, by0, sTop + B.standoff), vector(bx0 + B.w, by0 + B.d, sTop + B.standoff + 1.6 * mm), "Interface board"],
+                           [vector(swX - SWITCH.bezelLong / 2, swY - SWITCH.bezelShort / 2, sTop), vector(swX + SWITCH.bezelLong / 2, swY + SWITCH.bezelShort / 2, sTop + SWITCH.bezelHeight), "Power switch"]];
+            for (var i = 0; i < size(shown); i += 1)
+            {
+                fCuboid(context, id + ("shown" ~ toString(i)), { "corner1" : shown[i][0], "corner2" : shown[i][1] });
+                setProperty(context, { "entities" : qCreatedBy(id + ("shown" ~ toString(i)), EntityType.BODY), "propertyType" : PropertyType.NAME,
+                        "value" : shown[i][2] ~ " (placeholder, not printed)" });
+            }
+        }
+        placeCopies(context, id, params.placed ? [basketPlacement(BasketPosition.BACK)] : []);
+    });
+
+/** A box from x0 to x1, y0 to y1, z0 to z1 (absolute). */
+function faceBoxXY(context is Context, id is Id, x0 is ValueWithUnits, x1 is ValueWithUnits, y0 is ValueWithUnits, y1 is ValueWithUnits,
+    z0 is ValueWithUnits, z1 is ValueWithUnits) returns Query
+{
+    fCuboid(context, id, { "corner1" : vector(x0, y0, z0), "corner2" : vector(x1, y1, z1) });
+    return qCreatedBy(id, EntityType.BODY);
+}
+
 annotation { "Feature Type Name" : "Swervo sled",
              "Feature Type Description" : "A sled for a Swervo basket: battery, power switch, a hub or the Servo Hub, on one wall's rails" }
 export const swervoSled = defineFeature(function(context is Context, id is Id, params is map)

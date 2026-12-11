@@ -201,16 +201,20 @@ feature warns if a sled reaches past the far wall. "Show the part it holds" (off
 placeholder (not printed) to check fit. Still to do: a catch to hold sleds
 down if the robot tips over.
 
-The outreach layout: a Bioenno 6 Ah sled in the left and right baskets (in
-parallel, on the outer wall, on the 5 rails nearer the rear), the Control Hub
-alone on the rear basket's outer wall (two hubs face to face leave no room for
-their plugs; one hub has all the ports this robot needs), and the face on the
-front basket with the power panel (switch and charge port, rails 5–7) on its
-inner wall. The Servo Hub lies against the rear basket's inner wall on the
-robot's middle side, beside the Control Hub, so every harness ends at the rear;
-the face's servos come to it on their own patch cable, through a keystone jack in
-the front basket's inner wall. The webcam goes in past the inner
-wall's sleds, so fit it first. How it's all wired: [WIRING.md](WIRING.md).
+The outreach layout:
+- **Left and right baskets:** a Bioenno 6 Ah sled in each (wired in parallel), on the outer wall,
+  on the 5 rails nearer the rear.
+- **Rear basket:** the Control Hub alone, on the outer wall. Two hubs face to face leave no room
+  for their plugs, and one hub has all the ports this robot needs.
+- **Front basket:** the face.
+- **E-deck:** everything else electrical sits on this shelf (the **Swervo e-deck** feature), bolted
+  to the robot's middle side of the rear basket's inner wall. It holds the Servo Hub, the
+  interface board ([INTERFACE_BOARD.md](INTERFACE_BOARD.md)), the power switch and the charge
+  port, so every harness ends there. It prints shelf down.
+
+The face's servos come to the e-deck on their own patch cable, through a keystone jack in the front
+basket's inner wall. The jack's body reaches into the webcam's way in, so fit the webcam first.
+How it's all wired: [WIRING.md](WIRING.md).
 
 Every basket's inner wall has pairs of zip-tie slots (3.5 × 1.8 mm) midway
 between its rails, 8 and 24 mm below the rim, for the cable ring round the
