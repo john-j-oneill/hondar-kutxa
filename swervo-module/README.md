@@ -246,6 +246,17 @@ basket's ends (`FACE.recess`), leaving room in front of it for the eyebrows
   rails still take a sled (the Servo Hub, say); the eyebrow servo reaches
   about 39 mm in from the face, and the webcam goes in behind that.
 
+Printing: baskets print upright, floor down. Nothing inside needs
+support: the wire openings in the end walls have gable tops, the eye holes
+and webcam window are pointed at the top (the eye holes flat 2 mm under the
+rim, a 10 mm bridge), and everything behind the face wall starts from the
+floor or slopes up from the wall at 35° (`BASKET_SLOPE`): each eye's servo
+plate stands on a rib at its outer end and a column under the servo, its
+underside peaked or rising between them; the eyebrow servo's plate stands on
+a fin up the middle of the wall above the webcam; the webcam's strap bosses
+go down to the floor. The dovetail slots' roofs (9 mm across) are left as
+short bridges.
+
 Hardware for the face: 3 × SG90 (M2 self-tappers for their tabs, and the
 eyes' spline screws), 2 × M3 × 12 and 2 × M3 × 18 countersunk screws, 4 ×
 M3 washers, 4 × M3 nylocks (eyebrows), 2 × M3 × 8 socket head screws and 2 ×

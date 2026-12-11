@@ -107,6 +107,8 @@ const GT2_PITCH = 2 * millimeter;
 // Shallowest slope (from horizontal) the printer handles without supports: used for the
 // slopes under and over the module pulley's teeth.
 const OVERHANG = 30 * degree;
+// Slopes under the basket's insides (it prints upright, floor down): a bit steeper than OVERHANG, for margin.
+const BASKET_SLOPE = 35 * degree;
 const LAYER_BOUNDS = { (millimeter) : [0.04, 0.2, 0.6] } as LengthBoundSpec;
 
 const FORK_FIXED = {
@@ -1037,21 +1039,40 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 const ex = eyeXs[ei];
                 const bz = eyeZ + bodyZOff;
                 const ribU = holeR + 2 * mm;                 // ribs land on the wall outside the eye's hole
-                // The plate in two parts: the outer one full height, the inner one (toward the middle) cut down
-                // to capTop, out of the eyebrow crank's way.
-                const capU = ei == 0 ? xMid - capHalf : xMid + capHalf;
-                const u0 = ex - ribU - cradleT;
-                const u1 = ex + ribU + cradleT;
-                faceParts = append(faceParts, faceBox(context, id + ("cradle" ~ toString(ei)), faceY, ei == 0 ? u0 : capU, ei == 0 ? capU : u1,
-                        tabN - cradleT, tabN, bz - halfZ, bz + halfZ));
-                faceParts = append(faceParts, faceBox(context, id + ("cradleIn" ~ toString(ei)), faceY, ei == 0 ? capU - 0.01 * mm : u0, ei == 0 ? u1 : capU + 0.01 * mm,
-                        tabN - cradleT, tabN, bz - halfZ, capTop));
-                for (var sgn in [-1, 1])
-                {
-                    const inner = (sgn > 0) == (ei == 0);
-                    faceParts = append(faceParts, faceBox(context, id + ("rib" ~ toString(ei) ~ (sgn > 0 ? "P" : "N")), faceY, ex + sgn * ribU - (sgn > 0 ? 0 * mm : cradleT),
-                            ex + sgn * ribU + (sgn > 0 ? cradleT : 0 * mm), wall - 0.5 * mm, tabN, bz - halfZ, inner ? capTop : bz + halfZ));
-                }
+                // The plate, behind the eye (it prints upright with the basket, so nothing under it is flat):
+                //   - a rib at its outer end, from the floor up, on the wall outside the eye's hole;
+                //   - a column under the servo's outer side, from the floor (outside the webcam bay);
+                //   - between rib and column the plate's underside peaks at BASKET_SLOPE; past the column, toward
+                //     the middle, it rises at BASKET_SLOPE until it meets the top, which in the middle is cut down
+                //     to capTop, out of the eyebrow crank's way.
+                // t runs from the plate's outer end toward the middle.
+                const sIn = ei == 0 ? 1 : -1;
+                const xOut = ex - sIn * (ribU + cradleT);              // the plate's outer end
+                const xOf = function(t) { return xOut + sIn * t; };
+                const slopeK = tan(BASKET_SLOPE);
+                const zb0 = bz - halfZ;
+                const zTop = bz + halfZ;
+                const tR = cradleT;                                    // the rib's inside
+                const tC0 = abs(ex - xOut) - 9 * mm;                   // column: 1 to 9 mm outboard of the servo's centre
+                const tC1 = tC0 + 8 * mm;
+                const tCap = abs(xMid - sIn * capHalf - xOut);
+                const tEnd = abs(xMid - xOut);
+                var pts = [vector(xOf(0 * mm), zb0), vector(xOf(tR), zb0), vector(xOf((tR + tC0) / 2), zb0 + (tC0 - tR) / 2 * slopeK),
+                        vector(xOf(tC0), zb0), vector(xOf(tC1), zb0)];
+                const tMeetCap = tC1 + (capTop - zb0) / slopeK;             // where the rising underside meets capTop
+                const tMeetTop = tC1 + (zTop - zb0) / slopeK;               // ... or the full-height top
+                if (tMeetTop <= tCap)
+                    pts = concatenateArrays([pts, [vector(xOf(tMeetTop), zTop)]]);
+                else if (tMeetCap >= tCap)
+                    pts = concatenateArrays([pts, [vector(xOf(min(tMeetCap, tEnd)), capTop), vector(xOf(tCap), capTop), vector(xOf(tCap), zTop)]]);
+                else
+                    pts = concatenateArrays([pts, [vector(xOf(tCap), zb0 + (tCap - tC1) * slopeK), vector(xOf(tCap), zTop)]]);
+                pts = concatenateArrays([pts, [vector(xOf(0 * mm), zTop), vector(xOf(0 * mm), zb0)]]);
+                faceParts = append(faceParts, prismXZ(context, id + ("cradle" ~ toString(ei)), faceY + tabN - cradleT, faceY + tabN, pts));
+                faceParts = append(faceParts, faceBox(context, id + ("rib" ~ toString(ei)), faceY, min(xOf(0 * mm), xOf(tR)), max(xOf(0 * mm), xOf(tR)),
+                        wall - 0.5 * mm, tabN, bottom + FRAME.basketFloor - 0.01 * mm, zTop));
+                faceParts = append(faceParts, faceBox(context, id + ("column" ~ toString(ei)), faceY, min(xOf(tC0), xOf(tC1)), max(xOf(tC0), xOf(tC1)),
+                        tabN - 6 * mm, tabN, bottom + FRAME.basketFloor - 0.01 * mm, zb0 + 0.01 * mm));
                 // the servo's body passes through the plate; its tabs screw to the plate's back (M2 self-tappers)
                 faceCuts = append(faceCuts, faceBox(context, id + ("servoCut" ~ toString(ei)), faceY, ex - FACE.sg90Width / 2 - 0.3 * mm, ex + FACE.sg90Width / 2 + 0.3 * mm,
                         tabN - cradleT - 1 * mm, tabN + 1 * mm, bz - FACE.sg90Length / 2 - 0.3 * mm, bz + FACE.sg90Length / 2 + 0.3 * mm));
@@ -1062,8 +1083,9 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                     faceCuts = append(faceCuts, qCreatedBy(id + ("tabHole" ~ toString(ei) ~ (sgn > 0 ? "P" : "N")), EntityType.BODY));
                 }
                 // the eye's hole through the wall
-                fCylinder(context, id + ("eyeHole" ~ toString(ei)), { "bottomCenter" : vector(ex, faceY - 1 * mm, eyeZ), "topCenter" : vector(ex, faceY + wall + 0.5 * mm, eyeZ), "radius" : holeR });
-                faceCuts = append(faceCuts, qCreatedBy(id + ("eyeHole" ~ toString(ei)), EntityType.BODY));
+                // (pointed at the top so the wall above it prints without support; flat 2 mm under the rim)
+                faceCuts = append(faceCuts, prismXZ(context, id + ("eyeHole" ~ toString(ei)), faceY - 1 * mm, faceY + wall + 0.5 * mm,
+                        teardropPoints(ex, eyeZ, holeR, top - 2 * mm)));
             }
             // Webcam bay, low in the middle, behind the eyes' lower halves (1 mm behind the discs). The webcam goes in
             // from behind: lower it in behind the brow servo, slide it forward onto two posts up from the floor,
@@ -1097,15 +1119,13 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                             max(uIn - sgn * 8 * mm, uIn + sgn * sideT), wall - 0.5 * mm, cd, bottom + FRAME.basketFloor - 0.01 * mm, cz0));
                 // boss at the side wall's back for the strap's insert
                 faceParts = append(faceParts, faceBox(context, id + ("camBoss" ~ tag), faceY, min(uIn, uIn + sgn * 7 * mm), max(uIn, uIn + sgn * 7 * mm),
-                        cd - 8 * mm, cd, FACE.camZ - 4 * mm, FACE.camZ + 4 * mm));
+                        cd - 8 * mm, cd, bottom + FRAME.basketFloor - 0.01 * mm, FACE.camZ + 4 * mm));
                 fCylinder(context, id + ("camInsert" ~ tag), { "bottomCenter" : vector(uIn + sgn * 3.5 * mm, faceY + cd + 0.1 * mm, FACE.camZ),
                         "topCenter" : vector(uIn + sgn * 3.5 * mm, faceY + cd - HOUSING_FIXED.insertDepth, FACE.camZ), "radius" : HOUSING_FIXED.insertHole / 2 });
                 faceCuts = append(faceCuts, qCreatedBy(id + ("camInsert" ~ tag), EntityType.BODY));
             }
             const windowR = FACE.camLens / 2 + cf * tan(FACE.camFov / 2) + 0.5 * mm;
-            fCylinder(context, id + "camWindow", { "bottomCenter" : vector(xMid, faceY - 1 * mm, FACE.camZ), "topCenter" : vector(xMid, faceY + wall + 1 * mm, FACE.camZ),
-                    "radius" : windowR });
-            faceCuts = append(faceCuts, qCreatedBy(id + "camWindow", EntityType.BODY));
+            faceCuts = append(faceCuts, prismXZ(context, id + "camWindow", faceY - 1 * mm, faceY + wall + 1 * mm, teardropPoints(xMid, FACE.camZ, windowR, top)));
             if (cz0 < bottom + FRAME.basketFloor)
                 throw regenError("The webcam sits too low in the face.", []);
             if (cz1 + 1 * mm > eyeZ + bodyZOff - halfZ)
@@ -1118,20 +1138,48 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             // ---- Eyebrow mechanism (fixed parts) ----
             // A key up the wall's back that the lift bar slides on (keeps it level, so both brows move together).
             const keyU = xMid - 6 * mm;
-            faceParts = append(faceParts, faceBox(context, id + "browKey", faceY, keyU - 1 * mm, keyU + 1 * mm, wall - 0.5 * mm, wall + 1.8 * mm,
-                    zs - FACE.browTravel - 5.5 * mm, top));
+            const kz = zs - FACE.browTravel - 5.5 * mm;
+            const sk = tan(BASKET_SLOPE);
+            faceParts = append(faceParts, prismYZ(context, id + "browKey", keyU - 1 * mm, keyU + 1 * mm,
+                    [vector(faceY + wall - 0.5 * mm, kz), vector(faceY + wall + 1.8 * mm, kz + 2.3 * mm * sk), vector(faceY + wall + 1.8 * mm, top),
+                     vector(faceY + wall - 0.5 * mm, top), vector(faceY + wall - 0.5 * mm, kz)]));
             // The brow servo's plate (body through it, spline toward the face, tabs screwed to its back), two
             // ribs behind it, and a block under it tying it to the eye cradles.
             const bp0 = xMid - FACE.sg90Width / 2 - 3 * mm;
             const bp1 = xMid + FACE.sg90Width / 2 + 3 * mm;
             const bpz0 = bBodyZ - halfZ;
             const bpz1 = bBodyZ + halfZ;
-            faceParts = append(faceParts, faceBox(context, id + "browPlate", faceY, bp0, bp1, bTabN - cradleT, bTabN, bpz0, bpz1));
-            faceParts = append(faceParts, faceBox(context, id + "browRibN", faceY, bp0, bp0 + 2 * mm, bTabN - 0.01 * mm, bTabN + 6 * mm, bpz0, bpz1));
-            faceParts = append(faceParts, faceBox(context, id + "browRibP", faceY, bp1 - 2 * mm, bp1, bTabN - 0.01 * mm, bTabN + 6 * mm, bpz0, bpz1));
-            // (in front of the plate only: behind it are the servo's lower tab; and short of the lower tab hole's top,
-            // which a block top flush with it would just touch)
-            faceParts = append(faceParts, faceBox(context, id + "browBlock", faceY, bp0, bp1, tabN - 1 * mm, bTabN - cradleT + 0.01 * mm, bpz0, bpz0 + 4.5 * mm));
+            // All of it stands on a fin up the middle of the wall (between the eyes, above the webcam), its
+            // underside rising from the wall at BASKET_SLOPE; the plate's and block's undersides rise from the
+            // fin's sides at BASKET_SLOPE too, and so do the ribs' from the plate's back.
+            const finHalf = 3 * mm;
+            const finTop = bBodyZ - FACE.sg90Length / 2 - 0.5 * mm;     // under the servo's body
+            const finZw = cz1 + 2 * mm;                                // its underside at the wall: above the webcam
+            const finBackZ = finZw + (bTabN - (wall - 0.5 * mm)) * sk;
+            if (finBackZ > bpz0 || finTop > capTop || finTop < bpz0 + 4.5 * mm)
+                throw regenError("The fin under the eyebrow servo doesn't fit between the webcam and the servo: check the face.", []);
+            faceParts = append(faceParts, prismYZ(context, id + "browFin", xMid - finHalf, xMid + finHalf,
+                    [vector(faceY + wall - 0.5 * mm, finZw), vector(faceY + bTabN, finBackZ), vector(faceY + bTabN, finTop),
+                     vector(faceY + wall - 0.5 * mm, finTop), vector(faceY + wall - 0.5 * mm, finZw)]));
+            const underAt = function(x) { return bpz0 + max(0 * mm, abs(x - xMid) - finHalf) * sk; };
+            faceParts = append(faceParts, prismXZ(context, id + "browPlate", faceY + bTabN - cradleT, faceY + bTabN,
+                    [vector(bp0, underAt(bp0)), vector(xMid - finHalf, bpz0), vector(xMid + finHalf, bpz0), vector(bp1, underAt(bp1)),
+                     vector(bp1, bpz1), vector(bp0, bpz1), vector(bp0, underAt(bp0))]));
+            for (var sgn in [-1, 1])
+            {
+                const rx0 = sgn < 0 ? bp0 : bp1 - 2 * mm;
+                const rz = underAt(sgn < 0 ? bp0 : bp1);
+                faceParts = append(faceParts, prismYZ(context, id + ("browRib" ~ (sgn > 0 ? "P" : "N")), rx0, rx0 + 2 * mm,
+                        [vector(faceY + bTabN - 0.01 * mm, rz), vector(faceY + bTabN + 6 * mm, rz + 6 * mm * sk), vector(faceY + bTabN + 6 * mm, bpz1),
+                         vector(faceY + bTabN - 0.01 * mm, bpz1), vector(faceY + bTabN - 0.01 * mm, rz)]));
+            }
+            // (in front of the plate only: behind it is the servo's lower tab; and its top clear of the lower tab
+            // hole's top, which a top flush with it would just touch)
+            if (underAt(bp0) > bpz0 + 4.5 * mm - 0.2 * mm)
+                throw regenError("The eyebrow servo's block is too thin at its ends: check the face.", []);
+            faceParts = append(faceParts, prismXZ(context, id + "browBlock", faceY + tabN - 1 * mm, faceY + bTabN - cradleT + 0.01 * mm,
+                    [vector(bp0, underAt(bp0)), vector(xMid - finHalf, bpz0), vector(xMid + finHalf, bpz0), vector(bp1, underAt(bp1)),
+                     vector(bp1, bpz0 + 4.5 * mm), vector(bp0, bpz0 + 4.5 * mm), vector(bp0, underAt(bp0))]));
             if (bpz0 + 4.5 * mm > bBodyZ - FACE.sg90Length / 2 - 1 * mm || bpz0 + 1 * mm > capTop)
                 throw regenError("The eyebrow servo's plate doesn't meet the eye cradles: check the face.", []);
             faceCuts = append(faceCuts, faceBox(context, id + "browServoCut", faceY, xMid - FACE.sg90Width / 2 - 0.3 * mm, xMid + FACE.sg90Width / 2 + 0.3 * mm,
@@ -1195,9 +1243,14 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             // Wire opening through the thin end wall between the two bosses.
             const oid = id + ("wires" ~ toString(e));
             const xw0 = e == 0 ? xA - 1 * mm : xB - wall - 1 * mm;
-            fCuboid(context, oid, { "corner1" : vector(xw0, FRAME.outerTailU + boss + 2 * mm, top - 50 * mm),
-                    "corner2" : vector(xw0 + wall + 2 * mm, min(uSpots[0] - boss, yIn - wall) - 2 * mm, top - 8 * mm) });
-            cuts = append(cuts, qCreatedBy(oid, EntityType.BODY));
+            // (its top a gable at BASKET_SLOPE, so it prints without support)
+            const wy0 = FRAME.outerTailU + boss + 2 * mm;
+            const wy1 = min(uSpots[0] - boss, yIn - wall) - 2 * mm;
+            const wz0 = top - 50 * mm;
+            const wz1 = top - 8 * mm;
+            const wzr = max(wz0 + 5 * mm, wz1 - (wy1 - wy0) / 2 * tan(BASKET_SLOPE));
+            cuts = append(cuts, prismYZ(context, oid, xw0, xw0 + wall + 2 * mm, [vector(wy0, wz0), vector(wy1, wz0), vector(wy1, wzr),
+                    vector((wy0 + wy1) / 2, wz1), vector(wy0, wzr), vector(wy0, wz0)]));
         }
         // M3 holes along the outer wall, between the rails, two rows, for bolting accessories on: the bolt
         // goes on through a sled's outer flange (which has the same holes) to a nylock inside the sled.
@@ -3465,6 +3518,57 @@ function faceBox(context is Context, id is Id, faceY is ValueWithUnits, u0 is Va
 {
     fCuboid(context, id, { "corner1" : vector(u0, faceY + n0, z0), "corner2" : vector(u1, faceY + n1, z1) });
     return qCreatedBy(id, EntityType.BODY);
+}
+
+/** A prism: a closed polygon of (x, z) points (absolute), from y0 to y1. */
+function prismXZ(context is Context, id is Id, y0 is ValueWithUnits, y1 is ValueWithUnits, pts is array) returns Query
+{
+    const sketchId = id + "sketch";
+    const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : plane(vector(0 * meter, y0, 0 * meter), vector(0, -1, 0), vector(1, 0, 0)) });
+    skPolyline(sketch, "outline", { "points" : pts });
+    skSolve(sketch);
+    opExtrude(context, id + "extrude", { "entities" : qSketchRegion(sketchId), "direction" : vector(0, 1, 0),
+            "endBound" : BoundingType.BLIND, "endDepth" : y1 - y0 });
+    opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
+    return qCreatedBy(id + "extrude", EntityType.BODY);
+}
+
+/** A prism: a closed polygon of (y, z) points (absolute), from x0 to x1. */
+function prismYZ(context is Context, id is Id, x0 is ValueWithUnits, x1 is ValueWithUnits, pts is array) returns Query
+{
+    const sketchId = id + "sketch";
+    const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : plane(vector(x0, 0 * meter, 0 * meter), vector(1, 0, 0), vector(0, 1, 0)) });
+    skPolyline(sketch, "outline", { "points" : pts });
+    skSolve(sketch);
+    opExtrude(context, id + "extrude", { "entities" : qSketchRegion(sketchId), "direction" : vector(1, 0, 0),
+            "endBound" : BoundingType.BLIND, "endDepth" : x1 - x0 });
+    opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
+    return qCreatedBy(id + "extrude", EntityType.BODY);
+}
+
+/**
+ * A round hole in an upright wall, as (x, z) points: a circle round the bottom, and over the top two
+ * lines at BASKET_SLOPE meeting in a point (cut flat at zMax if the point would be higher).
+ */
+function teardropPoints(cx is ValueWithUnits, cz is ValueWithUnits, r is ValueWithUnits, zMax is ValueWithUnits) returns array
+{
+    const sl = BASKET_SLOPE;
+    const a0 = 90 * degree - sl;                       // where the circle's tangent is at the slope (55 deg from +x)...
+    var pts = [];
+    for (var i = 0; i <= 58; i += 1)                   // ... clockwise round the bottom to 125 deg
+    {
+        const a = a0 - (360 * degree - 2 * sl) * i / 58;
+        pts = append(pts, vector(cx + r * cos(a), cz + r * sin(a)));
+    }
+    const apex = cz + r / cos(sl);
+    if (apex <= zMax)
+        pts = append(pts, vector(cx, apex));
+    else
+    {
+        const w = (apex - zMax) / tan(sl);
+        pts = concatenateArrays([pts, [vector(cx - w, zMax), vector(cx + w, zMax)]]);
+    }
+    return append(pts, pts[0]);
 }
 
 /**
