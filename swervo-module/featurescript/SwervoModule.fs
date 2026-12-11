@@ -381,9 +381,10 @@ const FACE = {
     "bossLen" : 5 * millimeter,
     "splineHole" : 4.3 * millimeter,    // SG90 spline, pressed in (the plastic grips it); M2 screw from the front
     "splineEngage" : 3.5 * millimeter,
-    "irisDia" : 34 * millimeter,        // Iris (blue) and pupil (black), inlaid 0.6 mm (two layers) into the disc's face
-    "pupilDia" : 17 * millimeter,
-    "irisOffset" : 17 * millimeter,     // How far off the disc's centre: the pupil swings round this circle
+    "irisDia" : 30 * millimeter,        // Iris (blue) and pupil (black), inlaid 0.6 mm (two layers) into the disc's face
+    "pupilDia" : 15 * millimeter,
+    "irisOffset" : 19 * millimeter,     // How far off the disc's centre: the pupil swings round this circle (the iris's edge
+                                        //   stays 4 mm clear of the centre, where the M2 screw's head sits)
     "inlay" : 0.6 * millimeter,
     "sg90Width" : 12.2 * millimeter,    // SG90 body
     "sg90Length" : 22.8 * millimeter,
@@ -3371,6 +3372,8 @@ function eyeDisc(context is Context, id is Id, centre is Vector)
             "radius" : FACE.bossDia / 2 });
     const disc = qUnion([qCreatedBy(id + "disc", EntityType.BODY), qCreatedBy(id + "boss", EntityType.BODY)]);
     opBoolean(context, id + "join", { "tools" : disc, "operationType" : BooleanOperationType.UNION });
+    if (FACE.irisOffset - FACE.irisDia / 2 < 3 * mm || FACE.irisOffset + FACE.irisDia / 2 > FACE.disc / 2 - 1 * mm)
+        throw regenError("The iris must stay clear of the eye's centre (the screw) and inside the disc: check FACE.irisOffset.", []);
     const ic = centre - vector(0 * mm, 0 * mm, FACE.irisOffset);
     fCylinder(context, id + "iris", { "bottomCenter" : ic, "topCenter" : ic + n * FACE.inlay, "radius" : FACE.irisDia / 2 });
     fCylinder(context, id + "pupil", { "bottomCenter" : ic, "topCenter" : ic + n * FACE.inlay, "radius" : FACE.pupilDia / 2 });
