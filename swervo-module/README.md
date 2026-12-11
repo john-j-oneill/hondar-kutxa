@@ -215,8 +215,9 @@ basket's ends (`FACE.recess`), leaving room in front of it for the eyebrows
   its body through the cradle (body up, out of the webcam's way), its tabs
   screwed to the cradle's back.
 - **Webcam**: low in the middle, 1 mm behind the eyes' lower halves, looking
-  out through an 11 mm window below and between them (sized for the lens's
-  6 mm glass, `FACE.camLens`, and a 50° view across, `FACE.camFov`). It goes
+  out through a 20 mm window below and between them (sized for the lens's
+  12 mm glass, `FACE.camLens`, and the C920's 78° diagonal view,
+  `FACE.camFov`). It goes
   in from behind: lower it into the basket behind the eyebrow servo, slide
   it forward onto two posts up from the floor, between side walls, against
   lips on the wall below the eyes. A strap across its back (printed) takes

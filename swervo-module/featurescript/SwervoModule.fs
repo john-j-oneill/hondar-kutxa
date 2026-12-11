@@ -400,8 +400,8 @@ const FACE = {
     "camH" : 30 * millimeter,
     "camD" : 30 * millimeter,
     "camZ" : 38 * millimeter,           // its lens centre's height off the floor (lens assumed in the middle: measure)
-    "camLens" : 6 * millimeter,         // the lens's glass (not its bezel) diameter (measure)
-    "camFov" : 50 * degree,             // the window is sized for this field of view, across (C270: 60 diagonal, about 50 across)
+    "camLens" : 12 * millimeter,        // the lens's glass (not its bezel) diameter (C920: measure)
+    "camFov" : 78 * degree,             // the window is sized for this field of view; it's round, so the diagonal (C920: 78)
     // Eyebrows: each pivots at its outer end on an M3 through the wall; their inner ends ride on M3s through
     // slots in the wall into a bar behind it, which a third SG90 lifts and lowers (angry / neutral / surprised).
     "browDrop" : 10.5 * millimeter,     // the brows' inner screws, at rest, below the rim (the brows lie level)
