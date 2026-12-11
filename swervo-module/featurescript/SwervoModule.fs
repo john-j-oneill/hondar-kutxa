@@ -1124,7 +1124,10 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         {
             const sx0 = g.railXs[spans[si][0]] - SLED.endPad;
             const sx1 = g.railXs[spans[si][1]] + SLED.endPad;
-            parts = append(parts, sledBox(context, id + ("plate" ~ toString(si)), sx0, sx1, wallY, nY, SLED.wallGap, SLED.wallGap + pl, z0, plateTop));
+            // The switch's sled runs 6 mm further toward the A end (toward the battery beside it), so the switch,
+            // lying along the basket, fits between ribs on the plate's ends.
+            const ext = params.sledType == SledType.SWITCH ? 6 * mm : 0 * mm;
+            parts = append(parts, sledBox(context, id + ("plate" ~ toString(si)), sx0 - ext, sx1, wallY, nY, SLED.wallGap, SLED.wallGap + pl, z0, plateTop));
             for (var k = spans[si][0]; k <= spans[si][1]; k += 1)
                 cuts = append(cuts, dovetailSolidSized(context, id + ("slot" ~ toString(k)), vector(g.railXs[k], wallY, z0 - 1 * mm),
                         vector(0, nY, 0), c, 2 * mm, plateTop + 20 * mm, SLED.railNeck, SLED.railFlare, SLED.railDepth));
@@ -1180,12 +1183,12 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
             // The switch snaps down into a hole in it (rocker up, its bezel on the panel) and hangs below in
             // open air. Prints on its back.
             // The switch lies along the basket (its long side along x), so the panel reaches only a little
-            // way across; the panel runs 3 mm past the plate at each end to fit the switch between the ribs.
+            // way across. The plate (and panel) run 6 mm further toward the A end than the rails need.
             const sh = SWITCH.panel;
             const deck = zTop;
             const reach = SWITCH.bezelShort + 4 * mm;
-            const px0 = x0 - 3 * mm;
-            const px1 = x1 + 3 * mm;
+            const px0 = x0 - 6 * mm;
+            const px1 = x1;
             parts = append(parts, sledBox(context, id + "shelf", px0, px1, wallY, nY, face - 0.5 * mm, face + reach, deck - sh, deck));
             for (var e in [0, 1])
             {
@@ -1201,7 +1204,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
                 opDeleteBodies(context, ribId + "deleteSketch", { "entities" : qCreatedBy(ribId + "sketch", EntityType.BODY) });
                 parts = append(parts, qCreatedBy(ribId, EntityType.BODY));
             }
-            const sx = xc;
+            const sx = (px0 + px1) / 2;
             const sy = wallY + nY * (face + reach / 2);
             fCuboid(context, id + "switchCut", {
                     "corner1" : vector(sx - SWITCH.cutLong / 2, sy - SWITCH.cutShort / 2, deck - sh - 1 * mm),
