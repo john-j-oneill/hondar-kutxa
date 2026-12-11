@@ -152,6 +152,16 @@ opening between the dovetails, in its top 50 mm, for wiring into the
 modules. Mate connectors at the screw holes pair with the modules' "M3
 insert in a frame dovetail" connectors.
 
+### Building the whole robot in one Part Studio
+
+Each feature has a "Where on the robot" dropdown, so the robot can be built
+up in one Part Studio without an assembly: four **Swervo module**s (front
+left, front right, back left, back right), four **Swervo basket**s (front,
+left, back, right) and the sleds ("In which basket"). Robot coordinates:
+the origin in the middle of the robot on the floor, +Y to the front, +X to
+the right. "At the origin" (the default) builds the part as before, for
+printing or on its own. The module's print layout ignores the position.
+
 ### Sleds: what goes in a basket
 
 **Swervo sled** builds a sled in a basket's place (add it in the same Part

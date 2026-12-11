@@ -234,6 +234,64 @@ const FRAME = {
     "accessoryPitch" : 16 * millimeter  // M3 holes along the basket's outer wall for bolting things on
 };
 
+/**
+ * Where on the robot. Robot coordinates: origin at the middle of the robot on the floor, +Y to the
+ * front, +X to the right, Z up. (Fore, aft, port and starboard were considered.)
+ */
+export enum ModulePosition
+{
+    annotation { "Name" : "At the origin (on its own)" }
+    ORIGIN,
+    annotation { "Name" : "Front left (FL)" }
+    FL,
+    annotation { "Name" : "Front right (FR)" }
+    FR,
+    annotation { "Name" : "Back left (BL)" }
+    BL,
+    annotation { "Name" : "Back right (BR)" }
+    BR
+}
+
+export enum BasketPosition
+{
+    annotation { "Name" : "At the origin (next to a module at the origin)" }
+    ORIGIN,
+    annotation { "Name" : "Front" }
+    FRONT,
+    annotation { "Name" : "Left" }
+    LEFT,
+    annotation { "Name" : "Back" }
+    BACK,
+    annotation { "Name" : "Right" }
+    RIGHT
+}
+
+/**
+ * Where a module goes on the robot: turned about Z (a module's outer sides, -X and -Y as built,
+ * face out at its corner) and moved so its steering axis is outerEdge in from both sides.
+ */
+function modulePlacement(pos is ModulePosition) returns Transform
+{
+    if (pos == ModulePosition.ORIGIN)
+        return identityTransform();
+    const c = FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge;
+    const zLine = line(vector(0, 0, 0) * millimeter, vector(0, 0, 1));
+    const turn = pos == ModulePosition.BL ? 0 * degree : (pos == ModulePosition.BR ? 90 * degree :
+            (pos == ModulePosition.FR ? 180 * degree : -90 * degree));
+    const sx = (pos == ModulePosition.BL || pos == ModulePosition.FL) ? -1 : 1;
+    const sy = (pos == ModulePosition.BL || pos == ModulePosition.BR) ? -1 : 1;
+    return transform(vector(sx * c, sy * c, 0 * millimeter)) * rotationAround(zLine, turn);
+}
+
+/** A basket (or sled) is built off its A module's +X face, so it goes where that module goes. */
+function basketPlacement(pos is BasketPosition) returns Transform
+{
+    if (pos == BasketPosition.ORIGIN)
+        return identityTransform();
+    return modulePlacement(pos == BasketPosition.BACK ? ModulePosition.BL : (pos == BasketPosition.RIGHT ? ModulePosition.BR :
+            (pos == BasketPosition.FRONT ? ModulePosition.FR : ModulePosition.FL)));
+}
+
 annotation { "Feature Type Name" : "Swervo module",
              "Feature Type Description" : "A whole Swervo swerve module: fork, wheel, bevel gears, plates, motor and servo mounts, pulleys and drive belt" }
 export const swervoModule = defineFeature(function(context is Context, id is Id, params is map)
@@ -267,6 +325,11 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
         params.showShafts is boolean;
         annotation { "Name" : "Lay out for printing (use a separate instance, not the one your assembly uses)", "Default" : false }
         params.printLayout is boolean;
+        if (!params.printLayout)
+        {
+            annotation { "Name" : "Where on the robot", "Default" : ModulePosition.ORIGIN }
+            params.position is ModulePosition;
+        }
     }
     {
         // The swivel tube goes up through the upper 6003, which sits under the drive shaft's 608 in the top plate.
@@ -293,6 +356,8 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
             setVariable(context, "swervo_" ~ entry.key, entry.value);
         if (housingOut.warning != "")
             reportFeatureWarning(context, id, housingOut.warning);
+        if (!params.printLayout && params.position != ModulePosition.ORIGIN)
+            opTransform(context, id + "place", { "bodies" : qCreatedBy(id, EntityType.BODY), "transform" : modulePlacement(params.position) });
     });
 
 // =====================================================================================
@@ -688,6 +753,8 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
     {
         annotation { "Name" : "Dovetail clearance (each side)" }
         isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
+        annotation { "Name" : "Where on the robot", "Default" : BasketPosition.ORIGIN }
+        params.position is BasketPosition;
     }
     {
         const mm = millimeter;
@@ -812,6 +879,8 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         for (var m = 0; m < size(mates); m += 1)
             addMate(context, id + ("mateBolt" ~ toString(m)), mates[m].at, vector(0, 0, 1), mates[m].z, basket,
                     m < 2 ? "Frame screw (A end; pairs with module A's insert)" : "Frame screw (B end; pairs with module B's insert)");
+        if (params.position != BasketPosition.ORIGIN)
+            opTransform(context, id + "place", { "bodies" : qCreatedBy(id, EntityType.BODY), "transform" : basketPlacement(params.position) });
     });
 
 // =====================================================================================
@@ -898,6 +967,8 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
         annotation { "Name" : "Show the part it holds (not printed)", "Default" : true }
         params.showContents is boolean;
+        annotation { "Name" : "In which basket", "Default" : BasketPosition.ORIGIN }
+        params.position is BasketPosition;
     }
     {
         const mm = millimeter;
@@ -1068,6 +1139,8 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
                         "value" : contents[i][2] ~ " (not printed)" });
             }
         }
+        if (params.position != BasketPosition.ORIGIN)
+            opTransform(context, id + "place", { "bodies" : qCreatedBy(id, EntityType.BODY), "transform" : basketPlacement(params.position) });
     });
 
 /**
