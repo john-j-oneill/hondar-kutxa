@@ -922,19 +922,31 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         var cuts = [];
         var contents = [];
 
-        // ---- The plate against the wall, slotted over its rails ----
-        const plateTop = params.sledType == SledType.HUB ? max(zTop, z0 + 3 * mm + HUB.height) : zTop;
-        parts = append(parts, sledBox(context, id + "plate", x0, x1, wallY, nY, SLED.wallGap, SLED.wallGap + pl, z0, plateTop));
-        for (var k = f; k < f + nSlots; k += 1)
-            cuts = append(cuts, dovetailSolidSized(context, id + ("slot" ~ toString(k)), vector(g.railXs[k], wallY, z0 - 1 * mm),
-                    vector(0, nY, 0), c, 2 * mm, plateTop + 20 * mm, SLED.railNeck, SLED.railFlare, SLED.railDepth));
+        // ---- The plate against the wall, slotted over its rails. For the battery, one plate the sled's
+        // length; for a hub, two brackets, each on the pair of rails at one end, with the hub bridging
+        // between them (its mounting holes land between each pair's slots). ----
+        const plateTop = params.sledType == SledType.HUB ? max(zTop, z0 + 3 * mm + HUB.height) :
+                (params.sledType == SledType.SERVO_HUB ? z0 + 3 * mm + SERVO_HUB.height + 3 * mm : zTop);
+        const spans = params.sledType == SledType.BATTERY_SWITCH ? [[f, f + nSlots - 1]] : [[f, f + 1], [f + nSlots - 2, f + nSlots - 1]];
+        for (var si = 0; si < size(spans); si += 1)
+        {
+            const sx0 = g.railXs[spans[si][0]] - SLED.endPad;
+            const sx1 = g.railXs[spans[si][1]] + SLED.endPad;
+            parts = append(parts, sledBox(context, id + ("plate" ~ toString(si)), sx0, sx1, wallY, nY, SLED.wallGap, SLED.wallGap + pl, z0, plateTop));
+            for (var k = spans[si][0]; k <= spans[si][1]; k += 1)
+                cuts = append(cuts, dovetailSolidSized(context, id + ("slot" ~ toString(k)), vector(g.railXs[k], wallY, z0 - 1 * mm),
+                        vector(0, nY, 0), c, 2 * mm, plateTop + 20 * mm, SLED.railNeck, SLED.railFlare, SLED.railDepth));
+        }
         // The basket's accessory holes carry on through the plate when it's on the outer wall (nylock inside).
         if (!params.innerWall)
         {
             var ai = 0;
             for (var ax in g.accessoryXs)
             {
-                if (ax < x0 + 3 * mm || ax > x1 - 3 * mm)
+                var onPlate = false;
+                for (var sp in spans)
+                    onPlate = onPlate || (ax > g.railXs[sp[0]] && ax < g.railXs[sp[1]]);
+                if (!onPlate)
                     continue;
                 for (var z in g.accessoryZs)
                 {

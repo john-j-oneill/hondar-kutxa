@@ -153,7 +153,7 @@ insert in a frame dovetail" connectors.
 ### Sleds: what goes in a basket
 
 **Swervo sled** builds a sled in a basket's place (add it in the same Part
-Studio as a basket). A sled is a plate against one of the basket's long
+Studio as a basket). A sled is a plate (or, for a hub, two brackets) against one of the basket's long
 walls ("On the basket's inner wall", else the outer one), slotted over that
 wall's rails at any rail ("First rail", 1 = the A end) and resting on the
 basket floor, with just enough on it to hold its part, so two sleds can
@@ -163,8 +163,8 @@ out by the plate. Sizes come from REV's STEP models.
 | Sled | Rails | Reaches across the basket | Holds |
 |---|---|---|---|
 | Battery and power switch | 9 (170 mm) | 31.5 mm (the switch tower 52.5) | a sleeve round the battery (floor, far side and ends, 45 mm high) so it lifts out with the sled, the battery on edge with its lead end toward the switch, lead at the top; a tower at the other end with the REV switch's plate on top, flush with the rim and rocker up (3 M3s into inserts), its body in a pocket and a window for the leads |
-| Control or Expansion Hub | 8 (150 mm) | 34.8 mm, to its lid (the plugs are on the ledge round the lid, below it) | the hub on edge, USB edge up, its back flat on the plate; 4 × M3 × 14 through its own mounting holes (88 × 128 mm) and the plate, between the rail slots, into hex nuts in pockets in the plate's back (the basket wall keeps them in once the sled is in); the plate runs up past the rim to the hub's top holes |
-| Servo Hub | 6 (110 mm, so its bolts miss the slots) | 19.8 mm, plus its servo plugs | the same on the 76.2 × 38.1 mm (3 × 1.5 in) pattern from REV's docs (not in the STEP model: check one); its holes are #10 clearance, so use washers under the M3 heads |
+| Control or Expansion Hub | 8 (150 mm) | 34.8 mm, to its lid (the plugs are on the ledge round the lid, below it) | two brackets, each on the pair of rails at one end, with the hub bridging between them, on edge, USB edge up, its back flat on the brackets; 4 × M3 × 14 through its own mounting holes (88 × 128 mm) and the brackets, between each pair's slots, into hex nuts in pockets in the brackets' backs (the basket wall keeps them in once they're in); the brackets run up past the rim to the hub's top holes |
+| Servo Hub | 6 (110 mm, so its bolts miss the slots) | 19.8 mm, plus its servo plugs | the same two brackets, smaller, on the 76.2 × 38.1 mm (3 × 1.5 in) pattern from REV's docs (not in the STEP model: check one); its holes are #10 clearance, so use washers under the M3 heads |
 
 A basket is 74 mm inside. Two hubs face to face take about 70 mm (their
 lids 4 mm apart, with the plugs on the ledges round them); the battery and
