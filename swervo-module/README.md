@@ -88,7 +88,7 @@ holds what you are expected to change per Part Studio:
 | Show the hex drive shaft | display only |
 
 The hex bores use the fit tuned on the flap wheels (PETG, 0.6 mm nozzle): the
-clearance is added to the across-flats (default 0.1 mm), and each corner gets a
+clearance is added to the across-flats (default 0.08 mm: on the coupons 0.05 needed coaxing and 0.10 was a little loose), and each corner gets a
 round relief (`hexRelief` in `FORK_FIXED`, 0.8 mm for a 0.4 mm nozzle; it was 1 mm
 at 0.6). Check it with the hex coupons (below) before printing the pinion.
 
