@@ -675,23 +675,11 @@ function couponLabel(context is Context, id is Id, text is string, centre is Vec
 // Built in module A's coordinates (A at the origin, the basket off its +X face). Module B
 // sits at (wheelbase, 0), turned 90 degrees so its +Y face looks back at A. All four
 // baskets are the same part; the A end and the B end differ (their bolt heights), so a
-// basket goes in one way round. Prints as built, floor down, no supports.
+// basket goes in either way round. Inside, small vertical rails on both long walls take the
+// sleds (Swervo sled) that hold what goes in it. Prints as built, floor down, no supports.
 // =====================================================================================
 
-export enum BasketContents
-{
-    annotation { "Name" : "Nothing" }
-    NONE,
-    annotation { "Name" : "Control or Expansion Hub (placeholder)" }
-    HUB,
-    annotation { "Name" : "Slim battery (placeholder)" }
-    BATTERY
-}
-
 const DOVETAIL_FIT_BOUNDS = { (millimeter) : [0, 0.2, 1] } as LengthBoundSpec;
-// Placeholders stand on edge: [along the basket, across it, up].
-const HUB_SIZE = [143 * millimeter, 32 * millimeter, 103 * millimeter];      // REV Control / Expansion Hub (approximate: check)
-const BATTERY_SIZE = [113.5 * millimeter, 23 * millimeter, 90.5 * millimeter]; // REV slim battery (measured)
 
 annotation { "Feature Type Name" : "Swervo basket",
              "Feature Type Description" : "The frame between two Swervo modules: a tub hanging on their dovetails" }
@@ -700,8 +688,6 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
     {
         annotation { "Name" : "Dovetail clearance (each side)" }
         isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
-        annotation { "Name" : "Show a placeholder for" }
-        params.contents is BasketContents;
     }
     {
         const mm = millimeter;
@@ -740,6 +726,19 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         opBoolean(context, id + "hollow", { "tools" : qCreatedBy(id + "cavity", EntityType.BODY),
                 "targets" : basket, "operationType" : BooleanOperationType.SUBTRACTION });
 
+        // ---- Sled rails: small vertical dovetails up the inside of both long walls (see Swervo sled) ----
+        const g = basketGeometry();
+        var rails = [];
+        for (var k = 0; k < size(g.railXs); k += 1)
+        {
+            for (var side in [0, 1])
+            {
+                const base = side == 0 ? vector(g.railXs[k], yOut + wall, g.floorTop - 0.01 * mm) : vector(g.railXs[k], yIn - wall, g.floorTop - 0.01 * mm);
+                rails = append(rails, dovetailSolidSized(context, id + ("rail" ~ toString(side) ~ "_" ~ toString(k)), base,
+                        side == 0 ? vector(0, 1, 0) : vector(0, -1, 0), 0 * mm, 0.5 * mm, top, SLED.railNeck, SLED.railFlare, SLED.railDepth));
+            }
+        }
+
         // ---- Thick end walls round each slot, at both ends ----
         var bosses = [];
         for (var u in uSpots)
@@ -752,7 +751,7 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
                 bosses = append(bosses, qCreatedBy(bid, EntityType.BODY));
             }
         }
-        basket = qUnion(concatenateArrays([solids, bosses]));
+        basket = qUnion(concatenateArrays([solids, bosses, rails]));
         opBoolean(context, id + "bossesOn", { "tools" : basket, "operationType" : BooleanOperationType.UNION });
 
         // ---- Cuts: dovetail slots, frame bolts, wire openings, accessory holes ----
@@ -791,12 +790,12 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
                     "corner2" : vector(xw0 + wall + 2 * mm, min(uSpots[0] - boss, yIn - wall) - 2 * mm, top - 8 * mm) });
             cuts = append(cuts, qCreatedBy(oid, EntityType.BODY));
         }
-        // M3 holes along the outer wall, two rows, for bolting accessories on (bolt and nylock).
-        var ax = xA + endThick + FRAME.accessoryPitch;
+        // M3 holes along the outer wall, between the rails, two rows, for bolting accessories on: the bolt
+        // goes on through a sled's outer flange (which has the same holes) to a nylock inside the sled.
         var ai = 0;
-        while (ax < xB - endThick - 4 * mm)
+        for (var ax in g.accessoryXs)
         {
-            for (var z in [top - 12 * mm, bottom + 12 * mm])
+            for (var z in g.accessoryZs)
             {
                 const hid = id + ("acc" ~ toString(ai));
                 fCylinder(context, hid, { "bottomCenter" : vector(ax, yOut - 1 * mm, z), "topCenter" : vector(ax, yOut + wall + 1 * mm, z),
@@ -804,7 +803,6 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
                 cuts = append(cuts, qCreatedBy(hid, EntityType.BODY));
                 ai += 1;
             }
-            ax += FRAME.accessoryPitch;
         }
         opBoolean(context, id + "cuts", { "tools" : qUnion(cuts), "targets" : basket, "operationType" : BooleanOperationType.SUBTRACTION });
         setProperty(context, { "entities" : basket, "propertyType" : PropertyType.NAME, "value" : "Swervo basket" });
@@ -814,20 +812,224 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         for (var m = 0; m < size(mates); m += 1)
             addMate(context, id + ("mateBolt" ~ toString(m)), mates[m].at, vector(0, 0, 1), mates[m].z, basket,
                     m < 2 ? "Frame screw (A end; pairs with module A's insert)" : "Frame screw (B end; pairs with module B's insert)");
+    });
 
-        // ---- Placeholder contents ----
-        if (params.contents != BasketContents.NONE)
+// =====================================================================================
+// Swervo sleds: what goes in the baskets. A basket's long walls have small vertical
+// dovetail rails every SLED.railPitch; a sled is a light frame with matching slots in its
+// two side flanges, dropped in from the top at any rail and resting on the basket floor.
+// Built in a basket's coordinates (as Swervo basket builds it), so the two line up; prints
+// as built, upright, no supports. Part sizes from REV's STEP models.
+// =====================================================================================
+
+const SLED = {
+    "railNeck" : 4 * millimeter,        // Basket rails: dovetail width at the wall
+    "railFlare" : 6 * millimeter,       // ... at the tip
+    "railDepth" : 2.5 * millimeter,     // ... how far they stand out
+    "railPitch" : 20 * millimeter,      // ... and how far apart
+    "flange" : 5 * millimeter,          // Sled side flanges (the slots go in these)
+    "floor" : 3 * millimeter,           // Sled floor
+    "wallGap" : 0.3 * millimeter,       // Sled flange to basket wall
+    "endPad" : 5 * millimeter           // Sled runs this far past its end slots' centres
+};
+
+// REV parts, from their STEP models (mm).
+const BATTERY = { "length" : 113.5 * millimeter, "height" : 90.5 * millimeter, "thick" : 23 * millimeter };   // REV-31-1302, lead out of one end at a corner
+const HUB = { "length" : 143 * millimeter, "height" : 103 * millimeter, "thick" : 29.5 * millimeter,          // REV-31-1595 / -1153 case
+              "holeAlong" : 128 * millimeter, "holeAcross" : 88 * millimeter };                              // flange slots (3.4 wide)
+const SERVO_HUB = { "length" : 85.7 * millimeter, "height" : 47.6 * millimeter, "thick" : 14.5 * millimeter,  // REV-11-1855
+                    "holeAlong" : 76.2 * millimeter, "holeAcross" : 38.1 * millimeter };                     // 3 x 1.5 in (REV's docs: check)
+const SWITCH = { "plateAcross" : 45 * millimeter, "plateAlong" : 31.5 * millimeter, "plateThick" : 3 * millimeter,  // REV-31-1387
+                 "bodyAcross" : 32.4 * millimeter, "bodyAlong" : 13.6 * millimeter, "bodyDepth" : 28 * millimeter,
+                 "bodyOffset" : -5.4 * millimeter,   // body centre from the plate centre, along the plate's short side
+                 "holeOffset" : 8.35 * millimeter,   // its 3 mounting slots: this far the other way...
+                 "holeSpacing" : 16 * millimeter };  // ...16 mm apart
+
+/** Where a basket is, and its rails and accessory holes (shared by Swervo basket and Swervo sled). */
+function basketGeometry() returns map
+{
+    const mm = millimeter;
+    const oE = HOUSING_FIXED.outerEdge;
+    const iE = HOUSING_FIXED.innerEdge;
+    const top = HOUSING_FIXED.topPlateZ + HOUSING_FIXED.topPlateThickness;
+    const bottom = FRAME.basketBottom;
+    const wheelbase = FRAME.robotSize - 2 * oE;
+    const xA = iE + FRAME.blockJut;
+    const xB = wheelbase - iE - FRAME.blockJut;
+    const xMid = (xA + xB) / 2;
+    const endRoom = FRAME.tailDepth + 1 * mm + FRAME.slotBacking + 1 * mm;   // the end walls' thick parts, and a bit
+    const n = floor(((xB - xA) - 2 * endRoom - 2 * SLED.endPad) / SLED.railPitch) + 1;
+    var railXs = [];
+    for (var k = 0; k < n; k += 1)
+        railXs = append(railXs, xMid + (k - (n - 1) / 2) * SLED.railPitch);
+    var accessoryXs = [];
+    for (var k = 0; k < n - 1; k += 1)
+        accessoryXs = append(accessoryXs, railXs[k] + SLED.railPitch / 2);
+    return { "xA" : xA, "xB" : xB, "xMid" : xMid, "yOut" : -oE, "yIn" : -oE + FRAME.basketWidth, "wall" : FRAME.basketWall,
+             "top" : top, "bottom" : bottom, "floorTop" : bottom + FRAME.basketFloor, "railXs" : railXs,
+             "accessoryXs" : accessoryXs, "accessoryZs" : [top - 12 * mm, bottom + 12 * mm], "endRoom" : endRoom };
+}
+
+export enum SledType
+{
+    annotation { "Name" : "Battery and power switch" }
+    BATTERY_SWITCH,
+    annotation { "Name" : "Control or Expansion Hub" }
+    HUB,
+    annotation { "Name" : "Servo Hub" }
+    SERVO_HUB
+}
+
+annotation { "Feature Type Name" : "Swervo sled",
+             "Feature Type Description" : "A sled for a Swervo basket: battery and switch, a hub or the Servo Hub, dropped in on the basket's rails" }
+export const swervoSled = defineFeature(function(context is Context, id is Id, params is map)
+    precondition
+    {
+        annotation { "Name" : "Holds" }
+        params.sledType is SledType;
+        annotation { "Name" : "First rail (1 = the A end)" }
+        isInteger(params.firstRail, { (unitless) : [1, 1, 20] } as IntegerBoundSpec);
+        annotation { "Name" : "Dovetail clearance (each side)" }
+        isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
+        annotation { "Name" : "Show the part it holds (not printed)", "Default" : true }
+        params.showContents is boolean;
+    }
+    {
+        const mm = millimeter;
+        const g = basketGeometry();
+        const c = params.dovetailFit;
+        const nSlots = params.sledType == SledType.BATTERY_SWITCH ? size(g.railXs) : (params.sledType == SledType.HUB ? 8 : 5);
+        const f = params.firstRail - 1;
+        if (f + nSlots > size(g.railXs))
+            throw regenError("This sled needs " ~ toString(nSlots) ~ " rails: start it at rail " ~ toString(size(g.railXs) - nSlots + 1) ~ " or lower.", ["firstRail"]);
+        const x0 = g.railXs[f] - SLED.endPad;
+        const x1 = g.railXs[f + nSlots - 1] + SLED.endPad;
+        const xc = (x0 + x1) / 2;
+        const ya = g.yOut + g.wall + SLED.wallGap;           // the sled's outer face (against the basket's outer wall)
+        const yb = g.yIn - g.wall - SLED.wallGap;            // its inner face
+        const z0 = g.floorTop + 0.2 * mm;
+        const zTop = g.top;
+        const fl = SLED.flange;
+        const floorTop = z0 + SLED.floor;
+        // A hub on edge stands taller than the basket: the outer flange carries on up beside it to its top
+        // mounting holes.
+        const outTop = params.sledType == SledType.HUB ? max(zTop, floorTop + 3 * millimeter + HUB.height) : zTop;
+
+        // ---- Frame: floor and the two flanges, with slots over the basket's rails ----
+        fCuboid(context, id + "floor", { "corner1" : vector(x0, ya, z0), "corner2" : vector(x1, yb, floorTop) });
+        fCuboid(context, id + "flangeOut", { "corner1" : vector(x0, ya, z0), "corner2" : vector(x1, ya + fl, outTop) });
+        fCuboid(context, id + "flangeIn", { "corner1" : vector(x0, yb - fl, z0), "corner2" : vector(x1, yb, zTop) });
+        var parts = [qCreatedBy(id + "floor", EntityType.BODY), qCreatedBy(id + "flangeOut", EntityType.BODY), qCreatedBy(id + "flangeIn", EntityType.BODY)];
+        var cuts = [];
+        for (var k = f; k < f + nSlots; k += 1)
         {
-            const sz = params.contents == BasketContents.HUB ? HUB_SIZE : BATTERY_SIZE;
-            const yc = (yOut + yIn) / 2;
-            fCuboid(context, id + "contents", {
-                    "corner1" : vector(xMid - sz[0] / 2, yc - sz[1] / 2, bottom + FRAME.basketFloor),
-                    "corner2" : vector(xMid + sz[0] / 2, yc + sz[1] / 2, bottom + FRAME.basketFloor + sz[2]) });
-            setProperty(context, { "entities" : qCreatedBy(id + "contents", EntityType.BODY), "propertyType" : PropertyType.NAME,
-                    "value" : (params.contents == BasketContents.HUB ? "Hub" : "Battery") ~ " placeholder, on edge (not printed)" });
-            const room = (yIn - wall) - (yOut + wall);
-            if (room < sz[1] + 1 * mm)
-                reportFeatureWarning(context, id, "The placeholder is tighter than 0.5 mm a side across the basket.");
+            for (var side in [0, 1])
+            {
+                const base = side == 0 ? vector(g.railXs[k], g.yOut + g.wall, z0 - 1 * mm) : vector(g.railXs[k], g.yIn - g.wall, z0 - 1 * mm);
+                cuts = append(cuts, dovetailSolidSized(context, id + ("slot" ~ toString(side) ~ "_" ~ toString(k)), base,
+                        side == 0 ? vector(0, 1, 0) : vector(0, -1, 0), c, 2 * mm, zTop + 20 * mm, SLED.railNeck, SLED.railFlare, SLED.railDepth));
+            }
+        }
+        // The basket's accessory holes carry on through the outer flange (nylock inside the sled).
+        var ai = 0;
+        for (var ax in g.accessoryXs)
+        {
+            if (ax < x0 + 3 * mm || ax > x1 - 3 * mm)
+                continue;
+            for (var z in g.accessoryZs)
+            {
+                const hid = id + ("acc" ~ toString(ai));
+                fCylinder(context, hid, { "bottomCenter" : vector(ax, ya - 1 * mm, z), "topCenter" : vector(ax, ya + fl + 1 * mm, z),
+                        "radius" : HOUSING_FIXED.clearanceHole / 2 });
+                cuts = append(cuts, qCreatedBy(hid, EntityType.BODY));
+                ai += 1;
+            }
+        }
+
+        var name = "";
+        var contents = [];        // placeholder boxes: [corner1, corner2, name]
+        if (params.sledType == SledType.BATTERY_SWITCH)
+        {
+            // Battery standing on edge against the outer flange, its lead end toward the switch tower;
+            // a low wall on its inner side and at its far end keeps it in place.
+            const bx0 = x0 + 3 * mm;
+            const bx1 = bx0 + BATTERY.length + 1 * mm;
+            const by0 = ya + fl;
+            const by1 = by0 + BATTERY.thick + 1 * mm;
+            const keep = 45 * mm;            // retaining wall height
+            fCuboid(context, id + "keepIn", { "corner1" : vector(x0, by1, z0), "corner2" : vector(bx1, by1 + 3 * mm, floorTop + keep) });
+            fCuboid(context, id + "keepEnd", { "corner1" : vector(x0, ya, z0), "corner2" : vector(bx0, yb, floorTop + keep) });
+            parts = concatenateArrays([parts, [qCreatedBy(id + "keepIn", EntityType.BODY), qCreatedBy(id + "keepEnd", EntityType.BODY)]]);
+            // Switch tower at the other end: the switch's plate sits on top (flush with the basket's rim),
+            // rocker up; its body hangs in a pocket; a window lets its leads out toward the battery.
+            const tx0 = x1 - (SWITCH.plateAlong + 4 * mm);
+            if (tx0 < bx1 + 12 * mm)
+                throw regenError("No room between the battery and the switch for the battery's lead.", []);
+            const deck = zTop - SWITCH.plateThick;
+            fCuboid(context, id + "tower", { "corner1" : vector(tx0, ya, z0), "corner2" : vector(x1, yb, deck) });
+            parts = append(parts, qCreatedBy(id + "tower", EntityType.BODY));
+            const sx = (tx0 + x1) / 2;
+            const sy = (ya + yb) / 2;
+            fCuboid(context, id + "switchPocket", {
+                    "corner1" : vector(sx + SWITCH.bodyOffset - SWITCH.bodyAlong / 2 - 0.5 * mm, sy - SWITCH.bodyAcross / 2 - 0.5 * mm, deck - SWITCH.bodyDepth - 3 * mm),
+                    "corner2" : vector(sx + SWITCH.bodyOffset + SWITCH.bodyAlong / 2 + 0.5 * mm, sy + SWITCH.bodyAcross / 2 + 0.5 * mm, deck + 1 * mm) });
+            fCuboid(context, id + "leadWindow", {
+                    "corner1" : vector(tx0 - 1 * mm, sy - 8 * mm, deck - SWITCH.bodyDepth - 3 * mm),
+                    "corner2" : vector(sx + SWITCH.bodyOffset, sy + 8 * mm, deck - 8 * mm) });
+            cuts = concatenateArrays([cuts, [qCreatedBy(id + "switchPocket", EntityType.BODY), qCreatedBy(id + "leadWindow", EntityType.BODY)]]);
+            for (var h = -1; h <= 1; h += 1)
+            {
+                const iid = id + ("switchInsert" ~ toString(h + 1));
+                fCylinder(context, iid, { "bottomCenter" : vector(sx + SWITCH.holeOffset, sy + h * SWITCH.holeSpacing, deck - HOUSING_FIXED.insertDepth),
+                        "topCenter" : vector(sx + SWITCH.holeOffset, sy + h * SWITCH.holeSpacing, deck + 1 * mm), "radius" : HOUSING_FIXED.insertHole / 2 });
+                cuts = append(cuts, qCreatedBy(iid, EntityType.BODY));
+            }
+            contents = [[vector(bx0 + 0.5 * mm, by0 + 0.5 * mm, floorTop), vector(bx0 + 0.5 * mm + BATTERY.length, by0 + 0.5 * mm + BATTERY.thick, floorTop + BATTERY.height), "Battery (placeholder)"],
+                        [vector(sx - SWITCH.plateAlong / 2, sy - SWITCH.plateAcross / 2, deck), vector(sx + SWITCH.plateAlong / 2, sy + SWITCH.plateAcross / 2, zTop), "Switch plate (placeholder)"]];
+            name = "Swervo sled: battery and power switch";
+        }
+        else
+        {
+            // A hub standing on edge, its back against bosses on the outer flange, held by M3s through its
+            // own mounting holes into inserts in the bosses; its plugs face the inner flange.
+            const part = params.sledType == SledType.HUB ? HUB : SERVO_HUB;
+            const bossLen = 4 * mm;
+            const hy0 = ya + fl + bossLen;
+            const hz0 = floorTop + 3 * mm;
+            const hzc = hz0 + part.height / 2;
+            var b = 0;
+            for (var sa in [-1, 1])
+            {
+                for (var sc in [-1, 1])
+                {
+                    const px = xc + sa * part.holeAlong / 2;
+                    const pz = hzc + sc * part.holeAcross / 2;
+                    fCylinder(context, id + ("boss" ~ toString(b)), { "bottomCenter" : vector(px, ya + fl - 0.5 * mm, pz), "topCenter" : vector(px, hy0, pz), "radius" : 4.5 * mm });
+                    parts = append(parts, qCreatedBy(id + ("boss" ~ toString(b)), EntityType.BODY));
+                    fCylinder(context, id + ("insert" ~ toString(b)), { "bottomCenter" : vector(px, hy0 + 1 * mm, pz),
+                            "topCenter" : vector(px, hy0 - HOUSING_FIXED.insertDepth, pz), "radius" : HOUSING_FIXED.insertHole / 2 });
+                    cuts = append(cuts, qCreatedBy(id + ("insert" ~ toString(b)), EntityType.BODY));
+                    b += 1;
+                }
+            }
+            if (hy0 + part.thick + 20 * mm > yb - fl)
+                reportFeatureWarning(context, id, "Less than 20 mm for the plugs between the hub and the sled's inner flange.");
+            contents = [[vector(xc - part.length / 2, hy0, hz0), vector(xc + part.length / 2, hy0 + part.thick, hz0 + part.height),
+                    (params.sledType == SledType.HUB ? "Hub" : "Servo Hub") ~ " (placeholder)"]];
+            name = params.sledType == SledType.HUB ? "Swervo sled: Control or Expansion Hub" : "Swervo sled: Servo Hub";
+        }
+        const sled = qUnion(parts);
+        opBoolean(context, id + "join", { "tools" : sled, "operationType" : BooleanOperationType.UNION });
+        opBoolean(context, id + "cuts", { "tools" : qUnion(cuts), "targets" : sled, "operationType" : BooleanOperationType.SUBTRACTION });
+        setProperty(context, { "entities" : sled, "propertyType" : PropertyType.NAME, "value" : name });
+        if (params.showContents)
+        {
+            for (var i = 0; i < size(contents); i += 1)
+            {
+                fCuboid(context, id + ("contents" ~ toString(i)), { "corner1" : contents[i][0], "corner2" : contents[i][1] });
+                setProperty(context, { "entities" : qCreatedBy(id + ("contents" ~ toString(i)), EntityType.BODY), "propertyType" : PropertyType.NAME,
+                        "value" : contents[i][2] ~ " (not printed)" });
+            }
         }
     });
 
@@ -2528,11 +2730,18 @@ function slotTool(context is Context, id is Id, center is Vector, dir is Vector,
 function dovetailSolid(context is Context, id is Id, base is Vector, n is Vector, clearance is ValueWithUnits, back is ValueWithUnits,
     top is ValueWithUnits) returns Query
 {
+    return dovetailSolidSized(context, id, base, n, clearance, back, top, FRAME.tailNeck, FRAME.tailFlare, FRAME.tailDepth);
+}
+
+/** dovetailSolid at a given size (neck and flare widths, depth). */
+function dovetailSolidSized(context is Context, id is Id, base is Vector, n is Vector, clearance is ValueWithUnits, back is ValueWithUnits,
+    top is ValueWithUnits, neckW is ValueWithUnits, flareW is ValueWithUnits, depthD is ValueWithUnits) returns Query
+{
     const mm = millimeter;
     const zHat = vector(0, 0, 1);
-    const neck = FRAME.tailNeck / 2 + clearance;
-    const flare = FRAME.tailFlare / 2 + clearance;
-    const depth = FRAME.tailDepth + clearance;
+    const neck = neckW / 2 + clearance;
+    const flare = flareW / 2 + clearance;
+    const depth = depthD + clearance;
     const taper = (flare - neck) / depth;
     const sketchId = id + "sketch";
     const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : plane(base, zHat, n) });
