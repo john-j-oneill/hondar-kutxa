@@ -1096,7 +1096,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         const g = basketGeometry();
         const c = params.dovetailFit;
         // Rails each sled spans: a hub's bolts are then midway between the two rails of each end bracket.
-        const nSlots = params.sledType == SledType.BATTERY ? 5 : (params.sledType == SledType.HUB ? 7 : 2);
+        const nSlots = params.sledType == SledType.BATTERY ? 5 : (params.sledType == SledType.HUB ? 7 : (params.sledType == SledType.SERVO_HUB ? 3 : 2));
         const f = params.firstRail - 1;
         if (f + nSlots > size(g.railXs))
             throw regenError("This sled needs " ~ toString(nSlots) ~ " rails and the basket has " ~ toString(size(g.railXs)) ~
@@ -1228,9 +1228,9 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
             // them backing out); the screws go through the brackets, between the rail slots, and the hub's
             // own mounting holes to nylocks on the hub's flange. Its plugs are on the ledge round its raised
             // lid, so the lid is the furthest it reaches across.
-            // The Servo Hub stands on end (its long side up) on one 2-rail plate, held by one column of its
-            // holes (2 bolts) midway between the plate's two slots; its other half hangs free beside the next
-            // rail (the plate holds it off the wall). Its other column of holes would land on a slot.
+            // The Servo Hub stands on end (its long side up) on a 3-rail plate that backs all of it, held by one
+            // column of its holes (2 bolts) midway between the first two slots; its other column of holes
+            // would land on the third slot, so it isn't used.
             const isHub = params.sledType == SledType.HUB;
             const part = isHub ? HUB : SERVO_HUB;
             const lenX = isHub ? HUB.length : SERVO_HUB.height;          // along the basket
