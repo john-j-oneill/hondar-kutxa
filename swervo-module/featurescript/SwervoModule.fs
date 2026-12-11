@@ -1485,9 +1485,131 @@ export enum SledType
 }
 
 // =====================================================================================
+// Swervo hub hat: sits on the Control Hub (standing in the rear basket on its sled, lid in) and takes
+// the motor, encoder and servo 0-2 plugs all at once. A printed L-shaped carrier holds the plugs (JST-VH
+// motor, JST-PH encoder, servo 0-2) over the hub's ports; above it, beside the lid, the hat's PCB (see
+// INTERFACE_BOARD.md) with the five RJ45 jacks along its top edge, under the basket's rim. The hub's
+// corner bolt nearest the motor ports gets a 7 mm M3 standoff instead of its nylock, and an M3 x 16
+// through the carrier's tab holds the hat down on it. Positions are from REV's STEP model of the Control
+// Hub (REV-31-1595).
+// =====================================================================================
+
+// The Control Hub's ports, in its own coordinates (x across its 103 mm width, + toward the servo edge;
+// y up from its back, lid top at 29.6; z along its 143 mm length, + toward the motor/encoder end).
+const CH_PORTS = {
+    "ledgeY" : 13.7 * millimeter,       // the case's ledge round the lid
+    "lidY" : 29.6 * millimeter,
+    "lidEdgeZ" : 50.5 * millimeter,     // the lid's chamfered edge, toward the motor end...
+    "lidEdgeX" : 37 * millimeter,       // ...and toward the servo edge
+    "servoRimY" : 16.2 * millimeter,    // the raised rim round the servo strip
+    "motorXs" : [-15.98 * millimeter, -1.98 * millimeter, 12.02 * millimeter, 26.02 * millimeter],   // JST-VH, motor 0-3
+    "motorZ" : 63.95 * millimeter, "motorW" : 7.9 * millimeter, "motorL" : 8.5 * millimeter,
+    "encXs" : [-9.45 * millimeter, 4.55 * millimeter, 18.55 * millimeter, 32.55 * millimeter],       // JST-PH 4, encoder 0-3
+    "encZ" : 58 * millimeter, "encW" : 4.5 * millimeter, "encL" : 9.9 * millimeter,
+    "servoX" : 43 * millimeter,         // the servo strip (0.1"): servo k's three pins (GND, 5 V, signal) centre on...
+    "servoZs" : [39.46 * millimeter, 29.3 * millimeter, 19.14 * millimeter],                          // ...these, for servos 0-2
+    "xt30" : [-34.1 * millimeter, -23.9 * millimeter, 54 * millimeter],  // battery XT30s: keep clear (x from, x to, z from)
+    "cornerBolt" : [44 * millimeter, 64 * millimeter],               // the flange hole nearest the motor ports
+    "flangeY" : 9.7 * millimeter
+};
+
+const HUB_HAT = {
+    "fit" : 0.6 * millimeter,           // carrier pockets: this much bigger all round than the hub's headers (the plugs are set in place on the hub)
+    "carrierY0" : 16.8 * millimeter,    // carrier underside, clear of the servo strip's rim
+    "pcbY" : 30 * millimeter,           // PCB underside, just over the lid
+    "pcbZ0" : -32 * millimeter,         // PCB outline (hub coordinates)
+    "pcbZ1" : 53 * millimeter,         // short of the battery XT30s and the motor plugs, so the PCB is a plain rectangle
+    "pcbX0" : -48 * millimeter,
+    "pcbX1" : 48 * millimeter,
+    "jackZs" : [-24 * millimeter, -8 * millimeter, 8 * millimeter, 24 * millimeter, 40 * millimeter]   // RJ45s J1-J4 (modules), J5 (face)
+};
+
+annotation { "Feature Type Name" : "Swervo hub hat",
+             "Feature Type Description" : "Plug carrier and PCB outline that sit on the Control Hub in the rear basket and take its motor, encoder and servo 0-2 plugs at once" }
+export const swervoHubHat = defineFeature(function(context is Context, id is Id, params is map)
+    precondition
+    {
+        annotation { "Name" : "On the back basket (unticked: at the origin)", "Default" : true }
+        params.placed is boolean;
+        annotation { "Name" : "Show the PCB, its jacks and the standoff (not printed)", "Default" : true }
+        params.showContents is boolean;
+    }
+    {
+        const mm = millimeter;
+        const g = basketGeometry();
+        const P = CH_PORTS;
+        const H = HUB_HAT;
+        // The hub on its sled (Swervo sled, Control or Expansion Hub, outer wall, from rail 1): its back
+        // on the brackets, USB edge up, lid in. Hub (x, y, z) -> basket (xc + z, wall face + gap + bracket + y, zc - x).
+        const xc = (g.railXs[0] + g.railXs[size(g.railXs) - 1]) / 2;
+        const zc = g.floorTop + 0.2 * mm + 3 * mm + HUB.height / 2;
+        const y0 = g.yOut + g.wall + SLED.wallGap + SLED.bracket;
+        const hubBox = function(id2, x0, x1, hy0, hy1, z0, z1)
+        {
+            fCuboid(context, id2, { "corner1" : vector(xc + z0, y0 + hy0, zc - x1), "corner2" : vector(xc + z1, y0 + hy1, zc - x0) });
+            return qCreatedBy(id2, EntityType.BODY);
+        };
+        // ---- carrier: an L beside the lid, over the motor/encoder end and down the servo strip to servo 2 ----
+        const cy0 = H.carrierY0;
+        const cy1 = P.lidY;
+        const zIn = P.lidEdgeZ + 1 * mm;                     // clear of the lid
+        const xIn = P.lidEdgeX + 0.5 * mm;
+        const zOut = 71 * mm;
+        const xOut = 48 * mm;
+        const xMot0 = P.motorXs[0] - P.motorW / 2 - H.fit - 2.4 * mm;
+        if (xMot0 < P.xt30[1] + 0.5 * mm)
+            throw regenError("The hub hat's carrier runs into the battery XT30s.", []);
+        const zServo0 = P.servoZs[2] - 3 * 2.54 * mm / 2 - H.fit - 3 * mm;
+        const cornerZ = P.cornerBolt[1] - 6 * mm;            // the corner bolt's nylock / standoff stays clear
+        const so = P.cornerBolt;
+        var parts = [hubBox(id + "armMotors", xMot0, xIn, cy0, cy1, zIn, zOut),
+                     hubBox(id + "armServos", xIn - 0.01 * mm, xOut, cy0, cy1, zServo0, cornerZ),
+                     hubBox(id + "tab", xIn - 0.01 * mm, so[0] + 5 * mm, cy0, cy1, cornerZ - 0.01 * mm, so[1] + 5 * mm)];
+        opBoolean(context, id + "join", { "tools" : qUnion(parts), "operationType" : BooleanOperationType.UNION });
+        const carrier = parts[0];
+        var cuts = [];
+        for (var i = 0; i < 4; i += 1)
+        {
+            cuts = append(cuts, hubBox(id + ("motor" ~ toString(i)), P.motorXs[i] - P.motorW / 2 - H.fit, P.motorXs[i] + P.motorW / 2 + H.fit, cy0 - 1 * mm, cy1 + 1 * mm,
+                    P.motorZ - P.motorL / 2 - H.fit, P.motorZ + P.motorL / 2 + H.fit));
+            cuts = append(cuts, hubBox(id + ("enc" ~ toString(i)), P.encXs[i] - P.encW / 2 - H.fit, P.encXs[i] + P.encW / 2 + H.fit, cy0 - 1 * mm, cy1 + 1 * mm,
+                    P.encZ - P.encL / 2 - H.fit, P.encZ + P.encL / 2 + H.fit));
+        }
+        for (var k = 0; k < 3; k += 1)
+            cuts = append(cuts, hubBox(id + ("servo" ~ toString(k)), P.servoX - 2.54 * mm / 2 - H.fit, P.servoX + 2.54 * mm / 2 + H.fit, cy0 - 1 * mm, cy1 + 1 * mm,
+                    P.servoZs[k] - 3 * 2.54 * mm / 2 - H.fit, P.servoZs[k] + 3 * 2.54 * mm / 2 + H.fit));
+        // the tab's hole, over the corner bolt's standoff
+        fCylinder(context, id + "tabHole", { "bottomCenter" : vector(xc + so[1], y0 + cy0 - 1 * mm, zc - so[0]), "topCenter" : vector(xc + so[1], y0 + cy1 + 1 * mm, zc - so[0]),
+                "radius" : HOUSING_FIXED.clearanceHole / 2 });
+        cuts = append(cuts, qCreatedBy(id + "tabHole", EntityType.BODY));
+        // (the carrier is glued to the PCB's underside, which also holds the encoder and servo plugs' short leads)
+        opBoolean(context, id + "cuts", { "tools" : qUnion(cuts), "targets" : carrier, "operationType" : BooleanOperationType.SUBTRACTION });
+        setProperty(context, { "entities" : carrier, "propertyType" : PropertyType.NAME, "value" : "Hub hat carrier (print top down)" });
+        if (params.showContents)
+        {
+            // PCB outline: a plain rectangle (the carrier is the L-shaped part, printed)
+            const pcb = hubBox(id + "pcb", H.pcbX0, H.pcbX1, H.pcbY, H.pcbY + 1.6 * mm, H.pcbZ0, H.pcbZ1);
+            if (H.pcbZ1 > P.xt30[2] - 1 * mm)
+                throw regenError("The hub hat's PCB reaches over the battery XT30s.", []);
+            setProperty(context, { "entities" : pcb, "propertyType" : PropertyType.NAME, "value" : "Hub hat PCB (outline, not printed)" });
+            setProperty(context, { "entities" : pcb, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.1, 0.5, 0.2) });
+            for (var j = 0; j < size(H.jackZs); j += 1)
+            {
+                const jack = hubBox(id + ("jack" ~ toString(j)), H.pcbX0, H.pcbX0 + 21 * mm, H.pcbY + 1.6 * mm, H.pcbY + 1.6 * mm + 13.5 * mm,
+                        H.jackZs[j] - 8 * mm, H.jackZs[j] + 8 * mm);
+                setProperty(context, { "entities" : jack, "propertyType" : PropertyType.NAME, "value" : "RJ45 J" ~ toString(j + 1) ~ " (placeholder)" });
+            }
+            fCylinder(context, id + "standoff", { "bottomCenter" : vector(xc + so[1], y0 + P.flangeY, zc - so[0]), "topCenter" : vector(xc + so[1], y0 + cy0, zc - so[0]),
+                    "radius" : 2.75 * mm });
+            setProperty(context, { "entities" : qCreatedBy(id + "standoff", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : "M3 standoff, 7 mm, on the hub's corner bolt (placeholder)" });
+        }
+        placeCopies(context, id, params.placed ? [basketPlacement(BasketPosition.BACK)] : []);
+    });
+
+// =====================================================================================
 // Swervo e-deck: a shelf on the robot's middle side of the rear basket's inner wall, beside the
-// Control Hub (which stands in the basket behind the wall). It carries the Servo Hub, the
-// interface board (see INTERFACE_BOARD.md), the power switch and the charge / shore power port;
+// Control Hub (which stands in the basket behind the wall). It carries the Servo Hub, the power
+// switch and the charge / shore power port;
 // the battery bus and fuses hang under it. Bolted through the wall's M3 holes (nylocks inside the
 // basket). Prints shelf down (its underside on the bed).
 // =====================================================================================
@@ -1506,13 +1628,13 @@ const INTERFACE_BOARD = { "w" : 100 * millimeter, "d" : 70 * millimeter, "holeIn
                           "standoff" : 6 * millimeter };                                                 // M3 spacers under it
 
 annotation { "Feature Type Name" : "Swervo e-deck",
-             "Feature Type Description" : "Electronics shelf on the middle side of the rear basket's inner wall: Servo Hub, interface board, power switch and charge port" }
+             "Feature Type Description" : "Electronics shelf on the middle side of the rear basket's inner wall: Servo Hub, power switch and charge port" }
 export const swervoDeck = defineFeature(function(context is Context, id is Id, params is map)
     precondition
     {
         annotation { "Name" : "On the back basket (unticked: at the origin)", "Default" : true }
         params.placed is boolean;
-        annotation { "Name" : "Show the Servo Hub, the interface board and the switch (not printed)", "Default" : false }
+        annotation { "Name" : "Show the Servo Hub and the switch (not printed)", "Default" : false }
         params.showContents is boolean;
         annotation { "Name" : "Include COTS parts (screws and nuts)", "Default" : true }
         params.includeCots is boolean;
@@ -1530,7 +1652,8 @@ export const swervoDeck = defineFeature(function(context is Context, id is Id, p
         parts = append(parts, faceBoxXY(context, id + "shelf", D.x0, D.x1, yW, yW + D.depth, D.shelfZ, sTop));
         parts = append(parts, faceBoxXY(context, id + "plate", D.x0, D.x1, yW, yW + D.plateT, D.shelfZ, D.plateTop));
         // Where things sit (basket coordinates): the Servo Hub turned with its long side out from the wall,
-        // at the A end; the interface board at the B end; switch and charge port in front of the board.
+        // at the A end; switch and charge port near the front at the B end. The rest of the B end is free
+        // (Teensy mode's motor drivers, say). The interface board is now the hub hat, on the Control Hub.
         const shX = D.x0 + 4 * mm + SERVO_HUB.height / 2;
         const shY = yW + D.plateT + 3.7 * mm + SERVO_HUB.length / 2;
         const bx0 = D.x1 - 5 * mm - B.w;
@@ -1563,13 +1686,12 @@ export const swervoDeck = defineFeature(function(context is Context, id is Id, p
                 D.shelfZ - 1 * mm, sTop + 1 * mm));
         cuts = append(cuts, faceBoxXY(context, id + "switchThin", swX - SWITCH.tabSpan / 2 - 1 * mm, swX + SWITCH.tabSpan / 2 + 1 * mm, swY - 7.5 * mm, swY + 7.5 * mm,
                 D.shelfZ - 1 * mm, sTop - SWITCH.panel));
-        // heat-set inserts: the Servo Hub's four holes (76.2 x 38.1) and the board's four corners
+        // heat-set inserts: the Servo Hub's four holes (76.2 x 38.1)
         var ins = [];
         for (var sx in [-1, 1])
             for (var sy in [-1, 1])
             {
                 ins = append(ins, vector(shX + sx * SERVO_HUB.holeAcross / 2, shY + sy * SERVO_HUB.holeAlong / 2));
-                ins = append(ins, vector(bx0 + B.w / 2 + sx * (B.w / 2 - B.holeIn), by0 + B.d / 2 + sy * (B.d / 2 - B.holeIn)));
             }
         for (var ii = 0; ii < size(ins); ii += 1)
         {
@@ -1598,7 +1720,6 @@ export const swervoDeck = defineFeature(function(context is Context, id is Id, p
         if (params.showContents)
         {
             const shown = [[vector(shX - SERVO_HUB.height / 2, shY - SERVO_HUB.length / 2, sTop), vector(shX + SERVO_HUB.height / 2, shY + SERVO_HUB.length / 2, sTop + SERVO_HUB.thick), "Servo Hub"],
-                           [vector(bx0, by0, sTop + B.standoff), vector(bx0 + B.w, by0 + B.d, sTop + B.standoff + 1.6 * mm), "Interface board"],
                            [vector(swX - SWITCH.bezelLong / 2, swY - SWITCH.bezelShort / 2, sTop), vector(swX + SWITCH.bezelLong / 2, swY + SWITCH.bezelShort / 2, sTop + SWITCH.bezelHeight), "Power switch"]];
             for (var i = 0; i < size(shown); i += 1)
             {

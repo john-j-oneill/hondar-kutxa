@@ -1,35 +1,62 @@
-# Swervo interface board
+# Swervo hub hat (interface board)
 
-A small board on the e-deck, behind the rear basket's inner wall. It takes the robot's five patch
-cables (one from each module, one from the face) and breaks them out. It can be built two ways:
+A board that sits on the Control Hub and takes its plugs. The hub stands on its sled in the rear
+basket, lid facing in, and the hat pushes onto it as one piece. It gathers the robot's five patch
+cables (one from each module, one from the face) and turns them into the hub's motor, encoder,
+analog and servo connections. It also takes the four steering servos' power and PWM over to the
+Servo Hub on the e-deck.
 
-- **Hub mode:** the REV Control Hub (encoders, AS5600s) and the REV Servo Hub (all servos) plug
-  into it with short cables. This is how the robot is wired in [WIRING.md](WIRING.md).
-- **Teensy mode:** a Teensy 3.2 sits in a socket on the board and reads the same sensors. A
-  PCA9685 servo board and four motor drivers take the place of the hubs. This is a cheaper, open
-  option, for when hubs aren't to hand or for teaching with.
+The hat has two parts:
 
-The modules and the face don't know which mode the board is in: their cables and pinouts are the
-same either way.
+- **Carrier:** a printed L, the "Swervo hub hat" feature. It holds ordinary crimped plugs exactly
+  over the hub's ports:
+  - motor 0–3 (JST-VH), using REV's JST-VH-to-Powerpole cables as they come;
+  - encoder 0–3 (JST-PH 4);
+  - servo 0–2 (0.1" 3-pin).
+- **PCB:** a plain rectangle, 96 × 85 mm, two layers, glued to the carrier's top, just over the
+  hub's lid. Only the carrier is L-shaped, so the PCB qualifies for the usual cheap 2-layer deals.
+  Its five RJ45 jacks are along its top edge, just under the basket's rim, so the patch cables drop
+  straight in over the inner wall.
 
-It's a two-layer board, 100 × 70 mm, with M3 holes 3.5 mm in from each corner. It stands on 6 mm
-M3 spacers on the deck, screwed into heat-set inserts (the deck has them). The layout is meant
-for KiCad, which is free and opens EAGLE files; the whole design is the tables below. Build a
-first one on proto board with RJ45 breakout modules if you like, since the pinouts don't change.
+Positions come from REV's STEP model of the Control Hub (REV-31-1595) and REV's pinout. In the
+hub's own coordinates:
+- the motor and encoder ports run along the end at z ≈ 58–68 mm, 14 mm apart;
+- the servo strip runs along the edge at x ≈ 43 mm;
+- the ledge round the lid is 13.7 mm up, and the lid is 29.6 mm.
 
-## Edges
+The carrier sits over the ledge beside the lid. A tab on it reaches the hub's corner bolt nearest
+the motor ports: that bolt gets a 7 mm M3 standoff instead of its nylock, and an M3 × 16 through
+the tab holds the hat down.
 
-| Edge | Faces | Connectors |
-|---|---|---|
-| Front (toward the robot's middle) | where the patch cables come in | J1–J4 (modules FL, FR, BL, BR), J5 (face): RJ45, through-hole, latch up |
-| Back (toward the wall) | over the wall to the Control Hub | E1–E4 (encoders), A1–A2 (AS5600s, two to a port): JST-PH 4, through-hole, vertical |
-| Left (toward the Servo Hub) | the Servo Hub's six channels | S1–S6: 3-pin 0.1" servo headers |
-| Right | the modules' servo power | P1–P4: two pads each for a Powerpole pigtail (or a 5.08 mm 2-way screw terminal) |
-| Middle | Teensy mode only | U1 Teensy 3.2 socket (2 × 14, 0.1"), I2C header to the PCA9685, motor-driver header, 5 V buck module, 6 V servo-power input |
+**Is it FTC-legal?** The hat only passes signals and power through; it regulates nothing. So it
+isn't a custom circuit that breaks R607. To keep it that way, every sensor takes its power from
+the port it's plugged into (R613 B): the AS5600s are powered from the analog ports (two to a
+port), not from the encoder ports. What's still not legal on this robot:
+- the Bioenno batteries;
+- the servo wires in the patch cables. R609 wants servo wiring (PWM included) at 22 AWG or
+  thicker, and patch cable is 24–26 AWG.
+
+## Making it fit (the plugs are set on the hub)
+
+The carrier's pockets are 0.6 mm bigger all round than the hub's headers. The plugs line
+themselves up on the hub, not on the print:
+
+1. Plug every plug onto the hub by itself: the four REV motor cables, the four encoder plugs and
+   the three servo plugs, each on its short lead.
+2. Lower the carrier over them, the leads coming up through the pockets, and screw its tab to the
+   standoff.
+3. Fill each pocket round its plug with hot glue or epoxy. Once it's set, the carrier and all its
+   plugs come off and go on together.
+4. Glue the PCB to the carrier and solder the encoder and servo leads to their pads. The motor
+   cables don't touch the PCB: their Powerpole ends mate with the modules' motor pairs directly,
+   so no motor current crosses the board.
+
+REV's motor plugs latch. Trim the latch tabs off the four in the carrier, so the hat pulls straight
+off; the screw holds it on instead.
 
 ## The patch cables (T568B, straight through)
 
-Modules, J1–J4 (as wired at the module's keystone; see WIRING.md):
+Modules, J1–J4 (as wired at each module's keystone; see WIRING.md):
 
 | RJ45 pin | Wire | Signal |
 |---|---|---|
@@ -40,74 +67,78 @@ Modules, J1–J4 (as wired at the module's keystone; see WIRING.md):
 | 5 | white-blue | AS5600 OUT |
 | 4 | blue | AS5600 GND |
 | 7 | white-brown | AS5600 3.3 V |
-| 8 | brown | servo PWM |
+| 8 | brown | steering servo PWM |
 
 Face, J5:
 
 | RJ45 pin | Wire | Signal |
 |---|---|---|
-| 1 | white-orange | left eye 6 V |
+| 1 | white-orange | left eye 5 V |
 | 2 | orange | left eye GND |
-| 3 | white-green | right eye 6 V |
+| 3 | white-green | right eye 5 V |
 | 6 | green | right eye GND |
-| 5 | white-blue | eyebrows 6 V |
+| 5 | white-blue | eyebrows 5 V |
 | 4 | blue | eyebrows GND |
 | 7 | white-brown | eye PWM (both eyes) |
 | 8 | brown | eyebrow PWM |
 
 ## Nets
 
-For module *n* (1–4: FL, FR, BL, BR), with *k* = *n* − 1 as the Control Hub's port and the Servo Hub's channel:
+Module *n* (1–4: FL, FR, BL, BR); its Control Hub motor and encoder port and Servo Hub channel are
+*n* − 1.
 
 | Net | Joins | Notes |
 |---|---|---|
-| `ENC_3V3_n` | Jn.1, En 3.3 V pin, JP*n*E (to `+3V3_T`) | from the hub's encoder port k in hub mode; from the Teensy (jumper closed) in Teensy mode |
-| `ENC_A_n` | Jn.3, En A pin, U1 pin (Teensy map) | |
-| `ENC_B_n` | Jn.6, En B pin, U1 pin | |
-| `AS_3V3_A1`, `AS_3V3_A2` | A1 3.3 V pin, J1.7, J2.7, JP1A (to `+3V3_T`); A2 3.3 V pin, J3.7, J4.7, JP2A | the analog port's own 3.3 V, shared by the two AS5600s plugged into that port (allowed, R613 B); never joined to an encoder's |
-| `AS_OUT_n` | Jn.5, the signal pin for channel *k* on A1 (FL, FR: channels 0, 1) or A2 (BL, BR: 2, 3), U1 analog pin | |
-| `GND` | Jn.2, Jn.4, En GND, An GND, U1 GND | logic ground: a pour |
-| `SRV_PWM_n` | Jn.8, Sn signal pin | |
-| `SRV_6V_n` | Sn 6 V pin, Pn +, JP*n*V (to `VSERVO`) | from Servo Hub channel k in hub mode; from the servo supply in Teensy mode |
-| `SGND` | every Sn GND pin, every Pn −, J5.2, J5.6, J5.4, `VSERVO` return, JPG (to `GND`) | servo ground: its own pour, joined to `GND` only through JPG |
+| `ENC_3V3_n` | Jn.1, encoder plug *n* 3.3 V lead, JP*n*E (to `+3V3_T`) | the encoder port's own 3.3 V |
+| `ENC_A_n`, `ENC_B_n` | Jn.3, Jn.6 → encoder plug *n* Ch A, Ch B | REV's order on the plug: Ch B, Ch A, 3.3 V, GND |
+| `AS_3V3_01` | J1.7, J2.7, analog pigtail 0–1's 3.3 V, JP1A (to `+3V3_T`) | the analog port's own 3.3 V, for the two AS5600s on it |
+| `AS_3V3_23` | J3.7, J4.7, analog pigtail 2–3's 3.3 V, JP2A | |
+| `AS_OUT` | J1.5 → pigtail 0–1, channel 0; J2.5 → channel 1; J3.5 → pigtail 2–3, channel 2; J4.5 → channel 3 | REV's order on the plug: GND, 3.3 V, odd channel, even channel |
+| `GND` | Jn.2, Jn.4, the encoder plugs' and pigtails' GND leads, servo plugs 0–2's GND leads, J5.2, J5.4, J5.6, U1 GND | logic ground (the hub's): a pour |
+| `SRV_PWM_n` | Jn.8 → Sn signal pin | to Servo Hub channel *n* − 1 |
+| `SRV_6V_n` | Sn 6 V pin ↔ Pn +, JP*n*V (to `VSERVO`) | from the Servo Hub, through the board, to module *n*'s servo pair |
+| `SGND` | every Sn GND pin, every Pn −, `VSERVO` −, JPG (to `GND`) | servo ground: its own copper |
 
-The face, on Servo Hub channels 4 and 5:
+The face, on the Control Hub's own servo ports 0–2 (5 V; each SG90 has its own port's power):
 
 | Net | Joins |
 |---|---|
-| `SRV_6V_5` | S5 6 V pin, J5.1, J5.3, JP5V | both eyes' power, from one channel |
-| `SRV_PWM_5` | S5 signal pin, J5.7 | both eyes' PWM |
-| `SRV_6V_6` | S6 6 V pin, J5.5, JP6V | eyebrows' power |
-| `SRV_PWM_6` | S6 signal pin, J5.8 | eyebrows' PWM |
+| `FACE_5V_L` | servo plug 0's 5 V lead, J5.1, JP5L (to `VSERVO`) |
+| `FACE_5V_R` | servo plug 1's 5 V lead, J5.3, JP5R |
+| `FACE_5V_B` | servo plug 2's 5 V lead, J5.5, JP5B |
+| `EYE_PWM` | servo plug 0's signal lead, J5.7, S5 signal pin |
+| `BROW_PWM` | servo plug 2's signal lead, J5.8, S6 signal pin |
 
-### Solder jumpers (open for hub mode, closed for Teensy mode)
+Servo plug 1's signal lead isn't connected: both eyes follow servo 0. Drive port 1 the same in
+code anyway, or leave it unconfigured.
+
+### Solder jumpers (open on the hub, closed in Teensy mode)
 
 | Jumper | Joins | Why |
 |---|---|---|
 | JP1E–JP4E | `ENC_3V3_n` to `+3V3_T` | the Teensy powers the encoders |
-| JP1A–JP2A | `AS_3V3_A1`, `AS_3V3_A2` to `+3V3_T` | the Teensy powers the AS5600s |
-| JP1V–JP6V | `SRV_6V_n` to `VSERVO` | the servo supply powers all six channels |
+| JP1A, JP2A | `AS_3V3_01`, `AS_3V3_23` to `+3V3_T` | ... and the AS5600s |
+| JP1V–JP4V, JP5L, JP5R, JP5B | the servo supplies to `VSERVO` | one 6 V supply powers every servo |
 | JPG | `SGND` to `GND` | the servo signals need a common ground with the Teensy |
 
-In hub mode the hubs supply each port's own 3.3 V and each channel's own 6 V, and nothing on the
-board joins them. The hubs' grounds already meet at the battery, so JPG stays open.
+## Connectors on the PCB
 
-## Hub-side connectors
+| Where | What |
+|---|---|
+| Top edge (under the rim, facing up) | J1–J4 (FL, FR, BL, BR), J5 (face): RJ45, through-hole, 16 mm apart |
+| Over the carrier | pads for the four encoder plugs' leads (4 each) and servo plugs 0–2's leads (3 each) |
+| Toward the hub's far end | pads for the two analog pigtails (4 leads each, about 60 mm, JST-PH 4 into analog ports 0–1 and 2–3) |
+| Bottom edge (toward the inner wall) | S1–S4: 3-pin 0.1" headers, servo cables over the wall to Servo Hub channels 0–3; P1–P4: pads for the modules' servo-power Powerpole pigtails (20 AWG) |
+| Middle (Teensy mode) | U1 Teensy 3.2 socket, S5–S6 (face PWM from the PCA9685), I2C header, motor-driver header, `VSERVO` and battery terminals, 5 V buck footprint |
 
-- **E1–E4 → Control Hub encoder ports 0–3:** JST-PH 4. REV's pin order is Ch B, Ch A, 3.3 V,
-  GND. Wire them so a straight JST-PH cable lands them that way.
-- **A1–A2 → Control Hub analog ports 0–1 and 2–3:** the Control Hub has only two analog ports, two
-  channels each. REV's pin order is GND, 3.3 V, the odd channel, the even channel. A1 carries FL on
-  channel 0 and FR on channel 1; A2 carries BL on 2 and BR on 3.
-- **S1–S6 → Servo Hub channels 0–5:** 3-pin servo headers (GND, 6 V, signal), with servo-to-servo
-  cables. Channels 0–3 are the steering servos, 4 the eyes and 5 the eyebrows.
-- **P1–P4 → each module's servo pair:** 6 V and GND, about 2.5 A at a stall. Use traces 2 mm wide
-  or more (1 oz copper) for `SRV_6V_n` and `SGND` between Sn and Pn.
+`SRV_6V_n` and `SGND` carry up to about 2.5 A per steering servo at a stall: use traces 2 mm wide
+or more (1 oz) from Sn to Pn. Everything else is signal.
 
 ## Teensy mode
 
-Fit U1 (Teensy 3.2, in a socket) and close the jumpers. The Teensy is 3.3 V, matching the sensors,
-and its ADC reads the AS5600s' 0–3.3 V directly. Its pins are 5 V tolerant.
+The same PCB without the hub: leave the carrier off, fit U1 (Teensy 3.2, socketed) and close the
+jumpers. It's a cheap, open option for teaching, or for when hubs aren't to hand. The modules and
+the face don't change.
 
 | Teensy pin | Job |
 |---|---|
@@ -123,42 +154,43 @@ and its ADC reads the AS5600s' 0–3.3 V directly. Its pins are 5 V tolerant.
 | VIN | 5 V from the buck module (cut the Teensy's VIN–VUSB pads if it's also on USB to a Pi) |
 | 3.3 V | `+3V3_T`: four encoders and four AS5600s, well inside what the Teensy's regulator gives |
 
-- **Servos:** a PCA9685 16-channel board on the I2C header. Its channels 0–5 plug into S1–S6 with
-  servo cables, exactly where the Servo Hub's would. Don't power the servos through the PCA9685.
-  Instead, feed a 6 V supply (a UBEC, 10 A or more for four MG995s) into the board's `VSERVO`
-  terminal, and close JP1V–JP6V and JPG.
+- **Servos:** a PCA9685 board on the I2C header.
+  - Its channels 0–3 plug into S1–S4 (steering), and 4 and 5 into S5 and S6 (eyes, eyebrows).
+  - Feed a 6 V UBEC (10 A or more for four MG995s) into `VSERVO`, not through the PCA9685.
 - **Motors:** four PWM-and-direction drivers rated for the HD Hex's stall (about 8.5 A), with
-  3.3 V logic inputs. Something like a Cytron MD13S; check its logic level before buying. A 2 × 5
-  header carries PWM and DIR for each, plus GND. The motor pairs from the modules go to the
-  drivers instead of the Control Hub, and the drivers take battery power from B2's spare legs.
-- **5 V:** a small buck module (battery in, 5 V out, 1 A) on footprint pads, fed from a 2-way
-  terminal off B2.
-- **Code:** the Teensy Encoder library (every pin on a 3.2 can interrupt), `analogRead` for the
-  AS5600s, the Adafruit PWM Servo Driver library for the PCA9685, and `analogWrite` with
-  `analogWriteFrequency` for the motors. Talk to a Pi (vision) over USB serial.
+  3.3 V logic inputs, such as a Cytron MD13S (check its logic level). The modules' motor pairs go to
+  the drivers instead of the hub.
+- **5 V:** a small buck module (battery in, 5 V out, 1 A) on footprint pads, fed from B2.
+- **Code:**
+  - the Teensy Encoder library (every pin on a 3.2 can interrupt);
+  - `analogRead` for the AS5600s;
+  - the Adafruit PWM Servo Driver library for the PCA9685;
+  - `analogWrite` with `analogWriteFrequency` for the motors;
+  - USB serial to a Pi for vision.
 
 ## Parts
 
 | Ref | Part | Mode |
 |---|---|---|
-| J1–J5 | RJ45 jack, through-hole, unshielded, latch up | both |
-| E1–E4, A1–A2 | JST-PH 4-pin vertical header (B4B-PH-K-S) | hub |
-| S1–S6 | 1 × 3 0.1" header | both |
-| P1–P4 | pads for Powerpole pigtails (20 AWG), or 5.08 mm 2-way terminals | both |
+| J1–J5 | RJ45 jack, through-hole, unshielded | both |
+| – | 4 × REV JST-VH-to-Powerpole cables (motor), latches trimmed | hub |
+| – | 4 × JST-PH 4 plugs (PHR-4) and 2 more for the analog pigtails, with 26 AWG leads | hub |
+| – | 3 × 0.1" 3-pin servo plugs, with 22 AWG leads | hub |
+| – | M3 standoff, 7 mm, female-female; M3 × 16 | hub |
+| S1–S6 | 1 × 3 0.1" headers (S5, S6 for Teensy mode) | both |
+| P1–P4 | pads for 20 AWG Powerpole pigtails | both |
 | U1 | Teensy 3.2 on 2 × 14 0.1" sockets | Teensy |
-| – | 2 × 5 0.1" header (motor drivers), 1 × 4 0.1" header (I2C), 2-way 5.08 terminals (battery in, `VSERVO` in) | Teensy |
-| – | 5 V buck module, PCA9685 board, 6 V UBEC, four motor drivers | Teensy |
+| – | 2 × 5 header (motor drivers), 1 × 4 header (I2C), 2-way 5.08 terminals (battery in, `VSERVO`), 5 V buck module, PCA9685 board, 6 V UBEC, four motor drivers | Teensy |
 | JP… | solder jumpers (two pads each) | Teensy (closed) |
 
 ## Layout notes
 
-- **Pours:** a `GND` pour on the bottom layer under the signal side. `SGND` is its own copper,
-  joined to `GND` only at JPG.
-- **Separation:** keep `SRV_6V_n` and `SGND` (the current-carrying traces) away from the encoder
-  and AS5600 traces where you can. They only run from the S headers to the P pads and J5.
-- **Placement:** RJ45s at the front edge with their openings flush with it, the JST-PH headers
-  along the back edge (cables go straight over the wall), and the S headers along the left edge
-  next to the Servo Hub.
-- **Labels:** silkscreen every connector with its module (FL, FR, BL, BR, FACE) and each jumper's
+- **Tools:** lay it out in KiCad, which is free and opens EAGLE files.
+- **Fabrication:** a two-layer rectangle this size is a few dollars for five from the usual fabs.
+- **Pours:** a `GND` pour on the bottom layer. `SGND` is its own copper, joined to `GND` only at
+  JPG.
+- **Separation:** keep `SRV_6V_n` and `SGND` away from the encoder and AS5600 traces where you can.
+- **Labels:** silkscreen each jack with its module (FL, FR, BL, BR, FACE), and each jumper with its
   mode.
-- **Fabrication:** a two-layer board this size is a few dollars for five from the usual fabs.
+- **First try:** a proto-board version, with RJ45 breakout modules wired to the carrier's leads,
+  proves the carrier before you order boards.

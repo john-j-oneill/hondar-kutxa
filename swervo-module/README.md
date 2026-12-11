@@ -207,12 +207,14 @@ The outreach layout:
 - **Rear basket:** the Control Hub alone, on the outer wall. Two hubs face to face leave no room
   for their plugs, and one hub has all the ports this robot needs.
 - **Front basket:** the face.
-- **E-deck:** everything else electrical sits on this shelf (the **Swervo e-deck** feature), bolted
-  to the robot's middle side of the rear basket's inner wall. It holds the Servo Hub, the
-  interface board ([INTERFACE_BOARD.md](INTERFACE_BOARD.md)), the power switch and the charge
-  port, so every harness ends there. It prints shelf down.
+- **Hub hat:** the Control Hub wears a **hub hat** (the **Swervo hub hat** feature and
+  [INTERFACE_BOARD.md](INTERFACE_BOARD.md)). A printed carrier holds its motor, encoder and servo
+  0–2 plugs, and the hat's PCB carries the five RJ45s every harness plugs into.
+- **E-deck:** the **Swervo e-deck** feature is a shelf bolted to the robot's middle side of the
+  rear basket's inner wall. It holds the Servo Hub, the power switch and the charge port. It prints
+  shelf down.
 
-The face's servos come to the e-deck on their own patch cable, through a keystone jack in the front
+The face's servos come to the hat on their own patch cable, through a keystone jack in the front
 basket's inner wall. The jack's body reaches into the webcam's way in, so fit the webcam first.
 How it's all wired: [WIRING.md](WIRING.md).
 
