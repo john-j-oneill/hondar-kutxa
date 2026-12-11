@@ -372,18 +372,18 @@ function basketPlacement(pos is BasketPosition) returns Transform
 const FACE = {
     "recess" : 5 * millimeter,          // The face wall sits this far in from the robot's side (between the basket's ends), so the
                                         //   eyebrows can move on its surface and still be inside the frame
-    "eyeSpacing" : 110 * millimeter,    // Eye centres apart
-    "eyeDrop" : 30 * millimeter,        // Eye centres below the rim
-    "disc" : 42 * millimeter,           // Eye disc diameter (the hole is 1 mm bigger all round)
+    "eyeGap" : 10 * millimeter,         // Wall left between the two eyes' holes (both cradles' inner ribs land on it)
+    "eyeDrop" : 45 * millimeter,        // Eye centres below the rim
+    "disc" : 74 * millimeter,           // Eye disc diameter (the hole is 1 mm bigger all round); as big as the face's width allows
     "gap" : 1 * millimeter,
     "discThick" : 3 * millimeter,       // = the wall, so the disc's face is flush with it
     "bossDia" : 10 * millimeter,        // Boss on the disc's back that the servo spline presses into
     "bossLen" : 5 * millimeter,
     "splineHole" : 4.3 * millimeter,    // SG90 spline, pressed in (the plastic grips it); M2 screw from the front
     "splineEngage" : 3.5 * millimeter,
-    "irisDia" : 18 * millimeter,        // Iris (blue) and pupil (black), inlaid 0.6 mm (two layers) into the disc's face
-    "pupilDia" : 9 * millimeter,
-    "irisOffset" : 9 * millimeter,      // How far off the disc's centre: the pupil swings round this circle
+    "irisDia" : 34 * millimeter,        // Iris (blue) and pupil (black), inlaid 0.6 mm (two layers) into the disc's face
+    "pupilDia" : 17 * millimeter,
+    "irisOffset" : 17 * millimeter,     // How far off the disc's centre: the pupil swings round this circle
     "inlay" : 0.6 * millimeter,
     "sg90Width" : 12.2 * millimeter,    // SG90 body
     "sg90Length" : 22.8 * millimeter,
@@ -396,8 +396,9 @@ const FACE = {
     "camW" : 71 * millimeter,           // Webcam body without its clip (Logitech C270 assumed: measure)
     "camH" : 31 * millimeter,
     "camD" : 24 * millimeter,
-    "camZ" : 50 * millimeter,           // its lens centre's height off the floor (lens assumed in the middle: measure)
-    "camWindow" : 16 * millimeter       // lens window diameter
+    "camZ" : 38 * millimeter,           // its lens centre's height off the floor (lens assumed in the middle: measure)
+    "camWindow" : 16 * millimeter,      // lens diameter (measure)
+    "camFov" : 70 * degree              // the window opens out for this field of view (C270: about 60 diagonal)
 };
 
 annotation { "Feature Type Name" : "Swervo module",
@@ -983,12 +984,12 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
         var faceParts = [];
         var faceCuts = [];
         const eyeZ = top - FACE.eyeDrop;
-        const eyeXs = [xMid - FACE.eyeSpacing / 2, xMid + FACE.eyeSpacing / 2];
+        const holeR = FACE.disc / 2 + FACE.gap;
+        const eyeXs = [xMid - FACE.eyeGap / 2 - holeR, xMid + FACE.eyeGap / 2 + holeR];
         const splineTopN = FACE.discThick + FACE.bossLen - FACE.splineEngage;   // in from the face
         const tabN = splineTopN + FACE.sg90SplineToTab;                         // the tabs' top face
-        const bodyZOff = FACE.sg90Length / 2 - FACE.sg90SplineFromEnd;           // servo body centre below the spline
+        const bodyZOff = FACE.sg90Length / 2 - FACE.sg90SplineFromEnd;           // servo body centre above the spline (body up, out of the webcam's way)
         const cradleT = 3 * mm;
-        const holeR = FACE.disc / 2 + FACE.gap;
         const faceY = face ? yOut + FACE.recess : yOut;   // the face's outside
         if (face)
         {
@@ -1001,10 +1002,12 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                     "operationType" : BooleanOperationType.SUBTRACTION });
             fCuboid(context, id + "faceWall", { "corner1" : vector(fx0 - 0.01 * mm, faceY, bottom), "corner2" : vector(fx1 + 0.01 * mm, faceY + wall, top) });
             faceParts = append(faceParts, qCreatedBy(id + "faceWall", EntityType.BODY));
+            if (eyeXs[0] - holeR - 2 * mm - cradleT < fx0 || eyeZ + holeR > top - 3 * mm)
+                throw regenError("The eyes don't fit on the face: make FACE.disc smaller.", []);
             for (var ei = 0; ei < 2; ei += 1)
             {
                 const ex = eyeXs[ei];
-                const bz = eyeZ - bodyZOff;
+                const bz = eyeZ + bodyZOff;
                 const halfZ = FACE.sg90TabSpan / 2 + 3 * mm;
                 const ribU = holeR + 2 * mm;                 // ribs land on the wall outside the eye's hole
                 faceParts = append(faceParts, faceBox(context, id + ("cradle" ~ toString(ei)), faceY, ex - ribU - cradleT, ex + ribU + cradleT, tabN - cradleT, tabN, bz - halfZ, bz + halfZ));
@@ -1024,37 +1027,46 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 fCylinder(context, id + ("eyeHole" ~ toString(ei)), { "bottomCenter" : vector(ex, faceY - 1 * mm, eyeZ), "topCenter" : vector(ex, faceY + wall + 0.5 * mm, eyeZ), "radius" : holeR });
                 faceCuts = append(faceCuts, qCreatedBy(id + ("eyeHole" ~ toString(ei)), EntityType.BODY));
             }
-            // Webcam bay: side walls with lips at the back, a 45 degree ledge under it; it slides down in from
-            // the top, lens against a window in the wall.
+            // Webcam bay, low in the middle, under the eyes' lower halves: it slides down in from the top behind
+            // the servo cradles (so its front is just behind them), between side walls with lips front and
+            // back, onto two posts up from the basket floor. Nothing of it touches the wall where the eyes are.
+            // The lens looks out through a window in the wall that opens out for its field of view.
             const cw = FACE.camW / 2 + 0.5 * mm;
             const cz0 = FACE.camZ - FACE.camH / 2 - 0.3 * mm;
             const cz1 = FACE.camZ + FACE.camH / 2 + 2 * mm;
-            const cd = wall + FACE.camD + 0.5 * mm;
+            const cf = tabN + 1 * mm;                       // the webcam's front, in from the face
+            const cd = cf + FACE.camD + 0.5 * mm;           // its back
+            const sideZ0 = max(cz0 - 3 * mm, bottom + FRAME.basketFloor - 0.01 * mm);
             for (var sgn in [-1, 1])
             {
                 const tag = sgn > 0 ? "P" : "N";
-                faceParts = append(faceParts, faceBox(context, id + ("camSide" ~ tag), faceY, xMid + sgn * cw - (sgn > 0 ? 0 * mm : 2.5 * mm),
-                        xMid + sgn * cw + (sgn > 0 ? 2.5 * mm : 0 * mm), wall - 0.5 * mm, cd + 2.5 * mm, cz0 - 3 * mm, cz1));
-                // lip: from the side wall 6 mm in, behind the webcam
+                const su0 = sgn > 0 ? xMid + cw : xMid - cw - 2.5 * mm;
+                const su1 = su0 + 2.5 * mm;
+                faceParts = append(faceParts, faceBox(context, id + ("camSide" ~ tag), faceY, su0, su1, cf - 2.5 * mm, cd + 2.5 * mm, sideZ0, cz1));
+                // lips: from the side wall 6 mm in, in front of and behind the webcam
                 const lu0 = sgn > 0 ? xMid + cw - 6 * mm : xMid - cw - 2.5 * mm;
                 const lu1 = sgn > 0 ? xMid + cw + 2.5 * mm : xMid - cw + 6 * mm;
-                faceParts = append(faceParts, faceBox(context, id + ("camLip" ~ tag), faceY, lu0, lu1, cd, cd + 2.5 * mm, cz0 - 3 * mm, cz1));
-            }
-            // Two posts up from the basket floor that it rests on (a 45 degree ledge would reach the floor anyway).
-            for (var sgn in [-1, 1])
-            {
+                faceParts = append(faceParts, faceBox(context, id + ("camLip" ~ tag), faceY, lu0, lu1, cd, cd + 2.5 * mm, sideZ0, cz1));
+                faceParts = append(faceParts, faceBox(context, id + ("camFrontLip" ~ tag), faceY, lu0, lu1, cf - 2.5 * mm, cf, sideZ0, cz1));
+                // post: floor to the webcam's underside, from the wall (below the eyes) to the back lip
                 const pu0 = sgn > 0 ? xMid + cw - 8 * mm : xMid - cw - 2.5 * mm;
                 const pu1 = sgn > 0 ? xMid + cw + 2.5 * mm : xMid - cw + 8 * mm;
-                faceParts = append(faceParts, faceBox(context, id + ("camPost" ~ (sgn > 0 ? "P" : "N")), faceY, pu0, pu1, wall - 0.5 * mm, cd,
-                        bottom + FRAME.basketFloor - 0.01 * mm, cz0));
+                if (cz0 > bottom + FRAME.basketFloor + 0.5 * mm)
+                    faceParts = append(faceParts, faceBox(context, id + ("camPost" ~ tag), faceY, pu0, pu1, wall - 0.5 * mm, cd + 2.5 * mm,
+                            bottom + FRAME.basketFloor - 0.01 * mm, cz0));
             }
+            const windowR = FACE.camWindow / 2 + cf * tan(FACE.camFov / 2);
             fCylinder(context, id + "camWindow", { "bottomCenter" : vector(xMid, faceY - 1 * mm, FACE.camZ), "topCenter" : vector(xMid, faceY + wall + 1 * mm, FACE.camZ),
-                    "radius" : FACE.camWindow / 2 });
+                    "radius" : windowR });
             faceCuts = append(faceCuts, qCreatedBy(id + "camWindow", EntityType.BODY));
             if (cz0 < bottom + FRAME.basketFloor)
                 throw regenError("The webcam sits too low in the face.", []);
-            if (eyeZ - bodyZOff - (FACE.sg90TabSpan / 2 + 3 * mm) < cz1 + 1 * mm || eyeZ - holeR < cz1 + 1 * mm)
-                reportFeatureWarning(context, id, "The webcam bay runs into the eyes or their servo cradles: check the face.");
+            if (cz1 + 1 * mm > eyeZ + bodyZOff - (FACE.sg90TabSpan / 2 + 3 * mm))
+                reportFeatureWarning(context, id, "The webcam bay runs into the eyes' servo cradles: lower FACE.camZ or the eyes.");
+            if (norm(vector(eyeXs[1] - xMid, eyeZ - FACE.camZ)) < holeR + windowR + 1.5 * mm)
+                reportFeatureWarning(context, id, "The webcam's window runs into the eyes' holes: lower FACE.camZ or the eyes.");
+            if (xMid + FACE.camW / 2 > eyeXs[1] - FACE.sg90Width / 2 - 0.5 * mm)
+                reportFeatureWarning(context, id, "The webcam won't pass the eye servos on its way in: check the face.");
         }
         basket = qUnion(concatenateArrays([solids, bosses, rails, faceParts]));
         opBoolean(context, id + "bossesOn", { "tools" : basket, "operationType" : BooleanOperationType.UNION });
@@ -1120,13 +1132,13 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             {
                 for (var ei = 0; ei < 2; ei += 1)
                 {
-                    const bz = eyeZ - bodyZOff;
+                    const bz = eyeZ + bodyZOff;
                     const servo = faceBox(context, id + ("sg90" ~ toString(ei)), faceY, eyeXs[ei] - FACE.sg90Width / 2, eyeXs[ei] + FACE.sg90Width / 2,
                             tabN - 4 * mm, tabN - 4 * mm + FACE.sg90Height, bz - FACE.sg90Length / 2, bz + FACE.sg90Length / 2);
                     setProperty(context, { "entities" : servo, "propertyType" : PropertyType.NAME, "value" : "SG90 servo (placeholder)" });
                     setProperty(context, { "entities" : servo, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.15, 0.3, 0.8) });
                 }
-                const cam = faceBox(context, id + "webcam", faceY, xMid - FACE.camW / 2, xMid + FACE.camW / 2, wall, wall + FACE.camD,
+                const cam = faceBox(context, id + "webcam", faceY, xMid - FACE.camW / 2, xMid + FACE.camW / 2, tabN + 1 * mm, tabN + 1 * mm + FACE.camD,
                         FACE.camZ - FACE.camH / 2, FACE.camZ + FACE.camH / 2);
                 setProperty(context, { "entities" : cam, "propertyType" : PropertyType.NAME, "value" : "Webcam (placeholder)" });
                 setProperty(context, { "entities" : cam, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.1, 0.1, 0.1) });

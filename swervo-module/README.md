@@ -203,7 +203,8 @@ one feature still does all four); nothing sticks out of the frame: the face wall
 basket's ends (`FACE.recess`), leaving room in front of it for the eyebrows
 (and, later, eyes that bulge a little).
 
-- **Eyes**: two 42 mm white discs in holes through the wall, flush with it,
+- **Eyes**: two 74 mm white discs (as big as the face's width allows, 10 mm
+  of wall between them) in holes through the wall, flush with it,
   each turned by an SG90 behind it. An iris and pupil sit off-centre on each
   disc, so as the servo turns the disc the pupil swings round and the robot
   looks that way (as built, looking down; the servo swings it left and right
@@ -211,10 +212,15 @@ basket's ends (`FACE.recess`), leaving room in front of it for the eyebrows
   black pupil; print face down and give each its filament. The disc presses
   onto the servo's spline (and its M2 screw from the front).
 - **Servos**: printed cradles behind the eyes; each SG90 goes in from inside,
-  its body through the cradle, its tabs screwed to the cradle's back.
-- **Webcam**: a bay below between the eyes, lens against a window in the
-  wall; it slides down in from the top between side walls with lips behind
-  it, onto two posts up from the basket floor.
+  its body through the cradle (body up, out of the webcam's way), its tabs
+  screwed to the cradle's back.
+- **Webcam**: low in the middle, behind the eyes' lower halves. It slides
+  down in from the top just behind the servo cradles (fit it after the
+  servos), between side walls with lips front and back, onto two posts up
+  from the basket floor, and looks out through a 38 mm window below and
+  between the eyes that opens out for a 70° field of view. It reaches about
+  43 mm in from the face, so a sled on the face basket's inner wall has
+  about 29 mm there.
 - The face's outer wall has no rails or accessory holes; the inner wall's
   rails still take a sled (the Servo Hub, say).
 
