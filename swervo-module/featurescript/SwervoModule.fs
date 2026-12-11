@@ -396,9 +396,9 @@ const FACE = {
     "sg90TabThick" : 2.5 * millimeter,
     "sg90SplineToTab" : 10.6 * millimeter, // top of the spline to the tabs' top face (measure)
     "sg90SplineFromEnd" : 5.9 * millimeter, // spline centre from the nearer end of the body (measure)
-    "camW" : 71 * millimeter,           // Webcam body without its clip (Logitech C270 assumed: measure)
-    "camH" : 31 * millimeter,
-    "camD" : 24 * millimeter,
+    "camW" : 95 * millimeter,           // Webcam body without its clip (Logitech C920 assumed: 94 wide, about 29 x 29: measure)
+    "camH" : 30 * millimeter,
+    "camD" : 30 * millimeter,
     "camZ" : 38 * millimeter,           // its lens centre's height off the floor (lens assumed in the middle: measure)
     "camLens" : 6 * millimeter,         // the lens's glass (not its bezel) diameter (measure)
     "camFov" : 50 * degree,             // the window is sized for this field of view, across (C270: 60 diagonal, about 50 across)
@@ -913,8 +913,11 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         {
             if (params.atFront || !(params.atLeft || params.atBack || params.atRight))
             {
-                basketBody(context, id + "face", params, true);
-                placeCopies(context, id + "face", params.atFront ? [basketPlacement(BasketPosition.FRONT)] : []);
+                const faceMates = basketBody(context, id + "face", params, true);
+                const facePlaces = params.atFront ? [basketPlacement(BasketPosition.FRONT)] : [];
+                placeCopies(context, id + "face", facePlaces);
+                // Mate connectors for the SG90s and the webcam, which go in in the assembly.
+                keyMates(context, id + "face", faceMates, size(facePlaces) == 0 ? [identityTransform()] : facePlaces);
             }
             const others = basketPlacements(mergeMaps(params, { "atFront" : false }));
             if (size(others) > 0)
@@ -930,10 +933,12 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         }
     });
 
-/** Builds one basket at the origin (see Swervo basket), with or without the face. */
-function basketBody(context is Context, id is Id, params is map, face is boolean)
+/** Builds one basket at the origin (see Swervo basket), with or without the face. Returns, for the face, mate
+ * connector specs (see keyMates) for the SG90s and the webcam. */
+function basketBody(context is Context, id is Id, params is map, face is boolean) returns array
 {
         const mm = millimeter;
+        var faceMates = [];          // mate connectors for what goes in in the assembly (face only)
         const iE = HOUSING_FIXED.innerEdge;
         const oE = HOUSING_FIXED.outerEdge;
         const pillarLen = HOUSING_FIXED.cornerPillar;
@@ -1050,11 +1055,15 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 const xOut = ex - sIn * (ribU + cradleT);              // the plate's outer end
                 const xOf = function(t) { return xOut + sIn * t; };
                 const slopeK = tan(BASKET_SLOPE);
-                const zb0 = bz - halfZ;
+                const zb0 = bz - halfZ - abs(ex - colIn) * tan(BASKET_SLOPE);   // the column's top
                 const zTop = bz + halfZ;
                 const tR = cradleT;                                    // the rib's inside
-                const tC0 = abs(ex - xOut) - 9 * mm;                   // column: 1 to 9 mm outboard of the servo's centre
-                const tC1 = tC0 + 8 * mm;
+                // column: 8 mm wide, ending 1 mm outboard of the servo's centre or 1 mm outside the webcam bay;
+                // its top low enough that the rising underside reaches bz - halfZ under the servo
+                const bayOut = FACE.camW / 2 + 0.5 * mm + 4 * mm;
+                const colIn = ei == 0 ? min(ex - 1 * mm, xMid - bayOut - 1 * mm) : max(ex + 1 * mm, xMid + bayOut + 1 * mm);
+                const tC1 = abs(colIn - xOut);
+                const tC0 = tC1 - 8 * mm;
                 const tCap = abs(xMid - sIn * capHalf - xOut);
                 const tEnd = abs(xMid - xOut);
                 var pts = [vector(xOf(0 * mm), zb0), vector(xOf(tR), zb0), vector(xOf((tR + tC0) / 2), zb0 + (tC0 - tR) / 2 * slopeK),
@@ -1073,6 +1082,8 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                         wall - 0.5 * mm, tabN, bottom + FRAME.basketFloor - 0.01 * mm, zTop));
                 faceParts = append(faceParts, faceBox(context, id + ("column" ~ toString(ei)), faceY, min(xOf(tC0), xOf(tC1)), max(xOf(tC0), xOf(tC1)),
                         tabN - 6 * mm, tabN, bottom + FRAME.basketFloor - 0.01 * mm, zb0 + 0.01 * mm));
+                if (zb0 + 1 * mm * tan(BASKET_SLOPE) < FACE.camZ + FACE.camH / 2 + 3 * mm)
+                    throw regenError("The eye servo cradles come down into the webcam bay: lower FACE.camZ or make the webcam smaller.", []);
                 // the servo's body passes through the plate; its tabs screw to the plate's back (M2 self-tappers)
                 faceCuts = append(faceCuts, faceBox(context, id + ("servoCut" ~ toString(ei)), faceY, ex - FACE.sg90Width / 2 - 0.3 * mm, ex + FACE.sg90Width / 2 + 0.3 * mm,
                         tabN - cradleT - 1 * mm, tabN + 1 * mm, bz - FACE.sg90Length / 2 - 0.3 * mm, bz + FACE.sg90Length / 2 + 0.3 * mm));
@@ -1132,7 +1143,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 reportFeatureWarning(context, id, "The webcam bay runs into the eyes' servo cradles: lower FACE.camZ or the eyes.");
             if (norm(vector(eyeXs[1] - xMid, eyeZ - FACE.camZ)) < holeR + windowR + 1.5 * mm)
                 reportFeatureWarning(context, id, "The webcam's window runs into the eyes' holes: lower FACE.camZ or the eyes.");
-            if (bTabN - 4 * mm + FACE.sg90Height + FACE.camD + 1 * mm > FRAME.basketWidth - FACE.recess - 2 * wall)
+            if (bTabN - 4 * mm + FACE.sg90Height + FACE.camD + 1 * mm > FRAME.basketWidth - FACE.recess - wall)
                 reportFeatureWarning(context, id, "There's no room to lower the webcam in behind the eyebrow servo.");
 
             // ---- Eyebrow mechanism (fixed parts) ----
@@ -1292,21 +1303,20 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 }
             }
             setProperty(context, { "entities" : strap, "propertyType" : PropertyType.NAME, "value" : "Webcam strap" });
-            if (params.includeCots)
-            {
-                for (var ei = 0; ei < 2; ei += 1)
-                {
-                    const bz = eyeZ + bodyZOff;
-                    const servo = faceBox(context, id + ("sg90" ~ toString(ei)), faceY, eyeXs[ei] - FACE.sg90Width / 2, eyeXs[ei] + FACE.sg90Width / 2,
-                            tabN - 4 * mm, tabN - 4 * mm + FACE.sg90Height, bz - FACE.sg90Length / 2, bz + FACE.sg90Length / 2);
-                    setProperty(context, { "entities" : servo, "propertyType" : PropertyType.NAME, "value" : "SG90 servo (placeholder)" });
-                    setProperty(context, { "entities" : servo, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.15, 0.3, 0.8) });
-                }
-                const cam = faceBox(context, id + "webcam", faceY, xMid - FACE.camW / 2, xMid + FACE.camW / 2, wall + 1 * mm, wall + 1 * mm + FACE.camD,
-                        FACE.camZ - FACE.camH / 2, FACE.camZ + FACE.camH / 2);
-                setProperty(context, { "entities" : cam, "propertyType" : PropertyType.NAME, "value" : "Webcam (placeholder)" });
-                setProperty(context, { "entities" : cam, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.1, 0.1, 0.1) });
-            }
+            // The SG90s and the webcam aren't modelled here: they go in in the assembly, on these.
+            const cwM = FACE.camW / 2 + 0.5 * mm;
+            const browSpline = top - FACE.browDrop - FACE.browScrewAbovePin;
+            const browSplineN = wall + 0.3 * mm + FACE.browBarThick + 0.3 * mm + 5 * mm - FACE.splineEngage;
+            const browTabN = browSplineN + FACE.sg90SplineToTab;
+            const browBodyZ = browSpline + FACE.sg90SplineFromEnd - FACE.sg90Length / 2;
+            for (var ei = 0; ei < 2; ei += 1)
+                faceMates = append(faceMates, { "origin" : vector(eyeXs[ei], faceY + splineTopN, eyeZ), "x" : vector(0, 0, 1), "z" : vector(0, -1, 0),
+                        "inside" : vector(eyeXs[ei], faceY + tabN - 1.5 * mm, eyeZ + bodyZOff + FACE.sg90TabSpan / 2 + 2 * mm),
+                        "name" : "SG90 spline top (eye)" });
+            faceMates = append(faceMates, { "origin" : vector(xMid, faceY + browSplineN, browSpline), "x" : vector(0, 0, -1), "z" : vector(0, -1, 0),
+                    "inside" : vector(xMid, faceY + browTabN - 1.5 * mm, browBodyZ + FACE.sg90TabSpan / 2 + 2 * mm), "name" : "SG90 spline top (eyebrows)" });
+            faceMates = append(faceMates, { "origin" : vector(xMid, faceY + wall + 1 * mm, FACE.camZ), "x" : vector(1, 0, 0), "z" : vector(0, -1, 0),
+                    "inside" : vector(xMid - cwM - 2 * mm, faceY + wall + 6 * mm, FACE.camZ), "name" : "Webcam lens (front face)" });
         }
 
         // Mate connectors: at each frame bolt hole where it meets the dovetail's tip, matching the
@@ -1324,6 +1334,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 cotsScrew(context, id + ("frameScrew" ~ toString(mi)), head, into, 10 * mm);
             }
         }
+        return faceMates;
 }
 
 
@@ -3573,8 +3584,8 @@ function teardropPoints(cx is ValueWithUnits, cz is ValueWithUnits, r is ValueWi
 
 /**
  * The eyebrows' moving parts, at rest: two brows, the lift bar behind the wall and the crank on the brow
- * servo's spline (see the face in basketBody for where everything is). With cots, the brow servo, the
- * screws, washers and nylocks.
+ * servo's spline (see the face in basketBody for where everything is). With cots, the screws, washers
+ * and nylocks.
  *
  * Each brow (printed face down: the countersinks are on its face) turns on an M3 x 12 countersunk screw
  * through the wall at its outer end, a washer and nylock behind, snug but free. Its inner end has an
@@ -3646,12 +3657,6 @@ function browParts(context is Context, id is Id, faceY is ValueWithUnits, xMid i
     if (!cots)
         return;
     // ---- COTS ----
-    const bTabN = crankN1 - FACE.splineEngage + FACE.sg90SplineToTab;
-    const bBodyZ = zs + FACE.sg90SplineFromEnd - FACE.sg90Length / 2;
-    const servo = faceBox(context, id + "sg90", faceY, xMid - FACE.sg90Width / 2, xMid + FACE.sg90Width / 2, bTabN - 4 * mm, bTabN - 4 * mm + FACE.sg90Height,
-            bBodyZ - FACE.sg90Length / 2, bBodyZ + FACE.sg90Length / 2);
-    setProperty(context, { "entities" : servo, "propertyType" : PropertyType.NAME, "value" : "SG90 servo, eyebrows (placeholder)" });
-    setProperty(context, { "entities" : servo, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.15, 0.3, 0.8) });
     const y = vector(0, 1, 0);
     for (var ei = 0; ei < 2; ei += 1)
     {

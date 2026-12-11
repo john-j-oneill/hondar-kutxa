@@ -264,8 +264,14 @@ inserts (webcam strap). Printed: 2 eyes (3 colours each), 2 eyebrows, the
 lift bar, the crank, the webcam strap.
 
 Guessed and marked (measure) in `FACE`: the SG90's tab hole spacing, spline
-height above its tabs and spline position, and the webcam (a C270 without its
-clip assumed, lens in the middle).
+height above its tabs and spline position, and the webcam (a Logitech C920
+without its clip assumed: 95 × 30 × 30 mm, lens in the middle).
+
+The SG90s and the webcam aren't modelled (like the drive motor and steering
+servo, they go in in the assembly). The face basket has a mate connector for
+each: on each SG90's spline top (Z out of the spline toward the face, X along
+the body) and on the webcam's lens, on its front face (Z out through the
+window, X along the basket).
 
 ### Test coupons
 
