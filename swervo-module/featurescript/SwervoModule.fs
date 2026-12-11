@@ -942,6 +942,14 @@ function basketGeometry() returns map
              "accessoryXs" : accessoryXs, "accessoryZs" : [top - 12 * mm, bottom + 12 * mm], "endRoom" : endRoom };
 }
 
+export enum SledWall
+{
+    annotation { "Name" : "Outer (the robot's side)" }
+    OUTER,
+    annotation { "Name" : "Inner (toward the middle)" }
+    INNER
+}
+
 export enum SledType
 {
     annotation { "Name" : "Battery and power switch" }
@@ -959,16 +967,16 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
     {
         annotation { "Name" : "Holds" }
         params.sledType is SledType;
-        annotation { "Name" : "On the basket's inner wall (else the outer wall, the robot's side)", "Default" : false }
-        params.innerWall is boolean;
+        annotation { "Name" : "In which basket", "Default" : BasketPosition.ORIGIN }
+        params.position is BasketPosition;
+        annotation { "Name" : "On which wall", "Default" : SledWall.OUTER }
+        params.wall is SledWall;
         annotation { "Name" : "First rail (1 = the A end)" }
         isInteger(params.firstRail, { (unitless) : [1, 1, 20] } as IntegerBoundSpec);
         annotation { "Name" : "Dovetail clearance (each side)" }
         isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
         annotation { "Name" : "Show the part it holds (not printed)", "Default" : true }
         params.showContents is boolean;
-        annotation { "Name" : "In which basket", "Default" : BasketPosition.ORIGIN }
-        params.position is BasketPosition;
     }
     {
         const mm = millimeter;
@@ -984,8 +992,8 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         const x1 = g.railXs[f + nSlots - 1] + SLED.endPad;
         const xc = (x0 + x1) / 2;
         // Across the basket, measured from the wall the sled hangs on: wallY + nY * t is t in from that wall.
-        const wallY = params.innerWall ? g.yIn - g.wall : g.yOut + g.wall;
-        const nY = params.innerWall ? -1 : 1;
+        const wallY = (params.wall == SledWall.INNER) ? g.yIn - g.wall : g.yOut + g.wall;
+        const nY = (params.wall == SledWall.INNER) ? -1 : 1;
         const room = (g.yIn - g.wall) - (g.yOut + g.wall);
         const z0 = g.floorTop + 0.2 * mm;
         const zTop = g.top;
@@ -1011,7 +1019,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
                         vector(0, nY, 0), c, 2 * mm, plateTop + 20 * mm, SLED.railNeck, SLED.railFlare, SLED.railDepth));
         }
         // The basket's accessory holes carry on through the plate when it's on the outer wall (nylock inside).
-        if (!params.innerWall)
+        if (!(params.wall == SledWall.INNER))
         {
             var ai = 0;
             for (var ax in g.accessoryXs)

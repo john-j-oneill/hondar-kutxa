@@ -166,7 +166,7 @@ printing or on its own. The module's print layout ignores the position.
 
 **Swervo sled** builds a sled in a basket's place (add it in the same Part
 Studio as a basket). A sled is a plate (or, for a hub, two brackets) against one of the basket's long
-walls ("On the basket's inner wall", else the outer one), slotted over that
+walls ("On which wall": outer or inner), slotted over that
 wall's rails at any rail ("First rail", 1 = the A end) and resting on the
 basket floor, with just enough on it to hold its part, so two sleds can
 share a basket, one on each wall. Gravity and the dovetails hold it; lift it
