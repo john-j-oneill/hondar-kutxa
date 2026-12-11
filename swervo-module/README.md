@@ -162,13 +162,13 @@ out by the plate. Sizes come from REV's STEP models.
 
 | Sled | Rails | Reaches across the basket | Holds |
 |---|---|---|---|
-| Battery and power switch | 9 (170 mm) | 30.5 mm (the switch tower 52) | a sleeve round the battery (floor, far side and ends, 45 mm high) so it lifts out with the sled, the battery on edge with its lead end toward the switch, lead at the top; a tower at the other end with the REV switch's plate on top, flush with the rim and rocker up (3 M3s into inserts), its body in a pocket and a window for the leads |
-| Control or Expansion Hub | 8 (150 mm) | 37.5 mm, plus about 20 for its plugs | the hub on edge, USB edge up, its back on four bosses, M3s through its own mounting holes (88 × 128 mm) into inserts; the plate runs up past the rim to the hub's top holes |
-| Servo Hub | 5 (90 mm) | 22.5 mm, plus about 20 for its plugs | the same on the 76.2 × 38.1 mm (3 × 1.5 in) pattern from REV's docs (not in the STEP model: check one); its holes are #10 clearance, so use washers under the M3 heads |
+| Battery and power switch | 9 (170 mm) | 31.5 mm (the switch tower 52.5) | a sleeve round the battery (floor, far side and ends, 45 mm high) so it lifts out with the sled, the battery on edge with its lead end toward the switch, lead at the top; a tower at the other end with the REV switch's plate on top, flush with the rim and rocker up (3 M3s into inserts), its body in a pocket and a window for the leads |
+| Control or Expansion Hub | 8 (150 mm) | 38 mm, plus about 20 for its plugs | the hub on edge, USB edge up, its back on four bosses, M3s through its own mounting holes (88 × 128 mm) into inserts; the plate runs up past the rim to the hub's top holes |
+| Servo Hub | 5 (90 mm) | 23 mm, plus about 20 for its plugs | the same on the 76.2 × 38.1 mm (3 × 1.5 in) pattern from REV's docs (not in the STEP model: check one); its holes are #10 clearance, so use washers under the M3 heads |
 
 A basket is 74 mm inside, so one hub per basket (two, back to back or face
 to face, would need about 104 mm, and lengthwise only one 143 mm hub fits);
-the battery and the Servo Hub share one (about 73 mm). The feature warns if
+the battery and the Servo Hub share one (about 74 mm, with the Servo Hub opposite the battery, not the switch tower: rails 1 to 5 with the tower at the B end). The feature warns if
 a sled reaches past the far wall. "Show the part it holds" adds a
 placeholder (not printed) to check fit. Still to do: a catch to hold sleds
 down if the robot tips over, and the eyes and webcam.
