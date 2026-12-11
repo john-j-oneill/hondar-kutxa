@@ -1057,8 +1057,10 @@ export enum SledWall
 
 export enum SledType
 {
-    annotation { "Name" : "Battery and power switch" }
-    BATTERY_SWITCH,
+    annotation { "Name" : "Battery" }
+    BATTERY,
+    annotation { "Name" : "Power switch" }
+    SWITCH,
     annotation { "Name" : "Control or Expansion Hub" }
     HUB,
     annotation { "Name" : "Servo Hub" }
@@ -1066,7 +1068,7 @@ export enum SledType
 }
 
 annotation { "Feature Type Name" : "Swervo sled",
-             "Feature Type Description" : "A sled for a Swervo basket: battery and switch, a hub or the Servo Hub, on one wall's rails" }
+             "Feature Type Description" : "A sled for a Swervo basket: battery, power switch, a hub or the Servo Hub, on one wall's rails" }
 export const swervoSled = defineFeature(function(context is Context, id is Id, params is map)
     precondition
     {
@@ -1092,7 +1094,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         const g = basketGeometry();
         const c = params.dovetailFit;
         // Rails each sled spans: a hub's bolts are then midway between the two rails of each end bracket.
-        const nSlots = params.sledType == SledType.BATTERY_SWITCH ? 7 : (params.sledType == SledType.HUB ? 7 : 5);
+        const nSlots = params.sledType == SledType.BATTERY ? 5 : (params.sledType == SledType.SWITCH ? 2 : (params.sledType == SledType.HUB ? 7 : 5));
         const f = params.firstRail - 1;
         if (f + nSlots > size(g.railXs))
             throw regenError("This sled needs " ~ toString(nSlots) ~ " rails and the basket has " ~ toString(size(g.railXs)) ~
@@ -1106,7 +1108,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         const room = (g.yIn - g.wall) - (g.yOut + g.wall);
         const z0 = g.floorTop + 0.2 * mm;
         const zTop = g.top;
-        const pl = params.sledType == SledType.BATTERY_SWITCH ? SLED.flange : SLED.bracket;   // the plate against the wall
+        const pl = (params.sledType == SledType.BATTERY || params.sledType == SledType.SWITCH) ? SLED.flange : SLED.bracket;   // the plate against the wall
         // A box given as along-x, in-from-the-wall and z ranges.
         var parts = [];
         var cuts = [];
@@ -1117,7 +1119,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         // between them (its mounting holes land between each pair's slots). ----
         const plateTop = params.sledType == SledType.HUB ? max(zTop, z0 + 3 * mm + HUB.height) :
                 (params.sledType == SledType.SERVO_HUB ? z0 + 3 * mm + SERVO_HUB.height + 3 * mm : zTop);
-        const spans = params.sledType == SledType.BATTERY_SWITCH ? [[f, f + nSlots - 1]] : [[f, f + 1], [f + nSlots - 2, f + nSlots - 1]];
+        const spans = (params.sledType == SledType.BATTERY || params.sledType == SledType.SWITCH) ? [[f, f + nSlots - 1]] : [[f, f + 1], [f + nSlots - 2, f + nSlots - 1]];
         for (var si = 0; si < size(spans); si += 1)
         {
             const sx0 = g.railXs[spans[si][0]] - SLED.endPad;
@@ -1152,53 +1154,75 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         var name = "";
         var hubMates = [];
         var used = face;                                     // how far across the basket the sled reaches
-        if (params.sledType == SledType.BATTERY_SWITCH)
+        if (params.sledType == SledType.BATTERY)
         {
-            // A sleeve round the battery (it stands on edge against the plate, lead end toward the switch):
-            // a floor under it, a wall along its far side and at both ends, all 45 mm high, so it lifts out
-            // with the sled.
+            // A sleeve round the battery (on edge against the plate, lead at the top of one end): a floor under
+            // it, a wall along its far side and at both ends, 45 mm high (one end lower, for the lead), so it
+            // lifts out with the sled. The sleeve may run a little past the plate's ends.
             const w = 2 * mm;
             const keep = 45 * mm;
-            const bx0 = x0 + w;
-            const bx1 = bx0 + BATTERY.length + 1 * mm;
+            const bx0 = xc - BATTERY.length / 2 - 0.5 * mm;
+            const bx1 = xc + BATTERY.length / 2 + 0.5 * mm;
             const bt = face + BATTERY.thick + 1 * mm;        // battery's far side
-            parts = append(parts, sledBox(context, id + "sleeveFloor", x0, bx1 + w, wallY, nY, face - 0.5 * mm, bt + w, z0, z0 + SLED.floor));
-            parts = append(parts, sledBox(context, id + "sleeveSide", x0, bx1 + w, wallY, nY, bt, bt + w, z0, z0 + keep));
-            parts = append(parts, sledBox(context, id + "sleeveEnd0", x0, bx0, wallY, nY, face - 0.5 * mm, bt + w, z0, z0 + keep));
+            parts = append(parts, sledBox(context, id + "sleeveFloor", bx0 - w, bx1 + w, wallY, nY, face - 0.5 * mm, bt + w, z0, z0 + SLED.floor));
+            parts = append(parts, sledBox(context, id + "sleeveSide", bx0 - w, bx1 + w, wallY, nY, bt, bt + w, z0, z0 + keep));
+            parts = append(parts, sledBox(context, id + "sleeveEnd0", bx0 - w, bx0, wallY, nY, face - 0.5 * mm, bt + w, z0, z0 + keep));
             parts = append(parts, sledBox(context, id + "sleeveEnd1", bx1, bx1 + w, wallY, nY, face - 0.5 * mm, bt + w, z0, z0 + keep - 15 * mm));
-            // Switch tower at the other end: the switch's plate on top, flush with the basket's rim, rocker
-            // up; its body in a pocket; a window lets its leads out toward the battery.
-            const tx0 = x1 - (SWITCH.plateAlong + 3 * mm);
-            if (tx0 < bx1 + w + 10 * mm)
-                throw regenError("No room between the battery and the switch for the battery's lead.", []);
-            const deck = zTop - SWITCH.plateThick;
-            const tDepth = SWITCH.plateAcross + 2 * mm;      // the tower reaches this far in from the plate
-            parts = append(parts, sledBox(context, id + "tower", tx0, x1, wallY, nY, face - 0.5 * mm, face + tDepth, z0, deck));
-            const sx = (tx0 + x1) / 2;
-            const sy = wallY + nY * (face + tDepth / 2);
-            fCuboid(context, id + "switchPocket", {
-                    "corner1" : vector(sx + SWITCH.bodyOffset - SWITCH.bodyAlong / 2 - 0.5 * mm, sy - SWITCH.bodyAcross / 2 - 0.5 * mm, deck - SWITCH.bodyDepth - 3 * mm),
-                    "corner2" : vector(sx + SWITCH.bodyOffset + SWITCH.bodyAlong / 2 + 0.5 * mm, sy + SWITCH.bodyAcross / 2 + 0.5 * mm, deck + 1 * mm) });
-            fCuboid(context, id + "leadWindow", {
-                    "corner1" : vector(tx0 - 1 * mm, sy - 8 * mm, deck - SWITCH.bodyDepth - 3 * mm),
-                    "corner2" : vector(sx + SWITCH.bodyOffset, sy + 8 * mm, deck - 8 * mm) });
-            cuts = concatenateArrays([cuts, [qCreatedBy(id + "switchPocket", EntityType.BODY), qCreatedBy(id + "leadWindow", EntityType.BODY)]]);
-            for (var h = -1; h <= 1; h += 1)
-            {
-                const iid = id + ("switchInsert" ~ toString(h + 1));
-                fCylinder(context, iid, { "bottomCenter" : vector(sx + SWITCH.holeOffset, sy + h * SWITCH.holeSpacing, deck - HOUSING_FIXED.insertDepth),
-                        "topCenter" : vector(sx + SWITCH.holeOffset, sy + h * SWITCH.holeSpacing, deck + 1 * mm), "radius" : HOUSING_FIXED.insertHole / 2 });
-                cuts = append(cuts, qCreatedBy(iid, EntityType.BODY));
-            }
             contents = [[vector(bx0 + 0.5 * mm, min(wallY + nY * (face + 0.5 * mm), wallY + nY * (face + 0.5 * mm + BATTERY.thick)), z0 + SLED.floor),
                          vector(bx0 + 0.5 * mm + BATTERY.length, max(wallY + nY * (face + 0.5 * mm), wallY + nY * (face + 0.5 * mm + BATTERY.thick)), z0 + SLED.floor + BATTERY.height),
-                         "Battery (placeholder)"],
-                        [vector(sx - SWITCH.plateAlong / 2, sy - SWITCH.plateAcross / 2, deck), vector(sx + SWITCH.plateAlong / 2, sy + SWITCH.plateAcross / 2, zTop),
-                         "Switch plate (placeholder)"]];
+                         "Battery (placeholder)"]];
             used = bt + w;
-            name = "Swervo sled: battery and power switch";
-            if (face + tDepth > room - 1 * mm)
-                throw regenError("The switch tower is wider than the basket.", []);
+            name = "Swervo sled: battery";
+        }
+        else if (params.sledType == SledType.SWITCH)
+        {
+            // The power switch: a shelf at the rim, reaching across from the plate, two ribs under it; the
+            // switch's plate on top (flush with the rim, rocker up), its body hanging below through a cut-out,
+            // 3 M3s through the switch plate's slots and the shelf, nylocks underneath. Prints on its back.
+            const sh = 4 * mm;                               // shelf thickness
+            const deck = zTop - SWITCH.plateThick;
+            const reach = SWITCH.plateAcross + 2 * mm;
+            parts = append(parts, sledBox(context, id + "shelf", x0, x1, wallY, nY, face - 0.5 * mm, face + reach, deck - sh, deck));
+            for (var e in [0, 1])
+            {
+                // Rib: a triangle under each end of the shelf, 45 degrees back down to the plate.
+                const rx = e == 0 ? x0 : x1 - 3 * mm;
+                const ribId = id + ("rib" ~ toString(e));
+                const ribSketch = newSketchOnPlane(context, ribId + "sketch", { "sketchPlane" : plane(vector(rx, 0 * mm, 0 * mm), vector(1, 0, 0), vector(0, 1, 0)) });
+                const yA = wallY + nY * (face - 0.5 * mm);
+                const yB = wallY + nY * (face + reach);
+                skPolyline(ribSketch, "rib", { "points" : [vector(yA, deck - sh), vector(yB, deck - sh), vector(yA, deck - sh - (reach + 0.5 * mm)), vector(yA, deck - sh)] });
+                skSolve(ribSketch);
+                opExtrude(context, ribId, { "entities" : qSketchRegion(ribId + "sketch"), "direction" : vector(1, 0, 0), "endBound" : BoundingType.BLIND, "endDepth" : 3 * mm });
+                opDeleteBodies(context, ribId + "deleteSketch", { "entities" : qCreatedBy(ribId + "sketch", EntityType.BODY) });
+                parts = append(parts, qCreatedBy(ribId, EntityType.BODY));
+            }
+            const sx = xc;
+            const sy = wallY + nY * (face + reach / 2);
+            fCuboid(context, id + "switchCut", {
+                    "corner1" : vector(sx + SWITCH.bodyOffset - SWITCH.bodyAlong / 2 - 0.5 * mm, sy - SWITCH.bodyAcross / 2 - 0.5 * mm, deck - sh - 1 * mm),
+                    "corner2" : vector(sx + SWITCH.bodyOffset + SWITCH.bodyAlong / 2 + 0.5 * mm, sy + SWITCH.bodyAcross / 2 + 0.5 * mm, deck + 1 * mm) });
+            cuts = append(cuts, qCreatedBy(id + "switchCut", EntityType.BODY));
+            for (var h = -1; h <= 1; h += 1)
+            {
+                const hp = vector(sx + SWITCH.holeOffset, sy + h * SWITCH.holeSpacing);
+                fCylinder(context, id + ("switchHole" ~ toString(h + 1)), { "bottomCenter" : vector(hp[0], hp[1], deck - sh - 1 * mm),
+                        "topCenter" : vector(hp[0], hp[1], deck + 1 * mm), "radius" : HOUSING_FIXED.clearanceHole / 2 });
+                cuts = append(cuts, qCreatedBy(id + ("switchHole" ~ toString(h + 1)), EntityType.BODY));
+                if (params.includeCots)
+                {
+                    cotsScrew(context, id + ("cotsSwitchScrew" ~ toString(h + 1)), vector(hp[0], hp[1], zTop), vector(0, 0, -1), 10 * mm);
+                    cotsNut(context, id + ("cotsSwitchNut" ~ toString(h + 1)), vector(hp[0], hp[1], deck - sh), vector(0, 0, -1));
+                }
+            }
+            if (sy - SWITCH.bodyAcross / 2 < min(wallY, wallY + nY * room) || sy + SWITCH.bodyAcross / 2 > max(wallY, wallY + nY * room))
+                throw regenError("The switch is wider than the basket.", []);
+            contents = [[vector(sx - SWITCH.plateAlong / 2, sy - SWITCH.plateAcross / 2, deck), vector(sx + SWITCH.plateAlong / 2, sy + SWITCH.plateAcross / 2, zTop),
+                         "Switch plate (placeholder)"],
+                        [vector(sx + SWITCH.bodyOffset - SWITCH.bodyAlong / 2, sy - SWITCH.bodyAcross / 2, deck - SWITCH.bodyDepth),
+                         vector(sx + SWITCH.bodyOffset + SWITCH.bodyAlong / 2, sy + SWITCH.bodyAcross / 2, deck), "Switch body (placeholder)"]];
+            used = face + reach;
+            name = "Swervo sled: power switch";
         }
         else
         {
