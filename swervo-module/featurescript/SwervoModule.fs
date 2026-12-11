@@ -1014,18 +1014,18 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
                 const lu1 = sgn > 0 ? xMid + cw + 2.5 * mm : xMid - cw + 6 * mm;
                 faceParts = append(faceParts, faceBox(context, id + ("camLip" ~ tag), faceY, lu0, lu1, cd, cd + 2.5 * mm, cz0 - 3 * mm, cz1));
             }
-            const ledgeId = id + "camLedge";
-            const ledgeSketch = newSketchOnPlane(context, ledgeId + "sketch", { "sketchPlane" : plane(vector(xMid - cw, 0 * mm, 0 * mm), vector(1, 0, 0), vector(0, 1, 0)) });
-            skPolyline(ledgeSketch, "ledge", { "points" : [vector(faceY + wall - 0.5 * mm, cz0), vector(faceY + cd, cz0), vector(faceY + wall - 0.5 * mm, cz0 - (cd - wall + 0.5 * mm)),
-                    vector(faceY + wall - 0.5 * mm, cz0)] });
-            skSolve(ledgeSketch);
-            opExtrude(context, ledgeId, { "entities" : qSketchRegion(ledgeId + "sketch"), "direction" : vector(1, 0, 0), "endBound" : BoundingType.BLIND, "endDepth" : 2 * cw });
-            opDeleteBodies(context, ledgeId + "deleteSketch", { "entities" : qCreatedBy(ledgeId + "sketch", EntityType.BODY) });
-            faceParts = append(faceParts, qCreatedBy(ledgeId, EntityType.BODY));
+            // Two posts up from the basket floor that it rests on (a 45 degree ledge would reach the floor anyway).
+            for (var sgn in [-1, 1])
+            {
+                const pu0 = sgn > 0 ? xMid + cw - 8 * mm : xMid - cw - 2.5 * mm;
+                const pu1 = sgn > 0 ? xMid + cw + 2.5 * mm : xMid - cw + 8 * mm;
+                faceParts = append(faceParts, faceBox(context, id + ("camPost" ~ (sgn > 0 ? "P" : "N")), faceY, pu0, pu1, wall - 0.5 * mm, cd,
+                        bottom + FRAME.basketFloor - 0.01 * mm, cz0));
+            }
             fCylinder(context, id + "camWindow", { "bottomCenter" : vector(xMid, faceY - 1 * mm, FACE.camZ), "topCenter" : vector(xMid, faceY + wall + 1 * mm, FACE.camZ),
                     "radius" : FACE.camWindow / 2 });
             faceCuts = append(faceCuts, qCreatedBy(id + "camWindow", EntityType.BODY));
-            if (cz0 - (cd - wall) < bottom + FRAME.basketFloor)
+            if (cz0 < bottom + FRAME.basketFloor)
                 throw regenError("The webcam sits too low in the face.", []);
             if (eyeZ - bodyZOff - (FACE.sg90TabSpan / 2 + 3 * mm) < cz1 + 1 * mm || eyeZ - holeR < cz1 + 1 * mm)
                 reportFeatureWarning(context, id, "The webcam bay runs into the eyes or their servo cradles: check the face.");

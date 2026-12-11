@@ -214,7 +214,7 @@ basket's ends (`FACE.recess`), leaving room in front of it for the eyebrows
   its body through the cradle, its tabs screwed to the cradle's back.
 - **Webcam**: a bay below between the eyes, lens against a window in the
   wall; it slides down in from the top between side walls with lips behind
-  it, onto a 45° ledge.
+  it, onto two posts up from the basket floor.
 - The face's outer wall has no rails or accessory holes; the inner wall's
   rails still take a sled (the Servo Hub, say).
 
