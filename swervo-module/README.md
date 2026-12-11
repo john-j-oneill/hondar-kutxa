@@ -49,12 +49,13 @@ outermost bolt slot opens through the inner edge, the gearbox pocket's outer
 flat is cut back by 1–2 mm. The servo bracket stays inside the square: it
 slides ±1.5 mm round 44.5 mm, which takes a 158–164 mm belt.
 
-At three corners of the square (all but the outer corner over the wheel) the
-top plate carries a pillar down to the bottom of the lower plate, about 53 mm,
-for the frame (the baskets, below) to hang on. The inner-corner pillar is
-14 mm square (`cornerPillar`); the two outer-corner ones are mirror images,
-10 mm along the edge and 7 mm in from the outer edge, which is what the
-motor's gearbox leaves (the servo bracket would leave 7.4). Straight ahead the
+The top plate is an L: the 20 mm square at its inner corner, past the
+80 mm strips the baskets cover, is cut away. Under each of its two inner
+faces stand two frame pillars, one at each end of that strip, from the top
+plate down to the bottom of the lower plate (about 53 mm), for the baskets
+(below) to hang on. All four are the same, 10 mm deep and 7 mm across,
+which is what the motor's gearbox and the servo bracket leave
+(`cornerPillar` caps them at 14). Straight ahead the
 wheel reaches 29 mm. As it turns, its tread corners reach out to a peak of
 31.6 mm (counting them as square) at about 23.5°, and come back in to
 29.4 mm at 45°. Set `outerEdge` to 32 if the plate edge has to cover that peak. The drive is a 160 mm GT2 belt
@@ -117,28 +118,22 @@ would hit.
 The robot is four modules in the corners of a 400 mm square
 (`FRAME.robotSize`) and four **Swervo basket**s between them, each a tub
 188 mm long, 80 mm wide in from the robot's side (`basketWidth`) and 55 mm
-deep, its top flush with the top plates. Its end walls carry on across the
-module's face to the inner dovetail, so the joint is still 100 mm wide. The
+deep, its top flush with the top plates. The
 hubs and battery stand on edge in it (a hub then stands about 50 mm above
 the basket). All four baskets are the same part, and each prints as built,
 floor down, without supports.
 
-**The joint is a dovetail; the bolts only keep it snug.** On both inner
-faces of a module's top plate, a block juts 6 mm into the bay at the inner
-corner and at the outer corner (clear of the gearbox), each carrying a
-vertical dovetail tail (6 mm at the neck, 9 at the tip, 4 deep, 42 tall)
-whose top slopes down 45° to the tip. A basket's end walls have matching
-slots, open at the bottom. Lowered from above between two modules, the
-slots drop over the tails until the basket hangs on their sloped tops,
-which also pull it in against the blocks. Then three M3 bolts per end, to
-keep it snug and stop it twisting: two through the basket's wall, the inner
-tail and the inner pillar, with a washer and nylock on the pillar's back
-face, and one through the basket's wall into a heat-set insert in the outer
-tail (blind: the servo bracket is right behind it on one face). Those bolts sit at different
-heights on a module's +X face (6 and 26 mm under the plate) and +Y face (13
-and 19), so the pairs through the inner pillar miss each other; so each
-basket has an A end (module's +X face) and a B end (the next module's +Y
-face), and goes in one way round.
+**The joint is a dovetail; the screws only keep it snug.** On both inner
+faces of a module's top plate, a block juts 6 mm into the bay from each
+pillar, each carrying a vertical dovetail tail (6 mm at the neck, 9 at the
+tip, 4 deep, 42 tall) whose top slopes down 45° to the tip. The two on a
+face are mirror images about the middle of the basket's strip (tails 9 mm
+in from each side of it). A basket's end walls have matching slots, open at
+the bottom. Lowered from above between two modules, the slots drop over
+the tails until the basket hangs on their sloped tops, which also pull it
+in against the blocks. Then one M3 per tail, through the basket's end wall
+into a heat-set insert in the tail, keeps it snug and stops it twisting.
+Both ends of a basket are the same, so it goes in either way round.
 
 The feature dialog has the dovetail clearance (each side, default 0.2 mm:
 print one basket end and check it slides on with a push) and a placeholder
@@ -147,8 +142,8 @@ box, on edge, to check what fits: a Control or Expansion Hub (143 × 103 ×
 90.5 × 23). The
 outer wall has two rows of M3 holes every 16 mm for bolting things on, and
 each end wall a big opening between the dovetails for wiring into the
-modules. Mate connectors at the bolt holes pair with the modules' "Frame
-bolt hole" connectors.
+modules. Mate connectors at the screw holes pair with the modules' "M3
+insert in a frame dovetail" connectors.
 
 Still to do: cut-outs and holders for the contents (Control Hub USB edge,
 battery latch and lead, Servo Hub, the eyes and webcam), once the parts'
@@ -245,7 +240,7 @@ Bought parts:
 | 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength` |
 | 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength` |
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–164 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) |
-| 18 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 2 outer dovetails |
+| 20 | M3 heat-set inserts (4.0 mm hole, up to 6 mm deep) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 4 frame dovetails |
 | 2 | DIN 9021 (large) M3 washer | axle ends; each clamps a 608's inner ring |
 | 1 | M3 × 60 (`#swervo_axleBolt`) and nylock | right through the axle: clamps both 608 inner rings and the two halves together |
 | 4 | M3 × ~10 | fork arms to fork top (heads sunk into the plate) |
@@ -256,8 +251,7 @@ Bought parts:
 | 2 | M3 × ~8 (`#swervo_pulleyClampScrew`) | drive pulley clamps |
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) |
 | 4 | M3 × 6 | AS5600 board up into the bosses under its pad |
-| 4 | M3 × 35, washer and nylock nut | baskets to the module, through the inner pillar (2 per inner face: basket wall 3 mm, tail 4, block 6, pillar 14, washer and nut) |
-| 2 | M3 × 10 and an insert (threadlocker) | baskets into the outer dovetails (1 per inner face: basket wall 3 mm, then about 6 into the insert) |
+| 4 | M3 × 10 (threadlocker) | baskets into the inserts in the module's dovetails (one per tail: basket wall 3 mm, then about 6 into the insert) |
 
 Printed parts (PETG unless noted):
 
@@ -270,7 +264,7 @@ Printed parts (PETG unless noted):
 | 2 × tread | TPU, printed onto the wheel with a multi-material printer |
 | Bevel pinion + spacer + 608 sleeve (one part) | pinion toe down on the bed (use a brim): the teeth widen upward and the lip under the 608 is chamfered, so no supports |
 | Lower plate (with posts) | |
-| Top plate | upside down, so the gearbox pocket and 6003 seat open upward and the frame pillars and dovetails stand straight up (no supports: the dovetails' sloped tops print as 45° overhangs; the frame bolt holes print sideways) |
+| Top plate | upside down, so the gearbox pocket and 6003 seat open upward and the frame pillars and dovetails stand straight up (no supports: the dovetails' sloped tops print as 45° overhangs; their insert holes print sideways) |
 | Servo bracket | |
 | Servo pulley (36T GT2) | top face up; pause at `#swervo_pauseServoPulleyMagnet` and drop the magnet in. The top of the teeth slopes out at 30° instead of a flat flange, so it needs no supports |
 | Drive pulley on the hex (28T) | upside down, clamp hub on the bed and sleeve up: the cone under its flange and the sloped top flange both print without supports |
