@@ -163,7 +163,10 @@ and BR, one **Swervo basket** ticked Front, Left, Back and Right, and a
 each spot. Robot coordinates: the origin in the middle of the robot on the
 floor, +Y to the front, +X to the right. With nothing ticked a part is built
 at the origin, as before, for printing or on its own; the module's print
-layout ignores the boxes.
+layout ignores the boxes. Mate connectors are off by default (tick "Mate
+connectors" on a module or basket to put one together in an Assembly
+instead); copies to the other spots never carry them, only the first one
+does.
 
 ### Sleds: what goes in a basket
 

@@ -327,7 +327,9 @@ function placeCopies(context is Context, id is Id, places is array)
             transforms = append(transforms, places[i] * inverse(places[0]));
             names = append(names, "copy" ~ toString(i));
         }
-        opPattern(context, id + "copies", { "entities" : qCreatedBy(id, EntityType.BODY), "transforms" : transforms, "instanceNames" : names });
+        // Copy the parts only: copied mate connectors come out loose, not owned by their parts.
+        opPattern(context, id + "copies", { "entities" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID),
+                "transforms" : transforms, "instanceNames" : names });
     }
 }
 
@@ -371,6 +373,8 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
         }
         annotation { "Name" : "Show the hex drive shaft", "Default" : true }
         params.showShafts is boolean;
+        annotation { "Name" : "Mate connectors (only for putting it together in an Assembly)", "Default" : false }
+        params.mateConnectors is boolean;
         annotation { "Name" : "Lay out for printing (use a separate instance, not the one your assembly uses)", "Default" : false }
         params.printLayout is boolean;
         if (!params.printLayout)
@@ -413,6 +417,8 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
             setVariable(context, "swervo_" ~ entry.key, entry.value);
         if (housingOut.warning != "")
             reportFeatureWarning(context, id, housingOut.warning);
+        if (!params.printLayout && !params.mateConnectors)
+            opDeleteBodies(context, id + "noMates", { "entities" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.MATE_CONNECTOR) });
         if (!params.printLayout)
         {
             var places = [];
@@ -818,6 +824,8 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
     {
         annotation { "Name" : "Dovetail clearance (each side)" }
         isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
+        annotation { "Name" : "Mate connectors (only for putting it together in an Assembly)", "Default" : false }
+        params.mateConnectors is boolean;
         annotation { "Group Name" : "Where on the robot (none ticked: at the origin)", "Collapsed By Default" : false }
         {
             basketCheckboxes(params);
@@ -946,6 +954,8 @@ export const swervoBasket = defineFeature(function(context is Context, id is Id,
         for (var m = 0; m < size(mates); m += 1)
             addMate(context, id + ("mateBolt" ~ toString(m)), mates[m].at, vector(0, 0, 1), mates[m].z, basket,
                     m < 2 ? "Frame screw (A end; pairs with module A's insert)" : "Frame screw (B end; pairs with module B's insert)");
+        if (!params.mateConnectors)
+            opDeleteBodies(context, id + "noMates", { "entities" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.MATE_CONNECTOR) });
         placeCopies(context, id, basketPlacements(params));
     });
 
