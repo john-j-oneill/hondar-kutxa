@@ -205,13 +205,17 @@ The outreach layout: a Bioenno 6 Ah sled in the left and right baskets (in
 parallel, on the outer wall, on the 5 rails nearer the rear), the Control Hub
 alone on the rear basket's outer wall (two hubs face to face leave no room for
 their plugs; one hub has all the ports this robot needs), and the face on the
-front basket with the Servo Hub (rails 1–3) and the power panel (switch and
-charge port, rails 5–7) on its inner wall. The webcam goes in past the inner
+front basket with the power panel (switch and charge port, rails 5–7) on its
+inner wall. The Servo Hub lies against the rear basket's inner wall on the
+robot's middle side, beside the Control Hub, so every harness ends at the rear;
+the face's servos come to it on their own patch cable, through a keystone jack in
+the front basket's inner wall. The webcam goes in past the inner
 wall's sleds, so fit it first. How it's all wired: [WIRING.md](WIRING.md).
 
 Every basket's inner wall has pairs of zip-tie slots (3.5 × 1.8 mm) midway
-between its rails, 8 and 24 mm below the rim, for the cable trunks
-(`FRAME.tieSlotZs`).
+between its rails, 8 and 24 mm below the rim, for the cable ring round the
+robot's middle (`FRAME.tieSlotZs`), and two rows of M3 holes (38.1 mm apart,
+`FRAME.innerHoleZs`) for bolting things to its middle side, such as the Servo Hub.
 
 ### The face: eyes and webcam
 

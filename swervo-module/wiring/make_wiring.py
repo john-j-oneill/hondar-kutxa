@@ -20,7 +20,8 @@ def P(x, y):
 # ---- places (mm) ----
 RING = 114                   # the cable ring: along the middle-side faces of the baskets' inner walls (at +-120),
                              # tied through the walls' zip-tie slots, 100-116 mm up
-SERVO_HUB = (-55, 131)
+SERVO_HUB = (0, -112)         # lying on the rear basket's inner wall, middle side (under the ring), beside the Control Hub
+FACE_JACK = (-38, 117)       # the face's keystone, in the front basket's inner wall, between rails 2 and 3
 BUS = (52, 131)              # splitters and fuses, hanging under the power panel
 PANEL = (52, 128)
 CH = (0, -179)
@@ -120,8 +121,8 @@ cable("P6", POWER, "Battery bus (B1)", "Power switch", "bus to switch, 20 A main
       PP30 + " : XT30 (to suit the REV switch)", [BUS, (PANEL[0] - 14, PANEL[1])], vert=80)
 cable("P7", POWER, "Power switch", "Switched bus (B2)", "switch to the switched splitter", "14 AWG pair",
       "XT30 : " + PP30, [(PANEL[0] - 14, PANEL[1]), (BUS[0] - 2, BUS[1] + 4)], vert=80)
-cable("P8", POWER, "Switched bus (B2)", "Servo Hub", "Servo Hub power", "16 AWG pair", PP30 + " : XT30",
-      [BUS, (BUS[0], 146), (SERVO_HUB[0], 146), SERVO_HUB], vert=120)
+cable("P8", POWER, "Control Hub (2nd XT30)", "Servo Hub", "Servo Hub power, daisy-chained through the Control Hub", "16 AWG pair",
+      "XT30 : Servo Hub power terminals", [(CH[0] + 40, CH[1]), (CH[0] + 40, -124), (SERVO_HUB[0] + 30, SERVO_HUB[1])], vert=100)
 cable("P9", POWER, "Switched bus (B2)", "Control Hub", "Control Hub power", "14 AWG pair", PP30 + " : XT30",
       via(rev(dev(BUS)), dev((CH[0] + 55, CH[1]))), vert=200)
 for i, (name, port) in enumerate([("FL", 0), ("FR", 1), ("BL", 2), ("BR", 3)]):
@@ -136,17 +137,18 @@ for i, (name, port) in enumerate([("FL", 0), ("FR", 1), ("BL", 2), ("BR", 3)]):
           via(blk, dev((hx + 6, CH[1]))), vert=120)
 for i, (name, ch) in enumerate([("FL", 0), ("FR", 1), ("BL", 2), ("BR", 3)]):
     cable("V%d" % (i + 1), SERVO, name + " block: servo pair + PWM", "Servo Hub channel %d" % ch,
-          "steering servo, 6 V (stall about 2.5 A): power on the Powerpoles, PWM from N%d" % (i + 1),
+          "steering servo, 6 V (stall about 2.5 A): power on the Powerpoles; its PWM comes in N%d and joins it at the Servo Hub" % (i + 1),
           "20 AWG pair + N%d's PWM wire" % (i + 1), PP15 + " (white 6 V, blue GND; in the 2 x 2 block) : servo 3-pin at the Servo Hub",
-          via(from_block(name), dev((SERVO_HUB[0] - 10 + 4 * ch, SERVO_HUB[1]))), vert=120)
-cable("S5", SERVO, "Left eye SG90", "Servo Hub channel 4", "eye", "servo lead (+ extension)", "servo 3-pin : servo 3-pin",
-      [EYES[0], (EYES[0][0], 146), (SERVO_HUB[0] + 8, 146), (SERVO_HUB[0] + 8, SERVO_HUB[1])], vert=60)
-cable("S6", SERVO, "Right eye SG90", "Servo Hub channel 5", "eye", "servo lead + extension", "servo 3-pin : servo 3-pin",
-      [EYES[1], (EYES[1][0], 146), (SERVO_HUB[0] + 10, 146), (SERVO_HUB[0] + 10, SERVO_HUB[1])], vert=60)
-cable("S7", SERVO, "Eyebrow SG90", "Control Hub servo 0 (5 V)", "eyebrows", "22 AWG servo extension", "servo 3-pin : servo 3-pin",
-      via(rev(dev(BROW, 10)), dev((CH[0] + 40, CH[1]))), vert=150)
-cable("D1", DATA, "Control Hub RS-485", "Servo Hub RS-485", "Servo Hub link", "JST-PH 3", "JST-PH 3 : JST-PH 3 (REV RS-485 cable)",
-      via(rev(dev(SERVO_HUB)), dev((CH[0] - 64, CH[1]))), vert=150)
+          via(from_block(name), [(SERVO_HUB[0] - 10 + 4 * ch, -RING), (SERVO_HUB[0] - 10 + 4 * ch, SERVO_HUB[1])]), vert=120)
+cable("F1", SERVO, "Servo Hub channels 4 (eyes) and 5 (eyebrows)", "Face keystone (front basket inner wall)",
+      "the face's servos: 3 x power, 3 x GND, eye PWM, eyebrow PWM", "Ethernet patch cable (stranded), cut at the hub end",
+      "two servo 3-pin plugs (eyes: 2 power, 2 GND, eye PWM; eyebrows: power, GND, eyebrow PWM) : RJ45, booted",
+      via([SERVO_HUB, (SERVO_HUB[0] + 20, -RING)], [(FACE_JACK[0], RING), FACE_JACK]), vert=120)
+cable("F2", SERVO, "Face keystone", "Eye SG90s and eyebrow SG90", "inside the face: each servo its own power and GND pair; both eyes on one PWM",
+      "the servos' own leads (+ 22 AWG extensions)", "keystone punch-down : three servo 3-pin plugs",
+      [FACE_JACK, (FACE_JACK[0], 146), (EYES[0][0], 146), EYES[0]], vert=60)
+cable("D1", DATA, "Control Hub RS-485", "Servo Hub RS-485", "Servo Hub link (over the rear wall)", "JST-PH 3", "JST-PH 3 : JST-PH 3 (REV RS-485 cable)",
+      [(CH[0] - 64, CH[1]), (CH[0] - 64, -124), (SERVO_HUB[0] - 30, SERVO_HUB[1])], vert=120)
 cable("D2", DATA, "Webcam (C920)", "Control Hub USB", "camera", "the webcam's own USB lead (about 1.5 m)", "USB-A : Control Hub USB",
       via(rev(dev(WEBCAM, -10)), dev((CH[0] - 70, CH[1]))), vert=150, bend="25 mm (about 6 x its OD)",
       note="coil the spare in the rear basket (hook-and-loop), loops 50 mm or more across")
@@ -215,8 +217,10 @@ def top_view():
         out.append(text(f[0], f[1] - 16, lab, 9))
     out.append(rect(-71.5, -197, 71.5, -161, fill="#e5e5e5", stroke="#444"))
     out.append(text(0, -184, "Control Hub (on the outer wall, lid in)", 10))
-    out.append(rect(SERVO_HUB[0] - 24, 121, SERVO_HUB[0] + 24, 142, fill="#e5e5e5", stroke="#444"))
-    out.append(text(SERVO_HUB[0], 129, "Servo Hub", 10))
+    out.append(rect(SERVO_HUB[0] - 43, -119, SERVO_HUB[0] + 43, -104.5, fill="#e5e5e5", stroke="#444"))
+    out.append(text(SERVO_HUB[0], -114, "Servo Hub (middle side of the wall)", 8.5))
+    fx, fy = FACE_JACK
+    out.append(rect(fx - 8, 112, fx + 8, 122, fill="#cfe8cf", stroke="#373"))
     out.append(rect(PANEL[0] - 33, 121, PANEL[0] + 33, 139, fill="#fff3c4", stroke="#b80"))
     out.append(text(PANEL[0], 128, "power panel", 9))
     # the face: a strip along the front basket's outer wall; the webcam just behind it
@@ -230,12 +234,12 @@ def top_view():
         out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#999" stroke-width="0.8"/>' % (ax, ay, bx, by + 4))
         for i, l in enumerate(lines):
             out.append(text(tx, ty - i * 11 / S, l, 10, fill="#333"))
-    callout((PANEL[0], 121), 55, 92, ["Power panel (front basket, inner wall, rails 5-7):",
+    callout((PANEL[0], 121), 40, 92, ["Power panel (front basket, inner wall, rails 5-7):",
                                       "REV switch + charge / shore port.",
                                       "Bus B1, B2 and fuses F3, F4 hang under it."])
-    callout((SERVO_HUB[0], 121), -55, 52, ["Servo Hub (rails 1-3):", "4 steering servos + 2 eyes"])
+    callout((FACE_JACK[0], 112), -55, 52, ["Face keystone: the eyes and eyebrows'", "patch cable from the Servo Hub"])
     callout((-60, 192), -60, 20, ["Face strip: eyes, eyebrows (outer wall)"])
-    callout((0, -161), 0, -70, ["Control Hub: 4 motors, 4 encoders,", "4 AS5600 (analog), eyebrow servo,", "webcam USB, RS-485 to the Servo Hub"])
+    callout((0, -104), 0, -60, ["Control Hub (inside) and Servo Hub (outside the wall):", "4 motors, 4 encoders, 4 AS5600s; 4 steering", "servos, the eyes (one channel) and eyebrows"])
     out.append(text(0, 0, "FRONT is up", 12, fill="#999"))
     # cables
     offs = {}

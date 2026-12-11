@@ -231,7 +231,9 @@ const FRAME = {
     "basketWall" : 3 * millimeter,
     "basketFloor" : 3 * millimeter,
     "slotBacking" : 3 * millimeter,     // Basket wall left behind each slot (the bolts go through it)
-    "tieSlotZs" : [8 * millimeter, 24 * millimeter],   // Zip-tie slot pairs in the baskets' inner walls: centres this far below the rim
+    "tieSlotZs" : [8 * millimeter, 24 * millimeter],
+    "innerHoleZs" : [50 * millimeter, 88.1 * millimeter],   // M3 hole rows through the inner walls (heights): 38.1 apart, for the Servo Hub
+    "faceKeystoneZ" : 80 * millimeter,  // the face basket's keystone cut-out (its bottom), in the inner wall   // Zip-tie slot pairs in the baskets' inner walls: centres this far below the rim
     "tieSlotWidth" : 3.5 * millimeter,  // ... for ties up to 2.5 mm wide
     "tieSlotHeight" : 1.8 * millimeter, // ... and 1.2 thick
     "basketWidth" : 80 * millimeter,    // Basket tub's width in from the robot's side (hubs and battery stand on edge in it);
@@ -1272,6 +1274,36 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                         "corner2" : vector(g.accessoryXs[ti] + FRAME.tieSlotWidth / 2, yIn + 1 * mm, top - tz + FRAME.tieSlotHeight / 2) });
                 cuts = append(cuts, qCreatedBy(tid, EntityType.BODY));
             }
+        }
+        // M3 holes through the inner wall, between the rails, two rows 38.1 mm apart: for bolting things to
+        // the wall's middle side, in the robot's open middle. The Servo Hub lies there on the rear basket
+        // (its holes are 76.2 x 38.1: three rail pitches, to 0.6 mm, which its #10 holes take up), nylocks
+        // inside the basket. On the face, the keystone takes one spot.
+        const faceKeyI = 1;                                  // the face's keystone: between rails 2 and 3
+        for (var hi = 0; hi < size(g.accessoryXs); hi += 1)
+        {
+            if (face && hi == faceKeyI)
+                continue;
+            for (var hz in FRAME.innerHoleZs)
+            {
+                const hid = id + ("inHole" ~ toString(hi) ~ "_" ~ toString(roundToPrecision(hz / mm, 0)));
+                fCylinder(context, hid, { "bottomCenter" : vector(g.accessoryXs[hi], yIn - wall - 1 * mm, hz), "topCenter" : vector(g.accessoryXs[hi], yIn + 1 * mm, hz),
+                        "radius" : HOUSING_FIXED.clearanceHole / 2 });
+                cuts = append(cuts, qCreatedBy(hid, EntityType.BODY));
+            }
+        }
+        if (face)
+        {
+            // The face's own patch cable (eyes and eyebrows: see WIRING.md) plugs into a keystone jack in the
+            // inner wall, from the robot's middle; the wall is thinned to 2 mm round it, inside, for its latch.
+            const kx = g.accessoryXs[faceKeyI];
+            const kz0 = FRAME.faceKeystoneZ;
+            const kz1 = kz0 + MODULE_PORT.keystoneH;
+            fCuboid(context, id + "faceKeystone", { "corner1" : vector(kx - MODULE_PORT.keystoneW / 2, yIn - wall - 1 * mm, kz0),
+                    "corner2" : vector(kx + MODULE_PORT.keystoneW / 2, yIn + 1 * mm, kz1) });
+            fCuboid(context, id + "faceKeystoneThin", { "corner1" : vector(kx - 9.5 * mm, yIn - wall - 1 * mm, kz0 - 3 * mm),
+                    "corner2" : vector(kx + 9.5 * mm, yIn - MODULE_PORT.wall, kz1 + 1 * mm) });
+            cuts = concatenateArrays([cuts, [qCreatedBy(id + "faceKeystone", EntityType.BODY), qCreatedBy(id + "faceKeystoneThin", EntityType.BODY)]]);
         }
         // M3 holes along the outer wall, between the rails, two rows, for bolting accessories on: the bolt
         // goes on through a sled's outer flange (which has the same holes) to a nylock inside the sled.
