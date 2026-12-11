@@ -901,7 +901,8 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         const mm = millimeter;
         const g = basketGeometry();
         const c = params.dovetailFit;
-        const nSlots = params.sledType == SledType.BATTERY_SWITCH ? 9 : (params.sledType == SledType.HUB ? 8 : 5);
+        // (The Servo Hub's sled takes 6 rails so its mounting bolts land between the slots.)
+        const nSlots = params.sledType == SledType.BATTERY_SWITCH ? 9 : (params.sledType == SledType.HUB ? 8 : 6);
         const f = params.firstRail - 1;
         if (f + nSlots > size(g.railXs))
             throw regenError("This sled needs " ~ toString(nSlots) ~ " rails and the basket has " ~ toString(size(g.railXs)) ~
@@ -998,12 +999,15 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         }
         else
         {
-            // A hub standing on edge, its back on four bosses on the plate, M3s through its own mounting
-            // holes into inserts in the bosses; its plugs face across the basket.
+            // A hub standing on edge, its back flat on the plate. M3s go through its own mounting holes and
+            // the plate, between the rail slots, into hex nuts in pockets in the plate's back; once the sled
+            // is in the basket, the wall keeps the nuts in. Its plugs are on the ledge round its raised lid,
+            // so the lid is the furthest it reaches across.
             const part = params.sledType == SledType.HUB ? HUB : SERVO_HUB;
-            const bossLen = 3 * mm;
             const hz0 = z0 + 3 * mm;
             const hzc = hz0 + part.height / 2;
+            const nutAF = 5.5 * mm + 0.3 * mm;
+            const nutDepth = 2.6 * mm;
             var b = 0;
             for (var sa in [-1, 1])
             {
@@ -1011,21 +1015,25 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
                 {
                     const px = xc + sa * part.holeAlong / 2;
                     const pz = hzc + sc * part.holeAcross / 2;
-                    fCylinder(context, id + ("boss" ~ toString(b)), { "bottomCenter" : vector(px, wallY + nY * (face - 0.5 * mm), pz),
-                            "topCenter" : vector(px, wallY + nY * (face + bossLen), pz), "radius" : 4.5 * mm });
-                    parts = append(parts, qCreatedBy(id + ("boss" ~ toString(b)), EntityType.BODY));
-                    fCylinder(context, id + ("insert" ~ toString(b)), { "bottomCenter" : vector(px, wallY + nY * (face + bossLen + 1 * mm), pz),
-                            "topCenter" : vector(px, wallY + nY * (face + bossLen - HOUSING_FIXED.insertDepth), pz), "radius" : HOUSING_FIXED.insertHole / 2 });
-                    cuts = append(cuts, qCreatedBy(id + ("insert" ~ toString(b)), EntityType.BODY));
+                    for (var k = f; k < f + nSlots; k += 1)
+                    {
+                        if (abs(px - g.railXs[k]) < SLED.railFlare / 2 + c + HOUSING_FIXED.clearanceHole / 2 + 0.6 * mm)
+                            throw regenError("A mounting bolt lands on a rail slot.", ["firstRail"]);
+                    }
+                    fCylinder(context, id + ("bolt" ~ toString(b)), { "bottomCenter" : vector(px, wallY - 1 * mm, pz),
+                            "topCenter" : vector(px, wallY + nY * (face + 1 * mm), pz), "radius" : HOUSING_FIXED.clearanceHole / 2 });
+                    cuts = append(cuts, qCreatedBy(id + ("bolt" ~ toString(b)), EntityType.BODY));
+                    cuts = append(cuts, hexPrism(context, id + ("nut" ~ toString(b)), vector(px, wallY + nY * (SLED.wallGap - 0.5 * mm), pz),
+                            vector(0, nY, 0), nutDepth + 0.5 * mm, nutAF, 0 * mm));
                     b += 1;
                 }
             }
-            const h0 = face + bossLen;
+            const h0 = face;
             const h1 = h0 + part.thick;
             contents = [[vector(xc - part.length / 2, min(wallY + nY * h0, wallY + nY * h1), hz0),
                          vector(xc + part.length / 2, max(wallY + nY * h0, wallY + nY * h1), hz0 + part.height),
                          (params.sledType == SledType.HUB ? "Hub" : "Servo Hub") ~ " (placeholder)"]];
-            used = h1 + 20 * mm;                             // and about 20 mm for its plugs
+            used = h1;
             name = params.sledType == SledType.HUB ? "Swervo sled: Control or Expansion Hub" : "Swervo sled: Servo Hub";
         }
         const sled = qUnion(parts);
