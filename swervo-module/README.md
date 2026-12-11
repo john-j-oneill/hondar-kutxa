@@ -191,7 +191,7 @@ out by the plate. Sizes come from REV's STEP models.
 A basket is 74 mm inside. Two hubs face to face take about 72 mm (their
 lids 2.4 mm apart, with the plugs on the ledges round them); the battery and
 the Servo Hub share one easily. Lengthwise only one 143 mm hub fits. The
-feature warns if a sled reaches past the far wall. "Show the part it holds" adds a
+feature warns if a sled reaches past the far wall. "Show the part it holds" (off by default) adds a
 placeholder (not printed) to check fit. Still to do: a catch to hold sleds
 down if the robot tips over, and the eyes and webcam.
 

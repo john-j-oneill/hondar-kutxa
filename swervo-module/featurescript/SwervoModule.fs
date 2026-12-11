@@ -1084,7 +1084,7 @@ export const swervoSled = defineFeature(function(context is Context, id is Id, p
         isInteger(params.firstRail, { (unitless) : [1, 1, 20] } as IntegerBoundSpec);
         annotation { "Name" : "Dovetail clearance (each side)" }
         isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
-        annotation { "Name" : "Show the part it holds (not printed)", "Default" : true }
+        annotation { "Name" : "Show the part it holds (not printed)", "Default" : false }
         params.showContents is boolean;
         annotation { "Name" : "Include COTS parts (screws and nuts)", "Default" : true }
         params.includeCots is boolean;
