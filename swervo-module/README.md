@@ -216,6 +216,21 @@ The outreach layout:
 - **Servo Hub:** lies flat against the robot's middle side of the rear basket's inner wall, bolted
   through its M3 holes.
 
+A competition (FTC-legal) layout uses the same parts:
+- **Rear basket:** the Control Hub and its hat, as above.
+- **One side basket:** the Expansion Hub on one wall (Hub sled), and the REV battery (Battery
+  sled, rails 1–5) with the power switch (Power switch sled, charge port unticked, rails 6–7) on the
+  other.
+  - The Expansion Hub's plugs then face the battery's sleeve with about 7 mm between the hub's lid
+    and the sleeve. The plugs sit below the lid, so stock cables bend over in that space, but it's
+    tight, and there's no room there for a hat.
+- **Front basket:** an intake rather than the face.
+- **The middle:** stays clear for mechanisms. The wiring keeps to a band about 25 mm wide along the
+  baskets' inner walls.
+
+The Expansion Hub's ports sit exactly where the Control Hub's do (checked against REV's STEP models
+of both), so the hub hat fits either.
+
 The face's servos come to the hat on their own patch cable, through a keystone jack in the front
 basket's inner wall. The jack's body reaches into the webcam's way in, so fit the webcam first.
 How it's all wired: [WIRING.md](WIRING.md).
