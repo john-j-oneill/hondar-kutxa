@@ -367,6 +367,8 @@ export const swervoCoupons = defineFeature(function(context is Context, id is Id
                 annotation { "Name" : "Layer height" }
                 isLength(params.layerHeight, LAYER_BOUNDS);
             }
+            annotation { "Name" : "Frame dovetail: a tail (with its insert hole) and slots at 0.1, 0.2, 0.3", "Default" : true }
+            params.dovetailCoupons is boolean;
         }
     }
     {
@@ -404,6 +406,12 @@ export const swervoCoupons = defineFeature(function(context is Context, id is Id
         }
         if (params.bridgeCoupon)
             items = append(items, bridgeCoupon(context, id + "bridge", params.layerHeight));
+        if (params.dovetailCoupons)
+        {
+            items = append(items, dovetailTailCoupon(context, id + "dtTail"));
+            for (var i = 0; i < 3; i += 1)
+                items = append(items, dovetailSlotCoupon(context, id + ("dtSlot" ~ toString(i)), (i + 1) * 0.1 * millimeter));
+        }
         if (size(items) == 0)
             throw regenError("Tick at least one kind of coupon.");
         layOutForPrinting(context, id + "layout", items);
@@ -544,6 +552,46 @@ function overhangCoupon(context is Context, id is Id, angle is ValueWithUnits) r
  * Floating-hole coupon: a 608 seat opening onto the bed with an 8 mm hole above it and the same four
  * bridge layers as the fork top's seat, to check the bridging before printing the fork.
  */
+/**
+ * Frame dovetail tail, as on the module: a 20 mm tall block with the tail on one face (top 3 mm
+ * under the block's top, sloping 45 degrees to the tip) and an insert hole in the tail at mid
+ * height, to try pressing an insert into the tail's neck.
+ */
+function dovetailTailCoupon(context is Context, id is Id) returns map
+{
+    const mm = millimeter;
+    fCuboid(context, id + "block", { "corner1" : vector(-12 * mm, -10 * mm, 0 * mm), "corner2" : vector(0 * mm, 10 * mm, 20 * mm) });
+    const tail = dovetailSolid(context, id + "tail", vector(0, 0, 0) * mm, vector(1, 0, 0), 0 * mm, 0.5 * mm, 17 * mm);
+    const part = qUnion([qCreatedBy(id + "block", EntityType.BODY), tail]);
+    opBoolean(context, id + "join", { "tools" : part, "operationType" : BooleanOperationType.UNION });
+    fCylinder(context, id + "insert", { "bottomCenter" : vector(FRAME.tailDepth + 1 * mm, 0 * mm, 9 * mm),
+            "topCenter" : vector(FRAME.tailDepth - 6 * mm, 0 * mm, 9 * mm), "radius" : HOUSING_FIXED.insertHole / 2 });
+    opBoolean(context, id + "hole", { "tools" : qCreatedBy(id + "insert", EntityType.BODY), "targets" : part,
+            "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : part, "propertyType" : PropertyType.NAME, "value" : "Dovetail test tail" });
+    return couponItem(part);
+}
+
+/**
+ * Frame dovetail slot at this clearance (each side), as in a basket's end wall: open at the bottom,
+ * the tail slides up into it until the slopes meet. A clearance hole lines up with the tail's insert.
+ * Engraved with the clearance in hundredths.
+ */
+function dovetailSlotCoupon(context is Context, id is Id, clearance is ValueWithUnits) returns map
+{
+    const mm = millimeter;
+    fCuboid(context, id + "block", { "corner1" : vector(0 * mm, -10 * mm, 0 * mm), "corner2" : vector(20 * mm, 10 * mm, 20 * mm) });
+    const part = qCreatedBy(id + "block", EntityType.BODY);
+    var tools = [dovetailSolid(context, id + "slot", vector(0 * mm, 0 * mm, -1 * mm), vector(1, 0, 0), clearance, 2 * mm, 17 * mm + clearance)];
+    fCylinder(context, id + "screw", { "bottomCenter" : vector(-1 * mm, 0 * mm, 9 * mm), "topCenter" : vector(21 * mm, 0 * mm, 9 * mm),
+            "radius" : HOUSING_FIXED.clearanceHole / 2 });
+    tools = append(tools, qCreatedBy(id + "screw", EntityType.BODY));
+    tools = append(tools, couponLabel(context, id + "label", hundredths(clearance), vector(14 * mm, 0 * mm), 5 * mm, 6 * mm, 20 * mm));
+    opBoolean(context, id + "cut", { "tools" : qUnion(tools), "targets" : part, "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : part, "propertyType" : PropertyType.NAME, "value" : "Dovetail test slot " ~ hundredths(clearance) });
+    return couponItem(part);
+}
+
 function bridgeCoupon(context is Context, id is Id, layerHeight is ValueWithUnits) returns map
 {
     const mm = millimeter;

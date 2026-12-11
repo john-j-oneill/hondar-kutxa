@@ -166,6 +166,7 @@ Fits are engraved in hundredths of a mm (`15` = 0.15 mm).
 | M3 clearance hole bar (±0.2 mm) | an M3 drops through without threading | `clearanceHole` in `HOUSING_FIXED` |
 | Overhang cones at 30, 35, 40 and 45° | look at the undersides | `OVERHANG` (the shallowest clean one) |
 | Floating-hole bridge over a 608 seat | 608 presses in from below; look at the bridges | layer height, or untick the floating-hole layers |
+| Frame dovetail: one tail (with an insert hole in it) and slots at 0.1, 0.2 and 0.3 mm a side | press an insert into the tail (does the neck hold?), then slide each slot down over the tail: it should go by hand with no wobble, and the M3 should pull it up snug | "Dovetail clearance" in the basket feature |
 
 The bevel backlash isn't on the plate: it needs a meshing pair, so check it
 on the first module.
