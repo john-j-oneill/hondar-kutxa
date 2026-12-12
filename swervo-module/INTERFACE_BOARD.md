@@ -213,7 +213,17 @@ the face don't change.
 
 ## Layout notes
 
-- **Tools:** lay it out in KiCad, which is free and opens EAGLE files.
+- **Tools:** the KiCad 10 project is in [pcb/](pcb/) (`hubhat.kicad_pro`): the schematic has
+  every net above, and the board has the outline, the connectors placed roughly where this page
+  says, the zip-tie slots, the bottom `GND` pour and the current-carrying net classes. It isn't
+  routed yet.
+  - `pcb/make_kicad.py` generated it. Don't run it again once the project's been edited in KiCad:
+    it overwrites the schematic and the board.
+  - Refs this page doesn't name: E1–E4, K1–K4 and F1–F3 are the leads of encoder plugs 0–3, motor
+    plugs 0–3 and servo plugs 0–2. A1 and A2 are the analog pigtails. H1 is the motor-driver
+    header, H2 the I2C header, B1 `VSERVO` in, B2 battery in, U2 the buck module.
+  - The carrier's hold-down bolt is 11 mm past the board's motor-end edge, so the PCB has no
+    mounting hole; the bolt is marked on the board's User.Drawings layer.
 - **Fabrication:** a two-layer rectangle this size is a few dollars for five from the usual fabs.
 - **Pours:** a `GND` pour on the bottom layer. `SGND` is its own copper, joined to `GND` only at
   JPG.

@@ -43,7 +43,8 @@ FP_HDR2x5 = "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical"
 FP_DIP28 = "Package_DIP:DIP-28_W15.24mm_Socket"
 FP_SJ = "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
 FP_BUCK = "hubhat:Buck_Module_4Pad"
-FP_ZIP = "hubhat:ZipTie_Slots_3mm"
+FP_ZIP = "hubhat:ZipTie_Slots_3mm_P8mm"
+FP_ZIP_WIDE = "hubhat:ZipTie_Slots_3mm_P10.5mm"
 
 SYM_CONN = {2: "Connector_Generic:Conn_01x02", 3: "Connector_Generic:Conn_01x03", 4: "Connector_Generic:Conn_01x04"}
 SYM_RJ45 = "Connector:8P8C"
@@ -84,9 +85,9 @@ for n in range(1, 5):
     m = MODS[n]
     # carrier plugs' leads (hub mode)
     part(f"E{n}", SYM_CONN[4], f"Encoder plug {n - 1} leads ({m})", FP_W26_4,
-         {1: f"ENC_B_{n}", 2: f"ENC_A_{n}", 3: f"ENC_3V3_{n}", 4: "GND"}, (68.5, ENC_Y[n - 1], 0), "carrier")
+         {1: f"ENC_B_{n}", 2: f"ENC_A_{n}", 3: f"ENC_3V3_{n}", 4: "GND"}, (67.0, ENC_Y[n - 1], 0), "carrier")
     part(f"K{n}", SYM_CONN[2], f"Motor plug {n - 1} leads ({m})", FP_W18_2,
-         {1: f"MOT_{n}+", 2: f"MOT_{n}-"}, (77.0, MOTOR_Y[n - 1], 0), "carrier")
+         {1: f"MOT_{n}+", 2: f"MOT_{n}-"}, (73.0, MOTOR_Y[n - 1], 0), "carrier")
     # pigtails and the Servo Hub header (both modes)
     x0 = 3 + (n - 1) * 11.5
     part(f"S{n}", SYM_CONN[3], f"Servo Hub ch {n - 1} ({m})", FP_HDR3,
@@ -114,7 +115,7 @@ part("F3", SYM_CONN[3], "Servo plug 2 leads (eyebrows)", FP_W22_3,
 jumpers = [(f"JP{n}E", f"ENC_3V3_{n}", "+3V3_T", (51.5, MOTOR_Y[n - 1] - 4.0, 90)) for n in range(1, 5)]
 jumpers += [("JP1A", "AS_3V3_01", "+3V3_T", (10.0, 33.0, 90)), ("JP2A", "AS_3V3_23", "+3V3_T", (10.0, 51.0, 90))]
 jumpers += [(f"JP{n}V", f"SRV_6V_{n}", "VSERVO", (3 + (n - 1) * 11.5 + 9.8, 75.0, 90)) for n in range(1, 5)]
-jumpers += [("JP5L", "FACE_5V_L", "VSERVO", (SERVO_X[0], 77.0, 0)), ("JP5R", "FACE_5V_R", "VSERVO", (66.5, 77.0, 0)),
+jumpers += [("JP5L", "FACE_5V_L", "VSERVO", (69.8, 77.5, 0)), ("JP5R", "FACE_5V_R", "VSERVO", (65.5, 77.0, 0)),
             ("JP5B", "FACE_5V_B", "VSERVO", (SERVO_X[2], 77.0, 0)), ("JPG", "SGND", "GND", (50.0, 62.0, 90))]
 for ref, a, b, pl in jumpers:
     part(ref, SYM_SJ, "Teensy mode: close", FP_SJ, {1: a, 2: b}, pl, "jumpers")
@@ -140,7 +141,10 @@ part("U2", SYM_CONN[4], "5 V buck module (IN+, IN-, OUT+, OUT-)", FP_BUCK,
 
 # Board-only parts (no symbol): zip-tie slot pairs next to each group of soldered leads
 zipties = [(f"ZT{n}", (3 + (n - 1) * 11.5 + 4.0, 92.5, 0)) for n in range(1, 5)]
-zipties += [("ZT5", (2.5, 36.0, 90)), ("ZT6", (2.5, 54.0, 90)), ("ZT7", (SERVO_X[1], 80.5, 0))]
+zipties += [("ZT5", (2.5, 36.0, 90)), ("ZT6", (2.5, 54.0, 90)), ("ZT7", (59.0, 80.5, 0))]
+zipties = [(r, pl, FP_ZIP) for r, pl in zipties]
+# the motor and encoder plugs' leads go over the motor-end edge: one tie per module across both groups
+zipties += [(f"ZT{7 + n}", (82.5, (MOTOR_Y[n - 1] + ENC_Y[n - 1]) / 2, 90), FP_ZIP_WIDE) for n in range(1, 5)]
 
 # --------------------------------------------------------------------------------------------
 # S-expression helpers (just enough to lift symbols out of KiCad's libraries)
@@ -181,8 +185,17 @@ def uq(s):
     return s[1:-1] if s.startswith('"') else s
 
 
-def uid():
-    return str(uuidlib.uuid4())
+_NS = uuidlib.UUID("6f1d2b1e-5a3c-4c7e-9b8a-2d4e6f8a0c11")
+_count = [0]
+
+
+def uid(key=None):
+    """Stable ids, so a rerun keeps the schematic's links to the board: named ones for the root
+    sheet and the symbols, a running count for wires, labels and the like."""
+    if key is None:
+        _count[0] += 1
+        key = f"item {_count[0]}"
+    return str(uuidlib.uuid5(_NS, key))
 
 
 _libcache = {}
@@ -297,7 +310,7 @@ GROUPS = {
 
 
 def build_schematic():
-    root = uid()
+    root = uid("root sheet")
     libs = {}
     items = []
     instances = []
@@ -315,7 +328,7 @@ def build_schematic():
             se = libs[p["sym"]]
             sx, sy = SCH_POS[ref]
             sx, sy = snap(sx), snap(sy)
-            su = uid()
+            su = uid("symbol " + ref)
             p["uuid"] = su
             p["pin_names"] = {n: PIN_NAMES.get((p["sym"], n), "") for n in sym_pins(se)}
             pins = sym_pins(se)
@@ -402,18 +415,22 @@ def build_schematic():
 def write_footprints():
     d = os.path.join(HERE, f"{NAME}.pretty")
     os.makedirs(d, exist_ok=True)
-    zip_fp = f'''(footprint "ZipTie_Slots_3mm" (version 20211014) (generator make_kicad.py) (layer "F.Cu")
-  (descr "Pair of 3 x 1.5 mm slots, 8 mm apart: a zip tie through them holds a group of soldered leads to the board (strain relief)")
+    def zip_fp(pitch):
+        name = f"ZipTie_Slots_3mm_P{pitch:g}mm"
+        h = pitch / 2
+        return name, f'''(footprint "{name}" (version 20211014) (generator make_kicad.py) (layer "F.Cu")
+  (descr "Pair of 3 x 1.5 mm slots, {pitch:g} mm apart: a zip tie through them holds a group of soldered leads to the board (strain relief)")
   (tags "zip tie cable tie strain relief slot")
   (attr board_only exclude_from_pos_files exclude_from_bom)
   (fp_text reference "REF**" (at 0 -3) (layer "F.SilkS") hide (effects (font (size 1 1) (thickness 0.15))))
-  (fp_text value "ZipTie_Slots_3mm" (at 0 3) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
-  (fp_line (start -2.6 0) (end 2.6 0) (layer "F.SilkS") (width 0.12))
-  (fp_rect (start -5.25 -2) (end 5.25 2) (layer "F.CrtYd") (width 0.05) (fill none))
-  (pad "" np_thru_hole oval (at -4 0) (size 1.5 3) (drill oval 1.5 3) (layers *.Cu *.Mask))
-  (pad "" np_thru_hole oval (at 4 0) (size 1.5 3) (drill oval 1.5 3) (layers *.Cu *.Mask))
+  (fp_text value "{name}" (at 0 3) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (fp_line (start {-h + 1.4:g} 0) (end {h - 1.4:g} 0) (layer "F.SilkS") (width 0.12))
+  (fp_rect (start {-h - 1.0:g} -1.75) (end {h + 1.0:g} 1.75) (layer "F.CrtYd") (width 0.05) (fill none))
+  (pad "" np_thru_hole oval (at {-h:g} 0) (size 1.5 3) (drill oval 1.5 3) (layers *.Cu *.Mask))
+  (pad "" np_thru_hole oval (at {h:g} 0) (size 1.5 3) (drill oval 1.5 3) (layers *.Cu *.Mask))
 )
 '''
+
     buck_fp = f'''(footprint "Buck_Module_4Pad" (version 20211014) (generator make_kicad.py) (layer "F.Cu")
   (descr "Small buck module (Mini-360 size, 17 x 11 mm) on its corner pads, soldered on with wire legs: 1 IN+, 2 IN-, 3 OUT+, 4 OUT-")
   (tags "buck DC-DC module")
@@ -430,8 +447,10 @@ def write_footprints():
   (pad "4" thru_hole circle (at 15 8) (size 1.8 1.8) (drill 1) (layers *.Cu *.Mask))
 )
 '''
-    with open(os.path.join(d, "ZipTie_Slots_3mm.kicad_mod"), "w") as f:
-        f.write(zip_fp)
+    for pitch in (8, 10.5):
+        name, text = zip_fp(pitch)
+        with open(os.path.join(d, f"{name}.kicad_mod"), "w") as f:
+            f.write(text)
     with open(os.path.join(d, "Buck_Module_4Pad.kicad_mod"), "w") as f:
         f.write(buck_fp)
 
@@ -502,8 +521,8 @@ def build_board():
             x, y, r = p["place"]
             fp.SetOrientationDegrees(r)
             fp.SetPosition(pt(x, y))
-    for ref, (x, y, r) in zipties:
-        fp = load(FP_ZIP)
+    for ref, (x, y, r), zfp in zipties:
+        fp = load(zfp)
         fp.SetReference(ref)
         fp.SetValue("Zip-tie slots")
         fp.SetOrientationDegrees(r)
@@ -673,9 +692,11 @@ def write_project(nets):
         "sheets": [[ROOT_UUID, ""]],
         "text_variables": {},
     }
-    with open(os.path.join(HERE, f"{NAME}.kicad_pro"), "w") as f:
-        json.dump(pro, f, indent=2)
-        f.write("\n")
+    path = os.path.join(HERE, f"{NAME}.kicad_pro")
+    if not os.path.exists(path):   # once KiCad has it (Board Setup, net classes...), it's KiCad's
+        with open(path, "w") as f:
+            json.dump(pro, f, indent=2)
+            f.write("\n")
     with open(os.path.join(HERE, "sym-lib-table"), "w") as f:
         f.write('(sym_lib_table\n  (lib (name "hubhat")(type "KiCad")(uri "${KIPRJMOD}/hubhat.kicad_sym")(options "")(descr "Hub hat parts"))\n)\n')
     with open(os.path.join(HERE, "fp-lib-table"), "w") as f:
