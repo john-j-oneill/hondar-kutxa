@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "hubhat")(type "KiCad")(uri "${KIPRJMOD}/hubhat.pretty")(options "")(descr "Hub hat footprints"))
+)
