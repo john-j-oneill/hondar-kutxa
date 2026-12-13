@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "hubhat")(type "KiCad")(uri "${KIPRJMOD}/hubhat.kicad_sym")(options "")(descr "Hub hat parts"))
+)

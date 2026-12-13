@@ -1,0 +1,8 @@
+# per-user and generated KiCad files
+*.kicad_prl
+*-backups/
+fp-info-cache
+_autosave-*
+*.lck
+.history/
+temp-freerouting.*
