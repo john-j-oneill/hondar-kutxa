@@ -3173,7 +3173,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const servoBaseR = max(servoFl, hornPocketR + 1.2 * mm);
         const headR = 3.2 * mm;
         const headH = 3 * mm;
-        const magnetR = definition.magnetDia / 2 + 0.1 * mm;          // drop-in fit
+        const magnetR = definition.magnetDia / 2 + 0.15 * mm;         // drop-in fit: it should fall in, not need pressing
+                                                                       // (the pulley's footprint is only a ring, easily knocked off the plate)
         const magnetDepth = definition.magnetThick + 0.2 * mm;
         const magnetSkin = 0.6 * mm;              // plastic over the magnet (the sensor reads through it)
         const magnetPocketTop = pulleyTop - magnetSkin;
