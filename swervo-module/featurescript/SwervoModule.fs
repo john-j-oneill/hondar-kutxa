@@ -200,7 +200,10 @@ const HOUSING_FIXED = {
     "sensorHoleSpacing" : 16 * millimeter, // AS5600 board: 4 holes (3.6 mm) on a 16 mm square, board 23 x 23.5 mm (measured)
     "sensorBoard" : 1.6 * millimeter,   // AS5600 board thickness
     "sensorChip" : 1.5 * millimeter,    // AS5600 chip height above the board (SOIC-8)
-    "magnetGap" : 1.5 * millimeter,     // Chip face to the top of the magnet (the AS5600 wants about 0.5 to 3 mm)
+    "magnetGap" : 1.0 * millimeter,     // Chip face to the top of the magnet's 0.6 mm skin (the AS5600 wants about 0.5 to 3 mm to the magnet;
+                                        //   a small magnet wants the near end of that)
+    "magnetDia" : 4 * millimeter,       // The AS5600's magnet: diametrically magnetized (the poles on the curved side, not the flat faces)
+    "magnetThick" : 2 * millimeter,
     "sensorBoss" : 3 * millimeter,      // Bosses the board is screwed to, so its pins and solder clear the pad
     // ---- Fasteners
     "layerHeight" : 0.2 * millimeter,   // (replaced by the dialog's layer height when floating-hole layers are ticked)
@@ -3113,7 +3116,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
 
         // Servo pulley: pocket underneath for the round horn (screw the horn onto the spline first),
         // room for the horn's centre screw head, the kit's self-tappers down into the horn, and a sealed pocket
-        // just under the top for the 6 x 2.5 magnet: pause the print and drop it in.
+        // just under the top for the magnet (magnetDia x magnetThick): pause the print and drop it in.
         const servoPulleyPlane = plane(vector(servoXY[0], servoXY[1], 0 * mm), vector(sin(sa), -cos(sa), 0), vector(cos(sa), sin(sa), 0));
         const servoAxis = line(vector(servoXY[0], servoXY[1], 0 * mm), vector(0, 0, 1));
         const hornTop = splineTop + definition.hornThickness;
@@ -3121,8 +3124,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const servoBaseR = max(servoFl, hornPocketR + 1.2 * mm);
         const headR = 3.2 * mm;
         const headH = 3 * mm;
-        const magnetR = 3.1 * mm;                 // drop-in fit
-        const magnetDepth = 2.7 * mm;
+        const magnetR = definition.magnetDia / 2 + 0.1 * mm;          // drop-in fit
+        const magnetDepth = definition.magnetThick + 0.2 * mm;
         const magnetSkin = 0.6 * mm;              // plastic over the magnet (the sensor reads through it)
         const magnetPocketTop = pulleyTop - magnetSkin;
         const magnetPocketBottom = magnetPocketTop - magnetDepth;
@@ -3277,7 +3280,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         addMate(context, id + "mateHorn", vector(servoXY[0], servoXY[1], splineTop), servoAlong, up, servoPulley,
                 "Round horn (bottom face of the horn)");
         addMate(context, id + "mateMagnet", vector(servoXY[0], servoXY[1], magnetPocketBottom), servoAlong, up, servoPulley,
-                "6 x 2.5 magnet (bottom of its pocket)");
+                "AS5600 magnet (bottom of its pocket)");
         addMate(context, id + "mateAS5600", vector(servoXY[0], servoXY[1], boardBack), servoAlong, down, bracket,
                 "AS5600 board (back of the board against the bosses; chip down over the magnet)");
         // Heat-set inserts (Z down the hole from its mouth) and the M3s that go into them (Z from under the head).
