@@ -590,6 +590,8 @@ export const swervoCoupons = defineFeature(function(context is Context, id is Id
             }
             annotation { "Name" : "Frame dovetail: a tail (with its insert hole) and slots at 0.1, 0.2, 0.3", "Default" : true }
             params.dovetailCoupons is boolean;
+            annotation { "Name" : "Connector block: RJ45 keystone cut-outs (0.2 under, as set, 0.2 over) and the 2 x 2 Powerpole pocket", "Default" : true }
+            params.connectorCoupons is boolean;
         }
     }
     {
@@ -632,6 +634,22 @@ export const swervoCoupons = defineFeature(function(context is Context, id is Id
             items = append(items, dovetailTailCoupon(context, id + "dtTail"));
             for (var i = 0; i < 3; i += 1)
                 items = append(items, dovetailSlotCoupon(context, id + ("dtSlot" ~ toString(i)), (i + 1) * 0.1 * millimeter));
+        }
+        if (params.connectorCoupons)
+        {
+            // Both are holes through an upright wall, as in the module's connector block (which prints with the
+            // top plate, upside down): the same bridge over the top of each hole.
+            for (var i = 0; i < 3; i += 1)
+            {
+                const d = (i - 1) * 0.2 * mm;
+                const kw = MODULE_PORT.keystoneW + d;
+                items = append(items, wallHoleCoupon(context, id + ("keystone" ~ toString(i)), kw, MODULE_PORT.keystoneH + d, MODULE_PORT.wall,
+                        toString(roundToPrecision(kw / mm, 1)), "Keystone cut-out " ~ toString(roundToPrecision(kw / mm, 1)) ~ " x " ~
+                        toString(roundToPrecision((MODULE_PORT.keystoneH + d) / mm, 1))));
+            }
+            const pp = POWERPOLE_PAIR.long + 2 * MODULE_PORT.ppFit;
+            items = append(items, wallHoleCoupon(context, id + "powerpole", pp, pp, 8 * mm, "PP " ~ hundredths(MODULE_PORT.ppFit),
+                    "Powerpole 2 x 2 pocket, fit " ~ hundredths(MODULE_PORT.ppFit)));
         }
         if (size(items) == 0)
             throw regenError("Tick at least one kind of coupon.");
@@ -813,6 +831,37 @@ function dovetailSlotCoupon(context is Context, id is Id, clearance is ValueWith
     tools = append(tools, couponLabel(context, id + "label", hundredths(clearance), vector(14 * mm, 0 * mm), 5 * mm, 6 * mm, 20 * mm));
     opBoolean(context, id + "cut", { "tools" : qUnion(tools), "targets" : part, "operationType" : BooleanOperationType.SUBTRACTION });
     setProperty(context, { "entities" : part, "propertyType" : PropertyType.NAME, "value" : "Dovetail test slot " ~ hundredths(clearance) });
+    return couponItem(part);
+}
+
+/**
+ * A hole through an upright wall (thickness wallT) standing on a base, with a rib at each end: for the
+ * connector block's keystone cut-out and Powerpole pocket. The label is engraved in the base.
+ */
+function wallHoleCoupon(context is Context, id is Id, holeW is ValueWithUnits, holeH is ValueWithUnits, wallT is ValueWithUnits,
+    label is string, name is string) returns map
+{
+    const mm = millimeter;
+    const w = holeW + 2 * 5 * mm;                            // 5 mm of wall each side of the hole
+    const baseT = 3 * mm;
+    const z0 = baseT + 3 * mm;                               // the hole's bottom
+    const top = z0 + holeH + 4 * mm;
+    var bits = [];
+    for (var b in [["base", vector(0 * mm, 0 * mm, 0 * mm), vector(w, 14 * mm + wallT, baseT)],
+                   ["wall", vector(0 * mm, 0 * mm, 0 * mm), vector(w, wallT, top)],
+                   ["ribA", vector(0 * mm, 0 * mm, 0 * mm), vector(2 * mm, wallT + 8 * mm, top)],
+                   ["ribB", vector(w - 2 * mm, 0 * mm, 0 * mm), vector(w, wallT + 8 * mm, top)]])
+    {
+        fCuboid(context, id + b[0], { "corner1" : b[1], "corner2" : b[2] });
+        bits = append(bits, qCreatedBy(id + b[0], EntityType.BODY));
+    }
+    opBoolean(context, id + "join", { "tools" : qUnion(bits), "operationType" : BooleanOperationType.UNION });
+    const part = bits[0];
+    fCuboid(context, id + "hole", { "corner1" : vector(w / 2 - holeW / 2, -1 * mm, z0), "corner2" : vector(w / 2 + holeW / 2, wallT + 1 * mm, z0 + holeH) });
+    const tools = [qCreatedBy(id + "hole", EntityType.BODY),
+                   couponLabel(context, id + "label", label, vector(w / 2, wallT + 8 * mm), w / 2 - 4 * mm, 3.5 * mm, baseT)];
+    opBoolean(context, id + "cut", { "tools" : qUnion(tools), "targets" : part, "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : part, "propertyType" : PropertyType.NAME, "value" : name });
     return couponItem(part);
 }
 
