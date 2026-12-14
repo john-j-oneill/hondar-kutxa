@@ -411,11 +411,11 @@ Bought parts:
 |---|---|---|--:|
 | 4 | 608-2RS bearing (8×22×7) | 2 axle, 1 fork top, 1 top plate (drive shaft) | 0.70 |
 | 2 | 6003-2RS bearing (17×35×10) | steering: lower (locating) and upper (floating) | 2.40 |
-| 1 | REV HD Hex motor + UltraPlanetary, one 5:1 stage | 6 × M3 on a 32 mm circle; output disc 22 mm, 6 mm proud, with a 5 mm hex socket | 45 |
+| 1 | REV HD Hex motor + UltraPlanetary kit (REV-41-1600), built with only its 5:1 cartridge | 6 × M3 on a 32 mm circle; output disc 22 mm, 6 mm proud, with a 5 mm hex socket. The kit also has 3:1 and 4:1 cartridges (spares), a 75 mm hex shaft (cut the stub below from it) and a motor cable and sensor cable | 50 |
 | 1 | MG995 servo with its round disc horn and centre screw | | 4.50 |
 | 1 | AS5600 board + 4 × 2 mm diametric magnet (`magnetDia`, `magnetThick`) | magnet is printed into the servo pulley; it must be diametrically magnetized (most loose disc magnets are axial and won't work; AS5600 boards usually come with a suitable one) | 2.50 |
-| 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength` | 1 |
-| 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength` | 0.25 |
+| 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength`. The motor kit's 75 mm shaft is too short: cut it from a longer 5 mm hex shaft | 1 |
+| 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength`. Cut from the motor kit's 75 mm shaft | 0 |
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–164 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) | 2.60 |
 | 21 | M3 heat-set inserts, M3 × 5.7 mm, 4.6 mm across (4.0 mm hole, 7 mm deep where blind) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 4 frame dovetails, 1 right through the −Y axle cap (axle bolt; a short one with "Axle cap with a short insert" ticked) | 0.80 |
 | 1 | DIN 9021 (large) M3 washer | +Y axle end: clamps that 608's inner ring | 0.05 |
@@ -429,13 +429,13 @@ Bought parts:
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) | 0 |
 | 4 | M3 × 6 | AS5600 board up into the bosses under its pad | · |
 | 4 | M3 × 10 (threadlocker) | baskets into the inserts in the module's dovetails (one per tail: basket wall 3 mm, then about 6 into the insert) | · |
-| | **Approximate total** | the M3 screws and nylocks marked · come to about $1.50 together (from kits); about 300 g of PETG (about $12/kg) and 20 g of TPU (about $22/kg) add about $4 | **≈ $65** |
+| | **Approximate total** | the M3 screws and nylocks marked · come to about $1.50 together (from kits); about 300 g of PETG (about $12/kg) and 20 g of TPU (about $22/kg) add about $4 | **≈ $70** |
 
-Prices are US$ per part from real orders in 2025–26, bought in the usual packs (608s in
-100s, 6003s, belts and inserts in 10s and 200s, servos in 4s, AS5600s in 4s, M3 screws in
-kits). Not from orders: the REV motor and gearbox and the hex shaft (REV's list prices,
-roughly) and the DIN 9021 washer (a guess). The magnet comes with the AS5600 board. The REV motor is
-about two thirds of a module; everything else comes to about $20.
+Prices are US$ per part, from real orders in 2025–26 and bought in the usual packs (608s in
+100s, 6003s in 10s, belts in 10s, inserts in 200s, servos and AS5600s in 4s, M3 screws in kits;
+the magnet comes with the AS5600). The motor kit is REV's price in late 2026. Not from orders:
+the hex shaft for the main shaft (roughly, cut from a longer one) and the DIN 9021 washer (a
+guess). The REV motor kit is about 70% of a module; everything else comes to about $20.
 
 Printed parts (PETG unless noted):
 
