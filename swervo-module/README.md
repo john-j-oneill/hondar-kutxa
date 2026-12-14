@@ -308,13 +308,13 @@ a fin up the middle of the wall above the webcam; the webcam's strap bosses
 go down to the floor. The dovetail slots' roofs (9 mm across) are left as
 short bridges.
 
-Hardware for the face: 3 × SG90 (M2 self-tappers for their tabs, and the
+Hardware for the face: 3 × SG90 or MG90S (the metal-gear version, about the same size; "SG90" below means either) (M2 self-tappers for their tabs, and the
 eyes' spline screws), 2 × M3 × 12 and 2 × M3 × 18 countersunk screws, 4 ×
 M3 washers, 4 × M3 nylocks (eyebrows), 2 × M3 × 8 socket head screws and 2 ×
 inserts (webcam strap). Printed: 2 eyes (3 colours each), 2 eyebrows, the
 lift bar, the crank, the webcam strap.
 
-Guessed and marked (measure) in `FACE`: the SG90's tab hole spacing, spline
+Guessed and marked (measure) in `FACE` (measure the ones you actually have): the SG90's tab hole spacing, spline
 height above its tabs and spline position, and the webcam (a Logitech C920
 without its clip assumed: 95 × 30 × 30 mm, lens in the middle).
 
