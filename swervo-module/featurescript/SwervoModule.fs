@@ -2358,6 +2358,12 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         // them only along lines, which Onshape can't union.)
         halves[-1] = qUnion([halves[-1], gearTeethBody, gearBack]);
         opBoolean(context, id + "gearIntoWheel", { "tools" : halves[-1], "operationType" : BooleanOperationType.UNION });
+        // The gear's back (its teeth carried out to the wheel's side) fills in round the axis: bore the axle
+        // bolt's hole through again, now that the gear is on.
+        fCylinder(context, id + "pilotAgain", { "bottomCenter" : vector(0 * mm, -(armOut + 1 * mm), axleZ), "topCenter" : vector(0 * mm, armOut + 1 * mm, axleZ),
+                "radius" : 1.7 * mm });
+        opBoolean(context, id + "pilotAgainCut", { "tools" : qCreatedBy(id + "pilotAgain", EntityType.BODY), "targets" : qUnion([halves[-1], halves[1]]),
+                "operationType" : BooleanOperationType.SUBTRACTION });
         setProperty(context, { "entities" : halves[-1], "propertyType" : PropertyType.NAME,
                 "value" : "Wheel half -Y (with the " ~ toString(definition.gearTeeth) ~ "T bevel gear and the dog tabs)" });
         setProperty(context, { "entities" : halves[1], "propertyType" : PropertyType.NAME, "value" : "Wheel half +Y" });
