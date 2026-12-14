@@ -2338,9 +2338,19 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         opBoolean(context, id + "tabsOn", { "tools" : halves[-1], "operationType" : BooleanOperationType.UNION });
         opBoolean(context, id + "notchesIn", { "tools" : qUnion(notches), "targets" : halves[1], "operationType" : BooleanOperationType.SUBTRACTION });
 
-        // Axle bolt: under the head, both large washers (0.8 mm), the axle from bearing face to bearing face,
-        // a nylock (4 mm) and a thread or two past it.
-        const longScrew = screwSizeUp(2 * armOut + 2 * 0.8 * mm + 4 * mm + 0.5 * mm);
+        // Axle bolt: from the +Y end (a large washer under its head clamping that 608's inner ring) right
+        // through the axle into a heat-set insert in the end of the -Y half's journal (threadlocker), which
+        // pulls the halves together. The longest common length that stops 0.5 mm short of the -Y journal's
+        // end; it must reach well into the insert.
+        const journalEndY = armOut - 0.3 * mm;              // (each journal stops 0.3 mm short of its bearing's outer face)
+        const axleInsertLen = 5.7 * mm;
+        const longScrew = screwSize(armOut + 0.8 * mm + journalEndY - 0.5 * mm);
+        const axleEngage = longScrew - (armOut + 0.8 * mm) - (journalEndY - axleInsertLen);
+        if (axleEngage < 3.5 * mm)
+            throw regenError("The axle bolt (" ~ toString(roundToPrecision(longScrew / mm, 0)) ~ " mm) reaches only " ~
+                    toString(roundToPrecision(axleEngage / mm, 1)) ~ " mm into the -Y journal's insert: the wheel's width falls between common bolt lengths.", []);
+        fCylinder(context, id + "axleInsert", { "bottomCenter" : vector(0 * mm, -journalEndY - 0.1 * mm, axleZ),
+                "topCenter" : vector(0 * mm, -journalEndY + definition.insertDepth, axleZ), "radius" : definition.insertHole / 2 });
 
         // ---- Bevel gears (straight teeth, Tredgold's approximation) -----------------------------
         // Each tooth outline is an involute spur tooth of the equivalent ("virtual") gear on the
@@ -2363,6 +2373,8 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         fCylinder(context, id + "pilotAgain", { "bottomCenter" : vector(0 * mm, -(armOut + 1 * mm), axleZ), "topCenter" : vector(0 * mm, armOut + 1 * mm, axleZ),
                 "radius" : 1.7 * mm });
         opBoolean(context, id + "pilotAgainCut", { "tools" : qCreatedBy(id + "pilotAgain", EntityType.BODY), "targets" : qUnion([halves[-1], halves[1]]),
+                "operationType" : BooleanOperationType.SUBTRACTION });
+        opBoolean(context, id + "axleInsertCut", { "tools" : qCreatedBy(id + "axleInsert", EntityType.BODY), "targets" : halves[-1],
                 "operationType" : BooleanOperationType.SUBTRACTION });
         setProperty(context, { "entities" : halves[-1], "propertyType" : PropertyType.NAME,
                 "value" : "Wheel half -Y (with the " ~ toString(definition.gearTeeth) ~ "T bevel gear and the dog tabs)" });
@@ -2475,11 +2487,13 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                 const tag = s > 0 ? "Pos" : "Neg";
                 const out = vector(0, s, 0);
                 cotsRing(context, id + ("cots608" ~ tag), vector(0 * mm, s * (armIn + definition.wall), axleZ), out, B608_OD, 8 * mm, B608_W, "608 bearing", COTS_STEEL);
-                cotsRing(context, id + ("cotsWasher" ~ tag), vector(0 * mm, s * armOut, axleZ), out, 9 * mm, 3.2 * mm, 0.8 * mm, "M3 large washer (DIN 9021)", COTS_STEEL);
                 if (s > 0)
+                {
+                    cotsRing(context, id + "cotsWasher", vector(0 * mm, armOut, axleZ), out, 9 * mm, 3.2 * mm, 0.8 * mm, "M3 large washer (DIN 9021)", COTS_STEEL);
                     cotsScrew(context, id + "cotsAxleBolt", vector(0 * mm, armOut + 0.8 * mm, axleZ), -out, longScrew);
+                }
                 else
-                    cotsNut(context, id + "cotsAxleNut", vector(0 * mm, -armOut - 0.8 * mm, axleZ), out);
+                    cotsInsert(context, id + "cotsAxleInsert", vector(0 * mm, -journalEndY, axleZ), out * -1);
                 for (var sx in [-1, 1])
                 {
                     const st = tag ~ (sx > 0 ? "P" : "N");
