@@ -2264,22 +2264,21 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         const halfGap = 0.1 * mm;                           // each half stops this far short of the joint
         // Axle caps: printed top hats, one in each axle 608's bore from outside. Each barrel goes into the bore
         // (so each journal stops short by the barrel's length) and each flange clamps its bearing's inner ring.
-        // The axle bolt's head sits in a shallow pocket in the +Y cap's flange, so it presses straight onto the cap
-        // right over the bearing's inner ring (no thin wall pulled across the print layers); the bolt runs right through
+        // The axle bolt's head sits in a pocket in the +Y cap, its top flush with the cap's face; the bolt runs right through
         // the axle into a heat-set insert in the -Y cap (threadlocker), so it clamps both inner rings and pulls
         // the halves together. The bolt is the longest common length that stops 0.5 mm short of the -Y cap's
         // outer face.
         // Normally a standard M3 x 5.7 insert flush with the -Y cap's face. With shortAxleInsert, a short insert
         // goes in from the flange side down to a shoulder at the barrel's end: the bolt's pull then presses the
         // insert onto the shoulder rather than leaning on its knurls.
-        const capFlange = 1.2 * mm;
+        const capFlange = 1.8 * mm;                         // thick enough that an M3 x 50 fits with its head flush
         const capFlangeR = 5.5 * mm;                        // inside the inner ring (12 mm across), clear of the seals
         const capBarrel = 5 * mm;
         const capShoulder = 1 * mm;
         const capHeadR = 3 * mm;                            // +Y cap: the head's pocket (an M3 head is 5.5 across)
         const capOuterY = armOut + capFlange;
         const capInnerY = armOut - capBarrel;
-        const seatY = armOut;                               // under the bolt's head (+Y): the pocket is the flange's depth
+        const seatY = capOuterY - 3 * mm;                   // under the bolt's head (+Y): its 3 mm head flush with the face
         const longScrew = screwSize(seatY + capOuterY - 0.5 * mm);
         const boltTipY = longScrew - seatY;                 // distance of the tip out along -Y
         const shortInsert = definition.shortAxleInsert == true;
@@ -2396,7 +2395,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
             opBoolean(context, id + ("capCut" ~ tag), { "tools" : qUnion([qCreatedBy(id + ("capClear" ~ tag), EntityType.BODY), qCreatedBy(id + ("capPocket" ~ tag), EntityType.BODY)]),
                     "targets" : cap, "operationType" : BooleanOperationType.SUBTRACTION });
             setProperty(context, { "entities" : cap, "propertyType" : PropertyType.NAME,
-                    "value" : s > 0 ? "Axle cap +Y (the axle bolt's head sits in its flange)" :
+                    "value" : s > 0 ? "Axle cap +Y (the axle bolt's head flush in it)" :
                     (shortInsert ? "Axle cap -Y (short M3 insert down to its shoulder)" : "Axle cap -Y (M3 insert flush with its face)") });
             axleCaps[s] = cap;
         }
@@ -2508,7 +2507,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                     vector(1, 0, 0), vector(0, s, 0), arms[s], "608 axle bearing (" ~ (s > 0 ? "+Y" : "-Y") ~ " arm)");
             // Axle cap: its flange on the bearing's outer face, pointing out of the fork.
             addMate(context, id + ("mateWasher" ~ tag), vector(0 * mm, s * armOut, axleZ),
-                    vector(1, 0, 0), vector(0, s, 0), halves[s], s > 0 ? "Axle cap +Y (the axle bolt's head sits in its flange)" :
+                    vector(1, 0, 0), vector(0, s, 0), halves[s], s > 0 ? "Axle cap +Y (the axle bolt's head flush in it)" :
                     "Axle cap -Y (the axle bolt's insert)");
             // Axle axis pair for a revolute between this arm and its wheel half.
             addMate(context, id + ("mateAxleArm" ~ tag), vector(0 * mm, 0 * mm, axleZ), vector(1, 0, 0), vector(0, 1, 0), arms[s],
