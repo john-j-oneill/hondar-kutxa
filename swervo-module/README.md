@@ -562,8 +562,11 @@ Printed parts (PETG unless noted):
   With the motor's 0.8 mm slide each way the belt has little range, so if the
   printed pulleys come out a bit big or small, change `motorSlide`. If the
   output's hex socket turns out not to hold the stub well, a 36T motor pulley
-  could bolt to the output's tapped holes instead, but only with a longer
-  belt (36T:24T on a 164 mm belt).
+  could bolt to the output's tapped holes instead (no stub to cut), but only
+  with a longer belt (36T:24T on a 164 mm belt). The steering belt would then
+  change to the same new length, to keep one belt for both (B4 in
+  REQUIREMENTS.md), so the servo's distance and the module's outline would
+  need checking too.
 - **Several AS5600s**: the AS5600's I2C address is fixed (0x36), so four
   modules can't share one I2C bus. Use the analog output into the hub's
   analog ports, or an I2C multiplexer.
