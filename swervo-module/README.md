@@ -413,7 +413,8 @@ Bought parts:
 | 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength` |
 | 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength` |
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–164 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) |
-| 21 | M3 heat-set inserts, M3 × 5.7 mm, 4.6 mm across (4.0 mm hole, 7 mm deep where blind) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 4 frame dovetails, 1 in the −Y axle cap (axle bolt) |
+| 20 | M3 heat-set inserts, M3 × 5.7 mm, 4.6 mm across (4.0 mm hole, 7 mm deep where blind) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 4 frame dovetails |
+| 1 | short M3 heat-set insert, 3 to 5 mm long, for a 4.0 mm hole | −Y axle cap (axle bolt) |
 | 1 | DIN 9021 (large) M3 washer | +Y axle end: clamps that 608's inner ring |
 | 1 | M3 × 50 (`#swervo_axleBolt`), threadlocker | from the +Y end right through the axle into the heat-set insert in the −Y axle cap: clamps both 608 inner rings and pulls the two halves together |
 | 4 | M3 × ~10 | fork arms to fork top (heads sunk into the plate) |
@@ -434,7 +435,7 @@ Printed parts (PETG unless noted):
 | 2 × fork arm | on the inner face, bearing seat opening upward (no supports) |
 | Wheel half −Y (with the 24T bevel gear and the dog tabs) | on its side, axle vertical, gear teeth up |
 | Wheel half +Y | on its side, axle vertical |
-| Axle cap (−Y) | flange down; melt the insert in from the flange side, flush |
+| Axle cap (−Y) | flange down; the shoulder at the barrel end bridges over the insert pocket. Melt the short insert in from the flange side until it bottoms on the shoulder |
 | 2 × tread | TPU, printed onto the wheel with a multi-material printer |
 | Bevel pinion + spacer + 608 sleeve (one part) | pinion toe down on the bed (use a brim): the teeth widen upward and the lip under the 608 is chamfered, so no supports |
 | Lower plate (with posts) | |
