@@ -421,7 +421,7 @@ Bought parts:
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–164 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) | 2.60 |
 | 21 | M3 heat-set inserts, M3 × 5.7 mm, 4.6 mm across (4.0 mm hole, 7 mm deep where blind) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 4 frame dovetails, 1 flush in the −Y axle cap (axle bolt; a short one with "Axle cap with a short insert" ticked) | 0.80 |
 | 1 | M3 × 45 (`#swervo_axleBolt`), threadlocker | head sunk in the +Y axle cap, right through the axle into the heat-set insert in the −Y axle cap: clamps both 608 inner rings and pulls the two halves together | 0.05 |
-| 4 | M3 × ~10 | fork arms to fork top (heads sunk into the plate) | · |
+| 4 | M3 × 8 (`#swervo_armScrew`) | fork arms to fork top (heads sunk into the plate) | · |
 | 4 | M3 × ~16 | top plate to posts | · |
 | 4 | M3 × ~12 and nylocks | servo tabs down through the bracket's mount, nuts underneath (length: the tab plus the 4 mm mount plus about 5 mm) | · |
 | 2 | M3 | servo bracket to top plate, through the slots | · |
