@@ -75,7 +75,7 @@ import(path : "onshape/std/common.fs", version : "2491.0");
  * Bottom to top along the steering axis:
  *   fork top -> lower 6003 (held in the lower plate; locating) -> steering pulley
  *   (its hub clamps the lower 6003's inner ring from above) -> upper 6003 (in the
- *   top plate's boss; floats on the tube) -> 608 for the hex shaft in the top of the plate -> drive
+ *   top plate's boss; a collar on the pulley stops it 0.3 mm under its inner ring) -> 608 for the hex shaft in the top of the plate -> drive
  *   pulley on the hex (its sleeve down in that 608, its clamp on top).
  *
  * The drive motor hangs upside down under the top plate (output up) beside the
@@ -3053,7 +3053,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         // The L: cut away the inner corner beyond the baskets' strips.
         fCuboid(context, id + "lCut", { "corner1" : vector(armEdge, armEdge, topZ - 1 * mm), "corner2" : vector(iE + 1 * mm, iE + 1 * mm, topPlateTop + 1 * mm) });
         topCuts = append(topCuts, qCreatedBy(id + "lCut", EntityType.BODY));
-        // Upper 6003: seat from below (it floats on the tube) up to the lip, which is relieved over the
+        // Upper 6003: seat from below (the collar on the module pulley stops it sliding down) up to the lip, which is relieved over the
         // spinning inner ring and tube end. The drive shaft's 608 presses in from the top onto the lip.
         // Printed upside down, the 608's seat is a pocket from the bed with the lip's hole in its
         // ceiling: floating-hole layers.
@@ -3167,6 +3167,11 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         // The hub starts 0.3 mm over the bearing, so a bearing sitting a little high (layer rounding, a
         // proud ring) can't meet the nozzle. Its first layer is a short (1.7 mm) overhang out from the
         // tube; if it droops, it droops onto the bearing's inner ring, which is where it's meant to bear.
+        // On top of the pulley, a collar up to just under the upper 6003's inner ring: it keeps that bearing
+        // from sliding down out of its seat. The gap leaves the lower 6003 alone to locate the fork, so the
+        // printed stack's tolerance can't load the bearings against each other.
+        const upperCollarR = B6003_INNER_RING_OD / 2 - 0.3 * mm;
+        const upperCollarGap = 0.3 * mm;
         const hubZ = lowerZ + B6003_W + 0.3 * mm;
         const pulleyHubR = B6003_INNER_RING_OD / 2 - 0.3 * mm;
         const coneStart = max(hubZ, pulleyBottom - (moduleFl - pulleyHubR) * tan(OVERHANG));
@@ -3176,7 +3181,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 vector(moduleFl, teethZ0), vector(moduleOd / 2, teethZ0),
                 vector(moduleOd / 2, teethZ1), vector(moduleSlopeR0, teethZ1),
                 vector(moduleFl, teethZ1 + (moduleFl - moduleSlopeR0) * tan(OVERHANG)),
-                vector(moduleFl, modulePulleyTop), vector(TUBE_D / 2 - 0.5 * mm, modulePulleyTop)
+                vector(moduleFl, modulePulleyTop), vector(upperCollarR, modulePulleyTop),
+                vector(upperCollarR, upperZ0 - upperCollarGap), vector(TUBE_D / 2 - 0.5 * mm, upperZ0 - upperCollarGap)
         ], zAxis, "Module pulley");
         var moduleCuts = gt2Grooves(context, id + "moduleTeeth", vector(0 * mm, 0 * mm), definition.modulePulleyTeeth,
                 moduleOd, teethZ0, teethZ1, definition.gt2Adjust);

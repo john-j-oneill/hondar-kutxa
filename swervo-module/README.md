@@ -26,8 +26,8 @@ settings (58 mm wheel):
 | 15.5–61.5 | Fork arms (bolt-on), each with a 608 for its wheel half; their tongues run in slots under the fork top plate |
 | 60–70 | Fork top plate, with a 608 for the hex shaft |
 | 71–81 | Lower 6003 (locating): captured on the fork's tube during the print, held in the lower plate |
-| 87.3–96.3 | GT2 steering pulleys and belt; the module pulley is part of the fork (its hub sits on the lower 6003's inner ring), the servo pulley's base hangs down to 84 |
-| 105.25–124.25 | Top plate (112.25–124.25): the drive shaft's 608 in its top (117.25–124.25), a 2 mm lip, and the upper 6003 (floating; 105.25–115.25, where the swivel tube ends) in a boss hanging under the plate; motor (gearbox up in a pocket, 3 mm web), servo bracket slots |
+| 87.3–96.3 | GT2 steering pulleys and belt; the module pulley is part of the fork (its hub sits on the lower 6003's inner ring; a collar on its top reaches to 0.3 mm under the upper 6003's inner ring, so that bearing can't slide down out of its boss), the servo pulley's base hangs down to 84 |
+| 105.25–124.25 | Top plate (112.25–124.25): the drive shaft's 608 in its top (117.25–124.25), a 2 mm lip, and the upper 6003 (105.25–115.25, where the swivel tube ends) in a boss hanging under the plate; motor (gearbox up in a pocket, 3 mm web), servo bracket slots |
 | 10–13 | Room kept under the end of REV's encoder cap for a future cap / wire guide (shown as a placeholder disc) |
 | 127.25–144.85 | Drive pulleys, 28T : 28T GT2 on a 160 mm belt, motor axis 52 mm from the steering axis (teeth 128.75–135.75), each with an M3 clamp hub on top (137.85–144.85); the shaft pulley's sleeve reaches down into the 608 |
 
