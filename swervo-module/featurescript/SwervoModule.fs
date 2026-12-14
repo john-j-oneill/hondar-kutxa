@@ -108,9 +108,9 @@ const GT2_PITCH = 2 * millimeter;
 // Shallowest slope (from horizontal) the printer handles without supports: used for the
 // slopes under and over the module pulley's teeth.
 const OVERHANG = 30 * degree;
-// M3 socket head lengths the screw sizes are picked from: two common cheap kits (6 to 18 mm, and 30 to 50 mm).
+// M3 socket head lengths the screw sizes are picked from: two common cheap kits (6 to 25 mm, and 30 to 50 mm).
 // Past 50 screwSizeUp gives the exact length, so the build docs show it.
-const M3_LENGTHS = [6, 8, 10, 12, 16, 18, 30, 35, 40, 45, 50];
+const M3_LENGTHS = [6, 8, 10, 12, 16, 18, 20, 25, 30, 35, 40, 45, 50];
 // Keys on the servo bracket's top that slide in grooves in the top plate (clearance a side, as the dovetail
 // coupons settled for a sliding fit).
 // Split clamp hubs (the drive pulleys): slot half-width, and where the screw head sits (from the slot's middle),

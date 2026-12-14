@@ -116,7 +116,7 @@ from the spec sheet, and the depth of the output's 5 mm hex socket
 
 The numbers you need while building go into the Part Studio's variable table
 (the "Variables" panel), as `#swervo_...`: screw lengths rounded down to a
-size in two common M3 kits (6–18 and 30–50 mm, `M3_LENGTHS`) (`axleBolt`, the longest that ends inside its insert, `armScrew`, `motorScrew`, `pulleyClampScrew` for
+size in two common M3 kits (6–25 and 30–50 mm, `M3_LENGTHS`) (`axleBolt`, the longest that ends inside its insert, `armScrew`, `motorScrew`, `pulleyClampScrew` for
 the two drive pulleys' clamps), the steering belt length and the
 range the slots take (`beltLength`, `beltShortest`, `beltLongest`),
 `hexShaftLength`, `motorStubLength` (the 5 mm hex under the motor pulley),
