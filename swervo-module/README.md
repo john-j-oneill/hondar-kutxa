@@ -308,7 +308,7 @@ a fin up the middle of the wall above the webcam; the webcam's strap bosses
 go down to the floor. The dovetail slots' roofs (9 mm across) are left as
 short bridges.
 
-Hardware for the face: 3 × SG90 or MG90S (the metal-gear version, about the same size; "SG90" below means either) (M2 self-tappers for their tabs, and the
+Hardware for the face: 3 × SG90 or MG90S (the metal-gear version, about the same size, about $3 each in an 8-pack; "SG90" below means either), a Logitech C920 (about $60) (M2 self-tappers for their tabs, and the
 eyes' spline screws), 2 × M3 × 12 and 2 × M3 × 18 countersunk screws, 4 ×
 M3 washers, 4 × M3 nylocks (eyebrows), 2 × M3 × 8 socket head screws and 2 ×
 inserts (webcam strap). Printed: 2 eyes (3 colours each), 2 eyebrows, the
@@ -409,17 +409,17 @@ Bought parts:
 
 | Qty | Part | Notes | ≈ US$ |
 |---|---|---|--:|
-| 4 | 608-2RS bearing (8×22×7) | 2 axle, 1 fork top, 1 top plate (drive shaft) | 1.20 |
-| 2 | 6003-2RS bearing (17×35×10) | steering: lower (locating) and upper (floating) | 3 |
+| 4 | 608-2RS bearing (8×22×7) | 2 axle, 1 fork top, 1 top plate (drive shaft) | 0.70 |
+| 2 | 6003-2RS bearing (17×35×10) | steering: lower (locating) and upper (floating) | 2.40 |
 | 1 | REV HD Hex motor + UltraPlanetary, one 5:1 stage | 6 × M3 on a 32 mm circle; output disc 22 mm, 6 mm proud, with a 5 mm hex socket | 45 |
-| 1 | MG995 servo with its round disc horn and centre screw | | 5 |
-| 1 | AS5600 board + 4 × 2 mm diametric magnet (`magnetDia`, `magnetThick`) | magnet is printed into the servo pulley; it must be diametrically magnetized (most loose disc magnets are axial and won't work) | 2.50 |
+| 1 | MG995 servo with its round disc horn and centre screw | | 4.50 |
+| 1 | AS5600 board + 4 × 2 mm diametric magnet (`magnetDia`, `magnetThick`) | magnet is printed into the servo pulley; it must be diametrically magnetized (most loose disc magnets are axial and won't work) | 2.80 |
 | 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength` | 1 |
 | 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength` | 0.25 |
-| 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–164 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) | 2 |
-| 21 | M3 heat-set inserts, M3 × 5.7 mm, 4.6 mm across (4.0 mm hole, 7 mm deep where blind) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 4 frame dovetails, 1 right through the −Y axle cap (axle bolt; a short one with "Axle cap with a short insert" ticked) | 1 |
-| 1 | DIN 9021 (large) M3 washer | +Y axle end: clamps that 608's inner ring | 0.10 |
-| 1 | M3 × 50 (`#swervo_axleBolt`), threadlocker | from the +Y end right through the axle into the heat-set insert in the −Y axle cap: clamps both 608 inner rings and pulls the two halves together | 0.15 |
+| 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–164 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) | 2.60 |
+| 21 | M3 heat-set inserts, M3 × 5.7 mm, 4.6 mm across (4.0 mm hole, 7 mm deep where blind) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 4 frame dovetails, 1 right through the −Y axle cap (axle bolt; a short one with "Axle cap with a short insert" ticked) | 0.80 |
+| 1 | DIN 9021 (large) M3 washer | +Y axle end: clamps that 608's inner ring | 0.05 |
+| 1 | M3 × 50 (`#swervo_axleBolt`), threadlocker | from the +Y end right through the axle into the heat-set insert in the −Y axle cap: clamps both 608 inner rings and pulls the two halves together | 0.05 |
 | 4 | M3 × ~10 | fork arms to fork top (heads sunk into the plate) | · |
 | 4 | M3 × ~16 | top plate to posts | · |
 | 4 | M3 × ~12 and nylocks | servo tabs down through the bracket's mount, nuts underneath (length: the tab plus the 4 mm mount plus about 5 mm) | · |
@@ -429,11 +429,13 @@ Bought parts:
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) | 0 |
 | 4 | M3 × 6 | AS5600 board up into the bosses under its pad | · |
 | 4 | M3 × 10 (threadlocker) | baskets into the inserts in the module's dovetails (one per tail: basket wall 3 mm, then about 6 into the insert) | · |
-| | **Approximate total** | M3 screws and nylocks marked · come to about $2 together (bought in kits); add about 300 g of PETG and 20 g of TPU, about $7 | **≈ $70** |
+| | **Approximate total** | the M3 screws and nylocks marked · come to about $1.50 together (from kits); about 300 g of PETG (about $12/kg) and 20 g of TPU (about $22/kg) add about $4 | **≈ $65** |
 
-Prices are rough (US$, late 2026, per part when bought in the usual packs: bearings in 10s,
-servos in 4s, AS5600s in 5s, belts in 10s), to show where the money goes: the REV motor is about
-two thirds of a module. Check them before quoting them to anyone.
+Prices are US$ per part from real orders in 2025–26, bought in the usual packs (608s in
+100s, 6003s, belts and inserts in 10s and 200s, servos in 4s, AS5600s in 4s, M3 screws in
+kits). Not from orders: the REV motor and gearbox and the hex shaft (REV's list prices,
+roughly), the 4 × 2 mm diametric magnet and the DIN 9021 washer (guesses). The REV motor is
+about two thirds of a module; everything else comes to about $20.
 
 Printed parts (PETG unless noted):
 
