@@ -176,7 +176,7 @@ const HOUSING_FIXED = {
     // ---- Steering (servo beside the module)
     "modulePulleyTeeth" : 36,           // Module pulley teeth (GT2)
     "servoPulleyTeeth" : 36,            // Servo pulley teeth (GT2): 1:1 steering on a 160 mm belt
-    "maxServoPulleyTeeth" : 36,         // Servo bracket and posts leave room for servo pulleys up to (teeth)
+    "maxServoPulleyTeeth" : 38,         // Servo bracket and posts leave room for servo pulleys up to (teeth): 38 allows 37T:37T on a 164 mm belt
     "beltWidth" : 6 * millimeter,       // Belt width
     "servoAngle" : 90 * degree,         // Servo direction from the axis (motor is at motorAngle; 90 apart keeps the wheel near a corner)
     "servoTowardMotor" : true,          // Servo body runs from its shaft toward the motor's side (false: away from it, onto an outer side)

@@ -549,9 +549,11 @@ Printed parts (PETG unless noted):
   starts about 29.4 mm across, so the lip covers the whole ring face and
   overhangs the seal by about 0.7 mm. Seals are normally recessed, but check
   the lip doesn't rub yours.
-- **Steering ratio**: 1:1 only now (36T servo pulley, 160 mm belt), so the
-  bracket only leaves room for a 36T pulley. `servoPulleyTeeth` and
-  `maxServoPulleyTeeth` in `HOUSING_FIXED` set it if that ever changes.
+- **Steering ratio**: 1:1 (36T servo pulley, 160 mm belt). The bracket and
+  posts leave room for a servo pulley up to 38T (`maxServoPulleyTeeth`), so a
+  future 37T:37T on a 164 mm belt (the servo at 45 mm) fits the same bracket.
+  `servoPulleyTeeth` in `HOUSING_FIXED` sets the pulley. Any other ratio must
+  be 1:N with N whole (REQUIREMENTS.md D6).
 - **Drive shaft axial hold**: the hex shaft hangs from the drive pulley's
   clamp, and the pulley rests on the top plate's 608 inner ring; nothing
   holds it down from above. The bevel's push on the pinion goes into the
@@ -566,7 +568,9 @@ Printed parts (PETG unless noted):
   with a longer belt (36T:24T on a 164 mm belt). The steering belt would then
   change to the same new length, to keep one belt for both (B4 in
   REQUIREMENTS.md), so the servo's distance and the module's outline would
-  need checking too.
+  need checking too. On paper 37T:37T steering on 164 mm puts the servo at
+  45 mm (today 44.5), and 36T:24T drive takes the overall ratio from about
+  10.5:1 to about 7:1. To test some day.
 - **Several AS5600s**: the AS5600's I2C address is fixed (0x36), so four
   modules can't share one I2C bus. Use the analog output into the hub's
   analog ports, or an I2C multiplexer.
