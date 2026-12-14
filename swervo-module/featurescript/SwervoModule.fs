@@ -3825,12 +3825,13 @@ function clampCuts(context is Context, id is Id, center is Vector, angle is Valu
     opExtrude(context, id + "slot", { "entities" : qSketchRegion(slotSketchId), "direction" : vector(0, 0, 1),
             "endBound" : BoundingType.BLIND, "endDepth" : z1 - z0 + 1 * mm });
     opDeleteBodies(context, id + "deleteSlotSketch", { "entities" : qCreatedBy(slotSketchId, EntityType.BODY) });
-    fCylinder(context, id + "screw", { "bottomCenter" : clampPoint(c3, u, v, screwX, -chord - 1 * mm, zm), "topCenter" : clampPoint(c3, u, v, screwX, chord + 1 * mm, zm),
+    fCylinder(context, id + "screw", { "bottomCenter" : clampPoint(c3, u, v, screwX, -outerR - 1 * mm, zm), "topCenter" : clampPoint(c3, u, v, screwX, outerR + 1 * mm, zm),
             "radius" : definition.clearanceHole / 2 });
     // The head sinks in to CLAMP.seat from the slot; the insert's hole goes the standard depth in from the far side.
-    fCylinder(context, id + "head", { "bottomCenter" : clampPoint(c3, u, v, screwX, -chord - 1 * mm, zm), "topCenter" : clampPoint(c3, u, v, screwX, -CLAMP.seat, zm),
+    // Both start outside the hub all round (its side curves out past chord on the axis side of the screw).
+    fCylinder(context, id + "head", { "bottomCenter" : clampPoint(c3, u, v, screwX, -outerR - 1 * mm, zm), "topCenter" : clampPoint(c3, u, v, screwX, -CLAMP.seat, zm),
             "radius" : 2.9 * mm });
-    fCylinder(context, id + "insert", { "bottomCenter" : clampPoint(c3, u, v, screwX, chord - definition.insertDepth, zm), "topCenter" : clampPoint(c3, u, v, screwX, chord + 1 * mm, zm),
+    fCylinder(context, id + "insert", { "bottomCenter" : clampPoint(c3, u, v, screwX, chord - definition.insertDepth, zm), "topCenter" : clampPoint(c3, u, v, screwX, outerR + 1 * mm, zm),
             "radius" : definition.insertHole / 2 });
     return [qCreatedBy(id + "slot", EntityType.BODY), qCreatedBy(id + "screw", EntityType.BODY),
             qCreatedBy(id + "head", EntityType.BODY), qCreatedBy(id + "insert", EntityType.BODY)];
