@@ -13,6 +13,9 @@ by one custom feature:
   earlier printed thrust race for 3/16" balls. It isn't used in this design
   (the 6003s carry the thrust) and is kept in case it's useful later.
 
+What any Swervo design has to meet, whatever CAD it's in, is in
+[REQUIREMENTS.md](REQUIREMENTS.md); this README describes this design.
+
 ## Layout
 
 Z is up from the floor and the steering axis is Z. Heights with the default
