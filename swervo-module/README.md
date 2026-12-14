@@ -413,7 +413,7 @@ Bought parts:
 | 2 | 6003-2RS bearing (17×35×10) | steering: lower (locating) and upper (floating) | 2.40 |
 | 1 | REV HD Hex motor + UltraPlanetary, one 5:1 stage | 6 × M3 on a 32 mm circle; output disc 22 mm, 6 mm proud, with a 5 mm hex socket | 45 |
 | 1 | MG995 servo with its round disc horn and centre screw | | 4.50 |
-| 1 | AS5600 board + 4 × 2 mm diametric magnet (`magnetDia`, `magnetThick`) | magnet is printed into the servo pulley; it must be diametrically magnetized (most loose disc magnets are axial and won't work) | 2.80 |
+| 1 | AS5600 board + 4 × 2 mm diametric magnet (`magnetDia`, `magnetThick`) | magnet is printed into the servo pulley; it must be diametrically magnetized (most loose disc magnets are axial and won't work; AS5600 boards usually come with a suitable one) | 2.50 |
 | 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength` | 1 |
 | 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength` | 0.25 |
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–164 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) | 2.60 |
@@ -434,7 +434,7 @@ Bought parts:
 Prices are US$ per part from real orders in 2025–26, bought in the usual packs (608s in
 100s, 6003s, belts and inserts in 10s and 200s, servos in 4s, AS5600s in 4s, M3 screws in
 kits). Not from orders: the REV motor and gearbox and the hex shaft (REV's list prices,
-roughly), the 4 × 2 mm diametric magnet and the DIN 9021 washer (guesses). The REV motor is
+roughly) and the DIN 9021 washer (a guess). The magnet comes with the AS5600 board. The REV motor is
 about two thirds of a module; everything else comes to about $20.
 
 Printed parts (PETG unless noted):
