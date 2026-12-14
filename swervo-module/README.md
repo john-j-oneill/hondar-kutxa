@@ -98,6 +98,7 @@ holds what you are expected to change per Part Studio:
 | Bevel backlash, pinion profile shift | printer fits for the bevel teeth |
 | GT2 groove oversize | printer fit for all four GT2 pulleys |
 | Include COTS parts | display only: simplified bearings (steel), screws and nylocks (steel), heat-set inserts (brass) and the hex shaft and stub (aluminium); never in the print layout |
+| TPU treads | on: each tread is its own TPU part, printed onto its wheel half with a multi-material printer. Off: the tread is part of the wheel half, in its plastic (PETG), with 24 lugs (grooves 2.5 mm wide and 1.5 mm deep straight across it, `HARD_TREAD_LUGS`) for grip; one part per half for the slicer |
 | Axle cap with a short insert | off: a standard M3 × 5.7 insert right through the −Y axle cap. If that insert ever pulls through, tick it and reprint the cap: a 3 to 5 mm insert then bottoms on a shoulder, so the bolt's pull bears on plastic (5 mm of thread either way) |
 
 The hex bores use the fit tuned on the flap wheels (PETG, 0.6 mm nozzle): the
@@ -450,7 +451,7 @@ Printed parts (PETG unless noted):
 | Wheel half +Y | on its side, axle vertical |
 | Axle cap −Y | flange down. Melt the insert in from the flange side, flush (with the short-insert option, until it bottoms on the shoulder, which prints as a small bridge) |
 | Axle cap +Y | flange down (the head's pocket opens on the bed, and its floor bridges over it). Both caps: 100% infill |
-| 2 × tread | TPU, printed onto the wheel with a multi-material printer |
+| 2 × tread | with "TPU treads" ticked: TPU, printed onto the wheel with a multi-material printer. Unticked: part of the wheel half, lugs and all; the lug grooves print as vertical slots |
 | Bevel pinion + spacer + 608 sleeve (one part) | pinion toe down on the bed (use a brim): the teeth widen upward and the lip under the 608 is chamfered, so no supports |
 | Lower plate (with posts) | |
 | Top plate | upside down, so the gearbox pocket and 6003 seat open upward and the frame pillars and dovetails stand straight up (no supports: the dovetails' sloped tops print as 45° overhangs; their insert holes print sideways) |

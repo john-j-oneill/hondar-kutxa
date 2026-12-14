@@ -116,6 +116,9 @@ const M3_LENGTHS = [6, 8, 10, 12, 16, 18, 20, 25, 30, 35, 40, 45, 50];
 // Split clamp hubs (the drive pulleys): slot half-width, and where the screw head sits (from the slot's middle),
 // leaving plastic under the head.
 const CLAMP = { "slotHalf" : 0.6 * millimeter, "seat" : 3.6 * millimeter };
+// Lugs on a tread printed in the wheel's own plastic (no TPU): grooves straight across it, parallel to the axle,
+// so they print as plain vertical slots with the wheel half on its side.
+const HARD_TREAD_LUGS = { "count" : 24, "depth" : 1.5 * millimeter, "width" : 2.5 * millimeter };
 const BRACKET_KEY = { "width" : 3 * millimeter, "height" : 1.5 * millimeter, "clearance" : 0.2 * millimeter };
 // Slopes under the basket's insides (it prints upright, floor down): a bit steeper than OVERHANG, for margin.
 const BASKET_SLOPE = 35 * degree;
@@ -466,6 +469,8 @@ export const swervoModule = defineFeature(function(context is Context, id is Id,
         params.includeCots is boolean;
         annotation { "Name" : "Custom wiring: connector block (2 x 2 Powerpoles + RJ45 keystone; see WIRING.md). Unticked: zip-tie slots round the open corner, for REV's own cables", "Default" : true }
         params.customWiring is boolean;
+        annotation { "Name" : "TPU treads (separate parts). Unticked: treads in the hubs' plastic, with lugs for grip, one part per wheel half", "Default" : true }
+        params.tpuTread is boolean;
         annotation { "Name" : "Axle cap with a short (3 to 5 mm) insert on a shoulder, if a full-length one pulls through", "Default" : false }
         params.shortAxleInsert is boolean;
         annotation { "Name" : "Lay out for printing (use a separate instance, not the one your assembly uses)", "Default" : false }
@@ -2312,7 +2317,26 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                     vector(s * t0, rimOuter), vector(s * t1, rimOuter), vector(s * t1, R - round),
                     vector(s * (t1 - round), R), vector(s * t0, R)
             ];
-            treads[s] = revolvePolygon(context, id + ("tread" ~ tag), axlePlane, treadPoints, axleAxis, "Tread (TPU)");
+            const tpu = definition.tpuTread != false;
+            treads[s] = revolvePolygon(context, id + ("tread" ~ tag), axlePlane, treadPoints, axleAxis, tpu ? "Tread (TPU)" : "Tread");
+            if (!tpu)
+            {
+                // Hard plastic slips: cut lugs into it (it joins the wheel half below).
+                var grooves = [];
+                for (var k = 0; k < HARD_TREAD_LUGS.count; k += 1)
+                {
+                    const gid = id + ("lugGroove" ~ tag ~ toString(k));
+                    fCuboid(context, gid, {
+                            "corner1" : vector(-HARD_TREAD_LUGS.width / 2, s * (t0 - 0.5 * mm), axleZ + R - HARD_TREAD_LUGS.depth),
+                            "corner2" : vector(HARD_TREAD_LUGS.width / 2, s * (t1 + 0.5 * mm), axleZ + R + 1 * mm)
+                    });
+                    opTransform(context, id + ("lugTurn" ~ tag ~ toString(k)), { "bodies" : qCreatedBy(gid, EntityType.BODY),
+                            "transform" : rotationAround(axleAxis, k * 360 * degree / HARD_TREAD_LUGS.count) });
+                    grooves = append(grooves, qCreatedBy(gid, EntityType.BODY));
+                }
+                opBoolean(context, id + ("lugCut" ~ tag), { "tools" : qUnion(grooves), "targets" : treads[s],
+                        "operationType" : BooleanOperationType.SUBTRACTION });
+            }
             // This half of the axle tube (under the pinion), then a collar that presses on the 608's
             // inner ring and an 8 mm journal through it, bored for the axle bolt, whose washer clamps the
             // inner ring from outside. The journal stops 0.3 mm short of
@@ -2346,7 +2370,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                     vector(s * hubOut, definition.collarRadius + 1 * mm),       // 45 degree chamfer into the side
                     vector(s * (hubOut - 0.5 * mm), definition.collarRadius + 1 * mm)
             ], axleAxis, "Journal");
-            const half = qUnion([wheel, tube, journal]);
+            const half = definition.tpuTread != false ? qUnion([wheel, tube, journal]) : qUnion([wheel, tube, journal, treads[s]]);
             opBoolean(context, id + ("halfUnion" ~ tag), { "tools" : half, "operationType" : BooleanOperationType.UNION });
             // A clearance hole right through for the axle bolt.
             fCylinder(context, id + ("pilot" ~ tag), {
