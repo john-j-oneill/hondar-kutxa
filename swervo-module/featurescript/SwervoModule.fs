@@ -109,6 +109,9 @@ const GT2_PITCH = 2 * millimeter;
 const OVERHANG = 30 * degree;
 // Keys on the servo bracket's top that slide in grooves in the top plate (clearance a side, as the dovetail
 // coupons settled for a sliding fit).
+// Split clamp hubs (the drive pulleys): slot half-width, and where the screw head sits (from the slot's middle),
+// leaving plastic under the head.
+const CLAMP = { "slotHalf" : 0.6 * millimeter, "seat" : 3.6 * millimeter };
 const BRACKET_KEY = { "width" : 3 * millimeter, "height" : 1.5 * millimeter, "clearance" : 0.2 * millimeter };
 // Slopes under the basket's insides (it prints upright, floor down): a bit steeper than OVERHANG, for margin.
 const BASKET_SLOPE = 35 * degree;
@@ -3337,7 +3340,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         // flange (prints upside down, clamp hub on the bed), teeth, a sloped flange, and the clamp hub.
         const hexTool = definition.hexAcrossFlats + definition.hexClearance;
         const hexCorner = hexTool / sqrt(3) + definition.hexRelief / 2;
-        const collarR = 9 * mm;                                          // clamp hub radius
+        const collarR = drivePulleyFl;                                   // clamp hub radius: as wide as the flange under it,
+                                                                         // so it needs no overhang and the insert gets its full depth
         const collarScrewX = hexCorner + definition.clearanceHole / 2 + 0.8 * mm;
         const driveOd = drivePd - 0.508 * mm;
         const ringR = raceR - 0.5 * mm;
@@ -3346,8 +3350,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 vector(0 * mm, topPlateTop - B608_W), vector(4 * mm, topPlateTop - B608_W), vector(4 * mm, topPlateTop),
                 vector(ringR, topPlateTop), vector(ringR, coneZ0), vector(drivePulleyFl, outputFace), vector(drivePulleyFl, driveTeethZ0),
                 vector(driveOd / 2, driveTeethZ0), vector(driveOd / 2, driveTeethZ1), vector(driveGrooveR, driveTeethZ1),
-                vector(drivePulleyFl, driveTeethZ1 + driveSlope), vector(drivePulleyFl, drivePulleyTop),
-                vector(collarR, drivePulleyTop), vector(collarR, driveClampZ1), vector(0 * mm, driveClampZ1)
+                vector(drivePulleyFl, driveTeethZ1 + driveSlope), vector(collarR, driveClampZ1), vector(0 * mm, driveClampZ1)
         ], zAxis, "Drive pulley on the hex (" ~ toString(definition.drivePulleyTeeth) ~ "T GT2, sleeve into the 608, clamp on top)");
         var shaftPulleyCuts = gt2Grooves(context, id + "shaftPulleyTeeth", vector(0 * mm, 0 * mm), definition.drivePulleyTeeth,
                 driveOd, driveTeethZ0, driveTeethZ1, definition.gt2Adjust);
@@ -3357,7 +3360,9 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 definition.motorAngle + 180 * degree, drivePulleyTop, driveClampZ1, collarScrewX, collarR, definition)]);
         opBoolean(context, id + "shaftPulleyCuts", { "tools" : qUnion(shaftPulleyCuts), "targets" : shaftGear,
                 "operationType" : BooleanOperationType.SUBTRACTION });
-        const collarClampScrew = 2 * sqrt(collarR * collarR - collarScrewX * collarScrewX) - 4 * mm;
+        const collarClampScrew = clampScrewLength(collarScrewX, collarR);
+        if (clampEngage(collarScrewX, collarR) < 3 * mm || sqrt(collarR * collarR - collarScrewX * collarScrewX) - definition.insertDepth < CLAMP.slotHalf + 0.4 * mm)
+            throw regenError("The drive pulleys' clamp hubs are too small for their screw and insert.", []);
 
         // Motor pulley: on a short 5 mm hex stub in the gearbox output's hex socket. The gearbox's tapped
         // holes are too far out to bolt through a pulley this small. Flat flange down on the output face,
@@ -3371,8 +3376,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         const motorGearParts = housingRevolve(context, id + "motorPulley", motorPulleyPlane, [
                 vector(0 * mm, outputFace), vector(drivePulleyFl, outputFace), vector(drivePulleyFl, driveTeethZ0),
                 vector(driveOd / 2, driveTeethZ0), vector(driveOd / 2, driveTeethZ1), vector(driveGrooveR, driveTeethZ1),
-                vector(drivePulleyFl, driveTeethZ1 + driveSlope), vector(drivePulleyFl, motorPulleyTop),
-                vector(collarR, motorPulleyTop), vector(collarR, motorClampZ1), vector(0 * mm, motorClampZ1)
+                vector(drivePulleyFl, driveTeethZ1 + driveSlope), vector(collarR, motorClampZ1), vector(0 * mm, motorClampZ1)
         ], motorPulleyAxis, "Drive pulley on the motor (" ~ toString(definition.drivePulleyTeeth) ~ "T GT2, on a 5 mm hex stub)");
         var motorPulleyCuts = gt2Grooves(context, id + "motorPulleyTeeth", vector(mx, my), definition.drivePulleyTeeth,
                 driveOd, driveTeethZ0, driveTeethZ1, definition.gt2Adjust);
@@ -3816,16 +3820,17 @@ function clampCuts(context is Context, id is Id, center is Vector, angle is Valu
     // Slot: a thin box from the axis out past the hub.
     const slotSketchId = id + "slotSketch";
     const slotSketch = newSketchOnPlane(context, slotSketchId, { "sketchPlane" : plane(clampPoint(c3, u, v, 0 * mm, 0 * mm, z0), vector(0, 0, 1), u) });
-    skRectangle(slotSketch, "slot", { "firstCorner" : vector(0 * mm, -0.6 * mm), "secondCorner" : vector(outerR + 1 * mm, 0.6 * mm) });
+    skRectangle(slotSketch, "slot", { "firstCorner" : vector(0 * mm, -CLAMP.slotHalf), "secondCorner" : vector(outerR + 1 * mm, CLAMP.slotHalf) });
     skSolve(slotSketch);
     opExtrude(context, id + "slot", { "entities" : qSketchRegion(slotSketchId), "direction" : vector(0, 0, 1),
             "endBound" : BoundingType.BLIND, "endDepth" : z1 - z0 + 1 * mm });
     opDeleteBodies(context, id + "deleteSlotSketch", { "entities" : qCreatedBy(slotSketchId, EntityType.BODY) });
     fCylinder(context, id + "screw", { "bottomCenter" : clampPoint(c3, u, v, screwX, -chord - 1 * mm, zm), "topCenter" : clampPoint(c3, u, v, screwX, chord + 1 * mm, zm),
             "radius" : definition.clearanceHole / 2 });
-    fCylinder(context, id + "head", { "bottomCenter" : clampPoint(c3, u, v, screwX, -chord - 1 * mm, zm), "topCenter" : clampPoint(c3, u, v, screwX, -(chord - 2.5 * mm), zm),
+    // The head sinks in to CLAMP.seat from the slot; the insert's hole goes the standard depth in from the far side.
+    fCylinder(context, id + "head", { "bottomCenter" : clampPoint(c3, u, v, screwX, -chord - 1 * mm, zm), "topCenter" : clampPoint(c3, u, v, screwX, -CLAMP.seat, zm),
             "radius" : 2.9 * mm });
-    fCylinder(context, id + "insert", { "bottomCenter" : clampPoint(c3, u, v, screwX, max(chord - 6 * mm, 1.2 * mm), zm), "topCenter" : clampPoint(c3, u, v, screwX, chord + 1 * mm, zm),
+    fCylinder(context, id + "insert", { "bottomCenter" : clampPoint(c3, u, v, screwX, chord - definition.insertDepth, zm), "topCenter" : clampPoint(c3, u, v, screwX, chord + 1 * mm, zm),
             "radius" : definition.insertHole / 2 });
     return [qCreatedBy(id + "slot", EntityType.BODY), qCreatedBy(id + "screw", EntityType.BODY),
             qCreatedBy(id + "head", EntityType.BODY), qCreatedBy(id + "insert", EntityType.BODY)];
@@ -4261,7 +4266,7 @@ function cotsClamp(context is Context, id is Id, center is Vector, angle is Valu
     const v = vector(-sin(angle), cos(angle), 0);
     const c3 = vector(center[0], center[1], 0 * millimeter);
     cotsInsert(context, id + "insert", clampPoint(c3, u, v, screwX, chord, zm), -v);
-    cotsScrew(context, id + "screw", clampPoint(c3, u, v, screwX, -(chord - 2.5 * millimeter), zm), v, screwSize(2 * chord - 4 * millimeter));
+    cotsScrew(context, id + "screw", clampPoint(c3, u, v, screwX, -CLAMP.seat, zm), v, clampScrewLength(screwX, outerR));
 }
 
 /** Corner relief circles for a hex sketched with its corners at k * step from the sketch's x axis. */
@@ -4274,6 +4279,19 @@ function hexReliefCircles(sketch is Sketch, cornerRadius is ValueWithUnits, reli
         const a = k * step;
         skCircle(sketch, "relief" ~ toString(k), { "center" : vector(cornerRadius * cos(a), cornerRadius * sin(a)), "radius" : reliefDiameter / 2 });
     }
+}
+
+/** The clamp screw: the longest common length from its seat that stops 0.5 mm inside the insert's mouth. */
+function clampScrewLength(screwX is ValueWithUnits, outerR is ValueWithUnits) returns ValueWithUnits
+{
+    return screwSize(CLAMP.seat + sqrt(outerR * outerR - screwX * screwX) - 0.5 * millimeter);
+}
+
+/** How far that screw reaches into its insert (5.7 mm long, flush with the hub's side). */
+function clampEngage(screwX is ValueWithUnits, outerR is ValueWithUnits) returns ValueWithUnits
+{
+    const chord = sqrt(outerR * outerR - screwX * screwX);
+    return clampScrewLength(screwX, outerR) - CLAMP.seat - (chord - 5.7 * millimeter);
 }
 
 function clampPoint(c3 is Vector, u is Vector, v is Vector, x is ValueWithUnits, y is ValueWithUnits, z is ValueWithUnits) returns Vector

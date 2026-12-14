@@ -32,7 +32,7 @@ settings (58 mm wheel):
 | 87.3–96.3 | GT2 steering pulleys and belt; the module pulley is part of the fork (its hub sits on the lower 6003's inner ring; a collar on its top reaches to 0.3 mm under the upper 6003's inner ring, so that bearing can't slide down out of its boss), the servo pulley's base hangs down to 84 |
 | 105.25–124.25 | Top plate (112.25–124.25): the drive shaft's 608 in its top (117.25–124.25), a 2 mm lip, and the upper 6003 (105.25–115.25, where the swivel tube ends) in a boss hanging under the plate; motor (gearbox up in a pocket, 3 mm web), servo bracket slots |
 | 10–13 | Room kept under the end of REV's encoder cap for a future cap / wire guide (shown as a placeholder disc) |
-| 127.25–144.85 | Drive pulleys, 28T : 28T GT2 on a 160 mm belt, motor axis 52 mm from the steering axis (teeth 128.75–135.75), each with an M3 clamp hub on top (137.85–144.85); the shaft pulley's sleeve reaches down into the 608 |
+| 127.25–144.85 | Drive pulleys, 28T : 28T GT2 on a 160 mm belt, motor axis 52 mm from the steering axis (teeth 128.75–135.75), each with an M3 clamp hub on top (137.85–144.85), as wide as the flange, with the insert's full 7 mm hole and the screw head sunk to 3 mm from the slot; the shaft pulley's sleeve reaches down into the 608 |
 
 The drive motor (REV HD Hex with one 5:1 UltraPlanetary stage) hangs upside
 down from the top plate beside the module, its gearbox up in a pocket. The
@@ -427,7 +427,7 @@ Bought parts:
 | 4 | M3 × ~12 and nylocks | servo tabs down through the bracket's mount, nuts underneath (length: the tab plus the 4 mm mount plus about 5 mm) | · |
 | 2 | M3 | servo bracket to top plate, through the slots | · |
 | 6 | M3 × ~7 | top plate (3 mm web) into the gearbox | · |
-| 2 | M3 × ~8 (`#swervo_pulleyClampScrew`) | drive pulley clamps | · |
+| 2 | M3 × ~10 (`#swervo_pulleyClampScrew`) | drive pulley clamps (about 3.4 mm into the insert) | · |
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) | 0 |
 | 4 | M3 × 6 | AS5600 board up into the bosses under its pad | · |
 | 4 | M3 × 10 (threadlocker) | baskets into the inserts in the module's dovetails (one per tail: basket wall 3 mm, then about 6 into the insert) | · |
