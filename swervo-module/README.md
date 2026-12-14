@@ -435,9 +435,9 @@ Prices are US$ per part, from real orders in 2025–26 and bought in the usual p
 100s, 6003s in 10s, belts in 10s, inserts in 200s, servos and AS5600s in 4s, M3 screws in kits;
 the magnet comes with the AS5600). The motor kit and the hex shaft are REV's prices in late
 2026 (Amazon is sometimes cheaper for the shaft). The DIN 9021 washer is a guess. The REV motor
-kit is about two thirds of a module; everything else comes to about $25. If the main shaft
-could be 75 mm or shorter, the kit's own shaft would do for it and the stub could be cut from
-another kit's offcut, saving the $4.40.
+kit is about two thirds of a module; everything else comes to about $25. The kit's own 75 mm shaft
+would do for both the main shaft and the stub only if together they came to about 75 mm
+(main shaft about 50 mm, now 106); that would save the $4.40.
 
 Printed parts (PETG unless noted):
 
