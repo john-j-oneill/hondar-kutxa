@@ -2813,10 +2813,17 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         });
         // AS5600 pad above the servo pulley, also up against the top plate.
         // The AS5600 board hangs chip-down over the magnet on four bosses, screwed into heat-set inserts.
-        const magnetTopZ = pulleyTop - 0.6 * mm;                     // under the servo pulley's 0.6 mm skin
-        const boardBack = magnetTopZ + definition.magnetGap + definition.sensorChip + definition.sensorBoard;
-        const padBottom = boardBack + definition.sensorBoss;
+        // The board's screws come up through it from below, so their heads (3 mm) hang under it: the board sits
+        // high enough for them to clear the pulley's top by sensorHeadClear, and the magnet rides up to the chip
+        // in a bulge on the middle of the pulley's top, between the heads.
         const sensorHalf = definition.sensorHoleSpacing / 2;
+        const sensorHeadClear = 0.5 * mm;
+        const boardBack = pulleyTop + sensorHeadClear + 3 * mm + definition.sensorBoard;
+        const bulgeTop = boardBack - definition.sensorBoard - definition.sensorChip - definition.magnetGap;
+        const bulgeR = definition.magnetDia / 2 + 1.6 * mm;
+        if (bulgeR > sensorHalf * sqrt(2) - 2.75 * mm - 1 * mm)
+            throw regenError("The magnet's bulge on the servo pulley would hit the AS5600's screw heads.", []);
+        const padBottom = boardBack + definition.sensorBoss;
         const sensorBossR = definition.insertHole / 2 + 2.5 * mm;
         if (padBottom + 3 * mm > topZ)
             throw regenError("No room for the AS5600's pad under the top plate.", []);
@@ -3236,7 +3243,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                                                                        // (brim the pulley: its footprint is only a ring)
         const magnetDepth = definition.magnetThick + 0.2 * mm;
         const magnetSkin = 0.6 * mm;              // plastic over the magnet (the sensor reads through it)
-        const magnetPocketTop = pulleyTop - magnetSkin;
+        const magnetPocketTop = bulgeTop - magnetSkin;
         const magnetPocketBottom = magnetPocketTop - magnetDepth;
         // Printed top up, so like the module pulley there's no flat flange over the teeth: a slope at
         // OVERHANG from just inside the groove bottoms, as wide as fits in the flange's height.
@@ -3246,7 +3253,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 vector(hornPocketR, splineTop), vector(servoBaseR, splineTop),
                 vector(servoBaseR, teethZ0), vector(servoOd / 2, teethZ0),
                 vector(servoOd / 2, teethZ1), vector(servoSlopeR0, teethZ1),
-                vector(servoTopFlR, pulleyTop), vector(0 * mm, pulleyTop),
+                vector(servoTopFlR, pulleyTop), vector(bulgeR, pulleyTop),
+                vector(bulgeR, bulgeTop), vector(0 * mm, bulgeTop),
                 vector(0 * mm, hornTop + headH), vector(headR, hornTop + headH),
                 vector(headR, hornTop), vector(hornPocketR, hornTop)
         ], servoAxis, "Servo pulley (" ~ toString(definition.servoPulleyTeeth) ~ "T GT2, on the round horn; magnet printed in)");

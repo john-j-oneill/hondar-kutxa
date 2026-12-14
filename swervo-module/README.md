@@ -441,7 +441,7 @@ Printed parts (PETG unless noted):
 | Lower plate (with posts) | |
 | Top plate | upside down, so the gearbox pocket and 6003 seat open upward and the frame pillars and dovetails stand straight up (no supports: the dovetails' sloped tops print as 45° overhangs; their insert holes print sideways) |
 | Servo bracket | |
-| Servo pulley (36T GT2) | top face up, with a brim (or glue stick): it stands on a ring, and pressing the magnet in can knock it off the plate; pause at `#swervo_pauseServoPulleyMagnet` and press the magnet in (a light press: it holds while the nozzle passes over it). The top of the teeth slopes out at 30° instead of a flat flange, so it needs no supports |
+| Servo pulley (36T GT2) | top face up, with a brim (or glue stick): it stands on a ring, and pressing the magnet in can knock it off the plate; pause at `#swervo_pauseServoPulleyMagnet` and press the magnet in (a light press: it holds while the nozzle passes over it). The top of the teeth slopes out at 30° instead of a flat flange, so it needs no supports. The magnet sits in a bulge on the top, which reaches up between the AS5600's screw heads |
 | Drive pulley on the hex (28T) | upside down, clamp hub on the bed and sleeve up: the cone under its flange and the sloped top flange both print without supports |
 | Drive pulley on the motor (28T) | flat flange down, clamp hub up; the top flange slopes at 30° |
 
