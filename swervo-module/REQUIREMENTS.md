@@ -59,7 +59,7 @@ So the design is judged on three things, in this order:
 | B2 | Must | Bearings: only 608-2RS (8 × 22 × 7) and 6003-2RS (17 × 35 × 10). Not $4.50 hex-bore bearings when a $0.10 608 and some PETG will do. |
 | B3 | Must | Fasteners: M3 only (socket head cap screws, nylocks, washers, heat-set inserts). The only exceptions are screws that come with a bought part (servo horn self-tappers, SG90 screws). |
 | B4 | Must | Belts: one SKU, the 160 mm, 6 mm wide GT2 closed belt, for both steering and drive. Pulley sizes and centre distances are chosen to suit it, with slots to tension it. |
-| B5 | Must | Screw lengths come from common kits: M3 SHCS from 6 to 50 mm. Nothing longer than 50 mm. |
+| B5 | Must | Screw lengths come from common cheap kits: M3 SHCS 6, 8, 10, 12, 16, 18 mm and 30, 35, 40, 45, 50 mm. Nothing longer than 50 mm, and nothing between 18 and 30 mm. |
 | B6 | Must | Heat-set inserts: one standard size, M3 × 5.7 mm (4.6 mm OD). A shorter insert is allowed only as an opt-in fallback for a joint that has failed. |
 | B7 | Should | Use REV's own electrical parts where it matters for legality or swapping (switch, battery, hubs), and nothing else from REV's kit. |
 | B8 | Should | Avoid extra parts that only make things tidy: printed washers, spacers, brackets and guides beat bought ones. |
