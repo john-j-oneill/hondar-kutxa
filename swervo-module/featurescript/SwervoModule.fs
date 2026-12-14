@@ -2264,7 +2264,8 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         const halfGap = 0.1 * mm;                           // each half stops this far short of the joint
         // Axle caps: printed top hats, one in each axle 608's bore from outside. Each barrel goes into the bore
         // (so each journal stops short by the barrel's length) and each flange clamps its bearing's inner ring.
-        // The axle bolt's head sinks into the +Y cap, on a floor near its inner end; the bolt runs right through
+        // The axle bolt's head sits in a shallow pocket in the +Y cap's flange, so it presses straight onto the cap
+        // right over the bearing's inner ring (no thin wall pulled across the print layers); the bolt runs right through
         // the axle into a heat-set insert in the -Y cap (threadlocker), so it clamps both inner rings and pulls
         // the halves together. The bolt is the longest common length that stops 0.5 mm short of the -Y cap's
         // outer face.
@@ -2275,11 +2276,10 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         const capFlangeR = 5.5 * mm;                        // inside the inner ring (12 mm across), clear of the seals
         const capBarrel = 5 * mm;
         const capShoulder = 1 * mm;
-        const capHeadFloor = 1.5 * mm;                      // +Y cap: plastic under the bolt's head
-        const capHeadR = 3 * mm;                            // ... and its pocket (an M3 head is 5.5 across)
+        const capHeadR = 3 * mm;                            // +Y cap: the head's pocket (an M3 head is 5.5 across)
         const capOuterY = armOut + capFlange;
         const capInnerY = armOut - capBarrel;
-        const seatY = capInnerY + capHeadFloor;             // under the bolt's head (+Y)
+        const seatY = armOut;                               // under the bolt's head (+Y): the pocket is the flange's depth
         const longScrew = screwSize(seatY + capOuterY - 0.5 * mm);
         const boltTipY = longScrew - seatY;                 // distance of the tip out along -Y
         const shortInsert = definition.shortAxleInsert == true;
@@ -2396,7 +2396,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
             opBoolean(context, id + ("capCut" ~ tag), { "tools" : qUnion([qCreatedBy(id + ("capClear" ~ tag), EntityType.BODY), qCreatedBy(id + ("capPocket" ~ tag), EntityType.BODY)]),
                     "targets" : cap, "operationType" : BooleanOperationType.SUBTRACTION });
             setProperty(context, { "entities" : cap, "propertyType" : PropertyType.NAME,
-                    "value" : s > 0 ? "Axle cap +Y (the axle bolt's head sinks into it)" :
+                    "value" : s > 0 ? "Axle cap +Y (the axle bolt's head sits in its flange)" :
                     (shortInsert ? "Axle cap -Y (short M3 insert down to its shoulder)" : "Axle cap -Y (M3 insert flush with its face)") });
             axleCaps[s] = cap;
         }
@@ -2508,7 +2508,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                     vector(1, 0, 0), vector(0, s, 0), arms[s], "608 axle bearing (" ~ (s > 0 ? "+Y" : "-Y") ~ " arm)");
             // Axle cap: its flange on the bearing's outer face, pointing out of the fork.
             addMate(context, id + ("mateWasher" ~ tag), vector(0 * mm, s * armOut, axleZ),
-                    vector(1, 0, 0), vector(0, s, 0), halves[s], s > 0 ? "Axle cap +Y (the axle bolt's head sinks into it)" :
+                    vector(1, 0, 0), vector(0, s, 0), halves[s], s > 0 ? "Axle cap +Y (the axle bolt's head sits in its flange)" :
                     "Axle cap -Y (the axle bolt's insert)");
             // Axle axis pair for a revolute between this arm and its wheel half.
             addMate(context, id + ("mateAxleArm" ~ tag), vector(0 * mm, 0 * mm, axleZ), vector(1, 0, 0), vector(0, 1, 0), arms[s],
@@ -2576,7 +2576,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                   "name" : "wheel half +Y: journal down (supports under the side)" },
                 { "part" : pinionPart, "rotation" : identityTransform(), "name" : "pinion part: pinion toe down (brim), teeth need no supports" },
                 { "part" : axleCaps[-1], "rotation" : rotationAround(xAxisLine, 90 * degree), "name" : "axle cap -Y: flange down" },
-                { "part" : axleCaps[1], "rotation" : rotationAround(xAxisLine, -90 * degree), "name" : "axle cap +Y: flange down (the head's pocket bridged over by its floor)" }
+                { "part" : axleCaps[1], "rotation" : rotationAround(xAxisLine, -90 * degree), "name" : "axle cap +Y: flange down" }
         ];
         return {
                 "print" : printList,

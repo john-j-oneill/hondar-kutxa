@@ -98,7 +98,7 @@ holds what you are expected to change per Part Studio:
 | Bevel backlash, pinion profile shift | printer fits for the bevel teeth |
 | GT2 groove oversize | printer fit for all four GT2 pulleys |
 | Include COTS parts | display only: simplified bearings (steel), screws and nylocks (steel), heat-set inserts (brass) and the hex shaft and stub (aluminium); never in the print layout |
-| Axle cap with a short insert | off: a standard M3 × 5.7 insert right through the −Y axle cap. If that insert ever pulls through, tick it and reprint the cap: a 3 to 5 mm insert then bottoms on a shoulder, so the bolt's pull bears on plastic (2.5 mm of thread instead of 3) |
+| Axle cap with a short insert | off: a standard M3 × 5.7 insert right through the −Y axle cap. If that insert ever pulls through, tick it and reprint the cap: a 3 to 5 mm insert then bottoms on a shoulder, so the bolt's pull bears on plastic (4 mm of thread instead of 4.5) |
 
 The hex bores use the fit tuned on the flap wheels (PETG, 0.6 mm nozzle): the
 clearance is added to the across-flats (default 0.08 mm: on the coupons 0.05 needed coaxing and 0.10 was a little loose), and each corner gets a
@@ -420,7 +420,7 @@ Bought parts:
 | 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength`. Cut from the motor kit's 75 mm shaft | 0 |
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–164 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) | 2.60 |
 | 21 | M3 heat-set inserts, M3 × 5.7 mm, 4.6 mm across (4.0 mm hole, 7 mm deep where blind) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 4 frame dovetails, 1 flush in the −Y axle cap (axle bolt; a short one with "Axle cap with a short insert" ticked) | 0.80 |
-| 1 | M3 × 45 (`#swervo_axleBolt`), threadlocker | head sunk in the +Y axle cap, right through the axle into the heat-set insert in the −Y axle cap: clamps both 608 inner rings and pulls the two halves together | 0.05 |
+| 1 | M3 × 50 (`#swervo_axleBolt`), threadlocker, snug only (fingertip force on the short arm of the key) | head in a shallow pocket in the +Y axle cap's flange, right through the axle into the heat-set insert in the −Y axle cap: clamps both 608 inner rings and pulls the two halves together | 0.05 |
 | 4 | M3 × 8 (`#swervo_armScrew`) | fork arms to fork top (heads sunk into the plate) | · |
 | 4 | M3 × ~16 | top plate to posts | · |
 | 4 | M3 × ~12 and nylocks | servo tabs down through the bracket's mount, nuts underneath (length: the tab plus the 4 mm mount plus about 5 mm) | · |
@@ -449,7 +449,7 @@ Printed parts (PETG unless noted):
 | Wheel half −Y (with the 24T bevel gear and the dog tabs) | on its side, axle vertical, gear teeth up |
 | Wheel half +Y | on its side, axle vertical |
 | Axle cap −Y | flange down. Melt the insert in from the flange side, flush (with the short-insert option, until it bottoms on the shoulder, which prints as a small bridge) |
-| Axle cap +Y | flange down: the head's pocket opens on the bed and its floor bridges over it |
+| Axle cap +Y | flange down (the head's 1.2 mm pocket opens on the bed). Both caps: 100% infill |
 | 2 × tread | TPU, printed onto the wheel with a multi-material printer |
 | Bevel pinion + spacer + 608 sleeve (one part) | pinion toe down on the bed (use a brim): the teeth widen upward and the lip under the 608 is chamfered, so no supports |
 | Lower plate (with posts) | |
@@ -477,8 +477,9 @@ Printed parts (PETG unless noted):
    with the notches as the halves meet. Then the axle bolt (threadlocker on its
    end): push each axle cap's barrel into its 608's bore from outside, so its
    flange sits on the inner ring, then the bolt into the +Y cap (its head
-   sinks in, below the flange's face), right through the axle and into the
-   −Y cap's insert. The journals stop 0.3 mm short of the caps' barrels, so the
+   sits in a shallow pocket in the flange, 1.8 mm proud), right through the
+   axle and into the −Y cap's insert. Snug it gently: the threadlocker holds
+   it, and the cap is plastic. The journals stop 0.3 mm short of the caps' barrels, so the
    caps' flanges clamp both inner rings against the journals' collars and the
    bolt pulls the halves together. Each bearing's
    lip stops the pair moving towards the other side (including the bevel
