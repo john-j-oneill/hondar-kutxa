@@ -98,7 +98,7 @@ holds what you are expected to change per Part Studio:
 | Bevel backlash, pinion profile shift | printer fits for the bevel teeth |
 | GT2 groove oversize | printer fit for all four GT2 pulleys |
 | Include COTS parts | display only: simplified bearings (steel), screws and nylocks (steel), heat-set inserts (brass) and the hex shaft and stub (aluminium); never in the print layout |
-| Axle cap with a short insert | off: a standard M3 × 5.7 insert right through the −Y axle cap. If that insert ever pulls through, tick it and reprint the cap: a 3 to 5 mm insert then bottoms on a shoulder, so the bolt's pull bears on plastic (3 mm of thread instead of 3.7) |
+| Axle cap with a short insert | off: a standard M3 × 5.7 insert right through the −Y axle cap. If that insert ever pulls through, tick it and reprint the cap: a 3 to 5 mm insert then bottoms on a shoulder, so the bolt's pull bears on plastic (2.5 mm of thread instead of 3) |
 
 The hex bores use the fit tuned on the flap wheels (PETG, 0.6 mm nozzle): the
 clearance is added to the across-flats (default 0.08 mm: on the coupons 0.05 needed coaxing and 0.10 was a little loose), and each corner gets a
@@ -386,7 +386,7 @@ Insert the Part Studio non-rigid, then use **Group** to hold parts together:
 |---|---|
 | Housing (fix this) | lower plate, top plate, servo bracket, motor, servo, AS5600, outer rings of the 6003s and the drive shaft's 608 |
 | Fork (steers) | fork top (with the module pulley), both arms, lower 6003 inner ring, fork-top and axle 608s |
-| Wheel | both wheel halves (the −Y one includes the bevel gear), the −Y axle cap, treads, axle washers, screws and inserts |
+| Wheel | both wheel halves (the −Y one includes the bevel gear), both axle caps, treads, screws and inserts |
 | Drive shaft | pinion part, hex shaft, drive pulley on the hex |
 | Motor pulley | motor pulley, its hex stub |
 | Servo pulley | servo pulley, horn, magnet |
@@ -419,9 +419,8 @@ Bought parts:
 | 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength`. The motor kit's 75 mm shaft is too short: a REV 5 × 135 mm hex shaft (REV-41-1349, 4-pack), cut down | 4.40 |
 | 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength`. Cut from the motor kit's 75 mm shaft | 0 |
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–164 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) | 2.60 |
-| 21 | M3 heat-set inserts, M3 × 5.7 mm, 4.6 mm across (4.0 mm hole, 7 mm deep where blind) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 4 frame dovetails, 1 right through the −Y axle cap (axle bolt; a short one with "Axle cap with a short insert" ticked) | 0.80 |
-| 1 | DIN 9021 (large) M3 washer | +Y axle end: clamps that 608's inner ring | 0.05 |
-| 1 | M3 × 50 (`#swervo_axleBolt`), threadlocker | from the +Y end right through the axle into the heat-set insert in the −Y axle cap: clamps both 608 inner rings and pulls the two halves together | 0.05 |
+| 21 | M3 heat-set inserts, M3 × 5.7 mm, 4.6 mm across (4.0 mm hole, 7 mm deep where blind) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 4 frame dovetails, 1 flush in the −Y axle cap (axle bolt; a short one with "Axle cap with a short insert" ticked) | 0.80 |
+| 1 | M3 × 45 (`#swervo_axleBolt`), threadlocker | head sunk in the +Y axle cap, right through the axle into the heat-set insert in the −Y axle cap: clamps both 608 inner rings and pulls the two halves together | 0.05 |
 | 4 | M3 × ~10 | fork arms to fork top (heads sunk into the plate) | · |
 | 4 | M3 × ~16 | top plate to posts | · |
 | 4 | M3 × ~12 and nylocks | servo tabs down through the bracket's mount, nuts underneath (length: the tab plus the 4 mm mount plus about 5 mm) | · |
@@ -436,7 +435,7 @@ Bought parts:
 Prices are US$ per part, from real orders in 2025–26 and bought in the usual packs (608s in
 100s, 6003s in 10s, belts in 10s, inserts in 200s, servos and AS5600s in 4s, M3 screws in kits;
 the magnet comes with the AS5600). The motor kit and the hex shaft are REV's prices in late
-2026 (Amazon is sometimes cheaper for the shaft). The DIN 9021 washer is a guess. The REV motor
+2026 (Amazon is sometimes cheaper for the shaft). The REV motor
 kit is about two thirds of a module; everything else comes to about $25. The kit's own 75 mm shaft
 would do for both the main shaft and the stub only if together they came to about 75 mm
 (main shaft about 50 mm, now 106); that would save the $4.40.
@@ -449,7 +448,8 @@ Printed parts (PETG unless noted):
 | 2 × fork arm | on the inner face, bearing seat opening upward (no supports) |
 | Wheel half −Y (with the 24T bevel gear and the dog tabs) | on its side, axle vertical, gear teeth up |
 | Wheel half +Y | on its side, axle vertical |
-| Axle cap (−Y) | flange down. Melt the insert in from the flange side, flush (with the short-insert option, until it bottoms on the shoulder, which prints as a small bridge) |
+| Axle cap −Y | flange down. Melt the insert in from the flange side, flush (with the short-insert option, until it bottoms on the shoulder, which prints as a small bridge) |
+| Axle cap +Y | flange down: the head's pocket opens on the bed and its floor bridges over it |
 | 2 × tread | TPU, printed onto the wheel with a multi-material printer |
 | Bevel pinion + spacer + 608 sleeve (one part) | pinion toe down on the bed (use a brim): the teeth widen upward and the lip under the 608 is chamfered, so no supports |
 | Lower plate (with posts) | |
@@ -475,11 +475,11 @@ Printed parts (PETG unless noted):
    M3s from the top of the plate.
 6. **+Y arm**: the same from the +Y side; turn the wheel so the dog tabs line up
    with the notches as the halves meet. Then the axle bolt (threadlocker on its
-   end) with a large washer from the +Y side right through the axle, into the
-   axle cap: push the cap's barrel into the −Y 608's bore from outside, so its
-   flange sits on the inner ring. The journals stop 0.3 mm short of the
-   bearing faces (the −Y one stops at the cap's barrel), so the washer and the
-   cap's flange clamp both inner rings against the journals' collars and the
+   end): push each axle cap's barrel into its 608's bore from outside, so its
+   flange sits on the inner ring, then the bolt into the +Y cap (its head
+   sinks in, below the flange's face), right through the axle and into the
+   −Y cap's insert. The journals stop 0.3 mm short of the caps' barrels, so the
+   caps' flanges clamp both inner rings against the journals' collars and the
    bolt pulls the halves together. Each bearing's
    lip stops the pair moving towards the other side (including the bevel
    gear's push).

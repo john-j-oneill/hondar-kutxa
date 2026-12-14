@@ -37,9 +37,10 @@ import(path : "onshape/std/common.fs", version : "2491.0");
  *   - Two wheel halves, each with an 8 mm journal through its arm's 608, against a
  *     collar inside. The -Y half carries the axle tube across to just short of the
  *     +Y wheel, where three dog tabs carry the drive into the +Y half. One M3 bolt
- *     right through the axle, with a large washer (DIN 9021) on each end and a
- *     nylock, clamps both bearings' inner rings and the two halves together. The
- *     journals stop 0.3 mm short of the bearing faces so the washers clamp the rings.
+ *     right through the axle, its head sunk in a printed cap in the +Y 608's bore and
+ *     its end in an insert in a cap in the -Y one, clamps both bearings' inner rings
+ *     and the two halves together. The journals stop short of the caps' barrels so
+ *     the caps' flanges clamp the rings.
  *     Assembly: put the pinion part up into the fork top's 608; build each wheel half
  *     into its arm; slide the -Y arm and half in along the axle (the gear meshes as it
  *     comes in), screw it up; then the +Y arm and half (tabs into notches), screw it up.
@@ -2258,30 +2259,32 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         // axle, with a large washer on each bearing's inner ring and a nylock on one end, clamps both
         // inner rings and pulls the halves together over the tabs.
         const halfGap = 0.1 * mm;                           // each half stops this far short of the joint
-        // The -Y end: an axle cap, a top hat whose barrel goes into the 608's bore from outside and whose flange
-        // clamps the inner ring; the axle bolt threads into a heat-set insert in it. So the -Y journal stops short
-        // by the barrel's length. Axle bolt: from the +Y end (a large washer under its head clamping that 608's
-        // inner ring) right through the axle into the cap's insert (threadlocker): the longest common length that
-        // stops 0.5 mm short of the cap's outer face.
-        // Normally a standard M3 x 5.7 insert right through the cap (flange + barrel = 5.7). With
-        // shortAxleInsert, a short insert goes in from the flange side down to a shoulder near the barrel's end,
-        // capEngage short of the bolt's tip: the bolt's pull then presses the insert onto the shoulder rather than
-        // leaning on its knurls.
+        // Axle caps: printed top hats, one in each axle 608's bore from outside. Each barrel goes into the bore
+        // (so each journal stops short by the barrel's length) and each flange clamps its bearing's inner ring.
+        // The axle bolt's head sinks into the +Y cap, on a floor near its inner end; the bolt runs right through
+        // the axle into a heat-set insert in the -Y cap (threadlocker), so it clamps both inner rings and pulls
+        // the halves together. The bolt is the longest common length that stops 0.5 mm short of the -Y cap's
+        // outer face.
+        // Normally a standard M3 x 5.7 insert flush with the -Y cap's face. With shortAxleInsert, a short insert
+        // goes in from the flange side down to a shoulder at the barrel's end: the bolt's pull then presses the
+        // insert onto the shoulder rather than leaning on its knurls.
         const capFlange = 1.2 * mm;
         const capFlangeR = 5.5 * mm;                        // inside the inner ring (12 mm across), clear of the seals
-        const capEngage = 3 * mm;                           // least thread in the insert
+        const capBarrel = 5 * mm;
         const capShoulder = 1 * mm;
+        const capHeadFloor = 1.5 * mm;                      // +Y cap: plastic under the bolt's head
+        const capHeadR = 3 * mm;                            // ... and its pocket (an M3 head is 5.5 across)
         const capOuterY = armOut + capFlange;
-        const longScrew = screwSize(armOut + 0.8 * mm + capOuterY - 0.5 * mm);
-        const boltTipY = longScrew - (armOut + 0.8 * mm);   // distance of the tip out along -Y
+        const capInnerY = armOut - capBarrel;
+        const seatY = capInnerY + capHeadFloor;             // under the bolt's head (+Y)
+        const longScrew = screwSize(seatY + capOuterY - 0.5 * mm);
+        const boltTipY = longScrew - seatY;                 // distance of the tip out along -Y
         const shortInsert = definition.shortAxleInsert == true;
-        const shoulderOutY = shortInsert ? boltTipY - capEngage : capOuterY - 5.7 * mm;    // the insert's inner end
-        const capInnerY = shortInsert ? shoulderOutY - capShoulder : shoulderOutY;
-        const capBarrel = armOut - capInnerY;
-        const capPocket = capOuterY - shoulderOutY;
-        if (boltTipY - shoulderOutY < capEngage - 0.01 * mm || capPocket < 3 * mm ||
+        const shoulderOutY = shortInsert ? capInnerY + capShoulder : capOuterY - 5.7 * mm;    // the insert's inner end
+        const capEngage = shortInsert ? 2.5 * mm : 3 * mm;  // least thread in the insert
+        if (boltTipY - shoulderOutY < capEngage - 0.01 * mm || shoulderOutY < capInnerY ||
                 armOut - 0.3 * mm - capBarrel < armIn + definition.wall + 1.5 * mm)
-            throw regenError("The axle bolt (" ~ toString(roundToPrecision(longScrew / mm, 0)) ~ " mm) doesn't suit the axle cap: the wheel's width falls between common bolt lengths.", []);
+            throw regenError("The axle bolt (" ~ toString(roundToPrecision(longScrew / mm, 0)) ~ " mm) doesn't suit the axle caps: the wheel's width falls between common bolt lengths.", []);
         const jointY = dishPos - 1 * mm;                    // where the halves meet
         const tabLen = 3 * mm;
         const tabRIn = 2.5 * mm;
@@ -2330,7 +2333,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                         vector(y0, max(tr, tr + flare - (dish - y0)))];
             }
             const tube = revolvePolygon(context, id + ("axleTube" ~ tag), axlePlane, tubePts, axleAxis, "Axle tube");
-            const journalEnd = armOut - 0.3 * mm - (s < 0 ? capBarrel : 0 * mm);
+            const journalEnd = armOut - 0.3 * mm - capBarrel;
             const journal = revolvePolygon(context, id + ("journal" ~ tag), axlePlane, [
                     vector(s * (hubOut - 0.5 * mm), 0 * mm), vector(s * journalEnd, 0 * mm),
                     vector(s * journalEnd, definition.journalDiameter / 2),
@@ -2370,21 +2373,30 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
         opBoolean(context, id + "tabsOn", { "tools" : halves[-1], "operationType" : BooleanOperationType.UNION });
         opBoolean(context, id + "notchesIn", { "tools" : qUnion(notches), "targets" : halves[1], "operationType" : BooleanOperationType.SUBTRACTION });
 
-        // The -Y axle cap (see capFlange): flange, barrel, insert pocket down to the shoulder, clearance through it.
-        fCylinder(context, id + "capBarrel", { "bottomCenter" : vector(0 * mm, -(armOut - capBarrel), axleZ), "topCenter" : vector(0 * mm, -armOut - 0.01 * mm, axleZ),
-                "radius" : definition.journalDiameter / 2 - 0.05 * mm });
-        fCylinder(context, id + "capFlange", { "bottomCenter" : vector(0 * mm, -armOut, axleZ), "topCenter" : vector(0 * mm, -capOuterY, axleZ), "radius" : capFlangeR });
-        const axleCap = qUnion([qCreatedBy(id + "capBarrel", EntityType.BODY), qCreatedBy(id + "capFlange", EntityType.BODY)]);
-        opBoolean(context, id + "capJoin", { "tools" : axleCap, "operationType" : BooleanOperationType.UNION });
-        fCylinder(context, id + "capInsert", { "bottomCenter" : vector(0 * mm, -capOuterY - 0.1 * mm, axleZ), "topCenter" : vector(0 * mm, -shoulderOutY, axleZ),
-                "radius" : definition.insertHole / 2 });
-        if (shortInsert)
-            fCylinder(context, id + "capClear", { "bottomCenter" : vector(0 * mm, -shoulderOutY + 0.1 * mm, axleZ), "topCenter" : vector(0 * mm, -capInnerY + 0.1 * mm, axleZ),
+        // The axle caps (see capFlange): flange and barrel, a clearance hole right through; the -Y one has the
+        // insert's pocket, the +Y one the head's.
+        var axleCaps = {};
+        for (var s in [-1, 1])
+        {
+            const tag = s > 0 ? "Pos" : "Neg";
+            fCylinder(context, id + ("capBarrel" ~ tag), { "bottomCenter" : vector(0 * mm, s * capInnerY, axleZ), "topCenter" : vector(0 * mm, s * (armOut + 0.01 * mm), axleZ),
+                    "radius" : definition.journalDiameter / 2 - 0.05 * mm });
+            fCylinder(context, id + ("capFlange" ~ tag), { "bottomCenter" : vector(0 * mm, s * armOut, axleZ), "topCenter" : vector(0 * mm, s * capOuterY, axleZ), "radius" : capFlangeR });
+            const cap = qUnion([qCreatedBy(id + ("capBarrel" ~ tag), EntityType.BODY), qCreatedBy(id + ("capFlange" ~ tag), EntityType.BODY)]);
+            opBoolean(context, id + ("capJoin" ~ tag), { "tools" : cap, "operationType" : BooleanOperationType.UNION });
+            fCylinder(context, id + ("capClear" ~ tag), { "bottomCenter" : vector(0 * mm, s * (capInnerY - 0.1 * mm), axleZ), "topCenter" : vector(0 * mm, s * (capOuterY + 0.1 * mm), axleZ),
                     "radius" : 1.7 * mm });
-        opBoolean(context, id + "capInsertCut", { "tools" : qUnion([qCreatedBy(id + "capInsert", EntityType.BODY), qCreatedBy(id + "capClear", EntityType.BODY)]),
-                "targets" : axleCap, "operationType" : BooleanOperationType.SUBTRACTION });
-        setProperty(context, { "entities" : axleCap, "propertyType" : PropertyType.NAME,
-                "value" : shortInsert ? "Axle cap -Y (short M3 insert down to its shoulder)" : "Axle cap -Y (M3 insert right through it)" });
+            const pocketR = s > 0 ? capHeadR : definition.insertHole / 2;
+            const pocketY = s > 0 ? seatY : shoulderOutY;
+            fCylinder(context, id + ("capPocket" ~ tag), { "bottomCenter" : vector(0 * mm, s * pocketY, axleZ), "topCenter" : vector(0 * mm, s * (capOuterY + 0.1 * mm), axleZ),
+                    "radius" : pocketR });
+            opBoolean(context, id + ("capCut" ~ tag), { "tools" : qUnion([qCreatedBy(id + ("capClear" ~ tag), EntityType.BODY), qCreatedBy(id + ("capPocket" ~ tag), EntityType.BODY)]),
+                    "targets" : cap, "operationType" : BooleanOperationType.SUBTRACTION });
+            setProperty(context, { "entities" : cap, "propertyType" : PropertyType.NAME,
+                    "value" : s > 0 ? "Axle cap +Y (the axle bolt's head sinks into it)" :
+                    (shortInsert ? "Axle cap -Y (short M3 insert down to its shoulder)" : "Axle cap -Y (M3 insert flush with its face)") });
+            axleCaps[s] = cap;
+        }
 
         // ---- Bevel gears (straight teeth, Tredgold's approximation) -----------------------------
         // Each tooth outline is an involute spur tooth of the equivalent ("virtual") gear on the
@@ -2491,10 +2503,10 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
             // Axle 608: on the lip, the bearing goes outward from here.
             addMate(context, id + ("mate608" ~ tag), vector(0 * mm, s * (armIn + definition.wall), axleZ),
                     vector(1, 0, 0), vector(0, s, 0), arms[s], "608 axle bearing (" ~ (s > 0 ? "+Y" : "-Y") ~ " arm)");
-            // Washer + M3 screw: on the bearing's outer face, pointing out of the fork.
+            // Axle cap: its flange on the bearing's outer face, pointing out of the fork.
             addMate(context, id + ("mateWasher" ~ tag), vector(0 * mm, s * armOut, axleZ),
-                    vector(1, 0, 0), vector(0, s, 0), halves[s], s > 0 ? "Axle washer and the axle bolt's head (+Y side)" :
-                    "Axle washer and nylock nut (-Y side)");
+                    vector(1, 0, 0), vector(0, s, 0), halves[s], s > 0 ? "Axle cap +Y (the axle bolt's head sinks into it)" :
+                    "Axle cap -Y (the axle bolt's insert)");
             // Axle axis pair for a revolute between this arm and its wheel half.
             addMate(context, id + ("mateAxleArm" ~ tag), vector(0 * mm, 0 * mm, axleZ), vector(1, 0, 0), vector(0, 1, 0), arms[s],
                     "Axle axis (arm side)");
@@ -2521,8 +2533,7 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                 cotsRing(context, id + ("cots608" ~ tag), vector(0 * mm, s * (armIn + definition.wall), axleZ), out, B608_OD, 8 * mm, B608_W, "608 bearing", COTS_STEEL);
                 if (s > 0)
                 {
-                    cotsRing(context, id + "cotsWasher", vector(0 * mm, armOut, axleZ), out, 9 * mm, 3.2 * mm, 0.8 * mm, "M3 large washer (DIN 9021)", COTS_STEEL);
-                    cotsScrew(context, id + "cotsAxleBolt", vector(0 * mm, armOut + 0.8 * mm, axleZ), -out, longScrew);
+                    cotsScrew(context, id + "cotsAxleBolt", vector(0 * mm, seatY, axleZ), -out, longScrew);
                 }
                 else
                 {
@@ -2561,7 +2572,8 @@ function swervoFork(context is Context, id is Id, definition is map) returns map
                 { "part" : qUnion([halves[1], treads[1]]), "rotation" : rotationAround(xAxisLine, -90 * degree),
                   "name" : "wheel half +Y: journal down (supports under the side)" },
                 { "part" : pinionPart, "rotation" : identityTransform(), "name" : "pinion part: pinion toe down (brim), teeth need no supports" },
-                { "part" : axleCap, "rotation" : rotationAround(xAxisLine, 90 * degree), "name" : "axle cap: flange down" }
+                { "part" : axleCaps[-1], "rotation" : rotationAround(xAxisLine, 90 * degree), "name" : "axle cap -Y: flange down" },
+                { "part" : axleCaps[1], "rotation" : rotationAround(xAxisLine, -90 * degree), "name" : "axle cap +Y: flange down (the head's pocket bridged over by its floor)" }
         ];
         return {
                 "print" : printList,
