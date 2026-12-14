@@ -43,9 +43,9 @@ So the design is judged on three things, in this order:
 | D1 | Must | Coaxial swerve: the wheel steers about a vertical axis through it, a full 360° and continuously (no end stops, nothing to wind up). |
 | D2 | Must | Drive motor: an FTC-legal REV motor; currently the HD Hex with one 5:1 UltraPlanetary stage, about 10.5:1 overall. Mind the real cartridge ratios (the "4:1" and "3:1" are 76:21 and 84:29). |
 | D3 | Must | Steering actuator: a cheap hobby servo, currently an MG995 continuous-rotation servo (about $5). No $50+ smart servos. |
-| D4 | Must | Absolute steering angle sensing: cheap and readable by a stock Control Hub. Currently an AS5600 (analog out) over a diametric magnet printed into the servo pulley, because the steering axis has the drive shaft up its middle; it's 1:1 to the module, so it reads the wheel's angle except for belt stretch. Several modules can't share one I2C bus (fixed address). |
+| D4 | Must | Absolute steering angle sensing: cheap and readable by a stock Control Hub. Currently an AS5600 (analog out) over a diametric magnet printed into the servo pulley, because the steering axis has the drive shaft up its middle. Sensing on the servo side only works if the ratio follows D6: then the module's angle is always the servo pulley's angle times N, wrapped to 360°, so one reading gives one wheel angle. Belt stretch is the only error between the two. Several modules can't share one I2C bus (fixed address). |
 | D5 | Must | Low steering backlash: no printed spur gears in the steering. Currently a GT2 belt. |
-| D6 | Should | Snappy steering: currently 1:1 (36T:36T). With continuous servos, a 90° swing is the most ever needed at once. The design should still allow 1:2 for a positional (180°) servo. |
+| D6 | Must | Steering ratio, servo pulley to module, is 1:N with N a whole number (1:1, 1:2, 1:3...): the module turns as fast as the servo or faster, never slower, and never by a fraction (D4 depends on it). Currently 1:1 (36T:36T), snappy enough with continuous servos, where a 90° swing is the most ever needed at once. 1:2 suits a positional (180°) servo. |
 | D7 | Must | Wheel: currently 58 mm (derived from REV-41-1350), with a TPU tread printed onto a PETG hub. Bigger wheels cost footprint, because the sweep circle grows. |
 | D8 | Must | Live axle: one axle drives both halves of a split wheel, with the drive coming down between the halves (the hex shaft runs between the two treads), so most of the traction is within about 1 cm of the steering axis. |
 | D9 | Should | Drive by the same belt as the steering where possible (one belt SKU, see B4). Printed bevel gears are fine for drive; backlash there matters less than in steering. |
@@ -103,7 +103,7 @@ So the design is judged on three things, in this order:
 | A3 | Must | Batteries swap quickly at an outreach event, with no tools. |
 | A4 | Must | The Control Hub's USB ports stay reachable with everything installed. |
 | A5 | Should | Things that hold bought parts (sleds) lift out without tools, and gravity plus dovetails hold them in. |
-| A6 | Should | Wiring can be done with stock REV cables and extensions (what inspectors expect), with zip-tie points and wire openings provided. Custom harnesses are an option, not a requirement. |
+| A6 | Must | Wiring can be done entirely with stock REV cables and extensions (what 99% of teams use, and what inspectors want to see), with zip-tie points and wire openings provided. That's what the docs recommend to teams. The custom harness (Powerpoles, RJ45, hub hat) is an option for this robot, never a requirement. |
 | A7 | Should | The build documents list every screw length, belt length, shaft length and print pause, as numbers worked out from the design, not copied by hand. |
 | A8 | Should | The motor's wires are guided and protected where they leave its end and turn back up to the top (still to do: a cap over REV's encoder end). |
 
@@ -124,10 +124,11 @@ So the design is judged on three things, in this order:
 |---|---|---|
 | E1 | Must | Power connectors are Anderson Powerpoles. Module power is in a block of them, so a module disconnects in one pull. |
 | E2 | Should | Each module's signals (motor encoder, AS5600, servo PWM) go in one RJ45 (wall-plate keystone jacks for the female side). |
-| E3 | Must | Wire gauges and bend radii are planned: servo wiring (including PWM) 22 AWG or heavier, sensor signals 28 AWG or heavier. Each sensor is powered from its own port's 3.3 V. |
+| E3 | Must | Wire gauges and bend radii are planned. The competition build follows the rules: servo wiring (PWM included) 22 AWG or heavier, sensor signals 28 AWG or heavier, each sensor powered from its own port's 3.3 V. The outreach build knowingly doesn't (E7). |
 | E4 | Should | The Servo Hub sits with the Control Hub; the face's servos come over their own patch cable. |
-| E5 | Should | Custom circuits (the "hub hat" board) stay passive (connectors and traces only, nothing that regulates or switches power), as R607 allows. They're optional: the robot must work with stock wiring. |
+| E5 | Should | Custom circuits (the "hub hat" board) stay passive (connectors and traces only, nothing that regulates or switches power), as R607 allows. They're optional, and the docs recommend that teams don't use them: the robot must work with stock wiring (A6). |
 | E6 | Should | A path to a non-REV controller (a Teensy 3.2 with motor drivers) through the same harness. Nice to have, not a requirement. |
+| E7 | Should | The outreach build's custom harness is knowingly illegal: RJ45 patch cable (24–26 AWG) carries servo PWM for each module and servo power for the face's servos, where R609 wants 22 AWG. It's judged fine for small servos on short runs. Never recommend it to teams, and never use it on a competition build. |
 
 ## 9. The face (outreach)
 
@@ -144,7 +145,7 @@ So the design is judged on three things, in this order:
 | ID | Req | Requirement |
 |---|---|---|
 | R1 | Must | A competition (FTC-legal) build is possible from the same design: legal motors and servos (at most 8 of each, servos at most 8 W and 4 A at 6 V), legal battery and switch, legal wiring. |
-| R2 | Should | The outreach build may break the rules where that's the point (big LiFePO4 batteries, charge port, fuses), and the docs say plainly which parts aren't legal. |
+| R2 | Should | The outreach build may break the rules where that's the point (big LiFePO4 batteries, charge port, fuses, servo wiring over RJ45 patch cable), and the docs say plainly which parts aren't legal. |
 | R3 | Should | Features that need an inspector's attention (a dashboard, custom circuits) come with a note telling the team to switch them off or check with the inspector. |
 
 ## 11. Making the design (any CAD)
