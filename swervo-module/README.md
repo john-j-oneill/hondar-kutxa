@@ -39,7 +39,9 @@ down from the top plate beside the module, its gearbox up in a pocket. The
 servo hangs output-up in a bracket at 90° to the motor, its body running
 back toward the motor's side, so the module can sit in a corner of the robot
 with the motor and servo on the two inward sides; the bracket slides ±1.5 mm in
-slots in the top plate to tension the steering belt. The lower plate is a disc
+slots in the top plate to tension the steering belt, guided by two keys on top of its back wall
+(3 × 1.5 mm, inboard of its screws) in grooves in the plate's underside (0.2 mm clearance a side,
+`BRACKET_KEY`), so it only moves along the belt and can't twist. The lower plate is a disc
 round the 6003 with a spoke (as wide as the posts) out to each of four posts,
 at 35°, 138°, 225° and 315° on a 30 mm radius, clear of the steering belt,
 the motor and the servo bracket. The posts stand above the fork, where only
@@ -452,7 +454,7 @@ Printed parts (PETG unless noted):
 | Bevel pinion + spacer + 608 sleeve (one part) | pinion toe down on the bed (use a brim): the teeth widen upward and the lip under the 608 is chamfered, so no supports |
 | Lower plate (with posts) | |
 | Top plate | upside down, so the gearbox pocket and 6003 seat open upward and the frame pillars and dovetails stand straight up (no supports: the dovetails' sloped tops print as 45° overhangs; their insert holes print sideways) |
-| Servo bracket | |
+| Servo bracket | on its back wall: the guide keys print as fins standing up from the bed |
 | Servo pulley (36T GT2) | top face up, with a brim (or glue stick): it stands on a ring, and pressing the magnet in can knock it off the plate; pause at `#swervo_pauseServoPulleyMagnet` and press the magnet in (a light press: it holds while the nozzle passes over it). The top of the teeth slopes out at 30° instead of a flat flange, so it needs no supports. The magnet sits in a bulge on the top, which reaches up between the AS5600's screw heads |
 | Drive pulley on the hex (28T) | upside down, clamp hub on the bed and sleeve up: the cone under its flange and the sloped top flange both print without supports |
 | Drive pulley on the motor (28T) | flat flange down, clamp hub up; the top flange slopes at 30° |

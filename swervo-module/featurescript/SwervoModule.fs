@@ -107,6 +107,9 @@ const GT2_PITCH = 2 * millimeter;
 // Shallowest slope (from horizontal) the printer handles without supports: used for the
 // slopes under and over the module pulley's teeth.
 const OVERHANG = 30 * degree;
+// Keys on the servo bracket's top that slide in grooves in the top plate (clearance a side, as the dovetail
+// coupons settled for a sliding fit).
+const BRACKET_KEY = { "width" : 3 * millimeter, "height" : 1.5 * millimeter, "clearance" : 0.2 * millimeter };
 // Slopes under the basket's insides (it prints upright, floor down): a bit steeper than OVERHANG, for margin.
 const BASKET_SLOPE = 35 * degree;
 const LAYER_BOUNDS = { (millimeter) : [0.04, 0.2, 0.6] } as LengthBoundSpec;
@@ -2845,13 +2848,26 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 sensorBosses = append(sensorBosses, qCreatedBy(bossId, EntityType.BODY));
             }
         }
+        // Two keys on top of the back wall, along the slide, run in grooves in the top plate's underside, so the
+        // bracket slides straight in and out when the belt is tensioned (the screws only clamp it). They're
+        // well apart (inboard of the screws) to stop it turning. Printed on its back, each key is a vertical fin.
+        const keyYs = [wallScrewYs[0] + 7 * mm, wallScrewYs[1] - 7 * mm];
+        var bracketKeys = [];
+        for (var j = 0; j < 2; j += 1)
+        {
+            fCuboid(context, id + ("bracketKey" ~ toString(j)), {
+                    "corner1" : vector(wallIn + 0.5 * mm, keyYs[j] - BRACKET_KEY.width / 2, topZ - 0.01 * mm),
+                    "corner2" : vector(xOut, keyYs[j] + BRACKET_KEY.width / 2, topZ + BRACKET_KEY.height)   // from the bed up, as printed
+            });
+            bracketKeys = append(bracketKeys, qCreatedBy(id + ("bracketKey" ~ toString(j)), EntityType.BODY));
+        }
         opBoolean(context, id + "bracketUnion", {
                 "tools" : qUnion(concatenateArrays([[qCreatedBy(id + "servoMount", EntityType.BODY), qCreatedBy(id + "servoWall", EntityType.BODY),
-                        qCreatedBy(id + "sensorPad", EntityType.BODY)], sensorBosses])),
+                        qCreatedBy(id + "sensorPad", EntityType.BODY)], sensorBosses, bracketKeys])),
                 "operationType" : BooleanOperationType.UNION
         });
         const bracket = qUnion(concatenateArrays([[qCreatedBy(id + "servoMount", EntityType.BODY), qCreatedBy(id + "servoWall", EntityType.BODY),
-                qCreatedBy(id + "sensorPad", EntityType.BODY)], sensorBosses]));
+                qCreatedBy(id + "sensorPad", EntityType.BODY)], sensorBosses, bracketKeys]));
         // Servo body cut-out, tab holes, sensor holes, and room for the servo pulley.
         fCuboid(context, id + "servoCut", {
                 "corner1" : vector(d - sw / 2 - 0.3 * mm, yEndA - 0.3 * mm, mountBottom - 1 * mm),
@@ -2927,6 +2943,16 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 });
                 slotTools = append(slotTools, qCreatedBy(id + tag, EntityType.BODY));
             }
+        }
+        // The keys' grooves, as long as the wall plus the slide each way (open at the plate's edge if they reach it).
+        // The plate prints upside down, so they open upward.
+        for (var j = 0; j < 2; j += 1)
+        {
+            fCuboid(context, id + ("keyGroove" ~ toString(j)), {
+                    "corner1" : vector(wallIn - travel, keyYs[j] - BRACKET_KEY.width / 2 - BRACKET_KEY.clearance, topZ - 0.1 * mm),
+                    "corner2" : vector(xOut + travel, keyYs[j] + BRACKET_KEY.width / 2 + BRACKET_KEY.clearance, topZ + BRACKET_KEY.height + 0.3 * mm)
+            });
+            slotTools = append(slotTools, qCreatedBy(id + ("keyGroove" ~ toString(j)), EntityType.BODY));
         }
         opTransform(context, id + "slotTurn", { "bodies" : qUnion(slotTools), "transform" : rotationAround(line(vector(0, 0, 0) * meter, vector(0, 0, 1)), sa) });
 
