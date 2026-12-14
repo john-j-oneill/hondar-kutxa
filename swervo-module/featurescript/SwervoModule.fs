@@ -3191,13 +3191,6 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 vector(0 * mm, hornTop + headH), vector(headR, hornTop + headH),
                 vector(headR, hornTop), vector(hornPocketR, hornTop)
         ], servoAxis, "Servo pulley (" ~ toString(definition.servoPulleyTeeth) ~ "T GT2, on the round horn; magnet printed in)");
-        // A one-layer floor across the horn pocket, so the pulley stands on a full disc rather than a thin ring
-        // (it kept coming off the plate). Poke it out with a screwdriver before fitting the horn.
-        const floorT = definition.floatingHoleCuts ? definition.layerHeight : 0.2 * mm;
-        fCylinder(context, id + "servoPulleyFloor", { "bottomCenter" : vector(servoXY[0], servoXY[1], splineTop),
-                "topCenter" : vector(servoXY[0], servoXY[1], splineTop + floorT), "radius" : hornPocketR + 0.01 * mm });
-        opBoolean(context, id + "servoPulleyFloorOn", { "tools" : qUnion([servoPulley, qCreatedBy(id + "servoPulleyFloor", EntityType.BODY)]),
-                "operationType" : BooleanOperationType.UNION });
         var servoCuts = gt2Grooves(context, id + "servoTeeth", servoXY, definition.servoPulleyTeeth,
                 servoOd, teethZ0, teethZ1, definition.gt2Adjust);
         fCylinder(context, id + "magnetPocket", {
