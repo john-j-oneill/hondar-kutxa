@@ -2825,8 +2825,8 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             throw regenError("The magnet's bulge on the servo pulley would hit the AS5600's screw heads.", []);
         const padBottom = boardBack + definition.sensorBoss;
         const sensorBossR = definition.insertHole / 2 + 2.5 * mm;
-        if (padBottom + 3 * mm > topZ)
-            throw regenError("No room for the AS5600's pad under the top plate.", []);
+        if (padBottom + 3 * mm > topZ || boardBack + definition.insertDepth + 1 * mm > topZ)
+            throw regenError("No room for the AS5600's pad (and its inserts) under the top plate.", []);
         fCuboid(context, id + "sensorPad", {
                 "corner1" : vector(d - sensorHalf - sensorBossR, -sensorHalf - sensorBossR, padBottom),
                 "corner2" : vector(xOut, sensorHalf + sensorBossR, topZ)
@@ -2879,7 +2879,7 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
             {
                 fCylinder(context, id + ("sensorHole" ~ toString(k)), {
                         "bottomCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, boardBack - 1 * mm),
-                        "topCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, boardBack + 6 * mm),
+                        "topCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, boardBack + definition.insertDepth),
                         "radius" : definition.insertHole / 2
                 });
                 bracketCuts = append(bracketCuts, qCreatedBy(id + ("sensorHole" ~ toString(k)), EntityType.BODY));
