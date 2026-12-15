@@ -45,6 +45,7 @@ const BELT_ABOVE_FRACTION = 0.75;
 
 const BELT_WIDTH = 9 * millimeter;            // REV pulleys have 10.1 mm of teeth
 const GROOVE_CLEARANCE = 1 * millimeter;      // per side
+const GROOVE_END_CHAMFER = 2 * millimeter;    // 45 deg lead-in where the groove meets each pulley pocket
 const PULLEY_WIDTH = 13.2 * millimeter;       // REV drawing: pulley with insert, flanges included
 const PULLEY_CLEARANCE = 1.5 * millimeter;
 
@@ -445,6 +446,18 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
                 "corner2" : vector(-halfC + g.pulleyRoom, pocketHalf, R)
             });
 
+    // Chamfer the floor edge at each end of the groove so the belt teeth ease on and off
+    const c = GROOVE_END_CHAMFER;
+    for (var s in [-1, 1])
+    {
+        const xe = s * (halfC - g.pulleyRoom);   // pocket wall
+        prismY(context, tid + ("grooveChamfer" ~ (s > 0 ? "P" : "N")), [
+                    [xe - s * (c + e), g.grooveZ + e],
+                    [xe + s * e, g.grooveZ + e],
+                    [xe + s * e, g.grooveZ - c - e]
+                ], -grooveHalf, grooveHalf);
+    }
+
     // Shafts
     const xDrive = g.driveSign * halfC;
     const xIdler = -g.driveSign * halfC;
@@ -538,6 +551,29 @@ function hexShaftY(context is Context, id is Id, x is ValueWithUnits, z is Value
                 "firstVertex" : vector(x + r, -z),
                 "sides" : 6
             });
+    skSolve(sketch);
+    opExtrude(context, id + "extrude", {
+                "entities" : qSketchRegion(id + "sketch"),
+                "direction" : vector(0, 1, 0),
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : abs(y1 - y0)
+            });
+    opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(id + "sketch") });
+}
+
+/** A prism along Y from y0 to y1, with a cross-section given as [x, z] points. */
+function prismY(context is Context, id is Id, points is array, y0 is ValueWithUnits, y1 is ValueWithUnits)
+{
+    // Sketch plane facing +Y: its x is world X, its y is world -Z
+    const sketchPlane = plane(vector(0 * meter, min(y0, y1), 0 * meter), vector(0, 1, 0), vector(1, 0, 0));
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : sketchPlane });
+    var pts = [];
+    for (var pt in points)
+    {
+        pts = append(pts, vector(pt[0], -pt[1]));
+    }
+    pts = append(pts, pts[0]);   // closed
+    skPolyline(sketch, "outline", { "points" : pts });
     skSolve(sketch);
     opExtrude(context, id + "extrude", {
                 "entities" : qSketchRegion(id + "sketch"),
