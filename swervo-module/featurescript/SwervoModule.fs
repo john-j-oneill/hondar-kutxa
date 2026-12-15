@@ -1935,6 +1935,8 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             params.brandLine1 is string;
             annotation { "Name" : "... second line", "Default" : "Ventures" }
             params.brandLine2 is string;
+            annotation { "Name" : "Onervine logo (an I through a gear O) above it", "Default" : true }
+            params.brandLogo is boolean;
         }
         annotation { "Name" : "Shrink compensation (%; scales the whole part)" }
         isReal(params.shrinkPercent, MAURICE_SHRINK_BOUNDS);
@@ -2211,6 +2213,29 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                         "endBound" : BoundingType.BLIND, "endDepth" : FACE.inlay });
                 opDeleteBodies(context, id + ("brandSketchGone" ~ toString(bi)), { "entities" : qCreatedBy(tid, EntityType.BODY) });
                 brands = append(brands, qCreatedBy(id + ("brand" ~ toString(bi)), EntityType.BODY));
+            }
+            if (params.brandLogo)
+            {
+                // The Onervine logo: an I standing through an O that's a gear (12 teeth, 60 mm across).
+                const lc = vector(0 * mm, 45 * mm);
+                const lz0 = top + lt - FACE.inlay;
+                const gTeeth = 12;
+                const gm = 30 * mm / (gTeeth / 2 + 1);
+                const gear = prismXY(context, id + "logoGear", lz0, top + lt, spurGearXZ(lc[0], lc[1], gTeeth, gm, 90 * degree, 0 * mm));
+                fCylinder(context, id + "logoHole", { "bottomCenter" : vector(lc[0], lc[1], lz0 - 1 * mm), "topCenter" : vector(lc[0], lc[1], top + lt + 1 * mm),
+                        "radius" : gm * gTeeth / 2 - 1.25 * gm - 6 * mm });
+                opBoolean(context, id + "logoRing", { "tools" : qCreatedBy(id + "logoHole", EntityType.BODY), "targets" : gear,
+                        "operationType" : BooleanOperationType.SUBTRACTION });
+                const iHalf = 36 * mm;
+                fCuboid(context, id + "logoStem", { "corner1" : vector(lc[0] - 4 * mm, lc[1] - iHalf, lz0), "corner2" : vector(lc[0] + 4 * mm, lc[1] + iHalf, top + lt) });
+                fCuboid(context, id + "logoSerifTop", { "corner1" : vector(lc[0] - 11 * mm, lc[1] + iHalf - 6 * mm, lz0), "corner2" : vector(lc[0] + 11 * mm, lc[1] + iHalf, top + lt) });
+                fCuboid(context, id + "logoSerifBottom", { "corner1" : vector(lc[0] - 11 * mm, lc[1] - iHalf, lz0), "corner2" : vector(lc[0] + 11 * mm, lc[1] - iHalf + 6 * mm, top + lt) });
+                const logo = qUnion([gear, qCreatedBy(id + "logoStem", EntityType.BODY), qCreatedBy(id + "logoSerifTop", EntityType.BODY),
+                        qCreatedBy(id + "logoSerifBottom", EntityType.BODY)]);
+                opBoolean(context, id + "logoJoin", { "tools" : logo, "operationType" : BooleanOperationType.UNION });
+                if (lc[1] + iHalf > lf - 3 * mm)
+                    throw regenError("The Onervine logo doesn't fit on the lid.", []);
+                brands = append(brands, logo);
             }
             if (size(brands) > 0)
             {
