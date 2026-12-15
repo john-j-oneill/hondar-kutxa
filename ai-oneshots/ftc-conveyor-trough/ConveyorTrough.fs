@@ -125,11 +125,14 @@ const SERVO_CUTOUT_CLEARANCE = 0.3 * millimeter;  // per side
 const SERVO_HORN_ABOVE_TABS = 19.1 * millimeter;  // horn top to the tabs' underside
 
 // Exit end: room for the team's own flap wheel to pop balls up into a
-// flywheel. Just two side plates past the pulley, open between them, with a
-// grid of M3 holes to hang an axle, ramp or bracket from. Nothing else.
-const EXIT_LENGTH = 60 * millimeter;          // past the end of the trough; plates are as tall as the trough
+// flywheel. The trough curve and floor are cut away from where the floor
+// meets the pulley pocket out to the end, leaving just the two side plates
+// (with the bearing bosses) around the pulley, and a few M3 holes in them to
+// hang an axle, ramp or bracket from. Nothing else.
+const EXIT_OPEN_EXTRA = 0 * millimeter;       // open this much further in from the pulley pocket
 const EXIT_HOLE_PITCH = 16 * millimeter;
 const EXIT_HOLE_EDGE = 8 * millimeter;        // grid inset from the plate edges
+const EXIT_HOLE_SHAFT_CLEAR = 22 * millimeter; // no grid holes this close to the shaft (boss, motor face)
 
 // COTS models (rough, for looks only)
 const HEX_ACROSS_FLATS = 5 * millimeter;
@@ -245,10 +248,14 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             cornerBox(context, bodyId + "block", vector(g.xMin, 0 * meter, g.zBot), vector(g.xMax, half.side * g.halfW, g.zTop));
             if (definition.exitRoom)
             {
-                // Side plate carrying on past the exit end (overlaps the block to join it)
-                const x0 = g.exitSign * (g.xMax - WALL);
-                const x1 = g.exitSign * (g.xMax + EXIT_LENGTH);
-                cornerBox(context, bodyId + "plate", vector(x0, half.side * g.R, g.zBot), vector(x1, half.side * g.halfW, g.exitTop));
+                // Clear out between the side plates at the exit end (before the bosses go on)
+                cornerBox(context, bodyId + "exitOpen",
+                    vector(g.exitSign * g.exitX0, -g.R, g.zBot - g.e), vector(g.exitSign * (g.xMax + g.e), g.R, g.zTop + g.e));
+                opBoolean(context, bodyId + "exitCut", {
+                            "tools" : qCreatedBy(bodyId + "exitOpen", EntityType.BODY),
+                            "targets" : qCreatedBy(bodyId + "block", EntityType.BODY),
+                            "operationType" : BooleanOperationType.SUBTRACTION
+                        });
             }
             // Bearing bosses on this half's skirt
             for (var bi = 0; bi < size(g.bearings); bi += 1)
@@ -534,7 +541,7 @@ function computeGeometry(definition is map) returns map
             "pitchDia" : pitchDia, "flangeOD" : pulley.flangeOD, "centerDist" : centerDist, "halfC" : halfC,
             "R" : R, "t" : t, "halfW" : R + t, "zTop" : R, "zBot" : zBot,
             "xMin" : -halfC - endExt, "xMax" : halfC + endExt,
-            "exitSign" : exitSign, "exitTop" : R,
+            "exitSign" : exitSign, "exitX0" : halfC - pulleyRoom - EXIT_OPEN_EXTRA,
             "grooveZ" : grooveZ, "floorBot" : floorBot, "zAxis" : zAxis,
             "pulleyRoom" : pulleyRoom,
             "driveSign" : driveSign, "motorSide" : motorSide,
@@ -667,18 +674,23 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
     if (definition.exitRoom)
     {
         // As many holes as fit EXIT_HOLE_EDGE in from the edges, centered on the plate
-        const plateH = g.exitTop - g.zBot;
-        const cols = floor((EXIT_LENGTH - 2 * EXIT_HOLE_EDGE) / EXIT_HOLE_PITCH + 1e-6) + 1;
+        const plateH = g.zTop - g.zBot;
+        const openLength = g.xMax - g.exitX0;
+        const cols = floor((openLength - 2 * EXIT_HOLE_EDGE) / EXIT_HOLE_PITCH + 1e-6) + 1;
         const rows = floor((plateH - 2 * EXIT_HOLE_EDGE) / EXIT_HOLE_PITCH + 1e-6) + 1;
-        const xStart = g.xMax + (EXIT_LENGTH - (cols - 1) * EXIT_HOLE_PITCH) / 2;
+        const xStart = g.exitX0 + (openLength - (cols - 1) * EXIT_HOLE_PITCH) / 2;
         const zStart = g.zBot + (plateH - (rows - 1) * EXIT_HOLE_PITCH) / 2;
         for (var ci = 0; ci < cols; ci += 1)
         {
             for (var ri = 0; ri < rows; ri += 1)
             {
-                throughY(context, tid + ("exitHole" ~ toString(ci) ~ "_" ~ toString(ri)),
-                    g.exitSign * (xStart + ci * EXIT_HOLE_PITCH), zStart + ri * EXIT_HOLE_PITCH,
-                    -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
+                const hx = xStart + ci * EXIT_HOLE_PITCH;
+                const hz = zStart + ri * EXIT_HOLE_PITCH;
+                if (sqrt((hx - halfC) ^ 2 + (hz - g.zAxis) ^ 2) >= EXIT_HOLE_SHAFT_CLEAR)
+                {
+                    throughY(context, tid + ("exitHole" ~ toString(ci) ~ "_" ~ toString(ri)),
+                        g.exitSign * hx, hz, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
+                }
             }
         }
     }
