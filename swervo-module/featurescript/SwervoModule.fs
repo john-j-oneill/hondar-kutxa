@@ -1035,7 +1035,9 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
         const c = params.dovetailFit;
         const endThick = FRAME.tailDepth + c + FRAME.slotBacking;   // end wall where the slots are
         const boss = FRAME.tailFlare / 2 + c + 2.5 * mm;            // half-width of the thick part round each slot
-        const uSpots = [2 * (-oE + FRAME.basketWidth / 2) - FRAME.outerTailU, FRAME.outerTailU];   // inner, outer
+        const uInner = 2 * (-oE + FRAME.basketWidth / 2) - FRAME.outerTailU;
+        // inner, outer; none when params.tailSlots is false (the Maurice cuts its own, where the basket sits in it)
+        const uSpots = params.tailSlots == false ? [] : [uInner, FRAME.outerTailU];
         if (xB - xA < 2 * endThick + 50 * mm)
             throw regenError("The robot is too small for these baskets: raise robotSize.", []);
         if (yIn > iE)
@@ -1326,7 +1328,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             const xw0 = e == 0 ? xA - 1 * mm : xB - wall - 1 * mm;
             // (its top a gable at BASKET_SLOPE, so it prints without support)
             const wy0 = FRAME.outerTailU + boss + 2 * mm;
-            const wy1 = min(uSpots[0] - boss, yIn - wall) - 2 * mm;
+            const wy1 = min(uInner - boss, yIn - wall) - 2 * mm;
             const wz0 = top - 50 * mm;
             const wz1 = top - 8 * mm;
             const wzr = max(wz0 + 5 * mm, wz1 - (wy1 - wy0) / 2 * tan(BASKET_SLOPE));
@@ -1792,11 +1794,11 @@ export const swervoMiddleTub = defineFeature(function(context is Context, id is 
 /**
  * The Maurice (after Maurice Donatello Grassley, "Mo D Grass", the mothballed lawn-mowing robot it borrows
  * from): one printed tub in place of all four baskets, for an H2D-size bed. One basket to rule them all.
- * Its front is the face basket itself (built by basketBody, so the face is the same as ever, and it takes both
- * dovetails of the front modules' front faces), joined to a plus-shaped tub: the middle square (inside the
+ * Its front is the face basket itself (built by basketBody, so the face is the same as ever), moved in by
+ * faceInset so the whole part fits the bed, and joined to a plus-shaped tub: the middle square (inside the
  * modules' corners) with arms into the left and right bays out to size / 2 from the middle and into the back
- * bay out to backReach. The arms hang on the INNER dovetail of each module face they meet (back modules: both
- * faces; front modules: their side faces). One rigid part holding two perpendicular faces of each module is
+ * bay out to backReach. It hangs on the INNER dovetail of every module face it meets (8 tails: the face
+ * basket's own outer ones would be outside the part, so it gets none of its own). One rigid part holding two perpendicular faces of each module is
  * plenty.
  *   - Back: one or two 12 V 12 Ah lead-acid batteries (SLA_BATTERY), long side along X, against the back
  *     wall, between stops, a hook-and-loop strap round each (under the floor in a channel).
@@ -1808,7 +1810,9 @@ export const swervoMiddleTub = defineFeature(function(context is Context, id is 
  * 256 mm bed) on purpose. Prints floor down as built. "Rim band only" prints just the top 15 mm, to check all
  * six slots line up before the big print; "Shrink compensation" scales the whole part.
  */
-const MAURICE = { "size" : 310 * millimeter, "backReach" : 145 * millimeter,   // across (X); the back arm's reach (the face is at the front edge) "wall" : 3 * millimeter, "floor" : 4 * millimeter, "cornerGap" : 2 * millimeter,
+// Sized for an H2D in single-nozzle mode (325 x 320 mm): 310 across, and 140.5 + (200 - 18) = 322.5 front to back.
+const MAURICE = { "size" : 310 * millimeter, "backReach" : 140.5 * millimeter,   // across (X); the back arm's reach from the middle
+                  "faceInset" : 18 * millimeter,                                  // the face basket, moved in from the robot's front edge "wall" : 3 * millimeter, "floor" : 4 * millimeter, "cornerGap" : 2 * millimeter,
                   "stopHeight" : 30 * millimeter, "strapWidth" : 22 * millimeter, "strapChannel" : 1.5 * millimeter,
                   "panelRibs" : [-82 * millimeter, -60 * millimeter, -38 * millimeter, -16 * millimeter],   // power panel ribs (y)
                   "ribThick" : 2 * millimeter, "servoHubY" : 48 * millimeter };
@@ -1858,7 +1862,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         const Eb = M.backReach;                                            // the back arm's
         const a = g.xB - g.xMid;                                           // arms' half-width (between the modules' blocks)
         const cHalf = FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - HOUSING_FIXED.innerEdge - M.cornerGap;   // middle square
-        const front = FRAME.robotSize / 2 - FRAME.basketWidth + 1.5 * mm;  // into the face basket's inner wall, so they join
+        const front = FRAME.robotSize / 2 - FRAME.basketWidth - M.faceInset + 1.5 * mm;  // into the face basket's inner wall, so they join
         const innerTail = FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - (2 * (-HOUSING_FIXED.outerEdge + FRAME.basketWidth / 2) - FRAME.outerTailU);
         for (var reach in [E, Eb])
         {
@@ -1885,7 +1889,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         const tailTop = top - FRAME.tailTopBelowPlate;
         var slotTools = [];
         var bossTools = [];
-        for (var pos in [BasketPosition.BACK, BasketPosition.LEFT, BasketPosition.RIGHT])
+        for (var pos in [BasketPosition.BACK, BasketPosition.LEFT, BasketPosition.RIGHT, BasketPosition.FRONT])
         {
             const T = basketPlacement(pos);
             const ptag = pos == BasketPosition.BACK ? "B" : (pos == BasketPosition.LEFT ? "L" : "R");
@@ -2023,7 +2027,8 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         }
 
         // ---- Front wall: a hole for the face's patch cable, in front of the face basket's keystone ----
-        const kp = basketPlacement(BasketPosition.FRONT) * vector(g.accessoryXs[1], g.yIn, 0 * mm);
+        const faceT = basketPlacement(BasketPosition.FRONT) * transform(vector(0 * mm, M.faceInset, 0 * mm));
+        const kp = faceT * vector(g.accessoryXs[1], g.yIn, 0 * mm);
         fCuboid(context, id + "faceCable", { "corner1" : vector(kp[0] - 12 * mm, front - W - 1 * mm, FRAME.faceKeystoneZ - 4 * mm),
                 "corner2" : vector(kp[0] + 12 * mm, front + 1 * mm, FRAME.faceKeystoneZ + MODULE_PORT.keystoneH + 4 * mm) });
         cuts = append(cuts, qCreatedBy(id + "faceCable", EntityType.BODY));
@@ -2031,24 +2036,25 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         // ---- Put it together ----
         opBoolean(context, id + "join", { "tools" : qUnion(adds), "operationType" : BooleanOperationType.UNION });
         const maurice = qUnion(adds);
-        opBoolean(context, id + "cut", { "tools" : qUnion(concatenateArrays([cuts, slotTools])), "targets" : maurice,
+        opBoolean(context, id + "cut", { "tools" : qUnion(cuts), "targets" : maurice,
                 "operationType" : BooleanOperationType.SUBTRACTION });
         // ---- The front: the face basket, as ever, joined on ----
-        const faceMates = basketBody(context, id + "face", params, true);
-        const frontT = basketPlacement(BasketPosition.FRONT);
-        opTransform(context, id + "faceMove", { "bodies" : qCreatedBy(id + "face", EntityType.BODY), "transform" : frontT });
+        const faceMates = basketBody(context, id + "face", mergeMaps(params, { "tailSlots" : false }), true);
+        opTransform(context, id + "faceMove", { "bodies" : qCreatedBy(id + "face", EntityType.BODY), "transform" : faceT });
         const faceSolids = qBodyType(qCreatedBy(id + "face", EntityType.BODY), BodyType.SOLID);
-        const faceBasket = qContainsPoint(faceSolids, vector(0 * mm, (front + FRAME.robotSize / 2) / 2, bottom + 1.5 * mm));
+        const faceBasket = qContainsPoint(faceSolids, vector(0 * mm, (front + FRAME.robotSize / 2 - M.faceInset) / 2, bottom + 1.5 * mm));
         if (size(evaluateQuery(context, faceBasket)) != 1)
             throw regenError("Couldn't find the face basket to join to the Maurice.", []);
         opBoolean(context, id + "joinFace", { "tools" : qUnion([maurice, faceBasket]), "operationType" : BooleanOperationType.UNION });
         // (from here on, find the joined part by a point in its back wall, whichever piece's identity it kept)
         const wallPt = vector(0 * mm, -Eb + W / 2, (bottom + top) / 2);
         const whole = qContainsPoint(qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), wallPt);
+        // the dovetail slots last: the front modules' run into the face basket's end walls
+        opBoolean(context, id + "slots", { "tools" : qUnion(slotTools), "targets" : whole, "operationType" : BooleanOperationType.SUBTRACTION });
         if (params.rimBandOnly)
             opDeleteBodies(context, id + "dropFaceParts", { "entities" : qSubtraction(qBodyType(qCreatedBy(id + "face", EntityType.BODY), BodyType.SOLID), whole) });
         else
-            keyMates(context, id, faceMates, [frontT]);
+            keyMates(context, id, faceMates, [faceT]);
         if (params.rimBandOnly)
         {
             fCuboid(context, id + "band", { "corner1" : vector(-E - 10 * mm, -E - 10 * mm, bottom - 10 * mm), "corner2" : vector(E + 10 * mm, FRAME.robotSize / 2 + 10 * mm, top - 15 * mm) });

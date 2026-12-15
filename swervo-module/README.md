@@ -274,17 +274,19 @@ at no more than its rated current (3.6 A for these), with the robot switched off
 
 Named for Maurice Donatello Grassley ("Mo D Grass"), the mothballed lawn-mowing robot it borrows
 from. **Swervo Maurice** is one printed tub in place of all four baskets. One basket to rule them
-all. It's about 310 × 345 mm on the bed: 310 across (`MAURICE.size`), and from the back arm's end
-(145 mm behind the middle, `MAURICE.backReach`) to the face at the robot's front edge. That's too big for a
-256 mm bed (REQUIREMENTS.md P2) but fits an H2D's 350 × 320 (check your bed) the long way.
+all. It's 310 × 322.5 mm on the bed: 310 across (`MAURICE.size`), and from the back arm's end
+(140.5 mm behind the middle, `MAURICE.backReach`, just past the back modules' inner dovetails) to
+the face, which sits 18 mm in from the robot's front edge (`MAURICE.faceInset`) so the whole
+thing fits an H2D in single-nozzle mode (325 × 320 mm; nothing here needs support material).
+That's too big for a 256 mm bed (REQUIREMENTS.md P2).
 
-- **The front is the face basket**, built by the same code as ever and joined on, so the eyes,
-  eyebrows, webcam and their separate printed parts are all as in the next section, and it takes
-  both dovetails of the front modules' front faces.
+- **The front is the face basket**, built by the same code as ever (moved in 18 mm) and joined
+  on, so the eyes, eyebrows, webcam and their separate printed parts are all as in the next
+  section.
 - **The rest** is a plus: the middle square (inside the modules' corners) with arms into the
-  left, right and back bays. The arms hang on the **inner** dovetail of each module face they
-  meet (both side faces of the front modules, both faces of the back ones), an M3 × 10 into each
-  tail's insert as the baskets. The modules need **Custom wiring unticked**: their connector
+  left, right and back bays. The whole part hangs on the **inner** dovetail of every module face
+  (8 tails; the outer ones are past its edges), an M3 × 10 into each tail's insert as the
+  baskets. The modules need **Custom wiring unticked**: their connector
   blocks would sit inside it.
 - **Back:** one or two 12 V 12 Ah lead-acid batteries (`SLA_BATTERY`, measure yours), long side
   across the robot, against the back wall, between stops, a hook-and-loop strap round each (under
@@ -304,8 +306,8 @@ all. It's about 310 × 345 mm on the bed: 310 across (`MAURICE.size`), and from 
 It's cursed on purpose: outreach only, heavy (about 7 kg of batteries), and not FTC-legal.
 Settings: the dovetail clearance (as the baskets), one or two batteries, COTS parts, "Show what it
 holds" (placeholders), **Shrink compensation** (scales everything; PETG shrinks a few tenths of a
-percent, about the dovetails' clearance across 260 mm) and **Rim band only**: just the top 15 mm
-of the tub (no face parts), a quick cheap print to check all ten slots drop onto the tails before
+percent, about the dovetails' clearance across 260 mm; keep the part under 325 mm if you scale it up) and **Rim band only**: just the top 15 mm
+of the tub (no face parts), a quick cheap print to check all eight slots drop onto the tails before
 the big one. Prints floor down as built.
 
 ### The face: eyes and webcam
