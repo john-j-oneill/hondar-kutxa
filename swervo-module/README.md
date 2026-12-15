@@ -302,8 +302,25 @@ That's too big for a 256 mm bed (REQUIREMENTS.md P2).
   snapped into the panel, a Powerpole pair for charging dropped onto a ledge (mating face flush;
   a drop of CA), and a bay with zip-tie slots for the inline fuse holders. Wire openings through
   the ribs near the floor.
-- **Inside, between the middle and the face:** the face basket's inner wall stays as a divider,
-  with its keystone jack; the face's patch cable plugs in from the middle through a hole.
+- **Geared eyes** (on by default): one MG90 turns both eyes a full turn instead of an SG90
+  behind each eye turning it half a turn. A 40T gear on the MG90's spline, between the eyes and
+  behind the eyebrow servo (42 mm in from the face), drives a 20T gear on each eye, so both eyes
+  always turn the same way, twice as far as the servo. Each eye disc has a shaft straight back:
+  round through its old servo plate (the front bearing), a 6 mm hex for its gear's long hub, and a
+  5.5 mm end in a carrier plate behind the gears (the rear bearing). The carrier also holds the
+  MG90 (tabs on its back, M2 self-tappers) and hangs from the face part's inner wall on six ribs,
+  their undersides at 35°. The module (about 1.43) comes from the eyes' spacing. To fit: drop
+  each eye gear in from above between the plates, push the eye and its shaft in from the front
+  through the plate, the gear and into the carrier (a drop of CA on the hex), mount the MG90, then
+  press the 40T gear onto its spline with both eyes looking the same way, and its M2 screw. The
+  webcam now goes in from the middle, through a way in in the inner wall under the carrier, and
+  slides forward into its bay. The face is then two servos (eyes, brows) wired straight to the
+  Servo Hub inside the Maurice, so there's no keystone. Needs the face raised (the carrier's ribs
+  must clear the webcam's way in). Prints: eye discs face down with the shafts standing up, gears
+  teeth down.
+- **Inside, between the middle and the face:** the face basket's inner wall stays as a divider.
+  Without geared eyes it keeps its keystone jack, and the face's patch cable plugs in from the
+  middle through a hole.
 
 It's cursed on purpose: outreach only, heavy (about 7 kg of batteries), and not FTC-legal.
 Settings: the dovetail clearance (as the baskets), one or two batteries, COTS parts, "Show what it

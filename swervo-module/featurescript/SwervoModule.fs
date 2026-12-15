@@ -436,6 +436,16 @@ const FACE = {
     "browBarThick" : 4.5 * millimeter
 };
 
+// Geared eyes (the Maurice's face): one MG90 in the middle turns a central gear twice the eye gears' size, so a
+// 180 degree servo turns both eyes a full turn, the same way. Each eye disc has a shaft back through its old
+// cradle plate (front bearing) to a carrier plate behind the gears (rear bearing), which also holds the MG90 and
+// hangs from the face part's inner wall on ribs. The gears sit behind the eyebrow servo; the module comes out of
+// the eye spacing.
+const FACE_GEARS = { "eyeTeeth" : 20, "centralTeeth" : 40, "width" : 5 * millimeter, "gearN0" : 42 * millimeter,   // teeth' front face, in from the face
+                     "backlash" : 0.15 * millimeter, "shaftDia" : 8 * millimeter, "hexAF" : 6 * millimeter, "hexFit" : 0.2 * millimeter,
+                     "rearDia" : 5.5 * millimeter, "hubDia" : 11 * millimeter, "carrierBelow" : 14 * millimeter, "carrierAbove" : 26 * millimeter,
+                     "ribXs" : [12 * millimeter, 26 * millimeter, 50 * millimeter] };   // ribs either side of the middle (clear of the keystone)
+
 annotation { "Feature Type Name" : "Swervo module",
              "Feature Type Description" : "A whole Swervo swerve module: fork, wheel, bevel gears, plates, motor and servo mounts, pulleys and drive belt" }
 export const swervoModule = defineFeature(function(context is Context, id is Id, params is map)
@@ -1090,6 +1100,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
         const bodyZOff = FACE.sg90Length / 2 - FACE.sg90SplineFromEnd;           // servo body centre above the spline (body up, out of the webcam's way)
         const cradleT = 3 * mm;
         const faceY = face ? yOut + FACE.recess : yOut;   // the face's outside
+        const geared = face && params.gearedEyes == true;
         if (face)
         {
             // Set the outer wall back by FACE.recess between the end walls' thick parts: cut the front away
@@ -1158,10 +1169,18 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                         tabN - 6 * mm, tabN, bottom + FRAME.basketFloor - 0.01 * mm, zb0 + 0.01 * mm));
                 if (zb0 + 1 * mm * tan(BASKET_SLOPE) < FACE.camZ + FACE.camH / 2 + 3 * mm)
                     throw regenError("The eye servo cradles come down into the webcam bay: lower FACE.camZ or make the webcam smaller.", []);
+                if (geared)
+                {
+                    // the eye's shaft runs through the plate (its front bearing)
+                    fCylinder(context, id + ("shaftHole" ~ toString(ei)), { "bottomCenter" : vector(ex, faceY + tabN - cradleT - 1 * mm, eyeZ),
+                            "topCenter" : vector(ex, faceY + tabN + 1 * mm, eyeZ), "radius" : FACE_GEARS.shaftDia / 2 + 0.2 * mm });
+                    faceCuts = append(faceCuts, qCreatedBy(id + ("shaftHole" ~ toString(ei)), EntityType.BODY));
+                }
                 // the servo's body passes through the plate; its tabs screw to the plate's back (M2 self-tappers)
-                faceCuts = append(faceCuts, faceBox(context, id + ("servoCut" ~ toString(ei)), faceY, ex - FACE.sg90Width / 2 - 0.3 * mm, ex + FACE.sg90Width / 2 + 0.3 * mm,
-                        tabN - cradleT - 1 * mm, tabN + 1 * mm, bz - FACE.sg90Length / 2 - 0.3 * mm, bz + FACE.sg90Length / 2 + 0.3 * mm));
-                for (var sgn in [-1, 1])
+                if (!geared)
+                    faceCuts = append(faceCuts, faceBox(context, id + ("servoCut" ~ toString(ei)), faceY, ex - FACE.sg90Width / 2 - 0.3 * mm, ex + FACE.sg90Width / 2 + 0.3 * mm,
+                            tabN - cradleT - 1 * mm, tabN + 1 * mm, bz - FACE.sg90Length / 2 - 0.3 * mm, bz + FACE.sg90Length / 2 + 0.3 * mm));
+                for (var sgn in (geared ? [] : [-1, 1]))
                 {
                     fCylinder(context, id + ("tabHole" ~ toString(ei) ~ (sgn > 0 ? "P" : "N")), { "bottomCenter" : vector(ex, faceY + tabN - cradleT - 1 * mm, bz + sgn * FACE.sg90TabHoles / 2),
                             "topCenter" : vector(ex, faceY + tabN + 1 * mm, bz + sgn * FACE.sg90TabHoles / 2), "radius" : 0.8 * mm });
@@ -1217,7 +1236,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 reportFeatureWarning(context, id, "The webcam bay runs into the eyes' servo cradles: lower FACE.camZ or the eyes.");
             if (norm(vector(eyeXs[1] - xMid, eyeZ - FACE.camZ)) < holeR + windowR + 1.5 * mm)
                 reportFeatureWarning(context, id, "The webcam's window runs into the eyes' holes: lower FACE.camZ or the eyes.");
-            if (bTabN - 4 * mm + FACE.sg90Height + FACE.camD + 1 * mm > FRAME.basketWidth - FACE.recess - wall)
+            if (!geared && bTabN - 4 * mm + FACE.sg90Height + FACE.camD + 1 * mm > FRAME.basketWidth - FACE.recess - wall)
                 reportFeatureWarning(context, id, "There's no room to lower the webcam in behind the eyebrow servo.");
 
             // ---- Eyebrow mechanism (fixed parts) ----
@@ -1293,6 +1312,53 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                     throw regenError("The eyebrows' pivots run into the eyes: check FACE.browPivotOut.", []);
             }
         }
+        if (geared)
+        {
+            // ---- Geared eyes: the carrier behind the gears, hanging from the inner wall; the MG90 on its back ----
+            const G = FACE_GEARS;
+            const browZg = top - FACE.browDrop;
+            const bTabNg = wall + 0.3 * mm + FACE.browBarThick + 0.3 * mm + 5 * mm - FACE.splineEngage + FACE.sg90SplineToTab;
+            if (G.gearN0 < bTabNg + 18 * mm)
+                throw regenError("The eye gears would hit the eyebrow servo: move FACE_GEARS.gearN0 back.", []);
+            const splineN = G.gearN0 + G.width - FACE.splineEngage;       // the MG90's spline top
+            const cN1 = splineN + FACE.sg90SplineToTab;                    // its tabs, on the carrier's back
+            const cN0 = cN1 - cradleT;
+            const dN = yIn - wall - faceY;                                 // the inner wall's face side
+            if (cN1 + 16 * mm > dN)
+                throw regenError("The eye servo doesn't fit between the gears and the inner wall.", []);
+            const sz = eyeZ + bodyZOff;                                    // the MG90's body centre (body up)
+            const cz0g = eyeZ - G.carrierBelow;
+            const cz1g = eyeZ + G.carrierAbove;
+            const halfW = (eyeXs[1] - eyeXs[0]) / 2 + G.rearDia / 2 + 5 * mm;
+            faceParts = append(faceParts, faceBox(context, id + "carrier", faceY, xMid - halfW, xMid + halfW, cN0, cN1, cz0g, cz1g));
+            const zR = cz0g - (dN - cN1) * tan(BASKET_SLOPE);              // the ribs' undersides, at the inner wall
+            const camTop = FACE.camZ + FACE.camH / 2 + 2 * mm;
+            if (zR < camTop + 3 * mm)
+                throw regenError("The geared eyes' carrier comes down into the webcam's way in: raise the face.", []);
+            var ribXs = [];
+            for (var rx in G.ribXs)
+                ribXs = concatenateArrays([ribXs, [xMid - rx, xMid + rx]]);
+            for (var ri = 0; ri < size(ribXs); ri += 1)
+                faceParts = append(faceParts, prismYZ(context, id + ("carrierRib" ~ toString(ri)), ribXs[ri] - 1 * mm, ribXs[ri] + 1 * mm,
+                        [vector(faceY + cN1 - 0.01 * mm, cz0g), vector(faceY + dN + 0.01 * mm, zR), vector(faceY + dN + 0.01 * mm, cz1g),
+                         vector(faceY + cN1 - 0.01 * mm, cz1g), vector(faceY + cN1 - 0.01 * mm, cz0g)]));
+            // the MG90 through the carrier (spline toward the face), and the shafts' rear bearings
+            faceCuts = append(faceCuts, faceBox(context, id + "eyeServoCut", faceY, xMid - FACE.sg90Width / 2 - 0.3 * mm, xMid + FACE.sg90Width / 2 + 0.3 * mm,
+                    cN0 - 1 * mm, cN1 + 1 * mm, sz - FACE.sg90Length / 2 - 0.3 * mm, sz + FACE.sg90Length / 2 + 0.3 * mm));
+            for (var sgn in [-1, 1])
+            {
+                const tg = sgn > 0 ? "P" : "N";
+                fCylinder(context, id + ("eyeServoTab" ~ tg), { "bottomCenter" : vector(xMid, faceY + cN0 - 1 * mm, sz + sgn * FACE.sg90TabHoles / 2),
+                        "topCenter" : vector(xMid, faceY + cN1 + 1 * mm, sz + sgn * FACE.sg90TabHoles / 2), "radius" : 0.8 * mm });
+                fCylinder(context, id + ("rearBearing" ~ tg), { "bottomCenter" : vector(eyeXs[sgn > 0 ? 1 : 0], faceY + cN0 - 1 * mm, eyeZ),
+                        "topCenter" : vector(eyeXs[sgn > 0 ? 1 : 0], faceY + cN1 + 1 * mm, eyeZ), "radius" : G.rearDia / 2 + 0.25 * mm });
+                faceCuts = concatenateArrays([faceCuts, [qCreatedBy(id + ("eyeServoTab" ~ tg), EntityType.BODY), qCreatedBy(id + ("rearBearing" ~ tg), EntityType.BODY)]]);
+            }
+            // the webcam now goes in from the robot's middle, through the inner wall, under the carrier
+            const cwg = FACE.camW / 2 + 0.5 * mm;
+            faceCuts = append(faceCuts, faceBox(context, id + "camWayIn", faceY, xMid - cwg - 1 * mm, xMid + cwg + 1 * mm, dN - SLED.railDepth - 0.5 * mm, dN + wall + 1 * mm,
+                    FACE.camZ - FACE.camH / 2 - 1.5 * mm, camTop + 1 * mm));
+        }
         basket = qUnion(concatenateArrays([solids, bosses, rails, faceParts]));
         opBoolean(context, id + "bossesOn", { "tools" : basket, "operationType" : BooleanOperationType.UNION });
 
@@ -1367,7 +1433,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 cuts = append(cuts, qCreatedBy(hid, EntityType.BODY));
             }
         }
-        if (face)
+        if (face && !geared)
         {
             // The face's own patch cable (eyes and eyebrows: see WIRING.md) plugs into a keystone jack in the
             // inner wall, from the robot's middle; the wall is thinned to 2 mm round it, inside, for its latch.
@@ -1400,7 +1466,9 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
         if (face)
         {
             for (var ei = 0; ei < 2; ei += 1)
-                eyeDisc(context, id + ("eye" ~ toString(ei)), vector(eyeXs[ei], faceY, eyeZ));
+                eyeDisc(context, id + ("eye" ~ toString(ei)), vector(eyeXs[ei], faceY, eyeZ), geared ? tabN : -1 * mm);
+            if (geared)
+                eyeGears(context, id + "eyeGears", faceY, xMid, eyeXs, eyeZ, tabN);
             browParts(context, id + "brows", faceY, xMid, top, eyeXs, params.includeCots);
             // Webcam strap: across the webcam's back, an M3 x 8 into each side wall's insert.
             const sw = FACE.camW / 2 + 0.5 * mm + 7 * mm;
@@ -1426,10 +1494,19 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             const browSplineN = wall + 0.3 * mm + FACE.browBarThick + 0.3 * mm + 5 * mm - FACE.splineEngage;
             const browTabN = browSplineN + FACE.sg90SplineToTab;
             const browBodyZ = browSpline + FACE.sg90SplineFromEnd - FACE.sg90Length / 2;
-            for (var ei = 0; ei < 2; ei += 1)
-                faceMates = append(faceMates, { "origin" : vector(eyeXs[ei], faceY + splineTopN, eyeZ), "x" : vector(0, 0, 1), "z" : vector(0, -1, 0),
-                        "inside" : vector(eyeXs[ei], faceY + tabN - 1.5 * mm, eyeZ + bodyZOff + FACE.sg90TabSpan / 2 + 2 * mm),
-                        "name" : "SG90 spline top (eye)" });
+            if (geared)
+            {
+                const splineN = FACE_GEARS.gearN0 + FACE_GEARS.width - FACE.splineEngage;
+                faceMates = append(faceMates, { "origin" : vector(xMid, faceY + splineN, eyeZ), "x" : vector(0, 0, 1), "z" : vector(0, -1, 0),
+                        "inside" : vector(xMid + 20 * mm, faceY + splineN + FACE.sg90SplineToTab - 1.5 * mm, eyeZ), "name" : "MG90 spline top (both eyes)" });
+            }
+            else
+            {
+                for (var ei = 0; ei < 2; ei += 1)
+                    faceMates = append(faceMates, { "origin" : vector(eyeXs[ei], faceY + splineTopN, eyeZ), "x" : vector(0, 0, 1), "z" : vector(0, -1, 0),
+                            "inside" : vector(eyeXs[ei], faceY + tabN - 1.5 * mm, eyeZ + bodyZOff + FACE.sg90TabSpan / 2 + 2 * mm),
+                            "name" : "SG90 spline top (eye)" });
+            }
             faceMates = append(faceMates, { "origin" : vector(xMid, faceY + browSplineN, browSpline), "x" : vector(0, 0, -1), "z" : vector(0, -1, 0),
                     "inside" : vector(xMid, faceY + browTabN - 1.5 * mm, browBodyZ + FACE.sg90TabSpan / 2 + 2 * mm), "name" : "SG90 spline top (eyebrows)" });
             faceMates = append(faceMates, { "origin" : vector(xMid, faceY + wall + 1 * mm, FACE.camZ), "x" : vector(1, 0, 0), "z" : vector(0, -1, 0),
@@ -1848,6 +1925,8 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         params.includeCots is boolean;
         annotation { "Name" : "Face raised above the modules (eyes, brows and the face part's rim go up with it)" }
         isLength(params.faceRaise, FACE_RAISE_BOUNDS);
+        annotation { "Name" : "Geared eyes (one MG90 turns both eyes a full turn)", "Default" : true }
+        params.gearedEyes is boolean;
         annotation { "Name" : "Shrink compensation (%; scales the whole part)" }
         isReal(params.shrinkPercent, MAURICE_SHRINK_BOUNDS);
         annotation { "Name" : "Rim band only (the top 15 mm: a quick print to check the slots line up)", "Default" : false }
@@ -2034,12 +2113,23 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             }
         }
 
-        // ---- Front wall: a hole for the face's patch cable, in front of the face basket's keystone ----
+        // ---- Front wall: with geared eyes, the webcam's way in (from the middle, through the face part's inner
+        // wall too); otherwise a hole for the face's patch cable in front of the face part's keystone ----
         const faceT = basketPlacement(BasketPosition.FRONT) * transform(vector(0 * mm, M.faceInset, 0 * mm));
-        const kp = faceT * vector(g.accessoryXs[1], g.yIn, 0 * mm);
-        fCuboid(context, id + "faceCable", { "corner1" : vector(kp[0] - 12 * mm, front - W - 1 * mm, FRAME.faceKeystoneZ - 4 * mm),
-                "corner2" : vector(kp[0] + 12 * mm, front + 1 * mm, FRAME.faceKeystoneZ + MODULE_PORT.keystoneH + 4 * mm) });
-        cuts = append(cuts, qCreatedBy(id + "faceCable", EntityType.BODY));
+        if (params.gearedEyes)
+        {
+            const cwg = FACE.camW / 2 + 0.5 * mm + 1 * mm;
+            fCuboid(context, id + "camWayIn", { "corner1" : vector(-cwg, front - W - 1 * mm, FACE.camZ - FACE.camH / 2 - 1.5 * mm),
+                    "corner2" : vector(cwg, front + 1 * mm, FACE.camZ + FACE.camH / 2 + 3 * mm) });
+            cuts = append(cuts, qCreatedBy(id + "camWayIn", EntityType.BODY));
+        }
+        else
+        {
+            const kp = faceT * vector(g.accessoryXs[1], g.yIn, 0 * mm);
+            fCuboid(context, id + "faceCable", { "corner1" : vector(kp[0] - 12 * mm, front - W - 1 * mm, FRAME.faceKeystoneZ - 4 * mm),
+                    "corner2" : vector(kp[0] + 12 * mm, front + 1 * mm, FRAME.faceKeystoneZ + MODULE_PORT.keystoneH + 4 * mm) });
+            cuts = append(cuts, qCreatedBy(id + "faceCable", EntityType.BODY));
+        }
 
         // ---- Put it together ----
         opBoolean(context, id + "join", { "tools" : qUnion(adds), "operationType" : BooleanOperationType.UNION });
@@ -4636,7 +4726,7 @@ function cotsFlatScrew(context is Context, id is Id, headTop is Vector, dir is V
  * so the servo's middle position looks down; it swings left and right from there). Three parts, to
  * print face down in three colours.
  */
-function eyeDisc(context is Context, id is Id, centre is Vector)
+function eyeDisc(context is Context, id is Id, centre is Vector, cradleN is ValueWithUnits)
 {
     const mm = millimeter;
     const n = vector(0, 1, 0);                                   // into the robot
@@ -4654,17 +4744,111 @@ function eyeDisc(context is Context, id is Id, centre is Vector)
             "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
     opBoolean(context, id + "inlays", { "tools" : qUnion([qCreatedBy(id + "iris", EntityType.BODY), qCreatedBy(id + "pupil", EntityType.BODY)]),
             "targets" : disc, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
-    fCylinder(context, id + "spline", { "bottomCenter" : centre + n * (FACE.discThick + FACE.bossLen + 1 * mm),
-            "topCenter" : centre + n * (FACE.discThick + FACE.bossLen - FACE.splineEngage - 0.5 * mm), "radius" : FACE.splineHole / 2 });
-    fCylinder(context, id + "screw", { "bottomCenter" : centre - n * 1 * mm, "topCenter" : centre + n * (FACE.discThick + FACE.bossLen), "radius" : 1.1 * mm });
-    opBoolean(context, id + "holes", { "tools" : qUnion([qCreatedBy(id + "spline", EntityType.BODY), qCreatedBy(id + "screw", EntityType.BODY)]),
-            "targets" : disc, "operationType" : BooleanOperationType.SUBTRACTION });
-    setProperty(context, { "entities" : disc, "propertyType" : PropertyType.NAME, "value" : "Eye (white; print face down)" });
-    setProperty(context, { "entities" : disc, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.96, 0.96, 0.94) });
+    var eye = disc;
+    if (cradleN > 0 * mm)
+    {
+        // Geared (see FACE_GEARS): a shaft straight back, round through the cradle plate (cradleN is its back face),
+        // hex for the gear's hub, then a smaller round end in the carrier. Printed face down, it stands straight up.
+        const G = FACE_GEARS;
+        const hexN1 = G.gearN0 + G.width + 0.5 * mm;
+        const rearN1 = G.gearN0 + G.width - FACE.splineEngage + FACE.sg90SplineToTab + 1 * mm;
+        fCylinder(context, id + "shaft", { "bottomCenter" : centre + n * (FACE.discThick + FACE.bossLen - 0.01 * mm), "topCenter" : centre + n * cradleN,
+                "radius" : G.shaftDia / 2 });
+        const hex = hexPrism(context, id + "shaftHex", centre + n * (cradleN - 0.01 * mm), n, hexN1 - cradleN + 0.01 * mm, G.hexAF, 0 * mm);
+        fCylinder(context, id + "shaftEnd", { "bottomCenter" : centre + n * (hexN1 - 0.01 * mm), "topCenter" : centre + n * rearN1, "radius" : G.rearDia / 2 });
+        opBoolean(context, id + "shaftOn", { "tools" : qUnion([disc, qCreatedBy(id + "shaft", EntityType.BODY), hex, qCreatedBy(id + "shaftEnd", EntityType.BODY)]),
+                "operationType" : BooleanOperationType.UNION });
+        eye = qUnion([disc, qCreatedBy(id + "shaft", EntityType.BODY), hex, qCreatedBy(id + "shaftEnd", EntityType.BODY)]);
+    }
+    else
+    {
+        fCylinder(context, id + "spline", { "bottomCenter" : centre + n * (FACE.discThick + FACE.bossLen + 1 * mm),
+                "topCenter" : centre + n * (FACE.discThick + FACE.bossLen - FACE.splineEngage - 0.5 * mm), "radius" : FACE.splineHole / 2 });
+        fCylinder(context, id + "screw", { "bottomCenter" : centre - n * 1 * mm, "topCenter" : centre + n * (FACE.discThick + FACE.bossLen), "radius" : 1.1 * mm });
+        opBoolean(context, id + "holes", { "tools" : qUnion([qCreatedBy(id + "spline", EntityType.BODY), qCreatedBy(id + "screw", EntityType.BODY)]),
+                "targets" : disc, "operationType" : BooleanOperationType.SUBTRACTION });
+    }
+    setProperty(context, { "entities" : eye, "propertyType" : PropertyType.NAME,
+            "value" : cradleN > 0 * mm ? "Eye with its shaft (white; print face down)" : "Eye (white; print face down)" });
+    setProperty(context, { "entities" : eye, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.96, 0.96, 0.94) });
     setProperty(context, { "entities" : qCreatedBy(id + "iris", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : "Eye: iris (blue)" });
     setProperty(context, { "entities" : qCreatedBy(id + "iris", EntityType.BODY), "propertyType" : PropertyType.APPEARANCE, "value" : color(0.1, 0.4, 0.9) });
     setProperty(context, { "entities" : qCreatedBy(id + "pupil", EntityType.BODY), "propertyType" : PropertyType.NAME, "value" : "Eye: pupil (black)" });
     setProperty(context, { "entities" : qCreatedBy(id + "pupil", EntityType.BODY), "propertyType" : PropertyType.APPEARANCE, "value" : color(0.03, 0.03, 0.03) });
+}
+
+/** The geared eyes' gears (see FACE_GEARS): an eye gear with a long hub on each eye's shaft, and the central gear on the MG90. */
+function eyeGears(context is Context, id is Id, faceY is ValueWithUnits, xMid is ValueWithUnits, eyeXs is array, eyeZ is ValueWithUnits,
+    cradleN is ValueWithUnits)
+{
+    const mm = millimeter;
+    const G = FACE_GEARS;
+    const centreDist = (eyeXs[1] - eyeXs[0]) / 2;
+    const m = 2 * centreDist / (G.eyeTeeth + G.centralTeeth);       // the module that makes them mesh at the eyes' spacing
+    const y0 = faceY + G.gearN0;
+    const y1 = y0 + G.width;
+    // phases: the central gear has a tooth pointing at each eye (40 teeth: at 0 and 180 degrees); the eye gears a gap
+    const eyePhase = 180 * degree / G.eyeTeeth;
+    for (var ei = 0; ei < 2; ei += 1)
+    {
+        const gid = id + ("eye" ~ toString(ei));
+        const teeth = prismXZ(context, gid + "teeth", y0, y1, spurGearXZ(eyeXs[ei], eyeZ, G.eyeTeeth, m, eyePhase, G.backlash));
+        fCylinder(context, gid + "hub", { "bottomCenter" : vector(eyeXs[ei], faceY + cradleN + 0.3 * mm, eyeZ), "topCenter" : vector(eyeXs[ei], y0 + 0.01 * mm, eyeZ),
+                "radius" : G.hubDia / 2 });
+        const gear = qUnion([teeth, qCreatedBy(gid + "hub", EntityType.BODY)]);
+        opBoolean(context, gid + "join", { "tools" : gear, "operationType" : BooleanOperationType.UNION });
+        const bore = hexPrism(context, gid + "bore", vector(eyeXs[ei], faceY + cradleN, eyeZ), vector(0, 1, 0), G.gearN0 + G.width - cradleN + 1 * mm,
+                G.hexAF + G.hexFit, 0 * mm);
+        opBoolean(context, gid + "boreCut", { "tools" : bore, "targets" : gear, "operationType" : BooleanOperationType.SUBTRACTION });
+        setProperty(context, { "entities" : gear, "propertyType" : PropertyType.NAME,
+                "value" : "Eye gear " ~ toString(G.eyeTeeth) ~ "T (on the eye's hex; print teeth down)" });
+    }
+    const cid = id + "central";
+    const central = prismXZ(context, cid + "teeth", y0, y1, spurGearXZ(xMid, eyeZ, G.centralTeeth, m, 0 * degree, G.backlash));
+    fCylinder(context, cid + "spline", { "bottomCenter" : vector(xMid, y1 + 1 * mm, eyeZ), "topCenter" : vector(xMid, y1 - FACE.splineEngage, eyeZ),
+            "radius" : FACE.splineHole / 2 });
+    fCylinder(context, cid + "screw", { "bottomCenter" : vector(xMid, y0 - 1 * mm, eyeZ), "topCenter" : vector(xMid, y1, eyeZ), "radius" : 1.1 * mm });
+    opBoolean(context, cid + "holes", { "tools" : qUnion([qCreatedBy(cid + "spline", EntityType.BODY), qCreatedBy(cid + "screw", EntityType.BODY)]),
+            "targets" : central, "operationType" : BooleanOperationType.SUBTRACTION });
+    setProperty(context, { "entities" : central, "propertyType" : PropertyType.NAME,
+            "value" : "Eye drive gear " ~ toString(G.centralTeeth) ~ "T (on the MG90's spline; M2 screw from the front)" });
+}
+
+/** A spur gear's outline (involute teeth, 20 degree pressure angle) as (x, z) points about (cx, cz), closed. */
+function spurGearXZ(cx is ValueWithUnits, cz is ValueWithUnits, teeth is number, m is ValueWithUnits, phase is ValueWithUnits,
+    backlash is ValueWithUnits) returns array
+{
+    const pa = 20 * degree;
+    const r = m * teeth / 2;
+    const rb = r * cos(pa);
+    const ra = r + m;
+    const rf = r - 1.25 * m;
+    const halfPitch = PI / (2 * teeth) * radian - backlash / 2 / r * radian;
+    const invP = tan(pa) - pa / radian;
+    const r0 = max(rb, rf);
+    var radii = [];
+    for (var i = 0; i <= 5; i += 1)
+        radii = append(radii, r0 + (ra - r0) * i / 5);
+    var pts = [];
+    for (var k = 0; k < teeth; k += 1)
+    {
+        const c = phase + k * 360 * degree / teeth;
+        const a0 = c - bevelHalfAngle(r0, rb, halfPitch, invP);
+        pts = append(pts, vector(cx + rf * cos(a0), cz + rf * sin(a0)));
+        for (var rho in radii)
+        {
+            const a = c - bevelHalfAngle(rho, rb, halfPitch, invP);
+            pts = append(pts, vector(cx + rho * cos(a), cz + rho * sin(a)));
+        }
+        for (var i = size(radii) - 1; i >= 0; i -= 1)
+        {
+            const a = c + bevelHalfAngle(radii[i], rb, halfPitch, invP);
+            pts = append(pts, vector(cx + radii[i] * cos(a), cz + radii[i] * sin(a)));
+        }
+        const a1 = c + bevelHalfAngle(r0, rb, halfPitch, invP);
+        pts = append(pts, vector(cx + rf * cos(a1), cz + rf * sin(a1)));
+    }
+    return append(pts, pts[0]);
 }
 
 // Appearances for the COTS parts.
