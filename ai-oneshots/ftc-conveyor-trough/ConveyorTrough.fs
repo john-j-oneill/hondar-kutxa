@@ -40,10 +40,9 @@ const BALL_CLEARANCE = 3 * millimeter;        // per side, ball to trough wall
 const WALL = 4 * millimeter;                  // wall, skirt and floor thickness
 const GROOVE_DEPTH = 1.5 * millimeter;        // belt groove below the trough's lowest point
 
-const BELT_WIDTH = 9 * millimeter;            // VERIFY against REV belt
+const BELT_WIDTH = 9 * millimeter;            // REV pulleys have 10.1 mm of teeth
 const GROOVE_CLEARANCE = 1 * millimeter;      // per side
-const PULLEY_WIDTH = 14 * millimeter;         // VERIFY: pulley incl. flanges
-const PULLEY_FLANGE_EXTRA = 6 * millimeter;   // VERIFY: flange dia minus pitch dia
+const PULLEY_WIDTH = 13.2 * millimeter;       // REV drawing: pulley with insert, flanges included
 const PULLEY_CLEARANCE = 1.5 * millimeter;
 
 const BEARING_DIAMETER = 14 * millimeter;     // VERIFY: 5mm hex bearing OD
@@ -139,9 +138,17 @@ const BELT_TEETH = {
         BeltSize.T145 : 145, BeltSize.T210 : 210, BeltSize.T270 : 270
     };
 
-const PULLEY_TEETH = {
-        PulleySize.P12 : 12, PulleySize.P24 : 24, PulleySize.P30 : 30,
-        PulleySize.P36 : 36, PulleySize.P48 : 48, PulleySize.P60 : 60
+// Flange O.D. from REV's GT2 3mm pulley drawing (REV-41-1669..1678). The
+// 12 tooth pulley (REV-41-1668) isn't on it: about pitch dia + 4 mm, like
+// the rest. Pitch diameter is worked out from the teeth (REV's table says
+// 55.4 for 60T, but 60 x 3 / pi = 57.3, and the 61.3 flange agrees).
+const PULLEYS = {
+        PulleySize.P12 : { "teeth" : 12, "flangeOD" : 15.5 * millimeter },
+        PulleySize.P24 : { "teeth" : 24, "flangeOD" : 26.9 * millimeter },
+        PulleySize.P30 : { "teeth" : 30, "flangeOD" : 32.6 * millimeter },
+        PulleySize.P36 : { "teeth" : 36, "flangeOD" : 38.4 * millimeter },
+        PulleySize.P48 : { "teeth" : 48, "flangeOD" : 49.8 * millimeter },
+        PulleySize.P60 : { "teeth" : 60, "flangeOD" : 61.3 * millimeter }
     };
 
 annotation { "Feature Type Name" : "FTC Ball Conveyor Trough",
@@ -253,10 +260,11 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
 function computeGeometry(definition is map) returns map
 {
     const beltTeeth = BELT_TEETH[definition.belt];
-    const pulleyTeeth = PULLEY_TEETH[definition.pulley];
+    const pulley = PULLEYS[definition.pulley];
+    const pulleyTeeth = pulley.teeth;
 
     const pitchDia = pulleyTeeth * GT2_PITCH / PI;
-    const flangeR = (pitchDia + PULLEY_FLANGE_EXTRA) / 2;
+    const flangeR = pulley.flangeOD / 2;
     const centerDist = GT2_PITCH * (beltTeeth - pulleyTeeth) / 2;
 
     if (centerDist < 2 * flangeR + 10 * millimeter)
