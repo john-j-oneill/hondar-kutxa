@@ -1893,7 +1893,8 @@ export const swervoMiddleTub = defineFeature(function(context is Context, id is 
 // Sized for an H2D in single-nozzle mode (325 x 320 mm): 310 across, and 140.5 + (200 - 20) = 320.5 front to back.
 // (faceInset can't go past about 20: the face basket's inner wall would reach the middle square.)
 const MAURICE = { "size" : 310 * millimeter, "backReach" : 140.5 * millimeter,   // across (X); the back arm's reach from the middle
-                  "faceInset" : 20 * millimeter,                                  // the face basket, moved in from the robot's front edge "wall" : 3 * millimeter, "floor" : 4 * millimeter, "cornerGap" : 2 * millimeter,
+                  "faceInset" : 20 * millimeter,                                  // the face basket, moved in from the robot's front edge
+                  "wall" : 3 * millimeter, "floor" : 4 * millimeter, "cornerGap" : 2 * millimeter,
                   "stopHeight" : 30 * millimeter, "strapWidth" : 22 * millimeter, "strapChannel" : 1.5 * millimeter,
                   "panelRibs" : [-82 * millimeter, -60 * millimeter, -38 * millimeter, -16 * millimeter],   // power panel ribs (y)
                   "ribThick" : 2 * millimeter, "servoHubY" : 48 * millimeter };

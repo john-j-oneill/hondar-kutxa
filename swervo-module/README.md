@@ -518,7 +518,7 @@ Bought parts:
 | 4 | M3 × ~16 | top plate to posts | · |
 | 4 | M3 × ~12 and nylocks | servo tabs down through the bracket's mount, nuts underneath (length: the tab plus the 4 mm mount plus about 5 mm) | · |
 | 2 | M3 | servo bracket to top plate, through the slots | · |
-| 6 | M3 × ~7 | top plate (3 mm web) into the gearbox | · |
+| 6 | M3 × 6 (`#swervo_motorScrew`) | top plate (3 mm web) into the gearbox | · |
 | 2 | M3 × ~10 (`#swervo_pulleyClampScrew`) | drive pulley clamps (about 3.4 mm into the insert) | · |
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) | 0 |
 | 4 | M3 × 6 | AS5600 board up into the bosses under its pad | · |

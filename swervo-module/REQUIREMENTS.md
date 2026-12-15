@@ -5,6 +5,9 @@ What the Swervo design has to do, whatever CAD it's built in. The README describ
 would have to tick. Where a number is today's choice rather than a hard limit, it says
 "currently".
 
+[tests/](tests/README.md) checks each one, automatically where the numbers allow
+(`python3 -m pytest tests` from this folder) and as a listed manual check otherwise.
+
 Each requirement is **Must** (the project fails without it) or **Should** (a strong
 preference; break it only with a reason, written down). IDs are for referring to in
 issues and commits; don't renumber them, add new ones at the end of a section.
