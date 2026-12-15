@@ -103,6 +103,14 @@ const SERVO_TAB_ACROSS = 10 * millimeter;
 const SERVO_CUTOUT_CLEARANCE = 0.3 * millimeter;  // per side
 const SERVO_HORN_ABOVE_TABS = 19.1 * millimeter;  // horn top to the tabs' underside
 
+// Exit end: room for the team's own flap wheel to pop balls up into a
+// flywheel. Just two side plates past the pulley, open between them, with a
+// grid of M3 holes to hang an axle, ramp or bracket from. Nothing else.
+const EXIT_LENGTH = 80 * millimeter;          // past the end of the trough
+const EXIT_ABOVE_BALL = 15 * millimeter;      // plates stand this far above a ball's top
+const EXIT_HOLE_PITCH = 16 * millimeter;
+const EXIT_HOLE_EDGE = 8 * millimeter;        // grid inset from the plate edges
+
 // COTS models (rough, for looks only)
 const HEX_ACROSS_FLATS = 5 * millimeter;
 const PULLEY_TOOTH_WIDTH = 10.1 * millimeter;     // REV drawing
@@ -185,6 +193,15 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             definition.motorOtherSide is boolean;
         }
 
+        annotation { "Name" : "Leave room for a flap wheel at the exit end", "Default" : true }
+        definition.exitRoom is boolean;
+
+        if (definition.exitRoom)
+        {
+            annotation { "Name" : "Balls leave at the motor end" }
+            definition.exitAtMotor is boolean;
+        }
+
         annotation { "Name" : "Add COTS components (pulleys, hex shafts; visual only)", "Default" : true }
         definition.cots is boolean;
 
@@ -205,7 +222,18 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         {
             const bodyId = id + ("half" ~ half.name);
             partQueries = append(partQueries, qCreatedBy(bodyId, EntityType.BODY));
-            cornerBox(context, bodyId, vector(g.xMin, 0 * meter, g.zBot), vector(g.xMax, half.side * g.halfW, g.zTop));
+            cornerBox(context, bodyId + "block", vector(g.xMin, 0 * meter, g.zBot), vector(g.xMax, half.side * g.halfW, g.zTop));
+            if (definition.exitRoom)
+            {
+                // Side plate carrying on past the exit end (overlaps the block to join it)
+                const x0 = g.exitSign * (g.xMax - WALL);
+                const x1 = g.exitSign * (g.xMax + EXIT_LENGTH);
+                cornerBox(context, bodyId + "plate", vector(x0, half.side * g.R, g.zBot), vector(x1, half.side * g.halfW, g.exitTop));
+                opBoolean(context, bodyId + "join", {
+                            "tools" : qCreatedBy(bodyId, EntityType.BODY),
+                            "operationType" : BooleanOperationType.UNION
+                        });
+            }
             const toolId = id + ("tools" ~ half.name);
             makeTroughTools(context, toolId, g, definition);
             opBoolean(context, id + ("cut" ~ half.name), {
@@ -369,6 +397,7 @@ function computeGeometry(definition is map) returns map
 
     const hasMotor = definition.motor != MotorType.NONE;
     const driveSign = (hasMotor && definition.motorOtherEnd) ? -1 : 1;
+    const exitSign = (definition.exitRoom && definition.exitAtMotor) ? driveSign : -driveSign;
     const motorSide = (hasMotor && definition.motorOtherSide) ? -1 : 1;
 
     // Keep ties clear of the pulleys, and of the servo body at the drive end
@@ -400,6 +429,7 @@ function computeGeometry(definition is map) returns map
             "pitchDia" : pitchDia, "flangeOD" : pulley.flangeOD, "centerDist" : centerDist, "halfC" : halfC,
             "R" : R, "t" : t, "halfW" : R + t, "zTop" : R, "zBot" : zBot,
             "xMin" : -halfC - endExt, "xMax" : halfC + endExt,
+            "exitSign" : exitSign, "exitTop" : beltBackZ + BALL_DIAMETER + EXIT_ABOVE_BALL,
             "grooveZ" : grooveZ, "floorBot" : floorBot, "zAxis" : zAxis,
             "pulleyRoom" : pulleyRoom, "bearingR" : bearingR,
             "driveSign" : driveSign, "motorSide" : motorSide,
@@ -517,6 +547,23 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
         {
             const hx = g.tieXs[i] + k * TIE_SCREW_SPACING / 2;
             throughY(context, tid + ("tieScrew" ~ toString(i) ~ (k > 0 ? "P" : "N")), hx, g.tieZMid, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
+        }
+    }
+
+    // M3 hole grid in the exit plates, for whatever the team hangs there
+    if (definition.exitRoom)
+    {
+        const xStart = g.xMax + EXIT_HOLE_EDGE;
+        const cols = floor((EXIT_LENGTH - 2 * EXIT_HOLE_EDGE) / EXIT_HOLE_PITCH + 1e-6) + 1;
+        const rows = floor((g.exitTop - g.zBot - 2 * EXIT_HOLE_EDGE) / EXIT_HOLE_PITCH + 1e-6) + 1;
+        for (var ci = 0; ci < cols; ci += 1)
+        {
+            for (var ri = 0; ri < rows; ri += 1)
+            {
+                throughY(context, tid + ("exitHole" ~ toString(ci) ~ "_" ~ toString(ri)),
+                    g.exitSign * (xStart + ci * EXIT_HOLE_PITCH), g.zBot + EXIT_HOLE_EDGE + ri * EXIT_HOLE_PITCH,
+                    -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
+            }
         }
     }
 }
