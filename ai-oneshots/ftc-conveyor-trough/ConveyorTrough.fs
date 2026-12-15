@@ -58,16 +58,18 @@ const GROOVE_END_CHAMFER = 2 * millimeter;    // 45 deg lead-in where the groove
 const PULLEY_WIDTH = 13.2 * millimeter;       // REV drawing: pulley with insert, flanges included
 const PULLEY_CLEARANCE = 1.5 * millimeter;
 
-// 608 bearings and printed hex sleeves (fits from swervo-module's coupons)
+// 608 bearings and printed hex sleeves. Fits are a bit looser than swervo-module's
+// PETG coupons found snug: the sleeves and spacers hold everything in place, so
+// nothing here needs to be tight.
 const B608_OD = 22 * millimeter;              // 608: 8 x 22 x 7 mm
 const B608_ID = 8 * millimeter;
 const B608_W = 7 * millimeter;
 const B608_INNER_RACE = 12 * millimeter;      // inner race O.D.: the lip and flange stay inside/outside it
-const SEAT_OVERSIZE = 0.15 * millimeter;      // press fit in the boss
+const SEAT_OVERSIZE = 0.25 * millimeter;      // light push fit in the boss (swervo snug: 0.15)
 const SEAT_LIP = 1 * millimeter;              // lip on the outer face so the bearing can't be pushed out
 const BOSS_WALL = 3 * millimeter;             // boss wall around the seat
-const SLEEVE_OD = 7.95 * millimeter;          // into the 8 mm bore
-const SLEEVE_HEX = 5.08 * millimeter;         // 5 mm hex + 0.08 clearance
+const SLEEVE_OD = 7.9 * millimeter;           // slides into the 8 mm bore
+const SLEEVE_HEX = 5.15 * millimeter;         // 5 mm hex + 0.15: slides on (swervo snug: 0.08)
 const SPACER_DIA = 11 * millimeter;           // sleeve's spacer part: smaller than the inner race O.D.
 const SPACER_GAP = 0.25 * millimeter;         // end play: spacer stops this short of the pulley
 const HD_HEX_DISC_PROUD = 6 * millimeter;     // HD Hex output disc stands this far off its face (swervo-module)
