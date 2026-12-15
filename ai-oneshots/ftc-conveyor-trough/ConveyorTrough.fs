@@ -180,14 +180,17 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
     }
     {
         const g = computeGeometry(definition);
-        const parts = id + "parts";
+        // Each part gets its own id: Onshape needs ids under one parent to be made
+        // back to back, and each part's cutting tools are made in between.
+        var partQueries = [];
 
         // ------------------------------------------------------------------
         // Trough halves: same cutting tools, one block per side
         // ------------------------------------------------------------------
         for (var half in [{ "name" : "A", "side" : 1 }, { "name" : "B", "side" : -1 }])
         {
-            const bodyId = parts + ("half" ~ half.name);
+            const bodyId = id + ("half" ~ half.name);
+            partQueries = append(partQueries, qCreatedBy(bodyId, EntityType.BODY));
             cornerBox(context, bodyId, vector(g.xMin, 0 * meter, g.zBot), vector(g.xMax, half.side * g.halfW, g.zTop));
             const toolId = id + ("tools" ~ half.name);
             makeTroughTools(context, toolId, g, definition);
@@ -205,7 +208,8 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         // ------------------------------------------------------------------
         for (var i = 0; i < size(g.tieXs); i += 1)
         {
-            const tieId = parts + ("tie" ~ toString(i));
+            const tieId = id + ("tie" ~ toString(i));
+            partQueries = append(partQueries, qCreatedBy(tieId, EntityType.BODY));
             const xc = g.tieXs[i];
             fCuboid(context, tieId, {
                         "corner1" : vector(xc - TIE_LENGTH / 2, -g.R + TIE_SIDE_GAP, g.tieZBot),
@@ -240,7 +244,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         {
             const cs = evMateConnector(context, { "mateConnector" : definition.placement });
             opTransform(context, id + "place", {
-                        "bodies" : qCreatedBy(parts, EntityType.BODY),
+                        "bodies" : qUnion(partQueries),
                         "transform" : toWorld(cs)
                     });
         }
