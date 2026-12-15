@@ -4,18 +4,27 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 // =============================================================================
 //  FTC Ball Conveyor Trough
 //
-//  Builds one solid body: a semicircular trough that guides pickleballs along
-//  a REV GT2 3mm-pitch belt. The belt runs in a slot in the trough floor and
-//  sits a little above it, so the ball rides on the belt. Two equal pulleys
-//  (one per end) sit between two side skirts; the belt returns underneath.
+//  A semicircular trough that guides pickleballs along a REV GT2 3mm-pitch
+//  belt, made as printable parts:
+//
+//    Trough half A, Trough half B
+//        Split down the middle (Y = 0). Each half is one side wall, one skirt
+//        and half of the floor; print each lying on its outer face. The halves
+//        meet in the middle, and the belt rides in a shallow groove on top of
+//        the joined floor.
+//    Tie 1..n
+//        Blocks under the floor, inside the belt loop, that hold the halves
+//        together: an M3 screw through each skirt into a heat-set insert in
+//        each end of a tie. Put the ties in and loop the belt around them
+//        (and the pulleys) before closing up the second half.
 //
 //  The dialog only offers what a team would actually change: belt, pulleys,
 //  motor, and where the motor goes. Everything else is a constant below.
 //
 //  Coordinates before placement:
 //    X = direction of travel (pulley shafts at X = +/- centerDistance / 2)
-//    Y = across the trough
-//    Z = up (Z = 0 is the lowest point of the trough floor)
+//    Y = across the trough (halves split at Y = 0)
+//    Z = up (Z = 0 is the lowest point of the trough's curve)
 //
 //  Center distance for two equal pulleys is exact:
 //      C = pitch * (beltTeeth - pulleyTeeth) / 2
@@ -23,59 +32,72 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 
 // ---------------- Fixed design constants ----------------
 const GT2_PITCH = 3 * millimeter;
-const BELT_BACK_OFFSET = 0.9 * millimeter;   // pitch line to back of GT2 3mm belt
+const BELT_THICKNESS = 2.4 * millimeter;      // GT2 3mm, teeth included
+const BELT_BACK_OFFSET = 0.9 * millimeter;    // pitch line to back of belt
 
-const BALL_DIAMETER = 74 * millimeter;       // pickleball, with a little margin
-const BALL_CLEARANCE = 3 * millimeter;       // per side, ball to trough wall
-const WALL = 4 * millimeter;                 // wall / skirt thickness
-const BELT_PROTRUSION = 3 * millimeter;      // belt back above trough floor
+const BALL_DIAMETER = 74 * millimeter;        // pickleball, with a little margin
+const BALL_CLEARANCE = 3 * millimeter;        // per side, ball to trough wall
+const WALL = 4 * millimeter;                  // wall, skirt and floor thickness
+const GROOVE_DEPTH = 1.5 * millimeter;        // belt groove below the trough's lowest point
 
-const BELT_WIDTH = 9 * millimeter;           // VERIFY against REV belt
-const BELT_SLOT_CLEARANCE = 1 * millimeter;  // per side
-const PULLEY_WIDTH = 14 * millimeter;        // VERIFY: pulley incl. flanges
-const PULLEY_FLANGE_EXTRA = 6 * millimeter;  // VERIFY: flange dia minus pitch dia
+const BELT_WIDTH = 9 * millimeter;            // VERIFY against REV belt
+const GROOVE_CLEARANCE = 1 * millimeter;      // per side
+const PULLEY_WIDTH = 14 * millimeter;         // VERIFY: pulley incl. flanges
+const PULLEY_FLANGE_EXTRA = 6 * millimeter;   // VERIFY: flange dia minus pitch dia
 const PULLEY_CLEARANCE = 1.5 * millimeter;
 
-const BEARING_DIAMETER = 14 * millimeter;    // VERIFY: 5mm hex bearing OD
+const BEARING_DIAMETER = 14 * millimeter;     // VERIFY: 5mm hex bearing OD
 
-const MOUNT_HOLE_DIAMETER = 3.2 * millimeter; // M3 clearance
-const MOUNT_HOLES_PER_END = 2;
+const M3_CLEARANCE = 3.4 * millimeter;
+const INSERT_HOLE = 4.0 * millimeter;         // M3 x 5.7 heat-set insert (OD 4.6)
+const INSERT_DEPTH = 7.0 * millimeter;
+
+const MOUNT_HOLES_PER_END = 2;                // M3 holes through both skirts near each end
 const MOUNT_HOLE_SPACING = 16 * millimeter;
 const MOUNT_HOLE_INSET = 20 * millimeter;     // first hole, from shaft toward middle
 const MOUNT_HOLE_HEIGHT = 6 * millimeter;     // above skirt bottom
+
+const TIE_LENGTH = 20 * millimeter;           // along travel
+const TIE_MAX_HEIGHT = 12 * millimeter;
+const TIE_MIN_HEIGHT = 8 * millimeter;        // room for an insert with wall around it
+const TIE_MAX_SPACING = 100 * millimeter;     // ties at least this often along the trough
+const TIE_SIDE_GAP = 0.2 * millimeter;        // tie is this much short of each skirt
+const TIE_BELT_GAP = 2 * millimeter;          // tie to the returning belt
+const TIE_SCREW_SPACING = 10 * millimeter;    // two screws per side per tie
 
 // ---------------- Motors ----------------
 export enum MotorType
 {
     annotation { "Name" : "Core Hex" }
     CORE_HEX,
-    annotation { "Name" : "HD Hex (holes unverified)" }
+    annotation { "Name" : "HD Hex (UltraPlanetary)" }
     HD_HEX,
-    annotation { "Name" : "Servo (holes unverified)" }
+    annotation { "Name" : "Servo" }
     SERVO,
     annotation { "Name" : "None (bearings both ends)" }
     NONE
 }
 
-// Face-mounted motors: screws on a bolt circle around the output.
-//   Core Hex: from REV drawing. 6x M3 tapped on 16 mm circle, 60 deg apart,
-//             5 mm hex bore, ~12 mm output hub. Body 95.72 x 36.47 x 34.50.
-//   HD Hex:   PLACEHOLDER, not checked against a REV drawing.
+// Face-mounted motors: M3 screws on a bolt circle around the output.
+//   Core Hex: REV drawing. 6x M3 tapped on 16 mm circle, 5 mm hex bore,
+//             ~12 mm output hub. Body 95.72 x 36.47 x 34.50.
+//   HD Hex:   as in swervo-module. 6x M3 on 32 mm circle (on the flats of
+//             the 38 mm hex gearbox), 22 mm output disc standing 6 mm proud.
 const FACE_MOTORS = {
         MotorType.CORE_HEX : { "hubDia" : 13 * millimeter, "boltCircle" : 16 * millimeter,
                                "holeCount" : 6, "holeAngle" : 0 * degree },
-        MotorType.HD_HEX : { "hubDia" : 16 * millimeter, "boltCircle" : 32 * millimeter,
-                             "holeCount" : 4, "holeAngle" : 45 * degree }
+        MotorType.HD_HEX : { "hubDia" : 24 * millimeter, "boltCircle" : 32 * millimeter,
+                             "holeCount" : 6, "holeAngle" : 30 * degree }
     };
 
-// Servo: body drops through a rectangular cutout, tabs screw to the skirt.
-// PLACEHOLDER standard-size servo numbers, not checked against a REV drawing.
-const SERVO_BODY_LENGTH = 41 * millimeter;    // cutout, along travel
-const SERVO_BODY_WIDTH = 21 * millimeter;     // cutout, vertical
-const SERVO_SPLINE_OFFSET = 10 * millimeter;  // spline from body center
-const SERVO_TAB_HOLE_SPACING_L = 49 * millimeter;
-const SERVO_TAB_HOLE_SPACING_W = 10 * millimeter;
-const SERVO_TAB_HOLE_DIAMETER = 3.2 * millimeter;
+// Servo (as in swervo-module): body drops through a cutout in the skirt and
+// its tabs screw to the outside; the body points toward the middle.
+const SERVO_LENGTH = 40.7 * millimeter;
+const SERVO_WIDTH = 19.7 * millimeter;
+const SERVO_SHAFT_FROM_END = 10.2 * millimeter;
+const SERVO_TAB_SPACING = 49.5 * millimeter;
+const SERVO_TAB_ACROSS = 10 * millimeter;
+const SERVO_CUTOUT_CLEARANCE = 0.3 * millimeter;  // per side
 
 // ---------------- Belts & pulleys ----------------
 export enum BeltSize
@@ -123,7 +145,7 @@ const PULLEY_TEETH = {
     };
 
 annotation { "Feature Type Name" : "FTC Ball Conveyor Trough",
-             "Feature Type Description" : "Semicircular pickleball trough for a REV GT2 3mm belt" }
+             "Feature Type Description" : "Two-piece semicircular pickleball trough for a REV GT2 3mm belt, with tie blocks" }
 export const ftcConveyorTrough = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -150,181 +172,59 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         definition.placement is Query;
     }
     {
-        // ------------------------------------------------------------------
-        // Derived dimensions
-        // ------------------------------------------------------------------
-        const beltTeeth = BELT_TEETH[definition.belt];
-        const pulleyTeeth = PULLEY_TEETH[definition.pulley];
+        const g = computeGeometry(definition);
+        const parts = id + "parts";
 
-        const pitchDia = pulleyTeeth * GT2_PITCH / PI;
-        const flangeR = (pitchDia + PULLEY_FLANGE_EXTRA) / 2;
-        const centerDist = GT2_PITCH * (beltTeeth - pulleyTeeth) / 2;
-
-        if (centerDist < 2 * flangeR + 10 * millimeter)
+        // ------------------------------------------------------------------
+        // Trough halves: same cutting tools, one block per side
+        // ------------------------------------------------------------------
+        for (var half in [{ "name" : "A", "side" : 1 }, { "name" : "B", "side" : -1 }])
         {
-            throw regenError("This belt is too short for this pulley size. Pick a longer belt or a smaller pulley.",
-                ["belt", "pulley"]);
+            const bodyId = parts + ("half" ~ half.name);
+            box(context, bodyId, vector(g.xMin, 0 * meter, g.zBot), vector(g.xMax, half.side * g.halfW, g.zTop));
+            const toolId = id + ("tools" ~ half.name);
+            makeTroughTools(context, toolId, g, definition);
+            opBoolean(context, id + ("cut" ~ half.name), {
+                        "tools" : qCreatedBy(toolId, EntityType.BODY),
+                        "targets" : qCreatedBy(bodyId, EntityType.BODY),
+                        "operationType" : BooleanOperationType.SUBTRACTION
+                    });
+            setProperty(context, { "entities" : qCreatedBy(bodyId, EntityType.BODY),
+                        "propertyType" : PropertyType.NAME, "value" : "Trough half " ~ half.name });
         }
 
-        const halfC = centerDist / 2;
-        const R = BALL_DIAMETER / 2 + BALL_CLEARANCE;   // trough inner radius
-        const t = WALL;
-        const halfW = R + t;
-        const zTop = R;
-        const bearingR = BEARING_DIAMETER / 2;
-
-        // Pulley axis height: belt back sits BELT_PROTRUSION above the floor.
-        const zAxis = BELT_PROTRUSION - (pitchDia / 2 + BELT_BACK_OFFSET);
-        const pulleyRoom = flangeR + PULLEY_CLEARANCE;
-        const zBot = min(zAxis - max(pulleyRoom, bearingR + t), -t - 5 * millimeter);
-        const endExt = max(pulleyRoom, bearingR + t);
-        const xMin = -halfC - endExt;
-        const xMax = halfC + endExt;
-        const e = 1 * millimeter; // overshoot for clean cuts
-
         // ------------------------------------------------------------------
-        // Main block and trough
+        // Tie blocks, inside the belt loop under the floor
         // ------------------------------------------------------------------
-        fCuboid(context, id + "body", {
-                    "corner1" : vector(xMin, -halfW, zBot),
-                    "corner2" : vector(xMax, halfW, zTop)
-                });
-
-        const tools = id + "tools";
-
-        fCylinder(context, tools + "bore", {
-                    "bottomCenter" : vector(xMin - e, 0 * meter, R),
-                    "topCenter" : vector(xMax + e, 0 * meter, R),
-                    "radius" : R
-                });
-
-        // Cavity under the floor for pulleys and the belt return
-        fCuboid(context, tools + "cavity", {
-                    "corner1" : vector(xMin - e, -R, zBot - e),
-                    "corner2" : vector(xMax + e, R, -t)
-                });
-
-        // Belt slot through the floor
-        const slotHalf = BELT_WIDTH / 2 + BELT_SLOT_CLEARANCE;
-        fCuboid(context, tools + "slot", {
-                    "corner1" : vector(-halfC, -slotHalf, zBot - e),
-                    "corner2" : vector(halfC, slotHalf, R)
-                });
-
-        // Pulley pockets, open out the ends so balls leave over the pulley
-        const pocketHalf = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE;
-        fCuboid(context, tools + "pocketPos", {
-                    "corner1" : vector(halfC - pulleyRoom, -pocketHalf, zBot - e),
-                    "corner2" : vector(xMax + e, pocketHalf, R)
-                });
-        fCuboid(context, tools + "pocketNeg", {
-                    "corner1" : vector(xMin - e, -pocketHalf, zBot - e),
-                    "corner2" : vector(-halfC + pulleyRoom, pocketHalf, R)
-                });
-
-        // ------------------------------------------------------------------
-        // Shaft holes
-        // ------------------------------------------------------------------
-        const hasMotor = definition.motor != MotorType.NONE;
-        const driveSign = (hasMotor && definition.motorOtherEnd) ? -1 : 1;
-        const motorSide = (hasMotor && definition.motorOtherSide) ? -1 : 1;
-        const xDrive = driveSign * halfC;
-        const xIdler = -driveSign * halfC;
-
-        // Idler: bearing through both skirts
-        fCylinder(context, tools + "idlerShaft", {
-                    "bottomCenter" : vector(xIdler, -halfW - e, zAxis),
-                    "topCenter" : vector(xIdler, halfW + e, zAxis),
-                    "radius" : bearingR
-                });
-
-        // Drive: bearing on the far side
-        fCylinder(context, tools + "driveFar", {
-                    "bottomCenter" : vector(xDrive, 0 * meter, zAxis),
-                    "topCenter" : vector(xDrive, -motorSide * (halfW + e), zAxis),
-                    "radius" : bearingR
-                });
-
-        // Drive: motor side
-        const yIn = motorSide * (R - e);
-        const yOut = motorSide * (halfW + e);
-        if (definition.motor == MotorType.NONE)
+        for (var i = 0; i < size(g.tieXs); i += 1)
         {
-            fCylinder(context, tools + "driveNear", {
-                        "bottomCenter" : vector(xDrive, 0 * meter, zAxis),
-                        "topCenter" : vector(xDrive, yOut, zAxis),
-                        "radius" : bearingR
+            const tieId = parts + ("tie" ~ toString(i));
+            const xc = g.tieXs[i];
+            fCuboid(context, tieId, {
+                        "corner1" : vector(xc - TIE_LENGTH / 2, -g.R + TIE_SIDE_GAP, g.tieZBot),
+                        "corner2" : vector(xc + TIE_LENGTH / 2, g.R - TIE_SIDE_GAP, g.floorBot)
                     });
-        }
-        else if (definition.motor == MotorType.SERVO)
-        {
-            // Servo body sits toward the middle of the trough
-            const xc = xDrive - driveSign * SERVO_SPLINE_OFFSET;
-            fCuboid(context, tools + "servoCutout", {
-                        "corner1" : vector(xc - SERVO_BODY_LENGTH / 2, yIn, zAxis - SERVO_BODY_WIDTH / 2),
-                        "corner2" : vector(xc + SERVO_BODY_LENGTH / 2, yOut, zAxis + SERVO_BODY_WIDTH / 2)
-                    });
-            for (var sx in [-1, 1])
+            const holeId = id + ("tieHoles" ~ toString(i));
+            for (var s in [-1, 1])
             {
-                for (var sz in [-1, 1])
+                for (var k in [-1, 1])
                 {
-                    const hx = xc + sx * SERVO_TAB_HOLE_SPACING_L / 2;
-                    const hz = zAxis + sz * SERVO_TAB_HOLE_SPACING_W / 2;
-                    fCylinder(context, tools + ("servoHole" ~ (sx > 0 ? "P" : "N") ~ (sz > 0 ? "P" : "N")), {
-                                "bottomCenter" : vector(hx, yIn, hz),
-                                "topCenter" : vector(hx, yOut, hz),
-                                "radius" : SERVO_TAB_HOLE_DIAMETER / 2
+                    const hx = xc + k * TIE_SCREW_SPACING / 2;
+                    fCylinder(context, holeId + ("h" ~ (s > 0 ? "P" : "N") ~ (k > 0 ? "P" : "N")), {
+                                "bottomCenter" : vector(hx, s * (g.R + g.e), g.tieZMid),
+                                "topCenter" : vector(hx, s * (g.R - TIE_SIDE_GAP - INSERT_DEPTH), g.tieZMid),
+                                "radius" : INSERT_HOLE / 2
                             });
                 }
             }
-        }
-        else
-        {
-            const m = FACE_MOTORS[definition.motor];
-            fCylinder(context, tools + "driveNear", {
-                        "bottomCenter" : vector(xDrive, 0 * meter, zAxis),
-                        "topCenter" : vector(xDrive, yOut, zAxis),
-                        "radius" : m.hubDia / 2
+            opBoolean(context, id + ("tieCut" ~ toString(i)), {
+                        "tools" : qCreatedBy(holeId, EntityType.BODY),
+                        "targets" : qCreatedBy(tieId, EntityType.BODY),
+                        "operationType" : BooleanOperationType.SUBTRACTION
                     });
-            const rbc = m.boltCircle / 2;
-            for (var i = 0; i < m.holeCount; i += 1)
-            {
-                const a = m.holeAngle + i * (360 * degree) / m.holeCount;
-                const hx = xDrive + rbc * cos(a);
-                const hz = zAxis + rbc * sin(a);
-                fCylinder(context, tools + ("motorHole" ~ i), {
-                            "bottomCenter" : vector(hx, yIn, hz),
-                            "topCenter" : vector(hx, yOut, hz),
-                            "radius" : MOUNT_HOLE_DIAMETER / 2
-                        });
-            }
+            setProperty(context, { "entities" : qCreatedBy(tieId, EntityType.BODY),
+                        "propertyType" : PropertyType.NAME, "value" : "Tie " ~ toString(i + 1) });
         }
-
-        // ------------------------------------------------------------------
-        // End mounting holes (through both skirts, near each end)
-        // ------------------------------------------------------------------
-        const mountZ = zBot + MOUNT_HOLE_HEIGHT;
-        for (var s in [-1, 1])
-        {
-            for (var k = 0; k < MOUNT_HOLES_PER_END; k += 1)
-            {
-                const hx = s * (halfC - MOUNT_HOLE_INSET - k * MOUNT_HOLE_SPACING);
-                fCylinder(context, tools + ("mount" ~ (s > 0 ? "P" : "N") ~ k), {
-                            "bottomCenter" : vector(hx, -halfW - e, mountZ),
-                            "topCenter" : vector(hx, halfW + e, mountZ),
-                            "radius" : MOUNT_HOLE_DIAMETER / 2
-                        });
-            }
-        }
-
-        // ------------------------------------------------------------------
-        // Cut everything out of the block
-        // ------------------------------------------------------------------
-        opBoolean(context, id + "cut", {
-                    "tools" : qCreatedBy(tools, EntityType.BODY),
-                    "targets" : qCreatedBy(id + "body", EntityType.BODY),
-                    "operationType" : BooleanOperationType.SUBTRACTION
-                });
 
         // ------------------------------------------------------------------
         // Optional placement on a mate connector
@@ -333,17 +233,219 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         {
             const cs = evMateConnector(context, { "mateConnector" : definition.placement });
             opTransform(context, id + "place", {
-                        "bodies" : qCreatedBy(id + "body", EntityType.BODY),
+                        "bodies" : qCreatedBy(parts, EntityType.BODY),
                         "transform" : toWorld(cs)
                     });
         }
 
-        setVariable(context, "conveyorCenterDistance", centerDist);
-        setVariable(context, "conveyorPulleyPitchDiameter", pitchDia);
-        setVariable(context, "conveyorShaftHeight", zAxis);
+        setVariable(context, "conveyorCenterDistance", g.centerDist);
+        setVariable(context, "conveyorPulleyPitchDiameter", g.pitchDia);
+        setVariable(context, "conveyorShaftHeight", g.zAxis);
 
         reportFeatureInfo(context, id,
-            "Shaft center distance " ~ toString(roundToPrecision(centerDist / millimeter, 2)) ~ " mm, " ~
-            "pulley pitch dia " ~ toString(roundToPrecision(pitchDia / millimeter, 2)) ~ " mm, " ~
-            "overall length " ~ toString(roundToPrecision((xMax - xMin) / millimeter, 1)) ~ " mm");
+            "Shaft center distance " ~ toString(roundToPrecision(g.centerDist / millimeter, 2)) ~ " mm, " ~
+            "overall length " ~ toString(roundToPrecision((g.xMax - g.xMin) / millimeter, 1)) ~ " mm, " ~
+            toString(size(g.tieXs)) ~ " ties (" ~ toString(4 * size(g.tieXs)) ~ " M3x10 screws, " ~
+            toString(4 * size(g.tieXs)) ~ " heat-set inserts)");
     });
+
+/** All the sizes and positions, worked out once from the dialog. */
+function computeGeometry(definition is map) returns map
+{
+    const beltTeeth = BELT_TEETH[definition.belt];
+    const pulleyTeeth = PULLEY_TEETH[definition.pulley];
+
+    const pitchDia = pulleyTeeth * GT2_PITCH / PI;
+    const flangeR = (pitchDia + PULLEY_FLANGE_EXTRA) / 2;
+    const centerDist = GT2_PITCH * (beltTeeth - pulleyTeeth) / 2;
+
+    if (centerDist < 2 * flangeR + 10 * millimeter)
+    {
+        throw regenError("This belt is too short for this pulley size. Pick a longer belt or a smaller pulley.",
+            ["belt", "pulley"]);
+    }
+
+    const halfC = centerDist / 2;
+    const R = BALL_DIAMETER / 2 + BALL_CLEARANCE;
+    const t = WALL;
+    const bearingR = BEARING_DIAMETER / 2;
+
+    // Belt rides in a groove on the floor; floor is WALL thick under the curve's low point.
+    const grooveZ = -GROOVE_DEPTH;
+    const floorBot = -t;
+    const beltBackZ = grooveZ + BELT_THICKNESS;
+    const zAxis = beltBackZ - (pitchDia / 2 + BELT_BACK_OFFSET);
+    const pulleyRoom = flangeR + PULLEY_CLEARANCE;
+    const zBot = min(zAxis - max(pulleyRoom, bearingR + t), floorBot - 5 * millimeter);
+    const endExt = max(pulleyRoom, bearingR + t);
+
+    // Ties: under the floor, above the returning belt's teeth
+    const returnTopZ = zAxis - pitchDia / 2 + 1 * millimeter;
+    const tieHeight = min(TIE_MAX_HEIGHT, floorBot - returnTopZ - TIE_BELT_GAP);
+    if (tieHeight < TIE_MIN_HEIGHT)
+    {
+        throw regenError("These pulleys are too small to fit tie blocks inside the belt. Pick bigger pulleys.", ["pulley"]);
+    }
+    const tieZBot = floorBot - tieHeight;
+
+    const hasMotor = definition.motor != MotorType.NONE;
+    const driveSign = (hasMotor && definition.motorOtherEnd) ? -1 : 1;
+    const motorSide = (hasMotor && definition.motorOtherSide) ? -1 : 1;
+
+    // Keep ties clear of the pulleys, and of the servo body at the drive end
+    const pulleyInset = pulleyRoom + 5 * millimeter + TIE_LENGTH / 2;
+    var driveInset = pulleyInset;
+    if (definition.motor == MotorType.SERVO)
+    {
+        // past the far tab screw (tab ends ~4 mm beyond it), plus room for a screw head
+        driveInset = max(driveInset, SERVO_LENGTH / 2 - SERVO_SHAFT_FROM_END + SERVO_TAB_SPACING / 2
+                    + 8 * millimeter + TIE_LENGTH / 2);
+    }
+    const xLo = -halfC + (driveSign > 0 ? pulleyInset : driveInset);
+    const xHi = halfC - (driveSign > 0 ? driveInset : pulleyInset);
+    var tieXs = [];
+    if (xHi <= xLo)
+    {
+        tieXs = [(xLo + xHi) / 2];
+    }
+    else
+    {
+        const n = max(2, ceil((xHi - xLo) / TIE_MAX_SPACING) + 1);
+        for (var i = 0; i < n; i += 1)
+        {
+            tieXs = append(tieXs, xLo + (xHi - xLo) * i / (n - 1));
+        }
+    }
+
+    return {
+            "pitchDia" : pitchDia, "centerDist" : centerDist, "halfC" : halfC,
+            "R" : R, "t" : t, "halfW" : R + t, "zTop" : R, "zBot" : zBot,
+            "xMin" : -halfC - endExt, "xMax" : halfC + endExt,
+            "grooveZ" : grooveZ, "floorBot" : floorBot, "zAxis" : zAxis,
+            "pulleyRoom" : pulleyRoom, "bearingR" : bearingR,
+            "driveSign" : driveSign, "motorSide" : motorSide,
+            "tieXs" : tieXs, "tieZBot" : tieZBot, "tieZMid" : (tieZBot + floorBot) / 2,
+            "e" : 1 * millimeter
+        };
+}
+
+/** Every cut in a trough half. Made once per half: the boolean uses them up. */
+function makeTroughTools(context is Context, tid is Id, g is map, definition is map)
+{
+    const e = g.e;
+    const R = g.R;
+    const halfC = g.halfC;
+
+    // Ball trough
+    fCylinder(context, tid + "bore", {
+                "bottomCenter" : vector(g.xMin - e, 0 * meter, R),
+                "topCenter" : vector(g.xMax + e, 0 * meter, R),
+                "radius" : R
+            });
+
+    // Cavity under the floor for pulleys, ties and the belt return
+    fCuboid(context, tid + "cavity", {
+                "corner1" : vector(g.xMin - e, -R, g.zBot - e),
+                "corner2" : vector(g.xMax + e, R, g.floorBot)
+            });
+
+    // Belt groove along the top of the floor
+    const grooveHalf = BELT_WIDTH / 2 + GROOVE_CLEARANCE;
+    fCuboid(context, tid + "groove", {
+                "corner1" : vector(-halfC, -grooveHalf, g.grooveZ),
+                "corner2" : vector(halfC, grooveHalf, R)
+            });
+
+    // Pulley pockets, open out the ends so balls leave over the pulley
+    const pocketHalf = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE;
+    fCuboid(context, tid + "pocketPos", {
+                "corner1" : vector(halfC - g.pulleyRoom, -pocketHalf, g.zBot - e),
+                "corner2" : vector(g.xMax + e, pocketHalf, R)
+            });
+    fCuboid(context, tid + "pocketNeg", {
+                "corner1" : vector(g.xMin - e, -pocketHalf, g.zBot - e),
+                "corner2" : vector(-halfC + g.pulleyRoom, pocketHalf, R)
+            });
+
+    // Shafts
+    const xDrive = g.driveSign * halfC;
+    const xIdler = -g.driveSign * halfC;
+    const side = g.motorSide;
+    throughY(context, tid + "idlerShaft", xIdler, g.zAxis, -g.halfW - e, g.halfW + e, g.bearingR);
+    throughY(context, tid + "driveFar", xDrive, g.zAxis, 0 * meter, -side * (g.halfW + e), g.bearingR);
+
+    const yIn = side * (R - e);
+    const yOut = side * (g.halfW + e);
+    if (definition.motor == MotorType.NONE)
+    {
+        throughY(context, tid + "driveNear", xDrive, g.zAxis, 0 * meter, yOut, g.bearingR);
+    }
+    else if (definition.motor == MotorType.SERVO)
+    {
+        // Body runs from the shaft toward the middle of the trough
+        const xc = xDrive - g.driveSign * (SERVO_LENGTH / 2 - SERVO_SHAFT_FROM_END);
+        const hl = SERVO_LENGTH / 2 + SERVO_CUTOUT_CLEARANCE;
+        const hw = SERVO_WIDTH / 2 + SERVO_CUTOUT_CLEARANCE;
+        box(context, tid + "servoCutout", vector(xc - hl, yIn, g.zAxis - hw), vector(xc + hl, yOut, g.zAxis + hw));
+        for (var sx in [-1, 1])
+        {
+            for (var sz in [-1, 1])
+            {
+                throughY(context, tid + ("servoHole" ~ (sx > 0 ? "P" : "N") ~ (sz > 0 ? "P" : "N")),
+                    xc + sx * SERVO_TAB_SPACING / 2, g.zAxis + sz * SERVO_TAB_ACROSS / 2, yIn, yOut, M3_CLEARANCE / 2);
+            }
+        }
+    }
+    else
+    {
+        const m = FACE_MOTORS[definition.motor];
+        throughY(context, tid + "driveNear", xDrive, g.zAxis, 0 * meter, yOut, m.hubDia / 2);
+        for (var i = 0; i < m.holeCount; i += 1)
+        {
+            const a = m.holeAngle + i * (360 * degree) / m.holeCount;
+            throughY(context, tid + ("motorHole" ~ toString(i)),
+                xDrive + m.boltCircle / 2 * cos(a), g.zAxis + m.boltCircle / 2 * sin(a), yIn, yOut, M3_CLEARANCE / 2);
+        }
+    }
+
+    // Mounting holes near each end, through both skirts
+    const mountZ = g.zBot + MOUNT_HOLE_HEIGHT;
+    for (var s in [-1, 1])
+    {
+        for (var k = 0; k < MOUNT_HOLES_PER_END; k += 1)
+        {
+            const hx = s * (halfC - MOUNT_HOLE_INSET - k * MOUNT_HOLE_SPACING);
+            throughY(context, tid + ("mount" ~ (s > 0 ? "P" : "N") ~ toString(k)), hx, mountZ, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
+        }
+    }
+
+    // Tie screws: through each skirt into the ties' inserts
+    for (var i = 0; i < size(g.tieXs); i += 1)
+    {
+        for (var k in [-1, 1])
+        {
+            const hx = g.tieXs[i] + k * TIE_SCREW_SPACING / 2;
+            throughY(context, tid + ("tieScrew" ~ toString(i) ~ (k > 0 ? "P" : "N")), hx, g.tieZMid, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
+        }
+    }
+}
+
+/** A box between two corners, in any order. */
+function box(context is Context, id is Id, a is Vector, b is Vector)
+{
+    fCuboid(context, id, {
+                "corner1" : vector(min(a[0], b[0]), min(a[1], b[1]), min(a[2], b[2])),
+                "corner2" : vector(max(a[0], b[0]), max(a[1], b[1]), max(a[2], b[2]))
+            });
+}
+
+/** A cylinder along Y at (x, z), from y0 to y1. */
+function throughY(context is Context, id is Id, x is ValueWithUnits, z is ValueWithUnits,
+    y0 is ValueWithUnits, y1 is ValueWithUnits, radius is ValueWithUnits)
+{
+    fCylinder(context, id, {
+                "bottomCenter" : vector(x, y0, z),
+                "topCenter" : vector(x, y1, z),
+                "radius" : radius
+            });
+}
