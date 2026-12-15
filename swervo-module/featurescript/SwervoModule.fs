@@ -1927,6 +1927,13 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         isLength(params.faceRaise, FACE_RAISE_BOUNDS);
         annotation { "Name" : "Geared eyes (one MG90 turns both eyes a full turn)", "Default" : true }
         params.gearedEyes is boolean;
+        annotation { "Name" : "Lid over the middle (prints top down; branding in a second filament)", "Default" : true }
+        params.lid is boolean;
+        if (params.lid)
+        {
+            annotation { "Name" : "Branding on the lid", "Default" : "SWERVO" }
+            params.brandText is string;
+        }
         annotation { "Name" : "Shrink compensation (%; scales the whole part)" }
         isReal(params.shrinkPercent, MAURICE_SHRINK_BOUNDS);
         annotation { "Name" : "Rim band only (the top 15 mm: a quick print to check the slots line up)", "Default" : false }
@@ -2158,6 +2165,50 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             fCuboid(context, id + "band", { "corner1" : vector(-E - 10 * mm, -E - 10 * mm, bottom - 10 * mm), "corner2" : vector(E + 10 * mm, FRAME.robotSize / 2 + 10 * mm, top - 15 * mm) });
             opBoolean(context, id + "bandCut", { "tools" : qCreatedBy(id + "band", EntityType.BODY), "targets" : whole,
                     "operationType" : BooleanOperationType.SUBTRACTION });
+        }
+        // ---- The lid: a plate over the middle and the back arm (the batteries), sitting on the rim, located by short
+        // lips inside the walls; the left and right arms (hub, power panel) and the face stay open. Prints top face
+        // down, so the lips stand up and the branding (inlaid 0.6 mm, its own part) goes down first in a second
+        // filament. ----
+        if (params.lid && !params.rimBandOnly)
+        {
+            const lt = 3 * mm;
+            const lipT = 2 * mm;
+            const lipD = 3.5 * mm;                                        // short: clear of the batteries' tabs
+            const lf = front - 1.5 * mm - 0.3 * mm;                       // stops at the face part's inner wall (it stands taller)
+            const lidPts = [vector(-a, -Eb), vector(a, -Eb), vector(a, -cHalf), vector(cHalf, -cHalf), vector(cHalf, cHalf), vector(a, cHalf),
+                    vector(a, lf), vector(-a, lf), vector(-a, cHalf), vector(-cHalf, cHalf), vector(-cHalf, -cHalf), vector(-a, -cHalf), vector(-a, -Eb)];
+            var lidParts = [prismXY(context, id + "lidPlate", top, top + lt, lidPts)];
+            const lipBoxes = [[vector(-70 * mm, -Eb + W + 0.3 * mm), vector(70 * mm, -Eb + W + 0.3 * mm + lipT)],            // back wall
+                    [vector(-40 * mm, front - W - 0.3 * mm - lipT), vector(40 * mm, front - W - 0.3 * mm)],                     // front wall
+                    [vector(a - W - 0.3 * mm - lipT, -120 * mm), vector(a - W - 0.3 * mm, -100 * mm)],                          // back arm's sides,
+                    [vector(-(a - W - 0.3 * mm), -120 * mm), vector(-(a - W - 0.3 * mm - lipT), -100 * mm)]];                   // clear of the bosses
+            for (var li = 0; li < size(lipBoxes); li += 1)
+            {
+                fCuboid(context, id + ("lidLip" ~ toString(li)), { "corner1" : vector(lipBoxes[li][0][0], lipBoxes[li][0][1], top - lipD),
+                        "corner2" : vector(lipBoxes[li][1][0], lipBoxes[li][1][1], top + 0.01 * mm) });
+                lidParts = append(lidParts, qCreatedBy(id + ("lidLip" ~ toString(li)), EntityType.BODY));
+            }
+            if (floorTop + B.terminalHeight > top - lipD - 0.5 * mm)
+                throw regenError("The lid's lips would hit the batteries' tabs.", []);
+            opBoolean(context, id + "lidJoin", { "tools" : qUnion(lidParts), "operationType" : BooleanOperationType.UNION });
+            const lidBody = qUnion(lidParts);
+            if (params.brandText != "")
+            {
+                const tid = id + "brandSketch";
+                const ts = newSketchOnPlane(context, tid, { "sketchPlane" : plane(vector(0 * mm, 0 * mm, top + lt), vector(0, 0, 1), vector(1, 0, 0)) });
+                skText(ts, "brand", { "text" : params.brandText, "fontName" : "OpenSans-Bold.ttf",
+                        "firstCorner" : vector(-75 * mm, -45 * mm), "secondCorner" : vector(75 * mm, -10 * mm) });
+                skSolve(ts);
+                opExtrude(context, id + "brand", { "entities" : qSketchRegion(tid, true), "direction" : vector(0, 0, -1),
+                        "endBound" : BoundingType.BLIND, "endDepth" : FACE.inlay });
+                opDeleteBodies(context, id + "brandSketchGone", { "entities" : qCreatedBy(tid, EntityType.BODY) });
+                const brand = qCreatedBy(id + "brand", EntityType.BODY);
+                opBoolean(context, id + "brandInlay", { "tools" : brand, "targets" : lidBody, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
+                setProperty(context, { "entities" : brand, "propertyType" : PropertyType.NAME, "value" : "Lid branding (second filament)" });
+                setProperty(context, { "entities" : brand, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.96, 0.55, 0.1) });
+            }
+            setProperty(context, { "entities" : lidBody, "propertyType" : PropertyType.NAME, "value" : "Maurice lid (print top face down)" });
         }
         if (params.shrinkPercent != 0)
             opTransform(context, id + "shrink", { "bodies" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), "transform" : scaleUniformly(1 + params.shrinkPercent / 100, vector(0 * mm, 0 * mm, bottom)) });

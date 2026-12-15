@@ -318,6 +318,12 @@ That's too big for a 256 mm bed (REQUIREMENTS.md P2).
   Servo Hub inside the Maurice, so there's no keystone. Needs the face raised (the carrier's ribs
   must clear the webcam's way in). Prints: eye discs face down with the shafts standing up, gears
   teeth down.
+- **Lid** (on by default): a 3 mm plate over the middle and the back arm (the batteries), sitting
+  on the rim and kept in place by short lips inside the walls (3.5 mm deep, clear of the
+  batteries' tabs); it lifts off. The left and right arms (the Control Hub's USB, the power panel)
+  and the face stay open. It prints top face down, so the lips stand up and the **branding** (the
+  text in "Branding on the lid", default SWERVO, Open Sans Bold, inlaid 0.6 mm as its own part)
+  goes down first in your second filament. Not in the rim-band test.
 - **Inside, between the middle and the face:** the face basket's inner wall stays as a divider.
   Without geared eyes it keeps its keystone jack, and the face's patch cable plugs in from the
   middle through a hole.
