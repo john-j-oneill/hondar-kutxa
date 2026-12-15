@@ -1931,8 +1931,10 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         params.lid is boolean;
         if (params.lid)
         {
-            annotation { "Name" : "Branding on the lid", "Default" : "SWERVO" }
-            params.brandText is string;
+            annotation { "Name" : "Branding on the lid, first line", "Default" : "Onervine" }
+            params.brandLine1 is string;
+            annotation { "Name" : "... second line", "Default" : "Ventures" }
+            params.brandLine2 is string;
         }
         annotation { "Name" : "Shrink compensation (%; scales the whole part)" }
         isReal(params.shrinkPercent, MAURICE_SHRINK_BOUNDS);
@@ -2193,17 +2195,26 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                 throw regenError("The lid's lips would hit the batteries' tabs.", []);
             opBoolean(context, id + "lidJoin", { "tools" : qUnion(lidParts), "operationType" : BooleanOperationType.UNION });
             const lidBody = qUnion(lidParts);
-            if (params.brandText != "")
+            // two lines, each in a 22 mm tall box (the text is as tall as its box), centred behind the middle
+            const lines = [[params.brandLine1, -8 * mm], [params.brandLine2, -36 * mm]];
+            var brands = [];
+            for (var bi = 0; bi < 2; bi += 1)
             {
-                const tid = id + "brandSketch";
+                if (lines[bi][0] == "")
+                    continue;
+                const tid = id + ("brandSketch" ~ toString(bi));
                 const ts = newSketchOnPlane(context, tid, { "sketchPlane" : plane(vector(0 * mm, 0 * mm, top + lt), vector(0, 0, 1), vector(1, 0, 0)) });
-                skText(ts, "brand", { "text" : params.brandText, "fontName" : "OpenSans-Bold.ttf",
-                        "firstCorner" : vector(-75 * mm, -45 * mm), "secondCorner" : vector(75 * mm, -10 * mm) });
+                skText(ts, "brand", { "text" : lines[bi][0], "fontName" : "OpenSans-Bold.ttf",
+                        "firstCorner" : vector(-85 * mm, lines[bi][1] - 22 * mm), "secondCorner" : vector(85 * mm, lines[bi][1]) });
                 skSolve(ts);
-                opExtrude(context, id + "brand", { "entities" : qSketchRegion(tid, true), "direction" : vector(0, 0, -1),
+                opExtrude(context, id + ("brand" ~ toString(bi)), { "entities" : qSketchRegion(tid, true), "direction" : vector(0, 0, -1),
                         "endBound" : BoundingType.BLIND, "endDepth" : FACE.inlay });
-                opDeleteBodies(context, id + "brandSketchGone", { "entities" : qCreatedBy(tid, EntityType.BODY) });
-                const brand = qCreatedBy(id + "brand", EntityType.BODY);
+                opDeleteBodies(context, id + ("brandSketchGone" ~ toString(bi)), { "entities" : qCreatedBy(tid, EntityType.BODY) });
+                brands = append(brands, qCreatedBy(id + ("brand" ~ toString(bi)), EntityType.BODY));
+            }
+            if (size(brands) > 0)
+            {
+                const brand = qUnion(brands);
                 opBoolean(context, id + "brandInlay", { "tools" : brand, "targets" : lidBody, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
                 setProperty(context, { "entities" : brand, "propertyType" : PropertyType.NAME, "value" : "Lid branding (second filament)" });
                 setProperty(context, { "entities" : brand, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.96, 0.55, 0.1) });
