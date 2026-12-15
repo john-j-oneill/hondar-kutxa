@@ -1791,12 +1791,13 @@ export const swervoMiddleTub = defineFeature(function(context is Context, id is 
 
 /**
  * The Maurice (after Maurice Donatello Grassley, "Mo D Grass", the mothballed lawn-mowing robot it borrows
- * from): one printed tub in the robot's middle in place of the back, left and right baskets, for an H2D-size
- * bed. It hangs on the INNER dovetail of each module face it meets (back modules: both faces; front modules:
- * their side faces), 6 tails in all; one rigid part holding two perpendicular faces of each back module, and
- * one face of each front module, is enough. The face stays the front basket, unchanged (it takes the front
- * modules' front faces). Outline: a plus, the middle square (inside the modules' corners) with arms into the
- * back, left and right bays out to size / 2 from the middle, and a strip to just short of the face basket.
+ * from): one printed tub in place of all four baskets, for an H2D-size bed. One basket to rule them all.
+ * Its front is the face basket itself (built by basketBody, so the face is the same as ever, and it takes both
+ * dovetails of the front modules' front faces), joined to a plus-shaped tub: the middle square (inside the
+ * modules' corners) with arms into the left and right bays out to size / 2 from the middle and into the back
+ * bay out to backReach. The arms hang on the INNER dovetail of each module face they meet (back modules: both
+ * faces; front modules: their side faces). One rigid part holding two perpendicular faces of each module is
+ * plenty.
  *   - Back: one or two 12 V 12 Ah lead-acid batteries (SLA_BATTERY), long side along X, against the back
  *     wall, between stops, a hook-and-loop strap round each (under the floor in a channel).
  *   - Left arm: the Control Hub on edge, its back on the left wall, bolted through it, lid (plugs) inward.
@@ -1807,7 +1808,7 @@ export const swervoMiddleTub = defineFeature(function(context is Context, id is 
  * 256 mm bed) on purpose. Prints floor down as built. "Rim band only" prints just the top 15 mm, to check all
  * six slots line up before the big print; "Shrink compensation" scales the whole part.
  */
-const MAURICE = { "size" : 310 * millimeter, "wall" : 3 * millimeter, "floor" : 4 * millimeter, "cornerGap" : 2 * millimeter,
+const MAURICE = { "size" : 310 * millimeter, "backReach" : 145 * millimeter,   // across (X); the back arm's reach (the face is at the front edge) "wall" : 3 * millimeter, "floor" : 4 * millimeter, "cornerGap" : 2 * millimeter,
                   "stopHeight" : 30 * millimeter, "strapWidth" : 22 * millimeter, "strapChannel" : 1.5 * millimeter,
                   "panelRibs" : [-82 * millimeter, -60 * millimeter, -38 * millimeter, -16 * millimeter],   // power panel ribs (y)
                   "ribThick" : 2 * millimeter, "servoHubY" : 48 * millimeter };
@@ -1827,7 +1828,7 @@ function prismXY(context is Context, id is Id, z0 is ValueWithUnits, z1 is Value
 }
 
 annotation { "Feature Type Name" : "Swervo Maurice",
-             "Feature Type Description" : "One printed tub in the robot's middle in place of the back, left and right baskets: lead-acid batteries, Control Hub, Servo Hub, power panel (outreach only, H2D-size bed)" }
+             "Feature Type Description" : "One printed tub in place of all four baskets: the face, lead-acid batteries, Control Hub, Servo Hub, power panel (outreach only, H2D-size bed)" }
 export const swervoMaurice = defineFeature(function(context is Context, id is Id, params is map)
     precondition
     {
@@ -1835,6 +1836,8 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
         annotation { "Name" : "Two lead-acid batteries (unticked: one)", "Default" : true }
         params.twoBatteries is boolean;
+        annotation { "Name" : "Include COTS parts (screws, the face's hardware)", "Default" : true }
+        params.includeCots is boolean;
         annotation { "Name" : "Shrink compensation (%; scales the whole part)" }
         isReal(params.shrinkPercent, MAURICE_SHRINK_BOUNDS);
         annotation { "Name" : "Rim band only (the top 15 mm: a quick print to check the slots line up)", "Default" : false }
@@ -1851,20 +1854,25 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         const top = g.top;
         const bottom = FRAME.basketBottom;
         const floorTop = bottom + M.floor;
-        const E = M.size / 2;                                              // arms' reach from the middle
+        const E = M.size / 2;                                              // side arms' reach from the middle
+        const Eb = M.backReach;                                            // the back arm's
         const a = g.xB - g.xMid;                                           // arms' half-width (between the modules' blocks)
         const cHalf = FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - HOUSING_FIXED.innerEdge - M.cornerGap;   // middle square
-        const front = FRAME.robotSize / 2 - FRAME.basketWidth - 1 * mm;    // just short of the face basket's inner wall
-        if (E < FRAME.robotSize / 2 - FRAME.basketWidth + 20 * mm || E > FRAME.robotSize / 2 - FRAME.basketWidth + 70 * mm)
-            throw regenError("The Maurice's size must put its arms past the inner dovetails and inside the robot.", []);
+        const front = FRAME.robotSize / 2 - FRAME.basketWidth + 1.5 * mm;  // into the face basket's inner wall, so they join
+        const innerTail = FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - (2 * (-HOUSING_FIXED.outerEdge + FRAME.basketWidth / 2) - FRAME.outerTailU);
+        for (var reach in [E, Eb])
+        {
+            if (reach < innerTail + FRAME.tailFlare / 2 + 2.5 * mm + M.wall + 1 * mm || reach > FRAME.robotSize / 2 - 5 * mm)
+                throw regenError("The Maurice's arms must reach past the inner dovetails and stay inside the robot.", []);
+        }
         const plus = function(d)
         {
-            return [vector(-a + d, -E + d), vector(a - d, -E + d), vector(a - d, -cHalf + d), vector(cHalf - d, -cHalf + d),
+            return [vector(-a + d, -Eb + d), vector(a - d, -Eb + d), vector(a - d, -cHalf + d), vector(cHalf - d, -cHalf + d),
                     vector(cHalf - d, -a + d), vector(E - d, -a + d), vector(E - d, a - d), vector(cHalf - d, a - d),
                     vector(cHalf - d, cHalf - d), vector(a - d, cHalf - d), vector(a - d, front - d), vector(-a + d, front - d),
                     vector(-a + d, cHalf - d), vector(-cHalf + d, cHalf - d), vector(-cHalf + d, a - d), vector(-E + d, a - d),
                     vector(-E + d, -a + d), vector(-cHalf + d, -a + d), vector(-cHalf + d, -cHalf + d), vector(-a + d, -cHalf + d),
-                    vector(-a + d, -E + d)];
+                    vector(-a + d, -Eb + d)];
         };
         var adds = [prismXY(context, id + "body", bottom, top, plus(0 * mm))];
         var cuts = [prismXY(context, id + "cavity", floorTop, top + 1 * mm, plus(W))];
@@ -1905,7 +1913,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         const nb = params.twoBatteries ? 2 : 1;
         const bl = B.length / 2 + B.clearance;
         const bd = B.width + 2 * B.clearance;
-        const yb0 = -E + W;
+        const yb0 = -Eb + W;
         const yb1 = yb0 + nb * bd;
         if (yb1 + W > front - W - 25 * mm)
             throw regenError("The batteries leave no room in front for the face's patch cable.", []);
@@ -2025,15 +2033,35 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         const maurice = qUnion(adds);
         opBoolean(context, id + "cut", { "tools" : qUnion(concatenateArrays([cuts, slotTools])), "targets" : maurice,
                 "operationType" : BooleanOperationType.SUBTRACTION });
+        // ---- The front: the face basket, as ever, joined on ----
+        const faceMates = basketBody(context, id + "face", params, true);
+        const frontT = basketPlacement(BasketPosition.FRONT);
+        opTransform(context, id + "faceMove", { "bodies" : qCreatedBy(id + "face", EntityType.BODY), "transform" : frontT });
+        const faceSolids = qBodyType(qCreatedBy(id + "face", EntityType.BODY), BodyType.SOLID);
+        const faceBasket = qContainsPoint(faceSolids, vector(0 * mm, (front + FRAME.robotSize / 2) / 2, bottom + 1.5 * mm));
+        if (size(evaluateQuery(context, faceBasket)) != 1)
+            throw regenError("Couldn't find the face basket to join to the Maurice.", []);
+        opBoolean(context, id + "joinFace", { "tools" : qUnion([maurice, faceBasket]), "operationType" : BooleanOperationType.UNION });
+        // (from here on, find the joined part by a point in its back wall, whichever piece's identity it kept)
+        const wallPt = vector(0 * mm, -Eb + W / 2, (bottom + top) / 2);
+        const whole = qContainsPoint(qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), wallPt);
+        if (params.rimBandOnly)
+            opDeleteBodies(context, id + "dropFaceParts", { "entities" : qSubtraction(qBodyType(qCreatedBy(id + "face", EntityType.BODY), BodyType.SOLID), whole) });
+        else
+            keyMates(context, id, faceMates, [frontT]);
         if (params.rimBandOnly)
         {
-            fCuboid(context, id + "band", { "corner1" : vector(-E - 10 * mm, -E - 10 * mm, bottom - 10 * mm), "corner2" : vector(E + 10 * mm, E + 10 * mm, top - 15 * mm) });
-            opBoolean(context, id + "bandCut", { "tools" : qCreatedBy(id + "band", EntityType.BODY), "targets" : maurice,
+            fCuboid(context, id + "band", { "corner1" : vector(-E - 10 * mm, -E - 10 * mm, bottom - 10 * mm), "corner2" : vector(E + 10 * mm, FRAME.robotSize / 2 + 10 * mm, top - 15 * mm) });
+            opBoolean(context, id + "bandCut", { "tools" : qCreatedBy(id + "band", EntityType.BODY), "targets" : whole,
                     "operationType" : BooleanOperationType.SUBTRACTION });
         }
         if (params.shrinkPercent != 0)
-            opTransform(context, id + "shrink", { "bodies" : maurice, "transform" : scaleUniformly(1 + params.shrinkPercent / 100, vector(0 * mm, 0 * mm, bottom)) });
-        setProperty(context, { "entities" : maurice, "propertyType" : PropertyType.NAME,
+            opTransform(context, id + "shrink", { "bodies" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), "transform" : scaleUniformly(1 + params.shrinkPercent / 100, vector(0 * mm, 0 * mm, bottom)) });
+        const f = 1 + params.shrinkPercent / 100;
+        const wallPtNow = params.rimBandOnly ? vector(0 * mm, (-Eb + W / 2) * f, bottom + (top - 2 * mm - bottom) * f) :
+                vector(0 * mm, wallPt[1] * f, bottom + (wallPt[2] - bottom) * f);
+        setProperty(context, { "entities" : qContainsPoint(qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), wallPtNow),
+                "propertyType" : PropertyType.NAME,
                 "value" : params.rimBandOnly ? "Maurice rim band (slot test)" : "Maurice (" ~ toString(nb) ~ " x 12 V 12 Ah lead-acid; outreach only)" });
 
         if (params.showContents)
