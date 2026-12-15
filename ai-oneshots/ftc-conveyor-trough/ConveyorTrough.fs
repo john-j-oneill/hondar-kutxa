@@ -4,10 +4,13 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 // =============================================================================
 //  FTC Ball Conveyor Trough
 //
-//  Builds one solid body: a semicircular trough that guides balls along a
-//  GT2 3mm-pitch belt. The belt runs in a slot in the trough floor and sits a
-//  little above it, so the ball rides on the belt. Two equal pulleys (one per
-//  end) sit between two side skirts. The belt returns underneath.
+//  Builds one solid body: a semicircular trough that guides pickleballs along
+//  a REV GT2 3mm-pitch belt. The belt runs in a slot in the trough floor and
+//  sits a little above it, so the ball rides on the belt. Two equal pulleys
+//  (one per end) sit between two side skirts; the belt returns underneath.
+//
+//  The dialog only offers what a team would actually change: belt, pulleys,
+//  motor, and where the motor goes. Everything else is a constant below.
 //
 //  Coordinates before placement:
 //    X = direction of travel (pulley shafts at X = +/- centerDistance / 2)
@@ -16,15 +19,65 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //
 //  Center distance for two equal pulleys is exact:
 //      C = pitch * (beltTeeth - pulleyTeeth) / 2
-//
-//  Core Hex face (from REV drawing): 6x M3 tapped holes on a 16 mm bolt
-//  circle, 60 deg apart, 5 mm hex output, ~12 mm output hub. The motor body
-//  is 95.72 x 36.47 x 34.50 mm with the output 16.48 mm from one long edge.
-//
-//  Other defaults marked VERIFY are best guesses. Check them against REV's CAD
-//  (or a physical part) before you print.
 // =============================================================================
 
+// ---------------- Fixed design constants ----------------
+const GT2_PITCH = 3 * millimeter;
+const BELT_BACK_OFFSET = 0.9 * millimeter;   // pitch line to back of GT2 3mm belt
+
+const BALL_DIAMETER = 74 * millimeter;       // pickleball, with a little margin
+const BALL_CLEARANCE = 3 * millimeter;       // per side, ball to trough wall
+const WALL = 4 * millimeter;                 // wall / skirt thickness
+const BELT_PROTRUSION = 3 * millimeter;      // belt back above trough floor
+
+const BELT_WIDTH = 9 * millimeter;           // VERIFY against REV belt
+const BELT_SLOT_CLEARANCE = 1 * millimeter;  // per side
+const PULLEY_WIDTH = 14 * millimeter;        // VERIFY: pulley incl. flanges
+const PULLEY_FLANGE_EXTRA = 6 * millimeter;  // VERIFY: flange dia minus pitch dia
+const PULLEY_CLEARANCE = 1.5 * millimeter;
+
+const BEARING_DIAMETER = 14 * millimeter;    // VERIFY: 5mm hex bearing OD
+
+const MOUNT_HOLE_DIAMETER = 3.2 * millimeter; // M3 clearance
+const MOUNT_HOLES_PER_END = 2;
+const MOUNT_HOLE_SPACING = 16 * millimeter;
+const MOUNT_HOLE_INSET = 20 * millimeter;     // first hole, from shaft toward middle
+const MOUNT_HOLE_HEIGHT = 6 * millimeter;     // above skirt bottom
+
+// ---------------- Motors ----------------
+export enum MotorType
+{
+    annotation { "Name" : "Core Hex" }
+    CORE_HEX,
+    annotation { "Name" : "HD Hex (holes unverified)" }
+    HD_HEX,
+    annotation { "Name" : "Servo (holes unverified)" }
+    SERVO,
+    annotation { "Name" : "None (bearings both ends)" }
+    NONE
+}
+
+// Face-mounted motors: screws on a bolt circle around the output.
+//   Core Hex: from REV drawing. 6x M3 tapped on 16 mm circle, 60 deg apart,
+//             5 mm hex bore, ~12 mm output hub. Body 95.72 x 36.47 x 34.50.
+//   HD Hex:   PLACEHOLDER, not checked against a REV drawing.
+const FACE_MOTORS = {
+        MotorType.CORE_HEX : { "hubDia" : 13 * millimeter, "boltCircle" : 16 * millimeter,
+                               "holeCount" : 6, "holeAngle" : 0 * degree },
+        MotorType.HD_HEX : { "hubDia" : 16 * millimeter, "boltCircle" : 32 * millimeter,
+                             "holeCount" : 4, "holeAngle" : 45 * degree }
+    };
+
+// Servo: body drops through a rectangular cutout, tabs screw to the skirt.
+// PLACEHOLDER standard-size servo numbers, not checked against a REV drawing.
+const SERVO_BODY_LENGTH = 41 * millimeter;    // cutout, along travel
+const SERVO_BODY_WIDTH = 21 * millimeter;     // cutout, vertical
+const SERVO_SPLINE_OFFSET = 10 * millimeter;  // spline from body center
+const SERVO_TAB_HOLE_SPACING_L = 49 * millimeter;
+const SERVO_TAB_HOLE_SPACING_W = 10 * millimeter;
+const SERVO_TAB_HOLE_DIAMETER = 3.2 * millimeter;
+
+// ---------------- Belts & pulleys ----------------
 export enum BeltSize
 {
     annotation { "Name" : "55 tooth (165 mm)" }
@@ -69,111 +122,29 @@ const PULLEY_TEETH = {
         PulleySize.P36 : 36, PulleySize.P48 : 48, PulleySize.P60 : 60
     };
 
-const GT2_PITCH = 3 * millimeter;
-// Distance from the belt pitch line to the back (smooth side) of a GT2 3mm belt.
-const BELT_BACK_OFFSET = 0.9 * millimeter;
-
 annotation { "Feature Type Name" : "FTC Ball Conveyor Trough",
-             "Feature Type Description" : "Semicircular ball trough for a REV GT2 3mm belt and Core Hex motor" }
+             "Feature Type Description" : "Semicircular pickleball trough for a REV GT2 3mm belt" }
 export const ftcConveyorTrough = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
-        // ---------------- Belt & pulleys ----------------
         annotation { "Name" : "Belt", "Default" : BeltSize.T210 }
         definition.belt is BeltSize;
 
         annotation { "Name" : "Pulleys (both ends)", "Default" : PulleySize.P36 }
         definition.pulley is PulleySize;
 
-        annotation { "Name" : "Center distance adjustment (+ = tighter)" }
-        isLength(definition.centerAdjust, { (millimeter) : [-5, 0, 5] } as LengthBoundSpec);
+        annotation { "Name" : "Motor", "Default" : MotorType.CORE_HEX }
+        definition.motor is MotorType;
 
-        annotation { "Name" : "Belt width (VERIFY)" }
-        isLength(definition.beltWidth, { (millimeter) : [3, 9, 30] } as LengthBoundSpec);
-
-        annotation { "Name" : "Belt slot clearance (per side)" }
-        isLength(definition.beltSlotClearance, { (millimeter) : [0, 1, 5] } as LengthBoundSpec);
-
-        annotation { "Name" : "Belt height above trough floor" }
-        isLength(definition.beltProtrusion, { (millimeter) : [0, 3, 15] } as LengthBoundSpec);
-
-        annotation { "Name" : "Pulley width incl. flanges (VERIFY)" }
-        isLength(definition.pulleyWidth, { (millimeter) : [5, 14, 40] } as LengthBoundSpec);
-
-        annotation { "Name" : "Pulley flange dia. over pitch dia. (VERIFY)" }
-        isLength(definition.flangeExtra, { (millimeter) : [0, 6, 20] } as LengthBoundSpec);
-
-        annotation { "Name" : "Pulley pocket clearance" }
-        isLength(definition.pulleyClearance, { (millimeter) : [0, 1.5, 10] } as LengthBoundSpec);
-
-        // ---------------- Trough ----------------
-        annotation { "Name" : "Ball diameter" }
-        isLength(definition.ballDiameter, { (millimeter) : [20, 74, 250] } as LengthBoundSpec);
-
-        annotation { "Name" : "Ball clearance (per side)" }
-        isLength(definition.ballClearance, { (millimeter) : [0, 3, 30] } as LengthBoundSpec);
-
-        annotation { "Name" : "Wall thickness" }
-        isLength(definition.wall, { (millimeter) : [1.5, 4, 20] } as LengthBoundSpec);
-
-        annotation { "Name" : "Extra side wall height above ball center" }
-        isLength(definition.extraWallHeight, { (millimeter) : [0, 0, 150] } as LengthBoundSpec);
-
-        // ---------------- Shafts ----------------
-        annotation { "Name" : "Bearing hole diameter (VERIFY)" }
-        isLength(definition.bearingDiameter, { (millimeter) : [3, 14, 40] } as LengthBoundSpec);
-
-        // ---------------- Core Hex motor ----------------
-        annotation { "Name" : "Core Hex motor mount", "Default" : true }
-        definition.motorMount is boolean;
-
-        if (definition.motorMount)
+        if (definition.motor != MotorType.NONE)
         {
             annotation { "Name" : "Motor on other end" }
             definition.motorOtherEnd is boolean;
 
             annotation { "Name" : "Motor on other side" }
             definition.motorOtherSide is boolean;
-
-            annotation { "Name" : "Motor output hub clearance dia." }
-            isLength(definition.motorBossDiameter, { (millimeter) : [3, 13, 40] } as LengthBoundSpec);
-
-            annotation { "Name" : "Motor screw hole diameter" }
-            isLength(definition.motorHoleDiameter, { (millimeter) : [1, 3.2, 10] } as LengthBoundSpec);
-
-            annotation { "Name" : "Motor screw bolt circle dia." }
-            isLength(definition.motorBoltCircle, { (millimeter) : [5, 16, 80] } as LengthBoundSpec);
-
-            annotation { "Name" : "Motor screw count" }
-            isInteger(definition.motorHoleCount, { (unitless) : [0, 6, 12] } as IntegerBoundSpec);
-
-            annotation { "Name" : "Motor screw pattern rotation" }
-            isAngle(definition.motorHoleAngle, { (degree) : [-360, 0, 360] } as AngleBoundSpec);
         }
 
-        // ---------------- End mounting holes ----------------
-        annotation { "Name" : "End mounting holes (through both skirts)", "Default" : true }
-        definition.mountHoles is boolean;
-
-        if (definition.mountHoles)
-        {
-            annotation { "Name" : "Mounting hole diameter (M3 clearance)" }
-            isLength(definition.mountHoleDiameter, { (millimeter) : [1, 3.2, 10] } as LengthBoundSpec);
-
-            annotation { "Name" : "Holes per end" }
-            isInteger(definition.mountHoleCount, { (unitless) : [1, 2, 8] } as IntegerBoundSpec);
-
-            annotation { "Name" : "Hole spacing" }
-            isLength(definition.mountHoleSpacing, { (millimeter) : [3, 16, 100] } as LengthBoundSpec);
-
-            annotation { "Name" : "First hole distance from shaft" }
-            isLength(definition.mountHoleInset, { (millimeter) : [5, 20, 200] } as LengthBoundSpec);
-
-            annotation { "Name" : "Hole height above skirt bottom" }
-            isLength(definition.mountHoleHeight, { (millimeter) : [2, 6, 100] } as LengthBoundSpec);
-        }
-
-        // ---------------- Placement ----------------
         annotation { "Name" : "Placement mate connector (optional)",
                      "Filter" : BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
         definition.placement is Query;
@@ -186,8 +157,8 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         const pulleyTeeth = PULLEY_TEETH[definition.pulley];
 
         const pitchDia = pulleyTeeth * GT2_PITCH / PI;
-        const flangeR = (pitchDia + definition.flangeExtra) / 2;
-        const centerDist = GT2_PITCH * (beltTeeth - pulleyTeeth) / 2 - definition.centerAdjust;
+        const flangeR = (pitchDia + PULLEY_FLANGE_EXTRA) / 2;
+        const centerDist = GT2_PITCH * (beltTeeth - pulleyTeeth) / 2;
 
         if (centerDist < 2 * flangeR + 10 * millimeter)
         {
@@ -196,29 +167,23 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         }
 
         const halfC = centerDist / 2;
-        const R = definition.ballDiameter / 2 + definition.ballClearance;   // trough inner radius
-        const t = definition.wall;
-        const halfW = R + t;                                                  // half outer width
-        const zTop = R + definition.extraWallHeight;
-        const bearingR = definition.bearingDiameter / 2;
+        const R = BALL_DIAMETER / 2 + BALL_CLEARANCE;   // trough inner radius
+        const t = WALL;
+        const halfW = R + t;
+        const zTop = R;
+        const bearingR = BEARING_DIAMETER / 2;
 
-        // Pulley axis height: belt back sits beltProtrusion above the floor.
-        const zAxis = definition.beltProtrusion - (pitchDia / 2 + BELT_BACK_OFFSET);
-        const pulleyRoom = flangeR + definition.pulleyClearance;
-        const belowAxis = max(pulleyRoom, bearingR + t);
-        const zBot = min(zAxis - belowAxis, -t - 5 * millimeter);
+        // Pulley axis height: belt back sits BELT_PROTRUSION above the floor.
+        const zAxis = BELT_PROTRUSION - (pitchDia / 2 + BELT_BACK_OFFSET);
+        const pulleyRoom = flangeR + PULLEY_CLEARANCE;
+        const zBot = min(zAxis - max(pulleyRoom, bearingR + t), -t - 5 * millimeter);
         const endExt = max(pulleyRoom, bearingR + t);
         const xMin = -halfC - endExt;
         const xMax = halfC + endExt;
         const e = 1 * millimeter; // overshoot for clean cuts
 
-        if (definition.pulleyWidth + 2 * definition.pulleyClearance >= 2 * R)
-        {
-            throw regenError("Pulley is wider than the trough.", ["pulleyWidth"]);
-        }
-
         // ------------------------------------------------------------------
-        // Main block
+        // Main block and trough
         // ------------------------------------------------------------------
         fCuboid(context, id + "body", {
                     "corner1" : vector(xMin, -halfW, zBot),
@@ -227,17 +192,10 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
 
         const tools = id + "tools";
 
-        // Semicircular trough bore (axis along X at height R)
         fCylinder(context, tools + "bore", {
                     "bottomCenter" : vector(xMin - e, 0 * meter, R),
                     "topCenter" : vector(xMax + e, 0 * meter, R),
                     "radius" : R
-                });
-
-        // Open top above the ball center
-        fCuboid(context, tools + "top", {
-                    "corner1" : vector(xMin - e, -R, R),
-                    "corner2" : vector(xMax + e, R, zTop + e)
                 });
 
         // Cavity under the floor for pulleys and the belt return
@@ -247,14 +205,14 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 });
 
         // Belt slot through the floor
-        const slotHalf = definition.beltWidth / 2 + definition.beltSlotClearance;
+        const slotHalf = BELT_WIDTH / 2 + BELT_SLOT_CLEARANCE;
         fCuboid(context, tools + "slot", {
                     "corner1" : vector(-halfC, -slotHalf, zBot - e),
                     "corner2" : vector(halfC, slotHalf, R)
                 });
 
         // Pulley pockets, open out the ends so balls leave over the pulley
-        const pocketHalf = definition.pulleyWidth / 2 + definition.pulleyClearance;
+        const pocketHalf = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE;
         fCuboid(context, tools + "pocketPos", {
                     "corner1" : vector(halfC - pulleyRoom, -pocketHalf, zBot - e),
                     "corner2" : vector(xMax + e, pocketHalf, R)
@@ -267,46 +225,77 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         // ------------------------------------------------------------------
         // Shaft holes
         // ------------------------------------------------------------------
-        const driveSign = (definition.motorMount && definition.motorOtherEnd) ? -1 : 1;
-        const motorSide = (definition.motorMount && definition.motorOtherSide) ? -1 : 1;
+        const hasMotor = definition.motor != MotorType.NONE;
+        const driveSign = (hasMotor && definition.motorOtherEnd) ? -1 : 1;
+        const motorSide = (hasMotor && definition.motorOtherSide) ? -1 : 1;
         const xDrive = driveSign * halfC;
         const xIdler = -driveSign * halfC;
 
-        // Idler: bearing hole through both skirts
+        // Idler: bearing through both skirts
         fCylinder(context, tools + "idlerShaft", {
                     "bottomCenter" : vector(xIdler, -halfW - e, zAxis),
                     "topCenter" : vector(xIdler, halfW + e, zAxis),
                     "radius" : bearingR
                 });
 
-        // Drive: bearing on the far side, motor boss clearance on the motor side
+        // Drive: bearing on the far side
         fCylinder(context, tools + "driveFar", {
                     "bottomCenter" : vector(xDrive, 0 * meter, zAxis),
                     "topCenter" : vector(xDrive, -motorSide * (halfW + e), zAxis),
                     "radius" : bearingR
                 });
-        const nearR = definition.motorMount ? definition.motorBossDiameter / 2 : bearingR;
-        fCylinder(context, tools + "driveNear", {
-                    "bottomCenter" : vector(xDrive, 0 * meter, zAxis),
-                    "topCenter" : vector(xDrive, motorSide * (halfW + e), zAxis),
-                    "radius" : nearR
-                });
 
-        // ------------------------------------------------------------------
-        // Core Hex motor screw holes (through the motor-side skirt only)
-        // ------------------------------------------------------------------
-        if (definition.motorMount && definition.motorHoleCount > 0)
+        // Drive: motor side
+        const yIn = motorSide * (R - e);
+        const yOut = motorSide * (halfW + e);
+        if (definition.motor == MotorType.NONE)
         {
-            const rbc = definition.motorBoltCircle / 2;
-            for (var i = 0; i < definition.motorHoleCount; i += 1)
+            fCylinder(context, tools + "driveNear", {
+                        "bottomCenter" : vector(xDrive, 0 * meter, zAxis),
+                        "topCenter" : vector(xDrive, yOut, zAxis),
+                        "radius" : bearingR
+                    });
+        }
+        else if (definition.motor == MotorType.SERVO)
+        {
+            // Servo body sits toward the middle of the trough
+            const xc = xDrive - driveSign * SERVO_SPLINE_OFFSET;
+            fCuboid(context, tools + "servoCutout", {
+                        "corner1" : vector(xc - SERVO_BODY_LENGTH / 2, yIn, zAxis - SERVO_BODY_WIDTH / 2),
+                        "corner2" : vector(xc + SERVO_BODY_LENGTH / 2, yOut, zAxis + SERVO_BODY_WIDTH / 2)
+                    });
+            for (var sx in [-1, 1])
             {
-                const a = definition.motorHoleAngle + i * (360 * degree) / definition.motorHoleCount;
+                for (var sz in [-1, 1])
+                {
+                    const hx = xc + sx * SERVO_TAB_HOLE_SPACING_L / 2;
+                    const hz = zAxis + sz * SERVO_TAB_HOLE_SPACING_W / 2;
+                    fCylinder(context, tools + ("servoHole" ~ (sx > 0 ? "P" : "N") ~ (sz > 0 ? "P" : "N")), {
+                                "bottomCenter" : vector(hx, yIn, hz),
+                                "topCenter" : vector(hx, yOut, hz),
+                                "radius" : SERVO_TAB_HOLE_DIAMETER / 2
+                            });
+                }
+            }
+        }
+        else
+        {
+            const m = FACE_MOTORS[definition.motor];
+            fCylinder(context, tools + "driveNear", {
+                        "bottomCenter" : vector(xDrive, 0 * meter, zAxis),
+                        "topCenter" : vector(xDrive, yOut, zAxis),
+                        "radius" : m.hubDia / 2
+                    });
+            const rbc = m.boltCircle / 2;
+            for (var i = 0; i < m.holeCount; i += 1)
+            {
+                const a = m.holeAngle + i * (360 * degree) / m.holeCount;
                 const hx = xDrive + rbc * cos(a);
                 const hz = zAxis + rbc * sin(a);
                 fCylinder(context, tools + ("motorHole" ~ i), {
-                            "bottomCenter" : vector(hx, motorSide * (R - e), hz),
-                            "topCenter" : vector(hx, motorSide * (halfW + e), hz),
-                            "radius" : definition.motorHoleDiameter / 2
+                            "bottomCenter" : vector(hx, yIn, hz),
+                            "topCenter" : vector(hx, yOut, hz),
+                            "radius" : MOUNT_HOLE_DIAMETER / 2
                         });
             }
         }
@@ -314,26 +303,17 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         // ------------------------------------------------------------------
         // End mounting holes (through both skirts, near each end)
         // ------------------------------------------------------------------
-        if (definition.mountHoles)
+        const mountZ = zBot + MOUNT_HOLE_HEIGHT;
+        for (var s in [-1, 1])
         {
-            const hz = zBot + definition.mountHoleHeight;
-            if (hz + definition.mountHoleDiameter / 2 > -t)
+            for (var k = 0; k < MOUNT_HOLES_PER_END; k += 1)
             {
-                throw regenError("Mounting holes are too high: they would cut into the trough floor.",
-                    ["mountHoleHeight"]);
-            }
-            for (var s in [-1, 1])
-            {
-                for (var k = 0; k < definition.mountHoleCount; k += 1)
-                {
-                    // step inward from each shaft toward the middle
-                    const hx = s * (halfC - definition.mountHoleInset - k * definition.mountHoleSpacing);
-                    fCylinder(context, tools + ("mount" ~ (s > 0 ? "P" : "N") ~ k), {
-                                "bottomCenter" : vector(hx, -halfW - e, hz),
-                                "topCenter" : vector(hx, halfW + e, hz),
-                                "radius" : definition.mountHoleDiameter / 2
-                            });
-                }
+                const hx = s * (halfC - MOUNT_HOLE_INSET - k * MOUNT_HOLE_SPACING);
+                fCylinder(context, tools + ("mount" ~ (s > 0 ? "P" : "N") ~ k), {
+                            "bottomCenter" : vector(hx, -halfW - e, mountZ),
+                            "topCenter" : vector(hx, halfW + e, mountZ),
+                            "radius" : MOUNT_HOLE_DIAMETER / 2
+                        });
             }
         }
 
@@ -358,7 +338,6 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                     });
         }
 
-        // Expose key numbers as variables (#conveyorCenterDistance, etc.)
         setVariable(context, "conveyorCenterDistance", centerDist);
         setVariable(context, "conveyorPulleyPitchDiameter", pitchDia);
         setVariable(context, "conveyorShaftHeight", zAxis);
