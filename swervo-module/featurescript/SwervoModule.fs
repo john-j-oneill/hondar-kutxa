@@ -1814,20 +1814,20 @@ export const swervoMiddleTub = defineFeature(function(context is Context, id is 
         const plateTop = FRAME.innerHoleZs[size(FRAME.innerHoleZs) - 1] + 7 * mm;
         if (plateTop > g.top - FRAME.tieSlotZs[size(FRAME.tieSlotZs) - 1] - FRAME.tieSlotHeight / 2 - 2 * mm)
             throw regenError("The end plates would reach up into the cable ring along the baskets' inner walls.", []);
-        var bodies = [];
+        // (a function can't add to an outer var, so it returns its body and the calls collect them)
         const tubBox = function(name, c1, c2)
         {
             fCuboid(context, id + name, { "corner1" : c1, "corner2" : c2 });
-            bodies = append(bodies, qCreatedBy(id + name, EntityType.BODY));
+            return qCreatedBy(id + name, EntityType.BODY);
         };
-        tubBox("floor", vector(-plateOut, -beamY, z0), vector(plateOut, beamY, floorTop));
+        var bodies = [tubBox("floor", vector(-plateOut, -beamY, z0), vector(plateOut, beamY, floorTop))];
         for (var sy in [-1, 1])
-            tubBox("beam" ~ (sy > 0 ? "P" : "N"), vector(-plateOut, sy * halfY, z0), vector(plateOut, sy * beamY, z0 + T.beamHeight));
+            bodies = append(bodies, tubBox("beam" ~ (sy > 0 ? "P" : "N"), vector(-plateOut, sy * halfY, z0), vector(plateOut, sy * beamY, z0 + T.beamHeight)));
         for (var sx in [-1, 1])
         {
             const tag = sx > 0 ? "P" : "N";
-            tubBox("plate" ~ tag, vector(sx * plateIn, -beamY, z0), vector(sx * plateOut, beamY, plateTop));
-            tubBox("stop" ~ tag, vector(sx * halfX, -halfY, z0), vector(sx * (halfX + T.wall), halfY, floorTop + T.stopHeight));
+            bodies = append(bodies, tubBox("plate" ~ tag, vector(sx * plateIn, -beamY, z0), vector(sx * plateOut, beamY, plateTop)));
+            bodies = append(bodies, tubBox("stop" ~ tag, vector(sx * halfX, -halfY, z0), vector(sx * (halfX + T.wall), halfY, floorTop + T.stopHeight)));
         }
         opBoolean(context, id + "join", { "tools" : qUnion(bodies), "operationType" : BooleanOperationType.UNION });
         const tub = qUnion(bodies);

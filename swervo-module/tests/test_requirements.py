@@ -332,3 +332,16 @@ def test_C1_no_featurescript_reserved_words_as_names():
                 "operator", "export", "import", "typecheck", "predicate", "precondition"]
     bad = sorted({m.group(1) for m in re.finditer(r"\b(?:const|var)\s+(\w+)\s*=", code) if m.group(1) in reserved})
     assert not bad, "reserved words used as names: " + ", ".join(bad)
+
+
+def test_C1_lambdas_dont_assign_outer_variables():
+    """In FeatureScript a function literal sees outer variables as constants (the middle tub's box helper tripped on it)."""
+    code = fsconsts._strip_comments(SRC)
+    bad = []
+    for m in re.finditer(r"=\s*function\s*\([^)]*\)\s*(?=\{)", code):
+        body = fsconsts._balanced(code, m.end())
+        declared = set(re.findall(r"\b(?:var|const)\s+(\w+)", body)) | set(re.findall(r"\bfor\s*\(\s*var\s+(\w+)", body))
+        for name in re.findall(r"(?<![\w.\]\"])(\w+)\s*(?:[+\-*/]?=)(?!=)", body):
+            if name not in declared and name not in ("var", "const"):
+                bad.append(f"{name} (line {code.count(chr(10), 0, m.start()) + 1})")
+    assert not bad, "function literals assigning outer variables: " + ", ".join(bad)
