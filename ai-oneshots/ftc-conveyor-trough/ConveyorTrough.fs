@@ -38,7 +38,10 @@ const BELT_BACK_OFFSET = 0.9 * millimeter;    // pitch line to back of belt
 const BALL_DIAMETER = 74 * millimeter;        // pickleball, with a little margin
 const BALL_CLEARANCE = 3 * millimeter;        // per side, ball to trough wall
 const WALL = 4 * millimeter;                  // wall, skirt and floor thickness
-const GROOVE_DEPTH = 1.5 * millimeter;        // belt groove below the trough's lowest point
+// Belt height: 3/4 of the belt's thickness stands above the trough's lowest
+// point, so the ball sits on the belt (and anything stuck to it) rather than
+// the floor. The rest sits in a shallow groove that keeps the belt tracking.
+const BELT_ABOVE_FRACTION = 0.75;
 
 const BELT_WIDTH = 9 * millimeter;            // REV pulleys have 10.1 mm of teeth
 const GROOVE_CLEARANCE = 1 * millimeter;      // per side
@@ -346,7 +349,7 @@ function computeGeometry(definition is map) returns map
     const bearingR = BEARING_DIAMETER / 2;
 
     // Belt rides in a groove on the floor; floor is WALL thick under the curve's low point.
-    const grooveZ = -GROOVE_DEPTH;
+    const grooveZ = -(1 - BELT_ABOVE_FRACTION) * BELT_THICKNESS;
     const floorBot = -t;
     const beltBackZ = grooveZ + BELT_THICKNESS;
     const zAxis = beltBackZ - (pitchDia / 2 + BELT_BACK_OFFSET);
