@@ -1,0 +1,2244 @@
+{
+  "schema": "miniskylines.workspace.v3",
+  "workspaceFormatVersion": 3,
+  "minimumReaderWorkspaceFormatVersion": 1,
+  "appVersion": "1.930",
+  "createdAt": "2026-12-15T21:40:49.000Z",
+  "workspace": {
+    "planet": "earth",
+    "projection": "eq",
+    "bounds": {
+      "south": 44.97706855071673,
+      "west": -93.26704535830814,
+      "north": 44.98484818928328,
+      "east": -93.25434548169187
+    },
+    "selectionShape": {
+      "type": "rectangle"
+    },
+    "projectedBoundsMeters": null,
+    "mapView": {
+      "center": {
+        "lat": 44.98095837,
+        "lng": -93.26069542
+      },
+      "zoom": 15.136674025581112
+    },
+    "settings": {
+      "quality": "high",
+      "color": true,
+      "format": "3mf",
+      "terrainMode": "relief",
+      "elevationSource": "usgs3dep",
+      "planetSurfaceColor": [
+        174,
+        172,
+        164
+      ],
+      "planetMarkersEnabled": true,
+      "elevationScale": 1,
+      "terrainSmoothing": "off",
+      "modelSizingMode": "size",
+      "modelSizeMm": 160,
+      "mapScaleDenominator": 5000,
+      "baseThicknessMm": 1,
+      "minTerrainThicknessMm": 0,
+      "framePlateMode": false,
+      "roadsOnly": false,
+      "framePlateBuildingChannels": false,
+      "framePlateRoadHeightMm": 0,
+      "minimumFeatureSizeMm": 0,
+      "scaleMode": "true",
+      "featureScaling": {
+        "roads": true,
+        "waterways": true,
+        "smallBuildings": true,
+        "facades": true,
+        "pathDashes": true,
+        "bridgeStructures": true,
+        "structureLines": true
+      },
+      "surfacePrintSettings": {
+        "wallCount": 2,
+        "lineWidthMm": 0.45,
+        "minEmbedDepthMm": 0.6,
+        "maxEmbedDepthMm": 0.6
+      },
+      "surfaceRelief": {
+        "schemaVersion": 2,
+        "samplerVersion": 1,
+        "canonicalizationVersion": 1,
+        "enabled": false,
+        "defaultAssignment": null,
+        "classAssignments": {
+          "water": {
+            "mode": "off"
+          }
+        }
+      },
+      "contourSettings": {
+        "version": 1,
+        "enabled": false,
+        "intervalMode": "auto",
+        "displayUnit": "m",
+        "intervalMeters": 20,
+        "indexEvery": 5,
+        "minor": {
+          "widthMm": 0.4,
+          "heightMm": 0.24,
+          "color": [
+            128,
+            128,
+            128
+          ],
+          "matchTerrain": false
+        },
+        "index": {
+          "widthMm": 0.4,
+          "heightMm": 0.36,
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "matchTerrain": false
+        },
+        "simplifyToleranceMm": 0.1,
+        "minComponentLengthMm": 2.4,
+        "cutThroughRoadsAndBuildings": false,
+        "labels": {
+          "requested": false,
+          "fontSizeMm": 3,
+          "gapPaddingMm": 0.4,
+          "spacingMm": 80,
+          "orientation": "uphill"
+        }
+      },
+      "waterTreatment": "on",
+      "waterElevationMode": "terrain",
+      "minWaterDepthMm": 0,
+      "waterInsertSettings": {
+        "mode": "fused",
+        "overWaterAssetMode": "inPlace",
+        "clearanceMm": 0.3,
+        "shorelineLipMm": 0,
+        "minInsertThicknessMm": 1.2,
+        "minFloorThicknessMm": 1.2,
+        "minInsertWidthMm": 2,
+        "minInsertAreaMm2": 25,
+        "flatnessToleranceMm": 0.2
+      },
+      "waterwayFins": {
+        "enabled": false,
+        "clearanceMm": 0.15,
+        "riseMm": 0.4,
+        "allWater": false
+      },
+      "roadFins": {
+        "enabled": false,
+        "clearanceMm": 0.15,
+        "riseMm": 0.6,
+        "includeDrawnLines": true
+      },
+      "pathFins": {
+        "enabled": false,
+        "clearanceMm": 0.15,
+        "riseMm": 0.6,
+        "includeDrawnLines": true
+      },
+      "looseBuildings": {
+        "enabled": false,
+        "clearanceMm": 0.2,
+        "pocketDepthMm": 1
+      },
+      "mapBook": {
+        "enabled": false,
+        "shape": "map",
+        "latch": "none",
+        "sleeves": "none",
+        "sleeveColor": "#2e3a5c",
+        "stand": false,
+        "edges": "none",
+        "spine": "hardback",
+        "clipIn": false,
+        "texts": [],
+        "art": [],
+        "cutDepthMm": 0.6,
+        "inlay": false,
+        "inlayColor": "#f2ead8"
+      },
+      "historicalMap": {
+        "enabled": false,
+        "year": 1854
+      },
+      "hollowBuildings": {
+        "enabled": false,
+        "wallMm": 1.2,
+        "variationMm": 0,
+        "wireChannels": true
+      },
+      "waterDepthSettings": {
+        "mode": "surface",
+        "depthScale": 1,
+        "shades": 4,
+        "estimateLakeBeds": true
+      },
+      "mountingSettings": {
+        "type": "none",
+        "topEdge": "north",
+        "mountOn": "frame",
+        "strips": {
+          "size": "medium",
+          "style": "guides",
+          "count": 2
+        },
+        "keyholes": {
+          "count": 2,
+          "headDiameterMm": 9,
+          "shankDiameterMm": 4.5
+        },
+        "magnets": {
+          "count": 4,
+          "diameterMm": 6,
+          "thicknessMm": 3
+        }
+      },
+      "keychainSettings": {
+        "enabled": false,
+        "style": "relief",
+        "thicknessMm": 5,
+        "flatBuildingHeightMm": 0.6,
+        "rim": {
+          "enabled": true,
+          "widthMm": 1.6
+        },
+        "cornerRadiusMm": 3,
+        "ring": {
+          "placement": "tab",
+          "position": "top",
+          "holeDiameterMm": 5,
+          "wallMm": 2.4
+        },
+        "label": {
+          "placement": "none",
+          "text": "",
+          "style": "raised",
+          "font": "condensed",
+          "capHeightMm": 5,
+          "color": [
+            17,
+            17,
+            17
+          ]
+        },
+        "restore": null
+      },
+      "waterwayWidthMultipliers": {
+        "river": 1,
+        "canal": 1,
+        "stream": 1,
+        "ditch": 1,
+        "drain": 1
+      },
+      "waterwayMinWidthsMm": {
+        "river": 0.4,
+        "canal": 0.4,
+        "stream": 0.4,
+        "ditch": 0.4,
+        "drain": 0.4
+      },
+      "waterwayDepthsMm": {
+        "river": 0,
+        "canal": 0,
+        "stream": 0,
+        "ditch": 0,
+        "drain": 0
+      },
+      "smallWaterRemoval": {
+        "enabled": false,
+        "minWidthMm": 0.4,
+        "minAreaMm2": 4
+      },
+      "greeneryGeometryMode": "flush",
+      "greeneryLayerSettings": {
+        "parks": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "forest": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "beaches": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "golfGreens": {
+          "mode": "flush",
+          "heightMm": 0.24
+        },
+        "golfFairways": {
+          "mode": "flush",
+          "heightMm": 0.22
+        },
+        "golfTees": {
+          "mode": "flush",
+          "heightMm": 0.24
+        }
+      },
+      "includeBuildings": true,
+      "regionalTerrain": false,
+      "buildingColorMode": "all",
+      "terrainTypeTreatments": {},
+      "satelliteGround": {
+        "enabled": false,
+        "source": "standard",
+        "style": "tinted",
+        "colorCountAuto": true,
+        "colorCount": 12,
+        "colors": []
+      },
+      "satellitePhotoPreview": false,
+      "dryWaterCheck": false,
+      "terrainSurfaceLayerSettings": {
+        "terrainForest": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainShrub": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainGrass": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainWetland": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainSand": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainManaged": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainTundra": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainDune": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainBarren": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainDesert": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainRock": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainScree": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainCliff": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainIce": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainReef": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainAgriculture": {
+          "mode": "flush",
+          "heightMm": 0.2
+        },
+        "terrainUrban": {
+          "mode": "flush",
+          "heightMm": 0.2
+        }
+      },
+      "buildingHeightScale": 2,
+      "buildingHeightBasis": "true-scale",
+      "defaultBuildingLevels": 2,
+      "buildingHeightMode": "fallback",
+      "clearBuildingsOnRoads": false,
+      "flushGroundOnLargeMaps": true,
+      "recentOsmBuildings": false,
+      "edgeBuildingTrimEnabled": false,
+      "edgeBuildingMinPercent": 15,
+      "buildingFoundationEnabled": false,
+      "buildingFoundationDistanceMm": 0.5,
+      "buildingFoundationShape": "footprint",
+      "stadiumGeometryEnabled": false,
+      "landmarkModelsEnabled": true,
+      "landmarkDetailMode": "full",
+      "landmarkHeightScaling": true,
+      "buildingFacadeDetailEnabled": true,
+      "buildingRoofDetailsEnabled": true,
+      "buildingHouseBaysEnabled": true,
+      "buildingDetailPrintFit": true,
+      "buildingTowerSetbacksEnabled": true,
+      "buildingChurchTowersEnabled": true,
+      "buildingWorshipDetailsEnabled": true,
+      "buildingFacadeSettings": {
+        "style": "auto",
+        "density": "fine",
+        "depth": "subtle",
+        "minFloors": 1,
+        "roofs": "flat",
+        "color": "walls",
+        "groundFloor": "auto",
+        "balconies": "auto",
+        "cornice": "auto",
+        "localStyle": "auto",
+        "garages": "auto"
+      },
+      "buildingColorBands": {
+        "style": "off",
+        "minHeightMeters": 80,
+        "sizePercent": 12,
+        "stripeEveryMeters": 40,
+        "gradientSteps": 3
+      },
+      "sceneryDetailSettings": {
+        "enabled": true,
+        "colorMode": "feature",
+        "keepSmallDetails": true,
+        "sportPitchLines": "on",
+        "sportPitchLineThickness": "normal",
+        "sportPitchFill": "auto",
+        "sportPitchMarkings": "full",
+        "rooftopMechanical": false,
+        "rooftopSolar": true,
+        "helipads": true,
+        "greenRoofs": true,
+        "rooftopWaterTanks": false,
+        "rooftopPools": true,
+        "parapets": false,
+        "pools": true,
+        "solarFarms": true,
+        "sportSurfaces": true,
+        "sportPitches": true,
+        "chimneysLighthouses": false,
+        "waterTowers": true,
+        "fountains": true,
+        "breakwaters": true,
+        "greenhouses": true,
+        "golfHazards": true,
+        "golfTeeBalls": true,
+        "ships": false,
+        "containerStacks": false,
+        "aircraft": false,
+        "boats": false,
+        "trains": false,
+        "cars": false,
+        "streetLamps": false,
+        "trafficSignals": false,
+        "benches": false,
+        "wasteBaskets": false,
+        "fireHydrants": false,
+        "drinkingFountains": false
+      },
+      "smallBuildingMode": "raise",
+      "lidarEnabled": false,
+      "roofInferenceMode": "procedural",
+      "roofInferenceShapes": [
+        "gabled",
+        "hipped",
+        "half_hipped",
+        "skillion",
+        "gambrel",
+        "mansard",
+        "sawtooth",
+        "pyramidal",
+        "dome",
+        "cone",
+        "spire"
+      ],
+      "roofShapeSettings": {
+        "gabled": {
+          "pitchAngleDeg": null,
+          "heightMeters": null,
+          "weight": 100,
+          "minFootprintM2": 0
+        },
+        "hipped": {
+          "pitchAngleDeg": null,
+          "heightMeters": null,
+          "weight": 100,
+          "minFootprintM2": 0
+        },
+        "half_hipped": {
+          "pitchAngleDeg": null,
+          "heightMeters": null,
+          "weight": 100,
+          "minFootprintM2": 0
+        },
+        "skillion": {
+          "pitchAngleDeg": null,
+          "heightMeters": null,
+          "weight": 100,
+          "minFootprintM2": 0
+        },
+        "gambrel": {
+          "pitchAngleDeg": null,
+          "heightMeters": null,
+          "weight": 100,
+          "minFootprintM2": 0
+        },
+        "mansard": {
+          "pitchAngleDeg": null,
+          "heightMeters": null,
+          "weight": 100,
+          "minFootprintM2": 0
+        },
+        "sawtooth": {
+          "pitchAngleDeg": null,
+          "heightMeters": null,
+          "weight": 100,
+          "minFootprintM2": 0
+        },
+        "pyramidal": {
+          "pitchAngleDeg": null,
+          "heightMeters": null,
+          "weight": 100,
+          "minFootprintM2": 0
+        },
+        "dome": {
+          "pitchAngleDeg": null,
+          "heightMeters": null,
+          "weight": 100,
+          "minFootprintM2": 0
+        },
+        "cone": {
+          "pitchAngleDeg": null,
+          "heightMeters": null,
+          "weight": 100,
+          "minFootprintM2": 0
+        },
+        "spire": {
+          "pitchAngleDeg": null,
+          "heightMeters": null,
+          "weight": 100,
+          "minFootprintM2": 0
+        }
+      },
+      "roofMaxFloors": 0,
+      "roofColorMode": "walls",
+      "unknownBuildingHeightMm": 1.2,
+      "maxBuildingHeightMm": 256,
+      "cityPalette": {
+        "water": [
+          0,
+          100,
+          255
+        ],
+        "land": [
+          255,
+          255,
+          255
+        ],
+        "base": [
+          255,
+          255,
+          255
+        ],
+        "parks": [
+          31,
+          96,
+          41
+        ],
+        "forest": [
+          31,
+          96,
+          41
+        ],
+        "roads": [
+          30,
+          30,
+          30
+        ],
+        "runways": [
+          30,
+          30,
+          30
+        ],
+        "raceways": [
+          30,
+          30,
+          30
+        ],
+        "railways": [
+          30,
+          30,
+          30
+        ],
+        "buildings": [
+          119,
+          118,
+          123
+        ],
+        "buildingResidential": [
+          119,
+          118,
+          123
+        ],
+        "buildingCommercial": [
+          119,
+          118,
+          123
+        ],
+        "buildingIndustrial": [
+          119,
+          118,
+          123
+        ],
+        "buildingCivic": [
+          119,
+          118,
+          123
+        ],
+        "roofs": [
+          119,
+          118,
+          123
+        ],
+        "roofTile": [
+          119,
+          118,
+          123
+        ],
+        "roofSlate": [
+          119,
+          118,
+          123
+        ],
+        "roofShingle": [
+          119,
+          118,
+          123
+        ],
+        "roofMetal": [
+          119,
+          118,
+          123
+        ],
+        "roofMembrane": [
+          119,
+          118,
+          123
+        ],
+        "roofGlass": [
+          119,
+          118,
+          123
+        ],
+        "roofGabled": [
+          119,
+          118,
+          123
+        ],
+        "roofHipped": [
+          119,
+          118,
+          123
+        ],
+        "roofHalfHipped": [
+          119,
+          118,
+          123
+        ],
+        "roofSkillion": [
+          119,
+          118,
+          123
+        ],
+        "roofGambrel": [
+          119,
+          118,
+          123
+        ],
+        "roofMansard": [
+          119,
+          118,
+          123
+        ],
+        "roofSawtooth": [
+          119,
+          118,
+          123
+        ],
+        "roofPyramidal": [
+          119,
+          118,
+          123
+        ],
+        "roofDome": [
+          119,
+          118,
+          123
+        ],
+        "roofCone": [
+          119,
+          118,
+          123
+        ],
+        "roofSpire": [
+          119,
+          118,
+          123
+        ],
+        "windowFrames": [
+          30,
+          30,
+          30
+        ],
+        "buildingBands": [
+          30,
+          30,
+          30
+        ],
+        "concrete": [
+          30,
+          30,
+          30
+        ],
+        "paths": [
+          30,
+          30,
+          30
+        ],
+        "sidewalks": [
+          30,
+          30,
+          30
+        ],
+        "roadMarkings": [
+          255,
+          255,
+          255
+        ],
+        "roadCenterLines": [
+          119,
+          118,
+          123
+        ],
+        "utilityWater": [
+          30,
+          30,
+          30
+        ],
+        "utilityPower": [
+          30,
+          30,
+          30
+        ],
+        "walls": [
+          119,
+          118,
+          123
+        ],
+        "fences": [
+          119,
+          118,
+          123
+        ],
+        "piers": [
+          30,
+          30,
+          30
+        ],
+        "quays": [
+          30,
+          30,
+          30
+        ],
+        "beaches": [
+          255,
+          255,
+          255
+        ],
+        "golfGreens": [
+          31,
+          96,
+          41
+        ],
+        "golfFairways": [
+          31,
+          96,
+          41
+        ],
+        "golfTees": [
+          31,
+          96,
+          41
+        ],
+        "sportPitches": [
+          31,
+          96,
+          41
+        ],
+        "skiTrails": [
+          30,
+          30,
+          30
+        ],
+        "terrainForest": [
+          31,
+          96,
+          41
+        ],
+        "terrainShrub": [
+          31,
+          96,
+          41
+        ],
+        "terrainGrass": [
+          31,
+          96,
+          41
+        ],
+        "terrainWetland": [
+          0,
+          100,
+          255
+        ],
+        "terrainTundra": [
+          255,
+          255,
+          255
+        ],
+        "terrainSand": [
+          255,
+          255,
+          255
+        ],
+        "terrainDune": [
+          255,
+          255,
+          255
+        ],
+        "terrainManaged": [
+          31,
+          96,
+          41
+        ],
+        "terrainAgriculture": [
+          31,
+          96,
+          41
+        ],
+        "terrainUrban": [
+          255,
+          255,
+          255
+        ],
+        "terrainRock": [
+          255,
+          255,
+          255
+        ],
+        "terrainScree": [
+          255,
+          255,
+          255
+        ],
+        "terrainCliff": [
+          255,
+          255,
+          255
+        ],
+        "terrainBarren": [
+          255,
+          255,
+          255
+        ],
+        "terrainDesert": [
+          255,
+          255,
+          255
+        ],
+        "terrainIce": [
+          255,
+          255,
+          255
+        ],
+        "terrainReef": [
+          0,
+          100,
+          255
+        ],
+        "tree": [
+          31,
+          96,
+          41
+        ],
+        "treeFoliage": [
+          31,
+          96,
+          41
+        ],
+        "treeTrunk": [
+          30,
+          30,
+          30
+        ]
+      },
+      "filamentSlotPlan": {
+        "filaments": [
+          {
+            "id": "f1",
+            "color": [
+              255,
+              255,
+              255
+            ],
+            "match": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "id": "f2",
+            "color": [
+              119,
+              118,
+              123
+            ],
+            "match": [
+              226,
+              114,
+              91
+            ]
+          },
+          {
+            "id": "f3",
+            "color": [
+              0,
+              100,
+              255
+            ],
+            "match": [
+              0,
+              100,
+              255
+            ]
+          },
+          {
+            "id": "f4",
+            "color": [
+              30,
+              30,
+              30
+            ],
+            "match": [
+              30,
+              30,
+              30
+            ]
+          },
+          {
+            "id": "f5",
+            "color": [
+              31,
+              96,
+              41
+            ],
+            "match": [
+              31,
+              96,
+              41
+            ]
+          }
+        ],
+        "pins": {},
+        "strategy": "priority",
+        "original": {
+          "land": [
+            255,
+            255,
+            255
+          ],
+          "base": [
+            255,
+            255,
+            255
+          ],
+          "beaches": [
+            230,
+            214,
+            160
+          ],
+          "terrainTundra": [
+            166,
+            181,
+            142
+          ],
+          "terrainSand": [
+            230,
+            214,
+            160
+          ],
+          "terrainDune": [
+            226,
+            194,
+            122
+          ],
+          "terrainUrban": [
+            255,
+            255,
+            255
+          ],
+          "terrainBarren": [
+            255,
+            255,
+            255
+          ],
+          "terrainDesert": [
+            216,
+            170,
+            96
+          ],
+          "terrainIce": [
+            232,
+            244,
+            248
+          ],
+          "buildings": [
+            226,
+            114,
+            91
+          ],
+          "buildingResidential": [
+            226,
+            114,
+            91
+          ],
+          "buildingCommercial": [
+            226,
+            114,
+            91
+          ],
+          "buildingIndustrial": [
+            226,
+            114,
+            91
+          ],
+          "buildingCivic": [
+            226,
+            114,
+            91
+          ],
+          "roofs": [
+            226,
+            114,
+            91
+          ],
+          "roofTile": [
+            226,
+            114,
+            91
+          ],
+          "roofSlate": [
+            226,
+            114,
+            91
+          ],
+          "roofShingle": [
+            226,
+            114,
+            91
+          ],
+          "roofMetal": [
+            226,
+            114,
+            91
+          ],
+          "roofMembrane": [
+            226,
+            114,
+            91
+          ],
+          "roofGlass": [
+            226,
+            114,
+            91
+          ],
+          "roofGabled": [
+            226,
+            114,
+            91
+          ],
+          "roofHipped": [
+            226,
+            114,
+            91
+          ],
+          "roofHalfHipped": [
+            226,
+            114,
+            91
+          ],
+          "roofSkillion": [
+            226,
+            114,
+            91
+          ],
+          "roofGambrel": [
+            226,
+            114,
+            91
+          ],
+          "roofMansard": [
+            226,
+            114,
+            91
+          ],
+          "roofSawtooth": [
+            226,
+            114,
+            91
+          ],
+          "roofPyramidal": [
+            226,
+            114,
+            91
+          ],
+          "roofDome": [
+            226,
+            114,
+            91
+          ],
+          "roofCone": [
+            226,
+            114,
+            91
+          ],
+          "roofSpire": [
+            226,
+            114,
+            91
+          ],
+          "walls": [
+            135,
+            118,
+            100
+          ],
+          "fences": [
+            95,
+            95,
+            95
+          ],
+          "roadMarkings": [
+            255,
+            255,
+            255
+          ],
+          "roadCenterLines": [
+            226,
+            114,
+            91
+          ],
+          "water": [
+            0,
+            100,
+            255
+          ],
+          "terrainWetland": [
+            75,
+            180,
+            170
+          ],
+          "terrainReef": [
+            126,
+            210,
+            202
+          ],
+          "roads": [
+            30,
+            30,
+            30
+          ],
+          "runways": [
+            30,
+            30,
+            30
+          ],
+          "railways": [
+            30,
+            30,
+            30
+          ],
+          "raceways": [
+            215,
+            25,
+            32
+          ],
+          "utilityWater": [
+            0,
+            130,
+            255
+          ],
+          "utilityPower": [
+            255,
+            205,
+            0
+          ],
+          "treeTrunk": [
+            126,
+            76,
+            31
+          ],
+          "windowFrames": [
+            30,
+            30,
+            30
+          ],
+          "buildingBands": [
+            30,
+            30,
+            30
+          ],
+          "parks": [
+            31,
+            96,
+            41
+          ],
+          "forest": [
+            31,
+            96,
+            41
+          ],
+          "golfGreens": [
+            31,
+            96,
+            41
+          ],
+          "golfFairways": [
+            140,
+            196,
+            96
+          ],
+          "golfTees": [
+            104,
+            176,
+            70
+          ],
+          "sportPitches": [
+            126,
+            200,
+            80
+          ],
+          "tree": [
+            78,
+            164,
+            91
+          ],
+          "treeFoliage": [
+            78,
+            164,
+            91
+          ],
+          "terrainForest": [
+            31,
+            96,
+            41
+          ],
+          "terrainShrub": [
+            31,
+            96,
+            41
+          ],
+          "terrainGrass": [
+            88,
+            193,
+            47
+          ],
+          "terrainManaged": [
+            88,
+            193,
+            47
+          ],
+          "terrainAgriculture": [
+            205,
+            191,
+            104
+          ],
+          "concrete": [
+            30,
+            30,
+            30
+          ],
+          "paths": [
+            30,
+            30,
+            30
+          ],
+          "skiTrails": [
+            124,
+            77,
+            196
+          ],
+          "sidewalks": [
+            138,
+            138,
+            138
+          ],
+          "piers": [
+            155,
+            125,
+            90
+          ],
+          "quays": [
+            145,
+            145,
+            140
+          ],
+          "terrainRock": [
+            168,
+            158,
+            144
+          ],
+          "terrainScree": [
+            182,
+            170,
+            154
+          ],
+          "terrainCliff": [
+            128,
+            116,
+            104
+          ]
+        },
+        "bands": {},
+        "bandOriginal": {},
+        "satellite": {},
+        "fitted": false,
+        "presence": "base,beaches,buildings,land,parks,paths,piers,quays,roadMarkings,roads,runways,sidewalks,terrainAgriculture,terrainBarren,terrainForest,terrainGrass,terrainManaged,terrainShrub,terrainUrban,terrainWetland,water",
+        "spoolCount": 5
+      },
+      "terrainColorMode": "palette",
+      "skiRunColors": "single",
+      "skiPisteColors": {
+        "green": [
+          46,
+          160,
+          67
+        ],
+        "blue": [
+          33,
+          102,
+          214
+        ],
+        "red": [
+          214,
+          40,
+          40
+        ],
+        "black": [
+          28,
+          28,
+          30
+        ],
+        "unrated": [
+          128,
+          134,
+          142
+        ]
+      },
+      "skiRunKinds": {
+        "downhill": true,
+        "nordic": true,
+        "skitour": true
+      },
+      "skiPisteWidths": {
+        "green": 1,
+        "blue": 1,
+        "red": 1,
+        "black": 1,
+        "unrated": 1
+      },
+      "skiRunOverrides": [],
+      "elevationBands": {
+        "version": 1,
+        "mode": "auto",
+        "displayUnit": "m",
+        "targets": {
+          "terrain": true,
+          "buildings": false,
+          "roads": false,
+          "greenery": false,
+          "water": false
+        },
+        "bands": [
+          {
+            "upperMeters": 100,
+            "color": [
+              106,
+              158,
+              98
+            ]
+          },
+          {
+            "upperMeters": 200,
+            "color": [
+              176,
+              190,
+              110
+            ]
+          },
+          {
+            "upperMeters": 300,
+            "color": [
+              214,
+              190,
+              132
+            ]
+          },
+          {
+            "upperMeters": 400,
+            "color": [
+              186,
+              148,
+              108
+            ]
+          },
+          {
+            "upperMeters": 500,
+            "color": [
+              238,
+              240,
+              240
+            ]
+          }
+        ]
+      },
+      "transportPaletteVersion": 2,
+      "enabledPaletteKeys": [
+        "parks",
+        "forest",
+        "buildings",
+        "buildingResidential",
+        "buildingCommercial",
+        "buildingIndustrial",
+        "buildingCivic",
+        "water",
+        "roads",
+        "runways",
+        "raceways",
+        "railways",
+        "beaches",
+        "golfGreens",
+        "golfFairways",
+        "golfTees",
+        "paths",
+        "skiTrails",
+        "sidewalks",
+        "piers",
+        "quays",
+        "terrainForest",
+        "terrainShrub",
+        "terrainGrass",
+        "terrainWetland",
+        "terrainSand",
+        "terrainManaged",
+        "terrainTundra",
+        "terrainDune",
+        "terrainBarren",
+        "terrainDesert",
+        "terrainRock",
+        "terrainScree",
+        "terrainCliff",
+        "terrainIce",
+        "terrainReef",
+        "terrainAgriculture",
+        "terrainUrban"
+      ],
+      "roadWidthMultipliers": {
+        "freeways": 1,
+        "arterials": 1,
+        "streets": 1,
+        "service": 0.75,
+        "paths": 0.6,
+        "railways": 1.1,
+        "raceways": 1
+      },
+      "roadTypeSettingsVersion": 5,
+      "roadTypeSettings": {
+        "motorway": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "trunk": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "primary": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "secondary": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "tertiary": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "motorway_link": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "trunk_link": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "primary_link": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "secondary_link": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "tertiary_link": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "unclassified": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "residential": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "living_street": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "service": {
+          "enabled": true,
+          "widthMultiplier": 0.75,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "alley": {
+          "enabled": true,
+          "widthMultiplier": 0.75,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "driveway": {
+          "enabled": true,
+          "widthMultiplier": 0.6,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "parking_aisle": {
+          "enabled": true,
+          "widthMultiplier": 0.6,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "road": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "footway": {
+          "enabled": true,
+          "widthMultiplier": 0.6,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "cycleway": {
+          "enabled": true,
+          "widthMultiplier": 0.6,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "path": {
+          "enabled": true,
+          "widthMultiplier": 0.6,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "ski_trail": {
+          "enabled": true,
+          "widthMultiplier": 0.6,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "ski_lift": {
+          "enabled": true,
+          "widthMultiplier": 0.6,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "pedestrian": {
+          "enabled": true,
+          "widthMultiplier": 0.6,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "track": {
+          "enabled": true,
+          "widthMultiplier": 0.6,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "trail": {
+          "enabled": true,
+          "widthMultiplier": 0.6,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "bridleway": {
+          "enabled": true,
+          "widthMultiplier": 0.6,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "steps": {
+          "enabled": true,
+          "widthMultiplier": 0.6,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "rail": {
+          "enabled": true,
+          "widthMultiplier": 1.1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "light_rail": {
+          "enabled": true,
+          "widthMultiplier": 1.1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "subway": {
+          "enabled": true,
+          "widthMultiplier": 1.1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "tram": {
+          "enabled": true,
+          "widthMultiplier": 1.1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "runway": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "taxiway": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        },
+        "raceway": {
+          "enabled": true,
+          "widthMultiplier": 1,
+          "heightMm": null,
+          "depthMm": 0
+        }
+      },
+      "bridgeHeightMode": "flat",
+      "roadGeometryRevision": 3,
+      "bridgeModelsEnabled": true,
+      "bridgeStructuresEnabled": true,
+      "bridgeTypeSettings": {
+        "beam": {
+          "enabled": true
+        },
+        "arch": {
+          "enabled": true,
+          "heightScale": 1
+        },
+        "truss": {
+          "enabled": true,
+          "heightScale": 1
+        },
+        "suspension": {
+          "enabled": true,
+          "heightScale": 1
+        },
+        "cable-stayed": {
+          "enabled": true,
+          "heightScale": 1
+        }
+      },
+      "bridgeClearanceMeters": null,
+      "bridgeDeckThicknessMm": null,
+      "bridgeRampMaxGradePercent": null,
+      "bridgeSupportStyle": "piers",
+      "streetDetailSettings": {
+        "centerLineStyle": "auto",
+        "centerLineColor": "auto",
+        "crosswalks": "auto",
+        "crosswalkJunctions": "mapped",
+        "lineWidthPercent": 10,
+        "stopLines": true,
+        "inferSidewalks": true,
+        "sidewalkWidthMultiplier": 1,
+        "sidewalkExtent": "real",
+        "roundCorners": true,
+        "types": {
+          "motorway": {
+            "centerLine": "auto",
+            "laneLines": "auto",
+            "sidewalks": "auto"
+          },
+          "trunk": {
+            "centerLine": "auto",
+            "laneLines": "auto",
+            "sidewalks": "auto"
+          },
+          "primary": {
+            "centerLine": "auto",
+            "laneLines": "auto",
+            "sidewalks": "auto"
+          },
+          "secondary": {
+            "centerLine": "auto",
+            "laneLines": "auto",
+            "sidewalks": "auto"
+          },
+          "tertiary": {
+            "centerLine": "auto",
+            "laneLines": "auto",
+            "sidewalks": "auto"
+          },
+          "unclassified": {
+            "centerLine": "auto",
+            "laneLines": "auto",
+            "sidewalks": "auto"
+          },
+          "residential": {
+            "centerLine": "auto",
+            "laneLines": "auto",
+            "sidewalks": "auto"
+          },
+          "living_street": {
+            "centerLine": "auto",
+            "laneLines": "auto",
+            "sidewalks": "auto"
+          },
+          "road": {
+            "centerLine": "auto",
+            "laneLines": "auto",
+            "sidewalks": "auto"
+          }
+        }
+      },
+      "utilityLineWidthMm": 0.45,
+      "flushFeatures": true,
+      "rotation": 0,
+      "baseMode": "full",
+      "includeBase": true,
+      "tilePins": "off",
+      "tileClips": "off",
+      "frameBorderMm": 0,
+      "frameSettings": {
+        "enabled": false,
+        "mode": "cut",
+        "widthMm": 0,
+        "thicknessMm": 0,
+        "heightMm": 5,
+        "heightMode": "auto",
+        "heightTarget": "edge",
+        "heightClearanceMm": 1,
+        "edgeProfile": "square",
+        "edgeProfileSides": "both",
+        "cornerProfile": "square",
+        "outline": "rectangle",
+        "faceCorners": "none",
+        "facePattern": "none",
+        "faceDepthMm": 0.8,
+        "frameColor": [
+          255,
+          255,
+          255
+        ],
+        "dropIn": false,
+        "clipIn": "off",
+        "clipHold": "half",
+        "clipClearance": "standard",
+        "fitClearanceMm": 0.2,
+        "text": {
+          "top": "",
+          "right": "",
+          "bottom": "",
+          "left": "",
+          "topReversed": false,
+          "rightReversed": false,
+          "bottomReversed": false,
+          "leftReversed": false,
+          "topColor": [
+            17,
+            17,
+            17
+          ],
+          "rightColor": [
+            17,
+            17,
+            17
+          ],
+          "bottomColor": [
+            17,
+            17,
+            17
+          ],
+          "leftColor": [
+            17,
+            17,
+            17
+          ],
+          "font": "block",
+          "letterCase": "capitals",
+          "fontSizeMm": 4,
+          "fontSizeMode": "auto",
+          "letterSpacingMm": 0.4,
+          "style": "raised",
+          "heightMm": 0.6,
+          "backing": {
+            "style": "none",
+            "shape": "rounded",
+            "paddingMm": 1.5,
+            "raiseMm": 1,
+            "overhangMm": 6,
+            "color": null,
+            "top": true,
+            "right": true,
+            "bottom": true,
+            "left": true
+          },
+          "sideStyles": {
+            "top": {
+              "font": "inherit",
+              "fontSizeMode": "inherit",
+              "fontSizeMm": 4,
+              "align": "center"
+            },
+            "right": {
+              "font": "inherit",
+              "fontSizeMode": "inherit",
+              "fontSizeMm": 4,
+              "align": "center"
+            },
+            "bottom": {
+              "font": "inherit",
+              "fontSizeMode": "inherit",
+              "fontSizeMm": 4,
+              "align": "center"
+            },
+            "left": {
+              "font": "inherit",
+              "fontSizeMode": "inherit",
+              "fontSizeMm": 4,
+              "align": "center"
+            }
+          }
+        }
+      },
+      "sideWallSettings": {
+        "enabled": false,
+        "color": null,
+        "thicknessMm": 1
+      },
+      "fileSizeReduction": true,
+      "fileSizeReductionTerrain": true,
+      "fileSizeReductionBuildings": true,
+      "fileSizeReductionPrecision": true,
+      "fileSizeReductionTrees": true,
+      "pathsDashed": false,
+      "pathDashLengthMm": 3,
+      "pathDashGapMm": 1.5,
+      "pathDashStaggerPercent": 0,
+      "roadHighlights": [],
+      "travelRingRoofs": true,
+      "travelRingGround": true,
+      "travelRingRoads": false,
+      "travelRouteRoads": false,
+      "treeProps": {
+        "enabled": false,
+        "renderStyle": "individual",
+        "mode": "embedded",
+        "distribution": "greenery",
+        "terrainTypes": [
+          "forest",
+          "shrub",
+          "grass",
+          "managed",
+          "wetland"
+        ],
+        "assetIds": [],
+        "assetMixPercentById": {},
+        "scaleMode": "auto",
+        "scale": 1,
+        "xyScale": 1,
+        "densityPercent": 35,
+        "densityPercentByTerrainType": {},
+        "placementPattern": "natural",
+        "placementDeviationPercent": 35,
+        "canopyBlanketDeviationMm": 0.5,
+        "sizeVariationPercent": 15,
+        "maxRotationDegrees": 360,
+        "canopyOverlapPercent": 100,
+        "minimumHeightMm": 1,
+        "maximumHeightMm": null,
+        "minClearanceMm": 0.2,
+        "buildingClearanceMm": 0.2,
+        "pathClearanceMm": 0.2,
+        "allowSteepTerrain": true,
+        "printShape": "original",
+        "socketDepthMode": "auto",
+        "socketDepthMm": null,
+        "canopyPlacement": "satellite",
+        "speciesByLocation": "auto",
+        "forestSurface": "off",
+        "forestSurfaceMinTrees": 10,
+        "seed": ""
+      },
+      "scatter": {
+        "agriculture": {
+          "enabled": false,
+          "renderStyle": "individual",
+          "mode": "embedded",
+          "distribution": "land",
+          "terrainTypes": [
+            "agriculture"
+          ],
+          "assetIds": [],
+          "assetMixPercentById": {},
+          "scaleMode": "custom",
+          "scale": 1,
+          "xyScale": 1,
+          "densityPercent": 100,
+          "densityPercentByTerrainType": {},
+          "placementPattern": "rows",
+          "placementDeviationPercent": 0,
+          "canopyBlanketDeviationMm": 0.5,
+          "sizeVariationPercent": 0,
+          "maxRotationDegrees": 0,
+          "canopyOverlapPercent": 100,
+          "minimumHeightMm": 0.5,
+          "maximumHeightMm": null,
+          "minClearanceMm": 0,
+          "buildingClearanceMm": 0.2,
+          "pathClearanceMm": 0.2,
+          "allowSteepTerrain": false,
+          "printShape": "original",
+          "socketDepthMode": "auto",
+          "socketDepthMm": null,
+          "canopyPlacement": "satellite",
+          "speciesByLocation": "auto",
+          "forestSurface": "off",
+          "forestSurfaceMinTrees": 10,
+          "seed": ""
+        },
+        "foliage": {
+          "enabled": false,
+          "renderStyle": "individual",
+          "mode": "embedded",
+          "distribution": "greenery",
+          "terrainTypes": [
+            "forest",
+            "shrub",
+            "grass",
+            "managed",
+            "wetland"
+          ],
+          "assetIds": [],
+          "assetMixPercentById": {},
+          "scaleMode": "auto",
+          "scale": 1,
+          "xyScale": 1,
+          "densityPercent": 35,
+          "densityPercentByTerrainType": {},
+          "placementPattern": "natural",
+          "placementDeviationPercent": 35,
+          "canopyBlanketDeviationMm": 0.5,
+          "sizeVariationPercent": 15,
+          "maxRotationDegrees": 360,
+          "canopyOverlapPercent": 100,
+          "minimumHeightMm": 4,
+          "maximumHeightMm": null,
+          "minClearanceMm": 0.2,
+          "buildingClearanceMm": 0.2,
+          "pathClearanceMm": 0.2,
+          "allowSteepTerrain": true,
+          "printShape": "original",
+          "socketDepthMode": "auto",
+          "socketDepthMm": null,
+          "canopyPlacement": "satellite",
+          "speciesByLocation": "auto",
+          "forestSurface": "off",
+          "forestSurfaceMinTrees": 10,
+          "seed": ""
+        },
+        "rocks": {
+          "enabled": false,
+          "renderStyle": "individual",
+          "mode": "embedded",
+          "distribution": "greenery",
+          "terrainTypes": [
+            "forest",
+            "shrub",
+            "grass",
+            "managed",
+            "wetland"
+          ],
+          "assetIds": [],
+          "assetMixPercentById": {},
+          "scaleMode": "auto",
+          "scale": 1,
+          "xyScale": 1,
+          "densityPercent": 35,
+          "densityPercentByTerrainType": {},
+          "placementPattern": "natural",
+          "placementDeviationPercent": 35,
+          "canopyBlanketDeviationMm": 0.5,
+          "sizeVariationPercent": 15,
+          "maxRotationDegrees": 360,
+          "canopyOverlapPercent": 100,
+          "minimumHeightMm": 4,
+          "maximumHeightMm": null,
+          "minClearanceMm": 0.2,
+          "buildingClearanceMm": 0.2,
+          "pathClearanceMm": 0.2,
+          "allowSteepTerrain": true,
+          "printShape": "original",
+          "socketDepthMode": "auto",
+          "socketDepthMm": null,
+          "canopyPlacement": "satellite",
+          "speciesByLocation": "auto",
+          "forestSurface": "off",
+          "forestSurfaceMinTrees": 10,
+          "seed": ""
+        }
+      }
+    },
+    "outputName": "riverwest",
+    "placeLabel": "",
+    "placeCountry": null,
+    "gpxRoutes": {
+      "enabled": false,
+      "lineWidthMm": 1.2,
+      "lineHeightMm": 0.18,
+      "color": [
+        255,
+        96,
+        32
+      ],
+      "routes": []
+    },
+    "transitRoutes": {
+      "schemaVersion": 1,
+      "enabled": false,
+      "renderMode": "draped",
+      "lineWidthMm": 1.2,
+      "lineHeightMm": 0.2,
+      "clearanceMm": 0.4,
+      "engraveDepthMm": 0.2,
+      "serviceDate": "",
+      "serviceTimezone": "",
+      "serviceFilter": "selected-date",
+      "feeds": [],
+      "routes": [],
+      "warnings": [],
+      "stats": {
+        "routes": 0,
+        "points": 0,
+        "distanceMeters": 0,
+        "modes": [],
+        "feedIds": [],
+        "bounds": null
+      }
+    },
+    "elevationSourceLock": null,
+    "preparedElevationReference": null,
+    "customBuildings": [],
+    "customLines": {
+      "schemaVersion": 1,
+      "enabled": true,
+      "lines": []
+    },
+    "advancedEdits": {
+      "schemaVersion": 2,
+      "writerNormalizerVersion": 1,
+      "revisions": [
+        {
+          "snapshotSchemaVersion": 1,
+          "normalizerVersion": 1,
+          "baseSourceIdentity": {
+            "identitySchemaVersion": 1,
+            "mode": "unmaterialized-request",
+            "selectionIdentity": {
+              "planet": "earth",
+              "shape": "rectangle",
+              "boundsE7": {
+                "south": 449770686,
+                "west": -932670454,
+                "north": 449848482,
+                "east": -932543455
+              }
+            },
+            "sourceBundleFingerprint": "",
+            "sourceIdentityMapFingerprint": "",
+            "providerRevisions": [],
+            "coordinateFrameFingerprint": "hU2l57v7z7StwJ7pWWvAJkPxLlxZYkaN7y1aeA8oo1g",
+            "geometrySettingsFingerprint": "nuZJlw9WHUhK6qELVBhzKGNz3eXcc3Ym80Gb3teyCKU",
+            "identityAlgorithmBundleVersion": 1
+          },
+          "materializationContracts": {
+            "coordinateFrameContract": null,
+            "globalContracts": []
+          },
+          "edits": {
+            "buildings": {
+              "schemaVersion": 1,
+              "payload": {
+                "suppressions": [],
+                "transforms": []
+              }
+            },
+            "roads": {
+              "schemaVersion": 1,
+              "payload": {
+                "overrides": []
+              }
+            },
+            "terrain": {
+              "schemaVersion": 1,
+              "payload": {
+                "operations": []
+              }
+            },
+            "trees": {
+              "schemaVersion": 1,
+              "payload": {
+                "generatedTrees": [],
+                "manualTrees": []
+              }
+            },
+            "customLines": {
+              "schemaVersion": 1,
+              "normalizedState": {
+                "schemaVersion": 1,
+                "coordinateEncoding": "wgs84-e7",
+                "enabled": true,
+                "lines": []
+              }
+            }
+          },
+          "unresolvedOrphans": [],
+          "resolutionReceipts": [],
+          "extensions": [],
+          "revisionId": "YA7EBjg3Wro7yo7IagCqA1s8t5hfyiLWTktAxOqmoo0"
+        }
+      ],
+      "workspaceExtensions": [],
+      "appliedRevisionId": "YA7EBjg3Wro7yo7IagCqA1s8t5hfyiLWTktAxOqmoo0",
+      "draftRevisionId": "YA7EBjg3Wro7yo7IagCqA1s8t5hfyiLWTktAxOqmoo0",
+      "authoritativePreviewBinding": null,
+      "projectAuthorityRef": null
+    },
+    "terrainPaint": {
+      "schemaVersion": 1,
+      "enabled": true,
+      "operations": []
+    },
+    "mapText": {
+      "schemaVersion": 1,
+      "enabled": true,
+      "labels": []
+    },
+    "addInAssets": {
+      "schemaVersion": 1,
+      "instances": []
+    },
+    "importedModels": {
+      "schemaVersion": 1,
+      "models": [],
+      "instances": []
+    },
+    "drawnPitches": {
+      "schemaVersion": 1,
+      "pitches": []
+    },
+    "projectMode": {
+      "enabled": false,
+      "pattern": "grid",
+      "buildPlateSizeMm": 256,
+      "maxTileWidthMm": 160,
+      "maxTileHeightMm": 160,
+      "hexDiameterMm": 160,
+      "gridSplit": "squarest",
+      "puzzle": {
+        "seed": 1,
+        "rows": 2,
+        "cols": 2,
+        "knobScale": 1,
+        "edgeStyle": "handcut",
+        "irregularity": 0.1,
+        "clearanceMm": 0.1,
+        "pieceNumbers": true,
+        "tray": false
+      },
+      "connections": {
+        "schemaVersion": 1,
+        "type": "none"
+      },
+      "gridFit": "auto",
+      "gridRotationDegrees": 0
+    }
+  }
+}

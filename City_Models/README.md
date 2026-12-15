@@ -35,6 +35,20 @@ City_Models/
 └── *.py / *.ps1                  # Scripts described below
 ```
 
+## MiniSkylines (Map2Model replacement)
+
+Map2Model has shut down. **generate_miniskylines.py** converts each hexagon in
+`Locations/` into a workspace file for [MiniSkylines](https://miniskyline.com/map),
+written to `MiniSkylines/<name>.miniskylines.json`. MiniSkylines selects a
+rectangle, so each hexagon becomes its bounding box. Every other setting comes
+from `miniskylines_template.json`, a workspace exported from the app; to change
+the model style, export a new workspace and replace the template.
+
+- **Reads:** `Locations/*.json`, `miniskylines_template.json`
+- **Writes:** `MiniSkylines/*.miniskylines.json`
+- **CLI:** `python generate_miniskylines.py [--src DIR] [--template FILE] [--out DIR] [--scale FACTOR]`
+  (`--scale 2` doubles the width and height of each area around its center)
+
 ## Core Scripts
 
 ### generate_locations.py
