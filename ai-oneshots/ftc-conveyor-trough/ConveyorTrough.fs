@@ -127,8 +127,7 @@ const SERVO_HORN_ABOVE_TABS = 19.1 * millimeter;  // horn top to the tabs' under
 // Exit end: room for the team's own flap wheel to pop balls up into a
 // flywheel. Just two side plates past the pulley, open between them, with a
 // grid of M3 holes to hang an axle, ramp or bracket from. Nothing else.
-const EXIT_LENGTH = 80 * millimeter;          // past the end of the trough
-const EXIT_ABOVE_BALL = 15 * millimeter;      // plates stand this far above a ball's top
+const EXIT_LENGTH = 60 * millimeter;          // past the end of the trough; plates are as tall as the trough
 const EXIT_HOLE_PITCH = 16 * millimeter;
 const EXIT_HOLE_EDGE = 8 * millimeter;        // grid inset from the plate edges
 
@@ -535,7 +534,7 @@ function computeGeometry(definition is map) returns map
             "pitchDia" : pitchDia, "flangeOD" : pulley.flangeOD, "centerDist" : centerDist, "halfC" : halfC,
             "R" : R, "t" : t, "halfW" : R + t, "zTop" : R, "zBot" : zBot,
             "xMin" : -halfC - endExt, "xMax" : halfC + endExt,
-            "exitSign" : exitSign, "exitTop" : beltBackZ + BALL_DIAMETER + EXIT_ABOVE_BALL,
+            "exitSign" : exitSign, "exitTop" : R,
             "grooveZ" : grooveZ, "floorBot" : floorBot, "zAxis" : zAxis,
             "pulleyRoom" : pulleyRoom,
             "driveSign" : driveSign, "motorSide" : motorSide,
@@ -667,15 +666,18 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
     // M3 hole grid in the exit plates, for whatever the team hangs there
     if (definition.exitRoom)
     {
-        const xStart = g.xMax + EXIT_HOLE_EDGE;
+        // As many holes as fit EXIT_HOLE_EDGE in from the edges, centered on the plate
+        const plateH = g.exitTop - g.zBot;
         const cols = floor((EXIT_LENGTH - 2 * EXIT_HOLE_EDGE) / EXIT_HOLE_PITCH + 1e-6) + 1;
-        const rows = floor((g.exitTop - g.zBot - 2 * EXIT_HOLE_EDGE) / EXIT_HOLE_PITCH + 1e-6) + 1;
+        const rows = floor((plateH - 2 * EXIT_HOLE_EDGE) / EXIT_HOLE_PITCH + 1e-6) + 1;
+        const xStart = g.xMax + (EXIT_LENGTH - (cols - 1) * EXIT_HOLE_PITCH) / 2;
+        const zStart = g.zBot + (plateH - (rows - 1) * EXIT_HOLE_PITCH) / 2;
         for (var ci = 0; ci < cols; ci += 1)
         {
             for (var ri = 0; ri < rows; ri += 1)
             {
                 throughY(context, tid + ("exitHole" ~ toString(ci) ~ "_" ~ toString(ri)),
-                    g.exitSign * (xStart + ci * EXIT_HOLE_PITCH), g.zBot + EXIT_HOLE_EDGE + ri * EXIT_HOLE_PITCH,
+                    g.exitSign * (xStart + ci * EXIT_HOLE_PITCH), zStart + ri * EXIT_HOLE_PITCH,
                     -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
             }
         }
