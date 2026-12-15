@@ -323,3 +323,12 @@ def test_traceability_every_requirement_has_a_check():
     names = set(re.findall(r"^def (test_\w+)", (ROOT / "tests" / "test_requirements.py").read_text(), re.M))
     for ref in re.findall(r"`(test_\w+)`", table):
         assert ref in names, f"tests/README.md names a test that doesn't exist: {ref}"
+
+
+def test_C1_no_featurescript_reserved_words_as_names():
+    """FeatureScript reserves some everyday words (box tripped the middle tub once); a name can't be one."""
+    code = fsconsts._strip_comments(SRC)
+    reserved = ["box", "query", "map", "string", "number", "boolean", "function", "array", "undefined", "is", "in",
+                "operator", "export", "import", "typecheck", "predicate", "precondition"]
+    bad = sorted({m.group(1) for m in re.finditer(r"\b(?:const|var)\s+(\w+)\s*=", code) if m.group(1) in reserved})
+    assert not bad, "reserved words used as names: " + ", ".join(bad)

@@ -91,7 +91,7 @@ requirement is added without one, or if a row names a test that doesn't exist.
 | R1 | `test_R1_motor_and_servo_counts` (plus an inspection checklist for the competition build) |
 | R2 | manual: README and WIRING.md mark the outreach-only parts |
 | R3 | manual: README/WIRING.md notes |
-| C1 | `test_C1_every_constant_the_code_reads_exists` |
+| C1 | `test_C1_every_constant_the_code_reads_exists`, `test_C1_no_featurescript_reserved_words_as_names` |
 | C2 | manual: the dialogs hold only fits, ratio, placement and options |
 | C3 | manual: the feature's regenErrors (each clearance check stops with a message) |
 | C4 | manual: "Lay out for printing" and the test coupons feature |
