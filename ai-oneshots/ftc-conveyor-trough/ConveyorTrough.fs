@@ -17,6 +17,12 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        together: an M3 screw through each skirt into a heat-set insert in
 //        each end of a tie. Put the ties in and loop the belt around them
 //        (and the pulleys) before closing up the second half.
+//    Bearing sleeve 1..n
+//        608 bearings (8 x 22 x 7) press into bosses on the outside of the
+//        skirts at every shaft end except the motor's. A printed sleeve turns
+//        the bearing's 8 mm bore into a 5 mm hex; its small flange sits
+//        against the inner race, on the trough side. Print standing on the
+//        flange.
 //
 //  The dialog only offers what a team would actually change: belt, pulleys,
 //  motor, and where the motor goes. Everything else is a constant below.
@@ -49,7 +55,18 @@ const GROOVE_END_CHAMFER = 2 * millimeter;    // 45 deg lead-in where the groove
 const PULLEY_WIDTH = 13.2 * millimeter;       // REV drawing: pulley with insert, flanges included
 const PULLEY_CLEARANCE = 1.5 * millimeter;
 
-const BEARING_DIAMETER = 14 * millimeter;     // VERIFY: 5mm hex bearing OD
+// 608 bearings and printed hex sleeves (fits from swervo-module's coupons)
+const B608_OD = 22 * millimeter;              // 608: 8 x 22 x 7 mm
+const B608_ID = 8 * millimeter;
+const B608_W = 7 * millimeter;
+const B608_INNER_RACE = 12 * millimeter;      // inner race O.D.: the lip and flange stay inside/outside it
+const SEAT_OVERSIZE = 0.15 * millimeter;      // press fit in the boss
+const SEAT_LIP = 1 * millimeter;              // lip on the trough side so the bearing can't be pushed in
+const BOSS_WALL = 3 * millimeter;             // boss wall around the seat
+const SLEEVE_OD = 7.95 * millimeter;          // into the 8 mm bore
+const SLEEVE_HEX = 5.08 * millimeter;         // 5 mm hex + 0.08 clearance
+const SLEEVE_FLANGE_DIA = 11 * millimeter;    // smaller than the inner race O.D.
+const SLEEVE_FLANGE_THICKNESS = 1.5 * millimeter;
 
 const M3_CLEARANCE = 3.4 * millimeter;
 const INSERT_HOLE = 4.0 * millimeter;         // M3 x 5.7 heat-set insert (OD 4.6)
@@ -202,7 +219,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             definition.exitAtMotor is boolean;
         }
 
-        annotation { "Name" : "Add COTS components (pulleys, hex shafts; visual only)", "Default" : true }
+        annotation { "Name" : "Add COTS components (pulleys, bearings, hex shafts; visual only)", "Default" : true }
         definition.cots is boolean;
 
         annotation { "Name" : "Placement mate connector (optional)",
@@ -229,11 +246,21 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 const x0 = g.exitSign * (g.xMax - WALL);
                 const x1 = g.exitSign * (g.xMax + EXIT_LENGTH);
                 cornerBox(context, bodyId + "plate", vector(x0, half.side * g.R, g.zBot), vector(x1, half.side * g.halfW, g.exitTop));
-                opBoolean(context, bodyId + "join", {
-                            "tools" : qCreatedBy(bodyId, EntityType.BODY),
-                            "operationType" : BooleanOperationType.UNION
-                        });
             }
+            // Bearing bosses on this half's skirt
+            for (var bi = 0; bi < size(g.bearings); bi += 1)
+            {
+                const b = g.bearings[bi];
+                if (b.side == half.side)
+                {
+                    throughY(context, bodyId + ("boss" ~ toString(bi)), b.x, g.zAxis,
+                        b.side * (g.halfW - g.e), b.side * g.bossOut, g.bossR);
+                }
+            }
+            opBoolean(context, bodyId + "join", {
+                        "tools" : qCreatedBy(bodyId, EntityType.BODY),
+                        "operationType" : BooleanOperationType.UNION
+                    });
             const toolId = id + ("tools" ~ half.name);
             makeTroughTools(context, toolId, g, definition);
             opBoolean(context, id + ("cut" ~ half.name), {
@@ -280,6 +307,32 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         }
 
         // ------------------------------------------------------------------
+        // Printed hex sleeves for the 608 bearings, in place
+        // ------------------------------------------------------------------
+        for (var bi = 0; bi < size(g.bearings); bi += 1)
+        {
+            const b = g.bearings[bi];
+            const sleeveId = id + ("sleeve" ~ toString(bi));
+            partQueries = append(partQueries, qCreatedBy(sleeveId, EntityType.BODY));
+            const yIn = b.side * (g.R + SEAT_LIP);
+            throughY(context, sleeveId + "tube", b.x, g.zAxis, yIn, b.side * g.bossOut, SLEEVE_OD / 2);
+            throughY(context, sleeveId + "flange", b.x, g.zAxis, yIn - b.side * SLEEVE_FLANGE_THICKNESS, yIn, SLEEVE_FLANGE_DIA / 2);
+            opBoolean(context, sleeveId + "join", {
+                        "tools" : qUnion([qCreatedBy(sleeveId + "tube", EntityType.BODY), qCreatedBy(sleeveId + "flange", EntityType.BODY)]),
+                        "operationType" : BooleanOperationType.UNION
+                    });
+            hexShaftY(context, sleeveId + "hex", b.x, g.zAxis,
+                yIn - b.side * (SLEEVE_FLANGE_THICKNESS + g.e), b.side * (g.bossOut + g.e), SLEEVE_HEX);
+            opBoolean(context, sleeveId + "bore", {
+                        "tools" : qCreatedBy(sleeveId + "hex", EntityType.BODY),
+                        "targets" : qSubtraction(qCreatedBy(sleeveId, EntityType.BODY), qCreatedBy(sleeveId + "hex", EntityType.BODY)),
+                        "operationType" : BooleanOperationType.SUBTRACTION
+                    });
+            setProperty(context, { "entities" : qCreatedBy(sleeveId, EntityType.BODY),
+                        "propertyType" : PropertyType.NAME, "value" : "Bearing sleeve " ~ toString(bi + 1) });
+        }
+
+        // ------------------------------------------------------------------
         // COTS components: rough pulleys and 5 mm hex shafts, for looks
         // ------------------------------------------------------------------
         var cotsNote = "";
@@ -301,8 +354,23 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                             "value" : "COTS: " ~ toString(teeth) ~ "T GT2 3mm pulley (" ~ p.name ~ ")" });
             }
 
-            // Idler shaft: through both skirts, a little past each side
-            const idlerEnd = g.halfW + SHAFT_STICKOUT;
+            for (var bi = 0; bi < size(g.bearings); bi += 1)
+            {
+                const b = g.bearings[bi];
+                const bid = cotsId + ("bearing" ~ toString(bi));
+                throughY(context, bid + "ring", b.x, g.zAxis, b.side * (g.R + SEAT_LIP), b.side * g.bossOut, B608_OD / 2);
+                throughY(context, bid + "bore", b.x, g.zAxis, b.side * (g.R + SEAT_LIP - g.e), b.side * (g.bossOut + g.e), B608_ID / 2);
+                opBoolean(context, bid + "cut", {
+                            "tools" : qCreatedBy(bid + "bore", EntityType.BODY),
+                            "targets" : qCreatedBy(bid + "ring", EntityType.BODY),
+                            "operationType" : BooleanOperationType.SUBTRACTION
+                        });
+                setProperty(context, { "entities" : qCreatedBy(bid, EntityType.BODY),
+                            "propertyType" : PropertyType.NAME, "value" : "COTS: 608 bearing" });
+            }
+
+            // Idler shaft: through both bearings, a little past each boss
+            const idlerEnd = g.bossOut + SHAFT_STICKOUT;
             // Drive shaft: far end like the idler, motor end depends on the motor
             var motorEnd = idlerEnd;
             if (definition.motor == MotorType.CORE_HEX)
@@ -323,7 +391,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             for (var sh in shafts)
             {
                 const sid = cotsId + ("shaft" ~ sh.name);
-                hexShaftY(context, sid, sh.x, g.zAxis, sh.y0, sh.y1);
+                hexShaftY(context, sid, sh.x, g.zAxis, sh.y0, sh.y1, HEX_ACROSS_FLATS);
                 const len = roundToPrecision(abs(sh.y1 - sh.y0) / millimeter, 0);
                 setProperty(context, { "entities" : qCreatedBy(sid, EntityType.BODY),
                             "propertyType" : PropertyType.NAME,
@@ -375,7 +443,7 @@ function computeGeometry(definition is map) returns map
     const halfC = centerDist / 2;
     const R = BALL_DIAMETER / 2 + BALL_CLEARANCE;
     const t = WALL;
-    const bearingR = BEARING_DIAMETER / 2;
+    const bossR = B608_OD / 2 + BOSS_WALL;
 
     // Belt rides in a groove on the floor; floor is WALL thick under the curve's low point.
     const grooveZ = -(1 - BELT_ABOVE_FRACTION) * BELT_THICKNESS;
@@ -383,8 +451,8 @@ function computeGeometry(definition is map) returns map
     const beltBackZ = grooveZ + BELT_THICKNESS;
     const zAxis = beltBackZ - (pitchDia / 2 + BELT_BACK_OFFSET);
     const pulleyRoom = flangeR + PULLEY_CLEARANCE;
-    const zBot = min(zAxis - max(pulleyRoom, bearingR + t), floorBot - 5 * millimeter);
-    const endExt = max(pulleyRoom, bearingR + t);
+    const zBot = min(zAxis - max(pulleyRoom, bossR + 1 * millimeter), floorBot - 5 * millimeter);
+    const endExt = max(pulleyRoom, bossR + 1 * millimeter);
 
     // Ties: under the floor, above the returning belt's teeth
     const returnTopZ = zAxis - pitchDia / 2 + 1 * millimeter;
@@ -425,13 +493,24 @@ function computeGeometry(definition is map) returns map
         }
     }
 
+    // 608 bearings: every shaft end but the motor's. Each is seated from the skirt's
+    // inner face + lip out to the boss face.
+    const xDrive = driveSign * halfC;
+    const xIdler = -driveSign * halfC;
+    var bearings = [{ "x" : xIdler, "side" : 1 }, { "x" : xIdler, "side" : -1 }, { "x" : xDrive, "side" : -motorSide }];
+    if (!hasMotor)
+    {
+        bearings = append(bearings, { "x" : xDrive, "side" : motorSide });
+    }
+
     return {
+            "bossR" : bossR, "bossOut" : R + t + max(0 * meter, B608_W + SEAT_LIP - t), "bearings" : bearings,
             "pitchDia" : pitchDia, "flangeOD" : pulley.flangeOD, "centerDist" : centerDist, "halfC" : halfC,
             "R" : R, "t" : t, "halfW" : R + t, "zTop" : R, "zBot" : zBot,
             "xMin" : -halfC - endExt, "xMax" : halfC + endExt,
             "exitSign" : exitSign, "exitTop" : beltBackZ + BALL_DIAMETER + EXIT_ABOVE_BALL,
             "grooveZ" : grooveZ, "floorBot" : floorBot, "zAxis" : zAxis,
-            "pulleyRoom" : pulleyRoom, "bearingR" : bearingR,
+            "pulleyRoom" : pulleyRoom,
             "driveSign" : driveSign, "motorSide" : motorSide,
             "tieXs" : tieXs, "tieZBot" : tieZBot, "tieZMid" : (tieZBot + floorBot) / 2,
             "e" : 1 * millimeter
@@ -492,16 +571,19 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
     const xDrive = g.driveSign * halfC;
     const xIdler = -g.driveSign * halfC;
     const side = g.motorSide;
-    throughY(context, tid + "idlerShaft", xIdler, g.zAxis, -g.halfW - e, g.halfW + e, g.bearingR);
-    throughY(context, tid + "driveFar", xDrive, g.zAxis, 0 * meter, -side * (g.halfW + e), g.bearingR);
+    // 608 seats: pocket from the boss face in to the lip, then a hole through the lip
+    for (var bi = 0; bi < size(g.bearings); bi += 1)
+    {
+        const b = g.bearings[bi];
+        throughY(context, tid + ("seat" ~ toString(bi)), b.x, g.zAxis,
+            b.side * (R + SEAT_LIP), b.side * (g.bossOut + e), (B608_OD + SEAT_OVERSIZE) / 2);
+        throughY(context, tid + ("lip" ~ toString(bi)), b.x, g.zAxis,
+            b.side * (R - e), b.side * (R + SEAT_LIP + e), B608_INNER_RACE / 2 + 0.5 * millimeter);
+    }
 
     const yIn = side * (R - e);
     const yOut = side * (g.halfW + e);
-    if (definition.motor == MotorType.NONE)
-    {
-        throughY(context, tid + "driveNear", xDrive, g.zAxis, 0 * meter, yOut, g.bearingR);
-    }
-    else if (definition.motor == MotorType.SERVO)
+    if (definition.motor == MotorType.SERVO)
     {
         // Body runs from the shaft toward the middle of the trough
         const xc = xDrive - g.driveSign * (SERVO_LENGTH / 2 - SERVO_SHAFT_FROM_END);
@@ -517,7 +599,7 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
             }
         }
     }
-    else
+    else if (definition.motor != MotorType.NONE)
     {
         const m = FACE_MOTORS[definition.motor];
         throughY(context, tid + "driveNear", xDrive, g.zAxis, 0 * meter, yOut, m.hubDia / 2);
@@ -585,14 +667,14 @@ function roughPulley(context is Context, id is Id, x is ValueWithUnits, z is Val
             });
 }
 
-/** 5 mm hex shaft along Y at (x, z), from y0 to y1. */
+/** Hex prism along Y at (x, z), from y0 to y1, flats top and bottom. */
 function hexShaftY(context is Context, id is Id, x is ValueWithUnits, z is ValueWithUnits,
-    y0 is ValueWithUnits, y1 is ValueWithUnits)
+    y0 is ValueWithUnits, y1 is ValueWithUnits, acrossFlats is ValueWithUnits)
 {
     // Sketch plane facing +Y: its x is world X, its y is world -Z
     const sketchPlane = plane(vector(0 * meter, min(y0, y1), 0 * meter), vector(0, 1, 0), vector(1, 0, 0));
     const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : sketchPlane });
-    const r = HEX_ACROSS_FLATS / 2 / cos(30 * degree);
+    const r = acrossFlats / 2 / cos(30 * degree);
     skRegularPolygon(sketch, "hex", {
                 "center" : vector(x, -z),
                 "firstVertex" : vector(x + r, -z),
