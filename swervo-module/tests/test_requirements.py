@@ -345,3 +345,11 @@ def test_C1_lambdas_dont_assign_outer_variables():
             if name not in declared and name not in ("var", "const"):
                 bad.append(f"{name} (line {code.count(chr(10), 0, m.start()) + 1})")
     assert not bad, "function literals assigning outer variables: " + ", ".join(bad)
+
+
+def test_F2_servo_hub_and_power_panel_fit_the_maurices_right_arm():
+    a = (FR["robotSize"] - 2 * H["outerEdge"]) / 2 - H["innerEdge"] - FR["blockJut"]
+    sh = C["SERVO_HUB"]
+    lo, hi = M["servoHubY"] - sh["length"] / 2, M["servoHubY"] + sh["length"] / 2
+    assert hi <= a - M["wall"] - 1, f"the Servo Hub reaches y {hi:.2f}, past the arm's {a - M['wall'] - 1}"
+    assert lo > M["panelRibs"][-1] + M["ribThick"] / 2, "the Servo Hub runs into the power panel's ribs"

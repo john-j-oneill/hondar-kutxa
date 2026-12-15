@@ -1897,7 +1897,7 @@ const MAURICE = { "size" : 310 * millimeter, "backReach" : 140.5 * millimeter,  
                   "wall" : 3 * millimeter, "floor" : 4 * millimeter, "cornerGap" : 2 * millimeter,
                   "stopHeight" : 30 * millimeter, "strapWidth" : 22 * millimeter, "strapChannel" : 1.5 * millimeter,
                   "panelRibs" : [-82 * millimeter, -60 * millimeter, -38 * millimeter, -16 * millimeter],   // power panel ribs (y)
-                  "ribThick" : 2 * millimeter, "servoHubY" : 48 * millimeter };
+                  "ribThick" : 2 * millimeter, "servoHubY" : 46 * millimeter };
 const MAURICE_SHRINK_BOUNDS = { (unitless) : [-2, 0, 2] } as RealBoundSpec;
 const FACE_RAISE_BOUNDS = { (millimeter) : [0, 30, 80] } as LengthBoundSpec;
 

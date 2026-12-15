@@ -71,7 +71,7 @@ requirement is added without one, or if a row names a test that doesn't exist.
 | A7 | manual: Variables panel lists screw, belt and shaft lengths and print pauses |
 | A8 | manual: still to do (motor end cap) |
 | F1 | manual: baskets or the Maurice hang on the modules' dovetails |
-| F2 | `test_F2_hubs_and_batteries_fit` |
+| F2 | `test_F2_hubs_and_batteries_fit`, `test_F2_servo_hub_and_power_panel_fit_the_maurices_right_arm` |
 | F3 | `test_F3_hub_holes_land_on_the_rail_pitch` |
 | F4 | manual: hole rows and tie slots in the baskets' inner walls |
 | F5 | manual: README outreach and competition layouts |
