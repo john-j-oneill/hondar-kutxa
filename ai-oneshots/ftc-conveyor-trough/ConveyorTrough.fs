@@ -188,7 +188,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         for (var half in [{ "name" : "A", "side" : 1 }, { "name" : "B", "side" : -1 }])
         {
             const bodyId = parts + ("half" ~ half.name);
-            box(context, bodyId, vector(g.xMin, 0 * meter, g.zBot), vector(g.xMax, half.side * g.halfW, g.zTop));
+            cornerBox(context, bodyId, vector(g.xMin, 0 * meter, g.zBot), vector(g.xMax, half.side * g.halfW, g.zTop));
             const toolId = id + ("tools" ~ half.name);
             makeTroughTools(context, toolId, g, definition);
             opBoolean(context, id + ("cut" ~ half.name), {
@@ -394,7 +394,7 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
         const xc = xDrive - g.driveSign * (SERVO_LENGTH / 2 - SERVO_SHAFT_FROM_END);
         const hl = SERVO_LENGTH / 2 + SERVO_CUTOUT_CLEARANCE;
         const hw = SERVO_WIDTH / 2 + SERVO_CUTOUT_CLEARANCE;
-        box(context, tid + "servoCutout", vector(xc - hl, yIn, g.zAxis - hw), vector(xc + hl, yOut, g.zAxis + hw));
+        cornerBox(context, tid + "servoCutout", vector(xc - hl, yIn, g.zAxis - hw), vector(xc + hl, yOut, g.zAxis + hw));
         for (var sx in [-1, 1])
         {
             for (var sz in [-1, 1])
@@ -439,7 +439,7 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
 }
 
 /** A box between two corners, in any order. */
-function box(context is Context, id is Id, a is Vector, b is Vector)
+function cornerBox(context is Context, id is Id, a is Vector, b is Vector)
 {
     fCuboid(context, id, {
                 "corner1" : vector(min(a[0], b[0]), min(a[1], b[1]), min(a[2], b[2])),
