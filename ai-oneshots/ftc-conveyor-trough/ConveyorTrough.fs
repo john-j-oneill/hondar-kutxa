@@ -17,7 +17,11 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //  Center distance for two equal pulleys is exact:
 //      C = pitch * (beltTeeth - pulleyTeeth) / 2
 //
-//  Defaults marked VERIFY are best guesses. Check them against REV's CAD
+//  Core Hex face (from REV drawing): 6x M3 tapped holes on a 16 mm bolt
+//  circle, 60 deg apart, 5 mm hex output, ~12 mm output hub. The motor body
+//  is 95.72 x 36.47 x 34.50 mm with the output 16.48 mm from one long edge.
+//
+//  Other defaults marked VERIFY are best guesses. Check them against REV's CAD
 //  (or a physical part) before you print.
 // =============================================================================
 
@@ -131,20 +135,20 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             annotation { "Name" : "Motor on other side" }
             definition.motorOtherSide is boolean;
 
-            annotation { "Name" : "Motor output boss clearance dia. (VERIFY)" }
-            isLength(definition.motorBossDiameter, { (millimeter) : [3, 14, 40] } as LengthBoundSpec);
+            annotation { "Name" : "Motor output hub clearance dia." }
+            isLength(definition.motorBossDiameter, { (millimeter) : [3, 13, 40] } as LengthBoundSpec);
 
             annotation { "Name" : "Motor screw hole diameter" }
             isLength(definition.motorHoleDiameter, { (millimeter) : [1, 3.2, 10] } as LengthBoundSpec);
 
-            annotation { "Name" : "Motor screw bolt circle dia. (VERIFY)" }
-            isLength(definition.motorBoltCircle, { (millimeter) : [5, 22.6, 80] } as LengthBoundSpec);
+            annotation { "Name" : "Motor screw bolt circle dia." }
+            isLength(definition.motorBoltCircle, { (millimeter) : [5, 16, 80] } as LengthBoundSpec);
 
-            annotation { "Name" : "Motor screw count (VERIFY)" }
-            isInteger(definition.motorHoleCount, { (unitless) : [0, 4, 12] } as IntegerBoundSpec);
+            annotation { "Name" : "Motor screw count" }
+            isInteger(definition.motorHoleCount, { (unitless) : [0, 6, 12] } as IntegerBoundSpec);
 
             annotation { "Name" : "Motor screw pattern rotation" }
-            isAngle(definition.motorHoleAngle, { (degree) : [-360, 45, 360] } as AngleBoundSpec);
+            isAngle(definition.motorHoleAngle, { (degree) : [-360, 0, 360] } as AngleBoundSpec);
         }
 
         // ---------------- End mounting holes ----------------
