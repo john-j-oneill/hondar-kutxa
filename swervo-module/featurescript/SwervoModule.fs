@@ -1789,6 +1789,272 @@ export const swervoMiddleTub = defineFeature(function(context is Context, id is 
         }
     });
 
+/**
+ * The Maurice (after Maurice Donatello Grassley, "Mo D Grass", the mothballed lawn-mowing robot it borrows
+ * from): one printed tub in the robot's middle in place of the back, left and right baskets, for an H2D-size
+ * bed. It hangs on the INNER dovetail of each module face it meets (back modules: both faces; front modules:
+ * their side faces), 6 tails in all; one rigid part holding two perpendicular faces of each back module, and
+ * one face of each front module, is enough. The face stays the front basket, unchanged (it takes the front
+ * modules' front faces). Outline: a plus, the middle square (inside the modules' corners) with arms into the
+ * back, left and right bays out to size / 2 from the middle, and a strip to just short of the face basket.
+ *   - Back: one or two 12 V 12 Ah lead-acid batteries (SLA_BATTERY), long side along X, against the back
+ *     wall, between stops, a hook-and-loop strap round each (under the floor in a channel).
+ *   - Left arm: the Control Hub on edge, its back on the left wall, bolted through it, lid (plugs) inward.
+ *   - Right arm: the Servo Hub on its long side against the right wall, bolted through it; and the power
+ *     panel at the rim: the REV switch, a Powerpole pair for charging, and a bay for the fuse holders.
+ *   - Front wall: a hole for the face's patch cable into the face basket's keystone.
+ * Needs the modules with Custom wiring unticked (their connector blocks would sit inside it). Breaks P2 (a
+ * 256 mm bed) on purpose. Prints floor down as built. "Rim band only" prints just the top 15 mm, to check all
+ * six slots line up before the big print; "Shrink compensation" scales the whole part.
+ */
+const MAURICE = { "size" : 310 * millimeter, "wall" : 3 * millimeter, "floor" : 4 * millimeter, "cornerGap" : 2 * millimeter,
+                  "stopHeight" : 30 * millimeter, "strapWidth" : 22 * millimeter, "strapChannel" : 1.5 * millimeter,
+                  "panelRibs" : [-82 * millimeter, -60 * millimeter, -38 * millimeter, -16 * millimeter],   // power panel ribs (y)
+                  "ribThick" : 2 * millimeter, "servoHubY" : 48 * millimeter };
+const MAURICE_SHRINK_BOUNDS = { (unitless) : [-2, 0, 2] } as RealBoundSpec;
+
+/** A prism: a closed polygon of (x, y) points (absolute), from z0 up to z1. */
+function prismXY(context is Context, id is Id, z0 is ValueWithUnits, z1 is ValueWithUnits, pts is array) returns Query
+{
+    const sketchId = id + "sketch";
+    const sketch = newSketchOnPlane(context, sketchId, { "sketchPlane" : plane(vector(0 * meter, 0 * meter, z0), vector(0, 0, 1), vector(1, 0, 0)) });
+    skPolyline(sketch, "outline", { "points" : pts });
+    skSolve(sketch);
+    opExtrude(context, id + "extrude", { "entities" : qSketchRegion(sketchId), "direction" : vector(0, 0, 1),
+            "endBound" : BoundingType.BLIND, "endDepth" : z1 - z0 });
+    opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
+    return qCreatedBy(id + "extrude", EntityType.BODY);
+}
+
+annotation { "Feature Type Name" : "Swervo Maurice",
+             "Feature Type Description" : "One printed tub in the robot's middle in place of the back, left and right baskets: lead-acid batteries, Control Hub, Servo Hub, power panel (outreach only, H2D-size bed)" }
+export const swervoMaurice = defineFeature(function(context is Context, id is Id, params is map)
+    precondition
+    {
+        annotation { "Name" : "Dovetail clearance (each side)" }
+        isLength(params.dovetailFit, DOVETAIL_FIT_BOUNDS);
+        annotation { "Name" : "Two lead-acid batteries (unticked: one)", "Default" : true }
+        params.twoBatteries is boolean;
+        annotation { "Name" : "Shrink compensation (%; scales the whole part)" }
+        isReal(params.shrinkPercent, MAURICE_SHRINK_BOUNDS);
+        annotation { "Name" : "Rim band only (the top 15 mm: a quick print to check the slots line up)", "Default" : false }
+        params.rimBandOnly is boolean;
+        annotation { "Name" : "Show what it holds (not printed)", "Default" : false }
+        params.showContents is boolean;
+    }
+    {
+        const mm = millimeter;
+        const g = basketGeometry();
+        const M = MAURICE;
+        const B = SLA_BATTERY;
+        const W = M.wall;
+        const top = g.top;
+        const bottom = FRAME.basketBottom;
+        const floorTop = bottom + M.floor;
+        const E = M.size / 2;                                              // arms' reach from the middle
+        const a = g.xB - g.xMid;                                           // arms' half-width (between the modules' blocks)
+        const cHalf = FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - HOUSING_FIXED.innerEdge - M.cornerGap;   // middle square
+        const front = FRAME.robotSize / 2 - FRAME.basketWidth - 1 * mm;    // just short of the face basket's inner wall
+        if (E < FRAME.robotSize / 2 - FRAME.basketWidth + 20 * mm || E > FRAME.robotSize / 2 - FRAME.basketWidth + 70 * mm)
+            throw regenError("The Maurice's size must put its arms past the inner dovetails and inside the robot.", []);
+        const plus = function(d)
+        {
+            return [vector(-a + d, -E + d), vector(a - d, -E + d), vector(a - d, -cHalf + d), vector(cHalf - d, -cHalf + d),
+                    vector(cHalf - d, -a + d), vector(E - d, -a + d), vector(E - d, a - d), vector(cHalf - d, a - d),
+                    vector(cHalf - d, cHalf - d), vector(a - d, cHalf - d), vector(a - d, front - d), vector(-a + d, front - d),
+                    vector(-a + d, cHalf - d), vector(-cHalf + d, cHalf - d), vector(-cHalf + d, a - d), vector(-E + d, a - d),
+                    vector(-E + d, -a + d), vector(-cHalf + d, -a + d), vector(-cHalf + d, -cHalf + d), vector(-a + d, -cHalf + d),
+                    vector(-a + d, -E + d)];
+        };
+        var adds = [prismXY(context, id + "body", bottom, top, plus(0 * mm))];
+        var cuts = [prismXY(context, id + "cavity", floorTop, top + 1 * mm, plus(W))];
+
+        // ---- The six dovetails: built as a basket's would be (in a bay's frame), then moved into place ----
+        const c = params.dovetailFit;
+        const endThick = FRAME.tailDepth + c + FRAME.slotBacking;
+        const boss = FRAME.tailFlare / 2 + c + 2.5 * mm;
+        const u = 2 * (-HOUSING_FIXED.outerEdge + FRAME.basketWidth / 2) - FRAME.outerTailU;   // the inner tails
+        const tailTop = top - FRAME.tailTopBelowPlate;
+        var slotTools = [];
+        var bossTools = [];
+        for (var pos in [BasketPosition.BACK, BasketPosition.LEFT, BasketPosition.RIGHT])
+        {
+            const T = basketPlacement(pos);
+            const ptag = pos == BasketPosition.BACK ? "B" : (pos == BasketPosition.LEFT ? "L" : "R");
+            for (var e in [0, 1])
+            {
+                const tag = ptag ~ toString(e);
+                const n = e == 0 ? vector(1, 0, 0) : vector(-1, 0, 0);
+                const xf = e == 0 ? g.xA : g.xB;
+                const x0 = e == 0 ? g.xA : g.xB - endThick;
+                fCuboid(context, id + ("boss" ~ tag), { "corner1" : vector(x0, u - boss, bottom), "corner2" : vector(x0 + endThick, u + boss, top) });
+                opTransform(context, id + ("bossMove" ~ tag), { "bodies" : qCreatedBy(id + ("boss" ~ tag), EntityType.BODY), "transform" : T });
+                bossTools = append(bossTools, qCreatedBy(id + ("boss" ~ tag), EntityType.BODY));
+                var these = [dovetailSolid(context, id + ("slot" ~ tag), vector(xf, u, bottom - 1 * mm), n, c, 2 * mm, tailTop + c),
+                        dovetailSolid(context, id + ("leadIn" ~ tag), vector(xf, u, bottom - 1 * mm), n, c + 1 * mm, 2 * mm, bottom + 5 * mm)];
+                fCylinder(context, id + ("bolt" ~ tag), { "bottomCenter" : vector(xf - n[0] * 1 * mm, u, HOUSING_FIXED.topPlateZ - FRAME.screwDrop),
+                        "topCenter" : vector(xf + n[0] * (endThick + 1 * mm), u, HOUSING_FIXED.topPlateZ - FRAME.screwDrop), "radius" : HOUSING_FIXED.clearanceHole / 2 });
+                these = append(these, qCreatedBy(id + ("bolt" ~ tag), EntityType.BODY));
+                opTransform(context, id + ("slotMove" ~ tag), { "bodies" : qUnion(these), "transform" : T });
+                slotTools = concatenateArrays([slotTools, these]);
+            }
+        }
+        adds = concatenateArrays([adds, bossTools]);
+
+        // ---- Batteries: long side along X, from the back wall forward, between stops ----
+        const nb = params.twoBatteries ? 2 : 1;
+        const bl = B.length / 2 + B.clearance;
+        const bd = B.width + 2 * B.clearance;
+        const yb0 = -E + W;
+        const yb1 = yb0 + nb * bd;
+        if (yb1 + W > front - W - 25 * mm)
+            throw regenError("The batteries leave no room in front for the face's patch cable.", []);
+        if (floorTop + B.terminalHeight > top - 1 * mm)
+            throw regenError("The batteries' terminals would stand above the rim.", []);
+        fCuboid(context, id + "stopFront", { "corner1" : vector(-(cHalf - W), yb1, floorTop - 0.01 * mm), "corner2" : vector(cHalf - W, yb1 + W, floorTop + M.stopHeight) });
+        adds = append(adds, qCreatedBy(id + "stopFront", EntityType.BODY));
+        for (var sx in [-1, 1])
+        {
+            const sid = id + ("stopSide" ~ (sx > 0 ? "P" : "N"));
+            fCuboid(context, sid, { "corner1" : vector(sx * bl, yb0 - 0.01 * mm, floorTop - 0.01 * mm), "corner2" : vector(sx * (bl + W), yb1, floorTop + M.stopHeight) });
+            adds = append(adds, qCreatedBy(sid, EntityType.BODY));
+        }
+        for (var k = 0; k < nb; k += 1)
+        {
+            const yc = yb0 + (k + 0.5) * bd;
+            const cid = id + ("strap" ~ toString(k));
+            fCuboid(context, cid, { "corner1" : vector(-(bl + W + 1 * mm), yc - M.strapWidth / 2, bottom - 1 * mm),
+                    "corner2" : vector(bl + W + 1 * mm, yc + M.strapWidth / 2, bottom + M.strapChannel) });
+            cuts = append(cuts, qCreatedBy(cid, EntityType.BODY));
+        }
+
+        // ---- Control Hub: left arm, on edge, its back on the left wall, bolted through it ----
+        const hubX0 = -E + W;
+        const hubZc = floorTop + 0.5 * mm + HUB.height / 2;
+        if (HUB.length / 2 > a - W - 1 * mm || hubZc + HUB.height / 2 > top)
+            throw regenError("The Control Hub doesn't fit the left arm.", []);
+        for (var hy in [-HUB.holeAlong / 2, HUB.holeAlong / 2])
+        {
+            for (var hz in [hubZc - HUB.holeAcross / 2, hubZc + HUB.holeAcross / 2])
+            {
+                const hid = id + ("hubHole" ~ toString(size(cuts)));
+                fCylinder(context, hid, { "bottomCenter" : vector(-E - 1 * mm, hy, hz), "topCenter" : vector(hubX0 + 1 * mm, hy, hz), "radius" : HOUSING_FIXED.clearanceHole / 2 });
+                cuts = append(cuts, qCreatedBy(hid, EntityType.BODY));
+            }
+        }
+        setVariable(context, "swervo_mauriceHubScrew", screwSizeUp(W + HUB.flange + 4 * mm + 0.5 * mm));
+
+        // ---- Servo Hub: right arm, on its long side against the right wall, bolted through it ----
+        const shZc = top - 3 * mm - SERVO_HUB.height / 2;
+        if (M.servoHubY + SERVO_HUB.length / 2 > a - W - 1 * mm)
+            throw regenError("The Servo Hub doesn't fit the right arm.", []);
+        for (var hy in [M.servoHubY - SERVO_HUB.holeAlong / 2, M.servoHubY + SERVO_HUB.holeAlong / 2])
+        {
+            for (var hz in [shZc - SERVO_HUB.holeAcross / 2, shZc + SERVO_HUB.holeAcross / 2])
+            {
+                const hid = id + ("servoHubHole" ~ toString(size(cuts)));
+                fCylinder(context, hid, { "bottomCenter" : vector(E - W - 1 * mm, hy, hz), "topCenter" : vector(E + 1 * mm, hy, hz), "radius" : HOUSING_FIXED.clearanceHole / 2 });
+                cuts = append(cuts, qCreatedBy(hid, EntityType.BODY));
+            }
+        }
+        setVariable(context, "swervo_mauriceServoHubScrew", screwSizeUp(W + SERVO_HUB.flange + 4 * mm + 0.5 * mm));
+
+        // ---- Power panel: right arm, at the rim, on ribs ~20 mm apart (so its underside prints as short bridges) ----
+        const px0 = cHalf + 2 * mm;
+        const px1 = E - W + 0.01 * mm;
+        const ribs = M.panelRibs;
+        const py0 = ribs[0] - M.ribThick / 2;
+        const py1 = ribs[size(ribs) - 1] + M.ribThick / 2;
+        fCuboid(context, id + "panel", { "corner1" : vector(px0, py0, top - SWITCH.panel), "corner2" : vector(px1, py1, top) });
+        adds = append(adds, qCreatedBy(id + "panel", EntityType.BODY));
+        for (var ri = 0; ri < size(ribs); ri += 1)
+        {
+            const rid = id + ("rib" ~ toString(ri));
+            fCuboid(context, rid, { "corner1" : vector(px0, ribs[ri] - M.ribThick / 2, floorTop - 0.01 * mm), "corner2" : vector(px1, ribs[ri] + M.ribThick / 2, top) });
+            adds = append(adds, qCreatedBy(rid, EntityType.BODY));
+            // a wire opening through each rib, near the floor, gable top at BASKET_SLOPE
+            const wx0 = px0 + 6 * mm;
+            const wx1 = px1 - 6 * mm;
+            const wz0 = floorTop + 4 * mm;
+            const wz1 = wz0 + 20 * mm;
+            cuts = append(cuts, prismXZ(context, id + ("ribWires" ~ toString(ri)), ribs[ri] - M.ribThick, ribs[ri] + M.ribThick,
+                    [vector(wx0, wz0), vector(wx1, wz0), vector(wx1, wz1), vector((wx0 + wx1) / 2, wz1 + (wx1 - wx0) / 2 * tan(BASKET_SLOPE)),
+                     vector(wx0, wz1), vector(wx0, wz0)]));
+        }
+        const pxc = (px0 + px1) / 2;
+        // the switch, between the first two ribs (rocker up; it snaps into the panel)
+        const swY = (ribs[0] + ribs[1]) / 2;
+        fCuboid(context, id + "switchHole", { "corner1" : vector(pxc - SWITCH.cutLong / 2, swY - SWITCH.cutShort / 2, top - SWITCH.panel - 1 * mm),
+                "corner2" : vector(pxc + SWITCH.cutLong / 2, swY + SWITCH.cutShort / 2, top + 1 * mm) });
+        cuts = append(cuts, qCreatedBy(id + "switchHole", EntityType.BODY));
+        // the charge port, between the next two: a Powerpole pair dropped in from the top onto a ledge, mating face flush
+        const cpY = (ribs[1] + ribs[2]) / 2;
+        const ppL = POWERPOLE_PAIR.long + 2 * MODULE_PORT.ppFit;
+        const ppS = POWERPOLE_PAIR.short + 2 * MODULE_PORT.ppFit;
+        if (ppL > ribs[2] - ribs[1] - M.ribThick)
+            throw regenError("The charge port doesn't fit between the power panel's ribs.", []);
+        const ledgeZ = top - POWERPOLE_PAIR.length;
+        fCuboid(context, id + "ppLedge", { "corner1" : vector(px0, ribs[1], ledgeZ - 2 * mm), "corner2" : vector(px1, ribs[2], ledgeZ) });
+        adds = append(adds, qCreatedBy(id + "ppLedge", EntityType.BODY));
+        fCuboid(context, id + "ppHole", { "corner1" : vector(pxc - ppS / 2, cpY - ppL / 2, ledgeZ), "corner2" : vector(pxc + ppS / 2, cpY + ppL / 2, top + 1 * mm) });
+        fCuboid(context, id + "ppWires", { "corner1" : vector(pxc - ppS / 2 + 1 * mm, cpY - ppL / 2 + 1 * mm, ledgeZ - 3 * mm), "corner2" : vector(pxc + ppS / 2 - 1 * mm, cpY + ppL / 2 - 1 * mm, ledgeZ + 0.1 * mm) });
+        cuts = concatenateArrays([cuts, [qCreatedBy(id + "ppHole", EntityType.BODY), qCreatedBy(id + "ppWires", EntityType.BODY)]]);
+        // the fuse bay, between the last two: zip-tie slots through its ribs for the inline fuse holders
+        for (var ri in [2, 3])
+        {
+            for (var tz in [floorTop + 35 * mm, floorTop + 65 * mm])
+            {
+                for (var tx in [pxc - 12 * mm, pxc + 12 * mm])
+                {
+                    const tid = id + ("fuseTie" ~ toString(size(cuts)));
+                    fCuboid(context, tid, { "corner1" : vector(tx - FRAME.tieSlotWidth / 2, ribs[ri] - M.ribThick, tz - FRAME.tieSlotHeight / 2),
+                            "corner2" : vector(tx + FRAME.tieSlotWidth / 2, ribs[ri] + M.ribThick, tz + FRAME.tieSlotHeight / 2) });
+                    cuts = append(cuts, qCreatedBy(tid, EntityType.BODY));
+                }
+            }
+        }
+
+        // ---- Front wall: a hole for the face's patch cable, in front of the face basket's keystone ----
+        const kp = basketPlacement(BasketPosition.FRONT) * vector(g.accessoryXs[1], g.yIn, 0 * mm);
+        fCuboid(context, id + "faceCable", { "corner1" : vector(kp[0] - 12 * mm, front - W - 1 * mm, FRAME.faceKeystoneZ - 4 * mm),
+                "corner2" : vector(kp[0] + 12 * mm, front + 1 * mm, FRAME.faceKeystoneZ + MODULE_PORT.keystoneH + 4 * mm) });
+        cuts = append(cuts, qCreatedBy(id + "faceCable", EntityType.BODY));
+
+        // ---- Put it together ----
+        opBoolean(context, id + "join", { "tools" : qUnion(adds), "operationType" : BooleanOperationType.UNION });
+        const maurice = qUnion(adds);
+        opBoolean(context, id + "cut", { "tools" : qUnion(concatenateArrays([cuts, slotTools])), "targets" : maurice,
+                "operationType" : BooleanOperationType.SUBTRACTION });
+        if (params.rimBandOnly)
+        {
+            fCuboid(context, id + "band", { "corner1" : vector(-E - 10 * mm, -E - 10 * mm, bottom - 10 * mm), "corner2" : vector(E + 10 * mm, E + 10 * mm, top - 15 * mm) });
+            opBoolean(context, id + "bandCut", { "tools" : qCreatedBy(id + "band", EntityType.BODY), "targets" : maurice,
+                    "operationType" : BooleanOperationType.SUBTRACTION });
+        }
+        if (params.shrinkPercent != 0)
+            opTransform(context, id + "shrink", { "bodies" : maurice, "transform" : scaleUniformly(1 + params.shrinkPercent / 100, vector(0 * mm, 0 * mm, bottom)) });
+        setProperty(context, { "entities" : maurice, "propertyType" : PropertyType.NAME,
+                "value" : params.rimBandOnly ? "Maurice rim band (slot test)" : "Maurice (" ~ toString(nb) ~ " x 12 V 12 Ah lead-acid; outreach only)" });
+
+        if (params.showContents)
+        {
+            var shows = [];
+            for (var k = 0; k < nb; k += 1)
+            {
+                const yc = yb0 + (k + 0.5) * bd;
+                fCuboid(context, id + ("showBattery" ~ toString(k)), { "corner1" : vector(-B.length / 2, yc - B.width / 2, floorTop), "corner2" : vector(B.length / 2, yc + B.width / 2, floorTop + B.height) });
+                shows = append(shows, [qCreatedBy(id + ("showBattery" ~ toString(k)), EntityType.BODY), "12 V 12 Ah lead-acid battery (placeholder)"]);
+            }
+            fCuboid(context, id + "showHub", { "corner1" : vector(hubX0, -HUB.length / 2, hubZc - HUB.height / 2), "corner2" : vector(hubX0 + HUB.thick, HUB.length / 2, hubZc + HUB.height / 2) });
+            shows = append(shows, [qCreatedBy(id + "showHub", EntityType.BODY), "Control Hub (placeholder)"]);
+            fCuboid(context, id + "showServoHub", { "corner1" : vector(E - W - SERVO_HUB.thick, M.servoHubY - SERVO_HUB.length / 2, shZc - SERVO_HUB.height / 2),
+                    "corner2" : vector(E - W, M.servoHubY + SERVO_HUB.length / 2, shZc + SERVO_HUB.height / 2) });
+            shows = append(shows, [qCreatedBy(id + "showServoHub", EntityType.BODY), "Servo Hub (placeholder)"]);
+            for (var sh in shows)
+                setProperty(context, { "entities" : sh[0], "propertyType" : PropertyType.NAME, "value" : sh[1] });
+        }
+    });
+
 annotation { "Feature Type Name" : "Swervo sled",
              "Feature Type Description" : "A sled for a Swervo basket: battery, power switch, a hub or the Servo Hub, on one wall's rails" }
 export const swervoSled = defineFeature(function(context is Context, id is Id, params is map)

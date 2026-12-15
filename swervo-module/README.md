@@ -270,6 +270,40 @@ robot), not FTC-legal, and it fills the middle that a competition robot keeps fo
 Put a fuse in each battery's lead, right at the battery, and charge it only with a lead-acid charger
 at no more than its rated current (3.6 A for these), with the robot switched off.
 
+### The Maurice (one big print, H2D-size)
+
+Named for Maurice Donatello Grassley ("Mo D Grass"), the mothballed lawn-mowing robot it borrows
+from. **Swervo Maurice** is one printed tub that replaces the back, left and right baskets (and
+the middle tub): the robot's open middle plus arms into the back, left and right bays, 310 mm
+across (`MAURICE.size`), so about 310 × 274 mm on the bed. That's too big for a 256 mm bed
+(REQUIREMENTS.md P2) but fits an H2D. The front basket stays, with the face, unchanged.
+
+- **How it hangs:** on the **inner** dovetail of each module face it meets: both faces of the back
+  modules, the side faces of the front modules (6 tails, an M3 × 10 into each tail's insert, as
+  the baskets). One rigid part holding two perpendicular faces of each back module is enough; the
+  face basket ties the front modules' front faces together as before. The modules need **Custom
+  wiring unticked**: their connector blocks would sit inside it.
+- **Back:** one or two 12 V 12 Ah lead-acid batteries (`SLA_BATTERY`, measure yours), long side
+  across the robot, against the back wall, between stops, a hook-and-loop strap round each (under
+  the floor in a 1.5 mm channel).
+- **Left arm:** the Control Hub on edge, its back on the left wall, USB edge up, plugs facing the
+  middle (about 40 mm of room in front of them); 4 M3s (`#swervo_mauriceHubScrew`) through the
+  wall and its mounting holes to nylocks.
+- **Right arm:** the Servo Hub on its long side against the right wall (4 M3s,
+  `#swervo_mauriceServoHubScrew`, with washers: its holes are #10), and the **power panel** at the
+  rim, on ribs about 20 mm apart (so its underside prints as short bridges): the REV switch
+  snapped into the panel, a Powerpole pair for charging dropped onto a ledge (mating face flush;
+  a drop of CA), and a bay with zip-tie slots for the inline fuse holders. Wire openings through
+  the ribs near the floor.
+- **Front wall:** a hole in front of the face basket's keystone for the face's patch cable.
+
+It's cursed on purpose: outreach only, heavy (about 7 kg of batteries), and not FTC-legal.
+Settings: the dovetail clearance (as the baskets), one or two batteries, "Show what it holds"
+(placeholders), **Shrink compensation** (scales the whole part; PETG shrinks a few tenths of a
+percent, about the dovetails' clearance across 260 mm) and **Rim band only**: just the top
+15 mm, a quick cheap print to check all six slots drop onto the tails before the big one. Prints
+floor down as built.
+
 ### The face: eyes and webcam
 
 Tick **Face** on the Swervo basket feature and the front basket's outer wall
