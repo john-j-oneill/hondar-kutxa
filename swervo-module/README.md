@@ -247,6 +247,29 @@ between its rails, 8 and 24 mm below the rim, for the cable ring round the
 robot's middle (`FRAME.tieSlotZs`), and two rows of M3 holes (38.1 mm apart,
 `FRAME.innerHoleZs`) for bolting things to its middle side, such as the Servo Hub.
 
+### The cursed middle tub (lead-acid, outreach only)
+
+**Swervo middle tub** holds one or two 12 V 12 Ah sealed lead-acid batteries (ExpertPower
+EXP12120 size, 151 × 98 × 95 mm, 101 to the tops of the tabs: `SLA_BATTERY`, measure yours) in the
+robot's open middle, for when you've got them for free. It's one printed tray (232 mm across, so it
+still fits a 256 mm bed), built in robot coordinates, printed floor down as built:
+
+- **Mounting:** a 4 mm plate at each end lies against the left or right basket's inner wall and
+  takes 4 M3s (`#swervo_middleTubScrew`, with nylocks inside the basket) through the wall's two hole
+  rows. Two 45 mm walls along X carry the weight across between them as beams; the floor is level
+  with the baskets' bottoms (15 mm off the floor).
+- **Batteries:** terminals up, long side along Y, side by side along X, between end stops, 1 mm
+  clear a side. A hook-and-loop strap (20 mm) goes round each: over its top, down the outsides of the
+  beams and under the floor in a 1.5 mm channel.
+- **Room:** the tray stays below the inner walls' cable ring (its plates stop under the tie slots),
+  inside the corners' connector blocks, and about 40 mm clear of the front and back baskets.
+
+It breaks the rules on purpose: about 3.5 kg a battery (7 kg for two, more than the rest of the
+robot), not FTC-legal, and it fills the middle that a competition robot keeps for mechanisms
+(REQUIREMENTS.md S7). The side baskets then can't hold Bioenno sleds (their nylocks are inside).
+Put a fuse in each battery's lead, right at the battery, and charge it only with a lead-acid charger
+at no more than its rated current (3.6 A for these), with the robot switched off.
+
 ### The face: eyes and webcam
 
 Tick **Face** on the Swervo basket feature and the front basket's outer wall
