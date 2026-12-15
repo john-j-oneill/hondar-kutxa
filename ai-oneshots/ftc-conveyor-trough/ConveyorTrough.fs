@@ -97,6 +97,13 @@ const SERVO_SHAFT_FROM_END = 10.2 * millimeter;
 const SERVO_TAB_SPACING = 49.5 * millimeter;
 const SERVO_TAB_ACROSS = 10 * millimeter;
 const SERVO_CUTOUT_CLEARANCE = 0.3 * millimeter;  // per side
+const SERVO_HORN_ABOVE_TABS = 19.1 * millimeter;  // horn top to the tabs' underside
+
+// COTS models (rough, for looks only)
+const HEX_ACROSS_FLATS = 5 * millimeter;
+const PULLEY_TOOTH_WIDTH = 10.1 * millimeter;     // REV drawing
+const SHAFT_STICKOUT = 5 * millimeter;            // past the skirt at free ends
+const CORE_HEX_SHAFT_INTO_MOTOR = 20 * millimeter; // Core Hex bore goes right through
 
 // ---------------- Belts & pulleys ----------------
 export enum BeltSize
@@ -174,6 +181,9 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             definition.motorOtherSide is boolean;
         }
 
+        annotation { "Name" : "Add COTS components (pulleys, hex shafts; visual only)", "Default" : true }
+        definition.cots is boolean;
+
         annotation { "Name" : "Placement mate connector (optional)",
                      "Filter" : BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
         definition.placement is Query;
@@ -238,6 +248,59 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         }
 
         // ------------------------------------------------------------------
+        // COTS components: rough pulleys and 5 mm hex shafts, for looks
+        // ------------------------------------------------------------------
+        var cotsNote = "";
+        if (definition.cots)
+        {
+            const cotsId = id + "cots";
+            partQueries = append(partQueries, qCreatedBy(cotsId, EntityType.BODY));
+            const xDrive = g.driveSign * g.halfC;
+            const xIdler = -g.driveSign * g.halfC;
+            const side = g.motorSide;
+            const teeth = PULLEYS[definition.pulley].teeth;
+
+            for (var p in [{ "name" : "Idler", "x" : xIdler }, { "name" : "Drive", "x" : xDrive }])
+            {
+                const pid = cotsId + ("pulley" ~ p.name);
+                roughPulley(context, pid, p.x, g.zAxis, g.pitchDia, g.flangeOD);
+                setProperty(context, { "entities" : qCreatedBy(pid, EntityType.BODY),
+                            "propertyType" : PropertyType.NAME,
+                            "value" : "COTS: " ~ toString(teeth) ~ "T GT2 3mm pulley (" ~ p.name ~ ")" });
+            }
+
+            // Idler shaft: through both skirts, a little past each side
+            const idlerEnd = g.halfW + SHAFT_STICKOUT;
+            // Drive shaft: far end like the idler, motor end depends on the motor
+            var motorEnd = idlerEnd;
+            if (definition.motor == MotorType.CORE_HEX)
+            {
+                motorEnd = g.halfW + CORE_HEX_SHAFT_INTO_MOTOR;
+            }
+            else if (definition.motor == MotorType.HD_HEX)
+            {
+                motorEnd = g.halfW;   // into the gearbox's hex socket, which sits in the skirt
+            }
+            else if (definition.motor == MotorType.SERVO)
+            {
+                motorEnd = g.halfW - SERVO_HORN_ABOVE_TABS;   // meets the servo horn
+            }
+
+            const shafts = [{ "name" : "Idler", "x" : xIdler, "y0" : -idlerEnd, "y1" : idlerEnd },
+                            { "name" : "Drive", "x" : xDrive, "y0" : -side * idlerEnd, "y1" : side * motorEnd }];
+            for (var sh in shafts)
+            {
+                const sid = cotsId + ("shaft" ~ sh.name);
+                hexShaftY(context, sid, sh.x, g.zAxis, sh.y0, sh.y1);
+                const len = roundToPrecision(abs(sh.y1 - sh.y0) / millimeter, 0);
+                setProperty(context, { "entities" : qCreatedBy(sid, EntityType.BODY),
+                            "propertyType" : PropertyType.NAME,
+                            "value" : "COTS: 5mm hex shaft " ~ toString(len) ~ " mm (" ~ sh.name ~ ")" });
+                cotsNote = cotsNote ~ ", " ~ sh.name ~ " shaft ~" ~ toString(len) ~ " mm";
+            }
+        }
+
+        // ------------------------------------------------------------------
         // Optional placement on a mate connector
         // ------------------------------------------------------------------
         if (size(evaluateQuery(context, definition.placement)) > 0)
@@ -257,7 +320,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             "Shaft center distance " ~ toString(roundToPrecision(g.centerDist / millimeter, 2)) ~ " mm, " ~
             "overall length " ~ toString(roundToPrecision((g.xMax - g.xMin) / millimeter, 1)) ~ " mm, " ~
             toString(size(g.tieXs)) ~ " ties (" ~ toString(4 * size(g.tieXs)) ~ " M3x10 screws, " ~
-            toString(4 * size(g.tieXs)) ~ " heat-set inserts)");
+            toString(4 * size(g.tieXs)) ~ " heat-set inserts)" ~ cotsNote);
     });
 
 /** All the sizes and positions, worked out once from the dialog. */
@@ -330,7 +393,7 @@ function computeGeometry(definition is map) returns map
     }
 
     return {
-            "pitchDia" : pitchDia, "centerDist" : centerDist, "halfC" : halfC,
+            "pitchDia" : pitchDia, "flangeOD" : pulley.flangeOD, "centerDist" : centerDist, "halfC" : halfC,
             "R" : R, "t" : t, "halfW" : R + t, "zTop" : R, "zBot" : zBot,
             "xMin" : -halfC - endExt, "xMax" : halfC + endExt,
             "grooveZ" : grooveZ, "floorBot" : floorBot, "zAxis" : zAxis,
@@ -440,6 +503,46 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
             throughY(context, tid + ("tieScrew" ~ toString(i) ~ (k > 0 ? "P" : "N")), hx, g.tieZMid, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
         }
     }
+}
+
+/** Rough GT2 pulley on an axis along Y at (x, z): teeth at the pitch diameter, a flange each side. */
+function roughPulley(context is Context, id is Id, x is ValueWithUnits, z is ValueWithUnits,
+    pitchDia is ValueWithUnits, flangeOD is ValueWithUnits)
+{
+    const hw = PULLEY_WIDTH / 2;
+    const ht = PULLEY_TOOTH_WIDTH / 2;
+    throughY(context, id + "teeth", x, z, -ht, ht, pitchDia / 2);
+    throughY(context, id + "flangeA", x, z, -hw, -ht, flangeOD / 2);
+    throughY(context, id + "flangeB", x, z, ht, hw, flangeOD / 2);
+    opBoolean(context, id + "union", {
+                "tools" : qUnion([qCreatedBy(id + "teeth", EntityType.BODY),
+                            qCreatedBy(id + "flangeA", EntityType.BODY),
+                            qCreatedBy(id + "flangeB", EntityType.BODY)]),
+                "operationType" : BooleanOperationType.UNION
+            });
+}
+
+/** 5 mm hex shaft along Y at (x, z), from y0 to y1. */
+function hexShaftY(context is Context, id is Id, x is ValueWithUnits, z is ValueWithUnits,
+    y0 is ValueWithUnits, y1 is ValueWithUnits)
+{
+    // Sketch plane facing +Y: its x is world X, its y is world -Z
+    const sketchPlane = plane(vector(0 * meter, min(y0, y1), 0 * meter), vector(0, 1, 0), vector(1, 0, 0));
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : sketchPlane });
+    const r = HEX_ACROSS_FLATS / 2 / cos(30 * degree);
+    skRegularPolygon(sketch, "hex", {
+                "center" : vector(x, -z),
+                "firstVertex" : vector(x + r, -z),
+                "sides" : 6
+            });
+    skSolve(sketch);
+    opExtrude(context, id + "extrude", {
+                "entities" : qSketchRegion(id + "sketch"),
+                "direction" : vector(0, 1, 0),
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : abs(y1 - y0)
+            });
+    opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(id + "sketch") });
 }
 
 /** A box between two corners, in any order. */
