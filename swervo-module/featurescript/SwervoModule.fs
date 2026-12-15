@@ -1992,7 +1992,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         for (var pos in [BasketPosition.BACK, BasketPosition.LEFT, BasketPosition.RIGHT, BasketPosition.FRONT])
         {
             const T = basketPlacement(pos);
-            const ptag = pos == BasketPosition.BACK ? "B" : (pos == BasketPosition.LEFT ? "L" : "R");
+            const ptag = pos == BasketPosition.BACK ? "B" : (pos == BasketPosition.LEFT ? "L" : (pos == BasketPosition.RIGHT ? "R" : "F"));
             for (var e in [0, 1])
             {
                 const tag = ptag ~ toString(e);
