@@ -313,8 +313,10 @@ That's too big for a 256 mm bed (REQUIREMENTS.md P2).
   each eye gear in from above between the plates, push the eye and its shaft in from the front
   through the plate, the gear and into the carrier (a drop of CA on the hex), mount the MG90, then
   press the 40T gear onto its spline with both eyes looking the same way, and its M2 screw. The
-  webcam now goes in from the middle, through a way in in the inner wall under the carrier, and
-  slides forward into its bay. The face is then two servos (eyes, brows) wired straight to the
+  webcam now goes in from the middle (lower it into the gap in front of the batteries), through a
+  way in in the inner wall under the carrier, and slides forward into its bay; the way in is wide
+  enough for a hex key straight back to the strap's screws. A hole in the inner wall behind the
+  MG90 leaves room for the end of its body and its wire. The face is then two servos (eyes, brows) wired straight to the
   Servo Hub inside the Maurice, so there's no keystone. Needs the face raised (the carrier's ribs
   must clear the webcam's way in). Prints: eye discs face down with the shafts standing up, gears
   teeth down.

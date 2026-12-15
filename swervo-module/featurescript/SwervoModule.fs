@@ -1354,9 +1354,10 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                         "topCenter" : vector(eyeXs[sgn > 0 ? 1 : 0], faceY + cN1 + 1 * mm, eyeZ), "radius" : G.rearDia / 2 + 0.25 * mm });
                 faceCuts = concatenateArrays([faceCuts, [qCreatedBy(id + ("eyeServoTab" ~ tg), EntityType.BODY), qCreatedBy(id + ("rearBearing" ~ tg), EntityType.BODY)]]);
             }
-            // the webcam now goes in from the robot's middle, through the inner wall, under the carrier
-            const cwg = FACE.camW / 2 + 0.5 * mm;
-            faceCuts = append(faceCuts, faceBox(context, id + "camWayIn", faceY, xMid - cwg - 1 * mm, xMid + cwg + 1 * mm, dN - SLED.railDepth - 0.5 * mm, dN + wall + 1 * mm,
+            // the webcam now goes in from the robot's middle, through the inner wall, under the carrier; wide enough
+            // for a hex key straight back to the strap's screws (outboard of the webcam)
+            const cwg = FACE.camW / 2 + 0.5 * mm + 7 * mm + 3 * mm;
+            faceCuts = append(faceCuts, faceBox(context, id + "camWayIn", faceY, xMid - cwg, xMid + cwg, dN - SLED.railDepth - 0.5 * mm, dN + wall + 1 * mm,
                     FACE.camZ - FACE.camH / 2 - 1.5 * mm, camTop + 1 * mm));
         }
         basket = qUnion(concatenateArrays([solids, bosses, rails, faceParts]));
@@ -2129,7 +2130,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         const faceT = basketPlacement(BasketPosition.FRONT) * transform(vector(0 * mm, M.faceInset, 0 * mm));
         if (params.gearedEyes)
         {
-            const cwg = FACE.camW / 2 + 0.5 * mm + 1 * mm;
+            const cwg = FACE.camW / 2 + 0.5 * mm + 7 * mm + 3 * mm;     // as the face part's way in (see basketBody)
             fCuboid(context, id + "camWayIn", { "corner1" : vector(-cwg, front - W - 1 * mm, FACE.camZ - FACE.camH / 2 - 1.5 * mm),
                     "corner2" : vector(cwg, front + 1 * mm, FACE.camZ + FACE.camH / 2 + 3 * mm) });
             cuts = append(cuts, qCreatedBy(id + "camWayIn", EntityType.BODY));
@@ -2159,6 +2160,16 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         const wallPt = vector(0 * mm, -Eb + W / 2, (bottom + top) / 2);
         const whole = qContainsPoint(qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), wallPt);
         // the dovetail slots last: the front modules' run into the face basket's end walls
+        if (params.gearedEyes)
+        {
+            // and a hole through the face part's inner wall (and this one's front wall) behind the eye servo, for the
+            // end of its body and its wire
+            const eyeZr = top + params.faceRaise - FACE.eyeDrop;
+            const sz = eyeZr + FACE.sg90Length / 2 - FACE.sg90SplineFromEnd;
+            fCuboid(context, id + "eyeServoBack", { "corner1" : vector(-FACE.sg90Width / 2 - 1.5 * mm, front - W - 1 * mm, sz - FACE.sg90Length / 2 - 1.5 * mm),
+                    "corner2" : vector(FACE.sg90Width / 2 + 1.5 * mm, front + 2 * mm, sz + FACE.sg90Length / 2 + 1.5 * mm) });
+            slotTools = append(slotTools, qCreatedBy(id + "eyeServoBack", EntityType.BODY));
+        }
         opBoolean(context, id + "slots", { "tools" : qUnion(slotTools), "targets" : whole, "operationType" : BooleanOperationType.SUBTRACTION });
         if (params.rimBandOnly)
             opDeleteBodies(context, id + "dropFaceParts", { "entities" : qSubtraction(qBodyType(qCreatedBy(id + "face", EntityType.BODY), BodyType.SOLID), whole) });
