@@ -274,13 +274,13 @@ at no more than its rated current (3.6 A for these), with the robot switched off
 
 Named for Maurice Donatello Grassley ("Mo D Grass"), the mothballed lawn-mowing robot it borrows
 from. **Swervo Maurice** is one printed tub in place of all four baskets. One basket to rule them
-all. It's 310 × 322.5 mm on the bed: 310 across (`MAURICE.size`), and from the back arm's end
+all. It's 310 × 320.5 mm on the bed: 310 across (`MAURICE.size`), and from the back arm's end
 (140.5 mm behind the middle, `MAURICE.backReach`, just past the back modules' inner dovetails) to
-the face, which sits 18 mm in from the robot's front edge (`MAURICE.faceInset`) so the whole
+the face, which sits 20 mm in from the robot's front edge (`MAURICE.faceInset`; it's a crab, the eyes needn't be at the very front) so the whole
 thing fits an H2D in single-nozzle mode (325 × 320 mm; nothing here needs support material).
 That's too big for a 256 mm bed (REQUIREMENTS.md P2).
 
-- **The front is the face basket**, built by the same code as ever (moved in 18 mm) and joined
+- **The front is the face basket**, built by the same code as ever (moved in 20 mm) and joined
   on, so the eyes, eyebrows, webcam and their separate printed parts are all as in the next
   section.
 - **The rest** is a plus: the middle square (inside the modules' corners) with arms into the

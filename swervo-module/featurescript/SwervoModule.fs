@@ -1810,9 +1810,10 @@ export const swervoMiddleTub = defineFeature(function(context is Context, id is 
  * 256 mm bed) on purpose. Prints floor down as built. "Rim band only" prints just the top 15 mm, to check all
  * six slots line up before the big print; "Shrink compensation" scales the whole part.
  */
-// Sized for an H2D in single-nozzle mode (325 x 320 mm): 310 across, and 140.5 + (200 - 18) = 322.5 front to back.
+// Sized for an H2D in single-nozzle mode (325 x 320 mm): 310 across, and 140.5 + (200 - 20) = 320.5 front to back.
+// (faceInset can't go past about 20: the face basket's inner wall would reach the middle square.)
 const MAURICE = { "size" : 310 * millimeter, "backReach" : 140.5 * millimeter,   // across (X); the back arm's reach from the middle
-                  "faceInset" : 18 * millimeter,                                  // the face basket, moved in from the robot's front edge "wall" : 3 * millimeter, "floor" : 4 * millimeter, "cornerGap" : 2 * millimeter,
+                  "faceInset" : 20 * millimeter,                                  // the face basket, moved in from the robot's front edge "wall" : 3 * millimeter, "floor" : 4 * millimeter, "cornerGap" : 2 * millimeter,
                   "stopHeight" : 30 * millimeter, "strapWidth" : 22 * millimeter, "strapChannel" : 1.5 * millimeter,
                   "panelRibs" : [-82 * millimeter, -60 * millimeter, -38 * millimeter, -16 * millimeter],   // power panel ribs (y)
                   "ribThick" : 2 * millimeter, "servoHubY" : 48 * millimeter };
@@ -1863,6 +1864,8 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         const a = g.xB - g.xMid;                                           // arms' half-width (between the modules' blocks)
         const cHalf = FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - HOUSING_FIXED.innerEdge - M.cornerGap;   // middle square
         const front = FRAME.robotSize / 2 - FRAME.basketWidth - M.faceInset + 1.5 * mm;  // into the face basket's inner wall, so they join
+        if (front < cHalf + 1 * mm)
+            throw regenError("MAURICE.faceInset is too big: the face basket would reach into the middle square.", []);
         const innerTail = FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - (2 * (-HOUSING_FIXED.outerEdge + FRAME.basketWidth / 2) - FRAME.outerTailU);
         for (var reach in [E, Eb])
         {
