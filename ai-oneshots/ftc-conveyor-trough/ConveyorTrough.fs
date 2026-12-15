@@ -243,12 +243,16 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         // ------------------------------------------------------------------
         for (var half in [{ "name" : "A", "side" : 1 }, { "name" : "B", "side" : -1 }])
         {
+            // The half starts as bodyId's block and gains bossesId's bosses; whichever
+            // id the merged body keeps, this query finds it.
             const bodyId = id + ("half" ~ half.name);
-            partQueries = append(partQueries, qCreatedBy(bodyId, EntityType.BODY));
+            const bossesId = id + ("bosses" ~ half.name);
+            const halfQ = qUnion([qCreatedBy(bodyId, EntityType.BODY), qCreatedBy(bossesId, EntityType.BODY)]);
+            partQueries = append(partQueries, halfQ);
             cornerBox(context, bodyId + "block", vector(g.xMin, 0 * meter, g.zBot), vector(g.xMax, half.side * g.halfW, g.zTop));
             if (definition.exitRoom)
             {
-                // Clear out between the side plates at the exit end (before the bosses go on)
+                // Clear out between the side plates at the exit end
                 cornerBox(context, bodyId + "exitOpen",
                     vector(g.exitSign * g.exitX0, -g.R, g.zBot - g.e), vector(g.exitSign * (g.xMax + g.e), g.R, g.zTop + g.e));
                 opBoolean(context, bodyId + "exitCut", {
@@ -257,20 +261,6 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                             "operationType" : BooleanOperationType.SUBTRACTION
                         });
             }
-            // Bearing bosses on this half's skirt
-            for (var bi = 0; bi < size(g.bearings); bi += 1)
-            {
-                const b = g.bearings[bi];
-                if (b.side == half.side)
-                {
-                    throughY(context, bodyId + ("boss" ~ toString(bi)), b.x, g.zAxis,
-                        b.side * g.bossIn, b.side * (g.R + g.e), g.bossR);
-                }
-            }
-            opBoolean(context, bodyId + "join", {
-                        "tools" : qCreatedBy(bodyId, EntityType.BODY),
-                        "operationType" : BooleanOperationType.UNION
-                    });
             const toolId = id + ("tools" ~ half.name);
             makeTroughTools(context, toolId, g, definition);
             opBoolean(context, id + ("cut" ~ half.name), {
@@ -278,7 +268,30 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                         "targets" : qCreatedBy(bodyId, EntityType.BODY),
                         "operationType" : BooleanOperationType.SUBTRACTION
                     });
-            setProperty(context, { "entities" : qCreatedBy(bodyId, EntityType.BODY),
+
+            // Bearing bosses on this half's skirt: added after the main cuts (the cavity
+            // under the floor would take them away), then the seats cut into them
+            for (var bi = 0; bi < size(g.bearings); bi += 1)
+            {
+                const b = g.bearings[bi];
+                if (b.side == half.side)
+                {
+                    throughY(context, bossesId + ("boss" ~ toString(bi)), b.x, g.zAxis,
+                        b.side * g.bossIn, b.side * (g.R + g.e), g.bossR);
+                }
+            }
+            opBoolean(context, id + ("bossJoin" ~ half.name), {
+                        "tools" : halfQ,
+                        "operationType" : BooleanOperationType.UNION
+                    });
+            const seatToolId = id + ("seatTools" ~ half.name);
+            makeSeatTools(context, seatToolId, g);
+            opBoolean(context, id + ("seatCut" ~ half.name), {
+                        "tools" : qCreatedBy(seatToolId, EntityType.BODY),
+                        "targets" : halfQ,
+                        "operationType" : BooleanOperationType.SUBTRACTION
+                    });
+            setProperty(context, { "entities" : halfQ,
                         "propertyType" : PropertyType.NAME, "value" : "Trough half " ~ half.name });
         }
 
@@ -604,20 +617,6 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
     const xDrive = g.driveSign * halfC;
     const xIdler = -g.driveSign * halfC;
     const side = g.motorSide;
-    // 608 seats: pocket from the boss face (inside) out to the lip, then a hole through the lip
-    for (var bi = 0; bi < size(g.bearings); bi += 1)
-    {
-        const b = g.bearings[bi];
-        throughY(context, tid + ("seat" ~ toString(bi)), b.x, g.zAxis,
-            b.side * (g.bossIn - e), b.side * g.seatOut, (B608_OD + SEAT_OVERSIZE) / 2);
-        throughY(context, tid + ("lip" ~ toString(bi)), b.x, g.zAxis,
-            b.side * (g.seatOut - e), b.side * (g.halfW + e), B608_INNER_RACE / 2 + 0.5 * millimeter);
-        // Assembly hollow: room just inside the boss for the bearing to come up from the
-        // open bottom and slide out into its seat (only cuts anything with small pulleys,
-        // where the seat reaches up under the trough floor)
-        throughY(context, tid + ("assembly" ~ toString(bi)), b.x, g.zAxis,
-            b.side * (g.bossIn - B608_W - 0.5 * millimeter), b.side * g.bossIn, (B608_OD + SEAT_OVERSIZE) / 2);
-    }
 
     const yIn = side * (R - e);
     const yOut = side * (g.halfW + e);
@@ -757,6 +756,26 @@ function prismY(context is Context, id is Id, points is array, y0 is ValueWithUn
                 "endDepth" : abs(y1 - y0)
             });
     opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(id + "sketch") });
+}
+
+/** 608 seats for every bearing: pocket from the boss face (inside) out to the lip, a hole
+ *  through the lip, and room to get the bearing in. Cut after the bosses are on. */
+function makeSeatTools(context is Context, tid is Id, g is map)
+{
+    const e = g.e;
+    for (var bi = 0; bi < size(g.bearings); bi += 1)
+    {
+        const b = g.bearings[bi];
+        throughY(context, tid + ("seat" ~ toString(bi)), b.x, g.zAxis,
+            b.side * (g.bossIn - e), b.side * g.seatOut, (B608_OD + SEAT_OVERSIZE) / 2);
+        throughY(context, tid + ("lip" ~ toString(bi)), b.x, g.zAxis,
+            b.side * (g.seatOut - e), b.side * (g.halfW + e), B608_INNER_RACE / 2 + 0.5 * millimeter);
+        // Assembly hollow: room just inside the boss for the bearing to come up from the
+        // open bottom and slide out into its seat (only cuts anything with small pulleys,
+        // where the seat reaches up under the trough floor)
+        throughY(context, tid + ("assembly" ~ toString(bi)), b.x, g.zAxis,
+            b.side * (g.bossIn - B608_W - 0.5 * millimeter), b.side * g.bossIn, (B608_OD + SEAT_OVERSIZE) / 2);
+    }
 }
 
 /** A box between two corners, in any order. */
