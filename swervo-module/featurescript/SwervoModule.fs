@@ -1019,9 +1019,11 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
         const oE = HOUSING_FIXED.outerEdge;
         const pillarLen = HOUSING_FIXED.cornerPillar;
         const topZ = HOUSING_FIXED.topPlateZ;
-        const top = topZ + HOUSING_FIXED.topPlateThickness;
+        const plateTop = topZ + HOUSING_FIXED.topPlateThickness;
+        // The face can stand taller than the modules (params.faceRaise, the Maurice's): the rim, eyes and brows go up with it.
+        const top = plateTop + ((face && params.faceRaise is ValueWithUnits) ? params.faceRaise : 0 * mm);
         const bottom = FRAME.basketBottom;
-        if (bottom > top - FRAME.tailLength - FRAME.tailTopBelowPlate - 5 * mm)
+        if (bottom > plateTop - FRAME.tailLength - FRAME.tailTopBelowPlate - 5 * mm)
             throw regenError("The basket must reach below the dovetails.", []);
         const wall = FRAME.basketWall;
         const wheelbase = FRAME.robotSize - 2 * oE;
@@ -1031,7 +1033,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
         const yOut = -oE;                                    // flush with the robot's side
         const yIn = yOut + FRAME.basketWidth;               // the tub's inner wall
         const uMid = (yOut + yIn) / 2;
-        const tailTop = top - FRAME.tailTopBelowPlate;
+        const tailTop = plateTop - FRAME.tailTopBelowPlate;
         const c = params.dovetailFit;
         const endThick = FRAME.tailDepth + c + FRAME.slotBacking;   // end wall where the slots are
         const boss = FRAME.tailFlare / 2 + c + 2.5 * mm;            // half-width of the thick part round each slot
@@ -1329,8 +1331,8 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             // (its top a gable at BASKET_SLOPE, so it prints without support)
             const wy0 = FRAME.outerTailU + boss + 2 * mm;
             const wy1 = min(uInner - boss, yIn - wall) - 2 * mm;
-            const wz0 = top - 50 * mm;
-            const wz1 = top - 8 * mm;
+            const wz0 = plateTop - 50 * mm;
+            const wz1 = plateTop - 8 * mm;
             const wzr = max(wz0 + 5 * mm, wz1 - (wy1 - wy0) / 2 * tan(BASKET_SLOPE));
             cuts = append(cuts, prismYZ(context, oid, xw0, xw0 + wall + 2 * mm, [vector(wy0, wz0), vector(wy1, wz0), vector(wy1, wzr),
                     vector((wy0 + wy1) / 2, wz1), vector(wy0, wzr), vector(wy0, wz0)]));
@@ -1343,8 +1345,8 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             for (var tz in FRAME.tieSlotZs)
             {
                 const tid = id + ("tie" ~ toString(ti) ~ "_" ~ toString(roundToPrecision(tz / mm, 0)));
-                fCuboid(context, tid, { "corner1" : vector(g.accessoryXs[ti] - FRAME.tieSlotWidth / 2, yIn - wall - 1 * mm, top - tz - FRAME.tieSlotHeight / 2),
-                        "corner2" : vector(g.accessoryXs[ti] + FRAME.tieSlotWidth / 2, yIn + 1 * mm, top - tz + FRAME.tieSlotHeight / 2) });
+                fCuboid(context, tid, { "corner1" : vector(g.accessoryXs[ti] - FRAME.tieSlotWidth / 2, yIn - wall - 1 * mm, plateTop - tz - FRAME.tieSlotHeight / 2),
+                        "corner2" : vector(g.accessoryXs[ti] + FRAME.tieSlotWidth / 2, yIn + 1 * mm, plateTop - tz + FRAME.tieSlotHeight / 2) });
                 cuts = append(cuts, qCreatedBy(tid, EntityType.BODY));
             }
         }
@@ -1818,6 +1820,7 @@ const MAURICE = { "size" : 310 * millimeter, "backReach" : 140.5 * millimeter,  
                   "panelRibs" : [-82 * millimeter, -60 * millimeter, -38 * millimeter, -16 * millimeter],   // power panel ribs (y)
                   "ribThick" : 2 * millimeter, "servoHubY" : 48 * millimeter };
 const MAURICE_SHRINK_BOUNDS = { (unitless) : [-2, 0, 2] } as RealBoundSpec;
+const FACE_RAISE_BOUNDS = { (millimeter) : [0, 30, 80] } as LengthBoundSpec;
 
 /** A prism: a closed polygon of (x, y) points (absolute), from z0 up to z1. */
 function prismXY(context is Context, id is Id, z0 is ValueWithUnits, z1 is ValueWithUnits, pts is array) returns Query
@@ -1843,6 +1846,8 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         params.twoBatteries is boolean;
         annotation { "Name" : "Include COTS parts (screws, the face's hardware)", "Default" : true }
         params.includeCots is boolean;
+        annotation { "Name" : "Face raised above the modules (eyes, brows and the face part's rim go up with it)" }
+        isLength(params.faceRaise, FACE_RAISE_BOUNDS);
         annotation { "Name" : "Shrink compensation (%; scales the whole part)" }
         isReal(params.shrinkPercent, MAURICE_SHRINK_BOUNDS);
         annotation { "Name" : "Rim band only (the top 15 mm: a quick print to check the slots line up)", "Default" : false }

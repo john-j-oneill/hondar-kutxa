@@ -282,7 +282,9 @@ That's too big for a 256 mm bed (REQUIREMENTS.md P2).
 
 - **The front is the face basket**, built by the same code as ever (moved in 20 mm) and joined
   on, so the eyes, eyebrows, webcam and their separate printed parts are all as in the next
-  section.
+  section. **Face raised** (default 30 mm) stands the face part taller than the modules: its rim,
+  the eyes and the brows go up together (the webcam stays put), so the eyes look out over the
+  top plates. Up to 80 mm; the print is well under the H2D's 325 mm height either way.
 - **The rest** is a plus: the middle square (inside the modules' corners) with arms into the
   left, right and back bays. The whole part hangs on the **inner** dovetail of every module face
   (8 tails; the outer ones are past its edges), an M3 × 10 into each tail's insert as the
