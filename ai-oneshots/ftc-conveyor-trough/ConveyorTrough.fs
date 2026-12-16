@@ -44,8 +44,13 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        The plates sit on top of the halves' side walls and lap down over
 //        the outside of a tab at the exit end: 4 M3 x 12 screws per side from
 //        inside the half into heat-set inserts in the plate (do it before
-//        closing up the halves). Print lying on the outer face, with supports
-//        under the ramp.
+//        closing up the halves). The plates' bottom edge runs level with the
+//        ground as mounted, with a row of M3 holes 16 mm apart for REV
+//        C-channel or 15 mm extrusion. Print lying on the outer face, with
+//        supports under the ramp.
+//    Cross beam 1, 2
+//        Tie the flywheel plates together under the ramp and under the upper
+//        wheel: M3 x 16 through each plate into heat-set inserts in the ends.
 //    Intake flare (part of the halves)
 //        Over the last 3 in at the end away from the exit, the curve gives way
 //        to a flat floor (level with the bottom of the curve, belt groove
@@ -185,7 +190,18 @@ const FLYWHEEL_LINE_TO_GROUND = 25 * degree;  // line from lower axle to upper a
 const RAMP_STOP_BEFORE_NIP = 15 * degree;
 const FLY_PLATE_T = 8 * millimeter;           // plate thickness outside the halves' side walls
 const FLY_PLATE_AROUND = 32 * millimeter;     // plate reaches at least this far around each flywheel axle
-const FLY_PLATE_RAMP_COVER = 108 * millimeter; // plate covers out to this radius from the lower axle, under the ramp
+// Plate mounting: a row of M3 holes along the plate's bottom edge, which runs level with the
+// ground once the trough is tilted up TROUGH_SLOPE. 16 mm apart, they line up with REV's
+// C-channel (REV-41-1752: its hole pattern repeats every 16 mm) and take M3 T-nuts in
+// 15 mm extrusion.
+const PLATE_MOUNT_PITCH = 16 * millimeter;
+const PLATE_MOUNT_EDGE = 8 * millimeter;      // hole row above the bottom edge
+// Cross beams between the flywheel plates, below the ball's path (like the ties: M3
+// screws through each plate into heat-set inserts in the beam ends)
+const BEAM_ALONG = 20 * millimeter;
+const BEAM_HEIGHT = 12 * millimeter;
+const BEAM_RAMP_ANGLE = -55 * degree;         // first beam: under the ramp, this way round from the lower axle
+const BEAM_GAP = 6 * millimeter;              // beams clear the ramp and the upper wheel by this much
 const EXIT_TAB = 60 * millimeter;             // halves' side walls run this far past the exit axle, for the plates
 const LAP_START = 24 * millimeter;            // plates lap down over the tab from here (clear of the exit end motor)
 const LAP_SCREW_XS = [32 * millimeter, 52 * millimeter];  // from the exit axle
@@ -429,6 +445,35 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 setProperty(context, { "entities" : qCreatedBy(plateId, EntityType.BODY),
                             "propertyType" : PropertyType.NAME, "value" : "Flywheel plate " ~ half.name });
             }
+            for (var i = 0; i < size(g.crossBeams); i += 1)
+            {
+                const cb = g.crossBeams[i];
+                const beamId = id + ("beam" ~ toString(i));
+                partQueries = append(partQueries, qCreatedBy(beamId, EntityType.BODY));
+                fCuboid(context, beamId, {
+                            "corner1" : vector(cb.x - BEAM_ALONG / 2, -g.R + TIE_SIDE_GAP, cb.z - BEAM_HEIGHT / 2),
+                            "corner2" : vector(cb.x + BEAM_ALONG / 2, g.R - TIE_SIDE_GAP, cb.z + BEAM_HEIGHT / 2)
+                        });
+                const beamHoleId = id + ("beamHoles" ~ toString(i));
+                for (var sd in [-1, 1])
+                {
+                    for (var k in [-1, 1])
+                    {
+                        fCylinder(context, beamHoleId + ("h" ~ (sd > 0 ? "P" : "N") ~ (k > 0 ? "P" : "N")), {
+                                    "bottomCenter" : vector(cb.x + k * TIE_SCREW_SPACING / 2, sd * (g.R + g.e), cb.z),
+                                    "topCenter" : vector(cb.x + k * TIE_SCREW_SPACING / 2, sd * (g.R - TIE_SIDE_GAP - INSERT_DEPTH), cb.z),
+                                    "radius" : INSERT_HOLE / 2
+                                });
+                    }
+                }
+                opBoolean(context, id + ("beamCut" ~ toString(i)), {
+                            "tools" : qCreatedBy(beamHoleId, EntityType.BODY),
+                            "targets" : qCreatedBy(beamId, EntityType.BODY),
+                            "operationType" : BooleanOperationType.SUBTRACTION
+                        });
+                setProperty(context, { "entities" : qCreatedBy(beamId, EntityType.BODY),
+                            "propertyType" : PropertyType.NAME, "value" : "Cross beam " ~ toString(i + 1) });
+            }
         }
 
         // ------------------------------------------------------------------
@@ -647,7 +692,9 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         if (definition.ramp)
         {
             setVariable(context, "conveyorFlywheelAxleSpacing", g.flyGap);
-            flyNote = ", flywheel axles " ~ toString(roundToPrecision(g.flyGap / millimeter, 1)) ~ " mm apart, 8 M3x12 screws and inserts for the flywheel plates";
+            flyNote = ", flywheel axles " ~ toString(roundToPrecision(g.flyGap / millimeter, 1)) ~ " mm apart, 8 M3x12 screws and inserts for the flywheel plates, " ~
+                toString(4 * size(g.crossBeams)) ~ " M3x16 screws and inserts for the cross beams, " ~
+                toString(size(g.plateMounts)) ~ " mount holes per plate (16 mm apart, level as mounted)";
         }
 
         reportFeatureInfo(context, id,
@@ -762,8 +809,33 @@ function computeGeometry(definition is map) returns map
     const flyFace = FLYWHEEL_WIDTH / 2 + FLY_BOSS_LEN + HD_HEX_DISC_PROUD;
     const flyBearingIn = FLYWHEEL_WIDTH / 2 + FLY_SHOULDER_LEN + SPACER_GAP;
     var lapScrews = [];
+    var crossBeams = [];
+    var plateMounts = [];
     if (definition.ramp)
     {
+        // [u, v] from the lower axle (u toward the exit, v up) to [x, z]
+        const uU = flyGap * cos(flyLineAngle);
+        const vU = flyGap * sin(flyLineAngle);
+        // Beam 1 under the ramp, its nearest corner BEAM_GAP clear of the ramp's underside
+        const rB = rampR + WALL + BEAM_GAP + sqrt((BEAM_ALONG / 2) ^ 2 + (BEAM_HEIGHT / 2) ^ 2);
+        // Beam 2 under the upper wheel
+        for (var uv in [[rB * cos(BEAM_RAMP_ANGLE), rB * sin(BEAM_RAMP_ANGLE)],
+                        [uU, vU - FLYWHEEL_OD / 2 - BEAM_GAP - BEAM_HEIGHT / 2]])
+        {
+            crossBeams = append(crossBeams, { "x" : xLow + exitSign * uv[0], "z" : flyZ + uv[1] });
+        }
+        // Mount holes: along the plate's bottom edge, from past the exit tab to under the upper wheel
+        const vB = zBot - flyZ;
+        const uEnd = flyPlateFront(flyGap, flyLineAngle);
+        const s0 = (EXIT_TAB + PLATE_MOUNT_EDGE - LAP_START) / cos(TROUGH_SLOPE);
+        const s1 = (uEnd - PLATE_MOUNT_EDGE - LAP_START) / cos(TROUGH_SLOPE);
+        for (var k = 0; s0 + k * PLATE_MOUNT_PITCH <= s1; k += 1)
+        {
+            const sk = s0 + k * PLATE_MOUNT_PITCH;
+            const u = LAP_START + sk * cos(TROUGH_SLOPE) + PLATE_MOUNT_EDGE * sin(TROUGH_SLOPE);
+            const v = vB - sk * sin(TROUGH_SLOPE) + PLATE_MOUNT_EDGE * cos(TROUGH_SLOPE);
+            plateMounts = append(plateMounts, { "x" : xLow + exitSign * u, "z" : flyZ + v });
+        }
         for (var lx in LAP_SCREW_XS)
         {
             for (var lz in [zBot + LAP_SCREW_ABOVE_BOTTOM, LAP_SCREW_TOP])
@@ -787,7 +859,7 @@ function computeGeometry(definition is map) returns map
             "flyFace" : flyFace, "flyWebIn" : flyFace - MOTOR_WEB,
             "flyCupR" : (GEARBOX_AF / 2 + GEARBOX_CLEARANCE) / cos(30 * degree) + CUP_WALL,
             "flyBearingIn" : flyBearingIn, "flyBearingOut" : flyBearingIn + B608_W,
-            "lapScrews" : lapScrews,
+            "lapScrews" : lapScrews, "crossBeams" : crossBeams, "plateMounts" : plateMounts,
             "intakeSign" : -exitSign,
             "grooveZ" : grooveZ, "floorBot" : floorBot, "zAxis" : zAxis,
             "pulleyRoom" : pulleyRoom,
@@ -919,20 +991,27 @@ function troughBearing(x is ValueWithUnits, z is ValueWithUnits, side is number,
             "seatOut" : outer - SEAT_LIP, "bossIn" : outer - SEAT_LIP - B608_W };
 }
 
-/** Flywheel plate outline, [x, z] points: around both flywheel axles, over the ramp,
- *  on top of the halves' side walls and down over the exit tab. */
+/** The flywheel plates' front edge, from the lower axle along the travel. */
+function flyPlateFront(flyGap is ValueWithUnits, lineAngle is ValueWithUnits) returns ValueWithUnits
+{
+    return flyGap * cos(lineAngle) + FLY_PLATE_AROUND / cos(22.5 * degree) * cos(lineAngle - 45 * degree);
+}
+
+/** Flywheel plate outline, [x, z] points: around both flywheel axles, down under the ramp
+ *  and the upper wheel to a bottom edge that's level as mounted, on top of the halves'
+ *  side walls and down over the exit tab. */
 function flyPlateOutline(g is map) returns array
 {
     const es = g.exitSign;
     const low = g.flyAxles[0];
     const la = g.flyLineAngle;
     const rc = FLY_PLATE_AROUND / cos(22.5 * degree);   // octagon-ish corners, so the plate is at least FLY_PLATE_AROUND out
-    const rr = FLY_PLATE_RAMP_COVER;
     const uU = g.flyGap * cos(la);                      // upper axle, from the lower one
     const vU = g.flyGap * sin(la);
     const vT = g.zTop - low.z;                          // side wall top
     const vB = g.zBot - low.z;                          // skirt bottom
-    const aEnd = g.rampWrap - 90 * degree;              // where the ramp stops, around the lower axle
+    const uF = flyPlateFront(g.flyGap, la);             // front edge
+    const vF = vB - (uF - LAP_START) * tan(TROUGH_SLOPE); // bottom edge: level with the ground, as mounted
     // [u, v]: u along the travel (toward the exit), v up, from the lower axle
     const uv = [
             [-rc, vT],
@@ -942,11 +1021,8 @@ function flyPlateOutline(g is map) returns array
             [uU + rc * cos(90 * degree + la), vU + rc * sin(90 * degree + la)],
             [uU + rc * cos(45 * degree + la), vU + rc * sin(45 * degree + la)],
             [uU + rc * cos(la), vU + rc * sin(la)],
-            [uU + rc * cos(la - 45 * degree), vU + rc * sin(la - 45 * degree)],
-            [uU + rc * cos(la - 90 * degree), vU + rc * sin(la - 90 * degree)],
-            [rr * cos(aEnd), rr * sin(aEnd)],
-            [rr * cos(aEnd - 25 * degree), rr * sin(aEnd - 25 * degree)],
-            [EXIT_TAB, vB],
+            [uF, vU + rc * sin(la - 45 * degree)],
+            [uF, vF],
             [LAP_START, vB],
             [LAP_START, vT]
         ];
@@ -971,6 +1047,21 @@ function makePlateTools(context is Context, tid is Id, g is map, side is number)
     {
         const ls = g.lapScrews[i];
         throughY(context, tid + ("insert" ~ toString(i)), ls.x, ls.z, side * (g.halfW - e), side * (g.halfW + INSERT_DEPTH), INSERT_HOLE / 2);
+    }
+    // Cross beam screws and the mount hole row
+    for (var i = 0; i < size(g.crossBeams); i += 1)
+    {
+        const cb = g.crossBeams[i];
+        for (var k in [-1, 1])
+        {
+            throughY(context, tid + ("beamScrew" ~ toString(i) ~ (k > 0 ? "P" : "N")), cb.x + k * TIE_SCREW_SPACING / 2, cb.z,
+                side * (g.R - e), side * (g.plateOut + e), M3_CLEARANCE / 2);
+        }
+    }
+    for (var i = 0; i < size(g.plateMounts); i += 1)
+    {
+        const pm = g.plateMounts[i];
+        throughY(context, tid + ("mount" ~ toString(i)), pm.x, pm.z, side * (g.R - e), side * (g.plateOut + e), M3_CLEARANCE / 2);
     }
     // Slot in the ramp's start for the exit pulley and belt (like the trough's pulley pocket)
     const pocketHalf = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE;
