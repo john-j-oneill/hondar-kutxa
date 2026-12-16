@@ -52,7 +52,10 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        under the ramp. Under the ramp, each plate's half of it has a rib
 //        along the centre seam; 4 M3 x 45 through both ribs (nylocks) hold
 //        the plates together. Where a bolt is behind the plate or the exit
-//        tab, a 6.5 mm hole lets the bolt in and a hex key reach it.
+//        tab, a 6.5 mm hole lets the bolt in and a hex key reach it. Just
+//        under the upper wheel, a post (half on each plate, meeting at the
+//        seam) takes one more M3 x 45: head in from plate A's side down a
+//        6.5 mm hole, nylock from plate B's down a 10 mm one.
 //    Intake flare (part of the halves)
 //        Over the last 3 in at the end away from the exit, the curve gives way
 //        to a flat floor (level with the bottom of the curve, belt groove
@@ -212,6 +215,13 @@ const SEAM_RIB_START = 15 * degree;
 const SEAM_RIB_STOP_BEFORE_RAMP_END = 8 * degree;
 const SEAM_BOLTS = 4;
 const SEAM_BOLT_INSET = 6 * degree;           // first and last bolts, from the rib's ends
+// Post under the upper wheel: each plate has half of it, reaching in to the seam, with
+// one more M3 x 45 through both halves (same grip as the rib). The head goes in from
+// plate A's side and the nylock from plate B's, each down a hole from outside the plate.
+const FLY_POST_DIA = 18 * millimeter;
+const FLY_POST_ANGLE = -120 * degree;         // this way round from the upper axle
+const FLY_POST_RIM_GAP = 3 * millimeter;      // clear of the upper wheel's rim
+const FLY_POST_NUT_HOLE = 10 * millimeter;    // room for a nut driver
 const SEAM_TOOL_HOLE = 6.5 * millimeter;      // through whatever's outside a bolt (plate, exit tab): passes the
                                               // bolt and its head in, and a hex key
 const EXIT_TAB = 60 * millimeter;             // halves' side walls run this far past the exit axle, for the plates
@@ -451,6 +461,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 prismY(context, plateId + "web", flyPlateOutline(g), half.side * g.R, half.side * g.plateOut);
                 makeRamp(context, plateId + "ramp", g, half.side);
                 makeSeamRib(context, plateId + "seamRib", g, half.side);
+                throughY(context, plateId + "post", g.flyPost.x, g.flyPost.z, 0 * meter, half.side * (g.R + g.e), FLY_POST_DIA / 2);
                 for (var a in g.flyAxles)
                 {
                     if (half.side == g.flyMotorSide)
@@ -699,7 +710,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         {
             setVariable(context, "conveyorFlywheelAxleSpacing", g.flyGap);
             flyNote = ", flywheel axles " ~ toString(roundToPrecision(g.flyGap / millimeter, 1)) ~ " mm apart, 4 M3x16 screws, 4 M3x16 flat heads and 8 nylocks for the flywheel plates, " ~
-                toString(size(g.seamBolts)) ~ " M3x45 screws and nylocks through the seam rib, " ~
+                toString(size(g.seamBolts) + 1) ~ " M3x45 screws and nylocks through the seam rib and post, " ~
                 toString(size(g.plateMounts)) ~ " mount holes per plate (16 mm apart, level as mounted)";
         }
 
@@ -822,6 +833,7 @@ function computeGeometry(definition is map) returns map
     const flyBearingIn = FLYWHEEL_WIDTH / 2 + FLY_SHOULDER_LEN + SPACER_GAP;
     var lapScrews = [];
     var seamBolts = [];
+    var flyPost = {};
     var plateMounts = [];
     if (definition.ramp)
     {
@@ -834,6 +846,10 @@ function computeGeometry(definition is map) returns map
             const a = a0 + (a1 - a0) * k / (SEAM_BOLTS - 1);
             seamBolts = append(seamBolts, { "x" : xLow + exitSign * rBolt * sin(a), "z" : flyZ - rBolt * cos(a) });
         }
+        const rPost = FLYWHEEL_OD / 2 + FLY_POST_RIM_GAP + FLY_POST_DIA / 2;
+        const uPost = flyGap * cos(flyLineAngle) + rPost * cos(FLY_POST_ANGLE);
+        const vPost = flyGap * sin(flyLineAngle) + rPost * sin(FLY_POST_ANGLE);
+        flyPost = { "u" : uPost, "v" : vPost, "x" : xLow + exitSign * uPost, "z" : flyZ + vPost };
         // Mount holes: level line under the lower axle, from the plate's back edge until the
         // ramp's side wall (inside rampR - R from the axle) would get in the way
         const tilt = TROUGH_SLOPE;
@@ -874,7 +890,7 @@ function computeGeometry(definition is map) returns map
             "flyFace" : flyFace, "flyWebIn" : flyFace - MOTOR_WEB,
             "flyCupR" : (GEARBOX_AF / 2 + GEARBOX_CLEARANCE) / cos(30 * degree) + CUP_WALL,
             "flyBearingIn" : flyBearingIn, "flyBearingOut" : flyBearingIn + B608_W,
-            "lapScrews" : lapScrews, "seamBolts" : seamBolts, "plateMounts" : plateMounts,
+            "lapScrews" : lapScrews, "seamBolts" : seamBolts, "flyPost" : flyPost, "plateMounts" : plateMounts,
             "intakeSign" : -exitSign,
             "grooveZ" : grooveZ, "floorBot" : floorBot, "zAxis" : zAxis,
             "pulleyRoom" : pulleyRoom,
@@ -1063,6 +1079,8 @@ function flyPlateOutline(g is map) returns array
     const vB = g.zBot - low.z;                          // skirt bottom
     const rr = FLY_PLATE_RAMP_COVER;
     const aEnd = g.rampWrap - 90 * degree;              // where the ramp stops, around the lower axle
+    const fp = g.flyPost;                               // a tab round the post under the upper wheel
+    const rt = (FLY_POST_DIA / 2 + 6 * millimeter) / cos(22.5 * degree);
     // [u, v]: u along the travel (toward the exit), v up, from the lower axle
     const uv = [
             [-rc, vT - LAP_REAR_DEPTH],
@@ -1074,6 +1092,11 @@ function flyPlateOutline(g is map) returns array
             [uU + rc * cos(la), vU + rc * sin(la)],
             [uU + rc * cos(la - 45 * degree), vU + rc * sin(la - 45 * degree)],
             [uU + rc * cos(la - 90 * degree), vU + rc * sin(la - 90 * degree)],
+            [fp.u + rt, fp.v],
+            [fp.u + rt * cos(45 * degree), fp.v - rt * sin(45 * degree)],
+            [fp.u, fp.v - rt],
+            [fp.u - rt * cos(45 * degree), fp.v - rt * sin(45 * degree)],
+            [fp.u - rt, fp.v],
             [rr * cos(aEnd), rr * sin(aEnd)],
             [rr * cos(aEnd - 25 * degree), rr * sin(aEnd - 25 * degree)],
             [EXIT_TAB, vB],
@@ -1102,6 +1125,12 @@ function makePlateTools(context is Context, tid is Id, g is map, side is number)
         const ls = g.lapScrews[i];
         throughY(context, tid + ("lapScrew" ~ toString(i)), ls.x, ls.z, side * (g.halfW - e), side * (g.plateOut + e), M3_CLEARANCE / 2);
     }
+    // Post bolt: clearance through the post, then from outside the plate a hole for the
+    // head and a hex key (plate A) or the nylock and a nut driver (plate B)
+    const fp = g.flyPost;
+    throughY(context, tid + "postBolt", fp.x, fp.z, -SEAM_RIB_HALF - e, SEAM_RIB_HALF + e, M3_CLEARANCE / 2);
+    throughY(context, tid + "postAccess", fp.x, fp.z, side * SEAM_RIB_HALF, side * (g.plateOut + e),
+        (side > 0 ? SEAM_TOOL_HOLE : FLY_POST_NUT_HOLE) / 2);
     // Seam rib bolts and the mount hole row
     for (var i = 0; i < size(g.seamBolts); i += 1)
     {
