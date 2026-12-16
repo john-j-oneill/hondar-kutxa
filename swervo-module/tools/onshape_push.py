@@ -36,3 +36,8 @@ for name,e in PS.items():
             print(name, names.get(fid), st.get('featureStatus'), '-', (r.get('result') or {}).get('value'))
     else:
         print(name, "OK")
+    # parts nobody named are usually leftovers (a cut that missed a sliver): list them
+    parts = curl("GET", f"{API}/parts/d/{D}/w/{W}/e/{e}")
+    stray = [p["name"] for p in parts if isinstance(p, dict) and p.get("name", "").startswith("Part ")]
+    if stray:
+        print(name, "unnamed parts (leftovers?):", stray)

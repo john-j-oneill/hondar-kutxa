@@ -1032,7 +1032,9 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
         const plateTop = topZ + HOUSING_FIXED.topPlateThickness;
         // The face can stand taller than the modules (params.faceRaise, the Maurice's): the rim, eyes and brows go up with it.
         const top = plateTop + ((face && params.faceRaise is ValueWithUnits) ? params.faceRaise : 0 * mm);
-        const bottom = FRAME.basketBottom;
+        // The Maurice's face part can start higher (params.faceBottom) and leave the webcam out (params.webcam false).
+        const bottom = (face && params.faceBottom is ValueWithUnits) ? params.faceBottom : FRAME.basketBottom;
+        const webcam = !(face && params.webcam == false);
         if (bottom > plateTop - FRAME.tailLength - FRAME.tailTopBelowPlate - 5 * mm)
             throw regenError("The basket must reach below the dovetails.", []);
         const wall = FRAME.basketWall;
@@ -1071,7 +1073,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
         {
             for (var side in (face ? [1] : [0, 1]))
             {
-                const base = side == 0 ? vector(g.railXs[k], yOut + wall, g.floorTop - 0.01 * mm) : vector(g.railXs[k], yIn - wall, g.floorTop - 0.01 * mm);
+                const base = side == 0 ? vector(g.railXs[k], yOut + wall, bottom + FRAME.basketFloor - 0.01 * mm) : vector(g.railXs[k], yIn - wall, bottom + FRAME.basketFloor - 0.01 * mm);
                 rails = append(rails, dovetailSolidSized(context, id + ("rail" ~ toString(side) ~ "_" ~ toString(k)), base,
                         side == 0 ? vector(0, 1, 0) : vector(0, -1, 0), 0 * mm, 0.5 * mm, top, SLED.railNeck, SLED.railFlare, SLED.railDepth));
             }
@@ -1167,7 +1169,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                         wall - 0.5 * mm, tabN, bottom + FRAME.basketFloor - 0.01 * mm, zTop));
                 faceParts = append(faceParts, faceBox(context, id + ("column" ~ toString(ei)), faceY, min(xOf(tC0), xOf(tC1)), max(xOf(tC0), xOf(tC1)),
                         tabN - 6 * mm, tabN, bottom + FRAME.basketFloor - 0.01 * mm, zb0 + 0.01 * mm));
-                if (zb0 + 1 * mm * tan(BASKET_SLOPE) < FACE.camZ + FACE.camH / 2 + 3 * mm)
+                if (webcam && zb0 + 1 * mm * tan(BASKET_SLOPE) < FACE.camZ + FACE.camH / 2 + 3 * mm)
                     throw regenError("The eye servo cradles come down into the webcam bay: lower FACE.camZ or make the webcam smaller.", []);
                 if (geared)
                 {
@@ -1191,6 +1193,11 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 faceCuts = append(faceCuts, prismXZ(context, id + ("eyeHole" ~ toString(ei)), faceY - 1 * mm, faceY + wall + 0.5 * mm,
                         teardropPoints(ex, eyeZ, holeR, top - 2 * mm)));
             }
+            const camTopZ = FACE.camZ + FACE.camH / 2 + 2 * mm;
+            if (eyeZ - holeR < bottom + FRAME.basketFloor + 1 * mm)
+                throw regenError("The eyes come down below the face part's floor: raise the face.", []);
+            if (webcam)
+            {
             // Webcam bay, low in the middle, behind the eyes' lower halves (1 mm behind the discs). The webcam goes in
             // from behind: lower it in behind the brow servo, slide it forward onto two posts up from the floor,
             // between side walls, against lips on the wall below the eyes; a strap across its back screws into
@@ -1238,6 +1245,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 reportFeatureWarning(context, id, "The webcam's window runs into the eyes' holes: lower FACE.camZ or the eyes.");
             if (!geared && bTabN - 4 * mm + FACE.sg90Height + FACE.camD + 1 * mm > FRAME.basketWidth - FACE.recess - wall)
                 reportFeatureWarning(context, id, "There's no room to lower the webcam in behind the eyebrow servo.");
+            }
 
             // ---- Eyebrow mechanism (fixed parts) ----
             // A key up the wall's back that the lift bar slides on (keeps it level, so both brows move together).
@@ -1258,7 +1266,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             // fin's sides at BASKET_SLOPE too, and so do the ribs' from the plate's back.
             const finHalf = 3 * mm;
             const finTop = bBodyZ - FACE.sg90Length / 2 - 0.5 * mm;     // under the servo's body
-            const finZw = cz1 + 2 * mm;                                // its underside at the wall: above the webcam
+            const finZw = webcam ? camTopZ + 2 * mm : bottom + FRAME.basketFloor - 0.01 * mm;   // its underside at the wall: above the webcam
             const finBackZ = finZw + (bTabN - (wall - 0.5 * mm)) * sk;
             if (finBackZ > bpz0 || finTop > capTop || finTop < bpz0 + 4.5 * mm)
                 throw regenError("The fin under the eyebrow servo doesn't fit between the webcam and the servo: check the face.", []);
@@ -1333,7 +1341,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             faceParts = append(faceParts, faceBox(context, id + "carrier", faceY, xMid - halfW, xMid + halfW, cN0, cN1, cz0g, cz1g));
             const zR = cz0g - (dN - cN1) * tan(BASKET_SLOPE);              // the ribs' undersides, at the inner wall
             const camTop = FACE.camZ + FACE.camH / 2 + 2 * mm;
-            if (zR < camTop + 3 * mm)
+            if (zR < (webcam ? camTop + 3 * mm : bottom + FRAME.basketFloor))
                 throw regenError("The geared eyes' carrier comes down into the webcam's way in: raise the face.", []);
             var ribXs = [];
             for (var rx in G.ribXs)
@@ -1357,7 +1365,8 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             // the webcam now goes in from the robot's middle, through the inner wall, under the carrier; wide enough
             // for a hex key straight back to the strap's screws (outboard of the webcam)
             const cwg = FACE.camW / 2 + 0.5 * mm + 7 * mm + 3 * mm;
-            faceCuts = append(faceCuts, faceBox(context, id + "camWayIn", faceY, xMid - cwg, xMid + cwg, dN - SLED.railDepth - 0.5 * mm, dN + wall + 1 * mm,
+            if (webcam)
+                faceCuts = append(faceCuts, faceBox(context, id + "camWayIn", faceY, xMid - cwg, xMid + cwg, dN - SLED.railDepth - 0.5 * mm, dN + wall + 1 * mm,
                     FACE.camZ - FACE.camH / 2 - 1.5 * mm, camTop + 1 * mm));
         }
         basket = qUnion(concatenateArrays([solids, bosses, rails, faceParts]));
@@ -1471,6 +1480,8 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             if (geared)
                 eyeGears(context, id + "eyeGears", faceY, xMid, eyeXs, eyeZ, tabN);
             browParts(context, id + "brows", faceY, xMid, top, eyeXs, params.includeCots);
+            if (webcam)
+            {
             // Webcam strap: across the webcam's back, an M3 x 8 into each side wall's insert.
             const sw = FACE.camW / 2 + 0.5 * mm + 7 * mm;
             const cd = wall + 1 * mm + FACE.camD + 0.5 * mm;
@@ -1489,6 +1500,7 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
                 }
             }
             setProperty(context, { "entities" : strap, "propertyType" : PropertyType.NAME, "value" : "Webcam strap" });
+            }
             // The SG90s and the webcam aren't modelled here: they go in in the assembly, on these.
             const cwM = FACE.camW / 2 + 0.5 * mm;
             const browSpline = top - FACE.browDrop - FACE.browScrewAbovePin;
@@ -1510,7 +1522,8 @@ function basketBody(context is Context, id is Id, params is map, face is boolean
             }
             faceMates = append(faceMates, { "origin" : vector(xMid, faceY + browSplineN, browSpline), "x" : vector(0, 0, -1), "z" : vector(0, -1, 0),
                     "inside" : vector(xMid, faceY + browTabN - 1.5 * mm, browBodyZ + FACE.sg90TabSpan / 2 + 2 * mm), "name" : "SG90 spline top (eyebrows)" });
-            faceMates = append(faceMates, { "origin" : vector(xMid, faceY + wall + 1 * mm, FACE.camZ), "x" : vector(1, 0, 0), "z" : vector(0, -1, 0),
+            if (webcam)
+                faceMates = append(faceMates, { "origin" : vector(xMid, faceY + wall + 1 * mm, FACE.camZ), "x" : vector(1, 0, 0), "z" : vector(0, -1, 0),
                     "inside" : vector(xMid - cwM - 2 * mm, faceY + wall + 6 * mm, FACE.camZ), "name" : "Webcam lens (front face)" });
         }
 
@@ -1913,7 +1926,10 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                 const xf = e == 0 ? g.xA : g.xB;
                 const x0 = e == 0 ? g.xA : g.xB - endThick;
                 // (out to the outer wall, so there's no gap beside it; trimmed to the outline when it's all joined)
-                fCuboid(context, id + ("boss" ~ tag), { "corner1" : vector(x0, -HOUSING_FIXED.outerEdge, bottom), "corner2" : vector(x0 + endThick, u + boss, top) });
+                // (not at the front: the face part fills that bay, and its end walls already reach the face)
+                const reachOut = (FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge) - (pos == BasketPosition.BACK ? Eb : E) - 1 * mm;   // just into the outer wall
+                fCuboid(context, id + ("boss" ~ tag), { "corner1" : vector(x0, pos == BasketPosition.FRONT ? u - boss : reachOut, bottom),
+                        "corner2" : vector(x0 + endThick, u + boss, top) });
                 opTransform(context, id + ("bossMove" ~ tag), { "bodies" : qCreatedBy(id + ("boss" ~ tag), EntityType.BODY), "transform" : T });
                 bossTools = append(bossTools, qCreatedBy(id + ("boss" ~ tag), EntityType.BODY));
                 var these = [dovetailSolid(context, id + ("slot" ~ tag), vector(xf, u, bottom - 1 * mm), n, c, 2 * mm, tailTop + c),
@@ -2040,18 +2056,19 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         adds = concatenateArrays([[shell], adds]);
         opBoolean(context, id + "join", { "tools" : qUnion(adds), "operationType" : BooleanOperationType.UNION });
         const maurice = qUnion(adds);
-        const outside = prismXY(context, id + "outside", bottom - 1 * mm, top + 1 * mm, [vector(-E - 50 * mm, -Eb - 50 * mm), vector(E + 50 * mm, -Eb - 50 * mm),
-                vector(E + 50 * mm, front - 1 * mm), vector(-E - 50 * mm, front - 1 * mm), vector(-E - 50 * mm, -Eb - 50 * mm)]);
+        const big = FRAME.robotSize;
+        const outside = prismXY(context, id + "outside", bottom - 1 * mm, top + 1 * mm, [vector(-big, -big), vector(big, -big),
+                vector(big, front - 1 * mm), vector(-big, front - 1 * mm), vector(-big, -big)]);
         const inside = prismXY(context, id + "outline", bottom - 2 * mm, top + 2 * mm, plus(0 * mm));
         opBoolean(context, id + "outsideOnly", { "tools" : inside, "targets" : outside, "operationType" : BooleanOperationType.SUBTRACTION });
         opBoolean(context, id + "trim", { "tools" : outside, "targets" : maurice, "operationType" : BooleanOperationType.SUBTRACTION });
         opBoolean(context, id + "cut", { "tools" : qUnion(cuts), "targets" : maurice,
                 "operationType" : BooleanOperationType.SUBTRACTION });
         // ---- The front: the face basket, as ever, joined on ----
-        const faceMates = basketBody(context, id + "face", mergeMaps(params, { "tailSlots" : false }), true);
+        const faceMates = basketBody(context, id + "face", mergeMaps(params, { "tailSlots" : false, "faceBottom" : bottom, "webcam" : false }), true);
         opTransform(context, id + "faceMove", { "bodies" : qCreatedBy(id + "face", EntityType.BODY), "transform" : faceT });
         const faceSolids = qBodyType(qCreatedBy(id + "face", EntityType.BODY), BodyType.SOLID);
-        const faceBasket = qContainsPoint(faceSolids, vector(0 * mm, (front + FRAME.robotSize / 2 - M.faceInset) / 2, FRAME.basketBottom + 1.5 * mm));
+        const faceBasket = qContainsPoint(faceSolids, vector(0 * mm, (front + FRAME.robotSize / 2 - M.faceInset) / 2, bottom + 1.5 * mm));
         if (size(evaluateQuery(context, faceBasket)) != 1)
             throw regenError("Couldn't find the face basket to join to the Maurice.", []);
         opBoolean(context, id + "joinFace", { "tools" : qUnion([maurice, faceBasket]), "operationType" : BooleanOperationType.UNION });

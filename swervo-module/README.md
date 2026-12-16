@@ -259,9 +259,10 @@ crab, the eyes needn't be at the very front). The side walls bow in 8 mm at thei
 nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
 
 - **The front is the face basket**, built by the same code as ever (moved in 20 mm) and joined
-  on, so the eyes, eyebrows, webcam and their separate printed parts are all as in the next
-  section. **Face raised** (default 30 mm) stands the face part taller than the modules: its rim,
-  the eyes and the brows go up together (the webcam stays put), so the eyes look out over the
+  on, so the eyes, eyebrows and their separate printed parts are as in the next section, but
+  **without the webcam**, so the face part starts at the same height as the rest of the tray
+  (it only needs to reach down to the bottoms of the eyes). **Face raised** (default 30 mm) stands the face part taller than the modules: its rim,
+  the eyes and the brows go up together, so the eyes look out over the
   top plates. Up to 80 mm; the print is well under the H2D's 325 mm height either way.
 - **The rest** is a plus: the middle square (inside the modules' corners) with arms into the
   left, right and back bays. The whole part hangs on the **inner** dovetail of every module face
@@ -299,13 +300,10 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
   their undersides at 35°. The module (about 1.43) comes from the eyes' spacing. To fit: drop
   each eye gear in from above between the plates, push the eye and its shaft in from the front
   through the plate, the gear and into the carrier (a drop of CA on the hex), mount the MG90, then
-  press the 40T gear onto its spline with both eyes looking the same way, and its M2 screw. The
-  webcam now goes in from under the Maurice's tray (from the robot's middle, below it), through a
-  way in in the face part's inner wall under the carrier, and slides forward into its bay; the way in is wide
-  enough for a hex key straight back to the strap's screws. A hole in the inner wall behind the
+  press the 40T gear onto its spline with both eyes looking the same way, and its M2 screw. A hole in the inner wall behind the
   MG90 leaves room for the end of its body and its wire. The face is then two servos (eyes, brows) wired straight to the
   Servo Hub inside the Maurice, so there's no keystone. Needs the face raised (the carrier's ribs
-  must clear the webcam's way in). Prints: eye discs face down with the shafts standing up, gears
+  must clear its floor). Prints: eye discs face down with the shafts standing up, gears
   teeth down.
 - **Lid** (on by default): a 3 mm plate over the middle and the back arm (the batteries), sitting
   on the rim and kept in place by short lips inside the walls (3.5 mm deep, clear of the
