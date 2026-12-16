@@ -205,7 +205,8 @@ const PLATE_WAIST = 8 * millimeter;           // top edge dips this much between
 const SOFT_EDGE = 1.8 * millimeter;           // on 4 mm walls and plates
 const BLEND = 4 * millimeter;                 // where parts of a plate meet
 const FLARE_LIP_ROUND = 20 * millimeter;      // flare wall's top corner at the mouth
-const FLARE_GUSSET_SLOPE = 35 * degree;       // underside of the flare's gusset, from the print bed
+const FLARE_GUSSET_SLOPE = 35 * degree;
+const EXIT_TRANSITION = 40 * millimeter;      // trough's curve lifts over this to meet the ramp flush       // underside of the flare's gusset, from the print bed
 // Plate mounting: a row of M3 holes below the lower flywheel, on a line that's level with
 // the ground once the trough is tilted up TROUGH_SLOPE, in plate that's there anyway. 16 mm
 // apart, they line up with REV's C-channel (REV-41-1752: its hole pattern repeats every
@@ -508,11 +509,15 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             }
             if (definition.ramp)
             {
-                // Where the ball leaves the trough for the ramp: round over the curve's end
-                softFillet(context, softId + "exit",
-                    qCoincidesWithPlane(qOwnedByBody(halfQ, EntityType.EDGE),
-                        plane(vector(g.exitSign * g.halfC, 0 * meter, 0 * meter), vector(1, 0, 0))),
-                    SOFT_EDGE, "half " ~ half.name ~ " exit edge", softFails);
+                // The ball rolls over the exit pulley's pocket onto the ramp: round over the
+                // pocket's edges
+                const pocketHalf = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE;
+                softFillet(context, softId + "pocket",
+                    qUnion([qCoincidesWithPlane(qOwnedByBody(halfQ, EntityType.EDGE),
+                                plane(vector(g.exitSign * (g.halfC - g.pulleyRoom), 0 * meter, 0 * meter), vector(1, 0, 0))),
+                            qCoincidesWithPlane(qOwnedByBody(halfQ, EntityType.EDGE),
+                                plane(vector(0 * meter, half.side * pocketHalf, 0 * meter), vector(0, 1, 0)))]),
+                    SOFT_EDGE, "half " ~ half.name ~ " pulley pocket", softFails);
             }
             // Round over the rim (both edges of the walls' tops) and the outer corners at the
             // ends; the skirt's bottom (the print bed) stays sharp
@@ -578,7 +583,17 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                         });
                 // Ramp's end, where the ball leaves it for the upper wheel: rounded over
                 const w = g.rampWrap;
-                softFillet(context, id + ("plateSoft" ~ half.name),
+                const softPlate = id + ("plateSoft" ~ half.name);
+                // The pulley's slot in the ramp's start, where the ball rolls over it
+                const pocketHalf = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE;
+                const plateEdges = qOwnedByBody(qCreatedBy(plateId, EntityType.BODY), EntityType.EDGE);
+                softFillet(context, softPlate + "slot",
+                    qUnion([qCoincidesWithPlane(plateEdges,
+                                plane(vector(g.exitSign * (g.halfC + g.pulleyRoom), 0 * meter, 0 * meter), vector(1, 0, 0))),
+                            qCoincidesWithPlane(plateEdges,
+                                plane(vector(0 * meter, half.side * pocketHalf, 0 * meter), vector(0, 1, 0)))]),
+                    SOFT_EDGE, "plate " ~ half.name ~ " pulley slot", softFails);
+                softFillet(context, softPlate + "rampEnd",
                     qCoincidesWithPlane(qOwnedByBody(qCreatedBy(plateId, EntityType.BODY), EntityType.EDGE),
                         plane(vector(g.exitSign * g.halfC, 0 * meter, g.flyZ), vector(g.exitSign * cos(w), 0, sin(w)))),
                     SOFT_EDGE, "plate " ~ half.name ~ " ramp end", softFails);
@@ -1017,6 +1032,38 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
         {
             boreLo = -(g.xEndIn - FLARE_LENGTH);
         }
+    }
+    // With the hookshot, the last stretch before the exit axle lifts the curve to meet the
+    // ramp's start flush (the ramp starts at the top of the belt)
+    if (definition.ramp)
+    {
+        const xT = g.exitSign * (halfC - EXIT_TRANSITION);
+        if (g.exitSign > 0)
+        {
+            boreHi = xT;
+        }
+        else
+        {
+            boreLo = xT;
+        }
+        const lift = g.rampZ0;
+        const xEnd = g.exitSign * (halfC + e);
+        for (var k in [0, 1])
+        {
+            const sid = tid + ("liftProfile" ~ toString(k));
+            const sk = newSketchOnPlane(context, sid, {
+                        "sketchPlane" : plane(vector(k == 0 ? xT : xEnd, 0 * meter, 0 * meter), vector(1, 0, 0), vector(0, 1, 0)) });
+            skCircle(sk, "circle", { "center" : vector(0 * meter, R + (k == 0 ? 0 * meter : lift * (EXIT_TRANSITION + e) / EXIT_TRANSITION)),
+                        "radius" : R });
+            skSolve(sk);
+        }
+        opLoft(context, tid + "lift", {
+                    "profileSubqueries" : [qSketchRegion(tid + "liftProfile0"), qSketchRegion(tid + "liftProfile1")],
+                    "bodyType" : ToolBodyType.SOLID
+                });
+        opDeleteBodies(context, tid + "deleteLiftProfiles", {
+                    "entities" : qUnion([qCreatedBy(tid + "liftProfile0", EntityType.BODY), qCreatedBy(tid + "liftProfile1", EntityType.BODY)])
+                });
     }
     fCylinder(context, tid + "bore", {
                 "bottomCenter" : vector(boreLo, 0 * meter, R),
