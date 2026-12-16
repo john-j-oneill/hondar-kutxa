@@ -571,6 +571,20 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                                 plane(vector(0 * meter, half.side * pocketHalf, 0 * meter), vector(0, 1, 0)))]),
                     SOFT_EDGE, "half " ~ half.name ~ " pulley pocket", softFails);
             }
+            if (definition.flare)
+            {
+                // The V over the intake pulley's pocket: round its edges like the pocket's
+                const pH = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE;
+                const xs = g.intakeSign;
+                const x0 = xs * (g.halfC - g.pulleyRoom);
+                const vD = pH * tan(PRINT_OVERHANG);
+                softFillet(context, softId + "pocketV",
+                    qUnion([qCoincidesWithPlane(qOwnedByBody(halfQ, EntityType.EDGE),
+                                plane(vector(x0, pH, 0 * meter), normalize(vector(pH / meter, -xs * vD / meter, 0)))),
+                            qCoincidesWithPlane(qOwnedByBody(halfQ, EntityType.EDGE),
+                                plane(vector(x0, -pH, 0 * meter), normalize(vector(pH / meter, xs * vD / meter, 0))))]),
+                    SOFT_EDGE, "half " ~ half.name ~ " intake pocket V", softFails);
+            }
             // Round over the rim (both edges of the walls' tops) and the outer corners at the
             // ends; the skirt's bottom stays sharp
             softFillet(context, softId + "rim",
@@ -1288,14 +1302,16 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
     // Standing on the intake mouth, the floor over the intake end's pulley pocket would start
     // as a flat ceiling: end it in a V instead, growing in from each side of the pocket at
     // PRINT_OVERHANG (the groove's chamfer moves along with the V's point)
-    const pocketHalfV = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE + SOFT_EDGE + 1 * millimeter;   // past the pocket's round
+    // (the V starts right at the pocket's sides, so its slopes carry straight on from them,
+    // and its edges are rounded like the pocket's so the rounds run on up without a step)
+    const pocketHalfV = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE;
     const vDepth = definition.flare ? pocketHalfV * tan(PRINT_OVERHANG) : 0 * meter;
     if (definition.flare)
     {
         const xs = g.intakeSign;
         const x0 = xs * (halfC - g.pulleyRoom);   // the intake pocket's wall
         prismZ(context, tid + "pocketV", [
-                    [x0 + xs * e, pocketHalfV], [x0 - xs * vDepth, 0 * meter], [x0 + xs * e, -pocketHalfV]
+                    [x0 + xs * 5 * millimeter, pocketHalfV], [x0, pocketHalfV], [x0 - xs * vDepth, 0 * meter], [x0, -pocketHalfV], [x0 + xs * 5 * millimeter, -pocketHalfV]
                 ], g.zBot - e, R);
     }
     for (var s in [-1, 1])
@@ -1365,6 +1381,40 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
                             [xDrive + r1 * ca + w1 * sa, g.zAxis + r1 * sa - w1 * ca],
                             [xDrive + r0 * ca + w0 * sa, g.zAxis + r0 * sa - w0 * ca]
                         ], yIn, yOut);
+            }
+        }
+        // Screw holes beside the hub and above it each peak on their own, so the wall
+        // between them and the hub's point hangs from a notch: a slicer starts that in
+        // mid-air and supports it. One roof at the print overhang over all of them
+        // (through each such hole's point) takes the notches out; the screw heads
+        // still bear all round below it.
+        if (up != 0 && m.boltCircle / 2 - M3_CLEARANCE / 2 < m.hubDia / 2 + 1 * millimeter)
+        {
+            const rr = M3_CLEARANCE / 2;
+            const tipUp = rr / cos(PRINT_OVERHANG);
+            var hG = 0 * meter;
+            for (var i = 0; i < m.holeCount; i += 1)
+            {
+                const a = m.holeAngle + i * (360 * degree) / m.holeCount;
+                const u = up * m.boltCircle / 2 * cos(a);
+                const sv = m.boltCircle / 2 * sin(a);
+                if (u > 0.01 * millimeter && abs(sv) > 0.01 * millimeter)
+                    hG = max(hG, u + tipUp + abs(sv) * tan(PRINT_OVERHANG));
+            }
+            for (var i = 0; i < m.holeCount; i += 1)
+            {
+                const a = m.holeAngle + i * (360 * degree) / m.holeCount;
+                const u = up * m.boltCircle / 2 * cos(a);
+                const sv = m.boltCircle / 2 * sin(a);
+                if (u > 0.01 * millimeter && abs(sv) > 0.01 * millimeter)
+                {
+                    prismY(context, tid + ("motorRoof" ~ toString(i)), [
+                                [xDrive, g.zAxis],
+                                [xDrive + up * u, g.zAxis + sv],
+                                [xDrive + up * (u + tipUp), g.zAxis + sv],
+                                [xDrive + up * hG, g.zAxis]
+                            ], yIn, yOut);
+                }
             }
         }
     }
