@@ -26,4 +26,13 @@ for name,e in PS.items():
     d=curl("GET",f"{API}/partstudios/d/{D}/w/{W}/e/{e}/features")
     names={f['featureId']:f.get('name') for f in d.get('features',[])}
     bad=[(names.get(k),v.get('featureStatus')) for k,v in d.get('featureStates',{}).items() if v.get('featureStatus') not in ('OK','INFO')]
-    print(name, "OK" if not bad else bad)
+    if bad:
+        # read each failing feature's message (getFeatureError) through the FeatureScript evaluator
+        for fid, st in d.get('featureStates', {}).items():
+            if st.get('featureStatus') in ('OK', 'INFO'):
+                continue
+            q = {"script": "function(context is Context, queries) { return getFeatureError(context, makeId(\"%s\")); }" % fid, "queries": {}}
+            r = curl("POST", f"{API}/partstudios/d/{D}/w/{W}/e/{e}/featurescript", q)
+            print(name, names.get(fid), st.get('featureStatus'), '-', (r.get('result') or {}).get('value'))
+    else:
+        print(name, "OK")

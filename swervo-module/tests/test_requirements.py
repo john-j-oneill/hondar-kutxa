@@ -267,21 +267,33 @@ def test_F2_hubs_and_batteries_fit():
     inside = FR["basketWidth"] - 2 * FR["basketWall"]
     assert C["HUB"]["thick"] + C["SLED"]["bracket"] < inside
     assert C["BIOENNO_6AH"]["thick"] < inside
-    # the Maurice: REV battery flat in the left arm, Control Hub flat at the back of the middle, both clear of the
-    # dovetail bosses and screws
+    # the Maurice: Control Hub flat at the back, REV battery flat at the front left, Servo Hub flat at the front right,
+    # all inside the middle and clear of the dovetails, their bosses and the screws' key room
     a = (FR["robotSize"] - 2 * H["outerEdge"]) / 2 - H["innerEdge"] - FR["blockJut"]
     c_half = FR["robotSize"] / 2 - H["outerEdge"] - H["innerEdge"] - M["cornerGap"]
-    bat = C["BATTERY"]
-    bx1 = -M["size"] / 2 + M["wall"] + bat["height"] + 1
-    hx1 = bx1 + M["wall"] + 3 + C["HUB"]["length"]
-    assert hx1 <= min(a, c_half) - M["wall"] - 1, f"the Control Hub reaches x {hx1:.1f}"
-    end_thick = FR["tailDepth"] + C["DOVETAIL_FIT_BOUNDS"] + FR["slotBacking"]
-    head_face = a - end_thick
-    lane_y = head_face - M["keyRoom"]                            # the side arms' screws' key room starts here (|y|)
-    assert bat["length"] / 2 + 0.5 + M["wall"] < lane_y, "the battery pocket runs into the left arm's dovetail screws' key room"
+    front = FR["robotSize"] / 2 - FR["basketWidth"] - M["faceInset"] + 1.5
+    E, W = M["size"] / 2, M["wall"]
+    hub, bat, sh = C["HUB"], C["BATTERY"], C["SERVO_HUB"]
+    assert hub["length"] / 2 <= a - W - 1
+    inner_tail = FR["robotSize"] / 2 - H["outerEdge"] - (2 * (-H["outerEdge"] + FR["basketWidth"] / 2) - FR["outerTailU"])
+    boss = FR["tailFlare"] / 2 + C["DOVETAIL_FIT_BOUNDS"] + 2.5
+    hy1 = -inner_tail + boss + 0.5 + hub["height"]
+    by0 = hy1 + W + 1
+    by1 = by0 + bat["height"] + 1
+    assert by1 + W <= front - W - 1, "the battery doesn't fit in front of the Control Hub"
+    bx0 = -(E - W - M["bow"]) + 0.5
+    bx1 = bx0 + bat["length"] + 1
+    sx1 = bx1 + W + 25 + sh["height"]
+    assert sx1 <= c_half - W - 1, f"the Servo Hub reaches x {sx1:.1f}"
+    assert by0 + sh["length"] <= front - W - 1
     rim = H["topPlateZ"] + H["topPlateThickness"]
+    floor_top = rim - M["depth"] + M["floor"]
+    end_thick = FR["tailDepth"] + C["DOVETAIL_FIT_BOUNDS"] + FR["slotBacking"]
+    head_z = H["topPlateZ"] - FR["screwDrop"]
+    assert floor_top + bat["thick"] < head_z - 2.75 - 1, "the battery sits up in the left arm's dovetail screws' key room"
+    assert M["depth"] - M["floor"] >= hub["thick"] + 20, "no room for the Control Hub's plugs under the lid"
     assert rim - M["depth"] <= rim - FR["tailTopBelowPlate"] - FR["tailLength"] - 3, "the tray doesn't reach below the dovetails"
-    assert M["depth"] - M["floor"] >= C["HUB"]["thick"] + 20, "no room for the Control Hub's plugs under the lid"
+    assert end_thick > 0
 
 
 def test_A3_battery_swaps_with_the_lid_on():

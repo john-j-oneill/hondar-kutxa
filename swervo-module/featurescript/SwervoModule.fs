@@ -1769,12 +1769,12 @@ export const swervoHubHat = defineFeature(function(context is Context, id is Id,
  * basket's own outer ones would be outside the part, so it gets none of its own). One rigid part holding two perpendicular faces of each module is
  * plenty.
  * It's a shallow tray (MAURICE.depth below the rim, just below the dovetails); the face part keeps its full depth.
- *   - Left arm: the REV battery lying flat in an open pocket against the left wall, outside the lid, a
- *     hook-and-loop strap over it through two floor slots, and a finger notch to lift it out: quick swaps.
- *   - Middle (under the lid): the Control Hub lying flat at the back, plugs up, USB edge toward the front,
- *     bolted down through the floor.
- *   - Right arm: the Servo Hub on edge against the right wall, bolted through it, and the power panel at the
- *     rim: the REV switch, a Powerpole pair for charging, and a bay for the fuse holders.
+ * The sides reach no further than the back, and the side walls bow in a little (MAURICE.bow).
+ *   - Front left: the REV battery lying flat in an open pocket, outside the lid, a hook-and-loop strap over it
+ *     through two floor slots, and a finger notch to lift it out: quick swaps (charge it on REV's charger).
+ *   - Back (under the lid): the Control Hub lying flat, plugs up, USB edge toward the front, bolted down.
+ *   - Front right (under the lid): the Servo Hub lying flat, plugs up, bolted down.
+ *   - Right arm: the REV switch in a small panel at the rim.
  *   - Every dovetail has its M3, and keyRoom clear in front of its head (and open above) for a hex key.
  *   - Front wall: a hole for the face's patch cable into the face basket's keystone.
  * Needs the modules with Custom wiring unticked (their connector blocks would sit inside it). Breaks P2 (a
@@ -1783,15 +1783,15 @@ export const swervoHubHat = defineFeature(function(context is Context, id is Id,
  */
 // Sized for an H2D in single-nozzle mode (325 x 320 mm): 310 across, and 140.5 + (200 - 20) = 320.5 front to back.
 // (faceInset can't go past about 20: the face basket's inner wall would reach the middle square.)
-const MAURICE = { "size" : 310 * millimeter, "backReach" : 140.5 * millimeter,   // across (X); the back arm's reach from the middle
+const MAURICE = { "size" : 281 * millimeter, "backReach" : 140.5 * millimeter,   // across (X; the sides reach as far as the back); the back arm's reach
                   "faceInset" : 20 * millimeter,                                  // the face basket, moved in from the robot's front edge
                   "wall" : 3 * millimeter, "floor" : 4 * millimeter, "cornerGap" : 2 * millimeter,
                   "stopHeight" : 30 * millimeter, "strapWidth" : 22 * millimeter, "strapChannel" : 1.5 * millimeter,
-                  "panelRibs" : [-58 * millimeter, -36 * millimeter, -14 * millimeter, 0 * millimeter],   // power panel ribs (y): clear of
-                  "ribThick" : 2 * millimeter,                                                             //   the dovetail screws' key room
+                  "panelRibs" : [-11 * millimeter, 11 * millimeter],   // the switch panel's two ribs (y): clear of the dovetail screws' key room
+                  "ribThick" : 2 * millimeter,
+                  "bow" : 8 * millimeter,              // the side walls bow in this much at their middles (a gentler shape than a box)
                   "depth" : 59 * millimeter,           // a shallow tray: rim down to the underside of its floor (it reaches below the dovetails)
                   "pocketWall" : 15 * millimeter,      // the battery pocket's walls, above the floor
-                  "servoHubY" : 46 * millimeter,
                   "keyRoom" : 25 * millimeter };       // clear in front of each dovetail screw's head, for a hex key's short arm
 const MAURICE_SHRINK_BOUNDS = { (unitless) : [-2, 0, 2] } as RealBoundSpec;
 const FACE_RAISE_BOUNDS = { (millimeter) : [0, 30, 80] } as LengthBoundSpec;
@@ -1864,14 +1864,24 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             if (reach < innerTail + FRAME.tailFlare / 2 + 2.5 * mm + M.wall + 1 * mm || reach > FRAME.robotSize / 2 - 5 * mm)
                 throw regenError("The Maurice's arms must reach past the inner dovetails and stay inside the robot.", []);
         }
+        // The side walls bow in by M.bow at their middles (a parabola, full reach at the arms' ends, where the
+        // dovetails are).
+        const bowAt = function(y) { return M.bow * (1 - (y / a) * (y / a)); };
         const plus = function(d)
         {
-            return [vector(-a + d, -Eb + d), vector(a - d, -Eb + d), vector(a - d, -cHalf + d), vector(cHalf - d, -cHalf + d),
-                    vector(cHalf - d, -a + d), vector(E - d, -a + d), vector(E - d, a - d), vector(cHalf - d, a - d),
+            var right = [];
+            var left = [];
+            for (var k = 0; k <= 12; k += 1)
+            {
+                const y = (a - d) * (k / 6 - 1);
+                right = append(right, vector(E - d - bowAt(y), y));
+                left = append(left, vector(-(E - d - bowAt(-y)), -y));
+            }
+            return concatenateArrays([[vector(-a + d, -Eb + d), vector(a - d, -Eb + d), vector(a - d, -cHalf + d), vector(cHalf - d, -cHalf + d),
+                    vector(cHalf - d, -a + d)], right, [vector(cHalf - d, a - d),
                     vector(cHalf - d, cHalf - d), vector(a - d, cHalf - d), vector(a - d, front - d), vector(-a + d, front - d),
-                    vector(-a + d, cHalf - d), vector(-cHalf + d, cHalf - d), vector(-cHalf + d, a - d), vector(-E + d, a - d),
-                    vector(-E + d, -a + d), vector(-cHalf + d, -a + d), vector(-cHalf + d, -cHalf + d), vector(-a + d, -cHalf + d),
-                    vector(-a + d, -Eb + d)];
+                    vector(-a + d, cHalf - d), vector(-cHalf + d, cHalf - d), vector(-cHalf + d, a - d)], left, [vector(-cHalf + d, -a + d),
+                    vector(-cHalf + d, -cHalf + d), vector(-a + d, -cHalf + d), vector(-a + d, -Eb + d)]]);
         };
         // The shell first (outer prism less the cavity), so the parts inside (dovetail bosses, stops, walls, the power
         // panel) are added to it afterwards and the cavity can't cut them away.
@@ -1918,39 +1928,17 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         }
         adds = concatenateArrays([adds, bossTools]);
 
-        // ---- The REV battery: flat in an open pocket against the left wall (outside the lid), long side along Y; a
-        // hook-and-loop strap over it through two slots in the floor, and a finger notch in the pocket's inner wall ----
-        const bx0 = -E + W;
-        const bx1 = bx0 + R.height + 1 * mm;                              // its 90.5 mm side across the arm
-        const by = R.length / 2 + 0.5 * mm;
-        const pz1 = floorTop + M.pocketWall;
-        const pocketPts = [vector(bx0 - 0.01 * mm, -by - W), vector(bx1 + W, -by - W), vector(bx1 + W, by + W), vector(bx0 - 0.01 * mm, by + W),
-                vector(bx0 - 0.01 * mm, by), vector(bx1, by), vector(bx1, -by), vector(bx0 - 0.01 * mm, -by), vector(bx0 - 0.01 * mm, -by - W)];
-        adds = append(adds, prismXY(context, id + "pocket", floorTop - 0.01 * mm, pz1, pocketPts));
-        fCuboid(context, id + "pocketNotch", { "corner1" : vector(bx1 - 1 * mm, -13 * mm, floorTop + 4 * mm), "corner2" : vector(bx1 + W + 1 * mm, 13 * mm, pz1 + 1 * mm) });
-        cuts = append(cuts, qCreatedBy(id + "pocketNotch", EntityType.BODY));
-        const bxc = (bx0 + bx1) / 2;
-        for (var sy in [-1, 1])
-        {
-            const sid = id + ("strapSlot" ~ (sy > 0 ? "P" : "N"));
-            fCuboid(context, sid, { "corner1" : vector(bxc - M.strapWidth / 2, sy * (by + W + 1 * mm), bottom - 1 * mm),
-                    "corner2" : vector(bxc + M.strapWidth / 2, sy * (by + W + 4 * mm), floorTop + 1 * mm) });
-            cuts = append(cuts, qCreatedBy(sid, EntityType.BODY));
-        }
-
-        // ---- Control Hub: flat at the back of the middle (into the back arm, clear of the dovetail bosses), plugs up, USB
-        // edge toward the front; 4 M3s down through its mounting holes and the floor to nylocks underneath ----
-        const hx0 = bx1 + W + 3 * mm;
-        const hx1 = hx0 + HUB.length;
-        const hy0 = -(FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - u) + boss + 0.5 * mm;   // just in front of the back bosses
+        // ---- Control Hub: flat at the back of the middle (into the back arm, just in front of the back dovetails' bosses),
+        // plugs up, USB edge toward the front; 4 M3s down through its mounting holes and the floor to nylocks underneath ----
+        const hx0 = -HUB.length / 2;
+        const hx1 = HUB.length / 2;
+        const hy0 = -(FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - u) + boss + 0.5 * mm;
         const hy1 = hy0 + HUB.height;
-        if (hx1 > a - W - 1 * mm || hx1 > cHalf - W - 1 * mm || floorTop + HUB.thick + 20 * mm > top)
+        if (hx1 > a - W - 1 * mm || floorTop + HUB.thick + 20 * mm > top)
             throw regenError("The Control Hub doesn't fit the middle.", []);
-        const hxc = (hx0 + hx1) / 2;
-        const hyc = (hy0 + hy1) / 2;
-        for (var hx in [hxc - HUB.holeAlong / 2, hxc + HUB.holeAlong / 2])
+        for (var hx in [-HUB.holeAlong / 2, HUB.holeAlong / 2])
         {
-            for (var hy in [hyc - HUB.holeAcross / 2, hyc + HUB.holeAcross / 2])
+            for (var hy in [(hy0 + hy1) / 2 - HUB.holeAcross / 2, (hy0 + hy1) / 2 + HUB.holeAcross / 2])
             {
                 const hid = id + ("hubHole" ~ toString(size(cuts)));
                 fCylinder(context, hid, { "bottomCenter" : vector(hx, hy, bottom - 1 * mm), "topCenter" : vector(hx, hy, floorTop + 1 * mm), "radius" : HOUSING_FIXED.clearanceHole / 2 });
@@ -1959,76 +1947,75 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         }
         setVariable(context, "swervo_mauriceHubScrew", screwSizeUp(HUB.flange + M.floor + 4 * mm + 0.5 * mm));
 
-        // ---- Servo Hub: right arm, on edge against the right wall, bolted through it ----
-        const shZc = floorTop + 0.5 * mm + SERVO_HUB.height / 2;
-        if (M.servoHubY + SERVO_HUB.length / 2 > a - W - 1 * mm || M.servoHubY - SERVO_HUB.length / 2 < M.panelRibs[size(M.panelRibs) - 1] + M.ribThick
-                || shZc + SERVO_HUB.height / 2 > top - 3 * mm)
-            throw regenError("The Servo Hub doesn't fit the right arm.", []);
-        for (var hy in [M.servoHubY - SERVO_HUB.holeAlong / 2, M.servoHubY + SERVO_HUB.holeAlong / 2])
+        // ---- The REV battery: flat in an open pocket at the front left (outside the lid), long side along X, its far end
+        // against the bowed left wall; a hook-and-loop strap over it through two floor slots, and a finger notch in the
+        // pocket's inner wall ----
+        const by0 = hy1 + W + 1 * mm;                                       // its pocket's back wall is just in front of the hub
+        const by1 = by0 + R.height + 1 * mm;
+        const bx0 = -(E - W - M.bow) + 0.5 * mm;                            // inside the left wall where it bows in most
+        const bx1 = bx0 + R.length + 1 * mm;
+        if (by1 + W > front - W - 1 * mm)
+            throw regenError("The battery doesn't fit in front of the Control Hub.", []);
+        // (its back and front walls run into the middle of the bowed left wall)
+        const xBack = -(E - W / 2 - bowAt(by0 - W / 2));
+        const xFront = -(E - W / 2 - bowAt(by1 + W / 2));
+        const pocketPts = [vector(xBack, by0 - W), vector(bx1 + W, by0 - W), vector(bx1 + W, by1 + W), vector(xFront, by1 + W),
+                vector(xFront, by1), vector(bx1, by1), vector(bx1, by0), vector(xBack, by0), vector(xBack, by0 - W)];
+        adds = append(adds, prismXY(context, id + "pocket", floorTop - 0.01 * mm, floorTop + M.pocketWall, pocketPts));
+        const byc = (by0 + by1) / 2;
+        fCuboid(context, id + "pocketNotch", { "corner1" : vector(bx1 - 1 * mm, byc - 13 * mm, floorTop + 4 * mm), "corner2" : vector(bx1 + W + 1 * mm, byc + 13 * mm, floorTop + M.pocketWall + 1 * mm) });
+        cuts = append(cuts, qCreatedBy(id + "pocketNotch", EntityType.BODY));
+        const bxc = (bx0 + bx1) / 2;
+        for (var sy in [-1, 1])
         {
-            for (var hz in [shZc - SERVO_HUB.holeAcross / 2, shZc + SERVO_HUB.holeAcross / 2])
+            const sid = id + ("strapSlot" ~ (sy > 0 ? "P" : "N"));
+            const y0s = sy > 0 ? by1 + W + 1 * mm : by0 - W - 4 * mm;
+            fCuboid(context, sid, { "corner1" : vector(bxc - M.strapWidth / 2, y0s, bottom - 1 * mm), "corner2" : vector(bxc + M.strapWidth / 2, y0s + 3 * mm, floorTop + 1 * mm) });
+            cuts = append(cuts, qCreatedBy(sid, EntityType.BODY));
+        }
+
+        // ---- Servo Hub: flat at the front right (under the lid), plugs up; 4 M3s down through the floor to nylocks ----
+        const sx0 = bx1 + W + 25 * mm;                                       // clear of the battery pocket, with room for the hubs' wires
+        const sx1 = sx0 + SERVO_HUB.height;
+        const sy0 = by0;
+        const sy1 = sy0 + SERVO_HUB.length;
+        if (sx1 > cHalf - W - 1 * mm || sy1 > front - W - 1 * mm)
+            throw regenError("The Servo Hub doesn't fit at the front right.", []);
+        for (var hx in [(sx0 + sx1) / 2 - SERVO_HUB.holeAcross / 2, (sx0 + sx1) / 2 + SERVO_HUB.holeAcross / 2])
+        {
+            for (var hy in [(sy0 + sy1) / 2 - SERVO_HUB.holeAlong / 2, (sy0 + sy1) / 2 + SERVO_HUB.holeAlong / 2])
             {
                 const hid = id + ("servoHubHole" ~ toString(size(cuts)));
-                fCylinder(context, hid, { "bottomCenter" : vector(E - W - 1 * mm, hy, hz), "topCenter" : vector(E + 1 * mm, hy, hz), "radius" : HOUSING_FIXED.clearanceHole / 2 });
+                fCylinder(context, hid, { "bottomCenter" : vector(hx, hy, bottom - 1 * mm), "topCenter" : vector(hx, hy, floorTop + 1 * mm), "radius" : HOUSING_FIXED.clearanceHole / 2 });
                 cuts = append(cuts, qCreatedBy(hid, EntityType.BODY));
             }
         }
-        setVariable(context, "swervo_mauriceServoHubScrew", screwSizeUp(W + SERVO_HUB.flange + 4 * mm + 0.5 * mm));
+        setVariable(context, "swervo_mauriceServoHubScrew", screwSizeUp(SERVO_HUB.flange + M.floor + 4 * mm + 0.5 * mm));
 
-        // ---- Power panel: right arm, at the rim, on ribs ~20 mm apart (so its underside prints as short bridges) ----
-        const px0 = cHalf + 2 * mm;
-        const px1 = E - W + 0.01 * mm;
+        // ---- The REV switch: a small panel at the rim of the right arm, on two ribs 20 mm apart (its underside prints as a
+        // short bridge), rocker up; it snaps into the panel. Clear of the dovetail screws' key room. ----
         const ribs = M.panelRibs;
-        const py0 = ribs[0] - M.ribThick / 2;
-        const py1 = ribs[size(ribs) - 1] + M.ribThick / 2;
-        fCuboid(context, id + "panel", { "corner1" : vector(px0, py0, top - SWITCH.panel), "corner2" : vector(px1, py1, top) });
+        const px0 = cHalf - 3 * mm;                                         // (the lid rests on its inner end)
+        const px1 = E - W - M.bow + 0.5 * mm;                               // into the bowed wall at its middle
+        if (px1 - px0 < SWITCH.cutLong + 4 * mm)
+            throw regenError("The switch panel is too short for the switch.", []);
+        fCuboid(context, id + "panel", { "corner1" : vector(px0, ribs[0] - M.ribThick / 2, top - SWITCH.panel), "corner2" : vector(px1, ribs[1] + M.ribThick / 2, top) });
         adds = append(adds, qCreatedBy(id + "panel", EntityType.BODY));
         for (var ri = 0; ri < size(ribs); ri += 1)
         {
             const rid = id + ("rib" ~ toString(ri));
             fCuboid(context, rid, { "corner1" : vector(px0, ribs[ri] - M.ribThick / 2, floorTop - 0.01 * mm), "corner2" : vector(px1, ribs[ri] + M.ribThick / 2, top) });
             adds = append(adds, qCreatedBy(rid, EntityType.BODY));
-            // a wire opening through each rib, near the floor, gable top at BASKET_SLOPE
-            const wx0 = px0 + 6 * mm;
-            const wx1 = px1 - 6 * mm;
-            const wz0 = top - 50 * mm;
-            const wz1 = wz0 + 12 * mm;
-            cuts = append(cuts, prismXZ(context, id + ("ribWires" ~ toString(ri)), ribs[ri] - M.ribThick, ribs[ri] + M.ribThick,
-                    [vector(wx0, wz0), vector(wx1, wz0), vector(wx1, wz1), vector((wx0 + wx1) / 2, wz1 + (wx1 - wx0) / 2 * tan(BASKET_SLOPE)),
-                     vector(wx0, wz1), vector(wx0, wz0)]));
+            // a wire way through each rib, low down
+            fCuboid(context, rid + "wires", { "corner1" : vector(px0 + 4 * mm, ribs[ri] - M.ribThick, floorTop + 3 * mm), "corner2" : vector(px1 - 4 * mm, ribs[ri] + M.ribThick, floorTop + 15 * mm) });
+            cuts = append(cuts, qCreatedBy(rid + "wires", EntityType.BODY));
         }
         const pxc = (px0 + px1) / 2;
-        // the switch, between the first two ribs (rocker up; it snaps into the panel)
-        const swY = (ribs[0] + ribs[1]) / 2;
-        fCuboid(context, id + "switchHole", { "corner1" : vector(pxc - SWITCH.cutLong / 2, swY - SWITCH.cutShort / 2, top - SWITCH.panel - 1 * mm),
-                "corner2" : vector(pxc + SWITCH.cutLong / 2, swY + SWITCH.cutShort / 2, top + 1 * mm) });
+        fCuboid(context, id + "switchHole", { "corner1" : vector(pxc - SWITCH.cutLong / 2, -SWITCH.cutShort / 2, top - SWITCH.panel - 1 * mm),
+                "corner2" : vector(pxc + SWITCH.cutLong / 2, SWITCH.cutShort / 2, top + 1 * mm) });
         cuts = append(cuts, qCreatedBy(id + "switchHole", EntityType.BODY));
-        // the charge port, between the next two: a Powerpole pair dropped in from the top onto a ledge, mating face flush
-        const cpY = (ribs[1] + ribs[2]) / 2;
-        const ppL = POWERPOLE_PAIR.long + 2 * MODULE_PORT.ppFit;
-        const ppS = POWERPOLE_PAIR.short + 2 * MODULE_PORT.ppFit;
-        if (ppL > ribs[2] - ribs[1] - M.ribThick)
-            throw regenError("The charge port doesn't fit between the power panel's ribs.", []);
-        const ledgeZ = top - POWERPOLE_PAIR.length;
-        fCuboid(context, id + "ppLedge", { "corner1" : vector(px0, ribs[1], ledgeZ - 2 * mm), "corner2" : vector(px1, ribs[2], ledgeZ) });
-        adds = append(adds, qCreatedBy(id + "ppLedge", EntityType.BODY));
-        fCuboid(context, id + "ppHole", { "corner1" : vector(pxc - ppS / 2, cpY - ppL / 2, ledgeZ), "corner2" : vector(pxc + ppS / 2, cpY + ppL / 2, top + 1 * mm) });
-        fCuboid(context, id + "ppWires", { "corner1" : vector(pxc - ppS / 2 + 1 * mm, cpY - ppL / 2 + 1 * mm, ledgeZ - 3 * mm), "corner2" : vector(pxc + ppS / 2 - 1 * mm, cpY + ppL / 2 - 1 * mm, ledgeZ + 0.1 * mm) });
-        cuts = concatenateArrays([cuts, [qCreatedBy(id + "ppHole", EntityType.BODY), qCreatedBy(id + "ppWires", EntityType.BODY)]]);
-        // the fuse bay, between the last two: zip-tie slots through its ribs for the inline fuse holders
-        for (var ri in [2, 3])
-        {
-            for (var tz in [top - 40 * mm, top - 20 * mm])
-            {
-                for (var tx in [pxc - 12 * mm, pxc + 12 * mm])
-                {
-                    const tid = id + ("fuseTie" ~ toString(size(cuts)));
-                    fCuboid(context, tid, { "corner1" : vector(tx - FRAME.tieSlotWidth / 2, ribs[ri] - M.ribThick, tz - FRAME.tieSlotHeight / 2),
-                            "corner2" : vector(tx + FRAME.tieSlotWidth / 2, ribs[ri] + M.ribThick, tz + FRAME.tieSlotHeight / 2) });
-                    cuts = append(cuts, qCreatedBy(tid, EntityType.BODY));
-                }
-            }
-        }
+        if (top - SWITCH.panel - SWITCH.bodyDepth < floorTop + 1 * mm)
+            throw regenError("The switch's body doesn't fit under its panel.", []);
 
         // ---- Front wall: with geared eyes, the webcam's way in (from the middle, through the face part's inner
         // wall too); otherwise a hole for the face's patch cable in front of the face part's keystone ----
@@ -2092,15 +2079,14 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             const lipT = 2 * mm;
             const lipD = 3.5 * mm;                                        // short: clear of the Control Hub's plugs
             const lf = front - 1.5 * mm - 0.3 * mm;                       // stops at the face part's inner wall (it stands taller)
-            // it leaves the battery pocket open (the battery swaps with the lid on)
+            // it leaves the battery pocket open (the battery swaps with the lid on): a notch from the pocket's back wall to the front
             const xl = bx1 + W + 1 * mm;
-            const yl = by + W + 5 * mm;
+            const yl = by0 - W - 1 * mm;
             const lidPts = [vector(-a, -Eb), vector(a, -Eb), vector(a, -cHalf), vector(cHalf, -cHalf), vector(cHalf, cHalf), vector(a, cHalf),
-                    vector(a, lf), vector(-a, lf), vector(-a, cHalf), vector(-cHalf, cHalf), vector(-cHalf, yl), vector(xl, yl), vector(xl, -yl),
-                    vector(-cHalf, -yl), vector(-cHalf, -cHalf), vector(-a, -cHalf), vector(-a, -Eb)];
+                    vector(a, lf), vector(xl, lf), vector(xl, yl), vector(-cHalf, yl), vector(-cHalf, -cHalf), vector(-a, -cHalf), vector(-a, -Eb)];
             var lidParts = [prismXY(context, id + "lidPlate", top, top + lt, lidPts)];
             const lipBoxes = [[vector(-70 * mm, -Eb + W + 0.3 * mm), vector(70 * mm, -Eb + W + 0.3 * mm + lipT)],            // back wall
-                    [vector(-40 * mm, front - W - 0.3 * mm - lipT), vector(40 * mm, front - W - 0.3 * mm)],                     // front wall
+                    [vector(xl + 5 * mm, front - W - 0.3 * mm - lipT), vector(a - W - 5 * mm, front - W - 0.3 * mm)],         // front wall
                     [vector(a - W - 0.3 * mm - lipT, -120 * mm), vector(a - W - 0.3 * mm, -100 * mm)],                          // back arm's sides,
                     [vector(-(a - W - 0.3 * mm), -120 * mm), vector(-(a - W - 0.3 * mm - lipT), -100 * mm)]];                   // clear of the bosses
             for (var li = 0; li < size(lipBoxes); li += 1)
@@ -2112,9 +2098,10 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             opBoolean(context, id + "lidJoin", { "tools" : qUnion(lidParts), "operationType" : BooleanOperationType.UNION });
             const lidBody = qUnion(lidParts);
             // two lines, each in a 22 mm tall box (the text is as tall as its box), centred behind the middle
-            const lines = [[params.brandLine1, -8 * mm], [params.brandLine2, -36 * mm]];
-            const brandX = (xl + cHalf) / 2;                               // beside the battery pocket's notch in the lid
-            const brandHalf = (cHalf - xl) / 2 - 4 * mm;
+            // the name over the Control Hub (behind the battery's notch), the logo at the front right
+            const lines = [[params.brandLine1, yl - 6 * mm], [params.brandLine2, yl - 34 * mm]];
+            const brandX = 0 * mm;
+            const brandHalf = a - 10 * mm;
             var brands = [];
             for (var bi = 0; bi < 2; bi += 1)
             {
@@ -2133,7 +2120,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             if (params.brandLogo)
             {
                 // The Onervine logo: an I standing through an O that's a gear (12 teeth, 60 mm across).
-                const lc = vector(brandX, 45 * mm);
+                const lc = vector((xl + cHalf) / 2, (yl + lf) / 2);
                 const lz0 = top + lt - FACE.inlay;
                 const gTeeth = 12;
                 const gm = 30 * mm / (gTeeth / 2 + 1);
@@ -2174,12 +2161,11 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         if (params.showContents)
         {
             var shows = [];
-            fCuboid(context, id + "showBattery", { "corner1" : vector(bx0 + 0.5 * mm, -R.length / 2, floorTop), "corner2" : vector(bx0 + 0.5 * mm + R.height, R.length / 2, floorTop + R.thick) });
+            fCuboid(context, id + "showBattery", { "corner1" : vector(bx0 + 0.5 * mm, by0 + 0.5 * mm, floorTop), "corner2" : vector(bx0 + 0.5 * mm + R.length, by0 + 0.5 * mm + R.height, floorTop + R.thick) });
             shows = append(shows, [qCreatedBy(id + "showBattery", EntityType.BODY), "REV battery (placeholder)"]);
             fCuboid(context, id + "showHub", { "corner1" : vector(hx0, hy0, floorTop), "corner2" : vector(hx1, hy1, floorTop + HUB.thick) });
             shows = append(shows, [qCreatedBy(id + "showHub", EntityType.BODY), "Control Hub (placeholder)"]);
-            fCuboid(context, id + "showServoHub", { "corner1" : vector(E - W - SERVO_HUB.thick, M.servoHubY - SERVO_HUB.length / 2, shZc - SERVO_HUB.height / 2),
-                    "corner2" : vector(E - W, M.servoHubY + SERVO_HUB.length / 2, shZc + SERVO_HUB.height / 2) });
+            fCuboid(context, id + "showServoHub", { "corner1" : vector(sx0, sy0, floorTop), "corner2" : vector(sx1, sy1, floorTop + SERVO_HUB.thick) });
             shows = append(shows, [qCreatedBy(id + "showServoHub", EntityType.BODY), "Servo Hub (placeholder)"]);
             for (var sh in shows)
                 setProperty(context, { "entities" : sh[0], "propertyType" : PropertyType.NAME, "value" : sh[1] });

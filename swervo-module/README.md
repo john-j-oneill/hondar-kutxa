@@ -251,11 +251,12 @@ robot's middle (`FRAME.tieSlotZs`), and two rows of M3 holes (38.1 mm apart,
 
 Named for Maurice Donatello Grassley ("Mo D Grass"), the mothballed lawn-mowing robot it borrows
 from. **Swervo Maurice** is one printed tub in place of all four baskets. One basket to rule them
-all. It's 310 × 320.5 mm on the bed: 310 across (`MAURICE.size`), and from the back arm's end
-(140.5 mm behind the middle, `MAURICE.backReach`, just past the back modules' inner dovetails) to
-the face, which sits 20 mm in from the robot's front edge (`MAURICE.faceInset`; it's a crab, the eyes needn't be at the very front) so the whole
-thing fits an H2D in single-nozzle mode (325 × 320 mm; nothing here needs support material).
-That's too big for a 256 mm bed (REQUIREMENTS.md P2).
+all. It's 281 × 320.5 mm on the bed: the sides reach no further than the back (140.5 mm from the
+middle, just past the modules' inner dovetails; `MAURICE.size`, `MAURICE.backReach`), and from the
+back to the face, which sits 20 mm in from the robot's front edge (`MAURICE.faceInset`; it's a
+crab, the eyes needn't be at the very front). The side walls bow in 8 mm at their middles
+(`MAURICE.bow`), so it's less of a box. It fits an H2D in single-nozzle mode (325 × 320 mm;
+nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
 
 - **The front is the face basket**, built by the same code as ever (moved in 20 mm) and joined
   on, so the eyes, eyebrows, webcam and their separate printed parts are all as in the next
@@ -273,21 +274,20 @@ That's too big for a 256 mm bed (REQUIREMENTS.md P2).
   wall's boss, and 25 mm clear in front of the head (`MAURICE.keyRoom`) with the top open, so the
   short arm of a hex key turns it from above. The back arm's are under the lid: fit them with the
   lid off.
-- **Left arm: the REV battery** (REV-31-1302), lying flat in an open pocket against the left wall,
-  **outside the lid**, so a swap is: undo the hook-and-loop strap (it goes over the battery and
-  through two slots in the floor), lift the battery out by the finger notch in the pocket's inner
-  wall, unplug, plug the next one in, strap it down. Keep the spares charged and it's seconds.
-- **Middle (under the lid): the Control Hub** lying flat at the back, plugs up, USB edge toward
-  the front (lift the lid to reach it), 4 M3s (`#swervo_mauriceHubScrew`) down through its
-  mounting holes and the floor to nylocks underneath. It stops just short of the back dovetails'
-  bosses.
-- **Right arm:** the **Servo Hub** on edge against the right wall, bolted through it (4 M3s,
-  `#swervo_mauriceServoHubScrew`, with washers: its holes are #10), and the **power panel** at the
-  rim, on ribs about 20 mm apart (so its underside prints as short bridges): the REV switch
-  snapped into the panel, a Powerpole pair for charging dropped onto a ledge (mating face flush; a
-  drop of CA), and a bay with zip-tie slots for the inline fuse holders. The ribs and the Servo
-  Hub stay out of the dovetail screws' key room.
-- **Back arm:** just the dovetails (and the back of the Control Hub).
+- **Front left: the REV battery** (REV-31-1302), lying flat in an open pocket, long side across
+  the robot, its far end against the bowed left wall, **outside the lid**. A swap: undo the
+  hook-and-loop strap (it goes over the battery and through two slots in the floor), lift the
+  battery out by the finger notch in the pocket's inner wall, swap the plug, strap the next one
+  down. Charge them on REV's charger (no charge port: you've got spares).
+- **Back (under the lid): the Control Hub** lying flat, plugs up, USB edge toward the front (lift the
+  lid to reach it), 4 M3s (`#swervo_mauriceHubScrew`) down through its mounting holes and the floor
+  to nylocks underneath. It stops just short of the back dovetails' bosses.
+- **Front right (under the lid): the Servo Hub** lying flat, plugs up, 4 M3s
+  (`#swervo_mauriceServoHubScrew`, with washers: its holes are #10) down through the floor.
+- **Right arm: the REV switch** in a small panel at the rim, on two ribs 20 mm apart (its underside
+  prints as a short bridge), rocker up; it snaps in. The lid rests on the panel's inner end.
+- **Left and back arms:** just the dovetails. The battery and the switch panel stay out of the
+  dovetail screws' key room.
 - **Fitting order:** dovetail screws (Maurice on the robot, lid off), the hubs, then the battery.
 - **Geared eyes** (on by default): one MG90 turns both eyes a full turn instead of an SG90
   behind each eye turning it half a turn. A 40T gear on the MG90's spline, between the eyes and
@@ -319,7 +319,7 @@ That's too big for a 256 mm bed (REQUIREMENTS.md P2).
   Without geared eyes it keeps its keystone jack, and the face's patch cable plugs in from the
   middle through a hole.
 
-It's outreach-only (the face, the charge port, the custom wiring), and it breaks P2 on purpose.
+It's outreach-only (the face), and it breaks P2 on purpose.
 Settings: the dovetail clearance (as the baskets), COTS parts, "Show what it
 holds" (placeholders), **Shrink compensation** (scales everything; PETG shrinks a few tenths of a
 percent, about the dovetails' clearance across 260 mm; keep the part under 325 mm if you scale it up) and **Rim band only**: just the top 15 mm
