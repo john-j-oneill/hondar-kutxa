@@ -116,6 +116,8 @@ const B608_INNER_RACE = 12 * millimeter;      // inner race O.D.: the lip and fl
 const SEAT_OVERSIZE = 0.25 * millimeter;      // light push fit in the boss (swervo snug: 0.15)
 const SEAT_LIP = 1 * millimeter;              // lip on the outer face so the bearing can't be pushed out
 const BOSS_WALL = 3 * millimeter;             // boss wall around the seat
+const TEAR_TIP_ABOVE = 1.5 * millimeter;      // teardrop holes: point cut flat this far past the circle
+const PRINT_OVERHANG = 35 * degree;           // steepest overhang drawn in, from horizontal (printer does 30)
 const SLEEVE_OD = 7.9 * millimeter;           // slides into the 8 mm bore
 const SLEEVE_HEX = 5.4 * millimeter;          // 5 mm hex + 0.4: loose slip fit, no torque to carry (0.15 was too tight in PLA)
 const SPACER_DIA = 11 * millimeter;           // sleeve's spacer part: smaller than the inner race O.D.
@@ -212,7 +214,7 @@ const PLATE_WAIST = 8 * millimeter;           // top edge dips this much between
 // (cups, ramp, rib, post) the corner is blended. Faces that go on the print bed stay sharp.
 const SOFT_EDGE = 1.8 * millimeter;           // on 4 mm walls and plates
 const BLEND = 4 * millimeter;                 // where parts of a plate meet
-const FLARE_LIP_ROUND = 20 * millimeter;      // flare wall's top corner at the mouth
+const FLARE_LIP_ROUND = 20 * millimeter;      // flare wall's top corner at the mouth (chamfered)
 const FLARE_GUSSET_SLOPE = 35 * degree;       // underside of the flare's gusset, from the print bed
 // Trough to ramp: the ramp starts at the belt's top (so the ball has something under it as
 // the belt drops away round the pulley), 1.8 mm above the trough's curve beside the belt.
@@ -511,8 +513,10 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 const b = g.bearings[bi];
                 if (b.side == half.side)
                 {
-                    throughY(context, bossesId + ("boss" ~ toString(bi)), b.x, b.z,
-                        b.side * b.bossIn, b.side * (g.R + g.e), g.bossR);
+                    // Standing on the intake mouth, the boss's underside comes to a point so
+                    // it prints without support
+                    tearY(context, bossesId + ("boss" ~ toString(bi)), b.x, b.z,
+                        b.side * b.bossIn, b.side * (g.R + g.e), g.bossR, definition.flare ? g.intakeSign : 0, 2 * g.bossR);
                 }
             }
             opBoolean(context, id + ("bossJoin" ~ half.name), {
@@ -532,11 +536,19 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             if (definition.flare)
             {
                 const xMouth = g.intakeSign * g.xEndIn;
-                softFillet(context, softId + "flareLip",
-                    qParallelEdges(qCoincidesWithPlane(qCoincidesWithPlane(qOwnedByBody(halfQ, EntityType.EDGE),
-                                plane(vector(0 * meter, 0 * meter, g.zTop), vector(0, 0, 1))),
-                            plane(vector(xMouth, 0 * meter, 0 * meter), vector(1, 0, 0))), vector(0, 1, 0)),
-                    FLARE_LIP_ROUND, "half " ~ half.name ~ " flare lip", softFails);
+                // (a bevel at PRINT_OVERHANG, not a round: the mouth is the print bed, and a
+                // round there would start out flat over thin air; cut with a wedge across the wall)
+                const xs = g.intakeSign;
+                const lip = FLARE_LIP_ROUND;
+                prismY(context, softId + "flareLipTool", [
+                            [xMouth + xs * g.e, g.zTop - lip - g.e], [xMouth + xs * g.e, g.zTop + g.e],
+                            [xMouth - xs * (lip * tan(PRINT_OVERHANG) + g.e), g.zTop + g.e]
+                        ], 0 * meter, half.side * (FLARE_MOUTH_WIDTH / 2 + WALL + 1 * millimeter));
+                opBoolean(context, softId + "flareLip", {
+                            "tools" : qCreatedBy(softId + "flareLipTool", EntityType.BODY),
+                            "targets" : halfQ,
+                            "operationType" : BooleanOperationType.SUBTRACTION
+                        });
                 softFillet(context, softId + "flareBlend", qCreatedBy(bodyId + "flareJoin", EntityType.EDGE),
                     BLEND, "half " ~ half.name ~ " flare blends", softFails);
             }
@@ -553,14 +565,20 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                     SOFT_EDGE, "half " ~ half.name ~ " pulley pocket", softFails);
             }
             // Round over the rim (both edges of the walls' tops) and the outer corners at the
-            // ends; the skirt's bottom (the print bed) stays sharp
+            // ends; the skirt's bottom stays sharp
             softFillet(context, softId + "rim",
                 qCoincidesWithPlane(qOwnedByBody(halfQ, EntityType.EDGE),
                     plane(vector(0 * meter, 0 * meter, g.zTop), vector(0, 0, 1))),
                 SOFT_EDGE, "half " ~ half.name ~ " rim", softFails);
-            softFillet(context, softId + "corners",
-                qParallelEdges(qCoincidesWithPlane(qOwnedByBody(halfQ, EntityType.EDGE),
-                    plane(vector(0 * meter, half.side * g.halfW, 0 * meter), vector(0, 1, 0))), vector(0, 0, 1)),
+            // (not at the intake mouth: with the flare that's the print bed)
+            var cornerEdges = qParallelEdges(qCoincidesWithPlane(qOwnedByBody(halfQ, EntityType.EDGE),
+                    plane(vector(0 * meter, half.side * g.halfW, 0 * meter), vector(0, 1, 0))), vector(0, 0, 1));
+            if (definition.flare)
+            {
+                cornerEdges = qSubtraction(cornerEdges, qCoincidesWithPlane(qOwnedByBody(halfQ, EntityType.EDGE),
+                            plane(vector(g.intakeSign * g.xEndIn, 0 * meter, 0 * meter), vector(1, 0, 0))));
+            }
+            softFillet(context, softId + "corners", cornerEdges,
                 SOFT_EDGE, "half " ~ half.name ~ " corners", softFails);
             setProperty(context, { "entities" : halfQ,
                         "propertyType" : PropertyType.NAME, "value" : "Trough half " ~ half.name });
@@ -1277,6 +1295,10 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
 
     const yIn = side * (R - e);
     const yOut = side * (g.halfW + e);
+    // Standing on the intake mouth (with the flare), holes across the skirts print as
+    // teardrops pointing to the exit end
+    const up = definition.flare ? g.exitSign : 0;
+    const tipMax = TEAR_TIP_ABOVE;
     if (definition.motor == MotorType.SERVO)
     {
         // Body runs from the shaft toward the middle of the trough
@@ -1296,12 +1318,12 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
     else if (definition.motor != MotorType.NONE)
     {
         const m = FACE_MOTORS[definition.motor];
-        throughY(context, tid + "driveNear", xDrive, g.zAxis, 0 * meter, yOut, m.hubDia / 2);
+        tearY(context, tid + "driveNear", xDrive, g.zAxis, 0 * meter, yOut, m.hubDia / 2, up, m.hubDia / 2 + tipMax);
         for (var i = 0; i < m.holeCount; i += 1)
         {
             const a = m.holeAngle + i * (360 * degree) / m.holeCount;
-            throughY(context, tid + ("motorHole" ~ toString(i)),
-                xDrive + m.boltCircle / 2 * cos(a), g.zAxis + m.boltCircle / 2 * sin(a), yIn, yOut, M3_CLEARANCE / 2);
+            tearY(context, tid + ("motorHole" ~ toString(i)),
+                xDrive + m.boltCircle / 2 * cos(a), g.zAxis + m.boltCircle / 2 * sin(a), yIn, yOut, M3_CLEARANCE / 2, up, M3_CLEARANCE / 2 + tipMax);
         }
     }
 
@@ -1317,7 +1339,7 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
                 inset = CORE_HEX_LENGTH - CORE_HEX_OUTPUT_FROM_END + 6 * millimeter;   // past the motor body
             }
             const hx = s * (halfC - inset - k * MOUNT_HOLE_SPACING);
-            throughY(context, tid + ("mount" ~ (s > 0 ? "P" : "N") ~ toString(k)), hx, mountZ, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
+            tearY(context, tid + ("mount" ~ (s > 0 ? "P" : "N") ~ toString(k)), hx, mountZ, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2, up, M3_CLEARANCE / 2 + tipMax);
         }
     }
 
@@ -1327,7 +1349,7 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
         for (var k in [-1, 1])
         {
             const hx = g.tieXs[i] + k * TIE_SCREW_SPACING / 2;
-            throughY(context, tid + ("tieScrew" ~ toString(i) ~ (k > 0 ? "P" : "N")), hx, g.tieZMid, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
+            tearY(context, tid + ("tieScrew" ~ toString(i) ~ (k > 0 ? "P" : "N")), hx, g.tieZMid, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2, up, M3_CLEARANCE / 2 + tipMax);
         }
     }
 
@@ -1335,7 +1357,7 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
     for (var i = 0; i < size(g.seamBolts); i += 1)
     {
         const sb = g.seamBolts[i];
-        throughY(context, tid + ("seamTool" ~ toString(i)), sb.x, sb.z, -g.halfW - e, g.halfW + e, NUT_DRIVER_HOLE / 2);
+        tearY(context, tid + ("seamTool" ~ toString(i)), sb.x, sb.z, -g.halfW - e, g.halfW + e, NUT_DRIVER_HOLE / 2, up, NUT_DRIVER_HOLE / 2 + tipMax);
     }
 
     // Flywheel plate screws: through the exit tab or the side wall; the ones in the wall
@@ -1343,7 +1365,7 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
     for (var i = 0; i < size(g.lapScrews); i += 1)
     {
         const ls = g.lapScrews[i];
-        throughY(context, tid + ("lapScrew" ~ toString(i)), ls.x, ls.z, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
+        tearY(context, tid + ("lapScrew" ~ toString(i)), ls.x, ls.z, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2, up, M3_CLEARANCE / 2 + tipMax);
         if (ls.flush)
         {
             const hr = M3_FLAT_HEAD / 2;
@@ -1610,18 +1632,21 @@ function prismY(context is Context, id is Id, points is array, y0 is ValueWithUn
 function makeSeatTools(context is Context, tid is Id, g is map, definition is map)
 {
     const e = g.e;
+    const up = definition.flare ? g.exitSign : 0;   // see makeTroughTools
+    const seatR = (B608_OD + SEAT_OVERSIZE) / 2;
+    const lipR = B608_INNER_RACE / 2 + 0.5 * millimeter;
     for (var bi = 0; bi < size(g.bearings); bi += 1)
     {
         const b = g.bearings[bi];
-        throughY(context, tid + ("seat" ~ toString(bi)), b.x, b.z,
-            b.side * (b.bossIn - e), b.side * b.seatOut, (B608_OD + SEAT_OVERSIZE) / 2);
-        throughY(context, tid + ("lip" ~ toString(bi)), b.x, b.z,
-            b.side * (b.seatOut - e), b.side * (b.outer + e), B608_INNER_RACE / 2 + 0.5 * millimeter);
+        tearY(context, tid + ("seat" ~ toString(bi)), b.x, b.z,
+            b.side * (b.bossIn - e), b.side * b.seatOut, seatR, up, seatR + TEAR_TIP_ABOVE);
+        tearY(context, tid + ("lip" ~ toString(bi)), b.x, b.z,
+            b.side * (b.seatOut - e), b.side * (b.outer + e), lipR, up, lipR + TEAR_TIP_ABOVE);
         // Assembly hollow: room just inside the boss for the bearing to come up from the
         // open bottom and slide out into its seat (only cuts anything with small pulleys,
         // where the seat reaches up under the trough floor)
-        throughY(context, tid + ("assembly" ~ toString(bi)), b.x, b.z,
-            b.side * (b.bossIn - B608_W - 0.5 * millimeter), b.side * b.bossIn, (B608_OD + SEAT_OVERSIZE) / 2);
+        tearY(context, tid + ("assembly" ~ toString(bi)), b.x, b.z,
+            b.side * (b.bossIn - B608_W - 0.5 * millimeter), b.side * b.bossIn, seatR, up, seatR + TEAR_TIP_ABOVE);
     }
 }
 
@@ -1865,6 +1890,39 @@ function cornerBox(context is Context, id is Id, a is Vector, b is Vector)
                 "corner1" : vector(min(a[0], b[0]), min(a[1], b[1]), min(a[2], b[2])),
                 "corner2" : vector(max(a[0], b[0]), max(a[1], b[1]), max(a[2], b[2]))
             });
+}
+
+/** A hole along Y at (x, z), from y0 to y1, as a teardrop pointing along X toward up (+1 or
+ *  -1; 0 for a plain cylinder) for a part printed with that end up: sides at PRINT_OVERHANG
+ *  from horizontal, the point cut flat at most tipMax from the center. As a solid (a boss),
+ *  point it down instead. */
+function tearY(context is Context, id is Id, x is ValueWithUnits, z is ValueWithUnits,
+    y0 is ValueWithUnits, y1 is ValueWithUnits, radius is ValueWithUnits, up is number, tipMax is ValueWithUnits)
+{
+    if (up == 0)
+    {
+        throughY(context, id, x, z, y0, y1, radius);
+        return;
+    }
+    throughY(context, id + "round", x, z, y0, y1, radius);
+    const a = PRINT_OVERHANG;
+    const full = radius / cos(a);                    // the point, from the center
+    const tip = min(full, tipMax);
+    const tx = radius * cos(a);                      // where the sides touch the circle
+    const tz = radius * sin(a);
+    var pts = [[x, z], [x + up * tx, z + tz]];
+    if (tip < full - 0.01 * millimeter)
+    {
+        const w = (full - tip) / tan(a);
+        pts = append(pts, [x + up * tip, z + w]);
+        pts = append(pts, [x + up * tip, z - w]);
+    }
+    else
+    {
+        pts = append(pts, [x + up * full, z]);
+    }
+    pts = append(pts, [x + up * tx, z - tz]);
+    prismY(context, id + "point", pts, y0, y1);
 }
 
 /** A cylinder along Y at (x, z), from y0 to y1. */
