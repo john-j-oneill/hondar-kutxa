@@ -517,6 +517,12 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                     // it prints without support
                     tearY(context, bossesId + ("boss" ~ toString(bi)), b.x, b.z,
                         b.side * b.bossIn, b.side * (g.R + g.e), g.bossR, definition.flare ? g.intakeSign : 0, 2 * g.bossR);
+                    // ...and on top, so the seat's own teardrop point fits inside it
+                    if (definition.flare)
+                    {
+                        tearY(context, bossesId + ("bossTop" ~ toString(bi)), b.x, b.z,
+                            b.side * b.bossIn, b.side * (g.R + g.e), g.bossR, g.exitSign, 2 * g.bossR);
+                    }
                 }
             }
             opBoolean(context, id + ("bossJoin" ~ half.name), {
@@ -1652,14 +1658,14 @@ function makeSeatTools(context is Context, tid is Id, g is map, definition is ma
     {
         const b = g.bearings[bi];
         tearY(context, tid + ("seat" ~ toString(bi)), b.x, b.z,
-            b.side * (b.bossIn - e), b.side * b.seatOut, seatR, up, seatR + TEAR_TIP_ABOVE);
+            b.side * (b.bossIn - e), b.side * b.seatOut, seatR, up, 2 * seatR);   // full point: the boss is pointed too
         tearY(context, tid + ("lip" ~ toString(bi)), b.x, b.z,
             b.side * (b.seatOut - e), b.side * (b.outer + e), lipR, up, lipR + TEAR_TIP_ABOVE);
         // Assembly hollow: room just inside the boss for the bearing to come up from the
         // open bottom and slide out into its seat (only cuts anything with small pulleys,
         // where the seat reaches up under the trough floor)
         tearY(context, tid + ("assembly" ~ toString(bi)), b.x, b.z,
-            b.side * (b.bossIn - B608_W - 0.5 * millimeter), b.side * b.bossIn, seatR, up, seatR + TEAR_TIP_ABOVE);
+            b.side * (b.bossIn - B608_W - 0.5 * millimeter), b.side * b.bossIn, seatR, up, 2 * seatR);
     }
 }
 
