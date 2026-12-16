@@ -205,8 +205,14 @@ const PLATE_WAIST = 8 * millimeter;           // top edge dips this much between
 const SOFT_EDGE = 1.8 * millimeter;           // on 4 mm walls and plates
 const BLEND = 4 * millimeter;                 // where parts of a plate meet
 const FLARE_LIP_ROUND = 20 * millimeter;      // flare wall's top corner at the mouth
-const FLARE_GUSSET_SLOPE = 35 * degree;
-const EXIT_TRANSITION = 40 * millimeter;      // trough's curve lifts over this to meet the ramp flush       // underside of the flare's gusset, from the print bed
+const FLARE_GUSSET_SLOPE = 35 * degree;       // underside of the flare's gusset, from the print bed
+// Trough to ramp: the ramp starts at the belt's top (so the ball has something under it as
+// the belt drops away round the pulley), 1.8 mm above the trough's curve beside the belt.
+// The trough stays low right to the end: the flywheel starts squeezing the ball about 23 mm
+// before the axle, and the floor must stay clear of the squashed ball so the belt keeps
+// driving it until the flywheel has it. The ramp's start gets a shallow lead-in instead,
+// past the axle, where the flywheel is already squeezing the ball.
+const RAMP_LEAD_IN = 8 * millimeter;          // along the ramp, past the exit axle
 // Plate mounting: a row of M3 holes below the lower flywheel, on a line that's level with
 // the ground once the trough is tilted up TROUGH_SLOPE, in plate that's there anyway. 16 mm
 // apart, they line up with REV's C-channel (REV-41-1752: its hole pattern repeats every
@@ -1033,38 +1039,6 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
             boreLo = -(g.xEndIn - FLARE_LENGTH);
         }
     }
-    // With the hookshot, the last stretch before the exit axle lifts the curve to meet the
-    // ramp's start flush (the ramp starts at the top of the belt)
-    if (definition.ramp)
-    {
-        const xT = g.exitSign * (halfC - EXIT_TRANSITION);
-        if (g.exitSign > 0)
-        {
-            boreHi = xT;
-        }
-        else
-        {
-            boreLo = xT;
-        }
-        const lift = g.rampZ0;
-        const xEnd = g.exitSign * (halfC + e);
-        for (var k in [0, 1])
-        {
-            const sid = tid + ("liftProfile" ~ toString(k));
-            const sk = newSketchOnPlane(context, sid, {
-                        "sketchPlane" : plane(vector(k == 0 ? xT : xEnd, 0 * meter, 0 * meter), vector(1, 0, 0), vector(0, 1, 0)) });
-            skCircle(sk, "circle", { "center" : vector(0 * meter, R + (k == 0 ? 0 * meter : lift * (EXIT_TRANSITION + e) / EXIT_TRANSITION)),
-                        "radius" : R });
-            skSolve(sk);
-        }
-        opLoft(context, tid + "lift", {
-                    "profileSubqueries" : [qSketchRegion(tid + "liftProfile0"), qSketchRegion(tid + "liftProfile1")],
-                    "bodyType" : ToolBodyType.SOLID
-                });
-        opDeleteBodies(context, tid + "deleteLiftProfiles", {
-                    "entities" : qUnion([qCreatedBy(tid + "liftProfile0", EntityType.BODY), qCreatedBy(tid + "liftProfile1", EntityType.BODY)])
-                });
-    }
     fCylinder(context, tid + "bore", {
                 "bottomCenter" : vector(boreLo, 0 * meter, R),
                 "topCenter" : vector(boreHi, 0 * meter, R),
@@ -1298,6 +1272,26 @@ function makePlateTools(context is Context, tid is Id, g is map, side is number)
         const pm = g.plateMounts[i];
         throughY(context, tid + ("mount" ~ toString(i)), pm.x, pm.z, side * (g.R - e), side * (g.plateOut + e), M3_CLEARANCE / 2);
     }
+    // Lead-in at the ramp's start: the channel tapers from the trough's curve up to the
+    // ramp's (which starts at the belt's top, 1.8 mm higher) over RAMP_LEAD_IN
+    const rl = g.R - 0.05 * millimeter;   // a hair small, clear of the web's inside face
+    for (var k in [0, 1])
+    {
+        const sid = tid + ("leadProfile" ~ toString(k));
+        const xk = es * (k == 0 ? g.halfC - e : g.halfC + RAMP_LEAD_IN);
+        const zk = g.R + (k == 0 ? -g.rampZ0 * e / RAMP_LEAD_IN : g.rampZ0);
+        const sk = newSketchOnPlane(context, sid, {
+                    "sketchPlane" : plane(vector(xk, 0 * meter, 0 * meter), vector(1, 0, 0), vector(0, 1, 0)) });
+        skCircle(sk, "circle", { "center" : vector(0 * meter, zk), "radius" : rl });
+        skSolve(sk);
+    }
+    opLoft(context, tid + "lead", {
+                "profileSubqueries" : [qSketchRegion(tid + "leadProfile0"), qSketchRegion(tid + "leadProfile1")],
+                "bodyType" : ToolBodyType.SOLID
+            });
+    opDeleteBodies(context, tid + "deleteLeadProfiles", {
+                "entities" : qUnion([qCreatedBy(tid + "leadProfile0", EntityType.BODY), qCreatedBy(tid + "leadProfile1", EntityType.BODY)])
+            });
     // Slot in the ramp's start for the exit pulley and belt (like the trough's pulley pocket)
     const pocketHalf = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE;
     cornerBox(context, tid + "rampSlot", vector(es * (g.halfC - e), -pocketHalf, g.zBot - e),
