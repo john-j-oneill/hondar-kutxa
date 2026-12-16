@@ -49,11 +49,9 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        closing up the halves). Under the lower flywheel, a row of M3 holes
 //        16 mm apart runs level with the ground as mounted, for REV C-channel
 //        or 15 mm extrusion. Print lying on the outer face, with supports
-//        under the ramp.
-//    Cross beam 1, 2
-//        Tie the flywheel plates together, under the ramp and just under the
-//        upper wheel: M3 x 12 through each plate into heat-set inserts in the
-//        ends.
+//        under the ramp. Under the ramp, each plate's half of it has a rib
+//        along the centre seam; 4 M3 x 45 through both ribs (nylocks) hold
+//        the plates together.
 //    Intake flare (part of the halves)
 //        Over the last 3 in at the end away from the exit, the curve gives way
 //        to a flat floor (level with the bottom of the curve, belt groove
@@ -203,17 +201,16 @@ const FLY_PLATE_RAMP_COVER = 108 * millimeter; // plate covers out to this radiu
 const PLATE_MOUNT_PITCH = 16 * millimeter;
 const PLATE_MOUNT_BELOW_AXLE = 48 * millimeter; // the line, this far under the lower axle (clear of the gearbox)
 const PLATE_MOUNT_EDGE = 8 * millimeter;      // first hole, from the plate's back edge
-// Cross beams between the flywheel plates, out of the ball's path: one under the ramp,
-// one just under the upper wheel (like the ties: M3 screws through each plate into
-// heat-set inserts in the beam ends). Each sits on a small tab of plate.
-const BEAM_ALONG = 20 * millimeter;
-const BEAM_HEIGHT = 12 * millimeter;
-const BEAM_RAMP_ANGLE = -55 * degree;         // ramp beam: this way round from the lower axle
-const BEAM_UPPER_ANGLE = -120 * degree;       // upper beam: this way round from the upper axle,
-                                              // lying along the rim
-const BEAM_GAP = 6 * millimeter;              // ramp beam, clear of the ramp's underside
-const BEAM_RIM_GAP = 3 * millimeter;          // upper beam, clear of the wheel's rim
-const BEAM_PLATE_MARGIN = 6 * millimeter;     // plate around the beam's end
+// Seam rib: under the ramp, along the seam between the two plates' halves of it, each
+// half has a rib SEAM_RIB_HALF out from the seam and SEAM_RIB_DEPTH deep; through bolts
+// across both ribs hold the plates together. It runs between these angles around the
+// lower axle (from straight down), clear of the exit pulley and the upper wheel.
+const SEAM_RIB_HALF = 20 * millimeter;        // so the bolts are 2x this plus a nylock: M3 x 45
+const SEAM_RIB_DEPTH = 12 * millimeter;
+const SEAM_RIB_START = 15 * degree;
+const SEAM_RIB_STOP_BEFORE_RAMP_END = 8 * degree;
+const SEAM_BOLTS = 4;
+const SEAM_BOLT_INSET = 6 * degree;           // first and last bolts, from the rib's ends
 const EXIT_TAB = 60 * millimeter;             // halves' side walls run this far past the exit axle, for the plates
 const LAP_START = 24 * millimeter;            // plates lap down over the tab from here (clear of the exit end motor)
 const LAP_SCREW_XS = [32 * millimeter, 52 * millimeter];  // tab screws, from the exit axle...
@@ -450,6 +447,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 partQueries = append(partQueries, qCreatedBy(plateId, EntityType.BODY));
                 prismY(context, plateId + "web", flyPlateOutline(g), half.side * g.R, half.side * g.plateOut);
                 makeRamp(context, plateId + "ramp", g, half.side);
+                makeSeamRib(context, plateId + "seamRib", g, half.side);
                 for (var a in g.flyAxles)
                 {
                     if (half.side == g.flyMotorSide)
@@ -478,29 +476,6 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                         });
                 setProperty(context, { "entities" : qCreatedBy(plateId, EntityType.BODY),
                             "propertyType" : PropertyType.NAME, "value" : "Flywheel plate " ~ half.name });
-            }
-            for (var i = 0; i < size(g.crossBeams); i += 1)
-            {
-                const cb = g.crossBeams[i];
-                const beamId = id + ("beam" ~ toString(i));
-                partQueries = append(partQueries, qCreatedBy(beamId, EntityType.BODY));
-                prismY(context, beamId, cb.corners, -g.R + TIE_SIDE_GAP, g.R - TIE_SIDE_GAP);
-                const beamHoleId = id + ("beamHoles" ~ toString(i));
-                for (var sd in [-1, 1])
-                {
-                    for (var k = 0; k < 2; k += 1)
-                    {
-                        throughY(context, beamHoleId + ("h" ~ (sd > 0 ? "P" : "N") ~ toString(k)), cb.screws[k][0], cb.screws[k][1],
-                            sd * (g.R + g.e), sd * (g.R - TIE_SIDE_GAP - INSERT_DEPTH), INSERT_HOLE / 2);
-                    }
-                }
-                opBoolean(context, id + ("beamCut" ~ toString(i)), {
-                            "tools" : qCreatedBy(beamHoleId, EntityType.BODY),
-                            "targets" : qCreatedBy(beamId, EntityType.BODY),
-                            "operationType" : BooleanOperationType.SUBTRACTION
-                        });
-                setProperty(context, { "entities" : qCreatedBy(beamId, EntityType.BODY),
-                            "propertyType" : PropertyType.NAME, "value" : "Cross beam " ~ toString(i + 1) });
             }
         }
 
@@ -721,7 +696,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         {
             setVariable(context, "conveyorFlywheelAxleSpacing", g.flyGap);
             flyNote = ", flywheel axles " ~ toString(roundToPrecision(g.flyGap / millimeter, 1)) ~ " mm apart, 4 M3x16 screws, 4 M3x16 flat heads and 8 nylocks for the flywheel plates, " ~
-                toString(4 * size(g.crossBeams)) ~ " M3x12 screws and inserts for the cross beams, " ~
+                toString(size(g.seamBolts)) ~ " M3x45 screws and nylocks through the seam rib, " ~
                 toString(size(g.plateMounts)) ~ " mount holes per plate (16 mm apart, level as mounted)";
         }
 
@@ -843,24 +818,18 @@ function computeGeometry(definition is map) returns map
     const flyFace = FLYWHEEL_WIDTH / 2 + FLY_BOSS_LEN + HD_HEX_DISC_PROUD;
     const flyBearingIn = FLYWHEEL_WIDTH / 2 + FLY_SHOULDER_LEN + SPACER_GAP;
     var lapScrews = [];
-    var crossBeams = [];
+    var seamBolts = [];
     var plateMounts = [];
     if (definition.ramp)
     {
-        // Beam under the ramp, its nearest corner BEAM_GAP clear of the ramp's underside
-        const rB = rampR + WALL + BEAM_GAP + sqrt((BEAM_ALONG / 2) ^ 2 + (BEAM_HEIGHT / 2) ^ 2);
-        const uB = rB * cos(BEAM_RAMP_ANGLE);
-        const vB = rB * sin(BEAM_RAMP_ANGLE);
-        // "angle": the beam's long side, from the travel direction (u), in the u-v plane
-        crossBeams = [{ "u" : uB, "v" : vB, "angle" : 0 * degree }];
-        // Beam under the upper wheel, lying along the rim, its inner face BEAM_RIM_GAP clear of it
-        const rU = FLYWHEEL_OD / 2 + BEAM_RIM_GAP + BEAM_HEIGHT / 2;
-        crossBeams = append(crossBeams, { "u" : flyGap * cos(flyLineAngle) + rU * cos(BEAM_UPPER_ANGLE),
-                    "v" : flyGap * sin(flyLineAngle) + rU * sin(BEAM_UPPER_ANGLE),
-                    "angle" : BEAM_UPPER_ANGLE + 90 * degree });
-        for (var i = 0; i < size(crossBeams); i += 1)
+        // Seam rib through bolts: radially in the middle of the rib, spread along it
+        const rBolt = rampR + WALL + SEAM_RIB_DEPTH / 2;
+        const a0 = SEAM_RIB_START + SEAM_BOLT_INSET;
+        const a1 = 90 * degree + flyLineAngle - RAMP_STOP_BEFORE_NIP - SEAM_RIB_STOP_BEFORE_RAMP_END - SEAM_BOLT_INSET;
+        for (var k = 0; k < SEAM_BOLTS; k += 1)
         {
-            crossBeams[i] = beamPoints(crossBeams[i], xLow, flyZ, exitSign);
+            const a = a0 + (a1 - a0) * k / (SEAM_BOLTS - 1);
+            seamBolts = append(seamBolts, { "x" : xLow + exitSign * rBolt * sin(a), "z" : flyZ - rBolt * cos(a) });
         }
         // Mount holes: level line under the lower axle, from the plate's back edge until the
         // ramp's side wall (inside rampR - R from the axle) would get in the way
@@ -902,7 +871,7 @@ function computeGeometry(definition is map) returns map
             "flyFace" : flyFace, "flyWebIn" : flyFace - MOTOR_WEB,
             "flyCupR" : (GEARBOX_AF / 2 + GEARBOX_CLEARANCE) / cos(30 * degree) + CUP_WALL,
             "flyBearingIn" : flyBearingIn, "flyBearingOut" : flyBearingIn + B608_W,
-            "lapScrews" : lapScrews, "crossBeams" : crossBeams, "plateMounts" : plateMounts,
+            "lapScrews" : lapScrews, "seamBolts" : seamBolts, "plateMounts" : plateMounts,
             "intakeSign" : -exitSign,
             "grooveZ" : grooveZ, "floorBot" : floorBot, "zAxis" : zAxis,
             "pulleyRoom" : pulleyRoom,
@@ -1071,7 +1040,7 @@ function troughBearing(x is ValueWithUnits, z is ValueWithUnits, side is number,
 }
 
 /** Flywheel plate outline, [x, z] points: around both flywheel axles, over the ramp,
- *  out to the cross beam, on top of the halves' side walls and down over the exit tab. */
+ *  on top of the halves' side walls and down over them and the exit tab. */
 function flyPlateOutline(g is map) returns array
 {
     const es = g.exitSign;
@@ -1084,13 +1053,6 @@ function flyPlateOutline(g is map) returns array
     const vB = g.zBot - low.z;                          // skirt bottom
     const rr = FLY_PLATE_RAMP_COVER;
     const aEnd = g.rampWrap - 90 * degree;              // where the ramp stops, around the lower axle
-    const cb = g.crossBeams[0];                         // a tab out to the ramp beam's end
-    const bu = cb.u + BEAM_ALONG / 2 + BEAM_PLATE_MARGIN;
-    const bv = BEAM_HEIGHT / 2 + BEAM_PLATE_MARGIN;
-    const cb2 = g.crossBeams[1];                        // and one round the upper beam's
-    const ba = BEAM_ALONG / 2 + BEAM_PLATE_MARGIN;
-    const a2 = [cos(cb2.angle), sin(cb2.angle)];        // along the beam
-    const n2 = [sin(cb2.angle), -cos(cb2.angle)];       // across it, away from the upper wheel
     // [u, v]: u along the travel (toward the exit), v up, from the lower axle
     const uv = [
             [-rc, vT - LAP_REAR_DEPTH],
@@ -1102,12 +1064,8 @@ function flyPlateOutline(g is map) returns array
             [uU + rc * cos(la), vU + rc * sin(la)],
             [uU + rc * cos(la - 45 * degree), vU + rc * sin(la - 45 * degree)],
             [uU + rc * cos(la - 90 * degree), vU + rc * sin(la - 90 * degree)],
-            [cb2.u + ba * a2[0] + bv * n2[0], cb2.v + ba * a2[1] + bv * n2[1]],
-            [cb2.u - ba * a2[0] + bv * n2[0], cb2.v - ba * a2[1] + bv * n2[1]],
             [rr * cos(aEnd), rr * sin(aEnd)],
             [rr * cos(aEnd - 25 * degree), rr * sin(aEnd - 25 * degree)],
-            [bu, cb.v + bv],
-            [bu, cb.v - bv],
             [EXIT_TAB, vB],
             [LAP_START, vB],
             [LAP_START, vT - LAP_REAR_DEPTH]
@@ -1134,15 +1092,12 @@ function makePlateTools(context is Context, tid is Id, g is map, side is number)
         const ls = g.lapScrews[i];
         throughY(context, tid + ("lapScrew" ~ toString(i)), ls.x, ls.z, side * (g.halfW - e), side * (g.plateOut + e), M3_CLEARANCE / 2);
     }
-    // Cross beam screws and the mount hole row
-    for (var i = 0; i < size(g.crossBeams); i += 1)
+    // Seam rib bolts and the mount hole row
+    for (var i = 0; i < size(g.seamBolts); i += 1)
     {
-        const cb = g.crossBeams[i];
-        for (var k = 0; k < 2; k += 1)
-        {
-            throughY(context, tid + ("beamScrew" ~ toString(i) ~ toString(k)), cb.screws[k][0], cb.screws[k][1],
-                side * (g.R - e), side * (g.plateOut + e), M3_CLEARANCE / 2);
-        }
+        const sb = g.seamBolts[i];
+        throughY(context, tid + ("seamBolt" ~ toString(i)), sb.x, sb.z,
+            -SEAM_RIB_HALF - e, SEAM_RIB_HALF + e, M3_CLEARANCE / 2);
     }
     for (var i = 0; i < size(g.plateMounts); i += 1)
     {
@@ -1317,26 +1272,41 @@ function makeRamp(context is Context, id is Id, g is map, side is number)
     opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
 }
 
-/** A cross beam's corners and screw positions, [x, z], from its center and angle in the
- *  lower flywheel's u-v frame. */
-function beamPoints(beam is map, xLow is ValueWithUnits, zLow is ValueWithUnits, exitSign is number) returns map
+/** One side's half of the seam rib: under the ramp, from the seam out SEAM_RIB_HALF and
+ *  SEAM_RIB_DEPTH deep, its top a little into the ramp's floor; revolved about the lower
+ *  flywheel's axle like the ramp, between SEAM_RIB_START and near the ramp's end. */
+function makeSeamRib(context is Context, id is Id, g is map, side is number)
 {
-    const a = [cos(beam.angle), sin(beam.angle)];
-    const n = [-sin(beam.angle), cos(beam.angle)];
-    var corners = [];
-    for (var c in [[1, 1], [-1, 1], [-1, -1], [1, -1]])
-    {
-        const du = c[0] * BEAM_ALONG / 2 * a[0] + c[1] * BEAM_HEIGHT / 2 * n[0];
-        const dv = c[0] * BEAM_ALONG / 2 * a[1] + c[1] * BEAM_HEIGHT / 2 * n[1];
-        corners = append(corners, [xLow + exitSign * (beam.u + du), zLow + beam.v + dv]);
-    }
-    var screws = [];
-    for (var k in [-1, 1])
-    {
-        screws = append(screws, [xLow + exitSign * (beam.u + k * TIE_SCREW_SPACING / 2 * a[0]),
-                    zLow + beam.v + k * TIE_SCREW_SPACING / 2 * a[1]]);
-    }
-    return mergeMaps(beam, { "corners" : corners, "screws" : screws });
+    const es = g.exitSign;
+    const xAxle = es * g.halfC;
+    const zc = g.rampZ0 + g.R;                   // the ramp cross-section's circle center
+    const ro = g.R + g.t - 0.5 * millimeter;     // just inside the ramp's underside
+    const w = SEAM_RIB_HALF;
+    const zBottom = g.rampZ0 - g.t - SEAM_RIB_DEPTH;
+    // Profile straight under the axle (where the ramp's sketch is), then swung round to its start
+    const sketchId = id + "sketch";
+    const sketch = newSketchOnPlane(context, sketchId, {
+                "sketchPlane" : plane(vector(xAxle, 0 * meter, 0 * meter), vector(1, 0, 0), vector(0, 1, 0))
+            });
+    skArc(sketch, "top", { "start" : vector(0 * meter, zc - ro),
+                "mid" : vector(side * w / 2, zc - sqrt(ro ^ 2 - (w / 2) ^ 2)),
+                "end" : vector(side * w, zc - sqrt(ro ^ 2 - w ^ 2)) });
+    skLineSegment(sketch, "outer", { "start" : vector(side * w, zc - sqrt(ro ^ 2 - w ^ 2)), "end" : vector(side * w, zBottom) });
+    skLineSegment(sketch, "bottom", { "start" : vector(side * w, zBottom), "end" : vector(0 * meter, zBottom) });
+    skLineSegment(sketch, "seam", { "start" : vector(0 * meter, zBottom), "end" : vector(0 * meter, zc - ro) });
+    skSolve(sketch);
+    const axis = line(vector(xAxle, 0 * meter, g.flyZ), vector(0, -es, 0));
+    const stop = g.rampWrap - SEAM_RIB_STOP_BEFORE_RAMP_END;
+    opRevolve(context, id + "revolve", {
+                "entities" : qSketchRegion(sketchId),
+                "axis" : axis,
+                "angleForward" : stop - SEAM_RIB_START
+            });
+    opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
+    opTransform(context, id + "swing", {
+                "bodies" : qCreatedBy(id + "revolve", EntityType.BODY),
+                "transform" : rotationAround(axis, SEAM_RIB_START)
+            });
 }
 
 /** Flare corner fill profile at x, on this side: the corner between the floor (z = 0) and
