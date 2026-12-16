@@ -28,15 +28,19 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        sleeves and pulley go in as the halves close.
 //
 //    Flywheel plate A, Flywheel plate B (hookshot)
-//        Two 4.25 in flywheels, each on an HD Hex motor (1:1), with the ball
-//        squeezed between them. The lower wheel sits right over the exit
+//        Two of the team's printed flywheels (PETG hub, TPU face), each bolted
+//        to the output disc of an HD Hex motor with a bare UltraPlanetary (no
+//        cartridges), with the ball squeezed between them. The lower wheel sits right over the exit
 //        pulley; the upper one is ahead of it and higher. The trough slopes up
 //        15 deg and the line between the axles is 25 deg to the ground, so the
 //        ball leaves heading back over the intake, 65 deg up. Each plate
 //        carries half of a ramp (the trough's cross-section) that curves up
 //        around the lower wheel, squeezed against it, and hands the ball to
-//        the upper one. Motors face-mount on one plate (6x M3, 24 mm hub
-//        hole); the other plate takes a 608 and a printed sleeve per shaft.
+//        the upper one. On one plate each gearbox sits in a hex pocket from
+//        the outside, its face against a 3 mm web inside a cup that reaches in
+//        to center the wheel on the ball (6x M3 from inside, through the web,
+//        before the wheel goes on). On the other plate a boss reaches in with
+//        a 608 for the hub's 8 mm pin. No shafts.
 //        The plates sit on top of the halves' side walls and lap down over
 //        the outside of a tab at the exit end: 4 M3 x 12 screws per side from
 //        inside the half into heat-set inserts in the plate (do it before
@@ -156,14 +160,31 @@ const SERVO_HORN_ABOVE_TABS = 19.1 * millimeter;  // horn top to the tabs' under
 // from the lower one's, along a line FLYWHEEL_LINE_TO_GROUND above the
 // ground once the trough is tilted up TROUGH_SLOPE. The ramp stops
 // RAMP_STOP_BEFORE_NIP short of that line, to clear the upper wheel.
-const FLYWHEEL_DIA = 4.25 * inch;
+// The team's flywheel (from its STEP): TPU face 111.76 at the edges, concave to
+// 106.68 in the middle where it holds the ball, 46.71 wide. PETG hub: a 21.5 x 4
+// boss bolts to the gearbox output disc (3x M3 on its 16 mm circle); the other
+// side has a 12 x 2.96 shoulder and an 8 x 4.01 pin that runs in a 608.
+const FLYWHEEL_DIA = 106.68 * millimeter;     // at the middle of the face, where the ball touches
+const FLYWHEEL_OD = 111.76 * millimeter;      // at the face's edges (looks only)
+const FLYWHEEL_WIDTH = 46.71 * millimeter;
+const FLY_BOSS_DIA = 21.5 * millimeter;
+const FLY_BOSS_LEN = 4 * millimeter;
+const FLY_SHOULDER_LEN = 2.96 * millimeter;   // 12 mm, bears on the 608's inner race
+const FLY_PIN_DIA = 8 * millimeter;
+const FLY_PIN_LEN = 4.01 * millimeter;
+// HD Hex with a bare UltraPlanetary (REV drawing; swervo-module for the gearbox)
+const GEARBOX_AF = 38 * millimeter;           // hexagon, bolts on its flats
+const GEARBOX_CLEARANCE = 0.3 * millimeter;   // per side, in the pocket
+const GEARBOX_LENGTH = 26.25 * millimeter;    // mounting face to the motor can (looks only)
+const OUTPUT_DISC_HOLE = 24 * millimeter;     // clears the 22 mm turning output disc
+const MOTOR_WEB = 3 * millimeter;             // plate left in front of the gearbox face
+const CUP_WALL = 3 * millimeter;              // around the gearbox pocket, where it reaches into the channel
 const FLYWHEEL_SQUEEZE = 3 * millimeter;      // ball squeezed this much against the ramp, and between the wheels
 const TROUGH_SLOPE = 15 * degree;             // trough rises this much toward the exit, as mounted
 const FLYWHEEL_LINE_TO_GROUND = 25 * degree;  // line from lower axle to upper axle, to the ground
 const RAMP_STOP_BEFORE_NIP = 15 * degree;
-const FLYWHEEL_HUB_WIDTH = 1 * inch;          // spacers stop this far apart: trim them to your flywheels
 const FLY_PLATE_T = 8 * millimeter;           // plate thickness outside the halves' side walls
-const FLY_PLATE_AROUND = 24 * millimeter;     // plate reaches at least this far around each flywheel axle
+const FLY_PLATE_AROUND = 32 * millimeter;     // plate reaches at least this far around each flywheel axle
 const FLY_PLATE_RAMP_COVER = 108 * millimeter; // plate covers out to this radius from the lower axle, under the ramp
 const EXIT_TAB = 60 * millimeter;             // halves' side walls run this far past the exit axle, for the plates
 const LAP_START = 24 * millimeter;            // plates lap down over the tab from here (clear of the exit end motor)
@@ -260,7 +281,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         annotation { "Name" : "Balls leave at the end without the motor" }
         definition.exitAwayFromMotor is boolean;
 
-        annotation { "Name" : "Hookshot at the exit end (two 4.25 in flywheels on HD Hex motors)", "Default" : true }
+        annotation { "Name" : "Hookshot at the exit end (two flywheels on HD Hex motors)", "Default" : true }
         definition.ramp is boolean;
 
         annotation { "Name" : "Flare the intake end to 6 in", "Default" : true }
@@ -347,7 +368,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             for (var bi = 0; bi < size(g.bearings); bi += 1)
             {
                 const b = g.bearings[bi];
-                if (b.side == half.side && b.inPlate == false)
+                if (b.side == half.side)
                 {
                     throughY(context, bossesId + ("boss" ~ toString(bi)), b.x, b.z,
                         b.side * b.bossIn, b.side * (g.R + g.e), g.bossR);
@@ -379,6 +400,21 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 partQueries = append(partQueries, qCreatedBy(plateId, EntityType.BODY));
                 prismY(context, plateId + "web", flyPlateOutline(g), half.side * g.R, half.side * g.plateOut);
                 makeRamp(context, plateId + "ramp", g, half.side);
+                for (var a in g.flyAxles)
+                {
+                    if (half.side == g.flyMotorSide)
+                    {
+                        // Cup around the gearbox, its web the gearbox face's distance in
+                        throughY(context, plateId + ("cup" ~ a.name), a.x, a.z,
+                            half.side * g.flyWebIn, half.side * (g.R + g.e), g.flyCupR);
+                    }
+                    else
+                    {
+                        // Boss with the 608 for the hub's pin
+                        throughY(context, plateId + ("boss" ~ a.name), a.x, a.z,
+                            half.side * g.flyBearingIn, half.side * (g.R + g.e), g.bossR);
+                    }
+                }
                 opBoolean(context, plateId + "join", {
                             "tools" : qCreatedBy(plateId, EntityType.BODY),
                             "operationType" : BooleanOperationType.UNION
@@ -452,10 +488,10 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                         "operationType" : BooleanOperationType.SUBTRACTION
                     });
             setProperty(context, { "entities" : qCreatedBy(sleeveId, EntityType.BODY),
-                        "propertyType" : PropertyType.NAME, "value" : b.name ~ " sleeve " ~ toString(bi + 1) });
+                        "propertyType" : PropertyType.NAME, "value" : "Bearing sleeve " ~ toString(bi + 1) });
         }
 
-        // Motor ends: plain hex spacer from the skirt (or HD Hex output disc) to the pulley or flywheel
+        // Motor end: plain hex spacer from the skirt (or HD Hex output disc) to the pulley
         var motorSpacers = [];
         if (definition.motor == MotorType.CORE_HEX || definition.motor == MotorType.HD_HEX)
         {
@@ -466,14 +502,6 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             }
             motorSpacers = append(motorSpacers, { "name" : "Motor spacer", "x" : g.driveSign * g.halfC, "z" : g.zAxis,
                         "side" : g.motorSide, "start" : start, "end" : pulleyFace });
-        }
-        if (definition.ramp)
-        {
-            for (var a in g.flyAxles)
-            {
-                motorSpacers = append(motorSpacers, { "name" : "Flywheel motor spacer (" ~ a.name ~ ")", "x" : a.x, "z" : a.z,
-                            "side" : g.flyMotorSide, "start" : g.plateOut - HD_HEX_DISC_PROUD, "end" : g.flySpacerEnd });
-            }
         }
         for (var si = 0; si < size(motorSpacers); si += 1)
         {
@@ -530,21 +558,42 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
 
             if (definition.ramp)
             {
-                const flyEnd = g.plateOut + SHAFT_STICKOUT;
+                const ms = g.flyMotorSide;
                 for (var a in g.flyAxles)
                 {
+                    // Rough flywheel: face (at its edge diameter), boss, shoulder and pin
                     const fid = cotsId + ("flywheel" ~ a.name);
-                    throughY(context, fid, a.x, a.z, -FLYWHEEL_HUB_WIDTH / 2, FLYWHEEL_HUB_WIDTH / 2, FLYWHEEL_DIA / 2);
+                    const hw = FLYWHEEL_WIDTH / 2;
+                    throughY(context, fid + "face", a.x, a.z, -hw, hw, FLYWHEEL_OD / 2);
+                    throughY(context, fid + "boss", a.x, a.z, ms * hw, ms * (hw + FLY_BOSS_LEN), FLY_BOSS_DIA / 2);
+                    throughY(context, fid + "shoulder", a.x, a.z, -ms * hw, -ms * (hw + FLY_SHOULDER_LEN), B608_INNER_RACE / 2);
+                    throughY(context, fid + "pin", a.x, a.z, -ms * (hw + FLY_SHOULDER_LEN), -ms * (hw + FLY_SHOULDER_LEN + FLY_PIN_LEN), FLY_PIN_DIA / 2);
+                    opBoolean(context, fid + "union", {
+                                "tools" : qCreatedBy(fid, EntityType.BODY),
+                                "operationType" : BooleanOperationType.UNION
+                            });
                     setProperty(context, { "entities" : qCreatedBy(fid, EntityType.BODY),
-                                "propertyType" : PropertyType.NAME, "value" : "COTS: 4.25 in flywheel (" ~ a.name ~ "; width is a guess)" });
-                    // From past the bearing to the HD Hex's output socket at the plate's outer face
-                    const sid = cotsId + ("flyShaft" ~ a.name);
-                    hexShaftY(context, sid, a.x, a.z, -g.flyMotorSide * flyEnd, g.flyMotorSide * g.plateOut, HEX_ACROSS_FLATS);
-                    const len = roundToPrecision((flyEnd + g.plateOut) / millimeter, 0);
-                    setProperty(context, { "entities" : qCreatedBy(sid, EntityType.BODY),
-                                "propertyType" : PropertyType.NAME,
-                                "value" : "COTS: 5mm hex shaft " ~ toString(len) ~ " mm (" ~ a.name ~ " flywheel)" });
-                    cotsNote = cotsNote ~ ", " ~ a.name ~ " flywheel shaft ~" ~ toString(len) ~ " mm";
+                                "propertyType" : PropertyType.NAME, "value" : "Team flywheel (" ~ a.name ~ ", rough)" });
+                    // Gearbox (bare UltraPlanetary) with its output disc
+                    const gid = cotsId + ("gearbox" ~ a.name);
+                    hexShaftY(context, gid + "hex", a.x, a.z, ms * g.flyFace, ms * (g.flyFace + GEARBOX_LENGTH), GEARBOX_AF);
+                    throughY(context, gid + "disc", a.x, a.z, ms * (g.flyFace - HD_HEX_DISC_PROUD), ms * g.flyFace, 11 * millimeter);
+                    opBoolean(context, gid + "union", {
+                                "tools" : qCreatedBy(gid, EntityType.BODY),
+                                "operationType" : BooleanOperationType.UNION
+                            });
+                    setProperty(context, { "entities" : qCreatedBy(gid, EntityType.BODY),
+                                "propertyType" : PropertyType.NAME, "value" : "COTS: UltraPlanetary, no cartridges (" ~ a.name ~ "; motor can not shown)" });
+                    const bid = cotsId + ("flyBearing" ~ a.name);
+                    throughY(context, bid + "ring", a.x, a.z, -ms * g.flyBearingIn, -ms * g.flyBearingOut, B608_OD / 2);
+                    throughY(context, bid + "bore", a.x, a.z, -ms * (g.flyBearingIn - g.e), -ms * (g.flyBearingOut + g.e), B608_ID / 2);
+                    opBoolean(context, bid + "cut", {
+                                "tools" : qCreatedBy(bid + "bore", EntityType.BODY),
+                                "targets" : qCreatedBy(bid + "ring", EntityType.BODY),
+                                "operationType" : BooleanOperationType.SUBTRACTION
+                            });
+                    setProperty(context, { "entities" : qCreatedBy(bid, EntityType.BODY),
+                                "propertyType" : PropertyType.NAME, "value" : "COTS: 608 bearing" });
                 }
             }
 
@@ -687,12 +736,12 @@ function computeGeometry(definition is map) returns map
     // Each bearing: outer face of the wall it sits in, lip, then the bearing; bossIn is its inner face.
     const pulleyFace = PULLEY_WIDTH / 2 + SPACER_GAP;
     const halfW = R + t;
-    var bearings = [troughBearing(xIdler, zAxis, 1, pulleyFace, halfW, false, "Bearing"),
-                    troughBearing(xIdler, zAxis, -1, pulleyFace, halfW, false, "Bearing"),
-                    troughBearing(xDrive, zAxis, -motorSide, pulleyFace, halfW, false, "Bearing")];
+    var bearings = [troughBearing(xIdler, zAxis, 1, pulleyFace, halfW),
+                    troughBearing(xIdler, zAxis, -1, pulleyFace, halfW),
+                    troughBearing(xDrive, zAxis, -motorSide, pulleyFace, halfW)];
     if (!hasMotor)
     {
-        bearings = append(bearings, troughBearing(xDrive, zAxis, motorSide, pulleyFace, halfW, false, "Bearing"));
+        bearings = append(bearings, troughBearing(xDrive, zAxis, motorSide, pulleyFace, halfW));
     }
 
     // Hookshot. The ramp's surface (at the middle) is concentric with the lower flywheel,
@@ -708,14 +757,13 @@ function computeGeometry(definition is map) returns map
                       { "name" : "upper", "x" : xLow + exitSign * flyGap * cos(flyLineAngle), "z" : flyZ + flyGap * sin(flyLineAngle) }];
     const flyMotorSide = -motorSide;          // flywheel motors away from the conveyor's motor
     const plateOut = halfW + FLY_PLATE_T;
-    const flySpacerEnd = FLYWHEEL_HUB_WIDTH / 2 + SPACER_GAP;
+    // Wheel centered on the ball: gearbox face, output disc, hub boss, then the wheel;
+    // on the other side, its shoulder against the 608 and the pin in it
+    const flyFace = FLYWHEEL_WIDTH / 2 + FLY_BOSS_LEN + HD_HEX_DISC_PROUD;
+    const flyBearingIn = FLYWHEEL_WIDTH / 2 + FLY_SHOULDER_LEN + SPACER_GAP;
     var lapScrews = [];
     if (definition.ramp)
     {
-        for (var a in flyAxles)
-        {
-            bearings = append(bearings, troughBearing(a.x, a.z, -flyMotorSide, flySpacerEnd, plateOut, true, "Flywheel bearing"));
-        }
         for (var lx in LAP_SCREW_XS)
         {
             for (var lz in [zBot + LAP_SCREW_ABOVE_BOTTOM, LAP_SCREW_TOP])
@@ -735,7 +783,10 @@ function computeGeometry(definition is map) returns map
             "rampZ0" : beltBackZ, "rampR" : rampR, "flyZ" : flyZ,
             "rampWrap" : 90 * degree + flyLineAngle - RAMP_STOP_BEFORE_NIP,
             "flyLineAngle" : flyLineAngle, "flyGap" : flyGap, "flyAxles" : flyAxles,
-            "flyMotorSide" : flyMotorSide, "plateOut" : plateOut, "flySpacerEnd" : flySpacerEnd,
+            "flyMotorSide" : flyMotorSide, "plateOut" : plateOut,
+            "flyFace" : flyFace, "flyWebIn" : flyFace - MOTOR_WEB,
+            "flyCupR" : (GEARBOX_AF / 2 + GEARBOX_CLEARANCE) / cos(30 * degree) + CUP_WALL,
+            "flyBearingIn" : flyBearingIn, "flyBearingOut" : flyBearingIn + B608_W,
             "lapScrews" : lapScrews,
             "intakeSign" : -exitSign,
             "grooveZ" : grooveZ, "floorBot" : floorBot, "zAxis" : zAxis,
@@ -862,11 +913,10 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
 
 /** A 608 in a wall whose outer face is at |Y| = outer: a lip, then the bearing, then bossIn. */
 function troughBearing(x is ValueWithUnits, z is ValueWithUnits, side is number, spacerEnd is ValueWithUnits,
-    outer is ValueWithUnits, inPlate is boolean, name is string) returns map
+    outer is ValueWithUnits) returns map
 {
     return { "x" : x, "z" : z, "side" : side, "spacerEnd" : spacerEnd, "outer" : outer,
-            "seatOut" : outer - SEAT_LIP, "bossIn" : outer - SEAT_LIP - B608_W,
-            "inPlate" : inPlate, "name" : name };
+            "seatOut" : outer - SEAT_LIP, "bossIn" : outer - SEAT_LIP - B608_W };
 }
 
 /** Flywheel plate outline, [x, z] points: around both flywheel axles, over the ramp,
@@ -926,32 +976,31 @@ function makePlateTools(context is Context, tid is Id, g is map, side is number)
     const pocketHalf = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE;
     cornerBox(context, tid + "rampSlot", vector(es * (g.halfC - e), -pocketHalf, g.zBot - e),
         vector(es * (g.halfC + g.pulleyRoom), pocketHalf, g.zTop));
-    // Bearings: seat open to the inside (they go in from there), lip outside
-    for (var bi = 0; bi < size(g.bearings); bi += 1)
+    for (var a in g.flyAxles)
     {
-        const b = g.bearings[bi];
-        if (b.inPlate && b.side == side)
+        if (side == g.flyMotorSide)
         {
-            throughY(context, tid + ("seat" ~ toString(bi)), b.x, b.z,
-                b.side * (g.R - e), b.side * b.seatOut, (B608_OD + SEAT_OVERSIZE) / 2);
-            throughY(context, tid + ("lip" ~ toString(bi)), b.x, b.z,
-                b.side * (b.seatOut - e), b.side * (b.outer + e), B608_INNER_RACE / 2 + 0.5 * millimeter);
-        }
-    }
-    // HD Hex motors: face on the outside, output disc in the hub hole
-    if (side == g.flyMotorSide)
-    {
-        const m = FACE_MOTORS[MotorType.HD_HEX];
-        for (var a in g.flyAxles)
-        {
-            throughY(context, tid + ("hub" ~ a.name), a.x, a.z, side * (g.R - e), side * (g.plateOut + e), m.hubDia / 2);
+            // Gearbox pocket from the outside down to its face, the output disc's hole through
+            // the web, and 6x M3 through the web (screws from inside, into the gearbox)
+            hexShaftY(context, tid + ("pocket" ~ a.name), a.x, a.z, side * g.flyFace, side * (g.plateOut + e),
+                GEARBOX_AF + 2 * GEARBOX_CLEARANCE);
+            throughY(context, tid + ("disc" ~ a.name), a.x, a.z, side * (g.flyWebIn - e), side * (g.flyFace + e), OUTPUT_DISC_HOLE / 2);
+            const m = FACE_MOTORS[MotorType.HD_HEX];
             for (var i = 0; i < m.holeCount; i += 1)
             {
                 const ang = m.holeAngle + i * (360 * degree) / m.holeCount;
                 throughY(context, tid + ("motorHole" ~ a.name ~ toString(i)),
                     a.x + m.boltCircle / 2 * cos(ang), a.z + m.boltCircle / 2 * sin(ang),
-                    side * (g.R - e), side * (g.plateOut + e), M3_CLEARANCE / 2);
+                    side * (g.flyWebIn - e), side * (g.flyFace + e), M3_CLEARANCE / 2);
             }
+        }
+        else
+        {
+            // 608: seat open to the wheel (it goes in from there), a hole behind to push it out
+            throughY(context, tid + ("seat" ~ a.name), a.x, a.z,
+                side * (g.flyBearingIn - e), side * g.flyBearingOut, (B608_OD + SEAT_OVERSIZE) / 2);
+            throughY(context, tid + ("lip" ~ a.name), a.x, a.z,
+                side * (g.flyBearingOut - e), side * (g.plateOut + e), B608_INNER_RACE / 2 + 0.5 * millimeter);
         }
     }
 }
@@ -1050,10 +1099,6 @@ function makeSeatTools(context is Context, tid is Id, g is map, definition is ma
     for (var bi = 0; bi < size(g.bearings); bi += 1)
     {
         const b = g.bearings[bi];
-        if (b.inPlate)
-        {
-            continue;
-        }
         throughY(context, tid + ("seat" ~ toString(bi)), b.x, b.z,
             b.side * (b.bossIn - e), b.side * b.seatOut, (B608_OD + SEAT_OVERSIZE) / 2);
         throughY(context, tid + ("lip" ~ toString(bi)), b.x, b.z,
