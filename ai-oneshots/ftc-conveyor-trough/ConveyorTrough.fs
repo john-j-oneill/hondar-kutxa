@@ -42,9 +42,11 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        before the wheel goes on). On the other plate a boss reaches in with
 //        a 608 for the hub's 8 mm pin. No shafts.
 //        The plates sit on top of the halves' side walls and lap down over
-//        the outside of a tab at the exit end: 4 M3 x 12 screws and nuts per
-//        side, through the tab and the plate (do it before closing up the
-//        halves, from inside them). Under the lower flywheel, a row of M3 holes
+//        their outsides: 22 mm down behind the exit axle (above the exit end
+//        motor), to the bottom over a tab past it. Per side, 2 M3 x 16 through
+//        the tab (heads inside) and 2 M3 x 16 flat heads countersunk flush into
+//        the trough's curve, all with nylock nuts on the plate (do it before
+//        closing up the halves). Under the lower flywheel, a row of M3 holes
 //        16 mm apart runs level with the ground as mounted, for REV C-channel
 //        or 15 mm extrusion. Print lying on the outer face, with supports
 //        under the ramp.
@@ -214,9 +216,15 @@ const BEAM_RIM_GAP = 3 * millimeter;          // upper beam, clear of the wheel'
 const BEAM_PLATE_MARGIN = 6 * millimeter;     // plate around the beam's end
 const EXIT_TAB = 60 * millimeter;             // halves' side walls run this far past the exit axle, for the plates
 const LAP_START = 24 * millimeter;            // plates lap down over the tab from here (clear of the exit end motor)
-const LAP_SCREW_XS = [32 * millimeter, 52 * millimeter];  // from the exit axle
-const LAP_SCREW_TOP = -6 * millimeter;        // upper lap screws' height, under the ramp
-const LAP_SCREW_ABOVE_BOTTOM = 8 * millimeter; // lower lap screws, above the skirt bottom
+const LAP_SCREW_XS = [32 * millimeter, 52 * millimeter];  // tab screws, from the exit axle...
+const LAP_SCREW_ABOVE_BOTTOM = 8 * millimeter; // ...this far above the skirt bottom (heads inside, nuts outside)
+// Behind the exit axle the plates also lap down over the side walls (staying above the
+// exit end motor), with two flat-head screws countersunk flush into the trough's curve
+// (nuts outside): the ball rolls right over them.
+const LAP_REAR_DEPTH = 22 * millimeter;       // plates hang this far below the side wall's top
+const LAP_REAR_XS = [-26 * millimeter, -10 * millimeter];  // from the exit axle
+const LAP_REAR_BELOW_TOP = 15 * millimeter;   // screws this far below the side wall's top
+const M3_FLAT_HEAD = 6.6 * millimeter;        // flat-head clearance (head 6 mm, 90 deg)
 
 // Intake flare
 const FLARE_MOUTH_WIDTH = 6 * inch;           // inside, at the intake end
@@ -712,7 +720,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         if (definition.ramp)
         {
             setVariable(context, "conveyorFlywheelAxleSpacing", g.flyGap);
-            flyNote = ", flywheel axles " ~ toString(roundToPrecision(g.flyGap / millimeter, 1)) ~ " mm apart, 8 M3x12 screws and nuts for the flywheel plates, " ~
+            flyNote = ", flywheel axles " ~ toString(roundToPrecision(g.flyGap / millimeter, 1)) ~ " mm apart, 4 M3x16 screws, 4 M3x16 flat heads and 8 nylocks for the flywheel plates, " ~
                 toString(4 * size(g.crossBeams)) ~ " M3x12 screws and inserts for the cross beams, " ~
                 toString(size(g.plateMounts)) ~ " mount holes per plate (16 mm apart, level as mounted)";
         }
@@ -868,13 +876,15 @@ function computeGeometry(definition is map) returns map
             plateMounts = append(plateMounts, { "x" : xLow + exitSign * u, "z" : flyZ + v });
             u += PLATE_MOUNT_PITCH * cos(tilt);
         }
-        // Plate to half: M3 and a nut through the exit tab and the plate's lap
+        // Plate to half: M3 and a nut through the exit tab and the plate's lap...
         for (var lx in LAP_SCREW_XS)
         {
-            for (var lz in [zBot + LAP_SCREW_ABOVE_BOTTOM, LAP_SCREW_TOP])
-            {
-                lapScrews = append(lapScrews, { "x" : exitSign * (halfC + lx), "z" : lz });
-            }
+            lapScrews = append(lapScrews, { "x" : exitSign * (halfC + lx), "z" : zBot + LAP_SCREW_ABOVE_BOTTOM, "flush" : false });
+        }
+        // ...and flat heads through the side wall, behind the exit axle
+        for (var lx in LAP_REAR_XS)
+        {
+            lapScrews = append(lapScrews, { "x" : exitSign * (halfC + lx), "z" : R - LAP_REAR_BELOW_TOP, "flush" : true });
         }
     }
 
@@ -1027,11 +1037,28 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
         }
     }
 
-    // Flywheel plate screws: through the exit tab, heads inside, into the plates' inserts
+    // Flywheel plate screws: through the exit tab or the side wall; the ones in the wall
+    // get a countersink, sunk until the whole head is below the trough's curve
     for (var i = 0; i < size(g.lapScrews); i += 1)
     {
         const ls = g.lapScrews[i];
         throughY(context, tid + ("lapScrew" ~ toString(i)), ls.x, ls.z, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
+        if (ls.flush)
+        {
+            const hr = M3_FLAT_HEAD / 2;
+            const seat = sqrt(R ^ 2 - (ls.z + hr - R) ^ 2) + 0.2 * millimeter;   // curve, at the head's top edge
+            for (var s in [-1, 1])
+            {
+                const sid = tid + ("lapSink" ~ toString(i) ~ (s > 0 ? "P" : "N"));
+                throughY(context, sid + "bore", ls.x, ls.z, s * (seat - 10 * millimeter), s * seat, hr);
+                fCone(context, sid + "cone", {
+                            "bottomCenter" : vector(ls.x, s * seat, ls.z),
+                            "topCenter" : vector(ls.x, s * (seat + hr - M3_CLEARANCE / 2), ls.z),
+                            "bottomRadius" : hr,
+                            "topRadius" : M3_CLEARANCE / 2
+                        });
+            }
+        }
     }
 }
 
@@ -1066,7 +1093,7 @@ function flyPlateOutline(g is map) returns array
     const n2 = [sin(cb2.angle), -cos(cb2.angle)];       // across it, away from the upper wheel
     // [u, v]: u along the travel (toward the exit), v up, from the lower axle
     const uv = [
-            [-rc, vT],
+            [-rc, vT - LAP_REAR_DEPTH],
             [-rc, 0 * meter],
             [rc * cos(135 * degree), rc * sin(135 * degree)],
             [rc * cos(90 * degree + la), rc * sin(90 * degree + la)],
@@ -1083,7 +1110,7 @@ function flyPlateOutline(g is map) returns array
             [bu, cb.v - bv],
             [EXIT_TAB, vB],
             [LAP_START, vB],
-            [LAP_START, vT]
+            [LAP_START, vT - LAP_REAR_DEPTH]
         ];
     var pts = [];
     for (var p in uv)
