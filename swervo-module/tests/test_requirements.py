@@ -298,10 +298,13 @@ def test_F2_hubs_and_batteries_fit():
 
 
 def test_A3_battery_swaps_with_the_lid_on():
-    lid = SRC[SRC.index("// ---- The lid"):]
-    assert "xl = bx1" in lid, "the lid must leave the battery pocket open"
-    assert "pocketNotch" in SRC and "strapSlot" in SRC
-
+    """The battery comes out through a door in the left wall (printed in place, latched), so the lid has no hole."""
+    code = SRC[SRC.index("export const swervoMaurice"):]
+    assert "doorShape" in code and "pinBore" in code and "latchPost" in code
+    # a lip inside the door keeps the battery in if the door opens; the opening clears it
+    assert "batteryLip" in code and "M.lip + R.thick" in code and C["MAURICE"]["lip"] > 0
+    lid = code[code.index("// ---- The lid"):]
+    assert "lidLeft" in lid and "xl = bx1" not in lid
 
 def test_F3_hub_holes_land_on_the_rail_pitch():
     assert abs(C["HUB"]["holeAlong"] - 5 * C["SLED"]["railPitch"]) < 0.01

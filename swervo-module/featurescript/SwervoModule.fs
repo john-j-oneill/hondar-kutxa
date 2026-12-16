@@ -1783,8 +1783,8 @@ export const swervoHubHat = defineFeature(function(context is Context, id is Id,
  * plenty.
  * It's a shallow tray (MAURICE.depth below the rim, just below the dovetails); the face part keeps its full depth.
  * The sides reach no further than the back, and the side walls bow in a little (MAURICE.bow).
- *   - Front left: the REV battery lying flat in an open pocket, outside the lid, a hook-and-loop strap over it
- *     through two floor slots, and a finger notch to lift it out: quick swaps (charge it on REV's charger).
+ *   - Front left (under the lid): the REV battery lying flat in a pocket, reached through a door in the bowed
+ *     left wall: printed in place, on a vertical hinge, with a snap latch. Quick swaps, and the lid stays on.
  *   - Back (under the lid): the Control Hub lying flat, plugs up, USB edge toward the front, bolted down.
  *   - Front right (under the lid): the Servo Hub lying flat, plugs up, bolted down.
  *   - Right arm: the REV switch in a small panel at the rim.
@@ -1804,8 +1804,12 @@ const MAURICE = { "size" : 281 * millimeter, "backReach" : 140.5 * millimeter,  
                   "ribThick" : 2 * millimeter,
                   "bow" : 20 * millimeter,             // the side walls bow in this much at their middles (a gentler shape than a box)
                   "bowBack" : 15 * millimeter,         // ... and the back wall (the Control Hub sits just in front of it)
-                  "depth" : 59 * millimeter,           // a shallow tray: rim down to the underside of its floor (it reaches below the dovetails)
+                  "depth" : 65 * millimeter,           // a shallow tray: rim down to the underside of its floor (it reaches below the dovetails)
                   "pocketWall" : 15 * millimeter,      // the battery pocket's walls, above the floor
+                  "doorGap" : 0.4 * millimeter,        // the battery door's print-in-place clearance (hinge, edges, latch)
+                  "knuckle" : 3.5 * millimeter,        // ... its hinge knuckles' radius, and the pin's
+                  "pin" : 1.6 * millimeter,
+                  "lip" : 6 * millimeter, "lipThick" : 2 * millimeter, // a rib on the floor inside the door: the battery stays put if the door opens
                   "keyRoom" : 25 * millimeter };       // clear in front of each dovetail screw's head, for a hex key's short arm
 const MAURICE_SHRINK_BOUNDS = { (unitless) : [-2, 0, 2] } as RealBoundSpec;
 const FACE_RAISE_BOUNDS = { (millimeter) : [0, 30, 80] } as LengthBoundSpec;
@@ -1969,31 +1973,35 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         }
         setVariable(context, "swervo_mauriceHubScrew", screwSizeUp(HUB.flange + M.floor + 4 * mm + 0.5 * mm));
 
-        // ---- The REV battery: flat in an open pocket at the front left (outside the lid), long side along X, its far end
-        // against the bowed left wall; a hook-and-loop strap over it through two floor slots, and a finger notch in the
-        // pocket's inner wall ----
+        // ---- The REV battery: flat in a pocket at the front left, long side along X, its far end at the bowed left wall,
+        // where a door lets it slide out (see the door below); a finger scoop in the floor at the door ----
         const by0 = hy1 + W + 1 * mm;                                       // its pocket's back wall is just in front of the hub
         const by1 = by0 + R.height + 1 * mm;
-        const bx0 = -(E - W - M.bow) + 0.5 * mm;                            // inside the left wall where it bows in most
+        const xLip = -(E - W - M.bow);                                      // the lip inside the door: from the wall's inside where it bows in most
+        const bx0 = xLip + M.lipThick + 0.5 * mm;                           // ... and the battery just inside the lip
         const bx1 = bx0 + R.length + 1 * mm;
         if (by1 + W > front - W - 1 * mm)
             throw regenError("The battery doesn't fit in front of the Control Hub.", []);
-        // (its back and front walls run into the middle of the bowed left wall)
+        const gD = M.doorGap;
+        const xIn = function(y) { return -(E - W - bowAt(y)); };            // the left wall's inside face
+        const xDoorIn = function(y) { return -(E - (W - gD) - bowAt(y)); }; // the door's inside face
+        const keeperX = xDoorIn(by1 - 6 * mm);                              // the latch is at the door's free end (see below)
         const xBack = -(E - W / 2 - bowAt(by0 - W / 2));
-        const xFront = -(E - W / 2 - bowAt(by1 + W / 2));
-        const pocketPts = [vector(xBack, by0 - W), vector(bx1 + W, by0 - W), vector(bx1 + W, by1 + W), vector(xFront, by1 + W),
-                vector(xFront, by1), vector(bx1, by1), vector(bx1, by0), vector(xBack, by0), vector(xBack, by0 - W)];
+        const pocketPts = [vector(xBack, by0 - W), vector(bx1 + W, by0 - W), vector(bx1 + W, by1 + W), vector(keeperX + 9 * mm, by1 + W),
+                vector(keeperX + 9 * mm, by1), vector(bx1, by1), vector(bx1, by0), vector(xBack, by0), vector(xBack, by0 - W)];
         adds = append(adds, prismXY(context, id + "pocket", floorTop - 0.01 * mm, floorTop + M.pocketWall, pocketPts));
         const byc = (by0 + by1) / 2;
-        fCuboid(context, id + "pocketNotch", { "corner1" : vector(bx1 - 1 * mm, byc - 13 * mm, floorTop + 4 * mm), "corner2" : vector(bx1 + W + 1 * mm, byc + 13 * mm, floorTop + M.pocketWall + 1 * mm) });
-        cuts = append(cuts, qCreatedBy(id + "pocketNotch", EntityType.BODY));
-        const bxc = (bx0 + bx1) / 2;
-        for (var sy in [-1, 1])
+        fCuboid(context, id + "scoop", { "corner1" : vector(xIn(byc) - 1 * mm, byc - 15 * mm, floorTop - 2.5 * mm), "corner2" : vector(xIn(byc) + 20 * mm, byc + 15 * mm, floorTop + 1 * mm) });
+        cuts = append(cuts, qCreatedBy(id + "scoop", EntityType.BODY));
+        // the lip: in two, with a gap for fingers over the scoop; it stops short of the latch keeper's swing at the front
+        // (the hinge's clearance notches its back end)
+        for (var li = 0; li < 2; li += 1)
         {
-            const sid = id + ("strapSlot" ~ (sy > 0 ? "P" : "N"));
-            const y0s = sy > 0 ? by1 + W + 1 * mm : by0 - W - 4 * mm;
-            fCuboid(context, sid, { "corner1" : vector(bxc - M.strapWidth / 2, y0s, bottom - 1 * mm), "corner2" : vector(bxc + M.strapWidth / 2, y0s + 3 * mm, floorTop + 1 * mm) });
-            cuts = append(cuts, qCreatedBy(sid, EntityType.BODY));
+            const ly0 = li == 0 ? by0 : byc + 15 * mm;
+            const ly1 = li == 0 ? byc - 15 * mm : by1 - 14 * mm;
+            const lid = id + ("batteryLip" ~ toString(li));
+            fCuboid(context, lid, { "corner1" : vector(xLip - W, ly0, floorTop - 0.01 * mm), "corner2" : vector(xLip + M.lipThick, ly1, floorTop + M.lip) });
+            adds = append(adds, qCreatedBy(lid, EntityType.BODY));
         }
 
         // ---- Servo Hub: flat at the front right (under the lid), plugs up; 4 M3s down through the floor to nylocks ----
@@ -2064,6 +2072,106 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         opBoolean(context, id + "trim", { "tools" : outside, "targets" : maurice, "operationType" : BooleanOperationType.SUBTRACTION });
         opBoolean(context, id + "cut", { "tools" : qUnion(cuts), "targets" : maurice,
                 "operationType" : BooleanOperationType.SUBTRACTION });
+
+        // ---- The battery door: a piece of the bowed left wall, printed in place in its opening, on a vertical hinge at the
+        // back (knuckles on a pin, 0.4 mm clear) and a snap latch at the front: a post rising from the floor with a barb that
+        // an arrow-headed keeper on the door's inside clicks past. It opens outward; the battery slides out through it. The
+        // opening's top is a gable at OVERHANG (no bridge for the door to fuse to); the door and its knuckles stand on the bed.
+        const yo0 = by0;
+        const yo1 = by1;
+        const zs = floorTop + M.lip + R.thick + 2 * mm;                     // the opening's straight sides: the battery lifts over the lip
+        const ym = (yo0 + yo1) / 2;
+        const apex = zs + (yo1 - yo0) / 2 * tan(OVERHANG);
+        if (apex > top - 3 * mm)
+            throw regenError("The battery door's gable reaches the rim.", []);
+        const gable = function(inset, zLow)
+        {
+            const lift = inset / cos(OVERHANG);
+            return [vector(yo0 + inset, zLow), vector(yo1 - inset, zLow), vector(yo1 - inset, zs - lift),
+                    vector(ym, apex - lift), vector(yo0 + inset, zs - lift), vector(yo0 + inset, zLow)];
+        };
+        const xL0 = -E - 10 * mm;
+        const xL1 = -(E - W - M.bow) + 10 * mm;
+        // the opening, through the wall only (the floor and the pocket inside stay)
+        const openProf = prismYZ(context, id + "openProfile", xL0, xL1, gable(0 * mm, bottom - 1 * mm));
+        const openRing = prismXY(context, id + "openRing", bottom - 2 * mm, top + 2 * mm, plus(-2 * mm));
+        opBoolean(context, id + "openRingHollow", { "tools" : prismXY(context, id + "openRingIn", bottom - 3 * mm, top + 3 * mm, plus(W)),
+                "targets" : openRing, "operationType" : BooleanOperationType.SUBTRACTION });
+        opBoolean(context, id + "openShape", { "tools" : qUnion([openProf, openRing]), "operationType" : BooleanOperationType.INTERSECTION });
+        // (an intersection's result can come out under the boolean's own id: query all three)
+        const opening = qUnion([openProf, openRing, qCreatedBy(id + "openShape", EntityType.BODY)]);
+        // the door: the wall's outer part (gD clear of the floor inside), inside the opening less gD all round
+        const doorProf = prismYZ(context, id + "doorProfile", xL0, xL1, gable(gD, bottom));
+        const doorRing = prismXY(context, id + "doorRing", bottom, top, plus(0 * mm));
+        opBoolean(context, id + "doorRingHollow", { "tools" : prismXY(context, id + "doorRingIn", bottom - 1 * mm, top + 1 * mm, plus(W - gD)),
+                "targets" : doorRing, "operationType" : BooleanOperationType.SUBTRACTION });
+        opBoolean(context, id + "doorShape", { "tools" : qUnion([doorProf, doorRing]), "operationType" : BooleanOperationType.INTERSECTION });
+        const door = qUnion([doorProf, doorRing, qCreatedBy(id + "doorShape", EntityType.BODY)]);
+        // hinge: axis in the middle of the wall at the opening's back edge; knuckles alternate frame, door, frame, door, frame
+        const xa = -(E - W / 2 - bowAt(yo0));
+        const kR = M.knuckle;
+        const nK = 5;
+        const kH = (zs - bottom) / nK;
+        var frameKnuckles = [];
+        var doorKnuckles = [];
+        var frameClear = [];
+        var doorClear = [];
+        for (var k = 0; k < nK; k += 1)
+        {
+            const z0 = bottom + k * kH;
+            const z1 = z0 + kH;
+            const kid = id + ("knuckle" ~ toString(k));
+            const cid = id + ("knuckleClear" ~ toString(k));
+            if (k % 2 == 0)
+            {
+                fCylinder(context, kid, { "bottomCenter" : vector(xa, yo0, z0), "topCenter" : vector(xa, yo0, z1), "radius" : kR });
+                frameKnuckles = append(frameKnuckles, qCreatedBy(kid, EntityType.BODY));
+                fCylinder(context, cid, { "bottomCenter" : vector(xa, yo0, z0 - gD), "topCenter" : vector(xa, yo0, z1 + gD), "radius" : kR + gD });
+                doorClear = append(doorClear, qCreatedBy(cid, EntityType.BODY));
+            }
+            else
+            {
+                fCylinder(context, kid, { "bottomCenter" : vector(xa, yo0, z0 + gD), "topCenter" : vector(xa, yo0, z1 - gD), "radius" : kR });
+                doorKnuckles = append(doorKnuckles, qCreatedBy(kid, EntityType.BODY));
+                fCylinder(context, cid, { "bottomCenter" : vector(xa, yo0, z0), "topCenter" : vector(xa, yo0, z1), "radius" : kR + gD });
+                frameClear = append(frameClear, qCreatedBy(cid, EntityType.BODY));
+            }
+        }
+        fCylinder(context, id + "pin", { "bottomCenter" : vector(xa, yo0, bottom), "topCenter" : vector(xa, yo0, zs), "radius" : M.pin });
+        fCylinder(context, id + "pinBore", { "bottomCenter" : vector(xa, yo0, bottom - 1 * mm), "topCenter" : vector(xa, yo0, zs + 1 * mm), "radius" : M.pin + gD });
+        // latch: the keeper on the door's inside near its free end (stands on the bed; the floor is notched round its swing),
+        // an arrowhead in plan whose point clicks past the barb on the post
+        const kx0 = xDoorIn(yo1 - 6 * mm) - 0.5 * mm;
+        const keeper = prismXY(context, id + "keeper", bottom, floorTop + M.pocketWall - 1 * mm,
+                [vector(kx0, yo1 - 12 * mm), vector(kx0 + 6 * mm, yo1 - 12 * mm), vector(kx0 + 6 * mm, yo1 - 4 * mm), vector(kx0 + 5 * mm, yo1 - 1 * mm - gD),
+                 vector(kx0 + 4 * mm, yo1 - 4 * mm), vector(kx0 + 3 * mm, yo1 - 4 * mm), vector(kx0 + 3 * mm, yo1 - 9 * mm), vector(kx0, yo1 - 9 * mm),
+                 vector(kx0, yo1 - 12 * mm)]);
+        fCuboid(context, id + "keeperRoom", { "corner1" : vector(kx0 - 3 * mm, yo1 - 13 * mm, bottom - 1 * mm), "corner2" : vector(kx0 + 6 * mm + gD, yo1 - gD, floorTop + 1 * mm) });
+        // the post: up from the floor just past the opening's front edge, thin across Y so it flexes; its barb reaches back
+        // over the keeper's point, ramped both ways (in X, for the keeper's arrowhead, and under it at 45 degrees)
+        const postX0 = kx0 + 0.5 * mm;
+        const postX1 = kx0 + 2.6 * mm;
+        const postY = yo1 + gD;
+        const post = prismYZ(context, id + "latchPost", postX0, postX1,
+                [vector(postY, floorTop - 0.01 * mm), vector(postY + 2 * mm, floorTop - 0.01 * mm), vector(postY + 2 * mm, floorTop + M.pocketWall),
+                 vector(postY, floorTop + M.pocketWall), vector(yo1 - 3 * mm, floorTop + M.pocketWall - 3.4 * mm), vector(yo1 - 3 * mm, floorTop + 7 * mm),
+                 vector(postY, floorTop + 3.6 * mm), vector(postY, floorTop - 0.01 * mm)]);
+        // a grip on the door's outside at its free end
+        const grip = prismXY(context, id + "doorGrip", bottom, zs - 2 * mm, [vector(-(E - bowAt(yo1 - 8 * mm)) + 0.5 * mm, yo1 - 10 * mm),
+                vector(-(E - bowAt(yo1 - 8 * mm)) - 4 * mm, yo1 - 9 * mm), vector(-(E - bowAt(yo1 - 8 * mm)) - 4 * mm, yo1 - 7 * mm),
+                vector(-(E - bowAt(yo1 - 8 * mm)) + 0.5 * mm, yo1 - 6 * mm), vector(-(E - bowAt(yo1 - 8 * mm)) + 0.5 * mm, yo1 - 10 * mm)]);
+        // frame: the opening and the clearance round the door's knuckles and the keeper's swing out; then its knuckles, pin and post on
+        opBoolean(context, id + "doorOpening", { "tools" : qUnion(concatenateArrays([[opening, qCreatedBy(id + "keeperRoom", EntityType.BODY)], frameClear])),
+                "targets" : maurice, "operationType" : BooleanOperationType.SUBTRACTION });
+        opBoolean(context, id + "hingeOn", { "tools" : qUnion(concatenateArrays([[maurice, qCreatedBy(id + "pin", EntityType.BODY), post], frameKnuckles])),
+                "operationType" : BooleanOperationType.UNION });
+        // door: its knuckles, keeper and grip on; the frame's knuckles and the pin cleared out of it
+        opBoolean(context, id + "doorParts", { "tools" : qUnion(concatenateArrays([[door, keeper, grip], doorKnuckles])), "operationType" : BooleanOperationType.UNION });
+        const doorAll = qUnion(concatenateArrays([[door, keeper, grip], doorKnuckles]));
+        opBoolean(context, id + "doorClear", { "tools" : qUnion(concatenateArrays([[qCreatedBy(id + "pinBore", EntityType.BODY)], doorClear])),
+                "targets" : doorAll, "operationType" : BooleanOperationType.SUBTRACTION });
+        setProperty(context, { "entities" : doorAll, "propertyType" : PropertyType.NAME, "value" : "Maurice battery door (printed in place)" });
+
         // ---- The front: the face basket, as ever, joined on ----
         const faceMates = basketBody(context, id + "face", mergeMaps(params, { "tailSlots" : false, "faceBottom" : bottom, "webcam" : false }), true);
         opTransform(context, id + "faceMove", { "bodies" : qCreatedBy(id + "face", EntityType.BODY), "transform" : faceT });
@@ -2098,7 +2206,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                     "operationType" : BooleanOperationType.SUBTRACTION });
         }
         // ---- The lid: a plate over the middle and the back arm (the batteries), sitting on the rim, located by short
-        // lips inside the walls; the left and right arms (hub, power panel) and the face stay open. Prints top face
+        // lips inside the walls; the right arm (the switch) and the face stay open (the battery comes out by its door). Prints top face
         // down, so the lips stand up and the branding (inlaid 0.6 mm, its own part) goes down first in a second
         // filament. ----
         if (params.lid && !params.rimBandOnly)
@@ -2107,21 +2215,26 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             const lipT = 2 * mm;
             const lipD = 3.5 * mm;                                        // short: clear of the Control Hub's plugs
             const lf = front - 1.5 * mm - 0.3 * mm;                       // stops at the face part's inner wall (it stands taller)
-            // it leaves the battery pocket open (the battery swaps with the lid on): a notch from the pocket's back wall to the front
-            const xl = bx1 + W + 1 * mm;
-            const yl = by0 - W - 1 * mm;
             var lidBack = [];
             for (var k = 0; k <= 12; k += 1)
             {
                 const x = a * (k / 6 - 1);
                 lidBack = append(lidBack, vector(x, -(Eb - bowBackAt(x))));
             }
+            // over the left arm too (the battery's under it), following the bowed left wall; the right arm (the switch) stays open
+            var lidLeft = [];
+            for (var k = 0; k <= 12; k += 1)
+            {
+                const y = a * (1 - k / 6);
+                lidLeft = append(lidLeft, vector(-(E - bowAt(y)), y));
+            }
             const lidPts = concatenateArrays([lidBack, [vector(a, -cHalf), vector(cHalf, -cHalf), vector(cHalf, cHalf), vector(a, cHalf),
-                    vector(a, lf), vector(xl, lf), vector(xl, yl), vector(-cHalf, yl), vector(-cHalf, -cHalf), vector(-a, -cHalf), lidBack[0]]]);
+                    vector(a, lf), vector(-a, lf), vector(-a, cHalf), vector(-cHalf, cHalf), vector(-cHalf, a)], lidLeft,
+                    [vector(-cHalf, -a), vector(-cHalf, -cHalf), vector(-a, -cHalf), lidBack[0]]]);
             var lidParts = [prismXY(context, id + "lidPlate", top, top + lt, lidPts)];
             const lipY = -(Eb - W - bowBackAt(55 * mm)) + 0.3 * mm;             // back lips, inside the bowed wall
             const lipBoxes = [[vector(-75 * mm, lipY), vector(-55 * mm, lipY + lipT)], [vector(55 * mm, lipY), vector(75 * mm, lipY + lipT)],
-                    [vector(xl + 5 * mm, front - W - 0.3 * mm - lipT), vector(a - W - 5 * mm, front - W - 0.3 * mm)],         // front wall
+                    [vector(-40 * mm, front - W - 0.3 * mm - lipT), vector(40 * mm, front - W - 0.3 * mm)],                   // front wall
                     [vector(a - W - 0.3 * mm - lipT, -120 * mm), vector(a - W - 0.3 * mm, -100 * mm)],                          // back arm's sides,
                     [vector(-(a - W - 0.3 * mm), -120 * mm), vector(-(a - W - 0.3 * mm - lipT), -100 * mm)]];                   // clear of the bosses
             for (var li = 0; li < size(lipBoxes); li += 1)
@@ -2133,8 +2246,8 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             opBoolean(context, id + "lidJoin", { "tools" : qUnion(lidParts), "operationType" : BooleanOperationType.UNION });
             const lidBody = qUnion(lidParts);
             // two lines, each in a 22 mm tall box (the text is as tall as its box), centred behind the middle
-            // the name over the Control Hub (behind the battery's notch), the logo at the front right
-            const lines = [[params.brandLine1, yl - 6 * mm], [params.brandLine2, yl - 34 * mm]];
+            // the name over the Control Hub, the logo in front of it
+            const lines = [[params.brandLine1, -24 * mm], [params.brandLine2, -52 * mm]];
             const brandX = 0 * mm;
             const brandHalf = a - 10 * mm;
             var brands = [];
@@ -2155,7 +2268,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             if (params.brandLogo)
             {
                 // The Onervine logo: an I standing through an O that's a gear (12 teeth, 60 mm across).
-                const lc = vector((xl + cHalf) / 2, (yl + lf) / 2);
+                const lc = vector(0 * mm, 45 * mm);
                 const lz0 = top + lt - FACE.inlay;
                 const gTeeth = 12;
                 const gm = 30 * mm / (gTeeth / 2 + 1);

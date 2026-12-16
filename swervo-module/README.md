@@ -269,17 +269,23 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
   (8 tails; the outer ones are past its edges), an M3 × 10 into each tail's insert as the
   baskets. The modules need **Custom wiring unticked**: their connector
   blocks would sit inside it.
-- **Shape:** a shallow tray: 59 mm from the rim to the underside of its floor
+- **Shape:** a shallow tray: 65 mm from the rim to the underside of its floor
   (`MAURICE.depth`), just reaching below the dovetails; only the face part keeps its full depth.
 - **Dovetail screws:** each of the 8 tails has its M3 × 10, head on the inside of the arm's end
   wall's boss, and 25 mm clear in front of the head (`MAURICE.keyRoom`) with the top open, so the
   short arm of a hex key turns it from above. The back arm's are under the lid: fit them with the
   lid off.
-- **Front left: the REV battery** (REV-31-1302), lying flat in an open pocket, long side across
-  the robot, its far end against the bowed left wall, **outside the lid**. A swap: undo the
-  hook-and-loop strap (it goes over the battery and through two slots in the floor), lift the
-  battery out by the finger notch in the pocket's inner wall, swap the plug, strap the next one
-  down. Charge them on REV's charger (no charge port: you've got spares).
+- **Front left: the REV battery** (REV-31-1302), lying flat in a pocket under the lid, long side
+  across the robot, its far end at the bowed left wall, where a **door** lets it out (no hole in the
+  roof for rain). The door is a gable-topped piece of the wall, **printed in place**: a five-knuckle
+  hinge at its back edge on a pin (0.4 mm clear all round, `MAURICE.doorGap`), standing on the bed
+  with the rest. A snap latch at its front edge: an arrow-headed keeper on the door's inside clicks
+  past a barbed post rising from the floor; pull the grip on the outside to open it. Inside the door
+  a 6 mm lip on the floor (`MAURICE.lip`, in two pieces with a finger gap over the scoop) keeps
+  the battery in even if the door opens; the opening is tall enough to lift the battery over it.
+  A swap: open the door, lift the battery's end over the lip by the scoop, slide it out, swap the
+  plug, slide the next one in, close the door. Charge them on REV's charger (no charge port: you've
+  got spares). After printing, work the door and the latch a few times to free them.
 - **Back (under the lid): the Control Hub** lying flat, plugs up, USB edge toward the front (lift the
   lid to reach it), 4 M3s (`#swervo_mauriceHubScrew`) down through its mounting holes and the floor
   to nylocks underneath. It stops just short of the back dovetails' bosses.

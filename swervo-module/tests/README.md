@@ -64,7 +64,7 @@ requirement is added without one, or if a row names a test that doesn't exist.
 | J8 | manual: model review |
 | A1 | manual: build one module following the README's assembly steps |
 | A2 | manual: swap a module on the robot |
-| A3 | `test_A3_battery_swaps_with_the_lid_on` (and manual: swap the battery with no tools) |
+| A3 | `test_A3_battery_swaps_with_the_lid_on` (and manual: open the door, swap the battery, latch it) |
 | A4 | `test_A4_usb_reachable_in_the_maurice` (and a look with the baskets) |
 | A5 | manual: lift a sled out |
 | A6 | manual: wire the robot with stock REV cables |
