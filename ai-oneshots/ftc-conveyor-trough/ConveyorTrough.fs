@@ -51,7 +51,8 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        or 15 mm extrusion. Print lying on the outer face, with supports
 //        under the ramp. Under the ramp, each plate's half of it has a rib
 //        along the centre seam; 4 M3 x 45 through both ribs (nylocks) hold
-//        the plates together.
+//        the plates together. Where a bolt is behind the plate or the exit
+//        tab, a 6.5 mm hole lets the bolt in and a hex key reach it.
 //    Intake flare (part of the halves)
 //        Over the last 3 in at the end away from the exit, the curve gives way
 //        to a flat floor (level with the bottom of the curve, belt groove
@@ -211,6 +212,8 @@ const SEAM_RIB_START = 15 * degree;
 const SEAM_RIB_STOP_BEFORE_RAMP_END = 8 * degree;
 const SEAM_BOLTS = 4;
 const SEAM_BOLT_INSET = 6 * degree;           // first and last bolts, from the rib's ends
+const SEAM_TOOL_HOLE = 6.5 * millimeter;      // through whatever's outside a bolt (plate, exit tab): passes the
+                                              // bolt and its head in, and a hex key
 const EXIT_TAB = 60 * millimeter;             // halves' side walls run this far past the exit axle, for the plates
 const LAP_START = 24 * millimeter;            // plates lap down over the tab from here (clear of the exit end motor)
 const LAP_SCREW_XS = [32 * millimeter, 52 * millimeter];  // tab screws, from the exit axle...
@@ -1006,6 +1009,13 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
         }
     }
 
+    // Room to get the seam rib's bolts in, where one lines up with the exit tab
+    for (var i = 0; i < size(g.seamBolts); i += 1)
+    {
+        const sb = g.seamBolts[i];
+        throughY(context, tid + ("seamTool" ~ toString(i)), sb.x, sb.z, -g.halfW - e, g.halfW + e, SEAM_TOOL_HOLE / 2);
+    }
+
     // Flywheel plate screws: through the exit tab or the side wall; the ones in the wall
     // get a countersink, sunk until the whole head is below the trough's curve
     for (var i = 0; i < size(g.lapScrews); i += 1)
@@ -1098,6 +1108,11 @@ function makePlateTools(context is Context, tid is Id, g is map, side is number)
         const sb = g.seamBolts[i];
         throughY(context, tid + ("seamBolt" ~ toString(i)), sb.x, sb.z,
             -SEAM_RIB_HALF - e, SEAM_RIB_HALF + e, M3_CLEARANCE / 2);
+        for (var sd in [-1, 1])
+        {
+            throughY(context, tid + ("seamTool" ~ toString(i) ~ (sd > 0 ? "P" : "N")), sb.x, sb.z,
+                sd * (SEAM_RIB_HALF + 0.5 * millimeter), sd * (g.plateOut + e), SEAM_TOOL_HOLE / 2);
+        }
     }
     for (var i = 0; i < size(g.plateMounts); i += 1)
     {
