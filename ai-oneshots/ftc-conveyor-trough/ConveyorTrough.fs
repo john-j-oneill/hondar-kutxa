@@ -1278,9 +1278,22 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
 
     // Chamfer the floor edge at each end of the groove so the belt teeth ease on and off
     const c = GROOVE_END_CHAMFER;
+    // Standing on the intake mouth, the floor over the intake end's pulley pocket would start
+    // as a flat ceiling: end it in a V instead, growing in from each side of the pocket at
+    // PRINT_OVERHANG (the groove's chamfer moves along with the V's point)
+    const pocketHalfV = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE + SOFT_EDGE + 1 * millimeter;   // past the pocket's round
+    const vDepth = definition.flare ? pocketHalfV * tan(PRINT_OVERHANG) : 0 * meter;
+    if (definition.flare)
+    {
+        const xs = g.intakeSign;
+        const x0 = xs * (halfC - g.pulleyRoom);   // the intake pocket's wall
+        prismZ(context, tid + "pocketV", [
+                    [x0 + xs * e, pocketHalfV], [x0 - xs * vDepth, 0 * meter], [x0 + xs * e, -pocketHalfV]
+                ], g.zBot - e, R);
+    }
     for (var s in [-1, 1])
     {
-        const xe = s * (halfC - g.pulleyRoom);   // pocket wall
+        const xe = s * (halfC - g.pulleyRoom - (s == g.intakeSign ? vDepth : 0 * meter));   // pocket wall (at the groove)
         prismY(context, tid + ("grooveChamfer" ~ (s > 0 ? "P" : "N")), [
                     [xe - s * (c + e), g.grooveZ + e],
                     [xe + s * e, g.grooveZ + e],
@@ -1373,7 +1386,7 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
             for (var s in [-1, 1])
             {
                 const sid = tid + ("lapSink" ~ toString(i) ~ (s > 0 ? "P" : "N"));
-                throughY(context, sid + "bore", ls.x, ls.z, s * (seat - 10 * millimeter), s * seat, hr);
+                tearY(context, sid + "bore", ls.x, ls.z, s * (seat - 10 * millimeter), s * seat, hr, up, hr + tipMax);
                 fCone(context, sid + "cone", {
                             "bottomCenter" : vector(ls.x, s * seat, ls.z),
                             "topCenter" : vector(ls.x, s * (seat + hr - M3_CLEARANCE / 2), ls.z),
