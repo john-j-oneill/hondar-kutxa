@@ -65,7 +65,9 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        trough's full curve where the flare starts down to a 25 mm round at
 //        the mouth, so balls coming in wide get funnelled into the curve. Below the floor nothing changes. With the flare the halves
 //        no longer lie flat on their outer faces: print them standing on the
-//        flat bottom of the skirt, with supports in the cavity under the floor.
+//        intake mouth, 244 mm tall. The cavity, bore and walls then all run
+//        straight up and only the undersides of the round holes want support
+//        (standing on the skirt instead needs a cavity full of it). Use a brim.
 //
 //  Print layout: tick "Lay out for printing" (best in a Part Studio of its own) and the
 //  printed parts are turned the way the notes above say and set out on outlines of the
@@ -893,6 +895,10 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             toString(4 * size(g.tieXs)) ~ " heat-set inserts), " ~ toString(size(g.bearings)) ~ " 608 bearings in the trough" ~
             ((definition.motor == MotorType.CORE_HEX || definition.motor == MotorType.HD_HEX) ? ", 6 M3 screws for the motor through the 4 mm skirt" : "") ~
             flyNote ~ cotsNote ~
+            (definition.ramp ? ". Assembly order: gearboxes into plate B (screws from inside), wheels onto them; bearings into " ~
+                "the halves and plate A; bolt each plate to its half (lap screws, heads inside); ties, belt, " ~
+                "shafts, sleeves and pulleys into half B, close with half A (wheel pins into plate A); " ~
+                "tie screws, seam and post bolts last" : "") ~
             (size(softFails[]) > 0 ? ". Skipped rounds (sharp instead): " ~ toString(softFails[]) : "") ~ layoutNote);
     });
 
@@ -907,10 +913,14 @@ function layOutForPrinting(context is Context, id is Id, layoutId is Id, g is ma
     const gap = PRINT_PART_GAP;
     const pitch = PRINT_BED_X + PRINT_BED_GAP;
     // down: which side goes on the bed: +1 / -1 for +Y / -Y (lying on that face), 0 as built.
+    // stand: first turned this much about Y (a trough half standing on its intake mouth).
     // turn: then turned this much about Z. x, y: the part's corner on its bed; y "front" for
     // against the high-Y edge. Parts in the column stack down the right-hand edge.
     var items = [];
+    // With the flare the halves stand on the intake mouth: the cavity under the floor, the
+    // bore and the walls all run straight up, so nothing in them needs support
     const halvesDown = definition.flare ? [0, 0] : [1, -1];
+    const halvesStand = definition.flare ? g.intakeSign * 90 * degree : undefined;
     const halfA = qUnion([qCreatedBy(id + "halfA", EntityType.BODY), qCreatedBy(id + "bossesA", EntityType.BODY)]);
     const halfB = qUnion([qCreatedBy(id + "halfB", EntityType.BODY), qCreatedBy(id + "bossesB", EntityType.BODY)]);
     var smallBed = 0;
@@ -920,15 +930,15 @@ function layOutForPrinting(context is Context, id is Id, layoutId is Id, g is ma
         // The A parts print as mirror images of the B parts, so bed 1 mirrors bed 2: a plate
         // and a half interlocking, plate at the back on bed 2 and at the front on bed 1
         items = append(items, { "q" : qCreatedBy(id + "plateA", EntityType.BODY), "down" : 1, "bed" : 0, "x" : m, "y" : "front" });
-        items = append(items, { "q" : halfA, "down" : halvesDown[0], "bed" : 0, "x" : m, "y" : m });
+        items = append(items, { "q" : halfA, "down" : halvesDown[0], "stand" : halvesStand, "bed" : 0, "x" : m, "y" : m });
         items = append(items, { "q" : qCreatedBy(id + "plateB", EntityType.BODY), "down" : -1, "bed" : 1, "x" : m, "y" : m });
-        items = append(items, { "q" : halfB, "down" : halvesDown[1], "bed" : 1, "x" : m, "y" : "front" });
+        items = append(items, { "q" : halfB, "down" : halvesDown[1], "stand" : halvesStand, "bed" : 1, "x" : m, "y" : "front" });
         beds = 2;
     }
     else
     {
-        items = append(items, { "q" : halfA, "down" : halvesDown[0], "bed" : 0, "x" : m, "y" : m });
-        items = append(items, { "q" : halfB, "down" : halvesDown[1], "bed" : 0, "x" : m, "y" : m + 2 * FLARE_MOUTH_WIDTH / 2 + 2 * gap });
+        items = append(items, { "q" : halfA, "down" : halvesDown[0], "stand" : halvesStand, "bed" : 0, "x" : m, "y" : m });
+        items = append(items, { "q" : halfB, "down" : halvesDown[1], "stand" : halvesStand, "bed" : 0, "x" : m, "y" : m + 2 * FLARE_MOUTH_WIDTH / 2 + 2 * gap });
     }
     // A column down the right of bed 1: the ties as built, then the sleeves and spacer
     // standing on the wide (spacer) end, which faces the trough's middle
@@ -956,6 +966,13 @@ function layOutForPrinting(context is Context, id is Id, layoutId is Id, g is ma
         if (size(evaluateQuery(context, it.q)) == 0)
         {
             continue;
+        }
+        if (it.stand != undefined)
+        {
+            opTransform(context, layoutId + ("stand" ~ toString(j)), {
+                        "bodies" : it.q,
+                        "transform" : rotationAround(line(vector(0, 0, 0) * meter, vector(0, 1, 0)), it.stand)
+                    });
         }
         if (it.down != 0)
         {
