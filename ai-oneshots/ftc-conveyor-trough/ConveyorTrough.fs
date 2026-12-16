@@ -881,14 +881,18 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             setVariable(context, "conveyorFlywheelAxleSpacing", g.flyGap);
             flyNote = ", flywheel axles " ~ toString(roundToPrecision(g.flyGap / millimeter, 1)) ~ " mm apart, 4 M3x16 screws, 4 M3x16 flat heads and 8 nylocks for the flywheel plates, " ~
                 toString(size(g.seamBolts)) ~ " M3x25 screws and nylocks through the seam rib, 1 M3x45 and nylock through the post, " ~
-                toString(size(g.plateMounts)) ~ " mount holes per plate (16 mm apart, level as mounted)";
+                toString(size(g.plateMounts)) ~ " mount holes per plate (16 mm apart, level as mounted), " ~
+                "2 more 608 bearings (plate A) and 12 M3 screws holding the gearboxes from inside, through the 3 mm web " ~
+                "(length to suit the gearbox's thread depth)";
         }
 
         reportFeatureInfo(context, id,
             "Shaft center distance " ~ toString(roundToPrecision(g.centerDist / millimeter, 2)) ~ " mm, " ~
             "overall length " ~ toString(roundToPrecision((g.xMax - g.xMin) / millimeter, 1)) ~ " mm, " ~
             toString(size(g.tieXs)) ~ " ties (" ~ toString(4 * size(g.tieXs)) ~ " M3x10 screws, " ~
-            toString(4 * size(g.tieXs)) ~ " heat-set inserts)" ~ flyNote ~ cotsNote ~
+            toString(4 * size(g.tieXs)) ~ " heat-set inserts), " ~ toString(size(g.bearings)) ~ " 608 bearings in the trough" ~
+            ((definition.motor == MotorType.CORE_HEX || definition.motor == MotorType.HD_HEX) ? ", 6 M3 screws for the motor through the 4 mm skirt" : "") ~
+            flyNote ~ cotsNote ~
             (size(softFails[]) > 0 ? ". Skipped rounds (sharp instead): " ~ toString(softFails[]) : "") ~ layoutNote);
     });
 
