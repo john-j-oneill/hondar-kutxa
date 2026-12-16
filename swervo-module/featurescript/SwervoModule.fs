@@ -1981,8 +1981,12 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                     vector(-E + d, -a + d), vector(-cHalf + d, -a + d), vector(-cHalf + d, -cHalf + d), vector(-a + d, -cHalf + d),
                     vector(-a + d, -Eb + d)];
         };
-        var adds = [prismXY(context, id + "body", bottom, top, plus(0 * mm))];
-        var cuts = [prismXY(context, id + "cavity", floorTop, top + 1 * mm, plus(W))];
+        // The shell first (outer prism less the cavity), so the parts inside (dovetail bosses, stops, walls, the power
+        // panel) are added to it afterwards and the cavity can't cut them away.
+        const shell = prismXY(context, id + "body", bottom, top, plus(0 * mm));
+        const cavity = prismXY(context, id + "cavity", floorTop, top + 1 * mm, plus(W));
+        var adds = [];
+        var cuts = [];
 
         // ---- The six dovetails: built as a basket's would be (in a bay's frame), then moved into place ----
         const c = params.dovetailFit;
@@ -2176,10 +2180,12 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         };
         const outerSlopes = slopes("Out", 0 * mm);
         const innerSlopes = slopes("In", W * sqrt(2));
-        opBoolean(context, id + "cavitySloped", { "tools" : qUnion(innerSlopes), "targets" : qCreatedBy(id + "cavity", EntityType.BODY),
+        opBoolean(context, id + "cavitySloped", { "tools" : qUnion(innerSlopes), "targets" : cavity,
                 "operationType" : BooleanOperationType.SUBTRACTION });
 
-        // ---- Put it together ----
+        // ---- Put it together: hollow the shell, then add the parts inside, then the slopes and the holes ----
+        opBoolean(context, id + "hollow", { "tools" : cavity, "targets" : shell, "operationType" : BooleanOperationType.SUBTRACTION });
+        adds = concatenateArrays([[shell], adds]);
         opBoolean(context, id + "join", { "tools" : qUnion(adds), "operationType" : BooleanOperationType.UNION });
         const maurice = qUnion(adds);
         opBoolean(context, id + "slopeCut", { "tools" : qUnion(outerSlopes), "targets" : maurice, "operationType" : BooleanOperationType.SUBTRACTION });

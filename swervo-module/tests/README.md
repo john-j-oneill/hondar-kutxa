@@ -56,7 +56,7 @@ requirement is added without one, or if a row names a test that doesn't exist.
 | P12 | manual: structure prints in one material; TPU treads and eye colours are options |
 | J1 | manual: BOM review (inserts where blind, nylocks where through) |
 | J2 | manual: model review |
-| J3 | manual: dovetails carry the baskets and the Maurice; screws only snug them |
+| J3 | `test_J3_maurice_is_hollowed_before_its_inside_parts_go_on` (and manual: dovetails carry the baskets and the Maurice; screws only snug them) |
 | J4 | manual: section view through each bearing (axle caps, upper 6003 collar) |
 | J5 | `test_J6_axle_bolt_reaches_well_into_the_cap_insert_and_stops_inside_it` (plus a look at the dog tabs) |
 | J6 | `test_J6_drive_pulley_clamps_reach_well_into_their_inserts`, `test_J6_axle_bolt_reaches_well_into_the_cap_insert_and_stops_inside_it`, `test_J6_maurice_dovetail_screws_have_key_room` |

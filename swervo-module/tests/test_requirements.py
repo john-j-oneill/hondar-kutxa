@@ -370,3 +370,11 @@ def test_J6_maurice_dovetail_screws_have_key_room():
     for side in (-1, 1):
         lo, hi = sorted((side * lane[0], side * lane[1]))
         assert hi < ribs[0] or lo > ribs[1], "a power panel rib is in a dovetail screw's key room"
+
+
+def test_J3_maurice_is_hollowed_before_its_inside_parts_go_on():
+    """The dovetail bosses (what each frame screw bears on), stops, walls and the power panel sit inside the cavity:
+    the shell must be hollowed before they're added, or the hollowing cuts them away (as it once did)."""
+    body = SRC[SRC.index("export const swervoMaurice"):]
+    assert body.index('id + "hollow"') < body.index('id + "join"')
+    assert '"targets" : shell' in body
