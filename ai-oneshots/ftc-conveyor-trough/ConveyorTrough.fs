@@ -69,8 +69,9 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //
 //  Print layout: tick "Lay out for printing" (best in a Part Studio of its own) and the
 //  printed parts are turned the way the notes above say and set out on outlines of the
-//  H2D's 350 x 320 bed: two beds, a flywheel plate and a trough half on each, the ties,
-//  sleeves and spacer along the front of the first. No COTS parts.
+//  300 x 320 area both of the H2D's nozzles reach (PLA and support material): two beds, a
+//  flywheel plate and a trough half on each, the ties, sleeves and spacer down the side of
+//  the first. No COTS parts.
 //
 //  The dialog only offers what a team would actually change: belt, pulleys,
 //  motor, and where the motor goes. Everything else is a constant below.
@@ -252,8 +253,9 @@ const FLY_POST_RIM_GAP = 3 * millimeter;      // clear of the upper wheel's rim
 // a small one's socket is about 8.5 mm round. Its 15.8 mm socket depth takes the bolt's
 // end with lots to spare.
 const NUT_DRIVER_HOLE = 10 * millimeter;
-// Print layout: Bambu H2D bed, the spacing of the outlines, and room round the edge
-const PRINT_BED_X = 350 * millimeter;
+// Print layout: the H2D's area both nozzles reach (PLA from one, support from the other),
+// the spacing of the outlines, and room round the edge
+const PRINT_BED_X = 300 * millimeter;
 const PRINT_BED_Y = 320 * millimeter;
 const PRINT_BED_GAP = 50 * millimeter;
 const PRINT_BED_MARGIN = 10 * millimeter;
@@ -892,8 +894,8 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
 
 /** Print layout: each printed part turned to print the way the notes above say, set down on
  *  z = 0 and arranged on outlines of the printer's bed, in a row along X. With the hookshot
- *  that's two beds: plate A with half A standing along its far edge and the ties and sleeves
- *  in a row along the front; plate B with half B along the front. Without it, one bed.
+ *  that's two beds, each a plate and a half interlocking (bed 1 the mirror of bed 2), and
+ *  the ties, sleeves and spacer in a column down the right of bed 1. Without it, one bed.
  *  Returns the number of beds. */
 function layOutForPrinting(context is Context, id is Id, layoutId is Id, g is map, definition is map) returns number
 {
@@ -901,8 +903,8 @@ function layOutForPrinting(context is Context, id is Id, layoutId is Id, g is ma
     const gap = PRINT_PART_GAP;
     const pitch = PRINT_BED_X + PRINT_BED_GAP;
     // down: which side goes on the bed: +1 / -1 for +Y / -Y (lying on that face), 0 as built.
-    // turn: then turned this much about Z. x, y: the part's corner on its bed, or "right" /
-    // "front" for against that edge (front: high Y). Parts in a row step along X.
+    // turn: then turned this much about Z. x, y: the part's corner on its bed; y "front" for
+    // against the high-Y edge. Parts in the column stack down the right-hand edge.
     var items = [];
     const halvesDown = definition.flare ? [0, 0] : [1, -1];
     const halfA = qUnion([qCreatedBy(id + "halfA", EntityType.BODY), qCreatedBy(id + "bossesA", EntityType.BODY)]);
@@ -911,8 +913,10 @@ function layOutForPrinting(context is Context, id is Id, layoutId is Id, g is ma
     var beds = 1;
     if (definition.ramp)
     {
-        items = append(items, { "q" : qCreatedBy(id + "plateA", EntityType.BODY), "down" : 1, "bed" : 0, "x" : m, "y" : m });
-        items = append(items, { "q" : halfA, "down" : halvesDown[0], "turn" : 90 * degree, "bed" : 0, "x" : "right", "y" : m });
+        // The A parts print as mirror images of the B parts, so bed 1 mirrors bed 2: a plate
+        // and a half interlocking, plate at the back on bed 2 and at the front on bed 1
+        items = append(items, { "q" : qCreatedBy(id + "plateA", EntityType.BODY), "down" : 1, "bed" : 0, "x" : m, "y" : "front" });
+        items = append(items, { "q" : halfA, "down" : halvesDown[0], "bed" : 0, "x" : m, "y" : m });
         items = append(items, { "q" : qCreatedBy(id + "plateB", EntityType.BODY), "down" : -1, "bed" : 1, "x" : m, "y" : m });
         items = append(items, { "q" : halfB, "down" : halvesDown[1], "bed" : 1, "x" : m, "y" : "front" });
         beds = 2;
@@ -922,26 +926,26 @@ function layOutForPrinting(context is Context, id is Id, layoutId is Id, g is ma
         items = append(items, { "q" : halfA, "down" : halvesDown[0], "bed" : 0, "x" : m, "y" : m });
         items = append(items, { "q" : halfB, "down" : halvesDown[1], "bed" : 0, "x" : m, "y" : m + 2 * FLARE_MOUTH_WIDTH / 2 + 2 * gap });
     }
-    // Front row on bed 1: ties lying across, then the sleeves and spacer standing on the
-    // wide (spacer) end, which faces the trough's middle
+    // A column down the right of bed 1: the ties as built, then the sleeves and spacer
+    // standing on the wide (spacer) end, which faces the trough's middle
     for (var i = 0; i < size(g.tieXs); i += 1)
     {
-        items = append(items, { "q" : qCreatedBy(id + ("tie" ~ toString(i)), EntityType.BODY), "down" : 0, "turn" : 90 * degree,
-                    "bed" : smallBed, "row" : true, "y" : "front" });
+        items = append(items, { "q" : qCreatedBy(id + ("tie" ~ toString(i)), EntityType.BODY), "down" : 0,
+                    "bed" : smallBed, "col" : true });
     }
     for (var bi = 0; bi < size(g.bearings); bi += 1)
     {
         items = append(items, { "q" : qCreatedBy(id + ("sleeve" ~ toString(bi)), EntityType.BODY),
-                    "down" : -g.bearings[bi].side, "bed" : smallBed, "row" : true, "y" : "front" });
+                    "down" : -g.bearings[bi].side, "bed" : smallBed, "col" : true });
     }
     if (definition.motor == MotorType.CORE_HEX || definition.motor == MotorType.HD_HEX)
     {
         items = append(items, { "q" : qCreatedBy(id + "motorSpacer0", EntityType.BODY), "down" : -g.motorSide,
-                    "bed" : smallBed, "row" : true, "y" : "front" });
+                    "bed" : smallBed, "col" : true });
     }
     const xAxis = line(vector(0, 0, 0) * meter, vector(1, 0, 0));
     const zAxis = line(vector(0, 0, 0) * meter, vector(0, 0, 1));
-    var rowX = m;
+    var colY = m;
     for (var j = 0; j < size(items); j += 1)
     {
         const it = items[j];
@@ -967,16 +971,13 @@ function layOutForPrinting(context is Context, id is Id, layoutId is Id, g is ma
         const w = bb.maxCorner[0] - bb.minCorner[0];
         const h = bb.maxCorner[1] - bb.minCorner[1];
         var x = it.x;
-        if (it.row == true)
-        {
-            x = rowX;
-            rowX += w + gap;
-        }
-        else if (x == "right")
+        var y = it.y;
+        if (it.col == true)
         {
             x = PRINT_BED_X - m - w;
+            y = colY;
+            colY += h + gap;
         }
-        var y = it.y;
         if (y == "front")
         {
             y = PRINT_BED_Y - m - h;
