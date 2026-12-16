@@ -220,6 +220,8 @@ const HEX_ACROSS_FLATS = 5 * millimeter;
 const PULLEY_TOOTH_WIDTH = 10.1 * millimeter;     // REV drawing
 const SHAFT_STICKOUT = 5 * millimeter;            // past the skirt at free ends
 const CORE_HEX_SHAFT_INTO_MOTOR = 20 * millimeter; // Core Hex bore goes right through
+const CORE_HEX_LENGTH = 95.72 * millimeter;       // REV drawing: body length...
+const CORE_HEX_OUTPUT_FROM_END = 16.48 * millimeter; // ...and the output's distance from one end
 
 // ---------------- Belts & pulleys ----------------
 export enum BeltSize
@@ -754,7 +756,8 @@ function computeGeometry(definition is map) returns map
     const exitSign = definition.exitAwayFromMotor ? -driveSign : driveSign;
     const motorSide = (hasMotor && definition.motorOtherSide) ? -1 : 1;
 
-    // Keep ties clear of the pulleys, and of the servo body at the drive end
+    // Keep ties clear of the pulleys, and of the motor body at the drive end (it lies along
+    // the side wall, pointing in toward the middle, over the tie screws)
     const pulleyInset = pulleyRoom + 5 * millimeter + TIE_LENGTH / 2;
     var driveInset = pulleyInset;
     if (definition.motor == MotorType.SERVO)
@@ -762,6 +765,11 @@ function computeGeometry(definition is map) returns map
         // past the far tab screw (tab ends ~4 mm beyond it), plus room for a screw head
         driveInset = max(driveInset, SERVO_LENGTH / 2 - SERVO_SHAFT_FROM_END + SERVO_TAB_SPACING / 2
                     + 8 * millimeter + TIE_LENGTH / 2);
+    }
+    if (definition.motor == MotorType.CORE_HEX)
+    {
+        // past the body's far end, plus room for a screw head
+        driveInset = max(driveInset, CORE_HEX_LENGTH - CORE_HEX_OUTPUT_FROM_END + 8 * millimeter + TIE_LENGTH / 2);
     }
     const xLo = -halfC + (driveSign > 0 ? pulleyInset : driveInset);
     const xHi = halfC - (driveSign > 0 ? driveInset : pulleyInset);
@@ -952,7 +960,12 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
     {
         for (var k = 0; k < MOUNT_HOLES_PER_END; k += 1)
         {
-            const hx = s * (halfC - MOUNT_HOLE_INSET - k * MOUNT_HOLE_SPACING);
+            var inset = MOUNT_HOLE_INSET;
+            if (definition.motor == MotorType.CORE_HEX && s == g.driveSign)
+            {
+                inset = CORE_HEX_LENGTH - CORE_HEX_OUTPUT_FROM_END + 6 * millimeter;   // past the motor body
+            }
+            const hx = s * (halfC - inset - k * MOUNT_HOLE_SPACING);
             throughY(context, tid + ("mount" ~ (s > 0 ? "P" : "N") ~ toString(k)), hx, mountZ, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
         }
     }
