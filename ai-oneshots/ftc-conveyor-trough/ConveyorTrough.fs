@@ -69,8 +69,8 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //
 //  Print layout: tick "Lay out for printing" (best in a Part Studio of its own) and the
 //  printed parts are turned the way the notes above say and set out on outlines of the
-//  H2D's 350 x 320 bed: a flywheel plate on each of beds 1 and 2 (the sleeves and spacer
-//  stand beside plate A), and the halves and ties on bed 3. No COTS parts.
+//  H2D's 350 x 320 bed: two beds, a flywheel plate and a trough half on each, the ties,
+//  sleeves and spacer along the front of the first. No COTS parts.
 //
 //  The dialog only offers what a team would actually change: belt, pulleys,
 //  motor, and where the motor goes. Everything else is a constant below.
@@ -257,6 +257,7 @@ const PRINT_BED_X = 350 * millimeter;
 const PRINT_BED_Y = 320 * millimeter;
 const PRINT_BED_GAP = 50 * millimeter;
 const PRINT_BED_MARGIN = 10 * millimeter;
+const PRINT_PART_GAP = 8 * millimeter;
 const EXIT_TAB = 60 * millimeter;             // halves' side walls run this far past the exit axle, for the plates
 const EXIT_TAB_TOP = 20 * millimeter;         // ...this high (the ramp's underside at the walls is above 23 mm)
 const LAP_START = 24 * millimeter;            // plates lap down over the tab from here (clear of the exit end motor)
@@ -866,56 +867,57 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
     });
 
 /** Print layout: each printed part turned to print the way the notes above say, set down on
- *  z = 0 and arranged on outlines of the printer's bed, in a row along X: a flywheel plate on
- *  each of the first two (with the sleeves and spacer beside plate A), then the halves and ties.
+ *  z = 0 and arranged on outlines of the printer's bed, in a row along X. With the hookshot
+ *  that's two beds: plate A with half A standing along its far edge and the ties and sleeves
+ *  in a row along the front; plate B with half B along the front. Without it, one bed.
  *  Returns the number of beds. */
 function layOutForPrinting(context is Context, id is Id, layoutId is Id, g is map, definition is map) returns number
 {
     const m = PRINT_BED_MARGIN;
+    const gap = PRINT_PART_GAP;
     const pitch = PRINT_BED_X + PRINT_BED_GAP;
-    // down: which side goes on the bed, +1 / -1 for +Y / -Y (lying on that face), 0 as built.
-    // x, y: the part's corner on its bed; y undefined: below the last part on that bed
+    // down: which side goes on the bed: +1 / -1 for +Y / -Y (lying on that face), 0 as built.
+    // turn: then turned this much about Z. x, y: the part's corner on its bed, or "right" /
+    // "front" for against that edge (front: high Y). Parts in a row step along X.
     var items = [];
-    var bed = 0;
+    const halvesDown = definition.flare ? [0, 0] : [1, -1];
+    const halfA = qUnion([qCreatedBy(id + "halfA", EntityType.BODY), qCreatedBy(id + "bossesA", EntityType.BODY)]);
+    const halfB = qUnion([qCreatedBy(id + "halfB", EntityType.BODY), qCreatedBy(id + "bossesB", EntityType.BODY)]);
+    var smallBed = 0;
+    var beds = 1;
     if (definition.ramp)
     {
         items = append(items, { "q" : qCreatedBy(id + "plateA", EntityType.BODY), "down" : 1, "bed" : 0, "x" : m, "y" : m });
+        items = append(items, { "q" : halfA, "down" : halvesDown[0], "turn" : 90 * degree, "bed" : 0, "x" : "right", "y" : m });
         items = append(items, { "q" : qCreatedBy(id + "plateB", EntityType.BODY), "down" : -1, "bed" : 1, "x" : m, "y" : m });
-        bed = 2;
+        items = append(items, { "q" : halfB, "down" : halvesDown[1], "bed" : 1, "x" : m, "y" : "front" });
+        beds = 2;
     }
-    // Small parts: a column at the far side of the first bed, standing on the wide (spacer) end,
-    // which faces the trough's middle
-    var sy = m;
-    const sx = PRINT_BED_X - m - 12 * millimeter;
+    else
+    {
+        items = append(items, { "q" : halfA, "down" : halvesDown[0], "bed" : 0, "x" : m, "y" : m });
+        items = append(items, { "q" : halfB, "down" : halvesDown[1], "bed" : 0, "x" : m, "y" : m + 2 * FLARE_MOUTH_WIDTH / 2 + 2 * gap });
+    }
+    // Front row on bed 1: ties lying across, then the sleeves and spacer standing on the
+    // wide (spacer) end, which faces the trough's middle
+    for (var i = 0; i < size(g.tieXs); i += 1)
+    {
+        items = append(items, { "q" : qCreatedBy(id + ("tie" ~ toString(i)), EntityType.BODY), "down" : 0, "turn" : 90 * degree,
+                    "bed" : smallBed, "row" : true, "y" : "front" });
+    }
     for (var bi = 0; bi < size(g.bearings); bi += 1)
     {
         items = append(items, { "q" : qCreatedBy(id + ("sleeve" ~ toString(bi)), EntityType.BODY),
-                    "down" : -g.bearings[bi].side, "bed" : 0, "x" : sx, "y" : sy });
-        sy += 20 * millimeter;
+                    "down" : -g.bearings[bi].side, "bed" : smallBed, "row" : true, "y" : "front" });
     }
     if (definition.motor == MotorType.CORE_HEX || definition.motor == MotorType.HD_HEX)
     {
         items = append(items, { "q" : qCreatedBy(id + "motorSpacer0", EntityType.BODY), "down" : -g.motorSide,
-                    "bed" : 0, "x" : sx, "y" : sy });
+                    "bed" : smallBed, "row" : true, "y" : "front" });
     }
-    // Halves: standing on the skirt with the flare, else on the outer face; then the ties in a row
-    const halvesDown = definition.flare ? [0, 0] : [1, -1];
-    var k = 0;
-    for (var n in ["A", "B"])
-    {
-        items = append(items, { "q" : qUnion([qCreatedBy(id + ("half" ~ n), EntityType.BODY), qCreatedBy(id + ("bosses" ~ n), EntityType.BODY)]),
-                    "down" : halvesDown[k], "bed" : bed, "x" : m });
-        k += 1;
-    }
-    for (var i = 0; i < size(g.tieXs); i += 1)
-    {
-        items = append(items, { "q" : qCreatedBy(id + ("tie" ~ toString(i)), EntityType.BODY), "down" : 0,
-                    "bed" : bed, "x" : m + i * (TIE_LENGTH + 10 * millimeter), "row" : true });
-    }
-    // Turn, then move each part's lowest corner to its spot
     const xAxis = line(vector(0, 0, 0) * meter, vector(1, 0, 0));
-    var cursor = m;          // next free y on the halves' bed
-    var rowDepth = 0 * meter;
+    const zAxis = line(vector(0, 0, 0) * meter, vector(0, 0, 1));
+    var rowX = m;
     for (var j = 0; j < size(items); j += 1)
     {
         const it = items[j];
@@ -930,39 +932,46 @@ function layOutForPrinting(context is Context, id is Id, layoutId is Id, g is ma
                         "transform" : rotationAround(xAxis, it.down > 0 ? -90 * degree : 90 * degree)
                     });
         }
-        const bb = evBox3d(context, { "topology" : it.q, "tight" : true });
-        var y = it.y;
-        if (y == undefined)
+        if (it.turn != undefined)
         {
-            y = cursor;
-            if (it.row == true)
-            {
-                rowDepth = max(rowDepth, bb.maxCorner[1] - bb.minCorner[1]);
-            }
-            else
-            {
-                cursor += bb.maxCorner[1] - bb.minCorner[1] + 10 * millimeter;
-            }
+            opTransform(context, layoutId + ("spin" ~ toString(j)), {
+                        "bodies" : it.q,
+                        "transform" : rotationAround(zAxis, it.turn)
+                    });
+        }
+        const bb = evBox3d(context, { "topology" : it.q, "tight" : true });
+        const w = bb.maxCorner[0] - bb.minCorner[0];
+        const h = bb.maxCorner[1] - bb.minCorner[1];
+        var x = it.x;
+        if (it.row == true)
+        {
+            x = rowX;
+            rowX += w + gap;
+        }
+        else if (x == "right")
+        {
+            x = PRINT_BED_X - m - w;
+        }
+        var y = it.y;
+        if (y == "front")
+        {
+            y = PRINT_BED_Y - m - h;
         }
         opTransform(context, layoutId + ("move" ~ toString(j)), {
                     "bodies" : it.q,
-                    "transform" : transform(vector(it.bed * pitch + it.x, y, 0 * meter) - bb.minCorner)
+                    "transform" : transform(vector(it.bed * pitch + x, y, 0 * meter) - bb.minCorner)
                 });
-    }
-    if (cursor + rowDepth > PRINT_BED_Y - m)
-    {
-        reportFeatureWarning(context, id, "The trough halves and ties run past the bed outline: print the ties separately.");
     }
     // Bed outlines
     const sketch = newSketchOnPlane(context, layoutId + "beds", {
                 "sketchPlane" : plane(vector(0, 0, 0) * meter, vector(0, 0, 1), vector(1, 0, 0)) });
-    for (var b = 0; b <= bed; b += 1)
+    for (var b = 0; b < beds; b += 1)
     {
         skRectangle(sketch, "bed" ~ toString(b), { "firstCorner" : vector(b * pitch, 0 * meter),
                     "secondCorner" : vector(b * pitch + PRINT_BED_X, PRINT_BED_Y) });
     }
     skSolve(sketch);
-    return bed + 1;
+    return beds;
 }
 
 /** All the sizes and positions, worked out once from the dialog. */
