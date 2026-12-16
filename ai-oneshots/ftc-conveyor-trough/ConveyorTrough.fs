@@ -52,11 +52,11 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        under the ramp. Under the ramp, each plate's half of it has a rib
 //        along the centre seam, its far face sloped 35 deg so it prints;
 //        4 M3 x 25 through both ribs (nylocks, in counterbores) hold the
-//        plates together. Where a bolt is behind the plate or the exit tab,
-//        a 6.5 mm hole lets the bolt in and a hex key reach it. Just
-//        under the upper wheel, a post (half on each plate, meeting at the
-//        seam) takes one more M3 x 45: head in from plate A's side down a
-//        6.5 mm hole, nylock from plate B's down a 10 mm one.
+//        plates together. Just under the upper wheel, a post (half on each
+//        plate, meeting at the seam) takes one more M3 x 45. Every one of
+//        these bolts' heads and nylocks is down a 10 mm hole (through the
+//        plate or exit tab where they're in the way) that fits a 5.5 mm
+//        nut driver.
 //    Intake flare (part of the halves)
 //        Over the last 3 in at the end away from the exit, the curve gives way
 //        to a flat floor (level with the bottom of the curve, belt groove
@@ -211,7 +211,7 @@ const PLATE_MOUNT_EDGE = 8 * millimeter;      // first hole, from the plate's ba
 // across both ribs hold the plates together. It runs between these angles around the
 // lower axle (from straight down), clear of the exit pulley and the upper wheel.
 const SEAM_RIB_HALF = 20 * millimeter;        // where it meets the ramp
-const SEAM_RIB_DEPTH = 12 * millimeter;
+const SEAM_RIB_DEPTH = 16 * millimeter;        // deep enough for a nut driver's hole round each bolt
 // The plates print outer face down, so the rib's far face would be a ceiling: it slopes
 // instead, from the ramp in toward the seam, at this much from the print bed (Bambu's
 // support threshold is 30). The bolts' heads and nylocks sit in counterbores cut down
@@ -228,9 +228,11 @@ const SEAM_BOLT_INSET = 6 * degree;           // first and last bolts, from the 
 const FLY_POST_DIA = 18 * millimeter;
 const FLY_POST_ANGLE = -120 * degree;         // this way round from the upper axle
 const FLY_POST_RIM_GAP = 3 * millimeter;      // clear of the upper wheel's rim
-const FLY_POST_NUT_HOLE = 10 * millimeter;    // room for a nut driver
-const SEAM_TOOL_HOLE = 6.5 * millimeter;      // through whatever's outside a bolt (plate, exit tab): passes the
-                                              // bolt and its head in, and a hex key
+// Every hole the kids reach a seam or post bolt through (counterbores in the rib, and
+// through the plate or exit tab beyond) fits a 5.5 mm nut driver over the nylock or head:
+// a small one's socket is about 8.5 mm round. Its 15.8 mm socket depth takes the bolt's
+// end with lots to spare.
+const NUT_DRIVER_HOLE = 10 * millimeter;
 const EXIT_TAB = 60 * millimeter;             // halves' side walls run this far past the exit axle, for the plates
 const LAP_START = 24 * millimeter;            // plates lap down over the tab from here (clear of the exit end motor)
 const LAP_SCREW_XS = [32 * millimeter, 52 * millimeter];  // tab screws, from the exit axle...
@@ -1036,7 +1038,7 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
     for (var i = 0; i < size(g.seamBolts); i += 1)
     {
         const sb = g.seamBolts[i];
-        throughY(context, tid + ("seamTool" ~ toString(i)), sb.x, sb.z, -g.halfW - e, g.halfW + e, SEAM_TOOL_HOLE / 2);
+        throughY(context, tid + ("seamTool" ~ toString(i)), sb.x, sb.z, -g.halfW - e, g.halfW + e, NUT_DRIVER_HOLE / 2);
     }
 
     // Flywheel plate screws: through the exit tab or the side wall; the ones in the wall
@@ -1133,11 +1135,10 @@ function makePlateTools(context is Context, tid is Id, g is map, side is number)
         throughY(context, tid + ("lapScrew" ~ toString(i)), ls.x, ls.z, side * (g.halfW - e), side * (g.plateOut + e), M3_CLEARANCE / 2);
     }
     // Post bolt: clearance through the post, then from outside the plate a hole for the
-    // head and a hex key (plate A) or the nylock and a nut driver (plate B)
+    // head (plate A) or the nylock (plate B) and a nut driver
     const fp = g.flyPost;
     throughY(context, tid + "postBolt", fp.x, fp.z, -SEAM_RIB_HALF - e, SEAM_RIB_HALF + e, M3_CLEARANCE / 2);
-    throughY(context, tid + "postAccess", fp.x, fp.z, side * SEAM_RIB_HALF, side * (g.plateOut + e),
-        (side > 0 ? SEAM_TOOL_HOLE : FLY_POST_NUT_HOLE) / 2);
+    throughY(context, tid + "postAccess", fp.x, fp.z, side * SEAM_RIB_HALF, side * (g.plateOut + e), NUT_DRIVER_HOLE / 2);
     // Seam rib bolts and the mount hole row
     for (var i = 0; i < size(g.seamBolts); i += 1)
     {
@@ -1145,11 +1146,11 @@ function makePlateTools(context is Context, tid is Id, g is map, side is number)
         throughY(context, tid + ("seamBolt" ~ toString(i)), sb.x, sb.z,
             -SEAM_RIB_HALF - e, SEAM_RIB_HALF + e, M3_CLEARANCE / 2);
         // Counterbore to a flat seat in the rib's sloped face, carrying on out through
-        // whatever's beyond (the plate) for the bolt and a hex key
+        // whatever's beyond (the plate) for the bolt and a nut driver
         for (var sd in [-1, 1])
         {
             throughY(context, tid + ("seamTool" ~ toString(i) ~ (sd > 0 ? "P" : "N")), sb.x, sb.z,
-                sd * SEAM_BOLT_SEAT, sd * (g.plateOut + e), SEAM_TOOL_HOLE / 2);
+                sd * SEAM_BOLT_SEAT, sd * (g.plateOut + e), NUT_DRIVER_HOLE / 2);
         }
     }
     for (var i = 0; i < size(g.plateMounts); i += 1)
