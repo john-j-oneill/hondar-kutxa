@@ -67,6 +67,11 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        no longer lie flat on their outer faces: print them standing on the
 //        flat bottom of the skirt, with supports in the cavity under the floor.
 //
+//  Print layout: tick "Lay out for printing" (best in a Part Studio of its own) and the
+//  printed parts are turned the way the notes above say and set out on outlines of the
+//  H2D's 350 x 320 bed: a flywheel plate on each of beds 1 and 2 (the sleeves and spacer
+//  stand beside plate A), and the halves and ties on bed 3. No COTS parts.
+//
 //  The dialog only offers what a team would actually change: belt, pulleys,
 //  motor, and where the motor goes. Everything else is a constant below.
 //
@@ -247,6 +252,11 @@ const FLY_POST_RIM_GAP = 3 * millimeter;      // clear of the upper wheel's rim
 // a small one's socket is about 8.5 mm round. Its 15.8 mm socket depth takes the bolt's
 // end with lots to spare.
 const NUT_DRIVER_HOLE = 10 * millimeter;
+// Print layout: Bambu H2D bed, the spacing of the outlines, and room round the edge
+const PRINT_BED_X = 350 * millimeter;
+const PRINT_BED_Y = 320 * millimeter;
+const PRINT_BED_GAP = 50 * millimeter;
+const PRINT_BED_MARGIN = 10 * millimeter;
 const EXIT_TAB = 60 * millimeter;             // halves' side walls run this far past the exit axle, for the plates
 const EXIT_TAB_TOP = 20 * millimeter;         // ...this high (the ramp's underside at the walls is above 23 mm)
 const LAP_START = 24 * millimeter;            // plates lap down over the tab from here (clear of the exit end motor)
@@ -359,12 +369,18 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         annotation { "Name" : "Flare the intake end to 6 in", "Default" : true }
         definition.flare is boolean;
 
-        annotation { "Name" : "Add COTS components (pulleys, bearings, hex shafts; visual only)", "Default" : true }
-        definition.cots is boolean;
+        annotation { "Name" : "Lay out for printing (printed parts only, in print orientation, on H2D beds)" }
+        definition.printLayout is boolean;
 
-        annotation { "Name" : "Placement mate connector (optional)",
-                     "Filter" : BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
-        definition.placement is Query;
+        if (!definition.printLayout)
+        {
+            annotation { "Name" : "Add COTS components (pulleys, bearings, hex shafts; visual only)", "Default" : true }
+            definition.cots is boolean;
+
+            annotation { "Name" : "Placement mate connector (optional)",
+                         "Filter" : BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
+            definition.placement is Query;
+        }
     }
     {
         const g = computeGeometry(definition);
@@ -705,7 +721,8 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         // COTS components: rough pulleys and 5 mm hex shafts, for looks
         // ------------------------------------------------------------------
         var cotsNote = "";
-        if (definition.cots)
+        var layoutNote = "";
+        if (definition.cots == true && definition.printLayout != true)
         {
             const cotsId = id + "cots";
             partQueries = append(partQueries, qCreatedBy(cotsId, EntityType.BODY));
@@ -813,7 +830,12 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         // ------------------------------------------------------------------
         // Optional placement on a mate connector
         // ------------------------------------------------------------------
-        if (size(evaluateQuery(context, definition.placement)) > 0)
+        if (definition.printLayout == true)
+        {
+            const beds = layOutForPrinting(context, id, id + "layout", g, definition);
+            layoutNote = ". Print layout: " ~ toString(beds) ~ " beds";
+        }
+        else if (definition.placement != undefined && size(evaluateQuery(context, definition.placement)) > 0)
         {
             const cs = evMateConnector(context, { "mateConnector" : definition.placement });
             opTransform(context, id + "place", {
@@ -840,8 +862,108 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             "overall length " ~ toString(roundToPrecision((g.xMax - g.xMin) / millimeter, 1)) ~ " mm, " ~
             toString(size(g.tieXs)) ~ " ties (" ~ toString(4 * size(g.tieXs)) ~ " M3x10 screws, " ~
             toString(4 * size(g.tieXs)) ~ " heat-set inserts)" ~ flyNote ~ cotsNote ~
-            (size(softFails[]) > 0 ? ". Skipped rounds (sharp instead): " ~ toString(softFails[]) : ""));
+            (size(softFails[]) > 0 ? ". Skipped rounds (sharp instead): " ~ toString(softFails[]) : "") ~ layoutNote);
     });
+
+/** Print layout: each printed part turned to print the way the notes above say, set down on
+ *  z = 0 and arranged on outlines of the printer's bed, in a row along X: a flywheel plate on
+ *  each of the first two (with the sleeves and spacer beside plate A), then the halves and ties.
+ *  Returns the number of beds. */
+function layOutForPrinting(context is Context, id is Id, layoutId is Id, g is map, definition is map) returns number
+{
+    const m = PRINT_BED_MARGIN;
+    const pitch = PRINT_BED_X + PRINT_BED_GAP;
+    // down: which side goes on the bed, +1 / -1 for +Y / -Y (lying on that face), 0 as built.
+    // x, y: the part's corner on its bed; y undefined: below the last part on that bed
+    var items = [];
+    var bed = 0;
+    if (definition.ramp)
+    {
+        items = append(items, { "q" : qCreatedBy(id + "plateA", EntityType.BODY), "down" : 1, "bed" : 0, "x" : m, "y" : m });
+        items = append(items, { "q" : qCreatedBy(id + "plateB", EntityType.BODY), "down" : -1, "bed" : 1, "x" : m, "y" : m });
+        bed = 2;
+    }
+    // Small parts: a column at the far side of the first bed, standing on the wide (spacer) end,
+    // which faces the trough's middle
+    var sy = m;
+    const sx = PRINT_BED_X - m - 12 * millimeter;
+    for (var bi = 0; bi < size(g.bearings); bi += 1)
+    {
+        items = append(items, { "q" : qCreatedBy(id + ("sleeve" ~ toString(bi)), EntityType.BODY),
+                    "down" : -g.bearings[bi].side, "bed" : 0, "x" : sx, "y" : sy });
+        sy += 20 * millimeter;
+    }
+    if (definition.motor == MotorType.CORE_HEX || definition.motor == MotorType.HD_HEX)
+    {
+        items = append(items, { "q" : qCreatedBy(id + "motorSpacer0", EntityType.BODY), "down" : -g.motorSide,
+                    "bed" : 0, "x" : sx, "y" : sy });
+    }
+    // Halves: standing on the skirt with the flare, else on the outer face; then the ties in a row
+    const halvesDown = definition.flare ? [0, 0] : [1, -1];
+    var k = 0;
+    for (var n in ["A", "B"])
+    {
+        items = append(items, { "q" : qUnion([qCreatedBy(id + ("half" ~ n), EntityType.BODY), qCreatedBy(id + ("bosses" ~ n), EntityType.BODY)]),
+                    "down" : halvesDown[k], "bed" : bed, "x" : m });
+        k += 1;
+    }
+    for (var i = 0; i < size(g.tieXs); i += 1)
+    {
+        items = append(items, { "q" : qCreatedBy(id + ("tie" ~ toString(i)), EntityType.BODY), "down" : 0,
+                    "bed" : bed, "x" : m + i * (TIE_LENGTH + 10 * millimeter), "row" : true });
+    }
+    // Turn, then move each part's lowest corner to its spot
+    const xAxis = line(vector(0, 0, 0) * meter, vector(1, 0, 0));
+    var cursor = m;          // next free y on the halves' bed
+    var rowDepth = 0 * meter;
+    for (var j = 0; j < size(items); j += 1)
+    {
+        const it = items[j];
+        if (size(evaluateQuery(context, it.q)) == 0)
+        {
+            continue;
+        }
+        if (it.down != 0)
+        {
+            opTransform(context, layoutId + ("turn" ~ toString(j)), {
+                        "bodies" : it.q,
+                        "transform" : rotationAround(xAxis, it.down > 0 ? -90 * degree : 90 * degree)
+                    });
+        }
+        const bb = evBox3d(context, { "topology" : it.q, "tight" : true });
+        var y = it.y;
+        if (y == undefined)
+        {
+            y = cursor;
+            if (it.row == true)
+            {
+                rowDepth = max(rowDepth, bb.maxCorner[1] - bb.minCorner[1]);
+            }
+            else
+            {
+                cursor += bb.maxCorner[1] - bb.minCorner[1] + 10 * millimeter;
+            }
+        }
+        opTransform(context, layoutId + ("move" ~ toString(j)), {
+                    "bodies" : it.q,
+                    "transform" : transform(vector(it.bed * pitch + it.x, y, 0 * meter) - bb.minCorner)
+                });
+    }
+    if (cursor + rowDepth > PRINT_BED_Y - m)
+    {
+        reportFeatureWarning(context, id, "The trough halves and ties run past the bed outline: print the ties separately.");
+    }
+    // Bed outlines
+    const sketch = newSketchOnPlane(context, layoutId + "beds", {
+                "sketchPlane" : plane(vector(0, 0, 0) * meter, vector(0, 0, 1), vector(1, 0, 0)) });
+    for (var b = 0; b <= bed; b += 1)
+    {
+        skRectangle(sketch, "bed" ~ toString(b), { "firstCorner" : vector(b * pitch, 0 * meter),
+                    "secondCorner" : vector(b * pitch + PRINT_BED_X, PRINT_BED_Y) });
+    }
+    skSolve(sketch);
+    return bed + 1;
+}
 
 /** All the sizes and positions, worked out once from the dialog. */
 function computeGeometry(definition is map) returns map
@@ -910,7 +1032,14 @@ function computeGeometry(definition is map) returns map
     var tieXs = [];
     if (xHi <= xLo)
     {
-        tieXs = [(xLo + xHi) / 2];
+        // Room for only one tie, between the idler pulley and the motor body: it has to
+        // stay clear of both pulleys' pockets
+        const xTie = (xLo + xHi) / 2;
+        if (abs(xTie) + TIE_LENGTH / 2 > halfC - pulleyRoom)
+        {
+            throw regenError("This belt is too short to fit a tie between the pulleys and past the motor. Pick a longer belt.", ["belt"]);
+        }
+        tieXs = [xTie];
     }
     else
     {
