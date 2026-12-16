@@ -277,7 +277,8 @@ def test_F2_hubs_and_batteries_fit():
     assert hub["length"] / 2 <= a - W - 1
     inner_tail = FR["robotSize"] / 2 - H["outerEdge"] - (2 * (-H["outerEdge"] + FR["basketWidth"] / 2) - FR["outerTailU"])
     boss = FR["tailFlare"] / 2 + C["DOVETAIL_FIT_BOUNDS"] + 2.5
-    hy1 = -inner_tail + boss + 0.5 + hub["height"]
+    hy0 = max(-inner_tail + boss + 0.5, -(M["backReach"] - W - M["bowBack"]) + 1)
+    hy1 = hy0 + hub["height"]
     by0 = hy1 + W + 1
     by1 = by0 + bat["height"] + 1
     assert by1 + W <= front - W - 1, "the battery doesn't fit in front of the Control Hub"

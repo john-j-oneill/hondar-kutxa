@@ -1789,7 +1789,8 @@ const MAURICE = { "size" : 281 * millimeter, "backReach" : 140.5 * millimeter,  
                   "stopHeight" : 30 * millimeter, "strapWidth" : 22 * millimeter, "strapChannel" : 1.5 * millimeter,
                   "panelRibs" : [-11 * millimeter, 11 * millimeter],   // the switch panel's two ribs (y): clear of the dovetail screws' key room
                   "ribThick" : 2 * millimeter,
-                  "bow" : 8 * millimeter,              // the side walls bow in this much at their middles (a gentler shape than a box)
+                  "bow" : 20 * millimeter,             // the side walls bow in this much at their middles (a gentler shape than a box)
+                  "bowBack" : 15 * millimeter,         // ... and the back wall (the Control Hub sits just in front of it)
                   "depth" : 59 * millimeter,           // a shallow tray: rim down to the underside of its floor (it reaches below the dovetails)
                   "pocketWall" : 15 * millimeter,      // the battery pocket's walls, above the floor
                   "keyRoom" : 25 * millimeter };       // clear in front of each dovetail screw's head, for a hex key's short arm
@@ -1867,21 +1868,24 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         // The side walls bow in by M.bow at their middles (a parabola, full reach at the arms' ends, where the
         // dovetails are).
         const bowAt = function(y) { return M.bow * (1 - (y / a) * (y / a)); };
+        const bowBackAt = function(x) { return M.bowBack * (1 - (x / a) * (x / a)); };
         const plus = function(d)
         {
             var right = [];
             var left = [];
+            var back = [];
             for (var k = 0; k <= 12; k += 1)
             {
                 const y = (a - d) * (k / 6 - 1);
                 right = append(right, vector(E - d - bowAt(y), y));
                 left = append(left, vector(-(E - d - bowAt(-y)), -y));
+                back = append(back, vector(y, -(Eb - d - bowBackAt(y))));
             }
-            return concatenateArrays([[vector(-a + d, -Eb + d), vector(a - d, -Eb + d), vector(a - d, -cHalf + d), vector(cHalf - d, -cHalf + d),
+            return concatenateArrays([back, [vector(a - d, -cHalf + d), vector(cHalf - d, -cHalf + d),
                     vector(cHalf - d, -a + d)], right, [vector(cHalf - d, a - d),
                     vector(cHalf - d, cHalf - d), vector(a - d, cHalf - d), vector(a - d, front - d), vector(-a + d, front - d),
                     vector(-a + d, cHalf - d), vector(-cHalf + d, cHalf - d), vector(-cHalf + d, a - d)], left, [vector(-cHalf + d, -a + d),
-                    vector(-cHalf + d, -cHalf + d), vector(-a + d, -cHalf + d), vector(-a + d, -Eb + d)]]);
+                    vector(-cHalf + d, -cHalf + d), vector(-a + d, -cHalf + d), back[0]]]);
         };
         // The shell first (outer prism less the cavity), so the parts inside (dovetail bosses, stops, walls, the power
         // panel) are added to it afterwards and the cavity can't cut them away.
@@ -1908,7 +1912,8 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                 const n = e == 0 ? vector(1, 0, 0) : vector(-1, 0, 0);
                 const xf = e == 0 ? g.xA : g.xB;
                 const x0 = e == 0 ? g.xA : g.xB - endThick;
-                fCuboid(context, id + ("boss" ~ tag), { "corner1" : vector(x0, u - boss, bottom), "corner2" : vector(x0 + endThick, u + boss, top) });
+                // (out to the outer wall, so there's no gap beside it; trimmed to the outline when it's all joined)
+                fCuboid(context, id + ("boss" ~ tag), { "corner1" : vector(x0, -HOUSING_FIXED.outerEdge, bottom), "corner2" : vector(x0 + endThick, u + boss, top) });
                 opTransform(context, id + ("bossMove" ~ tag), { "bodies" : qCreatedBy(id + ("boss" ~ tag), EntityType.BODY), "transform" : T });
                 bossTools = append(bossTools, qCreatedBy(id + ("boss" ~ tag), EntityType.BODY));
                 var these = [dovetailSolid(context, id + ("slot" ~ tag), vector(xf, u, bottom - 1 * mm), n, c, 2 * mm, tailTop + c),
@@ -1932,7 +1937,8 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         // plugs up, USB edge toward the front; 4 M3s down through its mounting holes and the floor to nylocks underneath ----
         const hx0 = -HUB.length / 2;
         const hx1 = HUB.length / 2;
-        const hy0 = -(FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - u) + boss + 0.5 * mm;
+        const hy0 = max(-(FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - u) + boss + 0.5 * mm,   // in front of the back bosses...
+                -(Eb - W - M.bowBack) + 1 * mm);                                                         // ...and the bowed back wall
         const hy1 = hy0 + HUB.height;
         if (hx1 > a - W - 1 * mm || floorTop + HUB.thick + 20 * mm > top)
             throw regenError("The Control Hub doesn't fit the middle.", []);
@@ -1995,7 +2001,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         // ---- The REV switch: a small panel at the rim of the right arm, on two ribs 20 mm apart (its underside prints as a
         // short bridge), rocker up; it snaps into the panel. Clear of the dovetail screws' key room. ----
         const ribs = M.panelRibs;
-        const px0 = cHalf - 3 * mm;                                         // (the lid rests on its inner end)
+        const px0 = min(cHalf - 3 * mm, E - W - M.bow + 0.5 * mm - SWITCH.cutLong - 6 * mm);   // (the lid rests on its inner end)
         const px1 = E - W - M.bow + 0.5 * mm;                               // into the bowed wall at its middle
         if (px1 - px0 < SWITCH.cutLong + 4 * mm)
             throw regenError("The switch panel is too short for the switch.", []);
@@ -2034,6 +2040,11 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         adds = concatenateArrays([[shell], adds]);
         opBoolean(context, id + "join", { "tools" : qUnion(adds), "operationType" : BooleanOperationType.UNION });
         const maurice = qUnion(adds);
+        const outside = prismXY(context, id + "outside", bottom - 1 * mm, top + 1 * mm, [vector(-E - 50 * mm, -Eb - 50 * mm), vector(E + 50 * mm, -Eb - 50 * mm),
+                vector(E + 50 * mm, front - 1 * mm), vector(-E - 50 * mm, front - 1 * mm), vector(-E - 50 * mm, -Eb - 50 * mm)]);
+        const inside = prismXY(context, id + "outline", bottom - 2 * mm, top + 2 * mm, plus(0 * mm));
+        opBoolean(context, id + "outsideOnly", { "tools" : inside, "targets" : outside, "operationType" : BooleanOperationType.SUBTRACTION });
+        opBoolean(context, id + "trim", { "tools" : outside, "targets" : maurice, "operationType" : BooleanOperationType.SUBTRACTION });
         opBoolean(context, id + "cut", { "tools" : qUnion(cuts), "targets" : maurice,
                 "operationType" : BooleanOperationType.SUBTRACTION });
         // ---- The front: the face basket, as ever, joined on ----
@@ -2045,7 +2056,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             throw regenError("Couldn't find the face basket to join to the Maurice.", []);
         opBoolean(context, id + "joinFace", { "tools" : qUnion([maurice, faceBasket]), "operationType" : BooleanOperationType.UNION });
         // (from here on, find the joined part by a point in its back wall, whichever piece's identity it kept)
-        const wallPt = vector(0 * mm, -Eb + W / 2, (bottom + top) / 2);
+        const wallPt = vector(0 * mm, -(Eb - M.bowBack) + W / 2, (bottom + top) / 2);
         const whole = qContainsPoint(qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), wallPt);
         // the dovetail slots last: the front modules' run into the face basket's end walls
         if (params.gearedEyes)
@@ -2082,10 +2093,17 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             // it leaves the battery pocket open (the battery swaps with the lid on): a notch from the pocket's back wall to the front
             const xl = bx1 + W + 1 * mm;
             const yl = by0 - W - 1 * mm;
-            const lidPts = [vector(-a, -Eb), vector(a, -Eb), vector(a, -cHalf), vector(cHalf, -cHalf), vector(cHalf, cHalf), vector(a, cHalf),
-                    vector(a, lf), vector(xl, lf), vector(xl, yl), vector(-cHalf, yl), vector(-cHalf, -cHalf), vector(-a, -cHalf), vector(-a, -Eb)];
+            var lidBack = [];
+            for (var k = 0; k <= 12; k += 1)
+            {
+                const x = a * (k / 6 - 1);
+                lidBack = append(lidBack, vector(x, -(Eb - bowBackAt(x))));
+            }
+            const lidPts = concatenateArrays([lidBack, [vector(a, -cHalf), vector(cHalf, -cHalf), vector(cHalf, cHalf), vector(a, cHalf),
+                    vector(a, lf), vector(xl, lf), vector(xl, yl), vector(-cHalf, yl), vector(-cHalf, -cHalf), vector(-a, -cHalf), lidBack[0]]]);
             var lidParts = [prismXY(context, id + "lidPlate", top, top + lt, lidPts)];
-            const lipBoxes = [[vector(-70 * mm, -Eb + W + 0.3 * mm), vector(70 * mm, -Eb + W + 0.3 * mm + lipT)],            // back wall
+            const lipY = -(Eb - W - bowBackAt(55 * mm)) + 0.3 * mm;             // back lips, inside the bowed wall
+            const lipBoxes = [[vector(-75 * mm, lipY), vector(-55 * mm, lipY + lipT)], [vector(55 * mm, lipY), vector(75 * mm, lipY + lipT)],
                     [vector(xl + 5 * mm, front - W - 0.3 * mm - lipT), vector(a - W - 5 * mm, front - W - 0.3 * mm)],         // front wall
                     [vector(a - W - 0.3 * mm - lipT, -120 * mm), vector(a - W - 0.3 * mm, -100 * mm)],                          // back arm's sides,
                     [vector(-(a - W - 0.3 * mm), -120 * mm), vector(-(a - W - 0.3 * mm - lipT), -100 * mm)]];                   // clear of the bosses
@@ -2152,7 +2170,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         if (params.shrinkPercent != 0)
             opTransform(context, id + "shrink", { "bodies" : qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), "transform" : scaleUniformly(1 + params.shrinkPercent / 100, vector(0 * mm, 0 * mm, bottom)) });
         const f = 1 + params.shrinkPercent / 100;
-        const wallPtNow = params.rimBandOnly ? vector(0 * mm, (-Eb + W / 2) * f, bottom + (top - 2 * mm - bottom) * f) :
+        const wallPtNow = params.rimBandOnly ? vector(0 * mm, (-(Eb - M.bowBack) + W / 2) * f, bottom + (top - 2 * mm - bottom) * f) :
                 vector(0 * mm, wallPt[1] * f, bottom + (wallPt[2] - bottom) * f);
         setProperty(context, { "entities" : qContainsPoint(qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), wallPtNow),
                 "propertyType" : PropertyType.NAME,
