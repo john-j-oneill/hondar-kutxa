@@ -248,6 +248,7 @@ const FLY_POST_RIM_GAP = 3 * millimeter;      // clear of the upper wheel's rim
 // end with lots to spare.
 const NUT_DRIVER_HOLE = 10 * millimeter;
 const EXIT_TAB = 60 * millimeter;             // halves' side walls run this far past the exit axle, for the plates
+const EXIT_TAB_TOP = 20 * millimeter;         // ...this high (the ramp's underside at the walls is above 23 mm)
 const LAP_START = 24 * millimeter;            // plates lap down over the tab from here (clear of the exit end motor)
 const LAP_SCREW_XS = [32 * millimeter, 52 * millimeter];  // tab screws, from the exit axle...
 const LAP_SCREW_ABOVE_BOTTOM = 8 * millimeter; // ...this far above the skirt bottom (heads inside, nuts outside)
@@ -390,8 +391,12 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 // flywheel plates' ramp takes over there
                 cornerBox(context, bodyId + "exitOpen",
                     vector(g.exitSign * g.halfC, -g.R, g.zBot - g.e), vector(g.exitSign * (g.xEndOut + g.e), g.R, g.zTop + g.e));
+                // Past the axle the side walls (the exit tab) stop below the ramp, and the plates
+                // fill in above them: no ceiling inside the plates there when they print
+                cornerBox(context, bodyId + "tabTop",
+                    vector(g.exitSign * g.halfC, -g.halfW - g.e, EXIT_TAB_TOP), vector(g.exitSign * (g.xEndOut + g.e), g.halfW + g.e, g.zTop + g.e));
                 opBoolean(context, bodyId + "exitCut", {
-                            "tools" : qCreatedBy(bodyId + "exitOpen", EntityType.BODY),
+                            "tools" : qUnion([qCreatedBy(bodyId + "exitOpen", EntityType.BODY), qCreatedBy(bodyId + "tabTop", EntityType.BODY)]),
                             "targets" : qCreatedBy(bodyId + "block", EntityType.BODY),
                             "operationType" : BooleanOperationType.SUBTRACTION
                         });
@@ -1242,7 +1247,12 @@ function makePlateTools(context is Context, tid is Id, g is map, side is number)
     const es = g.exitSign;
     // The half's side wall and tab: the plate sits on top and laps down outside it
     cornerBox(context, tid + "wall", vector(es * (g.halfC - 2 * FLY_PLATE_AROUND), side * g.R, g.zBot - e),
-        vector(es * g.xEndOut, side * g.halfW, g.zTop));
+        vector(es * g.halfC, side * g.halfW, g.zTop));
+    cornerBox(context, tid + "tab", vector(es * g.halfC, side * g.R, g.zBot - e),
+        vector(es * g.xEndOut, side * g.halfW, EXIT_TAB_TOP));
+    // ...and the trough's channel before the exit axle (blends at the ramp's start reach back into it)
+    cornerBox(context, tid + "channel", vector(es * (g.halfC - 2 * FLY_PLATE_AROUND), -g.R, g.zBot - e),
+        vector(es * g.halfC, g.R, g.zTop));
     for (var i = 0; i < size(g.lapScrews); i += 1)
     {
         const ls = g.lapScrews[i];
