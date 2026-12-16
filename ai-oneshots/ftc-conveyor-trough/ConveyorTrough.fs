@@ -868,6 +868,14 @@ function computeGeometry(definition is map) returns map
             plateMounts = append(plateMounts, { "x" : xLow + exitSign * u, "z" : flyZ + v });
             u += PLATE_MOUNT_PITCH * cos(tilt);
         }
+        // Plate to half: through the exit tab (heads inside) into inserts in the plate's lap
+        for (var lx in LAP_SCREW_XS)
+        {
+            for (var lz in [zBot + LAP_SCREW_ABOVE_BOTTOM, LAP_SCREW_TOP])
+            {
+                lapScrews = append(lapScrews, { "x" : exitSign * (halfC + lx), "z" : lz });
+            }
+        }
     }
 
     return {
