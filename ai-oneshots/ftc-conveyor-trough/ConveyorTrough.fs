@@ -27,10 +27,21 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        wide end. Assembly: press the bearings into each half, then shaft,
 //        sleeves and pulley go in as the halves close.
 //
-//    Flywheel ramp (part of the halves)
-//        From the exit pulley's axle on, the trough becomes a ramp with the
-//        same cross-section that curves up 60 deg around a 4.25 in flywheel
-//        (the team's own, on its own rails), squeezing the ball 3 mm.
+//    Flywheel plate A, Flywheel plate B (hookshot)
+//        Two 4.25 in flywheels, each on an HD Hex motor (1:1), with the ball
+//        squeezed between them. The lower wheel sits right over the exit
+//        pulley; the upper one is ahead of it and higher. The trough slopes up
+//        15 deg and the line between the axles is 25 deg to the ground, so the
+//        ball leaves heading back over the intake, 65 deg up. Each plate
+//        carries half of a ramp (the trough's cross-section) that curves up
+//        around the lower wheel, squeezed against it, and hands the ball to
+//        the upper one. Motors face-mount on one plate (6x M3, 24 mm hub
+//        hole); the other plate takes a 608 and a printed sleeve per shaft.
+//        The plates sit on top of the halves' side walls and lap down over
+//        the outside of a tab at the exit end: 4 M3 x 12 screws per side from
+//        inside the half into heat-set inserts in the plate (do it before
+//        closing up the halves). Print lying on the outer face, with supports
+//        under the ramp.
 //    Intake flare (part of the halves)
 //        Over the last 3 in at the end away from the exit, the curve gives way
 //        to a flat floor (level with the bottom of the curve, belt groove
@@ -138,17 +149,27 @@ const SERVO_TAB_ACROSS = 10 * millimeter;
 const SERVO_CUTOUT_CLEARANCE = 0.3 * millimeter;  // per side
 const SERVO_HORN_ABOVE_TABS = 19.1 * millimeter;  // horn top to the tabs' underside
 
-// Exit end: a ramp that carries balls off the belt and curves up around a
-// 4.25 in flywheel, squeezing them against it, so they leave heading up at
-// RAMP_WRAP for a second flywheel. The ramp has the trough's cross-section
-// and starts right over the exit pulley, where the flywheel first grabs the
-// ball. The flywheels are the team's own (on their own rails): line the
-// flywheel's axle up over the exit pulley's axle, FLYWHEEL_DIA / 2 +
-// BALL_DIAMETER - FLYWHEEL_SQUEEZE above the belt (the COTS flywheel shows it).
+// Exit end: hookshot. The lower flywheel's axle is right over the exit
+// pulley's, a ball less the squeeze above the belt. A ramp with the trough's
+// cross-section starts there and curves up around the lower wheel, which
+// drives the ball along it; the upper wheel's axle is a ball less the squeeze
+// from the lower one's, along a line FLYWHEEL_LINE_TO_GROUND above the
+// ground once the trough is tilted up TROUGH_SLOPE. The ramp stops
+// RAMP_STOP_BEFORE_NIP short of that line, to clear the upper wheel.
 const FLYWHEEL_DIA = 4.25 * inch;
-const FLYWHEEL_SQUEEZE = 3 * millimeter;      // ball squeezed this much between flywheel and ramp
-const RAMP_WRAP = 60 * degree;                // ramp wraps this far around the flywheel
-const FLYWHEEL_VIS_WIDTH = 1 * inch;          // COTS flywheel model width (looks only)
+const FLYWHEEL_SQUEEZE = 3 * millimeter;      // ball squeezed this much against the ramp, and between the wheels
+const TROUGH_SLOPE = 15 * degree;             // trough rises this much toward the exit, as mounted
+const FLYWHEEL_LINE_TO_GROUND = 25 * degree;  // line from lower axle to upper axle, to the ground
+const RAMP_STOP_BEFORE_NIP = 15 * degree;
+const FLYWHEEL_HUB_WIDTH = 1 * inch;          // spacers stop this far apart: trim them to your flywheels
+const FLY_PLATE_T = 8 * millimeter;           // plate thickness outside the halves' side walls
+const FLY_PLATE_AROUND = 24 * millimeter;     // plate reaches at least this far around each flywheel axle
+const FLY_PLATE_RAMP_COVER = 108 * millimeter; // plate covers out to this radius from the lower axle, under the ramp
+const EXIT_TAB = 60 * millimeter;             // halves' side walls run this far past the exit axle, for the plates
+const LAP_START = 24 * millimeter;            // plates lap down over the tab from here (clear of the exit end motor)
+const LAP_SCREW_XS = [32 * millimeter, 52 * millimeter];  // from the exit axle
+const LAP_SCREW_TOP = -6 * millimeter;        // upper lap screws' height, under the ramp
+const LAP_SCREW_ABOVE_BOTTOM = 8 * millimeter; // lower lap screws, above the skirt bottom
 
 // Intake flare
 const FLARE_MOUTH_WIDTH = 6 * inch;           // inside, at the intake end
@@ -239,7 +260,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         annotation { "Name" : "Balls leave at the end without the motor" }
         definition.exitAwayFromMotor is boolean;
 
-        annotation { "Name" : "Flywheel ramp at the exit end (4.25 in flywheel)", "Default" : true }
+        annotation { "Name" : "Hookshot at the exit end (two 4.25 in flywheels on HD Hex motors)", "Default" : true }
         definition.ramp is boolean;
 
         annotation { "Name" : "Flare the intake end to 6 in", "Default" : true }
@@ -272,9 +293,10 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             cornerBox(context, bodyId + "block", vector(g.xMin, 0 * meter, g.zBot), vector(g.xMax, half.side * g.halfW, g.zTop));
             if (definition.ramp)
             {
-                // Clear out between the side plates from the exit pulley's axle to the end; the ramp takes over there
+                // Clear out between the side walls from the exit pulley's axle to the end; the
+                // flywheel plates' ramp takes over there
                 cornerBox(context, bodyId + "exitOpen",
-                    vector(g.exitSign * g.halfC, -g.R, g.zBot - g.e), vector(g.exitSign * (g.xMax + g.e), g.R, g.zTop + g.e));
+                    vector(g.exitSign * g.halfC, -g.R, g.zBot - g.e), vector(g.exitSign * (g.xEndOut + g.e), g.R, g.zTop + g.e));
                 opBoolean(context, bodyId + "exitCut", {
                             "tools" : qCreatedBy(bodyId + "exitOpen", EntityType.BODY),
                             "targets" : qCreatedBy(bodyId + "block", EntityType.BODY),
@@ -287,11 +309,11 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 // then add the flaring wall and the floor out to it
                 const xs = g.intakeSign;
                 const sd = half.side;
-                const xJ = xs * (g.xMax - FLARE_LENGTH);   // where the flare starts
-                const xE = xs * g.xMax;                    // intake end
+                const xJ = xs * (g.xEndIn - FLARE_LENGTH); // where the flare starts
+                const xE = xs * g.xEndIn;                  // intake end
                 const rM = FLARE_MOUTH_WIDTH / 2;
                 const slope = (rM - g.R) / FLARE_LENGTH;
-                const xEo = xs * (g.xMax + g.e);           // a little past the end, for clean cuts
+                const xEo = xs * (g.xEndIn + g.e);         // a little past the end, for clean cuts
                 const rMo = rM + slope * g.e;
                 prismZ(context, bodyId + "flareOpen", [
                             [xJ, 0 * meter], [xJ, sd * g.R], [xEo, sd * rMo], [xEo, 0 * meter]
@@ -325,15 +347,11 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             for (var bi = 0; bi < size(g.bearings); bi += 1)
             {
                 const b = g.bearings[bi];
-                if (b.side == half.side)
+                if (b.side == half.side && b.inPlate == false)
                 {
                     throughY(context, bossesId + ("boss" ~ toString(bi)), b.x, b.z,
-                        b.side * g.bossIn, b.side * (g.R + g.e), g.bossR);
+                        b.side * b.bossIn, b.side * (g.R + g.e), g.bossR);
                 }
-            }
-            if (definition.ramp)
-            {
-                makeRamp(context, bossesId + "ramp", g, half.side);
             }
             opBoolean(context, id + ("bossJoin" ~ half.name), {
                         "tools" : halfQ,
@@ -348,6 +366,33 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                     });
             setProperty(context, { "entities" : halfQ,
                         "propertyType" : PropertyType.NAME, "value" : "Trough half " ~ half.name });
+        }
+
+        // ------------------------------------------------------------------
+        // Hookshot: flywheel plates, each with half of the ramp
+        // ------------------------------------------------------------------
+        if (definition.ramp)
+        {
+            for (var half in [{ "name" : "A", "side" : 1 }, { "name" : "B", "side" : -1 }])
+            {
+                const plateId = id + ("plate" ~ half.name);
+                partQueries = append(partQueries, qCreatedBy(plateId, EntityType.BODY));
+                prismY(context, plateId + "web", flyPlateOutline(g), half.side * g.R, half.side * g.plateOut);
+                makeRamp(context, plateId + "ramp", g, half.side);
+                opBoolean(context, plateId + "join", {
+                            "tools" : qCreatedBy(plateId, EntityType.BODY),
+                            "operationType" : BooleanOperationType.UNION
+                        });
+                const plateToolId = id + ("plateTools" ~ half.name);
+                makePlateTools(context, plateToolId, g, half.side);
+                opBoolean(context, id + ("plateCut" ~ half.name), {
+                            "tools" : qCreatedBy(plateToolId, EntityType.BODY),
+                            "targets" : qCreatedBy(plateId, EntityType.BODY),
+                            "operationType" : BooleanOperationType.SUBTRACTION
+                        });
+                setProperty(context, { "entities" : qCreatedBy(plateId, EntityType.BODY),
+                            "propertyType" : PropertyType.NAME, "value" : "Flywheel plate " ~ half.name });
+            }
         }
 
         // ------------------------------------------------------------------
@@ -393,44 +438,57 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             const b = g.bearings[bi];
             const sleeveId = id + ("sleeve" ~ toString(bi));
             partQueries = append(partQueries, qCreatedBy(sleeveId, EntityType.BODY));
-            throughY(context, sleeveId + "tube", b.x, b.z, b.side * g.seatOut, b.side * g.bossIn, SLEEVE_OD / 2);
-            throughY(context, sleeveId + "spacer", b.x, b.z, b.side * g.bossIn, b.side * b.spacerEnd, SPACER_DIA / 2);
+            throughY(context, sleeveId + "tube", b.x, b.z, b.side * b.seatOut, b.side * b.bossIn, SLEEVE_OD / 2);
+            throughY(context, sleeveId + "spacer", b.x, b.z, b.side * b.bossIn, b.side * b.spacerEnd, SPACER_DIA / 2);
             opBoolean(context, sleeveId + "join", {
                         "tools" : qUnion([qCreatedBy(sleeveId + "tube", EntityType.BODY), qCreatedBy(sleeveId + "spacer", EntityType.BODY)]),
                         "operationType" : BooleanOperationType.UNION
                     });
             hexShaftY(context, sleeveId + "hex", b.x, b.z,
-                b.side * (g.seatOut + g.e), b.side * (b.spacerEnd - g.e), SLEEVE_HEX);
+                b.side * (b.seatOut + g.e), b.side * (b.spacerEnd - g.e), SLEEVE_HEX);
             opBoolean(context, sleeveId + "bore", {
                         "tools" : qCreatedBy(sleeveId + "hex", EntityType.BODY),
                         "targets" : qSubtraction(qCreatedBy(sleeveId, EntityType.BODY), qCreatedBy(sleeveId + "hex", EntityType.BODY)),
                         "operationType" : BooleanOperationType.SUBTRACTION
                     });
             setProperty(context, { "entities" : qCreatedBy(sleeveId, EntityType.BODY),
-                        "propertyType" : PropertyType.NAME, "value" : "Bearing sleeve " ~ toString(bi + 1) });
+                        "propertyType" : PropertyType.NAME, "value" : b.name ~ " sleeve " ~ toString(bi + 1) });
         }
 
-        // Motor side: plain hex spacer from the skirt (or HD Hex output disc) to the pulley
+        // Motor ends: plain hex spacer from the skirt (or HD Hex output disc) to the pulley or flywheel
+        var motorSpacers = [];
         if (definition.motor == MotorType.CORE_HEX || definition.motor == MotorType.HD_HEX)
         {
-            const spacerId = id + "motorSpacer";
-            partQueries = append(partQueries, qCreatedBy(spacerId, EntityType.BODY));
-            const side = g.motorSide;
-            const xDrive = g.driveSign * g.halfC;
             var start = g.R;
             if (definition.motor == MotorType.HD_HEX)
             {
                 start = g.halfW - HD_HEX_DISC_PROUD;
             }
-            throughY(context, spacerId + "body", xDrive, g.zAxis, side * start, side * pulleyFace, SPACER_DIA / 2);
-            hexShaftY(context, spacerId + "hex", xDrive, g.zAxis, side * (start + g.e), side * (pulleyFace - g.e), SLEEVE_HEX);
+            motorSpacers = append(motorSpacers, { "name" : "Motor spacer", "x" : g.driveSign * g.halfC, "z" : g.zAxis,
+                        "side" : g.motorSide, "start" : start, "end" : pulleyFace });
+        }
+        if (definition.ramp)
+        {
+            for (var a in g.flyAxles)
+            {
+                motorSpacers = append(motorSpacers, { "name" : "Flywheel motor spacer (" ~ a.name ~ ")", "x" : a.x, "z" : a.z,
+                            "side" : g.flyMotorSide, "start" : g.plateOut - HD_HEX_DISC_PROUD, "end" : g.flySpacerEnd });
+            }
+        }
+        for (var si = 0; si < size(motorSpacers); si += 1)
+        {
+            const ms = motorSpacers[si];
+            const spacerId = id + ("motorSpacer" ~ toString(si));
+            partQueries = append(partQueries, qCreatedBy(spacerId, EntityType.BODY));
+            throughY(context, spacerId + "body", ms.x, ms.z, ms.side * ms.start, ms.side * ms.end, SPACER_DIA / 2);
+            hexShaftY(context, spacerId + "hex", ms.x, ms.z, ms.side * (ms.start + g.e), ms.side * (ms.end - g.e), SLEEVE_HEX);
             opBoolean(context, spacerId + "bore", {
                         "tools" : qCreatedBy(spacerId + "hex", EntityType.BODY),
                         "targets" : qCreatedBy(spacerId + "body", EntityType.BODY),
                         "operationType" : BooleanOperationType.SUBTRACTION
                     });
             setProperty(context, { "entities" : qCreatedBy(spacerId, EntityType.BODY),
-                        "propertyType" : PropertyType.NAME, "value" : "Motor spacer" });
+                        "propertyType" : PropertyType.NAME, "value" : ms.name });
         }
 
         // ------------------------------------------------------------------
@@ -459,8 +517,8 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             {
                 const b = g.bearings[bi];
                 const bid = cotsId + ("bearing" ~ toString(bi));
-                throughY(context, bid + "ring", b.x, b.z, b.side * g.bossIn, b.side * g.seatOut, B608_OD / 2);
-                throughY(context, bid + "bore", b.x, b.z, b.side * (g.bossIn - g.e), b.side * (g.seatOut + g.e), B608_ID / 2);
+                throughY(context, bid + "ring", b.x, b.z, b.side * b.bossIn, b.side * b.seatOut, B608_OD / 2);
+                throughY(context, bid + "bore", b.x, b.z, b.side * (b.bossIn - g.e), b.side * (b.seatOut + g.e), B608_ID / 2);
                 opBoolean(context, bid + "cut", {
                             "tools" : qCreatedBy(bid + "bore", EntityType.BODY),
                             "targets" : qCreatedBy(bid + "ring", EntityType.BODY),
@@ -472,10 +530,22 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
 
             if (definition.ramp)
             {
-                const fid = cotsId + "flywheel";
-                throughY(context, fid, g.exitSign * g.halfC, g.flyZ, -FLYWHEEL_VIS_WIDTH / 2, FLYWHEEL_VIS_WIDTH / 2, FLYWHEEL_DIA / 2);
-                setProperty(context, { "entities" : qCreatedBy(fid, EntityType.BODY),
-                            "propertyType" : PropertyType.NAME, "value" : "COTS: 4.25 in flywheel, where the ramp expects it (width is a guess)" });
+                const flyEnd = g.plateOut + SHAFT_STICKOUT;
+                for (var a in g.flyAxles)
+                {
+                    const fid = cotsId + ("flywheel" ~ a.name);
+                    throughY(context, fid, a.x, a.z, -FLYWHEEL_HUB_WIDTH / 2, FLYWHEEL_HUB_WIDTH / 2, FLYWHEEL_DIA / 2);
+                    setProperty(context, { "entities" : qCreatedBy(fid, EntityType.BODY),
+                                "propertyType" : PropertyType.NAME, "value" : "COTS: 4.25 in flywheel (" ~ a.name ~ "; width is a guess)" });
+                    // From past the bearing to the HD Hex's output socket at the plate's outer face
+                    const sid = cotsId + ("flyShaft" ~ a.name);
+                    hexShaftY(context, sid, a.x, a.z, -g.flyMotorSide * flyEnd, g.flyMotorSide * g.plateOut, HEX_ACROSS_FLATS);
+                    const len = roundToPrecision((flyEnd + g.plateOut) / millimeter, 0);
+                    setProperty(context, { "entities" : qCreatedBy(sid, EntityType.BODY),
+                                "propertyType" : PropertyType.NAME,
+                                "value" : "COTS: 5mm hex shaft " ~ toString(len) ~ " mm (" ~ a.name ~ " flywheel)" });
+                    cotsNote = cotsNote ~ ", " ~ a.name ~ " flywheel shaft ~" ~ toString(len) ~ " mm";
+                }
             }
 
             // Idler shaft: through both bearings, a little past each boss
@@ -524,12 +594,18 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         setVariable(context, "conveyorCenterDistance", g.centerDist);
         setVariable(context, "conveyorPulleyPitchDiameter", g.pitchDia);
         setVariable(context, "conveyorShaftHeight", g.zAxis);
+        var flyNote = "";
+        if (definition.ramp)
+        {
+            setVariable(context, "conveyorFlywheelAxleSpacing", g.flyGap);
+            flyNote = ", flywheel axles " ~ toString(roundToPrecision(g.flyGap / millimeter, 1)) ~ " mm apart, 8 M3x12 screws and inserts for the flywheel plates";
+        }
 
         reportFeatureInfo(context, id,
             "Shaft center distance " ~ toString(roundToPrecision(g.centerDist / millimeter, 2)) ~ " mm, " ~
             "overall length " ~ toString(roundToPrecision((g.xMax - g.xMin) / millimeter, 1)) ~ " mm, " ~
             toString(size(g.tieXs)) ~ " ties (" ~ toString(4 * size(g.tieXs)) ~ " M3x10 screws, " ~
-            toString(4 * size(g.tieXs)) ~ " heat-set inserts)" ~ cotsNote);
+            toString(4 * size(g.tieXs)) ~ " heat-set inserts)" ~ flyNote ~ cotsNote);
     });
 
 /** All the sizes and positions, worked out once from the dialog. */
@@ -562,6 +638,8 @@ function computeGeometry(definition is map) returns map
     const pulleyRoom = flangeR + PULLEY_CLEARANCE;
     const zBot = min(zAxis - max(pulleyRoom, bossR + 1 * millimeter), floorBot - 5 * millimeter);
     const endExt = max(pulleyRoom, bossR + 1 * millimeter);
+    const xEndIn = halfC + endExt;                                   // intake end
+    const xEndOut = halfC + (definition.ramp ? EXIT_TAB : endExt);   // exit end: a tab for the flywheel plates
 
     // Ties: under the floor, above the returning belt's teeth
     const returnTopZ = zAxis - pitchDia / 2 + 1 * millimeter;
@@ -606,27 +684,59 @@ function computeGeometry(definition is map) returns map
     // skirt's outer face (behind a thin lip) in to the boss face, inside the trough.
     const xDrive = driveSign * halfC;
     const xIdler = -driveSign * halfC;
+    // Each bearing: outer face of the wall it sits in, lip, then the bearing; bossIn is its inner face.
     const pulleyFace = PULLEY_WIDTH / 2 + SPACER_GAP;
-    var bearings = [{ "x" : xIdler, "z" : zAxis, "side" : 1, "spacerEnd" : pulleyFace },
-                    { "x" : xIdler, "z" : zAxis, "side" : -1, "spacerEnd" : pulleyFace },
-                    { "x" : xDrive, "z" : zAxis, "side" : -motorSide, "spacerEnd" : pulleyFace }];
+    const halfW = R + t;
+    var bearings = [troughBearing(xIdler, zAxis, 1, pulleyFace, halfW, false, "Bearing"),
+                    troughBearing(xIdler, zAxis, -1, pulleyFace, halfW, false, "Bearing"),
+                    troughBearing(xDrive, zAxis, -motorSide, pulleyFace, halfW, false, "Bearing")];
     if (!hasMotor)
     {
-        bearings = append(bearings, { "x" : xDrive, "z" : zAxis, "side" : motorSide, "spacerEnd" : pulleyFace });
+        bearings = append(bearings, troughBearing(xDrive, zAxis, motorSide, pulleyFace, halfW, false, "Bearing"));
     }
 
-    // Flywheel ramp: its surface (at the middle) is concentric with the flywheel, a ball
-    // less the squeeze away from it, and starts at belt height right over the exit pulley
+    // Hookshot. The ramp's surface (at the middle) is concentric with the lower flywheel,
+    // a ball less the squeeze away from it, and starts at belt height right over the exit
+    // pulley. The upper flywheel is the same distance plus a wheel radius further on, along
+    // a line tilted (to the trough) the ground angle less the trough's slope.
     const rampR = FLYWHEEL_DIA / 2 + BALL_DIAMETER - FLYWHEEL_SQUEEZE;
     const flyZ = beltBackZ + rampR;
+    const flyLineAngle = FLYWHEEL_LINE_TO_GROUND - TROUGH_SLOPE;
+    const flyGap = FLYWHEEL_DIA + BALL_DIAMETER - FLYWHEEL_SQUEEZE;
+    const xLow = exitSign * halfC;
+    const flyAxles = [{ "name" : "lower", "x" : xLow, "z" : flyZ },
+                      { "name" : "upper", "x" : xLow + exitSign * flyGap * cos(flyLineAngle), "z" : flyZ + flyGap * sin(flyLineAngle) }];
+    const flyMotorSide = -motorSide;          // flywheel motors away from the conveyor's motor
+    const plateOut = halfW + FLY_PLATE_T;
+    const flySpacerEnd = FLYWHEEL_HUB_WIDTH / 2 + SPACER_GAP;
+    var lapScrews = [];
+    if (definition.ramp)
+    {
+        for (var a in flyAxles)
+        {
+            bearings = append(bearings, troughBearing(a.x, a.z, -flyMotorSide, flySpacerEnd, plateOut, true, "Flywheel bearing"));
+        }
+        for (var lx in LAP_SCREW_XS)
+        {
+            for (var lz in [zBot + LAP_SCREW_ABOVE_BOTTOM, LAP_SCREW_TOP])
+            {
+                lapScrews = append(lapScrews, { "x" : exitSign * (halfC + lx), "z" : lz });
+            }
+        }
+    }
 
     return {
-            "bossR" : bossR, "seatOut" : R + t - SEAT_LIP, "bossIn" : R + t - SEAT_LIP - B608_W, "bearings" : bearings,
+            "bossR" : bossR, "bearings" : bearings,
             "pitchDia" : pitchDia, "flangeOD" : pulley.flangeOD, "centerDist" : centerDist, "halfC" : halfC,
-            "R" : R, "t" : t, "halfW" : R + t, "zTop" : R, "zBot" : zBot,
-            "xMin" : -halfC - endExt, "xMax" : halfC + endExt,
+            "R" : R, "t" : t, "halfW" : halfW, "zTop" : R, "zBot" : zBot,
+            "xMin" : exitSign > 0 ? -xEndIn : -xEndOut, "xMax" : exitSign > 0 ? xEndOut : xEndIn,
+            "xEndIn" : xEndIn, "xEndOut" : xEndOut,
             "exitSign" : exitSign, "pulleyFace" : pulleyFace,
             "rampZ0" : beltBackZ, "rampR" : rampR, "flyZ" : flyZ,
+            "rampWrap" : 90 * degree + flyLineAngle - RAMP_STOP_BEFORE_NIP,
+            "flyLineAngle" : flyLineAngle, "flyGap" : flyGap, "flyAxles" : flyAxles,
+            "flyMotorSide" : flyMotorSide, "plateOut" : plateOut, "flySpacerEnd" : flySpacerEnd,
+            "lapScrews" : lapScrews,
             "intakeSign" : -exitSign,
             "grooveZ" : grooveZ, "floorBot" : floorBot, "zAxis" : zAxis,
             "pulleyRoom" : pulleyRoom,
@@ -742,6 +852,108 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
         }
     }
 
+    // Flywheel plate screws: through the exit tab, heads inside, into the plates' inserts
+    for (var i = 0; i < size(g.lapScrews); i += 1)
+    {
+        const ls = g.lapScrews[i];
+        throughY(context, tid + ("lapScrew" ~ toString(i)), ls.x, ls.z, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
+    }
+}
+
+/** A 608 in a wall whose outer face is at |Y| = outer: a lip, then the bearing, then bossIn. */
+function troughBearing(x is ValueWithUnits, z is ValueWithUnits, side is number, spacerEnd is ValueWithUnits,
+    outer is ValueWithUnits, inPlate is boolean, name is string) returns map
+{
+    return { "x" : x, "z" : z, "side" : side, "spacerEnd" : spacerEnd, "outer" : outer,
+            "seatOut" : outer - SEAT_LIP, "bossIn" : outer - SEAT_LIP - B608_W,
+            "inPlate" : inPlate, "name" : name };
+}
+
+/** Flywheel plate outline, [x, z] points: around both flywheel axles, over the ramp,
+ *  on top of the halves' side walls and down over the exit tab. */
+function flyPlateOutline(g is map) returns array
+{
+    const es = g.exitSign;
+    const low = g.flyAxles[0];
+    const la = g.flyLineAngle;
+    const rc = FLY_PLATE_AROUND / cos(22.5 * degree);   // octagon-ish corners, so the plate is at least FLY_PLATE_AROUND out
+    const rr = FLY_PLATE_RAMP_COVER;
+    const uU = g.flyGap * cos(la);                      // upper axle, from the lower one
+    const vU = g.flyGap * sin(la);
+    const vT = g.zTop - low.z;                          // side wall top
+    const vB = g.zBot - low.z;                          // skirt bottom
+    const aEnd = g.rampWrap - 90 * degree;              // where the ramp stops, around the lower axle
+    // [u, v]: u along the travel (toward the exit), v up, from the lower axle
+    const uv = [
+            [-rc, vT],
+            [-rc, 0 * meter],
+            [rc * cos(135 * degree), rc * sin(135 * degree)],
+            [rc * cos(90 * degree + la), rc * sin(90 * degree + la)],
+            [uU + rc * cos(90 * degree + la), vU + rc * sin(90 * degree + la)],
+            [uU + rc * cos(45 * degree + la), vU + rc * sin(45 * degree + la)],
+            [uU + rc * cos(la), vU + rc * sin(la)],
+            [uU + rc * cos(la - 45 * degree), vU + rc * sin(la - 45 * degree)],
+            [uU + rc * cos(la - 90 * degree), vU + rc * sin(la - 90 * degree)],
+            [rr * cos(aEnd), rr * sin(aEnd)],
+            [rr * cos(aEnd - 25 * degree), rr * sin(aEnd - 25 * degree)],
+            [EXIT_TAB, vB],
+            [LAP_START, vB],
+            [LAP_START, vT]
+        ];
+    var pts = [];
+    for (var p in uv)
+    {
+        pts = append(pts, [low.x + es * p[0], low.z + p[1]]);
+    }
+    return pts;
+}
+
+/** Cuts in one flywheel plate: where the half's side wall is, the lap inserts, the slot
+ *  for the exit pulley, and the flywheel bearings or motors. */
+function makePlateTools(context is Context, tid is Id, g is map, side is number)
+{
+    const e = g.e;
+    const es = g.exitSign;
+    // The half's side wall and tab: the plate sits on top and laps down outside it
+    cornerBox(context, tid + "wall", vector(es * (g.halfC - 2 * FLY_PLATE_AROUND), side * g.R, g.zBot - e),
+        vector(es * g.xEndOut, side * g.halfW, g.zTop));
+    for (var i = 0; i < size(g.lapScrews); i += 1)
+    {
+        const ls = g.lapScrews[i];
+        throughY(context, tid + ("insert" ~ toString(i)), ls.x, ls.z, side * (g.halfW - e), side * (g.halfW + INSERT_DEPTH), INSERT_HOLE / 2);
+    }
+    // Slot in the ramp's start for the exit pulley and belt (like the trough's pulley pocket)
+    const pocketHalf = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE;
+    cornerBox(context, tid + "rampSlot", vector(es * (g.halfC - e), -pocketHalf, g.zBot - e),
+        vector(es * (g.halfC + g.pulleyRoom), pocketHalf, g.zTop));
+    // Bearings: seat open to the inside (they go in from there), lip outside
+    for (var bi = 0; bi < size(g.bearings); bi += 1)
+    {
+        const b = g.bearings[bi];
+        if (b.inPlate && b.side == side)
+        {
+            throughY(context, tid + ("seat" ~ toString(bi)), b.x, b.z,
+                b.side * (g.R - e), b.side * b.seatOut, (B608_OD + SEAT_OVERSIZE) / 2);
+            throughY(context, tid + ("lip" ~ toString(bi)), b.x, b.z,
+                b.side * (b.seatOut - e), b.side * (b.outer + e), B608_INNER_RACE / 2 + 0.5 * millimeter);
+        }
+    }
+    // HD Hex motors: face on the outside, output disc in the hub hole
+    if (side == g.flyMotorSide)
+    {
+        const m = FACE_MOTORS[MotorType.HD_HEX];
+        for (var a in g.flyAxles)
+        {
+            throughY(context, tid + ("hub" ~ a.name), a.x, a.z, side * (g.R - e), side * (g.plateOut + e), m.hubDia / 2);
+            for (var i = 0; i < m.holeCount; i += 1)
+            {
+                const ang = m.holeAngle + i * (360 * degree) / m.holeCount;
+                throughY(context, tid + ("motorHole" ~ a.name ~ toString(i)),
+                    a.x + m.boltCircle / 2 * cos(ang), a.z + m.boltCircle / 2 * sin(ang),
+                    side * (g.R - e), side * (g.plateOut + e), M3_CLEARANCE / 2);
+            }
+        }
+    }
 }
 
 /** Rough GT2 pulley on an axis along Y at (x, z): teeth at the pitch diameter, a flange each side. */
@@ -835,29 +1047,26 @@ function prismY(context is Context, id is Id, points is array, y0 is ValueWithUn
 function makeSeatTools(context is Context, tid is Id, g is map, definition is map)
 {
     const e = g.e;
-    if (definition.ramp)
-    {
-        // Slot in the ramp's start for the exit pulley and belt (like the trough's pulley pocket)
-        const pocketHalf = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE;
-        cornerBox(context, tid + "rampSlot", vector(g.exitSign * (g.halfC - e), -pocketHalf, g.zBot - e),
-            vector(g.exitSign * (g.halfC + g.pulleyRoom), pocketHalf, g.zTop));
-    }
     for (var bi = 0; bi < size(g.bearings); bi += 1)
     {
         const b = g.bearings[bi];
+        if (b.inPlate)
+        {
+            continue;
+        }
         throughY(context, tid + ("seat" ~ toString(bi)), b.x, b.z,
-            b.side * (g.bossIn - e), b.side * g.seatOut, (B608_OD + SEAT_OVERSIZE) / 2);
+            b.side * (b.bossIn - e), b.side * b.seatOut, (B608_OD + SEAT_OVERSIZE) / 2);
         throughY(context, tid + ("lip" ~ toString(bi)), b.x, b.z,
-            b.side * (g.seatOut - e), b.side * (g.halfW + e), B608_INNER_RACE / 2 + 0.5 * millimeter);
+            b.side * (b.seatOut - e), b.side * (b.outer + e), B608_INNER_RACE / 2 + 0.5 * millimeter);
         // Assembly hollow: room just inside the boss for the bearing to come up from the
         // open bottom and slide out into its seat (only cuts anything with small pulleys,
         // where the seat reaches up under the trough floor)
         throughY(context, tid + ("assembly" ~ toString(bi)), b.x, b.z,
-            b.side * (g.bossIn - B608_W - 0.5 * millimeter), b.side * g.bossIn, (B608_OD + SEAT_OVERSIZE) / 2);
+            b.side * (b.bossIn - B608_W - 0.5 * millimeter), b.side * b.bossIn, (B608_OD + SEAT_OVERSIZE) / 2);
     }
 }
 
-/** One half's ramp: the trough's quarter cross-section, revolved RAMP_WRAP about the flywheel axle. */
+/** One side's ramp: the trough's quarter cross-section, revolved about the lower flywheel's axle. */
 function makeRamp(context is Context, id is Id, g is map, side is number)
 {
     const es = g.exitSign;
@@ -881,7 +1090,7 @@ function makeRamp(context is Context, id is Id, g is map, side is number)
     opRevolve(context, id + "revolve", {
                 "entities" : qSketchRegion(sketchId),
                 "axis" : line(vector(xAxle, 0 * meter, g.flyZ), vector(0, -es, 0)),
-                "angleForward" : RAMP_WRAP
+                "angleForward" : g.rampWrap
             });
     opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
 }
