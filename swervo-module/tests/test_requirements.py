@@ -256,9 +256,13 @@ def test_J7_blind_insert_holes_have_room():
 # ---------------------------------------------------------------- 6. Assembly and service
 
 def test_A4_usb_reachable_in_the_maurice():
-    lid_half = FR["robotSize"] / 2 - H["outerEdge"] - H["innerEdge"] - M["cornerGap"]
-    hub_face = M["size"] / 2 - M["wall"] - C["HUB"]["thick"]
-    assert lid_half < hub_face, "the lid would cover the Control Hub"
+    # the Control Hub stands in the middle square, under the lid, USB edge up: the lid only sits on lips (it lifts
+    # off), and the hub's top stays under the rim
+    floor_top = FR["basketBottom"] + M["floor"]
+    rim = H["topPlateZ"] + H["topPlateThickness"]
+    assert floor_top + 0.5 + C["HUB"]["height"] <= rim - 0.5
+    lid_code = SRC.split("// ---- The lid")[1][:4000]
+    assert "lidLip" in lid_code and not re.search(r"insert|screw", lid_code.split("lidJoin")[0], re.I)
 
 
 # ---------------------------------------------------------------- 7. Frame
@@ -267,8 +271,16 @@ def test_F2_hubs_and_batteries_fit():
     inside = FR["basketWidth"] - 2 * FR["basketWall"]
     assert C["HUB"]["thick"] + C["SLED"]["bracket"] < inside
     assert C["BIOENNO_6AH"]["thick"] < inside
-    a = (FR["robotSize"] - 2 * H["outerEdge"]) / 2 - H["innerEdge"] - FR["blockJut"]   # the Maurice's arms' half-width
-    assert C["HUB"]["length"] / 2 <= a - M["wall"] - 1, "the Control Hub doesn't fit the Maurice's left arm"
+    # the Maurice's middle square, back to front: battery, the hub's wall, the hub, room for its plugs, the Servo Hub
+    c_half = FR["robotSize"] / 2 - H["outerEdge"] - H["innerEdge"] - M["cornerGap"]
+    front = FR["robotSize"] / 2 - FR["basketWidth"] - M["faceInset"] + 1.5
+    sla = C["SLA_BATTERY"]
+    yb1 = -(c_half - M["wall"]) + sla["width"] + 2 * sla["clearance"]
+    hub_lid = yb1 + M["hubWall"] + C["HUB"]["thick"]
+    servo_back = front - M["wall"] - C["SERVO_HUB"]["thick"]
+    assert servo_back - hub_lid >= 30, f"only {servo_back - hub_lid:.1f} mm for the two hubs' plugs"
+    assert C["HUB"]["length"] / 2 <= c_half - M["wall"] - 1
+    assert sla["length"] / 2 + sla["clearance"] + M["wall"] <= c_half - M["wall"]
 
 
 def test_F3_hub_holes_land_on_the_rail_pitch():
@@ -347,9 +359,14 @@ def test_C1_lambdas_dont_assign_outer_variables():
     assert not bad, "function literals assigning outer variables: " + ", ".join(bad)
 
 
-def test_F2_servo_hub_and_power_panel_fit_the_maurices_right_arm():
+def test_J6_maurice_dovetail_screws_have_key_room():
+    """Each dovetail screw's head needs keyRoom clear in front of it (then a hex key's short arm turns it from above).
+    The right arm's power panel ribs must stay out of its two lanes."""
     a = (FR["robotSize"] - 2 * H["outerEdge"]) / 2 - H["innerEdge"] - FR["blockJut"]
-    sh = C["SERVO_HUB"]
-    lo, hi = M["servoHubY"] - sh["length"] / 2, M["servoHubY"] + sh["length"] / 2
-    assert hi <= a - M["wall"] - 1, f"the Servo Hub reaches y {hi:.2f}, past the arm's {a - M['wall'] - 1}"
-    assert lo > M["panelRibs"][-1] + M["ribThick"] / 2, "the Servo Hub runs into the power panel's ribs"
+    end_thick = FR["tailDepth"] + C["DOVETAIL_FIT_BOUNDS"] + FR["slotBacking"]
+    head_face = a - end_thick                                    # the boss's inside, from the middle
+    lane = (head_face - M["keyRoom"], head_face)
+    ribs = (M["panelRibs"][0] - M["ribThick"] / 2, M["panelRibs"][-1] + M["ribThick"] / 2)
+    for side in (-1, 1):
+        lo, hi = sorted((side * lane[0], side * lane[1]))
+        assert hi < ribs[0] or lo > ribs[1], "a power panel rib is in a dovetail screw's key room"

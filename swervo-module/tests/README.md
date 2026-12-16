@@ -59,7 +59,7 @@ requirement is added without one, or if a row names a test that doesn't exist.
 | J3 | manual: dovetails carry the baskets and the Maurice; screws only snug them |
 | J4 | manual: section view through each bearing (axle caps, upper 6003 collar) |
 | J5 | `test_J6_axle_bolt_reaches_well_into_the_cap_insert_and_stops_inside_it` (plus a look at the dog tabs) |
-| J6 | `test_J6_drive_pulley_clamps_reach_well_into_their_inserts`, `test_J6_axle_bolt_reaches_well_into_the_cap_insert_and_stops_inside_it` |
+| J6 | `test_J6_drive_pulley_clamps_reach_well_into_their_inserts`, `test_J6_axle_bolt_reaches_well_into_the_cap_insert_and_stops_inside_it`, `test_J6_maurice_dovetail_screws_have_key_room` |
 | J7 | `test_J7_blind_insert_holes_have_room` |
 | J8 | manual: model review |
 | A1 | manual: build one module following the README's assembly steps |
@@ -71,7 +71,7 @@ requirement is added without one, or if a row names a test that doesn't exist.
 | A7 | manual: Variables panel lists screw, belt and shaft lengths and print pauses |
 | A8 | manual: still to do (motor end cap) |
 | F1 | manual: baskets or the Maurice hang on the modules' dovetails |
-| F2 | `test_F2_hubs_and_batteries_fit`, `test_F2_servo_hub_and_power_panel_fit_the_maurices_right_arm` |
+| F2 | `test_F2_hubs_and_batteries_fit` |
 | F3 | `test_F3_hub_holes_land_on_the_rail_pitch` |
 | F4 | manual: hole rows and tie slots in the baskets' inner walls |
 | F5 | manual: README outreach and competition layouts |

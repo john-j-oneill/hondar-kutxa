@@ -14,3 +14,5 @@ REST API (v10), with the API key saved as a network secret for `cad.onshape.com`
 push with `POST /featurestudios/d/{d}/w/{w}/e/{fs}` (`contents`, `serializationVersion`, `sourceMicroversion` from a
 `GET` of the same), then check `featureStates` from `GET /partstudios/d/{d}/w/{w}/e/{ps}/features` in all four Part
 Studios.
+
+`tools/onshape_push.py` does the push and the check in one go.

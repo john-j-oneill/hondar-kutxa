@@ -290,18 +290,30 @@ That's too big for a 256 mm bed (REQUIREMENTS.md P2).
   (8 tails; the outer ones are past its edges), an M3 × 10 into each tail's insert as the
   baskets. The modules need **Custom wiring unticked**: their connector
   blocks would sit inside it.
-- **Back:** one or two 12 V 12 Ah lead-acid batteries (`SLA_BATTERY`, measure yours), long side
-  across the robot, against the back wall, between stops, a hook-and-loop strap round each (under
-  the floor in a 1.5 mm channel).
-- **Left arm:** the Control Hub on edge, its back on the left wall, USB edge up, plugs facing the
-  middle (about 40 mm of room in front of them); 4 M3s (`#swervo_mauriceHubScrew`) through the
-  wall and its mounting holes to nylocks.
-- **Right arm:** the Servo Hub on its long side against the right wall (4 M3s,
-  `#swervo_mauriceServoHubScrew`, with washers: its holes are #10), and the **power panel** at the
-  rim, on ribs about 20 mm apart (so its underside prints as short bridges): the REV switch
-  snapped into the panel, a Powerpole pair for charging dropped onto a ledge (mating face flush;
-  a drop of CA), and a bay with zip-tie slots for the inline fuse holders. Wire openings through
-  the ribs near the floor.
+- **Shape:** below the dovetails the arms slope in at 45° to the middle square, so the floor is
+  just the middle square (and the face part); the arms are full size only from about 75 mm up,
+  where the dovetails are. The slopes are 3 mm walls, so the cavity follows them.
+- **Dovetail screws:** each of the 8 tails has its M3 × 10, head on the inside of the arm's end
+  wall, and 25 mm clear in front of the head (`MAURICE.keyRoom`) with the top open, so the short
+  arm of a hex key turns it from above. The back arm's are under the lid: fit them with the lid
+  off.
+- **Middle:** one 12 V 12 Ah lead-acid battery (`SLA_BATTERY`, measure yours), long side across
+  the robot, at the back of the middle square, between stops, a hook-and-loop strap round it
+  (under the floor in a 1.5 mm channel). In front of it a 6 mm wall, which is also the battery's
+  front stop: the Control Hub's back bolts to it (on edge, USB edge up, plugs forward), 4 M3s
+  (`#swervo_mauriceHubScrew`) with their heads sunk in counterbores on the battery side (fit them
+  before the battery) and nylocks on the hub. The Servo Hub hangs on the front wall, above the
+  webcam's way in, plugs back toward the Control Hub: 4 M3s (`#swervo_mauriceServoHubScrew`, with
+  washers: its holes are #10) through the front wall and the face part's inner wall, nylocks on
+  the face side. About 43 mm between the two hubs for their plugs.
+- **Right arm:** the **power panel** at the rim, on ribs about 20 mm apart (so its underside
+  prints as short bridges): the REV switch snapped into the panel, a Powerpole pair for charging
+  dropped onto a ledge (mating face flush; a drop of CA), and a bay with zip-tie slots for the
+  inline fuse holders. The ribs stay out of the two dovetail screws' key room.
+- **Left and back arms:** just the dovetails.
+- **Fitting order:** dovetail screws (Maurice on the robot, lid off), the Control Hub's bolts,
+  webcam (it goes in from the middle, before the hubs crowd it), the Servo Hub, the Control Hub,
+  the battery.
 - **Geared eyes** (on by default): one MG90 turns both eyes a full turn instead of an SG90
   behind each eye turning it half a turn. A 40T gear on the MG90's spline, between the eyes and
   behind the eyebrow servo (42 mm in from the face), drives a 20T gear on each eye, so both eyes
@@ -332,8 +344,8 @@ That's too big for a 256 mm bed (REQUIREMENTS.md P2).
   Without geared eyes it keeps its keystone jack, and the face's patch cable plugs in from the
   middle through a hole.
 
-It's cursed on purpose: outreach only, heavy (about 7 kg of batteries), and not FTC-legal.
-Settings: the dovetail clearance (as the baskets), one or two batteries, COTS parts, "Show what it
+It's cursed on purpose: outreach only, heavy (about 3.5 kg of battery), and not FTC-legal.
+Settings: the dovetail clearance (as the baskets), COTS parts, "Show what it
 holds" (placeholders), **Shrink compensation** (scales everything; PETG shrinks a few tenths of a
 percent, about the dovetails' clearance across 260 mm; keep the part under 325 mm if you scale it up) and **Rim band only**: just the top 15 mm
 of the tub (no face parts), a quick cheap print to check all eight slots drop onto the tails before
