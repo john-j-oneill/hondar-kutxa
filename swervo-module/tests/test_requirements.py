@@ -200,10 +200,6 @@ def test_P2_parts_fit_their_beds():
     g_len = (FR["robotSize"] - 2 * H["outerEdge"]) - 2 * (H["innerEdge"] + FR["blockJut"])
     assert fits((g_len, FR["basketWidth"], 110), BED_256), "a basket"
     assert fits((H["outerEdge"] + H["innerEdge"],) * 2 + (20,), BED_256), "the top plate"
-    tub = C["MIDDLE_TUB"]
-    across = 2 * (FR["robotSize"] / 2 - FR["basketWidth"] - tub["plateGap"])
-    beams = 2 * (C["SLA_BATTERY"]["length"] / 2 + C["SLA_BATTERY"]["clearance"] + tub["wall"])
-    assert fits((across, beams, 100), BED_256), "the middle tub"
     # The Maurice breaks P2 on purpose (outreach only): it must fit an H2D in single-nozzle mode instead.
     depth = M["backReach"] + FR["robotSize"] / 2 - M["faceInset"]
     height = H["topPlateZ"] + H["topPlateThickness"] + C["FACE_RAISE_BOUNDS"] - FR["basketBottom"] + 15
@@ -312,7 +308,7 @@ def test_R1_motor_and_servo_counts():
 
 # ---------------------------------------------------------------- 11. Making the design
 
-ALIASES = {"M": "MAURICE", "G": "FACE_GEARS", "B": "SLA_BATTERY", "T": "MIDDLE_TUB", "P": "CH_PORTS",
+ALIASES = {"M": "MAURICE", "G": "FACE_GEARS", "R": "BATTERY", "P": "CH_PORTS",
            "H": "HUB_HAT"}
 
 

@@ -5,7 +5,7 @@ Document **FTC ServoSwerve**: `https://cad.onshape.com/documents/ad19ade7c9992a0
 | What | Element id |
 |---|---|
 | Feature Studio "Swervo" (`featurescript/SwervoModule.fs`; the repo copy is the master, Onshape's first two lines are its own) | `6014b7c857955983772abd78` |
-| Part Studio "Swervo" (the robot: modules, baskets, sleds, hub hat, middle tub) | `d79bdfeefb1430f68bcc22bb` |
+| Part Studio "Swervo" (the robot: modules, baskets, sleds, hub hat) | `d79bdfeefb1430f68bcc22bb` |
 | Part Studio "Maurice" (modules + the Maurice) | `ce6dc617fccadb393ba45090` |
 | Part Studio "Swero-Print" (a module, laid out for printing) | `c0a05a8a2de2c9729a0cba3b` |
 | Part Studio "Coupon-Print" (the test coupons) | `f10e56f6db265d8251ef61a1` |
