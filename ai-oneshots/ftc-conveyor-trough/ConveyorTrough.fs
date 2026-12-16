@@ -199,6 +199,13 @@ const RAMP_STOP_BEFORE_NIP = 15 * degree;
 const FLY_PLATE_T = 4 * millimeter;           // plate thickness outside the halves' side walls (same as them)
 const FLY_PLATE_AROUND = 32 * millimeter;     // plate reaches at least this far around each flywheel axle
 const FLY_PLATE_RAMP_COVER = 108 * millimeter; // plate covers out to this radius from the lower axle, under the ramp
+const PLATE_WAIST = 8 * millimeter;           // top edge dips this much between the axles
+// Soft edges: the plates' and halves' edges are rounded, and where parts of a plate meet
+// (cups, ramp, rib, post) the corner is blended. Faces that go on the print bed stay sharp.
+const SOFT_EDGE = 1.8 * millimeter;           // on 4 mm walls and plates
+const BLEND = 4 * millimeter;                 // where parts of a plate meet
+const FLARE_LIP_ROUND = 20 * millimeter;      // flare wall's top corner at the mouth
+const FLARE_GUSSET_SLOPE = 35 * degree;       // underside of the flare's gusset, from the print bed
 // Plate mounting: a row of M3 holes below the lower flywheel, on a line that's level with
 // the ground once the trough is tilted up TROUGH_SLOPE, in plate that's there anyway. 16 mm
 // apart, they line up with REV's C-channel (REV-41-1752: its hole pattern repeats every
@@ -356,6 +363,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         // Each part gets its own id: Onshape needs ids under one parent to be made
         // back to back, and each part's cutting tools are made in between.
         var partQueries = [];
+        var softFails = new box([]);   // rounds that Onshape couldn't make (they're skipped)
 
         // ------------------------------------------------------------------
         // Trough halves: same cutting tools, one block per side
@@ -407,6 +415,36 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 prismZ(context, bodyId + "flareFloor", [
                             [xJ, sd * (g.R - g.e)], [xE, sd * (g.R - g.e)], [xE, sd * (rM + g.e)], [xJ, sd * (g.R + g.e)]
                         ], -WALL, 0 * meter);
+                // Gusset under the flare's overhang outside the skirt, its underside rising at
+                // FLARE_GUSSET_SLOPE so the half prints standing on the skirt without supports there
+                const gTop = -WALL;
+                const yOut = rM + WALL;
+                const gSketch = bodyId + "gussetSketch";
+                const gs = newSketchOnPlane(context, gSketch, {
+                            "sketchPlane" : plane(vector(min(xJ, xE), 0 * meter, 0 * meter), vector(1, 0, 0), vector(0, 1, 0)) });
+                skPolyline(gs, "tri", { "points" : [
+                                vector(sd * (g.halfW - g.e), gTop),
+                                vector(sd * yOut, gTop),
+                                vector(sd * (g.halfW - g.e), gTop - (yOut - g.halfW + g.e) * tan(FLARE_GUSSET_SLOPE)),
+                                vector(sd * (g.halfW - g.e), gTop)] });
+                skSolve(gs);
+                opExtrude(context, bodyId + "gussetBar", {
+                            "entities" : qSketchRegion(gSketch),
+                            "direction" : vector(1, 0, 0),
+                            "endBound" : BoundingType.BLIND,
+                            "endDepth" : FLARE_LENGTH
+                        });
+                opDeleteBodies(context, bodyId + "deleteGussetSketch", { "entities" : qCreatedBy(gSketch, EntityType.BODY) });
+                // ...trimmed to the flare wall's outside
+                prismZ(context, bodyId + "gussetTrim", [
+                            [xJ - xs * g.e, sd * (g.halfW - 2 * g.e)], [xJ - xs * g.e, sd * (g.R + WALL)],
+                            [xE, sd * yOut], [xE, sd * (g.halfW - 2 * g.e)]
+                        ], g.zBot, gTop + g.e);
+                opBoolean(context, bodyId + "gusset", {
+                            "tools" : qUnion([qCreatedBy(bodyId + "gussetTrim", EntityType.BODY),
+                                        qCreatedBy(bodyId + "gussetBar", EntityType.BODY)]),
+                            "operationType" : BooleanOperationType.INTERSECTION
+                        });
                 // Corner fill: lofted from the trough's quarter curve to a small round at the mouth
                 const fillStart = bodyId + "fillStart";
                 const fillEnd = bodyId + "fillEnd";
@@ -454,6 +492,38 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                         "targets" : halfQ,
                         "operationType" : BooleanOperationType.SUBTRACTION
                     });
+            // Soft edges, once all the cuts are made. The flare's top corner at the mouth
+            // sweeps round, and the flare blends into the side wall and floor
+            const softId = id + ("soft" ~ half.name);
+            if (definition.flare)
+            {
+                const xMouth = g.intakeSign * g.xEndIn;
+                softFillet(context, softId + "flareLip",
+                    qParallelEdges(qCoincidesWithPlane(qCoincidesWithPlane(qOwnedByBody(halfQ, EntityType.EDGE),
+                                plane(vector(0 * meter, 0 * meter, g.zTop), vector(0, 0, 1))),
+                            plane(vector(xMouth, 0 * meter, 0 * meter), vector(1, 0, 0))), vector(0, 1, 0)),
+                    FLARE_LIP_ROUND, "half " ~ half.name ~ " flare lip", softFails);
+                softFillet(context, softId + "flareBlend", qCreatedBy(bodyId + "flareJoin", EntityType.EDGE),
+                    BLEND, "half " ~ half.name ~ " flare blends", softFails);
+            }
+            if (definition.ramp)
+            {
+                // Where the ball leaves the trough for the ramp: round over the curve's end
+                softFillet(context, softId + "exit",
+                    qCoincidesWithPlane(qOwnedByBody(halfQ, EntityType.EDGE),
+                        plane(vector(g.exitSign * g.halfC, 0 * meter, 0 * meter), vector(1, 0, 0))),
+                    SOFT_EDGE, "half " ~ half.name ~ " exit edge", softFails);
+            }
+            // Round over the rim (both edges of the walls' tops) and the outer corners at the
+            // ends; the skirt's bottom (the print bed) stays sharp
+            softFillet(context, softId + "rim",
+                qCoincidesWithPlane(qOwnedByBody(halfQ, EntityType.EDGE),
+                    plane(vector(0 * meter, 0 * meter, g.zTop), vector(0, 0, 1))),
+                SOFT_EDGE, "half " ~ half.name ~ " rim", softFails);
+            softFillet(context, softId + "corners",
+                qParallelEdges(qCoincidesWithPlane(qOwnedByBody(halfQ, EntityType.EDGE),
+                    plane(vector(0 * meter, half.side * g.halfW, 0 * meter), vector(0, 1, 0))), vector(0, 0, 1)),
+                SOFT_EDGE, "half " ~ half.name ~ " corners", softFails);
             setProperty(context, { "entities" : halfQ,
                         "propertyType" : PropertyType.NAME, "value" : "Trough half " ~ half.name });
         }
@@ -467,7 +537,13 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             {
                 const plateId = id + ("plate" ~ half.name);
                 partQueries = append(partQueries, qCreatedBy(plateId, EntityType.BODY));
-                prismY(context, plateId + "web", flyPlateOutline(g), half.side * g.R, half.side * g.plateOut);
+                const outline = flyPlateOutline(g);
+                prismYRounded(context, plateId + "web", outline.points, outline.radii, half.side * g.R, half.side * g.plateOut);
+                // Round over the web's edges on the inside (the top, as printed)
+                softFillet(context, plateId + "webSoft",
+                    qCoincidesWithPlane(qCreatedBy(plateId + "web", EntityType.EDGE),
+                        plane(vector(0 * meter, half.side * g.R, 0 * meter), vector(0, 1, 0))),
+                    SOFT_EDGE, "plate " ~ half.name ~ " edges", softFails);
                 makeRamp(context, plateId + "ramp", g, half.side);
                 makeSeamRib(context, plateId + "seamRib", g, half.side);
                 throughY(context, plateId + "post", g.flyPost.x, g.flyPost.z, 0 * meter, half.side * (g.R + g.e), FLY_POST_DIA / 2);
@@ -490,6 +566,9 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                             "tools" : qCreatedBy(plateId, EntityType.BODY),
                             "operationType" : BooleanOperationType.UNION
                         });
+                // Blend everywhere the cups or bosses, ramp, rib and post meet the web and each other
+                softFillet(context, plateId + "blend", qCreatedBy(plateId + "join", EntityType.EDGE),
+                    BLEND, "plate " ~ half.name ~ " blends", softFails);
                 const plateToolId = id + ("plateTools" ~ half.name);
                 makePlateTools(context, plateToolId, g, half.side);
                 opBoolean(context, id + ("plateCut" ~ half.name), {
@@ -497,6 +576,12 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                             "targets" : qCreatedBy(plateId, EntityType.BODY),
                             "operationType" : BooleanOperationType.SUBTRACTION
                         });
+                // Ramp's end, where the ball leaves it for the upper wheel: rounded over
+                const w = g.rampWrap;
+                softFillet(context, id + ("plateSoft" ~ half.name),
+                    qCoincidesWithPlane(qOwnedByBody(qCreatedBy(plateId, EntityType.BODY), EntityType.EDGE),
+                        plane(vector(g.exitSign * g.halfC, 0 * meter, g.flyZ), vector(g.exitSign * cos(w), 0, sin(w)))),
+                    SOFT_EDGE, "plate " ~ half.name ~ " ramp end", softFails);
                 setProperty(context, { "entities" : qCreatedBy(plateId, EntityType.BODY),
                             "propertyType" : PropertyType.NAME, "value" : "Flywheel plate " ~ half.name });
             }
@@ -711,6 +796,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                     });
         }
 
+        setVariable(context, "conveyorSkippedRounds", softFails[]);
         setVariable(context, "conveyorCenterDistance", g.centerDist);
         setVariable(context, "conveyorPulleyPitchDiameter", g.pitchDia);
         setVariable(context, "conveyorShaftHeight", g.zAxis);
@@ -727,7 +813,8 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             "Shaft center distance " ~ toString(roundToPrecision(g.centerDist / millimeter, 2)) ~ " mm, " ~
             "overall length " ~ toString(roundToPrecision((g.xMax - g.xMin) / millimeter, 1)) ~ " mm, " ~
             toString(size(g.tieXs)) ~ " ties (" ~ toString(4 * size(g.tieXs)) ~ " M3x10 screws, " ~
-            toString(4 * size(g.tieXs)) ~ " heat-set inserts)" ~ flyNote ~ cotsNote);
+            toString(4 * size(g.tieXs)) ~ " heat-set inserts)" ~ flyNote ~ cotsNote ~
+            (size(softFails[]) > 0 ? ". Skipped rounds (sharp instead): " ~ toString(softFails[]) : ""));
     });
 
 /** All the sizes and positions, worked out once from the dialog. */
@@ -1074,14 +1161,15 @@ function troughBearing(x is ValueWithUnits, z is ValueWithUnits, side is number,
             "seatOut" : outer - SEAT_LIP, "bossIn" : outer - SEAT_LIP - B608_W };
 }
 
-/** Flywheel plate outline, [x, z] points: around both flywheel axles, over the ramp,
+/** Flywheel plate outline: [x, z] points and a corner radius for each (the corners are
+ *  rounded off, so this is a smooth outline): around both flywheel axles, over the ramp,
  *  on top of the halves' side walls and down over them and the exit tab. */
-function flyPlateOutline(g is map) returns array
+function flyPlateOutline(g is map) returns map
 {
     const es = g.exitSign;
     const low = g.flyAxles[0];
     const la = g.flyLineAngle;
-    const rc = FLY_PLATE_AROUND / cos(22.5 * degree);   // octagon-ish corners, so the plate is at least FLY_PLATE_AROUND out
+    const rc = FLY_PLATE_AROUND / cos(22.5 * degree);   // octagon corners, rounded to near-circles
     const uU = g.flyGap * cos(la);                      // upper axle, from the lower one
     const vU = g.flyGap * sin(la);
     const vT = g.zTop - low.z;                          // side wall top
@@ -1090,33 +1178,39 @@ function flyPlateOutline(g is map) returns array
     const aEnd = g.rampWrap - 90 * degree;              // where the ramp stops, around the lower axle
     const fp = g.flyPost;                               // a tab round the post under the upper wheel
     const rt = (FLY_POST_DIA / 2 + 6 * millimeter) / cos(22.5 * degree);
-    // [u, v]: u along the travel (toward the exit), v up, from the lower axle
+    const big = 0.9 * rc;                               // octagon corners: nearly round
+    // the top edge between the axles dips in a little: a waist
+    const topA = [rc * cos(90 * degree + la), rc * sin(90 * degree + la)];
+    const topB = [uU + rc * cos(90 * degree + la), vU + rc * sin(90 * degree + la)];
+    const waist = [(topA[0] + topB[0]) / 2 + PLATE_WAIST * sin(la), (topA[1] + topB[1]) / 2 - PLATE_WAIST * cos(la)];
+    // [u, v, corner radius]: u along the travel (toward the exit), v up, from the lower axle
     const uv = [
-            [-rc, vT - LAP_REAR_DEPTH],
-            [-rc, 0 * meter],
-            [rc * cos(135 * degree), rc * sin(135 * degree)],
-            [rc * cos(90 * degree + la), rc * sin(90 * degree + la)],
-            [uU + rc * cos(90 * degree + la), vU + rc * sin(90 * degree + la)],
-            [uU + rc * cos(45 * degree + la), vU + rc * sin(45 * degree + la)],
-            [uU + rc * cos(la), vU + rc * sin(la)],
-            [uU + rc * cos(la - 45 * degree), vU + rc * sin(la - 45 * degree)],
-            [uU + rc * cos(la - 90 * degree), vU + rc * sin(la - 90 * degree)],
-            [fp.u + rt, fp.v],
-            [fp.u + rt * cos(45 * degree), fp.v - rt * sin(45 * degree)],
-            [fp.u, fp.v - rt],
-            // straight on down under the ramp: a notch in to the ramp's end saves little
-            // and prints slower (perimeter, not area)
-            [rr * cos(aEnd - 25 * degree), rr * sin(aEnd - 25 * degree)],
-            [EXIT_TAB, vB],
-            [LAP_START, vB],
-            [LAP_START, vT - LAP_REAR_DEPTH]
+            [-rc, vT - LAP_REAR_DEPTH, 4 * millimeter],
+            [-rc, 0 * meter, big],
+            [rc * cos(135 * degree), rc * sin(135 * degree), big],
+            [topA[0], topA[1], big],
+            [waist[0], waist[1], 400 * millimeter],
+            [topB[0], topB[1], big],
+            [uU + rc * cos(45 * degree + la), vU + rc * sin(45 * degree + la), big],
+            [uU + rc * cos(la), vU + rc * sin(la), big],
+            [uU + rc * cos(la - 45 * degree), vU + rc * sin(la - 45 * degree), big],
+            [uU + rc * cos(la - 90 * degree), vU + rc * sin(la - 90 * degree), big],
+            [fp.u + rt * cos(45 * degree), fp.v - rt * sin(45 * degree), 40 * millimeter],
+            [fp.u, fp.v - rt, rt],
+            // straight on down under the ramp, in one long sweep
+            [rr * cos(aEnd - 25 * degree), rr * sin(aEnd - 25 * degree), 60 * millimeter],
+            [EXIT_TAB, vB, 6 * millimeter],
+            [LAP_START, vB, 6 * millimeter],
+            [LAP_START, vT - LAP_REAR_DEPTH, 10 * millimeter]
         ];
     var pts = [];
+    var radii = [];
     for (var p in uv)
     {
         pts = append(pts, [low.x + es * p[0], low.z + p[1]]);
+        radii = append(radii, p[2]);
     }
-    return pts;
+    return { "points" : pts, "radii" : radii };
 }
 
 /** Cuts in one flywheel plate: where the half's side wall is, the lap inserts, the slot
@@ -1381,6 +1475,152 @@ function flareFillProfile(context is Context, id is Id, x is ValueWithUnits, sid
     skArc(sketch, "round", { "start" : vector(side * wallY, r), "mid" : vector(side * (yc + r * c45), r - r * c45),
                 "end" : vector(side * yc, 0 * meter) });
     skSolve(sketch);
+}
+
+/** Round the given edges. If Onshape can't do them all at once, it tries them one at a
+ *  time, then at half the radius; any it still can't do stay sharp, and are noted. */
+function softFillet(context is Context, id is Id, edges is Query, radius is ValueWithUnits, what is string, fails is box)
+{
+    const list = evaluateQuery(context, edges);
+    if (size(list) == 0)
+    {
+        return;
+    }
+    var done = false;
+    try silent
+    {
+        opFillet(context, id + "all", { "entities" : edges, "radius" : radius });
+        done = true;
+    }
+    if (done)
+    {
+        return;
+    }
+    // One at a time: find each edge again by its middle point, since rounding one
+    // changes the others' ids
+    var mids = [];
+    var bodies = [];
+    for (var ed in list)
+    {
+        mids = append(mids, evEdgeTangentLine(context, { "edge" : ed, "parameter" : 0.5 }).origin);
+        bodies = append(bodies, qOwnerBody(ed));
+    }
+    var skipped = 0;
+    for (var i = 0; i < size(mids); i += 1)
+    {
+        const ed = qContainsPoint(qOwnedByBody(bodies[i], EntityType.EDGE), mids[i]);
+        if (size(evaluateQuery(context, ed)) != 1)
+        {
+            continue;   // taken by a neighbour's round
+        }
+        var ok = false;
+        for (var r in [radius, radius / 2])
+        {
+            if (!ok)
+            {
+                try silent
+                {
+                    opFillet(context, id + ("e" ~ toString(i) ~ (r == radius ? "full" : "half")), { "entities" : ed, "radius" : r });
+                    ok = true;
+                }
+            }
+        }
+        if (!ok)
+        {
+            skipped += 1;
+        }
+    }
+    if (skipped > 0)
+    {
+        fails[] = append(fails[], what ~ ": " ~ toString(skipped) ~ " of " ~ toString(size(list)));
+    }
+}
+
+/** A prism along Y from y0 to y1, its cross-section [x, z] points with each corner
+ *  rounded to its radius. */
+function prismYRounded(context is Context, id is Id, points is array, radii is array, y0 is ValueWithUnits, y1 is ValueWithUnits)
+{
+    // Sketch plane facing +Y: its x is world X, its y is world -Z
+    const sketchPlane = plane(vector(0 * meter, min(y0, y1), 0 * meter), vector(0, 1, 0), vector(1, 0, 0));
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : sketchPlane });
+    var pts = [];
+    for (var pt in points)
+    {
+        pts = append(pts, vector(pt[0], -pt[1]));
+    }
+    skRoundedLoop(sketch, pts, radii);
+    skSolve(sketch);
+    opExtrude(context, id + "extrude", {
+                "entities" : qSketchRegion(id + "sketch"),
+                "direction" : vector(0, 1, 0),
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : abs(y1 - y0)
+            });
+    opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(id + "sketch") });
+}
+
+/** Closed loop through 2D points, each corner (convex or concave) rounded with a tangent
+ *  arc of its radius; radii shrink where two corners would overlap along a side. */
+function skRoundedLoop(sketch is Sketch, p is array, radii is array)
+{
+    const n = size(p);
+    var dirs = [];
+    var lens = [];
+    for (var i = 0; i < n; i += 1)
+    {
+        const d = p[(i + 1) % n] - p[i];
+        lens = append(lens, norm(d));
+        dirs = append(dirs, d / norm(d));
+    }
+    var turn = [];
+    var dist = [];
+    for (var i = 0; i < n; i += 1)
+    {
+        const c = dot(dirs[(i + n - 1) % n], dirs[i]);
+        const th = acos(max(-1, min(1, c)));
+        turn = append(turn, th);
+        dist = append(dist, radii[i] * tan(th / 2));
+    }
+    var scale = makeArray(n, 1);
+    for (var i = 0; i < n; i += 1)
+    {
+        const j = (i + 1) % n;
+        const need = dist[i] + dist[j];
+        if (need > 0.96 * lens[i])
+        {
+            const f = 0.96 * lens[i] / need;
+            scale[i] = min(scale[i], f);
+            scale[j] = min(scale[j], f);
+        }
+    }
+    var starts = [];
+    var ends = [];
+    for (var i = 0; i < n; i += 1)
+    {
+        const din = dirs[(i + n - 1) % n];
+        const dout = dirs[i];
+        const d = dist[i] * scale[i];
+        const r = radii[i] * scale[i];
+        if (turn[i] > 0.5 * degree && d > 0.01 * millimeter)
+        {
+            const a = p[i] - din * d;
+            const b = p[i] + dout * d;
+            const bis = normalize(dout - din);
+            const center = p[i] + bis * (r / cos(turn[i] / 2));
+            skArc(sketch, "corner" ~ toString(i), { "start" : a, "mid" : center - bis * r, "end" : b });
+            starts = append(starts, a);
+            ends = append(ends, b);
+        }
+        else
+        {
+            starts = append(starts, p[i]);
+            ends = append(ends, p[i]);
+        }
+    }
+    for (var i = 0; i < n; i += 1)
+    {
+        skLineSegment(sketch, "side" ~ toString(i), { "start" : ends[i], "end" : starts[(i + 1) % n] });
+    }
 }
 
 /** A box between two corners, in any order. */
