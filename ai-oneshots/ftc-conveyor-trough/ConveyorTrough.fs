@@ -27,6 +27,10 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        wide end. Assembly: press the bearings into each half, then shaft,
 //        sleeves and pulley go in as the halves close.
 //
+//    Flywheel ramp (part of the halves)
+//        From the exit pulley's axle on, the trough becomes a ramp with the
+//        same cross-section that curves up 60 deg around a 4.25 in flywheel
+//        (the team's own, on its own rails), squeezing the ball 3 mm.
 //    Intake flare (part of the halves)
 //        Over the last 3 in at the end away from the exit, the curve gives way
 //        to a flat floor (level with the bottom of the curve, belt groove
@@ -134,15 +138,17 @@ const SERVO_TAB_ACROSS = 10 * millimeter;
 const SERVO_CUTOUT_CLEARANCE = 0.3 * millimeter;  // per side
 const SERVO_HORN_ABOVE_TABS = 19.1 * millimeter;  // horn top to the tabs' underside
 
-// Exit end: room for the team's own flap wheel to pop balls up into a
-// flywheel. The trough curve and floor are cut away from where the floor
-// meets the pulley pocket out to the end, leaving just the two side plates
-// (with the bearing bosses) around the pulley, and a few M3 holes in them to
-// hang an axle, ramp or bracket from. Nothing else.
-const EXIT_OPEN_EXTRA = 0 * millimeter;       // open this much further in from the pulley pocket
-const EXIT_HOLE_PITCH = 16 * millimeter;
-const EXIT_HOLE_EDGE = 8 * millimeter;        // grid inset from the plate edges
-const EXIT_HOLE_SHAFT_CLEAR = 22 * millimeter; // no grid holes this close to the shaft (boss, motor face)
+// Exit end: a ramp that carries balls off the belt and curves up around a
+// 4.25 in flywheel, squeezing them against it, so they leave heading up at
+// RAMP_WRAP for a second flywheel. The ramp has the trough's cross-section
+// and starts right over the exit pulley, where the flywheel first grabs the
+// ball. The flywheels are the team's own (on their own rails): line the
+// flywheel's axle up over the exit pulley's axle, FLYWHEEL_DIA / 2 +
+// BALL_DIAMETER - FLYWHEEL_SQUEEZE above the belt (the COTS flywheel shows it).
+const FLYWHEEL_DIA = 4.25 * inch;
+const FLYWHEEL_SQUEEZE = 3 * millimeter;      // ball squeezed this much between flywheel and ramp
+const RAMP_WRAP = 60 * degree;                // ramp wraps this far around the flywheel
+const FLYWHEEL_VIS_WIDTH = 1 * inch;          // COTS flywheel model width (looks only)
 
 // Intake flare
 const FLARE_MOUTH_WIDTH = 6 * inch;           // inside, at the intake end
@@ -233,8 +239,8 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         annotation { "Name" : "Balls leave at the end without the motor" }
         definition.exitAwayFromMotor is boolean;
 
-        annotation { "Name" : "Leave room for a flap wheel at the exit end", "Default" : true }
-        definition.exitRoom is boolean;
+        annotation { "Name" : "Flywheel ramp at the exit end (4.25 in flywheel)", "Default" : true }
+        definition.ramp is boolean;
 
         annotation { "Name" : "Flare the intake end to 6 in", "Default" : true }
         definition.flare is boolean;
@@ -264,11 +270,11 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             const halfQ = qUnion([qCreatedBy(bodyId, EntityType.BODY), qCreatedBy(bossesId, EntityType.BODY)]);
             partQueries = append(partQueries, halfQ);
             cornerBox(context, bodyId + "block", vector(g.xMin, 0 * meter, g.zBot), vector(g.xMax, half.side * g.halfW, g.zTop));
-            if (definition.exitRoom)
+            if (definition.ramp)
             {
-                // Clear out between the side plates at the exit end
+                // Clear out between the side plates from the exit pulley's axle to the end; the ramp takes over there
                 cornerBox(context, bodyId + "exitOpen",
-                    vector(g.exitSign * g.exitX0, -g.R, g.zBot - g.e), vector(g.exitSign * (g.xMax + g.e), g.R, g.zTop + g.e));
+                    vector(g.exitSign * g.halfC, -g.R, g.zBot - g.e), vector(g.exitSign * (g.xMax + g.e), g.R, g.zTop + g.e));
                 opBoolean(context, bodyId + "exitCut", {
                             "tools" : qCreatedBy(bodyId + "exitOpen", EntityType.BODY),
                             "targets" : qCreatedBy(bodyId + "block", EntityType.BODY),
@@ -321,16 +327,20 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 const b = g.bearings[bi];
                 if (b.side == half.side)
                 {
-                    throughY(context, bossesId + ("boss" ~ toString(bi)), b.x, g.zAxis,
+                    throughY(context, bossesId + ("boss" ~ toString(bi)), b.x, b.z,
                         b.side * g.bossIn, b.side * (g.R + g.e), g.bossR);
                 }
+            }
+            if (definition.ramp)
+            {
+                makeRamp(context, bossesId + "ramp", g, half.side);
             }
             opBoolean(context, id + ("bossJoin" ~ half.name), {
                         "tools" : halfQ,
                         "operationType" : BooleanOperationType.UNION
                     });
             const seatToolId = id + ("seatTools" ~ half.name);
-            makeSeatTools(context, seatToolId, g);
+            makeSeatTools(context, seatToolId, g, definition);
             opBoolean(context, id + ("seatCut" ~ half.name), {
                         "tools" : qCreatedBy(seatToolId, EntityType.BODY),
                         "targets" : halfQ,
@@ -377,20 +387,20 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         // ------------------------------------------------------------------
         // Printed hex sleeves: through each 608, then spacer to the pulley
         // ------------------------------------------------------------------
-        const pulleyFace = PULLEY_WIDTH / 2 + SPACER_GAP;
+        const pulleyFace = g.pulleyFace;
         for (var bi = 0; bi < size(g.bearings); bi += 1)
         {
             const b = g.bearings[bi];
             const sleeveId = id + ("sleeve" ~ toString(bi));
             partQueries = append(partQueries, qCreatedBy(sleeveId, EntityType.BODY));
-            throughY(context, sleeveId + "tube", b.x, g.zAxis, b.side * g.seatOut, b.side * g.bossIn, SLEEVE_OD / 2);
-            throughY(context, sleeveId + "spacer", b.x, g.zAxis, b.side * g.bossIn, b.side * pulleyFace, SPACER_DIA / 2);
+            throughY(context, sleeveId + "tube", b.x, b.z, b.side * g.seatOut, b.side * g.bossIn, SLEEVE_OD / 2);
+            throughY(context, sleeveId + "spacer", b.x, b.z, b.side * g.bossIn, b.side * b.spacerEnd, SPACER_DIA / 2);
             opBoolean(context, sleeveId + "join", {
                         "tools" : qUnion([qCreatedBy(sleeveId + "tube", EntityType.BODY), qCreatedBy(sleeveId + "spacer", EntityType.BODY)]),
                         "operationType" : BooleanOperationType.UNION
                     });
-            hexShaftY(context, sleeveId + "hex", b.x, g.zAxis,
-                b.side * (g.seatOut + g.e), b.side * (pulleyFace - g.e), SLEEVE_HEX);
+            hexShaftY(context, sleeveId + "hex", b.x, b.z,
+                b.side * (g.seatOut + g.e), b.side * (b.spacerEnd - g.e), SLEEVE_HEX);
             opBoolean(context, sleeveId + "bore", {
                         "tools" : qCreatedBy(sleeveId + "hex", EntityType.BODY),
                         "targets" : qSubtraction(qCreatedBy(sleeveId, EntityType.BODY), qCreatedBy(sleeveId + "hex", EntityType.BODY)),
@@ -449,8 +459,8 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             {
                 const b = g.bearings[bi];
                 const bid = cotsId + ("bearing" ~ toString(bi));
-                throughY(context, bid + "ring", b.x, g.zAxis, b.side * g.bossIn, b.side * g.seatOut, B608_OD / 2);
-                throughY(context, bid + "bore", b.x, g.zAxis, b.side * (g.bossIn - g.e), b.side * (g.seatOut + g.e), B608_ID / 2);
+                throughY(context, bid + "ring", b.x, b.z, b.side * g.bossIn, b.side * g.seatOut, B608_OD / 2);
+                throughY(context, bid + "bore", b.x, b.z, b.side * (g.bossIn - g.e), b.side * (g.seatOut + g.e), B608_ID / 2);
                 opBoolean(context, bid + "cut", {
                             "tools" : qCreatedBy(bid + "bore", EntityType.BODY),
                             "targets" : qCreatedBy(bid + "ring", EntityType.BODY),
@@ -458,6 +468,14 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                         });
                 setProperty(context, { "entities" : qCreatedBy(bid, EntityType.BODY),
                             "propertyType" : PropertyType.NAME, "value" : "COTS: 608 bearing" });
+            }
+
+            if (definition.ramp)
+            {
+                const fid = cotsId + "flywheel";
+                throughY(context, fid, g.exitSign * g.halfC, g.flyZ, -FLYWHEEL_VIS_WIDTH / 2, FLYWHEEL_VIS_WIDTH / 2, FLYWHEEL_DIA / 2);
+                setProperty(context, { "entities" : qCreatedBy(fid, EntityType.BODY),
+                            "propertyType" : PropertyType.NAME, "value" : "COTS: 4.25 in flywheel, where the ramp expects it (width is a guess)" });
             }
 
             // Idler shaft: through both bearings, a little past each boss
@@ -588,18 +606,27 @@ function computeGeometry(definition is map) returns map
     // skirt's outer face (behind a thin lip) in to the boss face, inside the trough.
     const xDrive = driveSign * halfC;
     const xIdler = -driveSign * halfC;
-    var bearings = [{ "x" : xIdler, "side" : 1 }, { "x" : xIdler, "side" : -1 }, { "x" : xDrive, "side" : -motorSide }];
+    const pulleyFace = PULLEY_WIDTH / 2 + SPACER_GAP;
+    var bearings = [{ "x" : xIdler, "z" : zAxis, "side" : 1, "spacerEnd" : pulleyFace },
+                    { "x" : xIdler, "z" : zAxis, "side" : -1, "spacerEnd" : pulleyFace },
+                    { "x" : xDrive, "z" : zAxis, "side" : -motorSide, "spacerEnd" : pulleyFace }];
     if (!hasMotor)
     {
-        bearings = append(bearings, { "x" : xDrive, "side" : motorSide });
+        bearings = append(bearings, { "x" : xDrive, "z" : zAxis, "side" : motorSide, "spacerEnd" : pulleyFace });
     }
+
+    // Flywheel ramp: its surface (at the middle) is concentric with the flywheel, a ball
+    // less the squeeze away from it, and starts at belt height right over the exit pulley
+    const rampR = FLYWHEEL_DIA / 2 + BALL_DIAMETER - FLYWHEEL_SQUEEZE;
+    const flyZ = beltBackZ + rampR;
 
     return {
             "bossR" : bossR, "seatOut" : R + t - SEAT_LIP, "bossIn" : R + t - SEAT_LIP - B608_W, "bearings" : bearings,
             "pitchDia" : pitchDia, "flangeOD" : pulley.flangeOD, "centerDist" : centerDist, "halfC" : halfC,
             "R" : R, "t" : t, "halfW" : R + t, "zTop" : R, "zBot" : zBot,
             "xMin" : -halfC - endExt, "xMax" : halfC + endExt,
-            "exitSign" : exitSign, "exitX0" : halfC - pulleyRoom - EXIT_OPEN_EXTRA,
+            "exitSign" : exitSign, "pulleyFace" : pulleyFace,
+            "rampZ0" : beltBackZ, "rampR" : rampR, "flyZ" : flyZ,
             "intakeSign" : -exitSign,
             "grooveZ" : grooveZ, "floorBot" : floorBot, "zAxis" : zAxis,
             "pulleyRoom" : pulleyRoom,
@@ -715,30 +742,6 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
         }
     }
 
-    // M3 hole grid in the exit plates, for whatever the team hangs there
-    if (definition.exitRoom)
-    {
-        // As many holes as fit EXIT_HOLE_EDGE in from the edges, centered on the plate
-        const plateH = g.zTop - g.zBot;
-        const openLength = g.xMax - g.exitX0;
-        const cols = floor((openLength - 2 * EXIT_HOLE_EDGE) / EXIT_HOLE_PITCH + 1e-6) + 1;
-        const rows = floor((plateH - 2 * EXIT_HOLE_EDGE) / EXIT_HOLE_PITCH + 1e-6) + 1;
-        const xStart = g.exitX0 + (openLength - (cols - 1) * EXIT_HOLE_PITCH) / 2;
-        const zStart = g.zBot + (plateH - (rows - 1) * EXIT_HOLE_PITCH) / 2;
-        for (var ci = 0; ci < cols; ci += 1)
-        {
-            for (var ri = 0; ri < rows; ri += 1)
-            {
-                const hx = xStart + ci * EXIT_HOLE_PITCH;
-                const hz = zStart + ri * EXIT_HOLE_PITCH;
-                if (sqrt((hx - halfC) ^ 2 + (hz - g.zAxis) ^ 2) >= EXIT_HOLE_SHAFT_CLEAR)
-                {
-                    throughY(context, tid + ("exitHole" ~ toString(ci) ~ "_" ~ toString(ri)),
-                        g.exitSign * hx, hz, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2);
-                }
-            }
-        }
-    }
 }
 
 /** Rough GT2 pulley on an axis along Y at (x, z): teeth at the pitch diameter, a flange each side. */
@@ -829,22 +832,58 @@ function prismY(context is Context, id is Id, points is array, y0 is ValueWithUn
 
 /** 608 seats for every bearing: pocket from the boss face (inside) out to the lip, a hole
  *  through the lip, and room to get the bearing in. Cut after the bosses are on. */
-function makeSeatTools(context is Context, tid is Id, g is map)
+function makeSeatTools(context is Context, tid is Id, g is map, definition is map)
 {
     const e = g.e;
+    if (definition.ramp)
+    {
+        // Slot in the ramp's start for the exit pulley and belt (like the trough's pulley pocket)
+        const pocketHalf = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE;
+        cornerBox(context, tid + "rampSlot", vector(g.exitSign * (g.halfC - e), -pocketHalf, g.zBot - e),
+            vector(g.exitSign * (g.halfC + g.pulleyRoom), pocketHalf, g.zTop));
+    }
     for (var bi = 0; bi < size(g.bearings); bi += 1)
     {
         const b = g.bearings[bi];
-        throughY(context, tid + ("seat" ~ toString(bi)), b.x, g.zAxis,
+        throughY(context, tid + ("seat" ~ toString(bi)), b.x, b.z,
             b.side * (g.bossIn - e), b.side * g.seatOut, (B608_OD + SEAT_OVERSIZE) / 2);
-        throughY(context, tid + ("lip" ~ toString(bi)), b.x, g.zAxis,
+        throughY(context, tid + ("lip" ~ toString(bi)), b.x, b.z,
             b.side * (g.seatOut - e), b.side * (g.halfW + e), B608_INNER_RACE / 2 + 0.5 * millimeter);
         // Assembly hollow: room just inside the boss for the bearing to come up from the
         // open bottom and slide out into its seat (only cuts anything with small pulleys,
         // where the seat reaches up under the trough floor)
-        throughY(context, tid + ("assembly" ~ toString(bi)), b.x, g.zAxis,
+        throughY(context, tid + ("assembly" ~ toString(bi)), b.x, b.z,
             b.side * (g.bossIn - B608_W - 0.5 * millimeter), b.side * g.bossIn, (B608_OD + SEAT_OVERSIZE) / 2);
     }
+}
+
+/** One half's ramp: the trough's quarter cross-section, revolved RAMP_WRAP about the flywheel axle. */
+function makeRamp(context is Context, id is Id, g is map, side is number)
+{
+    const es = g.exitSign;
+    const R = g.R;
+    const t = g.t;
+    const z0 = g.rampZ0;                     // ramp surface at the middle, at the start
+    const xAxle = es * g.halfC;
+    const zc = z0 + R;                       // cross-section's circle center
+    const c45 = cos(45 * degree);
+
+    // Quarter annulus (this half's side) in the plane through the axle, across the travel
+    const sketchId = id + "sketch";
+    const sketch = newSketchOnPlane(context, sketchId, {
+                "sketchPlane" : plane(vector(xAxle, 0 * meter, 0 * meter), vector(1, 0, 0), vector(0, 1, 0))
+            });
+    skArc(sketch, "inner", { "start" : vector(0 * meter, z0), "mid" : vector(side * R * c45, zc - R * c45), "end" : vector(side * R, zc) });
+    skArc(sketch, "outer", { "start" : vector(0 * meter, z0 - t), "mid" : vector(side * (R + t) * c45, zc - (R + t) * c45), "end" : vector(side * (R + t), zc) });
+    skLineSegment(sketch, "middle", { "start" : vector(0 * meter, z0 - t), "end" : vector(0 * meter, z0) });
+    skLineSegment(sketch, "top", { "start" : vector(side * R, zc), "end" : vector(side * (R + t), zc) });
+    skSolve(sketch);
+    opRevolve(context, id + "revolve", {
+                "entities" : qSketchRegion(sketchId),
+                "axis" : line(vector(xAxle, 0 * meter, g.flyZ), vector(0, -es, 0)),
+                "angleForward" : RAMP_WRAP
+            });
+    opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
 }
 
 /** A box between two corners, in any order. */
