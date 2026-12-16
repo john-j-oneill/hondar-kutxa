@@ -50,9 +50,10 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        16 mm apart runs level with the ground as mounted, for REV C-channel
 //        or 15 mm extrusion. Print lying on the outer face, with supports
 //        under the ramp. Under the ramp, each plate's half of it has a rib
-//        along the centre seam; 4 M3 x 45 through both ribs (nylocks) hold
-//        the plates together. Where a bolt is behind the plate or the exit
-//        tab, a 6.5 mm hole lets the bolt in and a hex key reach it. Just
+//        along the centre seam, its far face sloped 35 deg so it prints;
+//        4 M3 x 25 through both ribs (nylocks, in counterbores) hold the
+//        plates together. Where a bolt is behind the plate or the exit tab,
+//        a 6.5 mm hole lets the bolt in and a hex key reach it. Just
 //        under the upper wheel, a post (half on each plate, meeting at the
 //        seam) takes one more M3 x 45: head in from plate A's side down a
 //        6.5 mm hole, nylock from plate B's down a 10 mm one.
@@ -209,8 +210,14 @@ const PLATE_MOUNT_EDGE = 8 * millimeter;      // first hole, from the plate's ba
 // half has a rib SEAM_RIB_HALF out from the seam and SEAM_RIB_DEPTH deep; through bolts
 // across both ribs hold the plates together. It runs between these angles around the
 // lower axle (from straight down), clear of the exit pulley and the upper wheel.
-const SEAM_RIB_HALF = 20 * millimeter;        // so the bolts are 2x this plus a nylock: M3 x 45
+const SEAM_RIB_HALF = 20 * millimeter;        // where it meets the ramp
 const SEAM_RIB_DEPTH = 12 * millimeter;
+// The plates print outer face down, so the rib's far face would be a ceiling: it slopes
+// instead, from the ramp in toward the seam, at this much from the print bed (Bambu's
+// support threshold is 30). The bolts' heads and nylocks sit in counterbores cut down
+// into the slope to flat seats SEAM_BOLT_SEAT from the seam: M3 x 25 with a nylock.
+const SEAM_RIB_SLOPE = 35 * degree;
+const SEAM_BOLT_SEAT = 9 * millimeter;
 const SEAM_RIB_START = 15 * degree;
 const SEAM_RIB_STOP_BEFORE_RAMP_END = 8 * degree;
 const SEAM_BOLTS = 4;
@@ -710,7 +717,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         {
             setVariable(context, "conveyorFlywheelAxleSpacing", g.flyGap);
             flyNote = ", flywheel axles " ~ toString(roundToPrecision(g.flyGap / millimeter, 1)) ~ " mm apart, 4 M3x16 screws, 4 M3x16 flat heads and 8 nylocks for the flywheel plates, " ~
-                toString(size(g.seamBolts) + 1) ~ " M3x45 screws and nylocks through the seam rib and post, " ~
+                toString(size(g.seamBolts)) ~ " M3x25 screws and nylocks through the seam rib, 1 M3x45 and nylock through the post, " ~
                 toString(size(g.plateMounts)) ~ " mount holes per plate (16 mm apart, level as mounted)";
         }
 
@@ -1137,10 +1144,12 @@ function makePlateTools(context is Context, tid is Id, g is map, side is number)
         const sb = g.seamBolts[i];
         throughY(context, tid + ("seamBolt" ~ toString(i)), sb.x, sb.z,
             -SEAM_RIB_HALF - e, SEAM_RIB_HALF + e, M3_CLEARANCE / 2);
+        // Counterbore to a flat seat in the rib's sloped face, carrying on out through
+        // whatever's beyond (the plate) for the bolt and a hex key
         for (var sd in [-1, 1])
         {
             throughY(context, tid + ("seamTool" ~ toString(i) ~ (sd > 0 ? "P" : "N")), sb.x, sb.z,
-                sd * (SEAM_RIB_HALF + 0.5 * millimeter), sd * (g.plateOut + e), SEAM_TOOL_HOLE / 2);
+                sd * SEAM_BOLT_SEAT, sd * (g.plateOut + e), SEAM_TOOL_HOLE / 2);
         }
     }
     for (var i = 0; i < size(g.plateMounts); i += 1)
@@ -1335,8 +1344,11 @@ function makeSeamRib(context is Context, id is Id, g is map, side is number)
     skArc(sketch, "top", { "start" : vector(0 * meter, zc - ro),
                 "mid" : vector(side * w / 2, zc - sqrt(ro ^ 2 - (w / 2) ^ 2)),
                 "end" : vector(side * w, zc - sqrt(ro ^ 2 - w ^ 2)) });
-    skLineSegment(sketch, "outer", { "start" : vector(side * w, zc - sqrt(ro ^ 2 - w ^ 2)), "end" : vector(side * w, zBottom) });
-    skLineSegment(sketch, "bottom", { "start" : vector(side * w, zBottom), "end" : vector(0 * meter, zBottom) });
+    // Far face: slopes in toward the seam going away from the ramp (so it prints)
+    const zTopOuter = zc - sqrt(ro ^ 2 - w ^ 2);
+    const wBottom = w - (zTopOuter - zBottom) * tan(SEAM_RIB_SLOPE);
+    skLineSegment(sketch, "outer", { "start" : vector(side * w, zTopOuter), "end" : vector(side * wBottom, zBottom) });
+    skLineSegment(sketch, "bottom", { "start" : vector(side * wBottom, zBottom), "end" : vector(0 * meter, zBottom) });
     skLineSegment(sketch, "seam", { "start" : vector(0 * meter, zBottom), "end" : vector(0 * meter, zc - ro) });
     skSolve(sketch);
     const axis = line(vector(xAxle, 0 * meter, g.flyZ), vector(0, -es, 0));
