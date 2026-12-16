@@ -1301,7 +1301,7 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
     const c = GROOVE_END_CHAMFER;
     // Standing on the intake mouth, the floor over the intake end's pulley pocket would start
     // as a flat ceiling: end it in a V instead, growing in from each side of the pocket at
-    // PRINT_OVERHANG (the groove's chamfer moves along with the V's point)
+    // PRINT_OVERHANG
     // (the V starts right at the pocket's sides, so its slopes carry straight on from them,
     // and its edges are rounded like the pocket's so the rounds run on up without a step)
     const pocketHalfV = PULLEY_WIDTH / 2 + PULLEY_CLEARANCE;
@@ -1316,7 +1316,11 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
     }
     for (var s in [-1, 1])
     {
-        const xe = s * (halfC - g.pulleyRoom - (s == g.intakeSign ? vDepth : 0 * meter));   // pocket wall (at the groove)
+        // (the V's rounded edges already ease the belt on at the intake end; a straight
+        // chamfer across its point would only leave a slot and a sliver)
+        if (definition.flare && s == g.intakeSign)
+            continue;
+        const xe = s * (halfC - g.pulleyRoom);   // pocket wall (at the groove)
         prismY(context, tid + ("grooveChamfer" ~ (s > 0 ? "P" : "N")), [
                     [xe - s * (c + e), g.grooveZ + e],
                     [xe + s * e, g.grooveZ + e],
