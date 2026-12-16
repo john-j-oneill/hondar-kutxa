@@ -27,6 +27,13 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        wide end. Assembly: press the bearings into each half, then shaft,
 //        sleeves and pulley go in as the halves close.
 //
+//    Intake funnel
+//        At the end away from the exit: a flat floor just above the pulley
+//        flanges and straight walls flaring from the trough's 80 mm to 6 in
+//        apart inside. Prints standing on its floor, no supports. Tabs run
+//        back along the outside of both skirts: two M3s each into heat-set
+//        inserts in the skirt, which also holds the halves together there.
+//
 //  The dialog only offers what a team would actually change: belt, pulleys,
 //  motor, and where the motor goes. Everything else is a constant below.
 //
@@ -136,6 +143,17 @@ const EXIT_HOLE_PITCH = 16 * millimeter;
 const EXIT_HOLE_EDGE = 8 * millimeter;        // grid inset from the plate edges
 const EXIT_HOLE_SHAFT_CLEAR = 22 * millimeter; // no grid holes this close to the shaft (boss, motor face)
 
+// Intake funnel
+const FUNNEL_MOUTH_WIDTH = 6 * inch;          // inside, at the mouth
+const FUNNEL_LENGTH = 3 * inch;               // from the end of the trough to the mouth
+const FUNNEL_FLOOR = 4 * millimeter;          // floor thickness (it prints on this)
+const FUNNEL_FLOOR_ABOVE_FLANGE = 0.5 * millimeter; // floor top above the pulley flanges' top
+const FUNNEL_TAB_LENGTH = 16 * millimeter;    // tabs run this far back along the skirts
+const FUNNEL_TAB_OVERLAP = 6 * millimeter;    // ... and this far forward into the flaring wall
+const FUNNEL_HOLE_INSET = 8 * millimeter;     // tab screws, from the trough's end
+const FUNNEL_HOLE_ZS = [6 * millimeter, 18 * millimeter]; // tab screw heights: in the solid web, clear of the trough curve
+const FUNNEL_TAB_SHAFT_CLEAR = 12 * millimeter; // tab bottom stays this far above the shaft (collar room)
+
 // COTS models (rough, for looks only)
 const HEX_ACROSS_FLATS = 5 * millimeter;
 const PULLEY_TOOTH_WIDTH = 10.1 * millimeter;     // REV drawing
@@ -218,14 +236,14 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             definition.motorOtherSide is boolean;
         }
 
+        annotation { "Name" : "Balls leave at the end without the motor" }
+        definition.exitAwayFromMotor is boolean;
+
         annotation { "Name" : "Leave room for a flap wheel at the exit end", "Default" : true }
         definition.exitRoom is boolean;
 
-        if (definition.exitRoom)
-        {
-            annotation { "Name" : "Balls leave at the motor end" }
-            definition.exitAtMotor is boolean;
-        }
+        annotation { "Name" : "Intake funnel (flares to 6 in)", "Default" : true }
+        definition.funnel is boolean;
 
         annotation { "Name" : "Add COTS components (pulleys, bearings, hex shafts; visual only)", "Default" : true }
         definition.cots is boolean;
@@ -381,6 +399,56 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         }
 
         // ------------------------------------------------------------------
+        // Intake funnel: flat floor, straight flaring walls, tabs onto the skirts
+        // ------------------------------------------------------------------
+        if (definition.funnel)
+        {
+            const funnelId = id + "funnel";
+            partQueries = append(partQueries, qCreatedBy(funnelId, EntityType.BODY));
+            const xs = g.intakeSign;
+            const x0 = xs * g.xMax;                         // trough end
+            const x1 = xs * (g.xMax + FUNNEL_LENGTH);       // mouth
+            const rIn0 = g.R;                               // half inside width at the trough end
+            const rIn1 = FUNNEL_MOUTH_WIDTH / 2;            // ... and at the mouth
+            const zFloor0 = g.funnelZ - FUNNEL_FLOOR;
+            prismZ(context, funnelId + "floor", [
+                        [x0, -(rIn0 + WALL)], [x1, -(rIn1 + WALL)], [x1, rIn1 + WALL], [x0, rIn0 + WALL]
+                    ], zFloor0, g.funnelZ);
+            for (var s in [-1, 1])
+            {
+                const sn = s > 0 ? "P" : "N";
+                prismZ(context, funnelId + ("wall" ~ sn), [
+                            [x0, s * rIn0], [x1, s * rIn1], [x1, s * (rIn1 + WALL)], [x0, s * (rIn0 + WALL)]
+                        ], zFloor0, g.zTop);
+                // Tab: outside the skirt, from back along it to a little into the flaring wall
+                cornerBox(context, funnelId + ("tab" ~ sn),
+                    vector(xs * (g.xMax - FUNNEL_TAB_LENGTH), s * g.halfW, g.funnelTabZ0),
+                    vector(xs * (g.xMax + FUNNEL_TAB_OVERLAP), s * (g.halfW + WALL), g.zTop));
+            }
+            opBoolean(context, funnelId + "join", {
+                        "tools" : qCreatedBy(funnelId, EntityType.BODY),
+                        "operationType" : BooleanOperationType.UNION
+                    });
+            const holesId = id + "funnelHoles";
+            for (var s in [-1, 1])
+            {
+                for (var k = 0; k < size(FUNNEL_HOLE_ZS); k += 1)
+                {
+                    throughY(context, holesId + ("h" ~ (s > 0 ? "P" : "N") ~ toString(k)),
+                        xs * (g.xMax - FUNNEL_HOLE_INSET), FUNNEL_HOLE_ZS[k],
+                        s * (g.halfW - g.e), s * (g.halfW + WALL + g.e), M3_CLEARANCE / 2);
+                }
+            }
+            opBoolean(context, id + "funnelCut", {
+                        "tools" : qCreatedBy(holesId, EntityType.BODY),
+                        "targets" : qCreatedBy(funnelId, EntityType.BODY),
+                        "operationType" : BooleanOperationType.SUBTRACTION
+                    });
+            setProperty(context, { "entities" : qCreatedBy(funnelId, EntityType.BODY),
+                        "propertyType" : PropertyType.NAME, "value" : "Intake funnel" });
+        }
+
+        // ------------------------------------------------------------------
         // COTS components: rough pulleys and 5 mm hex shafts, for looks
         // ------------------------------------------------------------------
         var cotsNote = "";
@@ -513,7 +581,7 @@ function computeGeometry(definition is map) returns map
 
     const hasMotor = definition.motor != MotorType.NONE;
     const driveSign = (hasMotor && definition.motorOtherEnd) ? -1 : 1;
-    const exitSign = (definition.exitRoom && definition.exitAtMotor) ? driveSign : -driveSign;
+    const exitSign = definition.exitAwayFromMotor ? -driveSign : driveSign;
     const motorSide = (hasMotor && definition.motorOtherSide) ? -1 : 1;
 
     // Keep ties clear of the pulleys, and of the servo body at the drive end
@@ -557,6 +625,9 @@ function computeGeometry(definition is map) returns map
             "R" : R, "t" : t, "halfW" : R + t, "zTop" : R, "zBot" : zBot,
             "xMin" : -halfC - endExt, "xMax" : halfC + endExt,
             "exitSign" : exitSign, "exitX0" : halfC - pulleyRoom - EXIT_OPEN_EXTRA,
+            "intakeSign" : -exitSign,
+            "funnelZ" : max(beltBackZ, zAxis + flangeR) + FUNNEL_FLOOR_ABOVE_FLANGE,
+            "funnelTabZ0" : min(zAxis + FUNNEL_TAB_SHAFT_CLEAR, FUNNEL_HOLE_ZS[0] - 6 * millimeter),
             "grooveZ" : grooveZ, "floorBot" : floorBot, "zAxis" : zAxis,
             "pulleyRoom" : pulleyRoom,
             "driveSign" : driveSign, "motorSide" : motorSide,
@@ -661,6 +732,20 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
         }
     }
 
+    // Heat-set insert holes for the intake funnel's tabs
+    if (definition.funnel)
+    {
+        for (var s in [-1, 1])
+        {
+            for (var k = 0; k < size(FUNNEL_HOLE_ZS); k += 1)
+            {
+                throughY(context, tid + ("funnelInsert" ~ (s > 0 ? "P" : "N") ~ toString(k)),
+                    g.intakeSign * (g.xMax - FUNNEL_HOLE_INSET), FUNNEL_HOLE_ZS[k],
+                    s * (g.halfW + e), s * (g.halfW - INSERT_DEPTH), INSERT_HOLE / 2);
+            }
+        }
+    }
+
     // Tie screws: through each skirt into the ties' inserts
     for (var i = 0; i < size(g.tieXs); i += 1)
     {
@@ -733,6 +818,29 @@ function hexShaftY(context is Context, id is Id, x is ValueWithUnits, z is Value
                 "direction" : vector(0, 1, 0),
                 "endBound" : BoundingType.BLIND,
                 "endDepth" : abs(y1 - y0)
+            });
+    opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(id + "sketch") });
+}
+
+/** A prism along Z from z0 to z1, with a cross-section given as [x, y] points. */
+function prismZ(context is Context, id is Id, points is array, z0 is ValueWithUnits, z1 is ValueWithUnits)
+{
+    // Sketch plane facing +Z: its x is world X, its y is world Y
+    const sketchPlane = plane(vector(0 * meter, 0 * meter, min(z0, z1)), vector(0, 0, 1), vector(1, 0, 0));
+    const sketch = newSketchOnPlane(context, id + "sketch", { "sketchPlane" : sketchPlane });
+    var pts = [];
+    for (var pt in points)
+    {
+        pts = append(pts, vector(pt[0], pt[1]));
+    }
+    pts = append(pts, pts[0]);   // closed
+    skPolyline(sketch, "outline", { "points" : pts });
+    skSolve(sketch);
+    opExtrude(context, id + "extrude", {
+                "entities" : qSketchRegion(id + "sketch"),
+                "direction" : vector(0, 0, 1),
+                "endBound" : BoundingType.BLIND,
+                "endDepth" : abs(z1 - z0)
             });
     opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(id + "sketch") });
 }
