@@ -55,7 +55,9 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        Over the last 3 in at the end away from the exit, the curve gives way
 //        to a flat floor (level with the bottom of the curve, belt groove
 //        still in it) and straight walls flaring from 80 mm to 6 in apart
-//        inside. Below the floor nothing changes. With the flare the halves
+//        inside. The corners between floor and walls are filled, from the
+//        trough's full curve where the flare starts down to a 25 mm round at
+//        the mouth, so balls coming in wide get funnelled into the curve. Below the floor nothing changes. With the flare the halves
 //        no longer lie flat on their outer faces: print them standing on the
 //        flat bottom of the skirt, with supports in the cavity under the floor.
 //
@@ -214,6 +216,8 @@ const LAP_SCREW_ABOVE_BOTTOM = 8 * millimeter; // lower lap screws, above the sk
 // Intake flare
 const FLARE_MOUTH_WIDTH = 6 * inch;           // inside, at the intake end
 const FLARE_LENGTH = 3 * inch;                // flare runs this far in from the intake end
+const FLARE_MOUTH_ROUND = 25 * millimeter;    // floor-to-wall corner fill at the mouth; it grows to the
+                                              // trough's own curve where the flare starts
 
 // COTS models (rough, for looks only)
 const HEX_ACROSS_FLATS = 5 * millimeter;
@@ -371,6 +375,18 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 prismZ(context, bodyId + "flareFloor", [
                             [xJ, sd * (g.R - g.e)], [xE, sd * (g.R - g.e)], [xE, sd * (rM + g.e)], [xJ, sd * (g.R + g.e)]
                         ], -WALL, 0 * meter);
+                // Corner fill: lofted from the trough's quarter curve to a small round at the mouth
+                const fillStart = bodyId + "fillStart";
+                const fillEnd = bodyId + "fillEnd";
+                flareFillProfile(context, fillStart, xJ, sd, g.R, g.R);
+                flareFillProfile(context, fillEnd, xE, sd, rM, FLARE_MOUTH_ROUND);
+                opLoft(context, bodyId + "fill", {
+                            "profileSubqueries" : [qSketchRegion(fillStart), qSketchRegion(fillEnd)],
+                            "bodyType" : ToolBodyType.SOLID
+                        });
+                opDeleteBodies(context, bodyId + "deleteFillSketches", {
+                            "entities" : qUnion([qCreatedBy(fillStart, EntityType.BODY), qCreatedBy(fillEnd, EntityType.BODY)])
+                        });
                 opBoolean(context, bodyId + "flareJoin", {
                             "tools" : qCreatedBy(bodyId, EntityType.BODY),
                             "operationType" : BooleanOperationType.UNION
@@ -877,9 +893,23 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
     const halfC = g.halfC;
 
     // Ball trough
+    // (it stops where the intake flare starts, so it leaves the flare's corner fill alone)
+    var boreLo = g.xMin - e;
+    var boreHi = g.xMax + e;
+    if (definition.flare)
+    {
+        if (g.intakeSign > 0)
+        {
+            boreHi = g.xEndIn - FLARE_LENGTH;
+        }
+        else
+        {
+            boreLo = -(g.xEndIn - FLARE_LENGTH);
+        }
+    }
     fCylinder(context, tid + "bore", {
-                "bottomCenter" : vector(g.xMin - e, 0 * meter, R),
-                "topCenter" : vector(g.xMax + e, 0 * meter, R),
+                "bottomCenter" : vector(boreLo, 0 * meter, R),
+                "topCenter" : vector(boreHi, 0 * meter, R),
                 "radius" : R
             });
 
@@ -1235,6 +1265,24 @@ function makeRamp(context is Context, id is Id, g is map, side is number)
                 "angleForward" : g.rampWrap
             });
     opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
+}
+
+/** Flare corner fill profile at x, on this side: the corner between the floor (z = 0) and
+ *  a wall at |Y| = wallY, filled out to a round of radius r. */
+function flareFillProfile(context is Context, id is Id, x is ValueWithUnits, side is number,
+    wallY is ValueWithUnits, r is ValueWithUnits)
+{
+    // Sketch plane across the travel: its x is world Y, its y is world Z
+    const sketch = newSketchOnPlane(context, id, {
+                "sketchPlane" : plane(vector(x, 0 * meter, 0 * meter), vector(1, 0, 0), vector(0, 1, 0))
+            });
+    const yc = wallY - r;                    // round's center, across
+    const c45 = cos(45 * degree);
+    skLineSegment(sketch, "floor", { "start" : vector(side * yc, 0 * meter), "end" : vector(side * wallY, 0 * meter) });
+    skLineSegment(sketch, "wall", { "start" : vector(side * wallY, 0 * meter), "end" : vector(side * wallY, r) });
+    skArc(sketch, "round", { "start" : vector(side * wallY, r), "mid" : vector(side * (yc + r * c45), r - r * c45),
+                "end" : vector(side * yc, 0 * meter) });
+    skSolve(sketch);
 }
 
 /** A box between two corners, in any order. */
