@@ -207,8 +207,10 @@ const PLATE_MOUNT_EDGE = 8 * millimeter;      // first hole, from the plate's ba
 const BEAM_ALONG = 20 * millimeter;
 const BEAM_HEIGHT = 12 * millimeter;
 const BEAM_RAMP_ANGLE = -55 * degree;         // ramp beam: this way round from the lower axle
-const BEAM_UPPER_ANGLE = -110 * degree;       // upper beam: this way round from the upper axle
-const BEAM_GAP = 6 * millimeter;              // clear of the ramp's underside and the upper wheel's rim
+const BEAM_UPPER_ANGLE = -120 * degree;       // upper beam: this way round from the upper axle,
+                                              // lying along the rim
+const BEAM_GAP = 6 * millimeter;              // ramp beam, clear of the ramp's underside
+const BEAM_RIM_GAP = 3 * millimeter;          // upper beam, clear of the wheel's rim
 const BEAM_PLATE_MARGIN = 6 * millimeter;     // plate around the beam's end
 const EXIT_TAB = 60 * millimeter;             // halves' side walls run this far past the exit axle, for the plates
 const LAP_START = 24 * millimeter;            // plates lap down over the tab from here (clear of the exit end motor)
@@ -474,20 +476,14 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 const cb = g.crossBeams[i];
                 const beamId = id + ("beam" ~ toString(i));
                 partQueries = append(partQueries, qCreatedBy(beamId, EntityType.BODY));
-                fCuboid(context, beamId, {
-                            "corner1" : vector(cb.x - BEAM_ALONG / 2, -g.R + TIE_SIDE_GAP, cb.z - BEAM_HEIGHT / 2),
-                            "corner2" : vector(cb.x + BEAM_ALONG / 2, g.R - TIE_SIDE_GAP, cb.z + BEAM_HEIGHT / 2)
-                        });
+                prismY(context, beamId, cb.corners, -g.R + TIE_SIDE_GAP, g.R - TIE_SIDE_GAP);
                 const beamHoleId = id + ("beamHoles" ~ toString(i));
                 for (var sd in [-1, 1])
                 {
-                    for (var k in [-1, 1])
+                    for (var k = 0; k < 2; k += 1)
                     {
-                        fCylinder(context, beamHoleId + ("h" ~ (sd > 0 ? "P" : "N") ~ (k > 0 ? "P" : "N")), {
-                                    "bottomCenter" : vector(cb.x + k * TIE_SCREW_SPACING / 2, sd * (g.R + g.e), cb.z),
-                                    "topCenter" : vector(cb.x + k * TIE_SCREW_SPACING / 2, sd * (g.R - TIE_SIDE_GAP - INSERT_DEPTH), cb.z),
-                                    "radius" : INSERT_HOLE / 2
-                                });
+                        throughY(context, beamHoleId + ("h" ~ (sd > 0 ? "P" : "N") ~ toString(k)), cb.screws[k][0], cb.screws[k][1],
+                            sd * (g.R + g.e), sd * (g.R - TIE_SIDE_GAP - INSERT_DEPTH), INSERT_HOLE / 2);
                     }
                 }
                 opBoolean(context, id + ("beamCut" ~ toString(i)), {
@@ -847,12 +843,17 @@ function computeGeometry(definition is map) returns map
         const rB = rampR + WALL + BEAM_GAP + sqrt((BEAM_ALONG / 2) ^ 2 + (BEAM_HEIGHT / 2) ^ 2);
         const uB = rB * cos(BEAM_RAMP_ANGLE);
         const vB = rB * sin(BEAM_RAMP_ANGLE);
-        crossBeams = [{ "x" : xLow + exitSign * uB, "z" : flyZ + vB, "u" : uB, "v" : vB }];
-        // Beam under the upper wheel, its nearest corner BEAM_GAP clear of the rim
-        const rU = FLYWHEEL_OD / 2 + BEAM_GAP + sqrt((BEAM_ALONG / 2) ^ 2 + (BEAM_HEIGHT / 2) ^ 2);
-        const uB2 = flyGap * cos(flyLineAngle) + rU * cos(BEAM_UPPER_ANGLE);
-        const vB2 = flyGap * sin(flyLineAngle) + rU * sin(BEAM_UPPER_ANGLE);
-        crossBeams = append(crossBeams, { "x" : xLow + exitSign * uB2, "z" : flyZ + vB2, "u" : uB2, "v" : vB2 });
+        // "angle": the beam's long side, from the travel direction (u), in the u-v plane
+        crossBeams = [{ "u" : uB, "v" : vB, "angle" : 0 * degree }];
+        // Beam under the upper wheel, lying along the rim, its inner face BEAM_RIM_GAP clear of it
+        const rU = FLYWHEEL_OD / 2 + BEAM_RIM_GAP + BEAM_HEIGHT / 2;
+        crossBeams = append(crossBeams, { "u" : flyGap * cos(flyLineAngle) + rU * cos(BEAM_UPPER_ANGLE),
+                    "v" : flyGap * sin(flyLineAngle) + rU * sin(BEAM_UPPER_ANGLE),
+                    "angle" : BEAM_UPPER_ANGLE + 90 * degree });
+        for (var i = 0; i < size(crossBeams); i += 1)
+        {
+            crossBeams[i] = beamPoints(crossBeams[i], xLow, flyZ, exitSign);
+        }
         // Mount holes: level line under the lower axle, from the plate's back edge until the
         // ramp's side wall (inside rampR - R from the axle) would get in the way
         const tilt = TROUGH_SLOPE;
@@ -1051,8 +1052,10 @@ function flyPlateOutline(g is map) returns array
     const cb = g.crossBeams[0];                         // a tab out to the ramp beam's end
     const bu = cb.u + BEAM_ALONG / 2 + BEAM_PLATE_MARGIN;
     const bv = BEAM_HEIGHT / 2 + BEAM_PLATE_MARGIN;
-    const cb2 = g.crossBeams[1];                        // and one down to the upper beam's
+    const cb2 = g.crossBeams[1];                        // and one round the upper beam's
     const ba = BEAM_ALONG / 2 + BEAM_PLATE_MARGIN;
+    const a2 = [cos(cb2.angle), sin(cb2.angle)];        // along the beam
+    const n2 = [sin(cb2.angle), -cos(cb2.angle)];       // across it, away from the upper wheel
     // [u, v]: u along the travel (toward the exit), v up, from the lower axle
     const uv = [
             [-rc, vT],
@@ -1064,8 +1067,8 @@ function flyPlateOutline(g is map) returns array
             [uU + rc * cos(la), vU + rc * sin(la)],
             [uU + rc * cos(la - 45 * degree), vU + rc * sin(la - 45 * degree)],
             [uU + rc * cos(la - 90 * degree), vU + rc * sin(la - 90 * degree)],
-            [cb2.u + ba, cb2.v - bv],
-            [cb2.u - ba, cb2.v - bv],
+            [cb2.u + ba * a2[0] + bv * n2[0], cb2.v + ba * a2[1] + bv * n2[1]],
+            [cb2.u - ba * a2[0] + bv * n2[0], cb2.v - ba * a2[1] + bv * n2[1]],
             [rr * cos(aEnd), rr * sin(aEnd)],
             [rr * cos(aEnd - 25 * degree), rr * sin(aEnd - 25 * degree)],
             [bu, cb.v + bv],
@@ -1100,9 +1103,9 @@ function makePlateTools(context is Context, tid is Id, g is map, side is number)
     for (var i = 0; i < size(g.crossBeams); i += 1)
     {
         const cb = g.crossBeams[i];
-        for (var k in [-1, 1])
+        for (var k = 0; k < 2; k += 1)
         {
-            throughY(context, tid + ("beamScrew" ~ toString(i) ~ (k > 0 ? "P" : "N")), cb.x + k * TIE_SCREW_SPACING / 2, cb.z,
+            throughY(context, tid + ("beamScrew" ~ toString(i) ~ toString(k)), cb.screws[k][0], cb.screws[k][1],
                 side * (g.R - e), side * (g.plateOut + e), M3_CLEARANCE / 2);
         }
     }
@@ -1277,6 +1280,28 @@ function makeRamp(context is Context, id is Id, g is map, side is number)
                 "angleForward" : g.rampWrap
             });
     opDeleteBodies(context, id + "deleteSketch", { "entities" : qCreatedBy(sketchId, EntityType.BODY) });
+}
+
+/** A cross beam's corners and screw positions, [x, z], from its center and angle in the
+ *  lower flywheel's u-v frame. */
+function beamPoints(beam is map, xLow is ValueWithUnits, zLow is ValueWithUnits, exitSign is number) returns map
+{
+    const a = [cos(beam.angle), sin(beam.angle)];
+    const n = [-sin(beam.angle), cos(beam.angle)];
+    var corners = [];
+    for (var c in [[1, 1], [-1, 1], [-1, -1], [1, -1]])
+    {
+        const du = c[0] * BEAM_ALONG / 2 * a[0] + c[1] * BEAM_HEIGHT / 2 * n[0];
+        const dv = c[0] * BEAM_ALONG / 2 * a[1] + c[1] * BEAM_HEIGHT / 2 * n[1];
+        corners = append(corners, [xLow + exitSign * (beam.u + du), zLow + beam.v + dv]);
+    }
+    var screws = [];
+    for (var k in [-1, 1])
+    {
+        screws = append(screws, [xLow + exitSign * (beam.u + k * TIE_SCREW_SPACING / 2 * a[0]),
+                    zLow + beam.v + k * TIE_SCREW_SPACING / 2 * a[1]]);
+    }
+    return mergeMaps(beam, { "corners" : corners, "screws" : screws });
 }
 
 /** Flare corner fill profile at x, on this side: the corner between the floor (z = 0) and
