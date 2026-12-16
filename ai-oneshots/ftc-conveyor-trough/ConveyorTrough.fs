@@ -1104,9 +1104,8 @@ function flyPlateOutline(g is map) returns array
             [fp.u + rt, fp.v],
             [fp.u + rt * cos(45 * degree), fp.v - rt * sin(45 * degree)],
             [fp.u, fp.v - rt],
-            [fp.u - rt * cos(45 * degree), fp.v - rt * sin(45 * degree)],
-            [fp.u - rt, fp.v],
-            [rr * cos(aEnd), rr * sin(aEnd)],
+            // straight on down under the ramp: a notch in to the ramp's end saves little
+            // and prints slower (perimeter, not area)
             [rr * cos(aEnd - 25 * degree), rr * sin(aEnd - 25 * degree)],
             [EXIT_TAB, vB],
             [LAP_START, vB],
