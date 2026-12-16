@@ -258,6 +258,7 @@ const PRINT_BED_Y = 320 * millimeter;
 const PRINT_BED_GAP = 50 * millimeter;
 const PRINT_BED_MARGIN = 10 * millimeter;
 const PRINT_PART_GAP = 8 * millimeter;
+const SMALL_PRINTER = 256 * millimeter;        // the team's other printers: every part should fit one
 const EXIT_TAB = 60 * millimeter;             // halves' side walls run this far past the exit axle, for the plates
 const EXIT_TAB_TOP = 20 * millimeter;         // ...this high (the ramp's underside at the walls is above 23 mm)
 const LAP_START = 24 * millimeter;            // plates lap down over the tab from here (clear of the exit end motor)
@@ -723,6 +724,29 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         // ------------------------------------------------------------------
         var cotsNote = "";
         var layoutNote = "";
+        // Every printed part should fit a 256 mm printer (Bambu X1 / P1 / A1) as well as the H2D
+        var bigParts = [];
+        for (var pq in partQueries)
+        {
+            for (var part in evaluateQuery(context, pq))
+            {
+                const bb = evBox3d(context, { "topology" : part, "tight" : true });
+                const d = bb.maxCorner - bb.minCorner;
+                if (max(max(d[0], d[1]), d[2]) > SMALL_PRINTER - 6 * millimeter)
+                {
+                    var nm = "a part";
+                    try silent
+                    {
+                        nm = getProperty(context, { "entity" : part, "propertyType" : PropertyType.NAME });
+                    }
+                    bigParts = append(bigParts, nm);
+                }
+            }
+        }
+        if (size(bigParts) > 0)
+        {
+            reportFeatureWarning(context, id, "Too big for a 256 mm printer (H2D only): " ~ toString(bigParts) ~ ". A shorter belt helps.");
+        }
         if (definition.cots == true && definition.printLayout != true)
         {
             const cotsId = id + "cots";
