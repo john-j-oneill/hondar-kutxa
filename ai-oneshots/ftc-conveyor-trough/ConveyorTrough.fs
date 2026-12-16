@@ -42,15 +42,15 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        before the wheel goes on). On the other plate a boss reaches in with
 //        a 608 for the hub's 8 mm pin. No shafts.
 //        The plates sit on top of the halves' side walls and lap down over
-//        the outside of a tab at the exit end: 4 M3 x 12 screws per side from
-//        inside the half into heat-set inserts in the plate (do it before
-//        closing up the halves). Under the lower flywheel, a row of M3 holes
+//        the outside of a tab at the exit end: 4 M3 x 12 screws and nuts per
+//        side, through the tab and the plate (do it before closing up the
+//        halves, from inside them). Under the lower flywheel, a row of M3 holes
 //        16 mm apart runs level with the ground as mounted, for REV C-channel
 //        or 15 mm extrusion. Print lying on the outer face, with supports
 //        under the ramp.
 //    Cross beam 1, 2
 //        Tie the flywheel plates together, under the ramp and just under the
-//        upper wheel: M3 x 16 through each plate into heat-set inserts in the
+//        upper wheel: M3 x 12 through each plate into heat-set inserts in the
 //        ends.
 //    Intake flare (part of the halves)
 //        Over the last 3 in at the end away from the exit, the curve gives way
@@ -191,7 +191,7 @@ const FLYWHEEL_SQUEEZE = 3 * millimeter;      // ball squeezed this much against
 const TROUGH_SLOPE = 15 * degree;             // trough rises this much toward the exit, as mounted
 const FLYWHEEL_LINE_TO_GROUND = 25 * degree;  // line from lower axle to upper axle, to the ground
 const RAMP_STOP_BEFORE_NIP = 15 * degree;
-const FLY_PLATE_T = 8 * millimeter;           // plate thickness outside the halves' side walls
+const FLY_PLATE_T = 4 * millimeter;           // plate thickness outside the halves' side walls (same as them)
 const FLY_PLATE_AROUND = 32 * millimeter;     // plate reaches at least this far around each flywheel axle
 const FLY_PLATE_RAMP_COVER = 108 * millimeter; // plate covers out to this radius from the lower axle, under the ramp
 // Plate mounting: a row of M3 holes below the lower flywheel, on a line that's level with
@@ -712,8 +712,8 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
         if (definition.ramp)
         {
             setVariable(context, "conveyorFlywheelAxleSpacing", g.flyGap);
-            flyNote = ", flywheel axles " ~ toString(roundToPrecision(g.flyGap / millimeter, 1)) ~ " mm apart, 8 M3x12 screws and inserts for the flywheel plates, " ~
-                toString(4 * size(g.crossBeams)) ~ " M3x16 screws and inserts for the cross beams, " ~
+            flyNote = ", flywheel axles " ~ toString(roundToPrecision(g.flyGap / millimeter, 1)) ~ " mm apart, 8 M3x12 screws and nuts for the flywheel plates, " ~
+                toString(4 * size(g.crossBeams)) ~ " M3x12 screws and inserts for the cross beams, " ~
                 toString(size(g.plateMounts)) ~ " mount holes per plate (16 mm apart, level as mounted)";
         }
 
@@ -868,7 +868,7 @@ function computeGeometry(definition is map) returns map
             plateMounts = append(plateMounts, { "x" : xLow + exitSign * u, "z" : flyZ + v });
             u += PLATE_MOUNT_PITCH * cos(tilt);
         }
-        // Plate to half: through the exit tab (heads inside) into inserts in the plate's lap
+        // Plate to half: M3 and a nut through the exit tab and the plate's lap
         for (var lx in LAP_SCREW_XS)
         {
             for (var lz in [zBot + LAP_SCREW_ABOVE_BOTTOM, LAP_SCREW_TOP])
@@ -1105,7 +1105,7 @@ function makePlateTools(context is Context, tid is Id, g is map, side is number)
     for (var i = 0; i < size(g.lapScrews); i += 1)
     {
         const ls = g.lapScrews[i];
-        throughY(context, tid + ("insert" ~ toString(i)), ls.x, ls.z, side * (g.halfW - e), side * (g.halfW + INSERT_DEPTH), INSERT_HOLE / 2);
+        throughY(context, tid + ("lapScrew" ~ toString(i)), ls.x, ls.z, side * (g.halfW - e), side * (g.plateOut + e), M3_CLEARANCE / 2);
     }
     // Cross beam screws and the mount hole row
     for (var i = 0; i < size(g.crossBeams); i += 1)
