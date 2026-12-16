@@ -116,6 +116,7 @@ const B608_INNER_RACE = 12 * millimeter;      // inner race O.D.: the lip and fl
 const SEAT_OVERSIZE = 0.25 * millimeter;      // light push fit in the boss (swervo snug: 0.15)
 const SEAT_LIP = 1 * millimeter;              // lip on the outer face so the bearing can't be pushed out
 const BOSS_WALL = 3 * millimeter;             // boss wall around the seat
+const MOTOR_HOLE_NECK = 2.8 * millimeter;      // joins a screw hole to the motor hub's hole where they barely meet
 const TEAR_TIP_ABOVE = 1.5 * millimeter;      // teardrop holes: point cut flat this far past the circle
 const PRINT_OVERHANG = 35 * degree;           // steepest overhang drawn in, from horizontal (printer does 30)
 const SLEEVE_OD = 7.9 * millimeter;           // slides into the 8 mm bore
@@ -1343,6 +1344,28 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
             const a = m.holeAngle + i * (360 * degree) / m.holeCount;
             tearY(context, tid + ("motorHole" ~ toString(i)),
                 xDrive + m.boltCircle / 2 * cos(a), g.zAxis + m.boltCircle / 2 * sin(a), yIn, yOut, M3_CLEARANCE / 2, up, M3_CLEARANCE / 2 + tipMax);
+            // Where a screw hole only just breaks into the hub's hole (the Core Hex: 0.2 mm),
+            // the two leave needle-thin slivers between them, thinner than a printed line,
+            // that a slicer reads as loose islands to support. A neck narrower than the
+            // screw hole joins them instead.
+            if (m.boltCircle / 2 - M3_CLEARANCE / 2 < m.hubDia / 2 + 1 * millimeter)
+            {
+                // (flared 6 deg for the holes above the hub and tapered 6 deg for those below,
+                // so the side that faces down is never right at 30 deg)
+                const w0 = MOTOR_HOLE_NECK / 2;
+                const r0 = m.hubDia / 2 - 0.5 * millimeter;
+                const r1 = m.boltCircle / 2 - 0.3 * millimeter;
+                const flare = (up * cos(a) >= 0) ? 1 : -1;
+                const w1 = w0 + flare * (r1 - r0) * tan(6 * degree);
+                const ca = cos(a);
+                const sa = sin(a);
+                prismY(context, tid + ("motorNeck" ~ toString(i)), [
+                            [xDrive + r0 * ca - w0 * sa, g.zAxis + r0 * sa + w0 * ca],
+                            [xDrive + r1 * ca - w1 * sa, g.zAxis + r1 * sa + w1 * ca],
+                            [xDrive + r1 * ca + w1 * sa, g.zAxis + r1 * sa - w1 * ca],
+                            [xDrive + r0 * ca + w0 * sa, g.zAxis + r0 * sa - w0 * ca]
+                        ], yIn, yOut);
+            }
         }
     }
 
