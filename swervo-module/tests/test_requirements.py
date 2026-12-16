@@ -282,9 +282,14 @@ def test_F2_hubs_and_batteries_fit():
     by0 = hy1 + W + 1
     by1 = by0 + bat["height"] + 1
     assert by1 + W <= front - W - 1, "the battery doesn't fit in front of the Control Hub"
-    bx0 = -(E - W - M["bow"]) + 0.5
+    bx0 = -(E - W - M["bow"]) + M["lipThick"] + 0.5
     bx1 = bx0 + bat["length"] + 1
     sx1 = bx1 + W + 25 + sh["height"]
+    # the walls run straight through each dovetail screw's head and key room, and bow in only between them
+    end_thick = FR["tailDepth"] + C["DOVETAIL_FIT_BOUNDS"] + FR["slotBacking"]
+    flat_from = a - end_thick - M["keyRoom"]
+    assert flat_from >= 30, "too little wall left to bow"
+    assert "bump(y / flatFrom)" in SRC and "bump(x / flatFrom)" in SRC
     assert sx1 <= c_half - W - 1, f"the Servo Hub reaches x {sx1:.1f}"
     assert by0 + sh["length"] <= front - W - 1
     rim = H["topPlateZ"] + H["topPlateThickness"]
@@ -304,7 +309,7 @@ def test_A3_battery_swaps_with_the_lid_on():
     # a lip inside the door keeps the battery in if the door opens; the opening clears it
     assert "batteryLip" in code and "M.lip + R.thick" in code and C["MAURICE"]["lip"] > 0
     lid = code[code.index("// ---- The lid"):]
-    assert "lidLeft" in lid and "xl = bx1" not in lid
+    assert "lidLeft" in lid and "lidRight" in lid and "lidSwitchHole" in lid and "xl = bx1" not in lid
 
 def test_F3_hub_holes_land_on_the_rail_pitch():
     assert abs(C["HUB"]["holeAlong"] - 5 * C["SLED"]["railPitch"]) < 0.01

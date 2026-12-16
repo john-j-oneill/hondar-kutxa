@@ -1882,18 +1882,23 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             if (reach < innerTail + FRAME.tailFlare / 2 + 2.5 * mm + M.wall + 1 * mm || reach > FRAME.robotSize / 2 - 5 * mm)
                 throw regenError("The Maurice's arms must reach past the inner dovetails and stay inside the robot.", []);
         }
-        // The side walls bow in by M.bow at their middles (a parabola, full reach at the arms' ends, where the
-        // dovetails are).
-        const bowAt = function(y) { return M.bow * (1 - (y / a) * (y / a)); };
-        const bowBackAt = function(x) { return M.bowBack * (1 - (x / a) * (x / a)); };
+        // The side and back walls bow in by M.bow (M.bowBack) at their middles, and run straight at the arms' ends,
+        // where the dovetails are: through each dovetail screw's head and the key room in front of it, so the screw
+        // goes in and a hex key turns it along its own axis. The bow meets the straight smoothly ((1 - t^2)^2).
+        const flatFrom = a - (FRAME.tailDepth + params.dovetailFit + FRAME.slotBacking) - M.keyRoom;
+        if (flatFrom < 30 * mm)
+            throw regenError("MAURICE.keyRoom leaves too little of the walls to bow in.", []);
+        const bump = function(t) { return abs(t) >= 1 ? 0 : (1 - t * t) * (1 - t * t); };
+        const bowAt = function(y) { return M.bow * bump(y / flatFrom); };
+        const bowBackAt = function(x) { return M.bowBack * bump(x / flatFrom); };
         const plus = function(d)
         {
             var right = [];
             var left = [];
             var back = [];
-            for (var k = 0; k <= 12; k += 1)
+            for (var k = 0; k <= 24; k += 1)
             {
-                const y = (a - d) * (k / 6 - 1);
+                const y = (a - d) * (k / 12 - 1);
                 right = append(right, vector(E - d - bowAt(y), y));
                 left = append(left, vector(-(E - d - bowAt(-y)), -y));
                 back = append(back, vector(y, -(Eb - d - bowBackAt(y))));
@@ -2029,12 +2034,12 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         const px1 = E - W - M.bow + 0.5 * mm;                               // into the bowed wall at its middle
         if (px1 - px0 < SWITCH.cutLong + 4 * mm)
             throw regenError("The switch panel is too short for the switch.", []);
-        fCuboid(context, id + "panel", { "corner1" : vector(px0, ribs[0] - M.ribThick / 2, top - SWITCH.panel), "corner2" : vector(px1, ribs[1] + M.ribThick / 2, top) });
+        fCuboid(context, id + "panel", { "corner1" : vector(px0, ribs[0] - M.ribThick / 2, top - SWITCH.panel), "corner2" : vector(px1 + 5 * mm, ribs[1] + M.ribThick / 2, top) });
         adds = append(adds, qCreatedBy(id + "panel", EntityType.BODY));
         for (var ri = 0; ri < size(ribs); ri += 1)
         {
             const rid = id + ("rib" ~ toString(ri));
-            fCuboid(context, rid, { "corner1" : vector(px0, ribs[ri] - M.ribThick / 2, floorTop - 0.01 * mm), "corner2" : vector(px1, ribs[ri] + M.ribThick / 2, top) });
+            fCuboid(context, rid, { "corner1" : vector(px0, ribs[ri] - M.ribThick / 2, floorTop - 0.01 * mm), "corner2" : vector(px1 + 5 * mm, ribs[ri] + M.ribThick / 2, top) });
             adds = append(adds, qCreatedBy(rid, EntityType.BODY));
             // a wire way through each rib, low down
             fCuboid(context, rid + "wires", { "corner1" : vector(px0 + 4 * mm, ribs[ri] - M.ribThick, floorTop + 3 * mm), "corner2" : vector(px1 - 4 * mm, ribs[ri] + M.ribThick, floorTop + 15 * mm) });
@@ -2206,7 +2211,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                     "operationType" : BooleanOperationType.SUBTRACTION });
         }
         // ---- The lid: a plate over the middle and the back arm (the batteries), sitting on the rim, located by short
-        // lips inside the walls; the right arm (the switch) and the face stay open (the battery comes out by its door). Prints top face
+        // lips inside the walls; only the face stays open (the battery comes out by its door; the switch pokes up through a hole). Prints top face
         // down, so the lips stand up and the branding (inlaid 0.6 mm, its own part) goes down first in a second
         // filament. ----
         if (params.lid && !params.rimBandOnly)
@@ -2216,19 +2221,21 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             const lipD = 3.5 * mm;                                        // short: clear of the Control Hub's plugs
             const lf = front - 1.5 * mm - 0.3 * mm;                       // stops at the face part's inner wall (it stands taller)
             var lidBack = [];
-            for (var k = 0; k <= 12; k += 1)
+            for (var k = 0; k <= 24; k += 1)
             {
-                const x = a * (k / 6 - 1);
+                const x = a * (k / 12 - 1);
                 lidBack = append(lidBack, vector(x, -(Eb - bowBackAt(x))));
             }
-            // over the left arm too (the battery's under it), following the bowed left wall; the right arm (the switch) stays open
+            // over the side arms too, following the bowed walls
             var lidLeft = [];
-            for (var k = 0; k <= 12; k += 1)
+            var lidRight = [];
+            for (var k = 0; k <= 24; k += 1)
             {
-                const y = a * (1 - k / 6);
+                const y = a * (1 - k / 12);
                 lidLeft = append(lidLeft, vector(-(E - bowAt(y)), y));
+                lidRight = append(lidRight, vector(E - bowAt(-y), -y));
             }
-            const lidPts = concatenateArrays([lidBack, [vector(a, -cHalf), vector(cHalf, -cHalf), vector(cHalf, cHalf), vector(a, cHalf),
+            const lidPts = concatenateArrays([lidBack, [vector(a, -cHalf), vector(cHalf, -cHalf), vector(cHalf, -a)], lidRight, [vector(cHalf, a), vector(cHalf, cHalf), vector(a, cHalf),
                     vector(a, lf), vector(-a, lf), vector(-a, cHalf), vector(-cHalf, cHalf), vector(-cHalf, a)], lidLeft,
                     [vector(-cHalf, -a), vector(-cHalf, -cHalf), vector(-a, -cHalf), lidBack[0]]]);
             var lidParts = [prismXY(context, id + "lidPlate", top, top + lt, lidPts)];
@@ -2245,6 +2252,15 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             }
             opBoolean(context, id + "lidJoin", { "tools" : qUnion(lidParts), "operationType" : BooleanOperationType.UNION });
             const lidBody = qUnion(lidParts);
+            // the hole for the switch: round its bezel (which stands up into the lid), 1 mm clear, so the rocker's reachable
+            const swX = (px0 + px1) / 2;
+            const swHalfX = SWITCH.bezelLong / 2 + 1 * mm;
+            fCuboid(context, id + "lidSwitchHole", { "corner1" : vector(swX - swHalfX, -SWITCH.bezelShort / 2 - 1 * mm, top - 1 * mm),
+                    "corner2" : vector(swX + swHalfX, SWITCH.bezelShort / 2 + 1 * mm, top + lt + 1 * mm) });
+            if (swX + swHalfX > E - bowAt(0 * mm) - 2 * mm)
+                throw regenError("The lid's switch hole leaves too little lid at the right wall.", []);
+            opBoolean(context, id + "lidSwitchCut", { "tools" : qCreatedBy(id + "lidSwitchHole", EntityType.BODY), "targets" : lidBody,
+                    "operationType" : BooleanOperationType.SUBTRACTION });
             // two lines, each in a 22 mm tall box (the text is as tall as its box), centred behind the middle
             // the name over the Control Hub, the logo in front of it
             const lines = [[params.brandLine1, -24 * mm], [params.brandLine2, -52 * mm]];

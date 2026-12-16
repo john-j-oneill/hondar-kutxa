@@ -254,8 +254,10 @@ from. **Swervo Maurice** is one printed tub in place of all four baskets. One ba
 all. It's 281 × 320.5 mm on the bed: the sides reach no further than the back (140.5 mm from the
 middle, just past the modules' inner dovetails; `MAURICE.size`, `MAURICE.backReach`), and from the
 back to the face, which sits 20 mm in from the robot's front edge (`MAURICE.faceInset`; it's a
-crab, the eyes needn't be at the very front). The side walls bow in 8 mm at their middles
-(`MAURICE.bow`), so it's less of a box. It fits an H2D in single-nozzle mode (325 × 320 mm;
+crab, the eyes needn't be at the very front). The side walls bow in 20 mm at their middles
+(`MAURICE.bow`) and the back 15 mm (`MAURICE.bowBack`), so it's less of a box. They run straight
+where the dovetails are, through each dovetail screw's head and the 25 mm key room in front of it,
+so the screw goes in and the hex key turns it along its own axis; the bow fits in between. It fits an H2D in single-nozzle mode (325 × 320 mm;
 nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
 
 - **The front is the face basket**, built by the same code as ever (moved in 20 mm) and joined
@@ -273,8 +275,8 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
   (`MAURICE.depth`), just reaching below the dovetails; only the face part keeps its full depth.
 - **Dovetail screws:** each of the 8 tails has its M3 × 10, head on the inside of the arm's end
   wall's boss, and 25 mm clear in front of the head (`MAURICE.keyRoom`) with the top open, so the
-  short arm of a hex key turns it from above. The back arm's are under the lid: fit them with the
-  lid off.
+  short arm of a hex key turns it from above. All but the front ones are under the lid: fit them
+  with the lid off.
 - **Front left: the REV battery** (REV-31-1302), lying flat in a pocket under the lid, long side
   across the robot, its far end at the bowed left wall, where a **door** lets it out (no hole in the
   roof for rain). The door is a gable-topped piece of the wall, **printed in place**: a five-knuckle
@@ -292,7 +294,7 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
 - **Front right (under the lid): the Servo Hub** lying flat, plugs up, 4 M3s
   (`#swervo_mauriceServoHubScrew`, with washers: its holes are #10) down through the floor.
 - **Right arm: the REV switch** in a small panel at the rim, on two ribs 20 mm apart (its underside
-  prints as a short bridge), rocker up; it snaps in. The lid rests on the panel's inner end.
+  prints as a short bridge), rocker up; it snaps in. Its bezel stands up through a hole in the lid (1 mm clear round it).
 - **Left and back arms:** just the dovetails. The battery and the switch panel stay out of the
   dovetail screws' key room.
 - **Fitting order:** dovetail screws (Maurice on the robot, lid off), the hubs, then the battery.
@@ -311,10 +313,10 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
   Servo Hub inside the Maurice, so there's no keystone. Needs the face raised (the carrier's ribs
   must clear its floor). Prints: eye discs face down with the shafts standing up, gears
   teeth down.
-- **Lid** (on by default): a 3 mm plate over the middle and the back arm (the batteries), sitting
+- **Lid** (on by default): a 3 mm plate over the middle and all three arms, sitting
   on the rim and kept in place by short lips inside the walls (3.5 mm deep, clear of the
-  batteries' tabs); it lifts off. The left and right arms (the Control Hub's USB, the power panel)
-  and the face stay open. It prints top face down, so the lips stand up and the **branding** (the
+  batteries' tabs); it lifts off. Only the face stays open; the switch pokes up through a hole
+  and the battery comes out by its door. It prints top face down, so the lips stand up and the **branding** (the
   two lines in "Branding on the lid", default "Onervine" over "Ventures", Open Sans Bold, 22 mm
   tall, and above it the Onervine logo, an I standing through a gear O 60 mm across; all inlaid
   0.6 mm as one part)
