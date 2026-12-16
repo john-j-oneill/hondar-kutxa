@@ -271,16 +271,27 @@ def test_F2_hubs_and_batteries_fit():
     inside = FR["basketWidth"] - 2 * FR["basketWall"]
     assert C["HUB"]["thick"] + C["SLED"]["bracket"] < inside
     assert C["BIOENNO_6AH"]["thick"] < inside
-    # the Maurice's middle square, back to front: battery, the hub's wall, the hub, room for its plugs, the Servo Hub
+    # the Maurice: REV battery flat in the left arm, Control Hub flat at the back of the middle, both clear of the
+    # dovetail bosses and screws
+    a = (FR["robotSize"] - 2 * H["outerEdge"]) / 2 - H["innerEdge"] - FR["blockJut"]
     c_half = FR["robotSize"] / 2 - H["outerEdge"] - H["innerEdge"] - M["cornerGap"]
-    front = FR["robotSize"] / 2 - FR["basketWidth"] - M["faceInset"] + 1.5
-    sla = C["SLA_BATTERY"]
-    yb1 = -(c_half - M["wall"]) + sla["width"] + 2 * sla["clearance"]
-    hub_lid = yb1 + M["hubWall"] + C["HUB"]["thick"]
-    servo_back = front - M["wall"] - C["SERVO_HUB"]["thick"]
-    assert servo_back - hub_lid >= 30, f"only {servo_back - hub_lid:.1f} mm for the two hubs' plugs"
-    assert C["HUB"]["length"] / 2 <= c_half - M["wall"] - 1
-    assert sla["length"] / 2 + sla["clearance"] + M["wall"] <= c_half - M["wall"]
+    bat = C["BATTERY"]
+    bx1 = -M["size"] / 2 + M["wall"] + bat["height"] + 1
+    hx1 = bx1 + M["wall"] + 3 + C["HUB"]["length"]
+    assert hx1 <= min(a, c_half) - M["wall"] - 1, f"the Control Hub reaches x {hx1:.1f}"
+    end_thick = FR["tailDepth"] + C["DOVETAIL_FIT_BOUNDS"] + FR["slotBacking"]
+    head_face = a - end_thick
+    lane_y = head_face - M["keyRoom"]                            # the side arms' screws' key room starts here (|y|)
+    assert bat["length"] / 2 + 0.5 + M["wall"] < lane_y, "the battery pocket runs into the left arm's dovetail screws' key room"
+    rim = H["topPlateZ"] + H["topPlateThickness"]
+    assert rim - M["depth"] <= rim - FR["tailTopBelowPlate"] - FR["tailLength"] - 3, "the tray doesn't reach below the dovetails"
+    assert M["depth"] - M["floor"] >= C["HUB"]["thick"] + 20, "no room for the Control Hub's plugs under the lid"
+
+
+def test_A3_battery_swaps_with_the_lid_on():
+    lid = SRC[SRC.index("// ---- The lid"):]
+    assert "xl = bx1" in lid, "the lid must leave the battery pocket open"
+    assert "pocketNotch" in SRC and "strapSlot" in SRC
 
 
 def test_F3_hub_holes_land_on_the_rail_pitch():

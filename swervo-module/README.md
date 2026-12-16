@@ -290,30 +290,28 @@ That's too big for a 256 mm bed (REQUIREMENTS.md P2).
   (8 tails; the outer ones are past its edges), an M3 × 10 into each tail's insert as the
   baskets. The modules need **Custom wiring unticked**: their connector
   blocks would sit inside it.
-- **Shape:** below the dovetails the arms slope in at 45° to the middle square, so the floor is
-  just the middle square (and the face part); the arms are full size only from about 75 mm up,
-  where the dovetails are. The slopes are 3 mm walls, so the cavity follows them.
+- **Shape:** a shallow tray: 59 mm from the rim to the underside of its floor
+  (`MAURICE.depth`), just reaching below the dovetails; only the face part keeps its full depth.
 - **Dovetail screws:** each of the 8 tails has its M3 × 10, head on the inside of the arm's end
-  wall, and 25 mm clear in front of the head (`MAURICE.keyRoom`) with the top open, so the short
-  arm of a hex key turns it from above. The back arm's are under the lid: fit them with the lid
-  off.
-- **Middle:** one 12 V 12 Ah lead-acid battery (`SLA_BATTERY`, measure yours), long side across
-  the robot, at the back of the middle square, between stops, a hook-and-loop strap round it
-  (under the floor in a 1.5 mm channel). In front of it a 6 mm wall, which is also the battery's
-  front stop: the Control Hub's back bolts to it (on edge, USB edge up, plugs forward), 4 M3s
-  (`#swervo_mauriceHubScrew`) with their heads sunk in counterbores on the battery side (fit them
-  before the battery) and nylocks on the hub. The Servo Hub hangs on the front wall, above the
-  webcam's way in, plugs back toward the Control Hub: 4 M3s (`#swervo_mauriceServoHubScrew`, with
-  washers: its holes are #10) through the front wall and the face part's inner wall, nylocks on
-  the face side. About 43 mm between the two hubs for their plugs.
-- **Right arm:** the **power panel** at the rim, on ribs about 20 mm apart (so its underside
-  prints as short bridges): the REV switch snapped into the panel, a Powerpole pair for charging
-  dropped onto a ledge (mating face flush; a drop of CA), and a bay with zip-tie slots for the
-  inline fuse holders. The ribs stay out of the two dovetail screws' key room.
-- **Left and back arms:** just the dovetails.
-- **Fitting order:** dovetail screws (Maurice on the robot, lid off), the Control Hub's bolts,
-  webcam (it goes in from the middle, before the hubs crowd it), the Servo Hub, the Control Hub,
-  the battery.
+  wall's boss, and 25 mm clear in front of the head (`MAURICE.keyRoom`) with the top open, so the
+  short arm of a hex key turns it from above. The back arm's are under the lid: fit them with the
+  lid off.
+- **Left arm: the REV battery** (REV-31-1302), lying flat in an open pocket against the left wall,
+  **outside the lid**, so a swap is: undo the hook-and-loop strap (it goes over the battery and
+  through two slots in the floor), lift the battery out by the finger notch in the pocket's inner
+  wall, unplug, plug the next one in, strap it down. Keep the spares charged and it's seconds.
+- **Middle (under the lid): the Control Hub** lying flat at the back, plugs up, USB edge toward
+  the front (lift the lid to reach it), 4 M3s (`#swervo_mauriceHubScrew`) down through its
+  mounting holes and the floor to nylocks underneath. It stops just short of the back dovetails'
+  bosses.
+- **Right arm:** the **Servo Hub** on edge against the right wall, bolted through it (4 M3s,
+  `#swervo_mauriceServoHubScrew`, with washers: its holes are #10), and the **power panel** at the
+  rim, on ribs about 20 mm apart (so its underside prints as short bridges): the REV switch
+  snapped into the panel, a Powerpole pair for charging dropped onto a ledge (mating face flush; a
+  drop of CA), and a bay with zip-tie slots for the inline fuse holders. The ribs and the Servo
+  Hub stay out of the dovetail screws' key room.
+- **Back arm:** just the dovetails (and the back of the Control Hub).
+- **Fitting order:** dovetail screws (Maurice on the robot, lid off), the hubs, then the battery.
 - **Geared eyes** (on by default): one MG90 turns both eyes a full turn instead of an SG90
   behind each eye turning it half a turn. A 40T gear on the MG90's spline, between the eyes and
   behind the eyebrow servo (42 mm in from the face), drives a 20T gear on each eye, so both eyes
@@ -325,8 +323,8 @@ That's too big for a 256 mm bed (REQUIREMENTS.md P2).
   each eye gear in from above between the plates, push the eye and its shaft in from the front
   through the plate, the gear and into the carrier (a drop of CA on the hex), mount the MG90, then
   press the 40T gear onto its spline with both eyes looking the same way, and its M2 screw. The
-  webcam now goes in from the middle (lower it into the gap in front of the batteries), through a
-  way in in the inner wall under the carrier, and slides forward into its bay; the way in is wide
+  webcam now goes in from under the Maurice's tray (from the robot's middle, below it), through a
+  way in in the face part's inner wall under the carrier, and slides forward into its bay; the way in is wide
   enough for a hex key straight back to the strap's screws. A hole in the inner wall behind the
   MG90 leaves room for the end of its body and its wire. The face is then two servos (eyes, brows) wired straight to the
   Servo Hub inside the Maurice, so there's no keystone. Needs the face raised (the carrier's ribs
@@ -344,7 +342,7 @@ That's too big for a 256 mm bed (REQUIREMENTS.md P2).
   Without geared eyes it keeps its keystone jack, and the face's patch cable plugs in from the
   middle through a hole.
 
-It's cursed on purpose: outreach only, heavy (about 3.5 kg of battery), and not FTC-legal.
+It's outreach-only (the face, the charge port, the custom wiring), and it breaks P2 on purpose.
 Settings: the dovetail clearance (as the baskets), COTS parts, "Show what it
 holds" (placeholders), **Shrink compensation** (scales everything; PETG shrinks a few tenths of a
 percent, about the dovetails' clearance across 260 mm; keep the part under 325 mm if you scale it up) and **Rim band only**: just the top 15 mm
