@@ -275,8 +275,11 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
   the front ones (6 tails; the outer ones are past its edges), an M3 × 10 into each tail's insert as the
   baskets. The modules need **Custom wiring unticked**: their connector
   blocks would sit inside it.
-- **Floor:** a truss of triangles (40 mm grid, 3 mm bars; `MAURICE.floorTruss`, `MAURICE.floorBar`),
-  since it only has to carry the parts: the battery and both hubs rest on the bars. It stays solid
+- **Floor:** a truss of big triangles, since it only has to carry the parts. Its nodes are the hub
+  screws (each lands where bars meet), the battery pocket's corners and middle (bars cross under
+  the battery), and points round the outline at least 45 mm apart (`MAURICE.floorNodeGap`),
+  triangulated (Delaunay) in the feature, so it follows the parts if they move; 3 mm bars
+  (`MAURICE.floorBar`). Zip-tie cables round any bar. It stays solid
   under everything standing on it (walls, the pocket, the lip, the switch's ribs, the bosses), round
   each hub screw (for its nylock) and round the strap's slots.
 - **Shape:** a shallow tray: 65 mm from the rim to the underside of its floor

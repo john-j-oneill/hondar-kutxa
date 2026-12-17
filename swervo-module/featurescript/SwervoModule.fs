@@ -1811,7 +1811,7 @@ const MAURICE = { "size" : 281 * millimeter, "backReach" : 140.5 * millimeter,  
                   "pin" : 1.6 * millimeter,
                   "faceGap" : 0.5 * millimeter,        // between the tray's front wall and the face (a part of its own)
                   "holdReach" : 10 * millimeter, "holdLength" : 15 * millimeter,   // tabs over the battery's far end (see below)
-                  "floorTruss" : 40 * millimeter, "floorBar" : 3 * millimeter,   // the floor's a truss of triangles: their grid, and its bars
+                  "floorNodeGap" : 45 * millimeter, "floorBar" : 3 * millimeter,   // the floor's a truss: outline nodes at least this apart, and its bars
                   "wireNotch" : 20 * millimeter,       // the notches for each module's wires (wide, and deep from the rim)...
                   "wireThroat" : 5 * millimeter,       // ...narrowing to this at the rim, so the cables stay in with the lid off
                   "lip" : 6 * millimeter, "lipThick" : 2 * millimeter, // a rib on the floor inside the door: the battery stays put if the door opens
@@ -2252,40 +2252,57 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                 "targets" : doorAll, "operationType" : BooleanOperationType.SUBTRACTION });
         setProperty(context, { "entities" : doorAll, "propertyType" : PropertyType.NAME, "value" : "Maurice battery door (printed in place)" });
 
-        // ---- The floor, lightened: it only has to carry the parts, so it's a truss of triangles (M.floorTruss grid, M.floorBar
-        // bars). Kept solid under everything that stands on it (found from the part itself, just above the floor, so nothing
+        // ---- The floor, lightened: it only has to carry the parts, so it's a truss of triangles between nodes at the hub
+        // screws, the battery pocket's corners and round the outline (M.floorNodeGap apart; M.floorBar bars). Kept solid under everything that stands on it (found from the part itself, just above the floor, so nothing
         // needs listing), round each hub screw (its nylock) and round the strap's slots. Cables tie to the bars anywhere ----
         {
             const tray = qContainsPoint(qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), vector(0 * mm, -(Eb - M.bowBack) + W / 2, (bottom + top) / 2));
-            const L = M.floorTruss;
-            const hT = L * sqrt(3) / 2;
-            const k = 1 - (M.floorBar / 2) / (L / (2 * sqrt(3)));            // each hole: its triangle shrunk by half a bar all round
+            // the nodes: the hub screws (so they land where bars meet), the battery pocket's corners and middle (so bars cross
+            // under the battery), then the floor's outline
+            // (inside the walls), dropping any node nearer than M.floorNodeGap to one already taken
+            var cand = floorKeep;
+            for (var bc in [vector(bx0, by0), vector(bx1, by0), vector(bx1, by1), vector(bx0, by1), vector((bx0 + bx1) / 2, (by0 + by1) / 2)])
+                cand = append(cand, bc);
+            for (var op in plus(W))
+                cand = append(cand, op);
+            var nodes = [];
+            for (var ci = 0; ci < size(cand); ci += 1)
+            {
+                var near = false;
+                for (var nd in nodes)
+                {
+                    if (norm(cand[ci] - vector(nd[0] * mm, nd[1] * mm)) < (ci < size(floorKeep) + 5 ? 1 * mm : M.floorNodeGap))
+                        near = true;
+                }
+                if (!near)
+                    nodes = append(nodes, [cand[ci][0] / mm, cand[ci][1] / mm]);
+            }
+            const tris = delaunay2d(nodes);
             const span = FRAME.robotSize / 2;
             const tsId = id + "trussSketch";
             const ts = newSketchOnPlane(context, tsId, { "sketchPlane" : plane(vector(0 * mm, 0 * mm, bottom - 1 * mm), vector(0, 0, 1), vector(1, 0, 0)) });
             var nTri = 0;
-            const nj = ceil(span / hT);
-            const ni = ceil(span / L) + 1;
-            for (var j = -nj; j <= nj; j += 1)
+            for (var t in tris)
             {
-                const y0 = j * hT;
-                const xo = abs(j) % 2 == 0 ? 0 * mm : L / 2;
-                for (var i = -ni; i <= ni; i += 1)
-                {
-                    const xa = xo + i * L;
-                    for (var tri in [[vector(xa, y0), vector(xa + L, y0), vector(xa + L / 2, y0 + hT)],
-                            [vector(xa + L / 2, y0 + hT), vector(xa + L * 1.5, y0 + hT), vector(xa + L, y0)]])
-                    {
-                        const c = (tri[0] + tri[1] + tri[2]) / 3;
-                        var pts = [];
-                        for (var tp in tri)
-                            pts = append(pts, c + (tp - c) * k);
-                        pts = append(pts, pts[0]);
-                        skPolyline(ts, "t" ~ toString(nTri), { "points" : pts });
-                        nTri += 1;
-                    }
-                }
+                // the hole: the triangle shrunk by half a bar all round (about its incentre); skip it if that leaves it tiny
+                const va = vector(nodes[t[0]][0] * mm, nodes[t[0]][1] * mm);
+                const vb = vector(nodes[t[1]][0] * mm, nodes[t[1]][1] * mm);
+                const vc = vector(nodes[t[2]][0] * mm, nodes[t[2]][1] * mm);
+                const la = norm(vb - vc);
+                const lb = norm(vc - va);
+                const lc = norm(va - vb);
+                const per = la + lb + lc;
+                const area = abs((vb[0] - va[0]) * (vc[1] - va[1]) - (vb[1] - va[1]) * (vc[0] - va[0])) / 2;
+                const rIn = 2 * area / per;
+                if (rIn < M.floorBar / 2 + 3 * mm)
+                    continue;
+                const ic = (va * la + vb * lb + vc * lc) / per;
+                const k = (rIn - M.floorBar / 2) / rIn;
+                skPolyline(ts, "t" ~ toString(nTri), { "points" : [ic + (va - ic) * k, ic + (vb - ic) * k, ic + (vc - ic) * k, ic + (va - ic) * k] });
+                nTri += 1;
             }
+            if (nTri == 0)
+                throw regenError("The floor's truss came out with no holes.", []);
             skSolve(ts);
             opExtrude(context, id + "truss", { "entities" : qSketchRegion(tsId), "direction" : vector(0, 0, 1),
                     "endBound" : BoundingType.BLIND, "endDepth" : floorTop + 0.01 * mm - (bottom - 1 * mm) });
@@ -5415,4 +5432,78 @@ function screwSize(len is ValueWithUnits) returns ValueWithUnits
             best = l;
     }
     return best * millimeter;
+}
+
+/** Delaunay triangulation (Bowyer-Watson) of 2D points given as unitless [x, y]: index triples. */
+function delaunay2d(p is array) returns array
+{
+    const n = size(p);
+    var minX = inf;
+    var minY = inf;
+    var maxX = -inf;
+    var maxY = -inf;
+    for (var q in p)
+    {
+        minX = min(minX, q[0]);
+        minY = min(minY, q[1]);
+        maxX = max(maxX, q[0]);
+        maxY = max(maxY, q[1]);
+    }
+    const d = max(maxX - minX, maxY - minY) * 20 + 1;
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    var pts = concatenateArrays([p, [[cx - d, cy - d], [cx + d, cy - d], [cx, cy + d]]]);
+    var tris = [[n, n + 1, n + 2]];
+    for (var i = 0; i < n; i += 1)
+    {
+        var bad = [];
+        var keep = [];
+        for (var t in tris)
+        {
+            if (inCircumcircle(pts, t, pts[i]))
+                bad = append(bad, t);
+            else
+                keep = append(keep, t);
+        }
+        var edges = [];
+        for (var t in bad)
+            edges = concatenateArrays([edges, [[t[0], t[1]], [t[1], t[2]], [t[2], t[0]]]]);
+        tris = keep;
+        for (var a = 0; a < size(edges); a += 1)
+        {
+            var shared = false;
+            for (var b = 0; b < size(edges); b += 1)
+            {
+                if (a != b && ((edges[a][0] == edges[b][0] && edges[a][1] == edges[b][1]) || (edges[a][0] == edges[b][1] && edges[a][1] == edges[b][0])))
+                    shared = true;
+            }
+            if (!shared)
+                tris = append(tris, [edges[a][0], edges[a][1], i]);
+        }
+    }
+    var out = [];
+    for (var t in tris)
+    {
+        if (t[0] < n && t[1] < n && t[2] < n)
+            out = append(out, t);
+    }
+    return out;
+}
+
+/** Whether point q is strictly inside the circumcircle of triangle t (indices into pts; unitless [x, y]). */
+function inCircumcircle(pts is array, t is array, q is array) returns boolean
+{
+    const a = pts[t[0]];
+    const b = pts[t[1]];
+    const c = pts[t[2]];
+    const d = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1]));
+    if (abs(d) < 1e-12)
+        return false;
+    const a2 = a[0] * a[0] + a[1] * a[1];
+    const b2 = b[0] * b[0] + b[1] * b[1];
+    const c2 = c[0] * c[0] + c[1] * c[1];
+    const ux = (a2 * (b[1] - c[1]) + b2 * (c[1] - a[1]) + c2 * (a[1] - b[1])) / d;
+    const uy = (a2 * (c[0] - b[0]) + b2 * (a[0] - c[0]) + c2 * (b[0] - a[0])) / d;
+    const r2 = (a[0] - ux) * (a[0] - ux) + (a[1] - uy) * (a[1] - uy);
+    return (q[0] - ux) * (q[0] - ux) + (q[1] - uy) * (q[1] - uy) < r2 - 1e-9;
 }

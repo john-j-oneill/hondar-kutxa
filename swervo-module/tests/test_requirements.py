@@ -308,7 +308,7 @@ def test_A3_battery_swaps_with_the_lid_on():
     assert "doorShape" in code and "pinBore" in code and "latchPost" in code
     # a lip inside the door keeps the battery in if the door opens; the opening clears it
     assert "M.wireThroat" in code   # the wire notches hold their cables with the lid off
-    assert "M.floorTruss" in code and "trussKeep" in code   # the floor's a truss, kept solid under what stands on it
+    assert "delaunay2d(nodes)" in code and "trussKeep" in code   # the floor's a truss, kept solid under what stands on it
     assert "wireNotch" in code and "run into the dovetail bosses" in code   # a wire notch for each module, clear of the bosses
     assert "strapSlotBack" in code and "strapSlotFront" in code and "sxc + sHalf > hx0" in code   # the cinch clears the hub
     assert "holdBack" in code and "holdFront" in code and "holdEnd" in code   # tabs hold the battery down at its far end
