@@ -343,7 +343,11 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
   teeth down.
 - **Lid** (on by default): a 3 mm plate over the middle and all three arms, sitting
   on the rim and kept in place by short lips inside the walls (3.5 mm deep, clear of the
-  batteries' tabs); it lifts off. Only the face stays open; the switch pokes up through a hole
+  batteries' tabs), and **7 M3 × 8 countersunk screws** (`#swervo_mauriceLidScrew`) hold it down
+  into heat-set inserts in blocks inside the rim (2 back, 2 front, 2 right, 1 left: the door's the
+  rest of that wall), so lid and tray make a closed box, much stiffer against twisting. The heads
+  sit flush in 45° countersinks (which print without supports: the lid prints top face down).
+  The blocks' undersides slope at 45° into the walls. Loctite on the screws, as for any insert. Only the face stays open; the switch pokes up through a hole
   and the battery comes out by its door. It prints top face down, so the lips stand up and the **branding** (the
   two lines in "Branding on the lid", default "Onervine" over "Ventures", Open Sans Bold, 22 mm
   tall, and above it the Onervine logo, an I standing through a gear O 60 mm across; all inlaid

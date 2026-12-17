@@ -1812,6 +1812,8 @@ const MAURICE = { "size" : 281 * millimeter, "backReach" : 140.5 * millimeter,  
                   "faceGap" : 0.5 * millimeter,        // between the tray's front wall and the face (a part of its own)
                   "holdReach" : 10 * millimeter, "holdLength" : 15 * millimeter,   // tabs over the battery's far end (see below)
                   "floorNodeGap" : 45 * millimeter, "floorBar" : 3 * millimeter,   // the floor's a truss: outline nodes at least this apart, and its bars
+                  "lidScrew" : 8 * millimeter,         // the lid's M3 countersunk screws (3 mm of lid, then into a 5.7 mm insert)...
+                  "lidBlock" : 7 * millimeter,         // ...in blocks inside the rim this deep from the wall (9 mm wide, 45 degrees under)
                   "wireNotch" : 20 * millimeter,       // the notches for each module's wires (wide, and deep from the rim)...
                   "wireThroat" : 5 * millimeter,       // ...narrowing to this at the rim, so the cables stay in with the lid off
                   "lip" : 6 * millimeter, "lipThick" : 2 * millimeter, // a rib on the floor inside the door: the battery stays put if the door opens
@@ -2139,6 +2141,70 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             }
         }
 
+        // ---- The lid's screws: M3 countersunk into heat-set inserts in blocks inside the rim (a blind joint: inserts, Loctite),
+        // so lid and tray make a closed box, stiff against twisting. Two on the back wall, two on the right, one on the left
+        // (the door's the rest of it), two on the front: clear of the door, the switch, the wire notches and the dovetail
+        // screws' key room. Each block's underside slopes at 45 degrees into the wall (no supports) ----
+        var lidScrews = [];                                                  // [the wall's inside, the way in, which wall]
+        for (var sx in [-1, 1])
+        {
+            lidScrews = append(lidScrews, [vector(sx * 35 * mm, -(Eb - W - bowBackAt(sx * 35 * mm))), vector(0, 1), "B"]);
+            lidScrews = append(lidScrews, [vector(sx * 65 * mm, front - W), vector(0, -1), "F"]);
+            lidScrews = append(lidScrews, [vector(E - W - bowAt(sx * 35 * mm), sx * 35 * mm), vector(-1, 0), "R"]);
+        }
+        lidScrews = append(lidScrews, [vector(-(E - W - bowAt(-35 * mm)), -35 * mm), vector(1, 0), "L"]);
+        if (-35 * mm + 4.5 * mm > by0 - 5 * mm)
+            throw regenError("A lid screw block runs into the battery door.", []);
+        const lbD = M.lidBlock;
+        const lbH = 8 * mm;                                                  // its inner face's height under the rim: the slope stays 2 mm under
+                                                                             // the insert's hole (touching it made a non-manifold cut)
+        var lidHoles = [];
+        for (var li = 0; li < size(lidScrews); li += 1)
+        {
+            const lc = lidScrews[li][0];
+            const ln = lidScrews[li][1];
+            const lw = lidScrews[li][2];
+            const lbid = id + ("lidBlock" ~ toString(li));
+            // in plan: from its straight inner edge back to the middle of the wall, following the wall's bow (so it neither pokes
+            // out of the wall nor leaves a gap); then cut to a 45 degree underside
+            const tan = vector(-ln[1], ln[0]);
+            var plan = [];
+            for (var k = 0; k <= 6; k += 1)
+            {
+                const q = lc + tan * (-4.5 + k * 1.5) * mm;                 // along the wall, then onto its middle
+                plan = append(plan, lw == "B" ? vector(q[0], -(Eb - W / 2 - bowBackAt(q[0]))) :
+                        (lw == "F" ? vector(q[0], front - W / 2) :
+                        (lw == "R" ? vector(E - W / 2 - bowAt(q[1]), q[1]) : vector(-(E - W / 2 - bowAt(q[1])), q[1]))));
+            }
+            const inner = lc + vector(ln[0], ln[1]) * lbD;
+            plan = concatenateArrays([plan, [inner + tan * 4.5 * mm, inner - tan * 4.5 * mm, plan[0]]]);
+            const blockPlan = prismXY(context, lbid + "plan", top - lbH - lbD - 10 * mm, top, plan);   // (the slope cuts its bottom off)
+            const lbOut = W + 5 * mm;
+            var slope;
+            if (ln[0] != 0)
+            {
+                const xi = lc[0] + ln[0] * (lbD + 1 * mm);
+                const xo = lc[0] - ln[0] * lbOut;
+                slope = prismXZ(context, lbid + "slope", lc[1] - 6 * mm, lc[1] + 6 * mm, [vector(xi, top + 1 * mm), vector(xo, top + 1 * mm),
+                        vector(xo, top - lbH - lbD - lbOut), vector(xi, top - lbH + 1 * mm), vector(xi, top + 1 * mm)]);
+            }
+            else
+            {
+                const yi = lc[1] + ln[1] * (lbD + 1 * mm);
+                const yo = lc[1] - ln[1] * lbOut;
+                slope = prismYZ(context, lbid + "slope", lc[0] - 6 * mm, lc[0] + 6 * mm, [vector(yi, top + 1 * mm), vector(yo, top + 1 * mm),
+                        vector(yo, top - lbH - lbD - lbOut), vector(yi, top - lbH + 1 * mm), vector(yi, top + 1 * mm)]);
+            }
+            opBoolean(context, lbid + "cut", { "tools" : qUnion([blockPlan, slope]), "operationType" : BooleanOperationType.INTERSECTION });
+            adds = append(adds, qUnion([blockPlan, slope, qCreatedBy(lbid + "cut", EntityType.BODY)]));
+            const hc = lc + vector(ln[0], ln[1]) * (lbD / 2 + 0.5 * mm);
+            lidHoles = append(lidHoles, hc);
+            fCylinder(context, id + ("lidInsert" ~ toString(li)), { "bottomCenter" : vector(hc[0], hc[1], top - HOUSING_FIXED.insertDepth),
+                    "topCenter" : vector(hc[0], hc[1], top + 1 * mm), "radius" : HOUSING_FIXED.insertHole / 2 });
+            cuts = append(cuts, qCreatedBy(id + ("lidInsert" ~ toString(li)), EntityType.BODY));
+        }
+        setVariable(context, "swervo_mauriceLidScrew", M.lidScrew);
+
         // ---- Put it together: hollow the shell, then add the parts inside, then the holes ----
         opBoolean(context, id + "hollow", { "tools" : cavity, "targets" : shell, "operationType" : BooleanOperationType.SUBTRACTION });
         adds = concatenateArrays([[shell], adds]);
@@ -2421,6 +2487,22 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             }
             opBoolean(context, id + "lidJoin", { "tools" : qUnion(lidParts), "operationType" : BooleanOperationType.UNION });
             const lidBody = qUnion(lidParts);
+            // its screw holes, countersunk at 45 degrees for the M3 flat heads (it prints top face down: the cones open onto the bed)
+            var lidCuts = [];
+            for (var hi = 0; hi < size(lidHoles); hi += 1)
+            {
+                const h = lidHoles[hi];
+                fCylinder(context, id + ("lidHole" ~ toString(hi)), { "bottomCenter" : vector(h[0], h[1], top - 1 * mm), "topCenter" : vector(h[0], h[1], top + lt + 1 * mm),
+                        "radius" : HOUSING_FIXED.clearanceHole / 2 });
+                // (its narrow end inside the hole, not on its wall: edge-on-edge makes a non-manifold cut)
+                fCone(context, id + ("lidSink" ~ toString(hi)), { "bottomCenter" : vector(h[0], h[1], top + lt - 2.11 * mm), "topCenter" : vector(h[0], h[1], top + lt + 0.01 * mm),
+                        "bottomRadius" : 1.5 * mm, "topRadius" : 3.62 * mm });
+                lidCuts = concatenateArrays([lidCuts, [qCreatedBy(id + ("lidHole" ~ toString(hi)), EntityType.BODY), qCreatedBy(id + ("lidSink" ~ toString(hi)), EntityType.BODY)]]);
+                if (params.includeCots)
+                    cotsFlatScrew(context, id + ("lidScrewCots" ~ toString(hi)), vector(h[0], h[1], top + lt), vector(0, 0, -1), M.lidScrew);
+            }
+            if (size(lidCuts) > 0)
+                opBoolean(context, id + "lidHoles", { "tools" : qUnion(lidCuts), "targets" : lidBody, "operationType" : BooleanOperationType.SUBTRACTION });
             // the hole for the switch: round its bezel (which stands up into the lid), 1 mm clear, so the rocker's reachable
             const swX = (px0 + px1) / 2;
             const swHalfX = SWITCH.bezelLong / 2 + 1 * mm;

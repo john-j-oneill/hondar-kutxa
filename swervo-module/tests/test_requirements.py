@@ -307,6 +307,7 @@ def test_A3_battery_swaps_with_the_lid_on():
     code = SRC[SRC.index("export const swervoMaurice"):]
     assert "doorShape" in code and "pinBore" in code and "latchPost" in code
     # a lip inside the door keeps the battery in if the door opens; the opening clears it
+    assert "lidInsert" in code and "lidSink" in code   # the lid screws down into inserts (a closed box)
     assert "M.wireThroat" in code   # the wire notches hold their cables with the lid off
     assert "delaunay2d(nodes)" in code and "trussKeep" in code   # the floor's a truss, kept solid under what stands on it
     assert "wireNotch" in code and "run into the dovetail bosses" in code   # a wire notch for each module, clear of the bosses
