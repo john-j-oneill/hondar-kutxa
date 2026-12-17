@@ -1810,6 +1810,7 @@ const MAURICE = { "size" : 281 * millimeter, "backReach" : 140.5 * millimeter,  
                   "knuckle" : 3.5 * millimeter,        // ... its hinge knuckles' radius, and the pin's
                   "pin" : 1.6 * millimeter,
                   "faceGap" : 0.5 * millimeter,        // between the tray's front wall and the face (a part of its own)
+                  "holdReach" : 10 * millimeter, "holdLength" : 15 * millimeter,   // tabs over the battery's far end (see below)
                   "lip" : 6 * millimeter, "lipThick" : 2 * millimeter, // a rib on the floor inside the door: the battery stays put if the door opens
                   "keyRoom" : 25 * millimeter };       // clear in front of each dovetail screw's head, for a hex key's short arm
 const MAURICE_SHRINK_BOUNDS = { (unitless) : [-2, 0, 2] } as RealBoundSpec;
@@ -2006,6 +2007,22 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                 vector(keeperX + 9 * mm, by1), vector(bx1, by1), vector(bx1, by0), vector(xBack, by0), vector(xBack, by0 - W)];
         adds = append(adds, prismXY(context, id + "pocket", floorTop - 0.01 * mm, floorTop + M.pocketWall, pocketPts));
         const byc = (by0 + by1) / 2;
+        // hold-downs: tabs reaching M.holdReach over the battery's top from the pocket's walls at its far end (back, front and
+        // the end wall), so it can't bounce out. Undersides 1 mm over the battery at the wall, rising at OVERHANG (no
+        // supports); only at the far end, so the door end still tips up over the lip to come out
+        const hz0 = floorTop + R.thick + 1 * mm;
+        const hzTip = hz0 + M.holdReach * tan(OVERHANG);
+        const hzTop = hzTip + 2 * mm;
+        const hzLow = floorTop + M.pocketWall - 1 * mm;
+        const hL = M.holdReach;
+        adds = append(adds, prismYZ(context, id + "holdBack", bx1 - M.holdLength, bx1, [vector(by0 - W, hzLow), vector(by0, hzLow), vector(by0, hz0),
+                vector(by0 + hL, hzTip), vector(by0 + hL, hzTop), vector(by0 - W, hzTop), vector(by0 - W, hzLow)]));
+        adds = append(adds, prismYZ(context, id + "holdFront", bx1 - M.holdLength, bx1, [vector(by1 + W, hzLow), vector(by1 + W, hzTop), vector(by1 - hL, hzTop),
+                vector(by1 - hL, hzTip), vector(by1, hz0), vector(by1, hzLow), vector(by1 + W, hzLow)]));
+        adds = append(adds, prismXZ(context, id + "holdEnd", byc - M.holdLength, byc + M.holdLength, [vector(bx1 + W, hzLow), vector(bx1 + W, hzTop),
+                vector(bx1 - hL, hzTop), vector(bx1 - hL, hzTip), vector(bx1, hz0), vector(bx1, hzLow), vector(bx1 + W, hzLow)]));
+        if (hzTop > top - 3 * mm)
+            throw regenError("The battery's hold-downs reach the rim.", []);
         fCuboid(context, id + "scoop", { "corner1" : vector(xIn(byc) - 1 * mm, byc - 15 * mm, floorTop - 2.5 * mm), "corner2" : vector(xIn(byc) + 20 * mm, byc + 15 * mm, floorTop + 1 * mm) });
         cuts = append(cuts, qCreatedBy(id + "scoop", EntityType.BODY));
         // the lip: in two, with a gap for fingers over the scoop; it stops short of the latch keeper's swing at the front

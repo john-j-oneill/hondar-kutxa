@@ -288,6 +288,10 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
   past a barbed post rising from the floor; pull the grip on the outside to open it. Inside the door
   a 6 mm lip on the floor (`MAURICE.lip`, in two pieces with a finger gap over the scoop) keeps
   the battery in even if the door opens; the opening is tall enough to lift the battery over it.
+  At the far end three tabs reach 10 mm over the battery's top (`MAURICE.holdReach`), from the
+  pocket's back, front and end walls, so it can't bounce up: 1 mm clear at the wall, their
+  undersides rising at 30° (no supports). They're only at the far end, so the door end still tips
+  up over the lip.
   A swap: open the door, lift the battery's end over the lip by the scoop, slide it out, swap the
   plug, slide the next one in, close the door. Charge them on REV's charger (no charge port: you've
   got spares). After printing, work the door and the latch a few times to free them.
