@@ -190,7 +190,7 @@ def test_B5_screw_lengths_from_common_kits():
 
 
 def test_B6_one_insert_size():
-    assert F["insertHole"] == H["insertHole"] == 4.0
+    assert F["insertHole"] == H["insertHole"] and 4.0 <= H["insertHole"] <= 4.5   # one size, set by the hole coupon
     assert F["insertDepth"] == H["insertDepth"]
 
 

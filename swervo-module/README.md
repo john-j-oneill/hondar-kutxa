@@ -537,7 +537,7 @@ Bought parts:
 | 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength`. The motor kit's 75 mm shaft is too short: a REV 5 × 135 mm hex shaft (REV-41-1349, 4-pack), cut down | 4.40 |
 | 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength`. Cut from the motor kit's 75 mm shaft | 0 |
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–164 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) | 2.60 |
-| 21 | M3 heat-set inserts, M3 × 5.7 mm, 4.6 mm across (4.0 mm hole, 7 mm deep where blind) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 4 frame dovetails, 1 flush in the −Y axle cap (axle bolt; a short one with "Axle cap with a short insert" ticked) | 0.80 |
+| 21 | M3 heat-set inserts, M3 × 5.7 mm, 4.6 mm across (4.2 mm hole, from the hole coupon; 7 mm deep where blind) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 4 frame dovetails, 1 flush in the −Y axle cap (axle bolt; a short one with "Axle cap with a short insert" ticked) | 0.80 |
 | 1 | M3 × 50 (`#swervo_axleBolt`), threadlocker, snug only (fingertip force on the short arm of the key) | head flush in a pocket in the +Y axle cap, right through the axle into the heat-set insert in the −Y axle cap: clamps both 608 inner rings and pulls the two halves together | 0.05 |
 | 4 | M3 × 8 (`#swervo_armScrew`) | fork arms to fork top (heads sunk into the plate) | · |
 | 4 | M3 × ~16 | top plate to posts | · |

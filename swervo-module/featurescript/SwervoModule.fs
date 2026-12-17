@@ -135,7 +135,7 @@ const FORK_FIXED = {
     "axleTubeRadius" : 7 * millimeter,  // Axle tube radius (between the wheels, under the pinion)
     "journalDiameter" : 8 * millimeter, // Journal diameter (into the 608s)
     "collarRadius" : 5.5 * millimeter,  // Collar radius (presses on the 608 inner ring)
-    "insertHole" : 4.0 * millimeter,    // Heat-set insert hole diameter (fork arm tongues)
+    "insertHole" : 4.2 * millimeter,    // Heat-set insert hole diameter (fork arm tongues): 4.2 from the hole coupon (4.0 too tight)
     "insertDepth" : 7.0 * millimeter,   // Heat-set insert hole depth (M3 x 5.7 inserts, OD 4.6: 1 mm spare for the plastic they push down)
     "layerHeight" : 0.2 * millimeter,   // (replaced by the dialog's layer height when floating-hole layers are ticked)
     // ---- Bevel gears
@@ -221,7 +221,8 @@ const HOUSING_FIXED = {
     // ---- Fasteners
     "layerHeight" : 0.2 * millimeter,   // (replaced by the dialog's layer height when floating-hole layers are ticked)
     "clearanceHole" : 3.4 * millimeter, // M3 clearance hole
-    "insertHole" : 4.0 * millimeter,   // M3 heat-set insert hole (M3 x 5.7, OD 4.6)
+    "insertHole" : 4.2 * millimeter,   // M3 heat-set insert hole (M3 x 5.7, OD 4.6): 4.2 from the hole coupon (up to 4.1 too tight;
+                                       // 4.2 still pushes a little plastic up round the mouth: the coupon now tries 4.0-4.4)
     "insertDepth" : 7.0 * millimeter   // ... and its depth where blind
 };
 
