@@ -182,8 +182,36 @@ are in two rows 38.1 mm apart, one in every rail gap; its #10 holes take the 0.6
 its 76.2 mm spacing. It sits between the BL module's connector block and the right-hand end, its
 servo ports facing up or toward the middle (check which face they're on before you bolt it down).
 
-Set each AS5600 board to 3.3 V (on most boards that's a jumper or which pin you power it from),
-so its output stays within the hub's 0–3.3 V analog range.
+### AS5600 boards
+
+**Buy the 3.3 V variant**, the one sold as "AS5600 Magnetic Encoder 3.3V 12bit" (for example
+WWZMDiB's 4-pack on Amazon). It comes wired for 3.3 V: a 0 Ω resistor (R1) ties the chip's
+VDD5V and VDD3V3 pins together, which is the AS5600's 3.3 V setup, so there's nothing to change.
+Powered from 3.3 V, its analog output swings 0–3.3 V: just the hub's analog range.
+
+- **Never give it 5 V.** With VDD3V3 tied to the supply, 5 V goes straight into a pin rated for
+  about 3.6 V. (A board in the 5 V setup, with VDD3V3 only on a capacitor, would need the two
+  pins bridged before it works at 3.3 V, and powered from 5 V its output would go past 3.3 V.)
+- **Three wires, on the 3-pin header (P2):** pin 1 VDD (3.3 V), pin 2 OUT, pin 3 GND. Solder
+  flying leads to them: flat, so they clear the servo pulley, and they don't shake loose as
+  Dupont plugs do.
+- **Tie DIR.** It runs straight to the 4-pin header's pin 1 (P1) with no pull resistor, and the
+  datasheet says it mustn't float. Solder a short jumper on the back from P1 pin 1 to P2 pin 3
+  (GND): the angle then counts up clockwise (to VDD, counter-clockwise). Either is fine, since the
+  code can flip the sign; just make all four the same.
+- Leave SCL, SDA and GPO (P1 pins 2–4) unconnected: the board pulls SCL and SDA up and GPO down.
+- **To check one:** power it from 3.3 V and turn the magnet: OUT sweeps 0 to about 3.3 V.
+
+**With basic wiring** (the Maurice, no hat): each of the hub's two analog ports takes two AS5600s,
+on a Y. Buy a kit of 4-pin JST-PH 2.0 pigtails with in-line mates (for example 10 pairs with
+10 cm leads, about $9) rather than crimping PH yourself:
+
+- At the hub: one pigtail per analog port (the end that's the plain PH housing plugs onto the
+  hub's pins). Its 3.3 V and GND split to both boards; its two signal wires go one to each
+  board's OUT. Match the wires to REV's analog port pinout, not to their colours.
+- At each module: a pair in the lead (one pin spare), just inside the tray at the corner wire
+  notch, so a module comes off with one pull. 6 of the 10 pairs in all.
+- Solder extension wire (22–26 AWG) between: the leads are only 10 cm.
 
 ## Routing
 

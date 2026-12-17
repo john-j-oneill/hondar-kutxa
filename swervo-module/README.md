@@ -514,7 +514,7 @@ Bought parts:
 | 2 | 6003-2RS bearing (17×35×10) | steering: lower (locating) and upper (floating) | 2.40 |
 | 1 | REV HD Hex motor + UltraPlanetary kit (REV-41-1600), built with only its 5:1 cartridge | 6 × M3 on a 32 mm circle; output disc 22 mm, 6 mm proud, with a 5 mm hex socket. The kit also has 3:1 and 4:1 cartridges (spares), a 75 mm hex shaft (cut the stub below from it) and a motor cable and sensor cable | 50 |
 | 1 | MG995 servo with its round disc horn and centre screw | | 4.50 |
-| 1 | AS5600 board + 4 × 2 mm diametric magnet (`magnetDia`, `magnetThick`) | magnet is printed into the servo pulley; it must be diametrically magnetized (most loose disc magnets are axial and won't work; AS5600 boards usually come with a suitable one) | 2.50 |
+| 1 | AS5600 board, the 3.3 V variant (see WIRING.md), + 4 × 2 mm diametric magnet (`magnetDia`, `magnetThick`) | magnet is printed into the servo pulley; it must be diametrically magnetized (most loose disc magnets are axial and won't work; AS5600 boards usually come with a suitable one) | 2.50 |
 | 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength`. The motor kit's 75 mm shaft is too short: a REV 5 × 135 mm hex shaft (REV-41-1349, 4-pack), cut down | 4.40 |
 | 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength`. Cut from the motor kit's 75 mm shaft | 0 |
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–164 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) | 2.60 |
