@@ -304,8 +304,9 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
   to nylocks underneath. It stops just short of the back dovetails' bosses.
 - **Front right (under the lid): the Servo Hub** lying flat, plugs up, 4 M3s
   (`#swervo_mauriceServoHubScrew`, with washers: its holes are #10) down through the floor.
-- **Right arm: the REV switch** in a small panel at the rim, on two ribs 20 mm apart (its underside
-  prints as a short bridge), rocker up; it snaps in. Its bezel stands up through a hole in the lid (1 mm clear round it).
+- **Right arm: the REV switch** in a small panel at the rim, rocker up; it snaps in. The panel's
+  no wider than its two ribs, which stand right under the hole's long edges (the switch's body
+  drops between them), so it prints without supports: only the hole's ends are bridged, 11 mm. Its bezel stands up through a hole in the lid (1 mm clear round it).
 - **Module wiring (basic):** a 20 × 20 mm notch from the rim in each side arm's end wall, beside
   the middle square's corner, one for each module (`MAURICE.wireNotch`). It narrows at 45° to a
   5 mm throat at the rim (`MAURICE.wireThroat`), like a comb: press each cable in by its middle (the

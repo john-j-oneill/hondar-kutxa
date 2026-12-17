@@ -1800,7 +1800,7 @@ const MAURICE = { "size" : 281 * millimeter, "backReach" : 140.5 * millimeter,  
                   "faceInset" : 20 * millimeter,                                  // the face basket, moved in from the robot's front edge
                   "wall" : 3 * millimeter, "floor" : 4 * millimeter, "cornerGap" : 2 * millimeter,
                   "stopHeight" : 30 * millimeter, "strapWidth" : 22 * millimeter, "strapSlot" : 4 * millimeter,   // the battery strap, and its floor slots across
-                  "panelRibs" : [-11 * millimeter, 11 * millimeter],   // the switch panel's two ribs (y): clear of the dovetail screws' key room
+                  "panelRibs" : [-6.5 * millimeter, 6.5 * millimeter], // the switch panel's two ribs (y): right under the hole's long edges
                   "ribThick" : 2 * millimeter,
                   "bow" : 20 * millimeter,             // the side walls bow in this much at their middles (a gentler shape than a box)
                   "bowBack" : 15 * millimeter,         // ... and the back wall (the Control Hub sits just in front of it)
@@ -2069,9 +2069,12 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         }
         setVariable(context, "swervo_mauriceServoHubScrew", screwSizeUp(SERVO_HUB.flange + M.floor + 4 * mm + 0.5 * mm));
 
-        // ---- The REV switch: a small panel at the rim of the right arm, on two ribs 20 mm apart (its underside prints as a
-        // short bridge), rocker up; it snaps into the panel. Clear of the dovetail screws' key room. ----
+        // ---- The REV switch: a small panel at the rim of the right arm, rocker up; it snaps into the panel. The panel's no wider
+        // than its two ribs, which stand right under the hole's long edges (the body drops between them), so nothing sticks out
+        // flat beside the hole: only the hole's ends are bridged, 11 mm between the ribs. No supports. ----
         const ribs = M.panelRibs;
+        if (ribs[1] - M.ribThick / 2 < SWITCH.cutShort / 2 + 0.2 * mm || ribs[1] + M.ribThick / 2 < SWITCH.bezelShort / 2 + 0.5 * mm)
+            throw regenError("The switch panel's ribs must stand just outside the hole, and the panel cover the bezel.", []);
         const px0 = min(cHalf - 3 * mm, E - W - M.bow + 0.5 * mm - SWITCH.cutLong - 6 * mm);   // (the lid rests on its inner end)
         const px1 = E - W - M.bow + 0.5 * mm;                               // into the bowed wall at its middle
         if (px1 - px0 < SWITCH.cutLong + 4 * mm)
