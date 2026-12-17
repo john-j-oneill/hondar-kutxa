@@ -306,8 +306,8 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
   A swap: open the door, lift the battery's end over the lip by the scoop, slide it out, swap the
   plug, slide the next one in, close the door. Charge them on REV's charger (no charge port: you've
   got spares). After printing, work the door and the latch a few times to free them.
-- **Back (under the lid): the Control Hub** lying flat, plugs up, USB edge toward the front (lift the
-  lid to reach it), 4 M3s (`#swervo_mauriceHubScrew`) down through its mounting holes and the floor
+- **Back (under the lid): the Control Hub** lying flat, plugs up, USB edge toward the front (unscrew
+  the lid to reach it), 4 M3s (`#swervo_mauriceHubScrew`) down through its mounting holes and the floor
   to nylocks underneath. It stops just short of the back dovetails' bosses.
 - **Front right (under the lid): the Servo Hub** lying flat, plugs up, 4 M3s
   (`#swervo_mauriceServoHubScrew`, with washers: its holes are #10) down through the floor.

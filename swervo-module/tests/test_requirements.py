@@ -252,13 +252,13 @@ def test_J7_blind_insert_holes_have_room():
 # ---------------------------------------------------------------- 6. Assembly and service
 
 def test_A4_usb_reachable_in_the_maurice():
-    # the Control Hub stands in the middle square, under the lid, USB edge up: the lid only sits on lips (it lifts
-    # off), and the hub's top stays under the rim
+    # the Control Hub lies in the middle, under the lid, and its top stays under the rim; the lid comes off by its
+    # seven countersunk screws (it's screwed down to stiffen the tray), and nothing else covers the hub
     floor_top = FR["basketBottom"] + M["floor"]
     rim = H["topPlateZ"] + H["topPlateThickness"]
     assert floor_top + 0.5 + C["HUB"]["height"] <= rim - 0.5
-    lid_code = SRC.split("// ---- The lid")[1][:4000]
-    assert "lidLip" in lid_code and not re.search(r"insert|screw", lid_code.split("lidJoin")[0], re.I)
+    lid_code = SRC.split("// ---- The lid:")[1][:6000]
+    assert "lidLip" in lid_code and "lidSink" in lid_code
 
 
 # ---------------------------------------------------------------- 7. Frame
