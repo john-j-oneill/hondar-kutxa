@@ -1811,6 +1811,7 @@ const MAURICE = { "size" : 281 * millimeter, "backReach" : 140.5 * millimeter,  
                   "pin" : 1.6 * millimeter,
                   "faceGap" : 0.5 * millimeter,        // between the tray's front wall and the face (a part of its own)
                   "holdReach" : 10 * millimeter, "holdLength" : 15 * millimeter,   // tabs over the battery's far end (see below)
+                  "wireNotch" : 20 * millimeter,       // the notches for each module's wires (wide, and deep from the rim)
                   "lip" : 6 * millimeter, "lipThick" : 2 * millimeter, // a rib on the floor inside the door: the battery stays put if the door opens
                   "keyRoom" : 25 * millimeter };       // clear in front of each dovetail screw's head, for a hex key's short arm
 const MAURICE_SHRINK_BOUNDS = { (unitless) : [-2, 0, 2] } as RealBoundSpec;
@@ -2102,6 +2103,23 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             fCuboid(context, id + "faceCable", { "corner1" : vector(kp[0] - 12 * mm, front - W - 1 * mm, FRAME.faceKeystoneZ - 4 * mm),
                     "corner2" : vector(kp[0] + 12 * mm, front + 1 * mm, FRAME.faceKeystoneZ + MODULE_PORT.keystoneH + 4 * mm) });
             cuts = append(cuts, qCreatedBy(id + "faceCable", EntityType.BODY));
+        }
+
+        // ---- Basic wiring: a notch from the rim in each side arm's end wall, next to the middle square's corner, for each
+        // module's wires (they drop in from above; the lid closes it over). Clear of the dovetail's boss further out ----
+        const tailX = FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - u;   // the inner tails' line, across the side arms
+        const nx0 = cHalf + 1 * mm;
+        const nx1 = nx0 + M.wireNotch;
+        if (nx1 > tailX - boss - 1 * mm)
+            throw regenError("The module wire notches run into the dovetail bosses.", []);
+        for (var sx in [-1, 1])
+        {
+            for (var sy in [-1, 1])
+            {
+                const nid = id + ("wireNotch" ~ (sx > 0 ? "R" : "L") ~ (sy > 0 ? "F" : "B"));
+                fCuboid(context, nid, { "corner1" : vector(sx * nx0, sy * (a - W - 1 * mm), top - M.wireNotch), "corner2" : vector(sx * nx1, sy * (a + 1 * mm), top + 1 * mm) });
+                cuts = append(cuts, qCreatedBy(nid, EntityType.BODY));
+            }
         }
 
         // ---- Put it together: hollow the shell, then add the parts inside, then the holes ----

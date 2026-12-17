@@ -305,6 +305,9 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
   (`#swervo_mauriceServoHubScrew`, with washers: its holes are #10) down through the floor.
 - **Right arm: the REV switch** in a small panel at the rim, on two ribs 20 mm apart (its underside
   prints as a short bridge), rocker up; it snaps in. Its bezel stands up through a hole in the lid (1 mm clear round it).
+- **Module wiring (basic):** a 20 × 20 mm notch from the rim in each side arm's end wall, beside
+  the middle square's corner, one for each module (`MAURICE.wireNotch`). Its wires drop in from
+  above with their plugs on, and the lid closes the notch over them. Clear of the dovetail bosses.
 - **Left and back arms:** just the dovetails. The battery and the switch panel stay out of the
   dovetail screws' key room.
 - **Fitting order:** dovetail screws (Maurice on the robot, lid off), the hubs, then the battery.
