@@ -271,7 +271,7 @@ def test_F2_hubs_and_batteries_fit():
     # all inside the middle and clear of the dovetails, their bosses and the screws' key room
     a = (FR["robotSize"] - 2 * H["outerEdge"]) / 2 - H["innerEdge"] - FR["blockJut"]
     c_half = FR["robotSize"] / 2 - H["outerEdge"] - H["innerEdge"] - M["cornerGap"]
-    front = FR["robotSize"] / 2 - FR["basketWidth"] - M["faceInset"] + 1.5
+    front = FR["robotSize"] / 2 - FR["basketWidth"] - M["faceInset"] - M["faceGap"]
     E, W = M["size"] / 2, M["wall"]
     hub, bat, sh = C["HUB"], C["BATTERY"], C["SERVO_HUB"]
     assert hub["length"] / 2 <= a - W - 1

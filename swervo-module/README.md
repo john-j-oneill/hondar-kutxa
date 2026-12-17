@@ -247,11 +247,12 @@ between its rails, 8 and 24 mm below the rim, for the cable ring round the
 robot's middle (`FRAME.tieSlotZs`), and two rows of M3 holes (38.1 mm apart,
 `FRAME.innerHoleZs`) for bolting things to its middle side, such as the Servo Hub.
 
-### The Maurice (one big print, H2D-size)
+### The Maurice (a big tray and the face, H2D-size)
 
 Named for Maurice Donatello Grassley ("Mo D Grass"), the mothballed lawn-mowing robot it borrows
-from. **Swervo Maurice** is one printed tub in place of all four baskets. One basket to rule them
-all. It's 281 × 320.5 mm on the bed: the sides reach no further than the back (140.5 mm from the
+from. **Swervo Maurice** is one printed tray in place of the back and side baskets, and the face in the
+front bay, as its own part. One basket to rule them all (and the face to look cute). The tray is
+281 × 240 mm on the bed: the sides reach no further than the back (140.5 mm from the
 middle, just past the modules' inner dovetails; `MAURICE.size`, `MAURICE.backReach`), and from the
 back to the face, which sits 20 mm in from the robot's front edge (`MAURICE.faceInset`; it's a
 crab, the eyes needn't be at the very front). The side walls bow in 20 mm at their middles
@@ -260,15 +261,17 @@ where the dovetails are, through each dovetail screw's head and the 25 mm key ro
 so the screw goes in and the hex key turns it along its own axis; the bow fits in between. It fits an H2D in single-nozzle mode (325 × 320 mm;
 nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
 
-- **The front is the face basket**, built by the same code as ever (moved in 20 mm) and joined
-  on, so the eyes, eyebrows and their separate printed parts are as in the next section, but
+- **The front is the face basket**, built by the same code as ever (moved in 20 mm), a part of
+  its own: it touched the tray only along the tray's front wall, so it prints separately
+  (188 × 80 mm) and hangs on the front bay's two inner dovetails with their M3 × 10s like any
+  basket, 0.5 mm in front of the tray (`MAURICE.faceGap`). The eyes, eyebrows and their separate printed parts are as in the next section, but
   **without the webcam**, so the face part starts at the same height as the rest of the tray
   (it only needs to reach down to the bottoms of the eyes). **Face raised** (default 30 mm) stands the face part taller than the modules: its rim,
   the eyes and the brows go up together, so the eyes look out over the
   top plates. Up to 80 mm; the print is well under the H2D's 325 mm height either way.
 - **The rest** is a plus: the middle square (inside the modules' corners) with arms into the
-  left, right and back bays. The whole part hangs on the **inner** dovetail of every module face
-  (8 tails; the outer ones are past its edges), an M3 × 10 into each tail's insert as the
+  left, right and back bays. The tray hangs on the **inner** dovetail of every module face but
+  the front ones (6 tails; the outer ones are past its edges), an M3 × 10 into each tail's insert as the
   baskets. The modules need **Custom wiring unticked**: their connector
   blocks would sit inside it.
 - **Shape:** a shallow tray: 65 mm from the rim to the underside of its floor
@@ -329,7 +332,7 @@ It's outreach-only (the face), and it breaks P2 on purpose.
 Settings: the dovetail clearance (as the baskets), COTS parts, "Show what it
 holds" (placeholders), **Shrink compensation** (scales everything; PETG shrinks a few tenths of a
 percent, about the dovetails' clearance across 260 mm; keep the part under 325 mm if you scale it up) and **Rim band only**: just the top 15 mm
-of the tub (no face parts), a quick cheap print to check all eight slots drop onto the tails before
+of the tray and of the face (no eyes or the rest), a quick cheap print to check all eight slots drop onto the tails before
 the big one. Prints floor down as built.
 
 ### The face: eyes and webcam

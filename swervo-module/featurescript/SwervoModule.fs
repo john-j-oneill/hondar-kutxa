@@ -1809,6 +1809,7 @@ const MAURICE = { "size" : 281 * millimeter, "backReach" : 140.5 * millimeter,  
                   "doorGap" : 0.4 * millimeter,        // the battery door's print-in-place clearance (hinge, edges, latch)
                   "knuckle" : 3.5 * millimeter,        // ... its hinge knuckles' radius, and the pin's
                   "pin" : 1.6 * millimeter,
+                  "faceGap" : 0.5 * millimeter,        // between the tray's front wall and the face (a part of its own)
                   "lip" : 6 * millimeter, "lipThick" : 2 * millimeter, // a rib on the floor inside the door: the battery stays put if the door opens
                   "keyRoom" : 25 * millimeter };       // clear in front of each dovetail screw's head, for a hex key's short arm
 const MAURICE_SHRINK_BOUNDS = { (unitless) : [-2, 0, 2] } as RealBoundSpec;
@@ -1873,7 +1874,8 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         const Eb = M.backReach;                                            // the back arm's
         const a = g.xB - g.xMid;                                           // arms' half-width (between the modules' blocks)
         const cHalf = FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - HOUSING_FIXED.innerEdge - M.cornerGap;   // middle square
-        const front = FRAME.robotSize / 2 - FRAME.basketWidth - M.faceInset + 1.5 * mm;  // into the face basket's inner wall, so they join
+        const faceWall = FRAME.robotSize / 2 - FRAME.basketWidth - M.faceInset;     // the back of the face's inner wall
+        const front = faceWall - M.faceGap;                                          // the tray's front, just behind it
         if (front < cHalf + 1 * mm)
             throw regenError("MAURICE.faceInset is too big: the face basket would reach into the middle square.", []);
         const innerTail = FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - (2 * (-HOUSING_FIXED.outerEdge + FRAME.basketWidth / 2) - FRAME.outerTailU);
@@ -1924,6 +1926,8 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         const tailTop = top - FRAME.tailTopBelowPlate;
         var slotTools = [];
         var bossTools = [];
+        var frontSlots = [];
+        var frontBosses = [];
         for (var pos in [BasketPosition.BACK, BasketPosition.LEFT, BasketPosition.RIGHT, BasketPosition.FRONT])
         {
             const T = basketPlacement(pos);
@@ -1940,14 +1944,20 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                 fCuboid(context, id + ("boss" ~ tag), { "corner1" : vector(x0, pos == BasketPosition.FRONT ? u - boss : reachOut, bottom),
                         "corner2" : vector(x0 + endThick, u + boss, top) });
                 opTransform(context, id + ("bossMove" ~ tag), { "bodies" : qCreatedBy(id + ("boss" ~ tag), EntityType.BODY), "transform" : T });
-                bossTools = append(bossTools, qCreatedBy(id + ("boss" ~ tag), EntityType.BODY));
+                if (pos == BasketPosition.FRONT)                                   // (the front bay's are the face's)
+                    frontBosses = append(frontBosses, qCreatedBy(id + ("boss" ~ tag), EntityType.BODY));
+                else
+                    bossTools = append(bossTools, qCreatedBy(id + ("boss" ~ tag), EntityType.BODY));
                 var these = [dovetailSolid(context, id + ("slot" ~ tag), vector(xf, u, bottom - 1 * mm), n, c, 2 * mm, tailTop + c),
                         dovetailSolid(context, id + ("leadIn" ~ tag), vector(xf, u, bottom - 1 * mm), n, c + 1 * mm, 2 * mm, tailTop - FRAME.tailLength - 1 * mm)];
                 fCylinder(context, id + ("bolt" ~ tag), { "bottomCenter" : vector(xf - n[0] * 1 * mm, u, HOUSING_FIXED.topPlateZ - FRAME.screwDrop),
                         "topCenter" : vector(xf + n[0] * (endThick + 1 * mm), u, HOUSING_FIXED.topPlateZ - FRAME.screwDrop), "radius" : HOUSING_FIXED.clearanceHole / 2 });
                 these = append(these, qCreatedBy(id + ("bolt" ~ tag), EntityType.BODY));
                 opTransform(context, id + ("slotMove" ~ tag), { "bodies" : qUnion(these), "transform" : T });
-                slotTools = concatenateArrays([slotTools, these]);
+                if (pos == BasketPosition.FRONT)
+                    frontSlots = concatenateArrays([frontSlots, these]);
+                else
+                    slotTools = concatenateArrays([slotTools, these]);
                 // its M3 x 10: head on the boss's inside, through the backing into the tail's insert (as the baskets')
                 if (params.includeCots && !params.rimBandOnly)
                 {
@@ -2071,7 +2081,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         const maurice = qUnion(adds);
         const big = FRAME.robotSize;
         const outside = prismXY(context, id + "outside", bottom - 1 * mm, top + 1 * mm, [vector(-big, -big), vector(big, -big),
-                vector(big, front - 1 * mm), vector(-big, front - 1 * mm), vector(-big, -big)]);
+                vector(big, big), vector(-big, big), vector(-big, -big)]);
         const inside = prismXY(context, id + "outline", bottom - 2 * mm, top + 2 * mm, plus(0 * mm));
         opBoolean(context, id + "outsideOnly", { "tools" : inside, "targets" : outside, "operationType" : BooleanOperationType.SUBTRACTION });
         opBoolean(context, id + "trim", { "tools" : outside, "targets" : maurice, "operationType" : BooleanOperationType.SUBTRACTION });
@@ -2177,37 +2187,42 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                 "targets" : doorAll, "operationType" : BooleanOperationType.SUBTRACTION });
         setProperty(context, { "entities" : doorAll, "propertyType" : PropertyType.NAME, "value" : "Maurice battery door (printed in place)" });
 
-        // ---- The front: the face basket, as ever, joined on ----
+        // ---- The front: the face, a part of its own in the front bay (the tray only touched it along its front wall), hanging
+        // on that bay's two inner dovetails with their M3s like any basket ----
         const faceMates = basketBody(context, id + "face", mergeMaps(params, { "tailSlots" : false, "faceBottom" : bottom, "webcam" : false }), true);
         opTransform(context, id + "faceMove", { "bodies" : qCreatedBy(id + "face", EntityType.BODY), "transform" : faceT });
         const faceSolids = qBodyType(qCreatedBy(id + "face", EntityType.BODY), BodyType.SOLID);
-        const faceBasket = qContainsPoint(faceSolids, vector(0 * mm, (front + FRAME.robotSize / 2 - M.faceInset) / 2, bottom + 1.5 * mm));
+        const facePt = vector(0 * mm, (faceWall + FRAME.robotSize / 2 - M.faceInset) / 2, bottom + 1.5 * mm);   // in its floor
+        const faceBasket = qContainsPoint(faceSolids, facePt);
         if (size(evaluateQuery(context, faceBasket)) != 1)
-            throw regenError("Couldn't find the face basket to join to the Maurice.", []);
-        opBoolean(context, id + "joinFace", { "tools" : qUnion([maurice, faceBasket]), "operationType" : BooleanOperationType.UNION });
-        // (from here on, find the joined part by a point in its back wall, whichever piece's identity it kept)
+            throw regenError("Couldn't find the face basket.", []);
+        opBoolean(context, id + "faceBosses", { "tools" : qUnion(concatenateArrays([[faceBasket], frontBosses])), "operationType" : BooleanOperationType.UNION });
+        // (from here on, find each part by a point in it, whichever piece's identity it kept)
+        const face = qContainsPoint(qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), facePt);
         const wallPt = vector(0 * mm, -(Eb - M.bowBack) + W / 2, (bottom + top) / 2);
         const whole = qContainsPoint(qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), wallPt);
-        // the dovetail slots last: the front modules' run into the face basket's end walls
+        // the dovetail slots last: the front modules' run into the face's end walls
         if (params.gearedEyes)
         {
-            // and a hole through the face part's inner wall (and this one's front wall) behind the eye servo, for the
+            // and a hole through the face's inner wall (and the tray's front wall) behind the eye servo, for the
             // end of its body and its wire
             const eyeZr = top + params.faceRaise - FACE.eyeDrop;
             const sz = eyeZr + FACE.sg90Length / 2 - FACE.sg90SplineFromEnd;
             fCuboid(context, id + "eyeServoBack", { "corner1" : vector(-FACE.sg90Width / 2 - 1.5 * mm, front - W - 1 * mm, sz - FACE.sg90Length / 2 - 1.5 * mm),
-                    "corner2" : vector(FACE.sg90Width / 2 + 1.5 * mm, front + 2 * mm, sz + FACE.sg90Length / 2 + 1.5 * mm) });
-            slotTools = append(slotTools, qCreatedBy(id + "eyeServoBack", EntityType.BODY));
+                    "corner2" : vector(FACE.sg90Width / 2 + 1.5 * mm, faceWall + 3.5 * mm, sz + FACE.sg90Length / 2 + 1.5 * mm) });
+            opBoolean(context, id + "eyeServoBackCut", { "tools" : qCreatedBy(id + "eyeServoBack", EntityType.BODY), "targets" : qUnion([whole, face]),
+                    "operationType" : BooleanOperationType.SUBTRACTION });
         }
         opBoolean(context, id + "slots", { "tools" : qUnion(slotTools), "targets" : whole, "operationType" : BooleanOperationType.SUBTRACTION });
+        opBoolean(context, id + "faceSlots", { "tools" : qUnion(frontSlots), "targets" : face, "operationType" : BooleanOperationType.SUBTRACTION });
         if (params.rimBandOnly)
-            opDeleteBodies(context, id + "dropFaceParts", { "entities" : qSubtraction(qBodyType(qCreatedBy(id + "face", EntityType.BODY), BodyType.SOLID), whole) });
+            opDeleteBodies(context, id + "dropFaceParts", { "entities" : qSubtraction(faceSolids, face) });
         else
             keyMates(context, id, faceMates, [faceT]);
         if (params.rimBandOnly)
         {
             fCuboid(context, id + "band", { "corner1" : vector(-E - 10 * mm, -E - 10 * mm, bottom - 10 * mm), "corner2" : vector(E + 10 * mm, FRAME.robotSize / 2 + 10 * mm, top - 15 * mm) });
-            opBoolean(context, id + "bandCut", { "tools" : qCreatedBy(id + "band", EntityType.BODY), "targets" : whole,
+            opBoolean(context, id + "bandCut", { "tools" : qCreatedBy(id + "band", EntityType.BODY), "targets" : qUnion([whole, face]),
                     "operationType" : BooleanOperationType.SUBTRACTION });
         }
         // ---- The lid: a plate over the middle and the back arm (the batteries), sitting on the rim, located by short
@@ -2219,7 +2234,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             const lt = 3 * mm;
             const lipT = 2 * mm;
             const lipD = 3.5 * mm;                                        // short: clear of the Control Hub's plugs
-            const lf = front - 1.5 * mm - 0.3 * mm;                       // stops at the face part's inner wall (it stands taller)
+            const lf = faceWall - 0.3 * mm;                               // stops at the face's inner wall (it stands taller)
             var lidBack = [];
             for (var k = 0; k <= 24; k += 1)
             {
@@ -2321,6 +2336,9 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         setProperty(context, { "entities" : qContainsPoint(qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), wallPtNow),
                 "propertyType" : PropertyType.NAME,
                 "value" : params.rimBandOnly ? "Maurice rim band (slot test)" : "Maurice (REV battery; outreach)" });
+        setProperty(context, { "entities" : qContainsPoint(qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID),
+                vector(0 * mm, facePt[1] * f, bottom + (facePt[2] - bottom) * f)), "propertyType" : PropertyType.NAME,
+                "value" : params.rimBandOnly ? "Maurice face rim band (slot test)" : "Maurice face (eyes)" });
 
         if (params.showContents)
         {
