@@ -16,3 +16,9 @@ push with `POST /featurestudios/d/{d}/w/{w}/e/{fs}` (`contents`, `serializationV
 Studios.
 
 `tools/onshape_push.py` does the push and the check in one go.
+
+**API budget.** The Education plan allows 2500 API calls a year (from 27 September). A push and its check
+cost about 6: the post, every Part Studio's feature states, and the leftover-parts check in the Maurice
+(`--only`, `--all-parts` change that). `tools/.onshape_calls.log` counts each run's calls. Check geometry
+in one FeatureScript evaluation per change (many probe points in one call), and render only when a
+picture answers something the probes can't.
