@@ -27,3 +27,8 @@ picture answers something the probes can't.
 feature alone (its own code and the `MAURICE` constants) → `--only Maurice`. Anything shared (the modules,
 the baskets, helpers, `FRAME` and the other constants) reaches the Maurice too (its Part Studio has the
 modules in it) and the print layouts, so → all four.
+
+**Who looks at the model:** John checks most changes in Onshape anyway, so lean on him for the visual check
+and a look at fit. After a push, the cheap check (does every affected feature regenerate, any leftover
+parts) is enough by default. Probe or render only when a question needs a number or a view he can't
+easily give, and then tell him exactly what to look at instead where that will do.
