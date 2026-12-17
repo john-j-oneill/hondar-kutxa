@@ -2122,6 +2122,42 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
             }
         }
 
+        // ---- Zip-tie slot pairs through the floor along the stock cables' ways to the hubs (a tie down one, under the floor and up
+        // the other, round the bundle): inside each back notch, toward the Control Hub's ends; from the front notches along the front,
+        // between the battery pocket and the front wall (past the strap's slot); and back through the gap between the battery's far
+        // end and the Servo Hub to the Control Hub's front edge ----
+        const tieSlot = function(tid, x, y, alongX)
+        {
+            const hx = (alongX ? FRAME.tieSlotWidth : FRAME.tieSlotHeight) / 2;
+            const hy = (alongX ? FRAME.tieSlotHeight : FRAME.tieSlotWidth) / 2;
+            fCuboid(context, tid, { "corner1" : vector(x - hx, y - hy, bottom - 1 * mm), "corner2" : vector(x + hx, y + hy, floorTop + 1 * mm) });
+            return qCreatedBy(tid, EntityType.BODY);
+        };
+        var ties = [];
+        const tieIn = 2.5 * mm;                                              // slot centres in from the walls either side
+        for (var sx in [-1, 1])                                              // the back notches
+        {
+            const ty0 = -(a - W - tieIn);
+            for (var ty in [ty0, ty0 + 11 * mm])
+                ties = append(ties, [sx * (cHalf - 8 * mm), ty, true]);
+        }
+        const fy0 = by1 + W + tieIn;                                         // the front run
+        const fy1 = front - W - tieIn;
+        for (var fx in [sxc + sHalf + 6 * mm, (sxc + sHalf + bx1) / 2, (bx1 + W + sx0) / 2, (sx0 + sx1) / 2, cHalf - 8 * mm])
+        {
+            ties = append(ties, [fx, fy0, true]);
+            ties = append(ties, [fx, fy1, true]);
+        }
+        for (var gy in [by1 - 20 * mm, byc, by0 + 5 * mm])                   // the middle gap
+        {
+            ties = append(ties, [bx1 + W + 5 * mm, gy, false]);
+            ties = append(ties, [sx0 - 5 * mm, gy, false]);
+        }
+        if (fy1 - fy0 < 10 * mm || sx0 - bx1 - W < 20 * mm)
+            throw regenError("No room for the cables' zip-tie slots.", []);
+        for (var ti = 0; ti < size(ties); ti += 1)
+            cuts = append(cuts, tieSlot(id + ("cableTie" ~ toString(ti)), ties[ti][0], ties[ti][1], ties[ti][2]));
+
         // ---- Put it together: hollow the shell, then add the parts inside, then the holes ----
         opBoolean(context, id + "hollow", { "tools" : cavity, "targets" : shell, "operationType" : BooleanOperationType.SUBTRACTION });
         adds = concatenateArrays([[shell], adds]);

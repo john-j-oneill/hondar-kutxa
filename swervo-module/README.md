@@ -307,7 +307,12 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
   prints as a short bridge), rocker up; it snaps in. Its bezel stands up through a hole in the lid (1 mm clear round it).
 - **Module wiring (basic):** a 20 × 20 mm notch from the rim in each side arm's end wall, beside
   the middle square's corner, one for each module (`MAURICE.wireNotch`). Its wires drop in from
-  above with their plugs on, and the lid closes the notch over them. Clear of the dovetail bosses.
+  above with their plugs on, and the lid closes the notch over them. Clear of the dovetail bosses. Zip-tie slot pairs through the floor (3.5 × 1.8 mm, as the
+  baskets': a small tie down one, under the floor, up the other and round the bundle) mark the
+  stock cables' ways to the hubs: one pair just inside each back notch, toward the Control Hub's
+  ends; five along the front, between the battery pocket and the front wall (the front modules'
+  cables, the front right's servo lead peeling off to the Servo Hub); and three back through the
+  25 mm gap between the battery's far end and the Servo Hub to the Control Hub's front edge.
 - **Left and back arms:** just the dovetails. The battery and the switch panel stay out of the
   dovetail screws' key room.
 - **Fitting order:** dovetail screws (Maurice on the robot, lid off), the hubs, then the battery.

@@ -212,6 +212,12 @@ on a Y. Buy a kit of 4-pin JST-PH 2.0 pigtails with in-line mates (for example 1
 - At each module: a pair in the lead (one pin spare), just inside the tray at the corner wire
   notch, so a module comes off with one pull. 6 of the 10 pairs in all.
 - Solder extension wire (22–26 AWG) between: the leads are only 10 cm.
+- **Routing in the Maurice:** each module's cables come in through the notch at its corner.
+  Zip-tie slot pairs in the floor mark the way. The back modules' cables go straight in to the
+  Control Hub's ends. The front modules' cables run along the front, between the battery pocket
+  and the front wall, then back through the gap between the battery's far end and the Servo Hub
+  to the Control Hub's front edge. Servo leads go to the Servo Hub on the way. Measure the
+  extensions along these ways.
 
 ## Routing
 
