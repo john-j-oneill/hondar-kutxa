@@ -1811,7 +1811,8 @@ const MAURICE = { "size" : 281 * millimeter, "backReach" : 140.5 * millimeter,  
                   "pin" : 1.6 * millimeter,
                   "faceGap" : 0.5 * millimeter,        // between the tray's front wall and the face (a part of its own)
                   "holdReach" : 10 * millimeter, "holdLength" : 15 * millimeter,   // tabs over the battery's far end (see below)
-                  "wireNotch" : 20 * millimeter,       // the notches for each module's wires (wide, and deep from the rim)
+                  "wireNotch" : 20 * millimeter,       // the notches for each module's wires (wide, and deep from the rim)...
+                  "wireThroat" : 5 * millimeter,       // ...narrowing to this at the rim, so the cables stay in with the lid off
                   "lip" : 6 * millimeter, "lipThick" : 2 * millimeter, // a rib on the floor inside the door: the battery stays put if the door opens
                   "keyRoom" : 25 * millimeter };       // clear in front of each dovetail screw's head, for a hex key's short arm
 const MAURICE_SHRINK_BOUNDS = { (unitless) : [-2, 0, 2] } as RealBoundSpec;
@@ -2106,19 +2107,28 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         }
 
         // ---- Basic wiring: a notch from the rim in each side arm's end wall, next to the middle square's corner, for each
-        // module's wires (they drop in from above; the lid closes it over). Clear of the dovetail's boss further out ----
+        // module's wires (the lid closes it over). Clear of the dovetail's boss further out. It narrows at 45 degrees to a throat
+        // at the rim: press each cable in by its middle (the plugs needn't go through) and they stay put with the lid off ----
         const tailX = FRAME.robotSize / 2 - HOUSING_FIXED.outerEdge - u;   // the inner tails' line, across the side arms
         const nx0 = cHalf + 1 * mm;
         const nx1 = nx0 + M.wireNotch;
         if (nx1 > tailX - boss - 1 * mm)
             throw regenError("The module wire notches run into the dovetail bosses.", []);
+        if (top - 4 * mm - (M.wireNotch - M.wireThroat) / 2 < top - M.wireNotch + 5 * mm)
+            throw regenError("The module wire notches leave too little room under their throats.", []);
         for (var sx in [-1, 1])
         {
             for (var sy in [-1, 1])
             {
                 const nid = id + ("wireNotch" ~ (sx > 0 ? "R" : "L") ~ (sy > 0 ? "F" : "B"));
-                fCuboid(context, nid, { "corner1" : vector(sx * nx0, sy * (a - W - 1 * mm), top - M.wireNotch), "corner2" : vector(sx * nx1, sy * (a + 1 * mm), top + 1 * mm) });
-                cuts = append(cuts, qCreatedBy(nid, EntityType.BODY));
+                const xc = sx * (nx0 + nx1) / 2;
+                const hw = M.wireNotch / 2;
+                const ht = M.wireThroat / 2;
+                const zSlope = top - 4 * mm - (hw - ht);                     // the throat's 4 mm deep; the slopes at 45 degrees below it
+                const ny0 = sy > 0 ? a - W - 1 * mm : -(a + 1 * mm);
+                cuts = append(cuts, prismXZ(context, nid, ny0, ny0 + W + 2 * mm, [vector(xc - hw, top - M.wireNotch), vector(xc + hw, top - M.wireNotch),
+                        vector(xc + hw, zSlope), vector(xc + ht, zSlope + (hw - ht)), vector(xc + ht, top + 1 * mm), vector(xc - ht, top + 1 * mm),
+                        vector(xc - ht, zSlope + (hw - ht)), vector(xc - hw, zSlope), vector(xc - hw, top - M.wireNotch)]));
             }
         }
 

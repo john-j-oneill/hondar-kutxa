@@ -306,8 +306,10 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
 - **Right arm: the REV switch** in a small panel at the rim, on two ribs 20 mm apart (its underside
   prints as a short bridge), rocker up; it snaps in. Its bezel stands up through a hole in the lid (1 mm clear round it).
 - **Module wiring (basic):** a 20 × 20 mm notch from the rim in each side arm's end wall, beside
-  the middle square's corner, one for each module (`MAURICE.wireNotch`). Its wires drop in from
-  above with their plugs on, and the lid closes the notch over them. Clear of the dovetail bosses. Zip-tie slot pairs through the floor (3.5 × 1.8 mm, as the
+  the middle square's corner, one for each module (`MAURICE.wireNotch`). It narrows at 45° to a
+  5 mm throat at the rim (`MAURICE.wireThroat`), like a comb: press each cable in by its middle (the
+  plugs needn't go through; a flat motor lead goes edgewise), and they stay put when the lid's off.
+  The lid closes it over. Clear of the dovetail bosses. Zip-tie slot pairs through the floor (3.5 × 1.8 mm, as the
   baskets': a small tie down one, under the floor, up the other and round the bundle) mark the
   stock cables' ways to the hubs: one pair just inside each back notch, toward the Control Hub's
   ends; five along the front, between the battery pocket and the front wall (the front modules'
