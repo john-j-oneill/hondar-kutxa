@@ -1799,7 +1799,7 @@ export const swervoHubHat = defineFeature(function(context is Context, id is Id,
 const MAURICE = { "size" : 281 * millimeter, "backReach" : 140.5 * millimeter,   // across (X; the sides reach as far as the back); the back arm's reach
                   "faceInset" : 20 * millimeter,                                  // the face basket, moved in from the robot's front edge
                   "wall" : 3 * millimeter, "floor" : 4 * millimeter, "cornerGap" : 2 * millimeter,
-                  "stopHeight" : 30 * millimeter, "strapWidth" : 22 * millimeter, "strapChannel" : 1.5 * millimeter,
+                  "stopHeight" : 30 * millimeter, "strapWidth" : 22 * millimeter, "strapSlot" : 4 * millimeter,   // the battery strap, and its floor slots across
                   "panelRibs" : [-11 * millimeter, 11 * millimeter],   // the switch panel's two ribs (y): clear of the dovetail screws' key room
                   "ribThick" : 2 * millimeter,
                   "bow" : 20 * millimeter,             // the side walls bow in this much at their middles (a gentler shape than a box)
@@ -2021,6 +2021,19 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                 vector(by1 - hL, hzTip), vector(by1, hz0), vector(by1, hzLow), vector(by1 + W, hzLow)]));
         adds = append(adds, prismXZ(context, id + "holdEnd", byc - M.holdLength, byc + M.holdLength, [vector(bx1 + W, hzLow), vector(bx1 + W, hzTop),
                 vector(bx1 - hL, hzTop), vector(bx1 - hL, hzTip), vector(bx1, hz0), vector(bx1, hzLow), vector(bx1 + W, hzLow)]));
+        // a hook-and-loop cinch, just in case: across the battery, over its top and the pocket's walls, down through a floor
+        // slot outside each long wall and round under the floor; toward the door, where the Control Hub isn't behind the pocket
+        const sHalf = M.strapWidth / 2 + 1 * mm;
+        const sxc = (bx0 + hx0) / 2;                                        // between the door end and the hub's end
+        if (sxc - sHalf < bx0 + 5 * mm || sxc + sHalf > hx0 - 2 * mm)
+            throw regenError("No room for the battery strap beside the Control Hub.", []);
+        fCuboid(context, id + "strapSlotBack", { "corner1" : vector(sxc - sHalf, by0 - W - 0.5 * mm - M.strapSlot, bottom - 1 * mm),
+                "corner2" : vector(sxc + sHalf, by0 - W - 0.5 * mm, floorTop + 1 * mm) });
+        fCuboid(context, id + "strapSlotFront", { "corner1" : vector(sxc - sHalf, by1 + W + 0.5 * mm, bottom - 1 * mm),
+                "corner2" : vector(sxc + sHalf, by1 + W + 0.5 * mm + M.strapSlot, floorTop + 1 * mm) });
+        cuts = concatenateArrays([cuts, [qCreatedBy(id + "strapSlotBack", EntityType.BODY), qCreatedBy(id + "strapSlotFront", EntityType.BODY)]]);
+        if (by1 + W + 0.5 * mm + M.strapSlot > front - W - 1 * mm)
+            throw regenError("No room for the battery strap's front slot.", []);
         if (hzTop > top - 3 * mm)
             throw regenError("The battery's hold-downs reach the rim.", []);
         fCuboid(context, id + "scoop", { "corner1" : vector(xIn(byc) - 1 * mm, byc - 15 * mm, floorTop - 2.5 * mm), "corner2" : vector(xIn(byc) + 20 * mm, byc + 15 * mm, floorTop + 1 * mm) });

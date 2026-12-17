@@ -307,6 +307,7 @@ def test_A3_battery_swaps_with_the_lid_on():
     code = SRC[SRC.index("export const swervoMaurice"):]
     assert "doorShape" in code and "pinBore" in code and "latchPost" in code
     # a lip inside the door keeps the battery in if the door opens; the opening clears it
+    assert "strapSlotBack" in code and "strapSlotFront" in code and "sxc + sHalf > hx0" in code   # the cinch clears the hub
     assert "holdBack" in code and "holdFront" in code and "holdEnd" in code   # tabs hold the battery down at its far end
     assert "batteryLip" in code and "M.lip + R.thick" in code and C["MAURICE"]["lip"] > 0
     lid = code[code.index("// ---- The lid"):]

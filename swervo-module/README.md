@@ -291,7 +291,10 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
   At the far end three tabs reach 10 mm over the battery's top (`MAURICE.holdReach`), from the
   pocket's back, front and end walls, so it can't bounce up: 1 mm clear at the wall, their
   undersides rising at 30° (no supports). They're only at the far end, so the door end still tips
-  up over the lip.
+  up over the lip. And a hook-and-loop cinch if you want one (22 mm, `MAURICE.strapWidth`): across
+  the battery's door half, where the Control Hub isn't behind the pocket, over the top and the
+  pocket's walls, down through a 4 mm floor slot outside each long wall and round under the floor.
+  Undo it before a swap.
   A swap: open the door, lift the battery's end over the lip by the scoop, slide it out, swap the
   plug, slide the next one in, close the door. Charge them on REV's charger (no charge port: you've
   got spares). After printing, work the door and the latch a few times to free them.
