@@ -22,3 +22,8 @@ cost about 6: the post, every Part Studio's feature states, and the leftover-par
 (`--only`, `--all-parts` change that). `tools/.onshape_calls.log` counts each run's calls. Check geometry
 in one FeatureScript evaluation per change (many probe points in one call), and render only when a
 picture answers something the probes can't.
+
+**Which Part Studios to check after a push:** only those the change can reach. A change inside the Maurice
+feature alone (its own code and the `MAURICE` constants) → `--only Maurice`. Anything shared (the modules,
+the baskets, helpers, `FRAME` and the other constants) reaches the Maurice too (its Part Studio has the
+modules in it) and the print layouts, so → all four.
