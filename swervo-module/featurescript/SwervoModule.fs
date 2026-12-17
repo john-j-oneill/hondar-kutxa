@@ -1811,6 +1811,7 @@ const MAURICE = { "size" : 281 * millimeter, "backReach" : 140.5 * millimeter,  
                   "pin" : 1.6 * millimeter,
                   "faceGap" : 0.5 * millimeter,        // between the tray's front wall and the face (a part of its own)
                   "holdReach" : 10 * millimeter, "holdLength" : 15 * millimeter,   // tabs over the battery's far end (see below)
+                  "floorTruss" : 40 * millimeter, "floorBar" : 3 * millimeter,   // the floor's a truss of triangles: their grid, and its bars
                   "wireNotch" : 20 * millimeter,       // the notches for each module's wires (wide, and deep from the rim)...
                   "wireThroat" : 5 * millimeter,       // ...narrowing to this at the rim, so the cables stay in with the lid off
                   "lip" : 6 * millimeter, "lipThick" : 2 * millimeter, // a rib on the floor inside the door: the battery stays put if the door opens
@@ -1920,6 +1921,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         const cavity = prismXY(context, id + "cavity", floorTop, top + 1 * mm, plus(W));
         var adds = [];
         var cuts = [];
+        var floorKeep = [];                                              // floor kept solid round these (the hubs' nylocks)
 
         // ---- The six dovetails: built as a basket's would be (in a bay's frame), then moved into place ----
         const c = params.dovetailFit;
@@ -1987,6 +1989,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                 const hid = id + ("hubHole" ~ toString(size(cuts)));
                 fCylinder(context, hid, { "bottomCenter" : vector(hx, hy, bottom - 1 * mm), "topCenter" : vector(hx, hy, floorTop + 1 * mm), "radius" : HOUSING_FIXED.clearanceHole / 2 });
                 cuts = append(cuts, qCreatedBy(hid, EntityType.BODY));
+                floorKeep = append(floorKeep, vector(hx, hy));
             }
         }
         setVariable(context, "swervo_mauriceHubScrew", screwSizeUp(HUB.flange + M.floor + 4 * mm + 0.5 * mm));
@@ -2065,6 +2068,7 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                 const hid = id + ("servoHubHole" ~ toString(size(cuts)));
                 fCylinder(context, hid, { "bottomCenter" : vector(hx, hy, bottom - 1 * mm), "topCenter" : vector(hx, hy, floorTop + 1 * mm), "radius" : HOUSING_FIXED.clearanceHole / 2 });
                 cuts = append(cuts, qCreatedBy(hid, EntityType.BODY));
+                floorKeep = append(floorKeep, vector(hx, hy));
             }
         }
         setVariable(context, "swervo_mauriceServoHubScrew", screwSizeUp(SERVO_HUB.flange + M.floor + 4 * mm + 0.5 * mm));
@@ -2134,42 +2138,6 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
                         vector(xc - ht, zSlope + (hw - ht)), vector(xc - hw, zSlope), vector(xc - hw, top - M.wireNotch)]));
             }
         }
-
-        // ---- Zip-tie slot pairs through the floor along the stock cables' ways to the hubs (a tie down one, under the floor and up
-        // the other, round the bundle): inside each back notch, toward the Control Hub's ends; from the front notches along the front,
-        // between the battery pocket and the front wall (past the strap's slot); and back through the gap between the battery's far
-        // end and the Servo Hub to the Control Hub's front edge ----
-        const tieSlot = function(tid, x, y, alongX)
-        {
-            const hx = (alongX ? FRAME.tieSlotWidth : FRAME.tieSlotHeight) / 2;
-            const hy = (alongX ? FRAME.tieSlotHeight : FRAME.tieSlotWidth) / 2;
-            fCuboid(context, tid, { "corner1" : vector(x - hx, y - hy, bottom - 1 * mm), "corner2" : vector(x + hx, y + hy, floorTop + 1 * mm) });
-            return qCreatedBy(tid, EntityType.BODY);
-        };
-        var ties = [];
-        const tieIn = 2.5 * mm;                                              // slot centres in from the walls either side
-        for (var sx in [-1, 1])                                              // the back notches
-        {
-            const ty0 = -(a - W - tieIn);
-            for (var ty in [ty0, ty0 + 11 * mm])
-                ties = append(ties, [sx * (cHalf - 8 * mm), ty, true]);
-        }
-        const fy0 = by1 + W + tieIn;                                         // the front run
-        const fy1 = front - W - tieIn;
-        for (var fx in [sxc + sHalf + 6 * mm, (sxc + sHalf + bx1) / 2, (bx1 + W + sx0) / 2, (sx0 + sx1) / 2, cHalf - 8 * mm])
-        {
-            ties = append(ties, [fx, fy0, true]);
-            ties = append(ties, [fx, fy1, true]);
-        }
-        for (var gy in [by1 - 20 * mm, byc, by0 + 5 * mm])                   // the middle gap
-        {
-            ties = append(ties, [bx1 + W + 5 * mm, gy, false]);
-            ties = append(ties, [sx0 - 5 * mm, gy, false]);
-        }
-        if (fy1 - fy0 < 10 * mm || sx0 - bx1 - W < 20 * mm)
-            throw regenError("No room for the cables' zip-tie slots.", []);
-        for (var ti = 0; ti < size(ties); ti += 1)
-            cuts = append(cuts, tieSlot(id + ("cableTie" ~ toString(ti)), ties[ti][0], ties[ti][1], ties[ti][2]));
 
         // ---- Put it together: hollow the shell, then add the parts inside, then the holes ----
         opBoolean(context, id + "hollow", { "tools" : cavity, "targets" : shell, "operationType" : BooleanOperationType.SUBTRACTION });
@@ -2283,6 +2251,78 @@ export const swervoMaurice = defineFeature(function(context is Context, id is Id
         opBoolean(context, id + "doorClear", { "tools" : qUnion(concatenateArrays([[qCreatedBy(id + "pinBore", EntityType.BODY)], doorClear])),
                 "targets" : doorAll, "operationType" : BooleanOperationType.SUBTRACTION });
         setProperty(context, { "entities" : doorAll, "propertyType" : PropertyType.NAME, "value" : "Maurice battery door (printed in place)" });
+
+        // ---- The floor, lightened: it only has to carry the parts, so it's a truss of triangles (M.floorTruss grid, M.floorBar
+        // bars). Kept solid under everything that stands on it (found from the part itself, just above the floor, so nothing
+        // needs listing), round each hub screw (its nylock) and round the strap's slots. Cables tie to the bars anywhere ----
+        {
+            const tray = qContainsPoint(qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), vector(0 * mm, -(Eb - M.bowBack) + W / 2, (bottom + top) / 2));
+            const L = M.floorTruss;
+            const hT = L * sqrt(3) / 2;
+            const k = 1 - (M.floorBar / 2) / (L / (2 * sqrt(3)));            // each hole: its triangle shrunk by half a bar all round
+            const span = FRAME.robotSize / 2;
+            const tsId = id + "trussSketch";
+            const ts = newSketchOnPlane(context, tsId, { "sketchPlane" : plane(vector(0 * mm, 0 * mm, bottom - 1 * mm), vector(0, 0, 1), vector(1, 0, 0)) });
+            var nTri = 0;
+            const nj = ceil(span / hT);
+            const ni = ceil(span / L) + 1;
+            for (var j = -nj; j <= nj; j += 1)
+            {
+                const y0 = j * hT;
+                const xo = abs(j) % 2 == 0 ? 0 * mm : L / 2;
+                for (var i = -ni; i <= ni; i += 1)
+                {
+                    const xa = xo + i * L;
+                    for (var tri in [[vector(xa, y0), vector(xa + L, y0), vector(xa + L / 2, y0 + hT)],
+                            [vector(xa + L / 2, y0 + hT), vector(xa + L * 1.5, y0 + hT), vector(xa + L, y0)]])
+                    {
+                        const c = (tri[0] + tri[1] + tri[2]) / 3;
+                        var pts = [];
+                        for (var tp in tri)
+                            pts = append(pts, c + (tp - c) * k);
+                        pts = append(pts, pts[0]);
+                        skPolyline(ts, "t" ~ toString(nTri), { "points" : pts });
+                        nTri += 1;
+                    }
+                }
+            }
+            skSolve(ts);
+            opExtrude(context, id + "truss", { "entities" : qSketchRegion(tsId), "direction" : vector(0, 0, 1),
+                    "endBound" : BoundingType.BLIND, "endDepth" : floorTop + 0.01 * mm - (bottom - 1 * mm) });
+            opDeleteBodies(context, id + "trussSketchGone", { "entities" : qCreatedBy(tsId, EntityType.BODY) });
+            const truss = qCreatedBy(id + "truss", EntityType.BODY);
+            // what stands on the floor: a copy of the part, cut to a 1 mm slab just above the floor, then stacked down through it
+            opPattern(context, id + "fpCopy", { "entities" : tray, "transforms" : [identityTransform()], "instanceNames" : ["fp"] });
+            fCuboid(context, id + "fpSlab", { "corner1" : vector(-span, -span, floorTop + 0.05 * mm), "corner2" : vector(span, span, floorTop + 1.05 * mm) });
+            opBoolean(context, id + "fpCut", { "tools" : qUnion([qCreatedBy(id + "fpCopy", EntityType.BODY), qCreatedBy(id + "fpSlab", EntityType.BODY)]),
+                    "operationType" : BooleanOperationType.INTERSECTION });
+            const fp = qUnion([qCreatedBy(id + "fpCopy", EntityType.BODY), qCreatedBy(id + "fpSlab", EntityType.BODY), qCreatedBy(id + "fpCut", EntityType.BODY)]);
+            var downs = [];
+            var downNames = [];
+            for (var dz = 1; dz <= ceil((floorTop - bottom) / mm) + 2; dz += 1)
+            {
+                downs = append(downs, transform(vector(0 * mm, 0 * mm, -dz * mm)));
+                downNames = append(downNames, "d" ~ toString(dz));
+            }
+            opPattern(context, id + "fpDown", { "entities" : fp, "transforms" : downs, "instanceNames" : downNames });
+            var keeps = [fp, qCreatedBy(id + "fpDown", EntityType.BODY)];
+            for (var ki = 0; ki < size(floorKeep); ki += 1)
+            {
+                fCylinder(context, id + ("keepNut" ~ toString(ki)), { "bottomCenter" : vector(floorKeep[ki][0], floorKeep[ki][1], bottom - 2 * mm),
+                        "topCenter" : vector(floorKeep[ki][0], floorKeep[ki][1], floorTop + 1 * mm), "radius" : 5.5 * mm });
+                keeps = append(keeps, qCreatedBy(id + ("keepNut" ~ toString(ki)), EntityType.BODY));
+            }
+            const rects = [[sxc - sHalf - 3 * mm, by0 - W - 0.5 * mm - M.strapSlot - 3 * mm, sxc + sHalf + 3 * mm, by0 - W],
+                    [sxc - sHalf - 3 * mm, by1 + W, sxc + sHalf + 3 * mm, by1 + W + 0.5 * mm + M.strapSlot + 3 * mm]];
+            for (var ri = 0; ri < size(rects); ri += 1)
+            {
+                fCuboid(context, id + ("keepRect" ~ toString(ri)), { "corner1" : vector(rects[ri][0], rects[ri][1], bottom - 2 * mm),
+                        "corner2" : vector(rects[ri][2], rects[ri][3], floorTop + 1 * mm) });
+                keeps = append(keeps, qCreatedBy(id + ("keepRect" ~ toString(ri)), EntityType.BODY));
+            }
+            opBoolean(context, id + "trussKeep", { "tools" : qUnion(keeps), "targets" : truss, "operationType" : BooleanOperationType.SUBTRACTION });
+            opBoolean(context, id + "trussCut", { "tools" : truss, "targets" : tray, "operationType" : BooleanOperationType.SUBTRACTION });
+        }
 
         // ---- The front: the face, a part of its own in the front bay (the tray only touched it along its front wall), hanging
         // on that bay's two inner dovetails with their M3s like any basket ----

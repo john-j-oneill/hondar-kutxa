@@ -275,6 +275,10 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
   the front ones (6 tails; the outer ones are past its edges), an M3 × 10 into each tail's insert as the
   baskets. The modules need **Custom wiring unticked**: their connector
   blocks would sit inside it.
+- **Floor:** a truss of triangles (40 mm grid, 3 mm bars; `MAURICE.floorTruss`, `MAURICE.floorBar`),
+  since it only has to carry the parts: the battery and both hubs rest on the bars. It stays solid
+  under everything standing on it (walls, the pocket, the lip, the switch's ribs, the bosses), round
+  each hub screw (for its nylock) and round the strap's slots.
 - **Shape:** a shallow tray: 65 mm from the rim to the underside of its floor
   (`MAURICE.depth`), just reaching below the dovetails; only the face part keeps its full depth.
 - **Dovetail screws:** each of the 8 tails has its M3 × 10, head on the inside of the arm's end
@@ -311,12 +315,11 @@ nothing here needs support material), not a 256 mm bed (REQUIREMENTS.md P2).
   the middle square's corner, one for each module (`MAURICE.wireNotch`). It narrows at 45° to a
   5 mm throat at the rim (`MAURICE.wireThroat`), like a comb: press each cable in by its middle (the
   plugs needn't go through; a flat motor lead goes edgewise), and they stay put when the lid's off.
-  The lid closes it over. Clear of the dovetail bosses. Zip-tie slot pairs through the floor (3.5 × 1.8 mm, as the
-  baskets': a small tie down one, under the floor, up the other and round the bundle) mark the
-  stock cables' ways to the hubs: one pair just inside each back notch, toward the Control Hub's
-  ends; five along the front, between the battery pocket and the front wall (the front modules'
-  cables, the front right's servo lead peeling off to the Servo Hub); and three back through the
-  25 mm gap between the battery's far end and the Servo Hub to the Control Hub's front edge.
+  The lid closes it over. Clear of the dovetail bosses. The stock cables' ways to the hubs: from the back notches
+  straight in to the Control Hub's ends; from the front notches along the front, between the
+  battery pocket and the front wall (the front right's servo lead peeling off to the Servo Hub),
+  then back through the 25 mm gap between the battery's far end and the Servo Hub to the Control
+  Hub's front edge. Zip-tie them to the floor's truss bars wherever suits.
 - **Left and back arms:** just the dovetails. The battery and the switch panel stay out of the
   dovetail screws' key room.
 - **Fitting order:** dovetail screws (Maurice on the robot, lid off), the hubs, then the battery.
