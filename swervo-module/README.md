@@ -58,7 +58,8 @@ The top plate is an L: the 20 mm square at its inner corner, past the
 80 mm strips the baskets cover, is cut away, and in its place stands the
 module's **connector block** (`MODULE_PORT`), if **Custom wiring** is ticked
 (the default). Unticked, the corner stays open as the way out for REV's own
-cables, with four zip-tie slots through the plate round it. It reaches 20 mm out past the
+cables, with a zip-tie slot through the plate beside each of its two faces (a tie
+down the slot and round the plate's edge holds the bundle against it). It reaches 20 mm out past the
 motor-side face into the robot's open middle, beside the end of that face's
 basket, and holds a 2 × 2 Powerpole block (motor, servo power) and an RJ45
 keystone (encoder, AS5600, servo PWM), so a module unplugs with two pulls (see

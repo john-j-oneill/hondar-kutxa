@@ -4751,9 +4751,10 @@ function faceBox(context is Context, id is Id, faceY is ValueWithUnits, u0 is Va
 
 /**
  * Without the connector block (stock wiring: REV's own cables run straight to the hubs), the L's cut-away
- * corner stays open as the way out for the module's cables, and the top plate gets zip-tie slots round
- * it: two through the plate beside each of the corner's two faces, 3 mm in from it. A small tie down
- * through a slot and back round the edge holds a bundle coming up the corner against the plate.
+ * corner stays open as the way out for the module's cables, and the top plate gets a zip-tie slot
+ * beside each of the corner's two faces, 3 mm in from it. A small tie down through the slot and back
+ * round the plate's edge holds the bundle coming up the corner against that edge (the edge is the
+ * loop's other side, so one slot a tie).
  */
 function moduleCornerTies(context is Context, id is Id, top is Query, armEdge is ValueWithUnits, iE is ValueWithUnits,
     topZ is ValueWithUnits, topPlateTop is ValueWithUnits)
@@ -4766,7 +4767,7 @@ function moduleCornerTies(context is Context, id is Id, top is Query, armEdge is
     var k = 0;
     // (along each face, in the half of the corner nearer the module's middle: the other half has a frame
     // pillar under the plate)
-    for (var u in [armEdge + 3 * mm, armEdge + 7 * mm])
+    for (var u in [armEdge + 5 * mm])
     {
         // in the arm along y (the corner's x = armEdge face): slot long along y
         fCuboid(context, id + ("a" ~ toString(k)), { "corner1" : vector(armEdge - inset - t / 2, u - w / 2, topZ - 1 * mm),
