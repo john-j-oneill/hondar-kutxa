@@ -56,7 +56,11 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        plate, meeting at the seam) takes one more M3 x 45. Every one of
 //        these bolts' heads and nylocks is down a 10 mm hole (through the
 //        plate or exit tab where they're in the way) that fits a 5.5 mm
-//        nut driver.
+//        nut driver. Over the upper wheel, a glue-on brace (added after the
+//        first plates were printed) slides down over both plates' top edges
+//        and is held with CA: a slot for each plate's edge with a lip on
+//        either face, joined by a bridge clear of the wheel. It prints on its
+//        flat top face with no supports.
 //    Intake flare (part of the halves)
 //        Over the last 3 in at the end away from the exit, the curve gives way
 //        to a flat floor (level with the bottom of the curve, belt groove
@@ -258,6 +262,16 @@ const FLY_POST_RIM_GAP = 3 * millimeter;      // clear of the upper wheel's rim
 // a small one's socket is about 8.5 mm round. Its 15.8 mm socket depth takes the bolt's
 // end with lots to spare.
 const NUT_DRIVER_HOLE = 10 * millimeter;
+// Brace over the upper wheel, glued on with CA (added after the plates were printed): a bridge
+// over the wheel's top, and at each end a slot that slides down over that plate's edge, with a
+// lip on either face
+const BRACE_FROM_GROUND = 90 * degree;        // straight up from the upper axle, as mounted
+const BRACE_HALF_ANGLE = 25 * degree;         // it spans this far either way round the axle
+const BRACE_WHEEL_GAP = 4 * millimeter;       // clear of the upper wheel's rim
+const BRACE_T = 8 * millimeter;               // bridge thickness over the wheel (at its middle)
+const BRACE_LIP = 3 * millimeter;             // lips on the plates' faces
+const BRACE_IN = 25 * millimeter;             // lips reach in this close to the axle (the gearbox's corners are at 22.3)
+const BRACE_FIT = 0.15 * millimeter;          // per side, slot to plate: a thin gap for the CA
 // Print layout: the H2D's area both nozzles reach (PLA from one, support from the other),
 // the spacing of the outlines, and room round the edge
 const PRINT_BED_X = 300 * millimeter;
@@ -674,6 +688,12 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             }
         }
 
+        if (definition.ramp)
+        {
+            makeTopBrace(context, id + "topBrace", id + "topBraceTools", g);
+            partQueries = append(partQueries, qCreatedBy(id + "topBrace", EntityType.BODY));
+        }
+
         // ------------------------------------------------------------------
         // Tie blocks, inside the belt loop under the floor
         // ------------------------------------------------------------------
@@ -924,7 +944,8 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 toString(size(g.seamBolts)) ~ " M3x25 screws and nylocks through the seam rib, 1 M3x45 and nylock through the post, " ~
                 toString(size(g.plateMounts)) ~ " mount holes per plate (16 mm apart, level as mounted), " ~
                 "2 more 608 bearings (plate A) and 12 M3 screws holding the gearboxes from inside, through the 3 mm web " ~
-                "(length to suit the gearbox's thread depth)";
+                "(length to suit the gearbox's thread depth); the brace over the upper wheel slides down over both plates' top edges " ~
+                "and is glued there with CA";
         }
 
         reportFeatureInfo(context, id,
@@ -972,6 +993,10 @@ function layOutForPrinting(context is Context, id is Id, layoutId is Id, g is ma
         items = append(items, { "q" : halfA, "down" : halvesDown[0], "stand" : halvesStand, "bed" : 0, "x" : m, "y" : m });
         items = append(items, { "q" : qCreatedBy(id + "plateB", EntityType.BODY), "down" : -1, "bed" : 1, "x" : m, "y" : m });
         items = append(items, { "q" : halfB, "down" : halvesDown[1], "stand" : halvesStand, "bed" : 1, "x" : m, "y" : "front" });
+        // The glue-on brace: on its flat face, front right of bed 2, long way along X
+        const bd = vector(g.exitSign * cos(BRACE_FROM_GROUND - TROUGH_SLOPE), 0, sin(BRACE_FROM_GROUND - TROUGH_SLOPE));
+        items = append(items, { "q" : qCreatedBy(id + "topBrace", EntityType.BODY), "down" : 0,
+                    "stand" : 180 * degree - atan2(bd[0], bd[2]), "turn" : 90 * degree, "bed" : 1, "x" : "right", "y" : "front" });
         beds = 2;
     }
     else
@@ -1037,6 +1062,10 @@ function layOutForPrinting(context is Context, id is Id, layoutId is Id, g is ma
             x = PRINT_BED_X - m - w;
             y = colY;
             colY += h + gap;
+        }
+        if (x == "right")
+        {
+            x = PRINT_BED_X - m - w;
         }
         if (y == "front")
         {
@@ -1539,6 +1568,46 @@ function flyPlateOutline(g is map) returns map
         radii = append(radii, p[2]);
     }
     return { "points" : pts, "radii" : radii };
+}
+
+/** Glue-on brace over the upper wheel, tying the plates' top lobes together. A wedge from
+ *  the upper axle, out to a flat face past the wheel's rim (it prints on that face), with the
+ *  middle cut away round the wheel, the lobes' slots cut in, and the lips on the plates' inner
+ *  faces kept clear of the gearbox cup and its blend. */
+function makeTopBrace(context is Context, id is Id, tid is Id, g is map)
+{
+    const e = g.e;
+    const es = g.exitSign;
+    const a = g.flyAxles[1];
+    const phi = BRACE_FROM_GROUND - TROUGH_SLOPE;      // from the exit direction, up
+    const h = BRACE_HALF_ANGLE;
+    const rFace = FLYWHEEL_OD / 2 + BRACE_WHEEL_GAP + BRACE_T;   // flat face, at its middle
+    const rEnd = rFace / cos(h);
+    const yO = g.plateOut + BRACE_LIP;
+    prismY(context, id, [
+                [a.x, a.z],
+                [a.x + es * rEnd * cos(phi - h), a.z + rEnd * sin(phi - h)],
+                [a.x + es * rEnd * cos(phi + h), a.z + rEnd * sin(phi + h)]
+            ], -yO, yO);
+    throughY(context, tid + "hub", a.x, a.z, -yO - e, yO + e, BRACE_IN);
+    const yIn = g.R - BRACE_LIP;
+    throughY(context, tid + "wheel", a.x, a.z, -yIn, yIn, FLYWHEEL_OD / 2 + BRACE_WHEEL_GAP);
+    const outline = flyPlateOutline(g);
+    for (var side in [-1, 1])
+    {
+        const sn = side > 0 ? "P" : "N";
+        throughY(context, tid + ("innerLip" ~ sn), a.x, a.z, side * (yIn - e), side * (g.R + e),
+            g.flyCupR + BLEND + 1 * millimeter);
+        prismYRounded(context, tid + ("slot" ~ sn), outline.points, outline.radii,
+            side * (g.R - BRACE_FIT), side * (g.plateOut + BRACE_FIT));
+    }
+    opBoolean(context, tid + "cut", {
+                "tools" : qCreatedBy(tid, EntityType.BODY),
+                "targets" : qCreatedBy(id, EntityType.BODY),
+                "operationType" : BooleanOperationType.SUBTRACTION
+            });
+    setProperty(context, { "entities" : qCreatedBy(id, EntityType.BODY),
+                "propertyType" : PropertyType.NAME, "value" : "Upper wheel brace (glue on)" });
 }
 
 /** Cuts in one flywheel plate: where the half's side wall is, the lap inserts, the slot
