@@ -221,6 +221,7 @@ const SOFT_EDGE = 1.8 * millimeter;           // on 4 mm walls and plates
 const BLEND = 4 * millimeter;                 // where parts of a plate meet
 const FLARE_LIP_ROUND = 20 * millimeter;      // flare wall's top corner at the mouth (chamfered)
 const FLARE_GUSSET_SLOPE = 35 * degree;       // underside of the flare's gusset, from the print bed
+const TIE_HEAD_HOLE = 7 * millimeter;         // through the flare's gusset to a tie screw (M3 head 5.5)
 // Trough to ramp: the ramp starts at the belt's top (so the ball has something under it as
 // the belt drops away round the pulley), 1.8 mm above the trough's curve beside the belt.
 // The trough stays low right to the end: the flywheel starts squeezing the ball about 23 mm
@@ -1475,6 +1476,16 @@ function makeTroughTools(context is Context, tid is Id, g is map, definition is 
         {
             const hx = g.tieXs[i] + k * TIE_SCREW_SPACING / 2;
             tearY(context, tid + ("tieScrew" ~ toString(i) ~ (k > 0 ? "P" : "N")), hx, g.tieZMid, -g.halfW - e, g.halfW + e, M3_CLEARANCE / 2, up, M3_CLEARANCE / 2 + tipMax);
+            // The flare's gusset sits over the skirt's outside at the intake end: room
+            // through it for the screw's head and the key
+            if (definition.flare)
+            {
+                for (var sd in [-1, 1])
+                {
+                    tearY(context, tid + ("tieHead" ~ toString(i) ~ (k > 0 ? "P" : "N") ~ (sd > 0 ? "P" : "N")), hx, g.tieZMid,
+                        sd * (g.halfW - e), sd * (FLARE_MOUTH_WIDTH / 2 + WALL + 1 * millimeter), TIE_HEAD_HOLE / 2, up, TIE_HEAD_HOLE / 2 + tipMax);
+                }
+            }
         }
     }
 
@@ -1807,6 +1818,12 @@ function makeSeatTools(context is Context, tid is Id, g is map, definition is ma
             b.side * (b.bossIn - e), b.side * b.seatOut, seatR, up, 2 * seatR);   // full point: the boss is pointed too
         tearY(context, tid + ("lip" ~ toString(bi)), b.x, b.z,
             b.side * (b.seatOut - e), b.side * (b.outer + e), lipR, up, lipR + TEAR_TIP_ABOVE);
+        // ...on out through the flare's gusset, at the intake end, so the shaft can come through
+        if (definition.flare)
+        {
+            tearY(context, tid + ("lipOut" ~ toString(bi)), b.x, b.z,
+                b.side * b.outer, b.side * (FLARE_MOUTH_WIDTH / 2 + WALL + 1 * millimeter), lipR, up, lipR + TEAR_TIP_ABOVE);
+        }
         // Assembly hollow: room just inside the boss for the bearing to come up from the
         // open bottom and slide out into its seat (only cuts anything with small pulleys,
         // where the seat reaches up under the trough floor)
