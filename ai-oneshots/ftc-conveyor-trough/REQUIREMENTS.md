@@ -99,6 +99,7 @@ Hex, ramp and flare on.
 | STR-9 | Don't add mass for its own sake. Put holes and material where there's material already ("that added a tonne of mass"). | Coach | Met |
 | STR-10 | Parts that stay separate do so for a reason (bed size, printability), and every pair that has to stay together has a way to fasten together. | Coach | Met |
 | STR-11 | The plates are also tied together above the upper wheel. For the plates already printed this is a separate brace glued on with CA (slots over both plates' top edges, a bridge clear of the wheel); a reprint could build it into the plates and bolt it like the post. | Coach | Brace added, not yet printed |
+| STR-12 | A sparse cage over the conveyor (intake mouth to the flywheel plates) keeps an over-eager intake from throwing balls out, while you can still see in. Light duty: glued on with CA, no bolts. | Coach | Cage added (one part, prints without supports), not yet printed |
 
 ## 6. Printing
 

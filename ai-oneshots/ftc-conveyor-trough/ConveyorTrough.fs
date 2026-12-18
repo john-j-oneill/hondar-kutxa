@@ -61,6 +61,14 @@ import(path : "onshape/std/common.fs", version : "2491.0");
 //        and is held with CA: a slot for each plate's edge with a lip on
 //        either face, joined by a bridge clear of the wheel. It prints on its
 //        flat top face with no supports.
+//    Cage (glue on)
+//        Over the conveyor, from just inside the intake mouth to the flywheel
+//        plates, so an eager intake can't throw balls out: 4 mm hoops (up the
+//        walls, in at 45 deg, across a flat roof that clears a ball like the
+//        walls do; wider over the flare) and three rails along the roof. Each
+//        hoop's feet sit on the wall tops with a lip down the outside to glue
+//        with CA. Prints upside down on its roof, no supports, on a bed of
+//        its own.
 //    Intake flare (part of the halves)
 //        Over the last 3 in at the end away from the exit, the curve gives way
 //        to a flat floor (level with the bottom of the curve, belt groove
@@ -273,6 +281,18 @@ const BRACE_T = 8 * millimeter;               // bridge thickness over the wheel
 const BRACE_LIP = 3 * millimeter;             // lips on the plates' faces
 const BRACE_IN = 25 * millimeter;             // lips reach in this close to the axle (the gearbox's corners are at 22.3)
 const BRACE_FIT = 0.15 * millimeter;          // per side, slot to plate: a thin gap for the CA
+// Cage over the conveyor, glued on with CA so an eager intake can't throw balls out: hoops
+// standing on both wall tops, joined by three rails along a flat roof. Each hoop's roof
+// clears a ball by the same gap the walls do; over the flare it widens with the walls.
+// It prints upside down on the roof.
+const CAGE_BAR = 4 * millimeter;              // hoops and rails, both ways
+const CAGE_RAIL_WIDTH = 6 * millimeter;
+const CAGE_SPACING = 55 * millimeter;         // most between hoops
+const CAGE_PAD = 16 * millimeter;             // each foot, along the trough
+const CAGE_LIP = 15 * millimeter;             // foot's lip down the wall's outside
+const CAGE_LIP_T = 2 * millimeter;
+const CAGE_FIT = 0.15 * millimeter;           // foot to wall: a thin gap for the CA
+const CAGE_END_GAP = 3 * millimeter;          // clear of the flywheel plates
 // Print layout: the H2D's area both nozzles reach (PLA from one, support from the other),
 // the spacing of the outlines, and room round the edge
 const PRINT_BED_X = 300 * millimeter;
@@ -694,6 +714,8 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
             makeTopBrace(context, id + "topBrace", id + "topBraceTools", g);
             partQueries = append(partQueries, qCreatedBy(id + "topBrace", EntityType.BODY));
         }
+        makeCage(context, id + "cage", id, g, definition);
+        partQueries = append(partQueries, qCreatedBy(id + "cage", EntityType.BODY));
 
         // ------------------------------------------------------------------
         // Tie blocks, inside the belt loop under the floor
@@ -948,6 +970,7 @@ export const ftcConveyorTrough = defineFeature(function(context is Context, id i
                 "(length to suit the gearbox's thread depth); the brace over the upper wheel slides down over both plates' top edges " ~
                 "and is glued there with CA";
         }
+        flyNote = flyNote ~ "; the cage over the conveyor sits on both wall tops and is glued down the walls' outsides with CA";
 
         reportFeatureInfo(context, id,
             "Shaft center distance " ~ toString(roundToPrecision(g.centerDist / millimeter, 2)) ~ " mm, " ~
@@ -1005,6 +1028,10 @@ function layOutForPrinting(context is Context, id is Id, layoutId is Id, g is ma
         items = append(items, { "q" : halfA, "down" : halvesDown[0], "stand" : halvesStand, "bed" : 0, "x" : m, "y" : m });
         items = append(items, { "q" : halfB, "down" : halvesDown[1], "stand" : halvesStand, "bed" : 0, "x" : m, "y" : m + 2 * FLARE_MOUTH_WIDTH / 2 + 2 * gap });
     }
+    // The glue-on cage, upside down on its roof, on a bed of its own
+    items = append(items, { "q" : qCreatedBy(id + "cage", EntityType.BODY), "down" : 0, "stand" : 180 * degree,
+                "bed" : beds, "x" : m, "y" : m });
+    beds += 1;
     // A column down the right of bed 1: the ties as built, then the sleeves and spacer
     // standing on the wide (spacer) end, which faces the trough's middle
     for (var i = 0; i < size(g.tieXs); i += 1)
@@ -1619,6 +1646,120 @@ function makeTopBrace(context is Context, id is Id, tid is Id, g is map)
             });
     setProperty(context, { "entities" : qCreatedBy(id, EntityType.BODY),
                 "propertyType" : PropertyType.NAME, "value" : "Upper wheel brace (glue on)" });
+}
+
+/** Cage over the conveyor: see the CAGE_ constants. Runs from just inside the intake mouth
+ *  (past the bevel on the flare's top corner) to the flywheel plates, or near the exit end. */
+function makeCage(context is Context, id is Id, partsId is Id, g is map, definition is map)
+{
+    const xs = g.intakeSign;
+    const es = g.exitSign;
+    const T = CAGE_BAR;
+    const rM = FLARE_MOUTH_WIDTH / 2;
+    const xJ = xs * (g.xEndIn - FLARE_LENGTH);
+    // Roof: a ball against the belt fills the trough's round; the hoop's inside goes up the
+    // walls, in at 45 deg and across, each part tangent to that round carried on up
+    const zTop = g.zTop;
+    const zC = zTop + g.R * (sqrt(2) - 1);       // 45 deg corner starts
+    const hTop = zTop + g.R;                     // roof (inside)
+    const run = hTop - zC;
+    // Inside half-width of the trough at x (wider over the flare)
+    const halfIn = function(x)
+        {
+            if (!definition.flare)
+                return g.R;
+            return g.R + (rM - g.R) * max(0, min(1, (x - xJ) * xs / FLARE_LENGTH));
+        };
+    // Ends: past the bevel at the mouth, and short of the plates
+    const x0 = xs * (g.xEndIn - (definition.flare ? FLARE_LIP_ROUND : 0 * meter) - CAGE_PAD / 2 - 2 * millimeter);
+    var x1 = es * (g.xEndOut - CAGE_PAD);
+    if (definition.ramp)
+    {
+        const pb = evBox3d(context, { "topology" : qUnion([qCreatedBy(partsId + "plateA", EntityType.BODY),
+                            qCreatedBy(partsId + "plateB", EntityType.BODY)]), "tight" : true });
+        x1 = (es > 0 ? pb.minCorner[0] : pb.maxCorner[0]) - es * (CAGE_END_GAP + CAGE_PAD / 2);
+    }
+    const n = ceil(abs(x1 - x0) / CAGE_SPACING) + 1;
+    const tan22 = tan(22.5 * degree);
+    const zFoot = zTop + CAGE_FIT;
+    const rise = CAGE_PAD / 2 - T / 2;           // the feet narrow to the hoop at 45 deg
+    for (var i = 0; i < n; i += 1)
+    {
+        const x = x0 + (x1 - x0) * i / (n - 1);
+        const w = halfIn(x);
+        const hid = id + ("hoop" ~ toString(i));
+        // The hoop: a U in Y-Z, T thick in X
+        const sketch = newSketchOnPlane(context, hid + "sketch", {
+                    "sketchPlane" : plane(vector(x - T / 2, 0 * meter, 0 * meter), vector(1, 0, 0), vector(0, 1, 0)) });
+        var pts = [];
+        for (var p in [[w + T, zFoot], [w + T, zC + T * tan22], [w - run + T * tan22, hTop + T],
+                    [-(w - run + T * tan22), hTop + T], [-(w + T), zC + T * tan22], [-(w + T), zFoot],
+                    [-w, zFoot], [-w, zC], [-(w - run), hTop], [w - run, hTop], [w, zC], [w, zFoot], [w + T, zFoot]])
+        {
+            pts = append(pts, vector(p[0], p[1]));
+        }
+        skPolyline(sketch, "u", { "points" : pts });
+        skSolve(sketch);
+        opExtrude(context, hid + "extrude", {
+                    "entities" : qSketchRegion(hid + "sketch"),
+                    "direction" : vector(1, 0, 0),
+                    "endBound" : BoundingType.BLIND,
+                    "endDepth" : T
+                });
+        opDeleteBodies(context, hid + "deleteSketch", { "entities" : qCreatedBy(hid + "sketch") });
+        // Feet: a cap on the wall's top and a lip down its outside, narrowing to the hoop
+        const xa = x - CAGE_PAD / 2;
+        const xb = x + CAGE_PAD / 2;
+        for (var sd in [-1, 1])
+        {
+            const fid = id + ("foot" ~ toString(i) ~ (sd > 0 ? "P" : "N"));
+            const oa = halfIn(xa) + WALL + CAGE_FIT;
+            const ob = halfIn(xb) + WALL + CAGE_FIT;
+            prismZ(context, fid + "lip", [[xa, sd * oa], [xb, sd * ob], [xb, sd * (ob + CAGE_LIP_T)], [xa, sd * (oa + CAGE_LIP_T)]],
+                zTop - CAGE_LIP, zFoot + rise);
+            prismZ(context, fid + "cap", [[xa, sd * halfIn(xa)], [xb, sd * halfIn(xb)], [xb, sd * ob], [xa, sd * oa]],
+                zFoot, zFoot + rise);
+            opBoolean(context, fid + "shape", {
+                        "tools" : qCreatedBy(fid, EntityType.BODY),
+                        "operationType" : BooleanOperationType.UNION
+                    });
+            prismY(context, fid + "taper", [[xa, zTop - CAGE_LIP - 1 * millimeter], [xb, zTop - CAGE_LIP - 1 * millimeter],
+                        [xb, zFoot], [x + T / 2, zFoot + rise], [x - T / 2, zFoot + rise], [xa, zFoot]],
+                -(rM + 2 * WALL + CAGE_LIP_T), rM + 2 * WALL + CAGE_LIP_T);
+            opBoolean(context, fid + "trim", {
+                        "tools" : qCreatedBy(fid, EntityType.BODY),
+                        "operationType" : BooleanOperationType.INTERSECTION
+                    });
+        }
+    }
+    // Rails along the roof: down the middle, and at each 45 deg corner (they follow the flare)
+    var stations = [x0];
+    if (definition.flare && (x1 - xJ) * xs < 0 && (x0 - xJ) * xs > 0)
+        stations = append(stations, xJ);
+    stations = append(stations, x1);
+    const hw = CAGE_RAIL_WIDTH / 2;
+    prismZ(context, id + "railMid", [[x0 + xs * T / 2, -hw], [x1 - xs * T / 2, -hw], [x1 - xs * T / 2, hw], [x0 + xs * T / 2, hw]],
+        hTop, hTop + T);
+    for (var sd in [-1, 1])
+    {
+        var a = [];
+        var b = [];
+        for (var k = 0; k < size(stations); k += 1)
+        {
+            const xk = stations[k];
+            const xe = k == 0 ? xk + xs * T / 2 : (k == size(stations) - 1 ? xk - xs * T / 2 : xk);
+            const yc = halfIn(xk) - run;
+            a = append(a, [xe, sd * (yc - hw)]);
+            b = concatenateArrays([[[xe, sd * (yc + hw)]], b]);
+        }
+        prismZ(context, id + ("rail" ~ (sd > 0 ? "P" : "N")), concatenateArrays([a, b]), hTop, hTop + T);
+    }
+    opBoolean(context, id + "join", {
+                "tools" : qCreatedBy(id, EntityType.BODY),
+                "operationType" : BooleanOperationType.UNION
+            });
+    setProperty(context, { "entities" : qCreatedBy(id, EntityType.BODY),
+                "propertyType" : PropertyType.NAME, "value" : "Conveyor cage (glue on)" });
 }
 
 /** Cuts in one flywheel plate: where the half's side wall is, the lap inserts, the slot
