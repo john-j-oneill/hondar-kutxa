@@ -22,6 +22,10 @@ When it's done, ask me your questions and stop.
 
 Leave out `BRIEF` to use the one already in `teams/<TEAM>/brief.md`.
 
+## Running it in OpenCode
+
+`container/README.md` explains how to run this on your own server with other models.
+
 ## Writing a brief
 
 Plain language is fine. Mention what you know of:
@@ -53,6 +57,7 @@ The manual is read once per game, and each team adds four more agent runs. Chang
 | `pipeline/` | Which agents run when, and the fact file format |
 | `.claude/agents/` | Eleven stage 1 agents. `strategist`, `rules-inspector`, `drive-coach`, `structures` and `assembly` are drafts for stages 3 and 4. |
 | `scripts/` | Splitting the manual, checking agents' work, adding up parts and points |
+| `container/` | The tools at fixed versions, for running this on a server |
 | `inventory/kits/` | What's in each kit |
 | `games/<GAME>/` | The manual and the facts about the game |
 | `teams/<TEAM>/` | Each team's brief, parts and designs |

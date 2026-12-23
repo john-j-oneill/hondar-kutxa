@@ -5,3 +5,7 @@ __pycache__/
 
 # rebuilt by scripts/layout.py
 teams/*/*/designs/*/layout/
+
+# rebuilt by scripts/build_opencode.py
+.opencode/
+opencode.json
