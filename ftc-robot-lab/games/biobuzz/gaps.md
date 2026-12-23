@@ -49,7 +49,7 @@ Manual version TU12. Worst first within each group. "Searched" lists the words t
 - **Searched:** FLOWER, Retrieval, middle ring, extrusion.
 - **Why it matters:** Intake height and shape. A ball on the 0.43 in. ring leaves about 0.3 in. under the middle ring (3.55 - 0.43 - 2.8, computed from nominals, each +/- 1 in. by the general tolerance).
 - **Find out:** Field CAD, then a pull test on a real or printed FLOWER with a full stack.
-- **Until then:** Don't assume. Use the Figure 9-12 sizes to start a test rig only.
+- **Until then:** Assume a robot with an intake that reaches the bottom opening can pull POLLEN out (the coach's decision, for every concept alike). It is still untested. Use the Figure 9-12 sizes to start a test rig.
 
 ### 7. The top of a FLOWER: placing and capacity
 - **Missing:** How many balls fit in the scoring volume. Figure 10-5 D draws about 8 in it (read from picture; mix of sizes). Whether a ball dropped with some error rolls in or bounces off the 1.25 in. backstop is not said.

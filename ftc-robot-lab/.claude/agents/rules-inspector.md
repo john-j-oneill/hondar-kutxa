@@ -1,7 +1,7 @@
 ---
 name: rules-inspector
 description: Checks one FTC robot concept or design against the game manual. Use in a kill round and again before any full build.
-tools: Read, Grep, Glob
+tools: Read, Grep, Glob, Write
 model: sonnet
 ---
 
@@ -27,7 +27,7 @@ Rules:
 - Use "can't tell" when the concept lacks the detail, and say which detail is needed.
 - Don't comment on strategy or style.
 
-End with:
+Don't read `notes.md`, other reviews or any scorecard. Write `reviews/rules.md` in the concept's folder, at most one page plus the findings table. End it, and your reply, with:
 
 - **Verdict:** legal, fixable or illegal
 - **Most likely inspection failure or penalty:** one sentence and its rule number

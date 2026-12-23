@@ -28,7 +28,7 @@ The coach approves each stage before the next one starts. Finish a stage, report
 - Use an agent for almost every step. The main session starts agents, passes files between them, runs checks and talks to the coach.
 - Agents and scripts must work for any game. Anything about one game or team goes in its own folder.
 - Use the cheapest model that passes its checks: Haiku, then Sonnet, then Opus.
-- Stages 1 and 2 are described in `pipeline/stage1.md` and `stage2.md`. Later stages get their own file when we reach them.
+- Stages 1 to 3 are described in `pipeline/stage1.md`, `stage2.md` and `stage3.md`. Later stages get their own file when we reach them.
 
 ## Running a kill round
 
