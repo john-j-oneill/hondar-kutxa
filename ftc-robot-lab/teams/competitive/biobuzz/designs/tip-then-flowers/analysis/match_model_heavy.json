@@ -1,0 +1,280 @@
+{
+ "periods": {
+  "auto": 30,
+  "driver": 120
+ },
+ "parameters": {
+  "leave": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-48"
+  },
+  "apark": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-49"
+  },
+  "tpark": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-50"
+  },
+  "tip": {
+   "value": 20,
+   "status": "sourced",
+   "source": "score-51, score-52"
+  },
+  "cell": {
+   "value": 2,
+   "status": "sourced",
+   "source": "score-53"
+  },
+  "bonus": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-54"
+  },
+  "flower": {
+   "value": 2,
+   "status": "sourced",
+   "source": "score-55"
+  },
+  "hold": {
+   "value": 4,
+   "status": "sourced",
+   "source": "match-51"
+  },
+  "speed": {
+   "low": 25,
+   "mid": 40,
+   "high": 55,
+   "status": "assumed",
+   "why": "average in/s including acceleration and turns; team is competitive (brief-02) but has no measured speed"
+  },
+  "park_ok": {
+   "low": 0.8,
+   "mid": 0.95,
+   "high": 1,
+   "status": "assumed",
+   "why": "share of matches the robot ends inside the LOADING ZONE"
+  },
+  "d_start": {
+   "value": 12,
+   "status": "assumed",
+   "why": "inches, concept: drive forward about 12, then launch"
+  },
+  "d_auto": {
+   "value": 54,
+   "status": "assumed",
+   "why": "inches one way, audience launch spot to own GARDEN (53) or left FLOWER (55), from field.md"
+  },
+  "d_apark": {
+   "value": 119,
+   "status": "assumed",
+   "why": "inches, audience launch spot around the HIVE frame to red LOADING ZONE, from field.md"
+  },
+  "d_cycle": {
+   "low": 60,
+   "mid": 40,
+   "high": 25,
+   "status": "assumed",
+   "why": "inches one way, loose or FLOWER POLLEN to launch spot; spill landing is unknown (gap 2). Far FLOWER is 22, GARDEN 53"
+  },
+  "d_switch": {
+   "value": 114,
+   "status": "assumed",
+   "why": "inches between the audience and far launch spots around the frame, from field.md"
+  },
+  "d_park": {
+   "value": 51,
+   "status": "assumed",
+   "why": "inches, far FLOWER to LOADING ZONE, from field.md"
+  },
+  "collect": {
+   "low": 9,
+   "mid": 6,
+   "high": 4,
+   "status": "assumed",
+   "why": "seconds to gather 4 POLLEN from floor or FLOWER bottom; pull-out force unknown (gap 6)"
+  },
+  "lineup": {
+   "low": 3,
+   "mid": 1.5,
+   "high": 0.8,
+   "status": "assumed",
+   "why": "seconds to stop and aim at the up CELL; a competitive team should automate aim"
+  },
+  "shoot": {
+   "low": 4,
+   "mid": 2.5,
+   "high": 1.5,
+   "status": "assumed",
+   "why": "seconds to launch 4 POLLEN"
+  },
+  "hit": {
+   "low": 0.6,
+   "mid": 0.8,
+   "high": 0.9,
+   "status": "assumed",
+   "why": "share of launched POLLEN that stay in the CELL; rebound unknown (gap 8)"
+  },
+  "first": {
+   "value": 15,
+   "status": "assumed",
+   "why": "shared range in gaps.md, 'Ranges to use in every match model', for the first TIP on top of the 3 staged NECTAR (held at its low value for this variant)"
+  },
+  "later": {
+   "value": 21,
+   "status": "assumed",
+   "why": "shared range in gaps.md, 'Ranges to use in every match model', for each later TIP from an empty CELL (held at its low value for this variant)"
+  },
+  "npick": {
+   "low": 10,
+   "mid": 6,
+   "high": 4,
+   "status": "assumed",
+   "why": "seconds to pick up 2 NECTAR entered at the LOADING ZONE"
+  },
+  "place": {
+   "low": 8,
+   "mid": 5,
+   "high": 3,
+   "status": "assumed",
+   "why": "seconds to line up and place one NECTAR in a FLOWER top (4.0 in. ring, 3.6 in. ball)"
+  },
+  "place_ok": {
+   "low": 0.5,
+   "mid": 0.75,
+   "high": 0.9,
+   "status": "assumed",
+   "why": "share of placements that end in the scoring volume"
+  },
+  "keep": {
+   "low": 0.5,
+   "mid": 0.75,
+   "high": 1,
+   "status": "assumed",
+   "why": "share of placements where the opponent has not put its own NECTAR on top by the end (score-39)"
+  },
+  "staged": {
+   "low": 0,
+   "mid": 2,
+   "high": 3,
+   "status": "assumed",
+   "why": "POLLEN already in the FLOWER's scoring volume under our NECTAR; middle ring height not given, and harvesting or opponents can empty it"
+  },
+  "staged_nectar": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-16"
+  },
+  "d_lz_left": {
+   "value": 60,
+   "status": "assumed",
+   "why": "inches, LOADING ZONE to left FLOWER; the first leg of d_flowers in action_values.json (field.md)"
+  }
+ },
+ "plan": [
+  {
+   "period": "auto",
+   "action": "LEAVE",
+   "seconds": "0",
+   "points": "leave"
+  },
+  {
+   "period": "auto",
+   "action": "Launch 4 pre-loads",
+   "let": {
+    "vneed": "ceil(first/(hold*hit))",
+    "vfit": "1+floor(max(0,30-(d_start/speed+lineup+shoot)-(d_apark/speed+1))/(2*d_auto/speed+collect+lineup+shoot))",
+    "v": "min(3,vneed,vfit)",
+    "tipa": "min(1,floor(v*hold*hit/first+0.000001))"
+   },
+   "seconds": "d_start/speed+lineup+shoot",
+   "points": "0"
+  },
+  {
+   "period": "auto",
+   "action": "Extra collect-and-launch trips",
+   "seconds": "(v-1)*(2*d_auto/speed+collect+lineup+shoot)",
+   "points": "0"
+  },
+  {
+   "period": "auto",
+   "action": "AUTO TIP (only if enough POLLEN landed)",
+   "seconds": "0",
+   "points": "tipa*tip"
+  },
+  {
+   "period": "auto",
+   "action": "AUTO PARK",
+   "seconds": "d_apark/speed+1",
+   "points": "park_ok*apark"
+  },
+  {
+   "period": "driver",
+   "action": "Back to the launch side from the LOADING ZONE",
+   "let": {
+    "back": "(tipa*d_park+(1-tipa)*d_apark)/speed",
+    "home": "(d_apark+d_park)/2"
+   },
+   "seconds": "back",
+   "points": "0"
+  },
+  {
+   "period": "driver",
+   "action": "TIP cycles",
+   "let": {
+    "endg": "home/speed+npick+(2*d_lz_left+2*d_park)/speed+2*place+1",
+    "T": "120-endg-back",
+    "cyc": "2*d_cycle/speed+collect+lineup+shoot",
+    "sw": "d_switch/speed",
+    "need": "tipa*later+(1-tipa)*(first-v*hold*hit)",
+    "t1": "ceil(need/(hold*hit))*cyc",
+    "tl": "ceil(later/(hold*hit))*cyc+sw",
+    "n": "min(1,floor(T/t1))*(1+floor(max(0,T-t1)/tl))",
+    "used": "min(1,n)*(t1+max(0,n-1)*tl)",
+    "vr": "floor(max(0,T-used-min(1,n)*sw)/cyc)",
+    "tips": "tipa+n"
+   },
+   "seconds": "used",
+   "points": "n*tip"
+  },
+  {
+   "period": "driver",
+   "action": "Give up the 3 staged NECTAR (only if the HIVE TIPPED)",
+   "seconds": "0",
+   "points": "0-min(1,tipa+n)*staged_nectar*cell"
+  },
+  {
+   "period": "driver",
+   "action": "Leftover launches, left in the up CELL",
+   "seconds": "vr*cyc+min(1,n)*min(1,vr)*sw",
+   "points": "(vr+(1-min(1,n))*(1-tipa)*v)*hold*hit*cell"
+  },
+  {
+   "period": "driver",
+   "action": "Drive to the LOADING ZONE, empty of POLLEN (last 60 s)",
+   "seconds": "home/speed",
+   "points": "0"
+  },
+  {
+   "period": "driver",
+   "action": "Trip 1: pick up 1 NECTAR, left FLOWER, back to the LOADING ZONE",
+   "seconds": "npick/2+2*d_lz_left/speed+place",
+   "points": "place_ok*(bonus+keep*flower*(1+staged))"
+  },
+  {
+   "period": "driver",
+   "action": "Trip 2: pick up 1 NECTAR, far FLOWER",
+   "seconds": "npick/2+d_park/speed+place",
+   "points": "place_ok*(bonus+keep*flower*(1+staged))"
+  },
+  {
+   "period": "driver",
+   "action": "TELEOP PARK from the far FLOWER",
+   "seconds": "d_park/speed+1",
+   "points": "park_ok*tpark"
+  }
+ ]
+}
