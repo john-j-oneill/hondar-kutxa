@@ -1,6 +1,6 @@
 # Blocky layout: one-tip-flowers
 
-`layout.json`, 165 parts (97 with assumed sizes), 15 poses. `layout.py` still reports 19 overlapping pairs: the faults below plus the lead-ball and pickup-ball contacts they cause. Boxes and cylinders only; a clean result would not prove a mechanism works.
+`layout.json`, 165 parts (97 with assumed sizes), 15 poses. `layout.py` still reports 15 overlapping pairs; they are the faults below, as they touch parts and balls. Boxes and cylinders only; a clean result would not prove a mechanism works.
 
 ## Size (in, length x width x height)
 Start 17.0 x 16.2 x 17.0 (limit 18 cube). Full 22.5 x 16.2 x 27.1 (limit 18 x 24 x 29). Text says 16 wide; the 0.2 is the left intake arm outside a roller that already reaches 0.1 from the side.

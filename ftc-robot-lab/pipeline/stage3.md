@@ -9,7 +9,10 @@ Independent reviewers try to knock out each concept, then the frozen scorecard s
 | K1 | `drive-coach`, one per concept | Sonnet | `designs/<concept>/reviews/driving.md`, with the scorecard counts that are its job |
 | K1 | `parts-researcher` in price mode, one per team | Sonnet | `teams/<TEAM>/<GAME>/prices.csv` |
 | K1 | `match-modeler` in scorecard mode, one per team | Sonnet | any model files the scorecard still needs, `designs/scores_model.md` |
-| K2 | main session | | `designs/stage3.md` |
+| K2 | each concept's designer, one round | Sonnet | fixed concept files, "Changes after review" |
+| K3 | `layout-modeler`, one per concept | Sonnet | `layout.json`, `layout.md`; `scripts/layout.py` checks them, `scripts/layout_view.py` makes one viewer page |
+| K4 | the same reviewers and `match-modeler` | Sonnet | updated reviews, model files and `scores_model.md` |
+| K5 | main session | | `designs/stage3.md` |
 
 K1's runs can all go together.
 
