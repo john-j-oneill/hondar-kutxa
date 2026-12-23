@@ -22,3 +22,10 @@ Also considered and dropped: single pivot arm with intake at its end (mouth poin
 - A ball placed gently with its centre inside the ring edge should roll in (reasoning, assumed); bounce off backstop or stacked balls is the unknown.
 - Servo 8 W / 4 A compliance needs the datasheet (robot-86).
 - Printed mass 2.5 kg is a rough guess; filament cost not priced.
+
+## Fix round after three reviews
+Dimensions above this line are the first draft's. Current ones are in concept.md.
+- Rejected: lengthening the hopper (the 12 bump is what sheds a fifth ball). Accepted the rest after recomputing.
+- Kept the rake (match plan names it as a source); it is last in the build.
+- No sensor added: the bump plus auto-reverse is the simpler fix. A touch sensor at the bump is the fallback if test 3 fails.
+- New worries: gear train for the drive is added printed work; the folded roller clears the lift motor by only 0.2.

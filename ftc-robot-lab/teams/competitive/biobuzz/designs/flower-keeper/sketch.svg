@@ -1,113 +1,128 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" font-family="sans-serif" font-size="12"><rect width="1000" height="800" fill="white"/>
-<text x="20" y="24" text-anchor="start" fill="#000" font-size="14">flower-keeper: SIDE view (front to the right) and TOP view, one scale: 12 px = 1 in. Inches.</text>
-<line x1="262.0" y1="390.0" x2="622.0" y2="390.0" stroke="#000" stroke-width="2" stroke-dasharray=""/>
-<line x1="536.8" y1="390.0" x2="536.8" y2="30.0" stroke="#888" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="540.8" y="34" text-anchor="start" fill="#666" font-size="11">wall face (height not given)</text>
-<polygon points="323.2,390.0 539.2,390.0 539.2,174.0 323.2,174.0" stroke="#2a7" fill="none" stroke-width="1" stroke-dasharray="4 4"/>
-<polygon points="293.2,390.0 536.8,390.0 536.8,42.0 293.2,42.0" stroke="#c33" fill="none" stroke-width="1" stroke-dasharray="8 4"/>
-<line x1="476.8" y1="390.0" x2="476.8" y2="132.0" stroke="#06c" stroke-width="1" stroke-dasharray="2 3"/>
-<line x1="524.8" y1="390.0" x2="524.8" y2="132.0" stroke="#06c" stroke-width="1" stroke-dasharray="2 3"/>
-<polygon points="472.0,390.0 529.6,390.0 529.6,384.8 472.0,384.8" stroke="#06c" fill="#cde" stroke-width="1" stroke-dasharray=""/>
-<polygon points="472.0,347.4 529.6,347.4 529.6,342.0 472.0,342.0" stroke="#06c" fill="#cde" stroke-width="1" stroke-dasharray=""/>
-<polygon points="472.0,136.8 529.6,136.8 529.6,132.0 472.0,132.0" stroke="#06c" fill="#cde" stroke-width="1" stroke-dasharray=""/>
-<line x1="523.6" y1="132.0" x2="523.6" y2="117.0" stroke="#06c" stroke-width="3" stroke-dasharray=""/>
-<circle cx="500.8" cy="373.2" r="16.8" stroke="#a80" fill="#fd5" stroke-width="1.5" stroke-dasharray=""/>
-<circle cx="352.0" cy="368.8" r="21.2" stroke="#555" fill="none" stroke-width="1.5" stroke-dasharray="3 3"/>
-<circle cx="508.0" cy="368.8" r="21.2" stroke="#555" fill="none" stroke-width="1.5" stroke-dasharray="3 3"/>
-<line x1="371.2" y1="375.6" x2="414.7" y2="182.4" stroke="#444" stroke-width="5" stroke-dasharray=""/>
-<line x1="470.8" y1="388.2" x2="425.2" y2="370.8" stroke="#000" stroke-width="3" stroke-dasharray=""/>
-<polygon points="425.2,370.8 293.7,359.3 293.7,328.1 425.2,339.6" stroke="#000" fill="none" stroke-width="1.5" stroke-dasharray=""/>
-<circle cx="415.6" cy="354.0" r="18.0" stroke="#000" fill="none" stroke-width="1.5" stroke-dasharray=""/>
-<polygon points="456.0,234.0 324.5,222.5 324.5,191.3 456.0,202.8" stroke="#777" fill="none" stroke-width="1.5" stroke-dasharray="5 3"/>
-<circle cx="446.4" cy="217.2" r="18.0" stroke="#777" fill="none" stroke-width="1.5" stroke-dasharray="2 2"/>
-<polygon points="482.8,115.2 351.3,103.7 351.3,72.5 482.8,84.0" stroke="#000" fill="#eee" stroke-width="1.5" stroke-dasharray=""/>
-<circle cx="473.2" cy="98.4" r="18.0" stroke="#000" fill="none" stroke-width="1.5" stroke-dasharray=""/>
-<circle cx="466.0" cy="92.1" r="21.6" stroke="#a00" fill="none" stroke-width="1.5" stroke-dasharray=""/>
-<circle cx="422.8" cy="88.4" r="21.6" stroke="#a00" fill="none" stroke-width="1.5" stroke-dasharray=""/>
-<circle cx="379.6" cy="84.6" r="21.6" stroke="#a00" fill="none" stroke-width="1.5" stroke-dasharray=""/>
-<line x1="476.8" y1="222.0" x2="486.4" y2="339.6" stroke="#b50" stroke-width="3" stroke-dasharray=""/>
-<line x1="476.8" y1="222.0" x2="464.8" y2="339.6" stroke="#b50" stroke-width="1.5" stroke-dasharray="4 3"/>
-<circle cx="486.4" cy="339.6" r="39.0" stroke="#b50" fill="none" stroke-width="1.5" stroke-dasharray=""/>
-<circle cx="464.8" cy="339.6" r="39.0" stroke="#b50" fill="none" stroke-width="1" stroke-dasharray="4 3"/>
-<circle cx="476.8" cy="222.0" r="3.6" stroke="#b50" fill="#b50" stroke-width="1.5" stroke-dasharray=""/>
-<polyline points="520.0,373.2 470.8,372.0 425.2,354.0 382.0,349.2 406.5,273.6 420.0,213.6 433.5,153.6 446.8,94.8 482.8,98.4 500.8,128.4 500.8,162.0" stroke="#d0d" fill="none" stroke-width="2.2" stroke-dasharray="7 4"/>
-<line x1="191.4" y1="54.8" x2="382.0" y2="94.8" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="20" y="58.799999999999955" text-anchor="start" fill="#000" font-size="12">tray raised (lip 22.9 high)</text>
-<line x1="123.2" y1="104.0" x2="370.0" y2="78.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="20" y="108.0" text-anchor="start" fill="#000" font-size="12">3 NECTAR in tray</text>
-<line x1="148.0" y1="170.0" x2="323.2" y2="186.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="810" viewBox="0 0 1000 810" font-family="sans-serif" font-size="12"><rect width="1000" height="810" fill="white"/>
+<text x="20" y="22" text-anchor="start" fill="#000" font-size="14">flower-keeper: SIDE view (front to the right) and TOP view, one scale: 12 px = 1 in. Inches.</text>
+<line x1="270.0" y1="390.0" x2="654.0" y2="390.0" stroke="#000" stroke-width="2" stroke-dasharray=""/>
+<line x1="556.8" y1="390.0" x2="556.8" y2="30.0" stroke="#888" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="560.8" y="32" text-anchor="start" fill="#666" font-size="11">wall face (height not given)</text>
+<polygon points="343.2,390.0 559.2,390.0 559.2,174.0 343.2,174.0" stroke="#2a7" fill="none" stroke-width="1" stroke-dasharray="4 4"/>
+<polygon points="268.8,390.0 556.8,390.0 556.8,42.0 268.8,42.0" stroke="#c33" fill="none" stroke-width="1" stroke-dasharray="8 4"/>
+<line x1="496.8" y1="390.0" x2="496.8" y2="132.0" stroke="#06c" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="544.8" y1="390.0" x2="544.8" y2="132.0" stroke="#06c" stroke-width="1" stroke-dasharray="2 3"/>
+<polygon points="492.0,390.0 549.6,390.0 549.6,384.8 492.0,384.8" stroke="#06c" fill="#cde" stroke-width="1" stroke-dasharray=""/>
+<polygon points="492.0,347.4 549.6,347.4 549.6,342.0 492.0,342.0" stroke="#06c" fill="#cde" stroke-width="1" stroke-dasharray=""/>
+<polygon points="492.0,136.8 549.6,136.8 549.6,132.0 492.0,132.0" stroke="#06c" fill="#cde" stroke-width="1" stroke-dasharray=""/>
+<line x1="543.6" y1="132.0" x2="543.6" y2="117.0" stroke="#06c" stroke-width="3" stroke-dasharray=""/>
+<circle cx="520.8" cy="373.2" r="16.8" stroke="#a80" fill="#fd5" stroke-width="1.5" stroke-dasharray=""/>
+<circle cx="372.0" cy="368.8" r="21.2" stroke="#555" fill="none" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="528.0" cy="368.8" r="21.2" stroke="#555" fill="none" stroke-width="1.5" stroke-dasharray="3 3"/>
+<line x1="386.4" y1="375.6" x2="441.4" y2="185.4" stroke="#444" stroke-width="5" stroke-dasharray=""/>
+<line x1="441.4" y1="185.4" x2="477.0" y2="62.0" stroke="#444" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="478.8" y1="388.2" x2="440.4" y2="374.4" stroke="#000" stroke-width="3" stroke-dasharray=""/>
+<line x1="440.4" y1="374.4" x2="434.4" y2="349.8" stroke="#070" stroke-width="3" stroke-dasharray=""/>
+<polygon points="440.4,370.8 304.7,358.9 304.7,327.7 440.4,339.6" stroke="#000" fill="none" stroke-width="1.5" stroke-dasharray=""/>
+<polygon points="426.0,360.0 462.0,360.0 462.0,348.0 426.0,348.0" stroke="#000" fill="none" stroke-width="1.5" stroke-dasharray=""/>
+<polygon points="479.9,234.0 344.3,222.1 344.3,190.9 479.9,202.8" stroke="#777" fill="none" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="465.5,223.2 501.5,223.2 501.5,211.2 465.5,211.2" stroke="#777" fill="none" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="516.0,109.2 380.3,97.3 380.3,66.1 516.0,78.0" stroke="#000" fill="#eee" stroke-width="1.5" stroke-dasharray=""/>
+<polygon points="501.6,98.4 537.6,98.4 537.6,86.4 501.6,86.4" stroke="#000" fill="none" stroke-width="1.5" stroke-dasharray=""/>
+<circle cx="490.1" cy="85.3" r="21.6" stroke="#a00" fill="none" stroke-width="1.5" stroke-dasharray=""/>
+<circle cx="446.9" cy="81.6" r="21.6" stroke="#a00" fill="none" stroke-width="1.5" stroke-dasharray=""/>
+<circle cx="403.7" cy="77.8" r="21.6" stroke="#a00" fill="none" stroke-width="1.5" stroke-dasharray=""/>
+<circle cx="484.8" cy="333.0" r="42.0" stroke="#b50" fill="none" stroke-width="1.5" stroke-dasharray=""/>
+<circle cx="484.8" cy="333.0" r="6.0" stroke="#b50" fill="#b50" stroke-width="1.5" stroke-dasharray=""/>
+<circle cx="544.8" cy="342.0" r="5.4" stroke="#909" fill="#909" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="525.6,373.2 478.8,372.0 440.4,357.6 402.0,346.8 430.1,261.6 447.4,201.6 464.7,141.6 480.0,88.8 516.0,90.0 524.4,126.0 520.8,162.0" stroke="#d0d" fill="none" stroke-width="2.2" stroke-dasharray="7 4"/>
+<line x1="156.2" y1="56.0" x2="414.0" y2="86.4" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="60.0" text-anchor="start" fill="#000" font-size="12">tray raised, lip 23.4</text>
+<line x1="143.8" y1="86.0" x2="402.0" y2="78.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="90" text-anchor="start" fill="#000" font-size="12">3 NECTAR (top 27.8)</text>
+<line x1="193.4" y1="116.0" x2="462.0" y2="118.8" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="120.0" text-anchor="start" fill="#000" font-size="12">middle rail fully up (27.3)</text>
+<line x1="150.0" y1="170.0" x2="343.2" y2="180.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
 <text x="20" y="174" text-anchor="start" fill="#000" font-size="12">starting box 18 x 18</text>
-<line x1="191.4" y1="212.0" x2="358.0" y2="216.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="20" y="216.0" text-anchor="start" fill="#000" font-size="12">tray at start (lip 13 high)</text>
-<line x1="210.0" y1="266.0" x2="382.0" y2="327.6" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="20" y="270" text-anchor="start" fill="#000" font-size="12">slide rails, 77 deg, 16.5 long</text>
-<line x1="135.6" y1="308.0" x2="322.0" y2="348.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="20" y="312.0" text-anchor="start" fill="#000" font-size="12">tray low (loading)</text>
-<line x1="222.4" y1="410.0" x2="293.2" y2="386.4" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="20" y="414" text-anchor="start" fill="#000" font-size="12">largest size: 20.3 long, 29 high</text>
-<line x1="676.0" y1="44.0" x2="473.2" y2="97.2" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="680" y="48.0" text-anchor="start" fill="#000" font-size="12">metering side wheel (servo)</text>
-<line x1="676.0" y1="86.0" x2="482.8" y2="115.2" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="680" y="90" text-anchor="start" fill="#000" font-size="12">lip 1.4 above FLOWER top ring</text>
-<line x1="676.0" y1="122.0" x2="529.6" y2="134.4" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="680" y="126" text-anchor="start" fill="#000" font-size="12">FLOWER top ring 21.5, backstop 22.75</text>
-<line x1="676.0" y1="218.0" x2="476.8" y2="222.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="680" y="222" text-anchor="start" fill="#000" font-size="12">intake swing-arm pivot</text>
-<line x1="676.0" y1="266.0" x2="482.8" y2="282.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="680" y="270" text-anchor="start" fill="#000" font-size="12">rubber band holds arm forward</text>
-<line x1="676.0" y1="308.0" x2="517.6" y2="318.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="680" y="312.0" text-anchor="start" fill="#000" font-size="12">flap roller: forward (floor)</text>
-<line x1="676.0" y1="342.8" x2="496.0" y2="344.4" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="680" y="346.8" text-anchor="start" fill="#000" font-size="12">dashed: pushed back by middle ring</text>
-<line x1="676.0" y1="376.4" x2="512.8" y2="378.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="680" y="380.4" text-anchor="start" fill="#000" font-size="12">FLOWER bottom, POLLEN on tiles</text>
-<line x1="676.0" y1="410.0" x2="454.0" y2="382.8" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="680" y="414" text-anchor="start" fill="#000" font-size="12">fixed ramp, 21 deg</text>
-<text x="20" y="452" text-anchor="start" fill="#a0a" font-size="12">dashed magenta = path of a ball: floor, ramp, tray, up the slide, into the FLOWER top</text>
-<line x1="536.8" y1="505.0" x2="536.8" y2="745.0" stroke="#888" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="540.8" y="509" text-anchor="start" fill="#666" font-size="12">wall</text>
-<polygon points="323.2,517.0 539.2,517.0 539.2,733.0 323.2,733.0" stroke="#2a7" fill="none" stroke-width="1" stroke-dasharray="4 4"/>
-<polygon points="293.2,518.2 536.8,518.2 536.8,731.8 293.2,731.8" stroke="#c33" fill="none" stroke-width="1" stroke-dasharray="8 4"/>
-<polygon points="323.2,673.0 536.8,673.0 536.8,731.8 323.2,731.8" stroke="#000" fill="#f6f6f6" stroke-width="1.5" stroke-dasharray=""/>
-<polygon points="330.8,692.2 373.2,692.2 373.2,704.2 330.8,704.2" stroke="#555" fill="#bbb" stroke-width="1" stroke-dasharray=""/>
-<polygon points="486.8,692.2 529.2,692.2 529.2,704.2 486.8,704.2" stroke="#555" fill="#bbb" stroke-width="1" stroke-dasharray=""/>
-<line x1="502.0" y1="673.0" x2="536.8" y2="657.4" stroke="#000" stroke-width="3" stroke-dasharray=""/>
-<polygon points="367.6,653.8 418.3,653.8 418.3,661.0 367.6,661.0" stroke="#444" fill="#999" stroke-width="1" stroke-dasharray=""/>
-<line x1="464.8" y1="667.0" x2="486.4" y2="667.0" stroke="#b50" stroke-width="4" stroke-dasharray=""/>
-<polygon points="323.2,577.0 536.8,577.0 536.8,518.2 323.2,518.2" stroke="#000" fill="#f6f6f6" stroke-width="1.5" stroke-dasharray=""/>
-<polygon points="330.8,557.8 373.2,557.8 373.2,545.8 330.8,545.8" stroke="#555" fill="#bbb" stroke-width="1" stroke-dasharray=""/>
-<polygon points="486.8,557.8 529.2,557.8 529.2,545.8 486.8,545.8" stroke="#555" fill="#bbb" stroke-width="1" stroke-dasharray=""/>
-<line x1="502.0" y1="577.0" x2="536.8" y2="592.6" stroke="#000" stroke-width="3" stroke-dasharray=""/>
-<polygon points="367.6,596.2 418.3,596.2 418.3,589.0 367.6,589.0" stroke="#444" fill="#999" stroke-width="1" stroke-dasharray=""/>
-<line x1="464.8" y1="583.0" x2="486.4" y2="583.0" stroke="#b50" stroke-width="4" stroke-dasharray=""/>
-<polygon points="293.7,599.2 425.2,599.2 425.2,650.8 293.7,650.8" stroke="#000" fill="none" stroke-width="1.5" stroke-dasharray=""/>
-<polygon points="425.2,589.0 470.8,589.0 470.8,661.0 425.2,661.0" stroke="#000" fill="none" stroke-width="1" stroke-dasharray=""/>
-<polygon points="447.4,586.6 525.4,586.6 525.4,663.4 447.4,663.4" stroke="#b50" fill="none" stroke-width="1.5" stroke-dasharray="5 3"/>
-<circle cx="415.6" cy="649.0" r="18.0" stroke="#000" fill="none" stroke-width="1.5" stroke-dasharray=""/>
-<circle cx="500.8" cy="625.0" r="28.8" stroke="#06c" fill="none" stroke-width="1.5" stroke-dasharray=""/>
-<circle cx="500.8" cy="625.0" r="24.0" stroke="#06c" fill="none" stroke-width="1" stroke-dasharray=""/>
-<line x1="329.2" y1="577.0" x2="329.2" y2="673.0" stroke="#444" stroke-width="4" stroke-dasharray=""/>
-<line x1="358.0" y1="577.0" x2="358.0" y2="673.0" stroke="#444" stroke-width="1.5" stroke-dasharray="6 3"/>
-<polyline points="520.0,625.0 425.2,625.0 322.0,625.0 322.0,625.0" stroke="#d0d" fill="none" stroke-width="2.2" stroke-dasharray="7 4"/>
-<line x1="259.6" y1="525.0" x2="358.0" y2="535.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="20" y="529" text-anchor="start" fill="#000" font-size="12">side pod: motors, wheels, hub, battery</text>
-<line x1="154.2" y1="585.0" x2="329.2" y2="583.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="20" y="589" text-anchor="start" fill="#000" font-size="12">low rear cross-member</text>
-<line x1="241.0" y1="624.6" x2="310.0" y2="634.6" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="20" y="628.6" text-anchor="start" fill="#000" font-size="12">tray, 4.0 wide inside, low position</text>
-<line x1="203.8" y1="669.0" x2="376.0" y2="658.6" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="20" y="673" text-anchor="start" fill="#000" font-size="12">slide rails each side of tray</text>
-<line x1="222.4" y1="717.0" x2="358.0" y2="670.6" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="20" y="721" text-anchor="start" fill="#000" font-size="12">lift spool shaft runs under tray</text>
-<line x1="676.0" y1="537.0" x2="526.0" y2="550.6" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="680" y="541" text-anchor="start" fill="#000" font-size="12">2 traction wheels rear, 2 omni front</text>
-<line x1="676.0" y1="579.0" x2="526.0" y2="585.4" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="680" y="583.0" text-anchor="start" fill="#000" font-size="12">V funnel plates centre on FLOWER</text>
-<line x1="676.0" y1="621.0" x2="529.6" y2="625.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="680" y="625" text-anchor="start" fill="#000" font-size="12">FLOWER, ring 4.0 opening</text>
-<line x1="676.0" y1="657.0" x2="524.8" y2="656.2" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="680" y="661" text-anchor="start" fill="#000" font-size="12">flap roller, 6.4 wide</text>
-<line x1="676.0" y1="705.0" x2="415.6" y2="667.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
-<text x="680" y="709" text-anchor="start" fill="#000" font-size="12">metering side wheel</text>
-<text x="20" y="785" text-anchor="start" fill="#000" font-size="11">Width 17.8. FLOWER centre 3 in from the wall is read off a manual picture (field.md). Red dashes: largest size used. Green: start box.</text>
+<line x1="156.2" y1="212.0" x2="366.0" y2="210.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="216.0" text-anchor="start" fill="#000" font-size="12">tray at start, lip 13</text>
+<line x1="212.0" y1="266.0" x2="414.0" y2="282.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="270" text-anchor="start" fill="#000" font-size="12">fixed rails, 74 deg, 16.5 long</text>
+<line x1="137.6" y1="314.0" x2="330.0" y2="342.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="318" text-anchor="start" fill="#000" font-size="12">tray low (loading)</text>
+<line x1="224.4" y1="362.0" x2="435.6" y2="354.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="366" text-anchor="start" fill="#000" font-size="12">guard flap: up when tray is away</text>
+<line x1="205.8" y1="410.0" x2="268.8" y2="386.4" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="414" text-anchor="start" fill="#000" font-size="12">limit 24 long x 29 high (red)</text>
+<line x1="711.0" y1="50.0" x2="536.4" y2="90.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="715" y="54" text-anchor="start" fill="#000" font-size="12">metering side wheel (servo)</text>
+<line x1="711.0" y1="80.0" x2="516.0" y2="109.2" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="715" y="84.0" text-anchor="start" fill="#000" font-size="12">lip 1.9 above top ring</text>
+<line x1="711.0" y1="116.0" x2="549.6" y2="133.2" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="715" y="120.0" text-anchor="start" fill="#000" font-size="12">top ring 21.5, backstop 22.75</text>
+<line x1="711.0" y1="278.0" x2="504.0" y2="296.4" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="715" y="282" text-anchor="start" fill="#000" font-size="12">flap roller, FIXED axle (2.9, 4.75)</text>
+<line x1="711.0" y1="314.0" x2="549.6" y2="342.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="715" y="318" text-anchor="start" fill="#000" font-size="12">distance sensor: wall (at pod)</text>
+<line x1="711.0" y1="350.0" x2="532.8" y2="370.8" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="715" y="354" text-anchor="start" fill="#000" font-size="12">FLOWER bottom, POLLEN on tiles</text>
+<line x1="711.0" y1="398.0" x2="468.0" y2="384.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="715" y="402" text-anchor="start" fill="#000" font-size="12">fixed ramp, 20 deg</text>
+<text x="20" y="446" text-anchor="start" fill="#a0a" font-size="12">dashed magenta = path of a ball: floor, ramp, tray, up the slide, into the FLOWER top</text>
+<line x1="556.8" y1="500.0" x2="556.8" y2="740.0" stroke="#888" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="560.8" y="504" text-anchor="start" fill="#666" font-size="12">wall</text>
+<polygon points="343.2,512.0 559.2,512.0 559.2,728.0 343.2,728.0" stroke="#2a7" fill="none" stroke-width="1" stroke-dasharray="4 4"/>
+<polygon points="343.2,668.0 556.8,668.0 556.8,725.0 343.2,725.0" stroke="#000" fill="#f6f6f6" stroke-width="1.5" stroke-dasharray=""/>
+<polygon points="350.8,687.2 393.2,687.2 393.2,699.2 350.8,699.2" stroke="#555" fill="#bbb" stroke-width="1" stroke-dasharray=""/>
+<polygon points="506.8,687.2 549.2,687.2 549.2,699.2 506.8,699.2" stroke="#555" fill="#bbb" stroke-width="1" stroke-dasharray=""/>
+<polygon points="372.0,725.0 450.0,725.0 450.0,726.5 372.0,726.5" stroke="#c00" fill="#c00" stroke-width="1" stroke-dasharray=""/>
+<polyline points="556.8,668.0 498.0,651.2 478.8,648.8 440.4,648.8" stroke="#000" fill="none" stroke-width="2.5" stroke-dasharray=""/>
+<polygon points="382.8,650.0 445.0,650.0 445.0,656.0 382.8,656.0" stroke="#444" fill="#999" stroke-width="1" stroke-dasharray=""/>
+<line x1="426.0" y1="656.0" x2="426.0" y2="716.0" stroke="#444" stroke-width="2" stroke-dasharray="4 2"/>
+<polygon points="478.8,659.6 490.8,659.6 490.8,668.0 478.8,668.0" stroke="#b50" fill="#b50" stroke-width="1" stroke-dasharray=""/>
+<polygon points="343.2,572.0 556.8,572.0 556.8,515.0 343.2,515.0" stroke="#000" fill="#f6f6f6" stroke-width="1.5" stroke-dasharray=""/>
+<polygon points="350.8,552.8 393.2,552.8 393.2,540.8 350.8,540.8" stroke="#555" fill="#bbb" stroke-width="1" stroke-dasharray=""/>
+<polygon points="506.8,552.8 549.2,552.8 549.2,540.8 506.8,540.8" stroke="#555" fill="#bbb" stroke-width="1" stroke-dasharray=""/>
+<polygon points="372.0,515.0 450.0,515.0 450.0,513.5 372.0,513.5" stroke="#c00" fill="#c00" stroke-width="1" stroke-dasharray=""/>
+<polyline points="556.8,572.0 498.0,588.8 478.8,591.2 440.4,591.2" stroke="#000" fill="none" stroke-width="2.5" stroke-dasharray=""/>
+<polygon points="382.8,590.0 445.0,590.0 445.0,584.0 382.8,584.0" stroke="#444" fill="#999" stroke-width="1" stroke-dasharray=""/>
+<line x1="426.0" y1="584.0" x2="426.0" y2="524.0" stroke="#444" stroke-width="2" stroke-dasharray="4 2"/>
+<polygon points="478.8,580.4 490.8,580.4 490.8,572.0 478.8,572.0" stroke="#b50" fill="#b50" stroke-width="1" stroke-dasharray=""/>
+<polygon points="304.7,594.2 440.4,594.2 440.4,645.8 304.7,645.8" stroke="#000" fill="none" stroke-width="1.5" stroke-dasharray=""/>
+<polygon points="440.4,591.2 478.8,591.2 478.8,648.8 440.4,648.8" stroke="#000" fill="none" stroke-width="1" stroke-dasharray=""/>
+<line x1="484.8" y1="580.4" x2="484.8" y2="659.6" stroke="#b50" stroke-width="3" stroke-dasharray=""/>
+<polygon points="442.8,581.6 526.8,581.6 526.8,624.8 442.8,624.8" stroke="#b50" fill="none" stroke-width="1.5" stroke-dasharray="5 3"/>
+<circle cx="444.0" cy="644.0" r="18.0" stroke="#000" fill="none" stroke-width="1.5" stroke-dasharray=""/>
+<circle cx="520.8" cy="620.0" r="28.8" stroke="#06c" fill="none" stroke-width="1.5" stroke-dasharray=""/>
+<circle cx="520.8" cy="620.0" r="24.0" stroke="#06c" fill="none" stroke-width="1" stroke-dasharray=""/>
+<line x1="349.2" y1="572.0" x2="349.2" y2="668.0" stroke="#444" stroke-width="4" stroke-dasharray=""/>
+<line x1="378.0" y1="572.0" x2="378.0" y2="668.0" stroke="#444" stroke-width="1.5" stroke-dasharray="6 3"/>
+<line x1="440.4" y1="591.2" x2="440.4" y2="648.8" stroke="#070" stroke-width="3" stroke-dasharray=""/>
+<circle cx="544.8" cy="548.0" r="5.4" stroke="#909" fill="#909" stroke-width="1.5" stroke-dasharray=""/>
+<circle cx="454.8" cy="591.2" r="4.2" stroke="#909" fill="#909" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="525.6,620.0 342.0,620.0" stroke="#d0d" fill="none" stroke-width="2.2" stroke-dasharray="7 4"/>
+<line x1="261.6" y1="520.0" x2="366.0" y2="526.4" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="524" text-anchor="start" fill="#000" font-size="12">side pod: motors, wheels, hub, battery</text>
+<line x1="168.6" y1="550.0" x2="426.0" y2="548.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="554.0" text-anchor="start" fill="#000" font-size="12">rail braces to the pods</text>
+<line x1="156.2" y1="580.0" x2="349.2" y2="578.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="584" text-anchor="start" fill="#000" font-size="12">low rear cross-member</text>
+<line x1="156.2" y1="610.0" x2="330.0" y2="616.4" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="614.0" text-anchor="start" fill="#000" font-size="12">tray, 4.0 inside, low</text>
+<line x1="150.0" y1="640.0" x2="439.2" y2="638.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="644" text-anchor="start" fill="#000" font-size="12">guard flap, 4.8 wide</text>
+<line x1="94.2" y1="676.0" x2="396.0" y2="653.6" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="680" text-anchor="start" fill="#000" font-size="12">slide rails</text>
+<line x1="193.4" y1="712.0" x2="378.0" y2="665.6" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="20" y="716" text-anchor="start" fill="#000" font-size="12">lift spool shaft under tray</text>
+<line x1="711.0" y1="508.0" x2="438.0" y2="513.8" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="715" y="512" text-anchor="start" fill="#000" font-size="12">sign plates (red), one per side</text>
+<line x1="711.0" y1="544.0" x2="548.4" y2="548.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="715" y="548" text-anchor="start" fill="#000" font-size="12">distance sensor, faces wall</text>
+<line x1="711.0" y1="576.4" x2="528.0" y2="580.4" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="715" y="580.4" text-anchor="start" fill="#000" font-size="12">funnel plates, ramp walls</text>
+<line x1="711.0" y1="610.0" x2="549.6" y2="620.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="715" y="614.0" text-anchor="start" fill="#000" font-size="12">FLOWER, ring 4.0 opening</text>
+<line x1="711.0" y1="646.0" x2="522.0" y2="614.0" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="715" y="650.0" text-anchor="start" fill="#000" font-size="12">flaps only on y -3.2 to 0.4</text>
+<line x1="711.0" y1="676.0" x2="462.0" y2="651.2" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="715" y="680" text-anchor="start" fill="#000" font-size="12">metering side wheel</text>
+<line x1="711.0" y1="712.0" x2="534.0" y2="694.4" stroke="#999" stroke-width="0.8" stroke-dasharray=""/>
+<text x="715" y="716" text-anchor="start" fill="#000" font-size="12">2 omni front, 2 traction rear</text>
+<text x="20" y="795" text-anchor="start" fill="#000" font-size="11">Width 17.75 with signs. FLOWER centre 3 in from the wall is read off a manual picture. Green: 18 in start box. Red dashes: match limits.</text>
 </svg>

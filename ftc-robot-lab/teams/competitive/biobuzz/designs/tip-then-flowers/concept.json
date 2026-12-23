@@ -1,13 +1,13 @@
 {
  "strategy": "tip-then-flowers",
  "start_in": [
-  17,
-  17.8,
+  17.5,
+  15.5,
   17
  ],
  "max_in": [
-  17,
-  23.1,
+  17.5,
+  23.2,
   26.5
  ],
  "holds": 4,
@@ -18,7 +18,7 @@
    "part": "REV-41-1600"
   },
   {
-   "job": "launch wheel (HD Hex, no gear cartridges)",
+   "job": "launch wheel (3:1 cartridge and 60:30 step-up gears)",
    "qty": 1,
    "part": "REV-41-1600"
   },
@@ -88,12 +88,6 @@
    "source": "parts.csv"
   },
   {
-   "what": "flap wheels for intake roller",
-   "part": "REV-41-2702-PK4",
-   "qty": 8,
-   "source": "parts.csv"
-  },
-  {
    "what": "1 in grip wheels for ramp rollers",
    "part": "REV-41-2150-PK4",
    "qty": 8,
@@ -112,9 +106,9 @@
    "source": "parts.csv"
   },
   {
-   "what": "gears for arm 2:1",
+   "what": "60 and 30 tooth gears, arm 2:1 and launcher step-up",
    "part": "REV-41-1332-PK4, REV-41-1335-PK4",
-   "qty": 2,
+   "qty": 4,
    "source": "parts.csv"
   },
   {
@@ -130,10 +124,10 @@
    "source": "games/biobuzz/facts/robot.jsonl; needs price"
   },
   {
-   "what": "Expansion Hub (7 motors need more than 4 ports run singly)",
+   "what": "Expansion Hub (owned; 7 motors need more than 4 ports)",
    "part": "REV-31-1153",
    "qty": 1,
-   "source": "games/biobuzz/facts/robot.jsonl; needs price"
+   "source": "teams/competitive/brief.jsonl brief-11"
   },
   {
    "what": "main power switch",
@@ -152,6 +146,12 @@
    "part": "needs part number",
    "qty": 2,
    "source": "needs price"
+  },
+  {
+   "what": "5 mm hex shaft 400 mm, intake roller axle",
+   "part": "REV-41-1362-PK4",
+   "qty": 1,
+   "source": "parts.csv"
   }
  ],
  "printed": [
@@ -209,6 +209,21 @@
    "what": "robot signs",
    "qty": 2,
    "grams": 40
+  },
+  {
+   "what": "intake roller: TPU flaps on thin hubs",
+   "qty": 1,
+   "grams": 150
+  },
+  {
+   "what": "funnel and ramp lid",
+   "qty": 2,
+   "grams": 50
+  },
+  {
+   "what": "FLOWER stop fingers, adjustable",
+   "qty": 2,
+   "grams": 10
   }
  ],
  "software": [
@@ -218,6 +233,9 @@
   "ball count from sensors; intake stops at 4, or 3 while the claw holds NECTAR",
   "AprilTag aim: heading and distance from the up CELL cluster",
   "arm presets: floor, carry, FLOWER, with soft limits inside the hard stops",
-  "AUTO: drive out, launch pre-loads, park in LOADING ZONE"
+  "AUTO: drive out, launch pre-loads, park in LOADING ZONE",
+  "claw will not close while the count is 4; while the claw is loaded the intake stops at 3",
+  "driver feedback: rumble/light says which shot check is failing; manual fire button skips tag and distance checks",
+  "no FLOWER-bottom pickup in the last 60 s (driver rule)"
  ]
 }

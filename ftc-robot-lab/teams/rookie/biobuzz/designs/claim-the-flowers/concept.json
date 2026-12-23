@@ -1,14 +1,14 @@
 {
  "strategy": "claim-the-flowers",
  "start_in": [
-  15,
+  17,
   17.5,
   17.2
  ],
  "max_in": [
-  15,
-  21.8,
-  28.7
+  17,
+  21.7,
+  28.2
  ],
  "holds": 4,
  "motors": [
@@ -36,11 +36,11 @@
   }
  ],
  "path": [
-  "human sets NECTAR on LOADING ZONE tile to floor funnel",
-  "floor funnel to tray floor under roller",
-  "tray queue (lowered) to tray queue (raised)",
+  "human releases one NECTAR on the LOADING ZONE tile ahead of the funnel",
+  "floor funnel to between the tray rails, on the tiles, under the roller",
+  "lift: tray rails pick the ball up off the tiles; queue to the raised position",
   "raised queue to escapement (front ball freed)",
-  "front ball to roller and off tray lip",
+  "front ball along rails under roller and off the lip",
   "lip drop to FLOWER top ring",
   "ring to rest on the staged stack"
  ],
@@ -70,7 +70,7 @@
    "source": "inventory/kits/rev-ftc-starter-v3.1.csv"
   },
   {
-   "what": "10T #25 sprockets (pack of 4)",
+   "what": "10T #25 sprockets, lift (pack of 4)",
    "part": "REV-41-1338-PK4",
    "qty": 1,
    "source": "inventory/kits/rev-ftc-starter-v3.1.csv"
@@ -88,7 +88,7 @@
    "source": "inventory/kits/rev-ftc-starter-v3.1.csv"
   },
   {
-   "what": "5mm hex shaft 400mm (cut for cross shaft and pivot stubs)",
+   "what": "5mm hex shaft 400mm (cross shaft, arm pivot stubs, front axles)",
    "part": "REV-41-1362-PK4",
    "qty": 1,
    "source": "inventory/kits/rev-ftc-starter-v3.1.csv"
@@ -96,7 +96,7 @@
   {
    "what": "608 skateboard bearings",
    "part": "needs part number",
-   "qty": 16,
+   "qty": 20,
    "source": "needs price"
   },
   {
@@ -118,7 +118,7 @@
    "source": "needs price"
   },
   {
-   "what": "PLA/PETG filament, about 2.6 kg",
+   "what": "PLA/PETG filament, about 3.2 kg",
    "part": "needs part number",
    "qty": 3,
    "source": "needs price"
@@ -142,7 +142,25 @@
    "source": "inventory/kits/rev-ftc-starter-v3.1.csv"
   },
   {
-   "what": "main switch (not in parts.csv)",
+   "what": "main power switch, rear of left pod",
+   "part": "REV-31-1387",
+   "qty": 1,
+   "source": "games/biobuzz/facts/robot.jsonl"
+  },
+  {
+   "what": "15T #25 sprockets, drive chains (pack of 4)",
+   "part": "REV-41-1339-PK4",
+   "qty": 1,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv"
+  },
+  {
+   "what": "touch or limit switches on the V stop, with cables",
+   "part": "needs part number",
+   "qty": 2,
+   "source": "needs price"
+  },
+  {
+   "what": "Driver Station device and gamepad (not in parts.csv; reusable)",
    "part": "needs part number",
    "qty": 1,
    "source": "needs price"
@@ -152,17 +170,27 @@
   {
    "what": "side pod frame halves",
    "qty": 4,
-   "grams": 200
+   "grams": 230
   },
   {
    "what": "arm towers",
    "qty": 2,
-   "grams": 160
+   "grams": 170
   },
   {
-   "what": "front bridge",
+   "what": "front motor plates",
+   "qty": 2,
+   "grams": 120
+  },
+  {
+   "what": "front bridge halves",
+   "qty": 2,
+   "grams": 80
+  },
+  {
+   "what": "rear crossbar",
    "qty": 1,
-   "grams": 150
+   "grams": 40
   },
   {
    "what": "four-bar arm halves",
@@ -170,17 +198,22 @@
    "grams": 50
   },
   {
-   "what": "tray halves",
-   "qty": 2,
-   "grams": 170
+   "what": "spare arm halves",
+   "qty": 4,
+   "grams": 50
   },
   {
-   "what": "tray pivot brackets",
-   "qty": 2,
-   "grams": 30
+   "what": "tray side walls with rails, halves",
+   "qty": 4,
+   "grams": 75
   },
   {
-   "what": "TPU roller",
+   "what": "tray top tie, pivot brackets, rear stops",
+   "qty": 1,
+   "grams": 90
+  },
+  {
+   "what": "TPU flap roller",
    "qty": 1,
    "grams": 60
   },
@@ -195,14 +228,14 @@
    "grams": 40
   },
   {
-   "what": "V stop-guide",
+   "what": "V stop with slotted mount",
    "qty": 1,
-   "grams": 70
+   "grams": 80
   },
   {
-   "what": "motor and hub mounts",
+   "what": "hub, battery, switch mounts",
    "qty": 5,
-   "grams": 40
+   "grams": 30
   },
   {
    "what": "robot sign plates",
@@ -211,8 +244,10 @@
   }
  ],
  "software": [
-  "tank drive with slow mode while tray is up",
-  "lift presets (floor, place) from motor encoder, soft limits; hard stops do the legal limit",
+  "tank drive; slow mode and ramped acceleration while the tray is up",
+  "lift presets (floor, place) from motor encoder, soft limits; screw hard stops set the legal limit",
+  "'place' locked until 60 s remain on the TELEOP timer",
+  "gamepad rumbles when both V switches close; 'place' needs both, with a driver override",
   "one-button place: finger down, roller out, finger up",
   "AUTO: drive off wall into LOADING ZONE by encoders",
   "home the lift at init; no powered movement in transition or after 0:00"

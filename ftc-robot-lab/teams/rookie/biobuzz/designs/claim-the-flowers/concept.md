@@ -1,9 +1,29 @@
 # claim-the-flowers: tray on a four-bar
 
-Marks: (s) sourced, (c) computed, (a) assumed.
+Marks: (s) sourced, (c) computed, (a) assumed. All sizes in inches.
+
+## Changes after review
+| Finding | What was done | Still open |
+|---|---|---|
+| Drive motors do not fit beside the tray (mechanism 1); the lift motor had the same fault | All 3 motors lie crosswise, stacked above the V, clear of the tray sweep (c); chains to the front wheels | Motor + gearbox length is in no file. Room is about 9.3 (c) |
+| Tips forward on braking (mechanism 2, driving 4) | Front axle moved to x 15.5 and driven; rear omnis. Forward tip 0.55 g raised, 1.0 kg lifted; 0.47 at 1.8 kg (c from a masses). Spare arms printed | Lift durability |
+| Height margin 0.15 (rules 1, driving 3) | Lip 23.5 to 23.2, upper tray pivot 4.0 to 3.7: top 28.2, margin 0.8 (c). Screw stops | Print play, wires |
+| Lip catches the backstop (driving 3) | Rejected: the lip stops 2.9 short of the backstop (c). The ball bottom clears the ring by 1.0 (c; field +/-1, so a high FLOWER can touch) | Raise preset toward 23.5 on site (top 28.5) |
+| POLLEN can fill the tray (rules, G407) | Tray floor replaced by two rails with a 3.05 slot: a POLLEN (2.65-2.95, a) cannot be lifted. 4 NECTAR fill the length | A POLLEN can still be herded in the lowered tray; the rear crossbar holds it until the driver backs out |
+| Roller may not grip (mechanism 3) | Soft TPU flaps, 2.5 dia | Test |
+| Ball hits rim; V may not seat; driver can't see (mechanism 4, driving 1) | V slides +/-0.5; 2 switches rumble the gamepad when both faces touch. The "0.2 a side" is the clean-pass gap: a slow ball further off touches the rim on a side that pushes it in (c, no bounce) | Drop test. Driver still can't see whether a FLOWER is full |
+| Racking (mechanism 5) | Rear crossbar at 0.25-1.0, under the sweep; bridge split in two | Wobble test |
+| Finger rides up (mechanism 6) | Narrow rounded finger, slotted servo mount | Test |
+| Balls 2-4 may not roll (driving 5) | Not fixed. Rails make them roll slower | Test; more tilt costs height |
+| Hand loading (rules 3) | Routine rewritten below | - |
+| Switch, signs, servo specs (rules 4) | Switch REV-31-1387 (s); signs on both pod outer faces; REV-41-3334 2.1 A stall, 1.73 W at 6 V (search result, page not opened), limits 4 A and 8 W; motor REV-41-1291 (same) | Continuous mode |
+| HIVE contact (rules, G417) | Route legs stay outside the frame footprint (c). Never drive under a HIVE | - |
+| Early NECTAR (rules, G410) | "Place" locked until 60 s remain | - |
+| 60 s is tight (driving 2) | Same plan, order reversed so the nearer FLOWERS come first and the last is near the zone | Timed test |
+| 7 practices, not 5 (driving count) | Not fixed | Real risk against the 4-5 wish |
 
 ## What it does
-In the last 60 s it takes up to 4 (s, match-51) of our NECTAR in the LOADING ZONE into a flat tray, lifts the tray to flower height, and drops one into the top of each of up to 4 FLOWERS. In AUTO it leaves the wall and parks in the LOADING ZONE. At the end it parks again.
+In the last 60 s it takes up to 4 (s, match-51) of our NECTAR in the LOADING ZONE into a tray, lifts it to flower height, and drops one into the top of each of up to 4 FLOWERS. In AUTO it leaves the wall and parks in the LOADING ZONE. At the end it parks again.
 
 ## Sketch
 [sketch.svg](sketch.svg)
@@ -11,61 +31,58 @@ In the last 60 s it takes up to 4 (s, match-51) of our NECTAR in the LOADING ZON
 ## Mechanisms
 | Mechanism | Job and how it works | Main size | Driven by |
 |---|---|---|---|
-| Drive | Two side pods, open in the middle. Rear traction wheels driven, front omnis | 15 wide x 13.5 long (a); 90 mm wheels (s, kit list) | 2 motors |
-| Tray | Open U channel. Its thin floor sits on the tiles when down, so there is no transfer from intake to storage. Holds 4 NECTAR in a line, nose 4 deg down | 4.0 inside, 4.3 outside, 15.5 long (a) | - |
-| Roller | Soft TPU roller over the tray mouth. In: feeds. Stopped: holds. Out: ejects | 1.5 dia, axis 4.0 above tray floor (a), 3.25 gap under it (c) | servo, continuous (mode needs check) |
-| Escapement | Finger drops between ball 1 and ball 2 so only one leaves | 4.4 behind the lip (c) | servo |
-| Four-bar lift | Parallel arms each side, pointing back from two front towers, so the tray swings **backward** mid-lift, away from the FLOWER. Hard stops at both ends | 14 arms, pivots 2.8 apart at 13.9 and 16.7 high, +/-56.7 deg (c) | 1 motor, cross shaft in the front bridge, #25 chain 10T:40T to both sides |
-| Counterbalance | Surgical tubing from towers to arms | tuned by hand | - |
-| Funnel and V stop | Floor wings widen the mouth to 10. A V at 9-11 high seats on the FLOWER tube and sets the distance | V mouth 8.0 (a), tip at 17.5 from the rear | - |
-
-All sizes in inches.
+| Drive | Two side pods, open in the middle, joined by the front bridge and rear crossbar. Front traction wheels chain driven 15T:15T, rear omnis | 17 wide, axles 13.5 apart (a); 90 mm wheels (s, kit list) | 2 motors |
+| Tray | U channel: two walls, each with a floor rail, open 3.05 slot between. On the floor the balls rest on the tiles; lifting, the rails catch NECTAR under its sides. Short rear tabs stop NECTAR; POLLEN passes between. Nose 4 deg down | 4.0 inside, 4.3 outside, 15.5 long (a) | - |
+| Roller | Soft TPU flaps over the mouth. In: feeds. Stopped: holds. Out: ejects. Squeezes a ball 1.2 on the floor, 0.5 lifted (c) | 2.5 dia, axis 3.65 above rail underside (a) | servo, continuous (mode needs check) |
+| Escapement | Finger drops between ball 1 and ball 2 | about 4.6 behind the lip (c) | servo |
+| Four-bar lift | Parallel arms each side, pointing back from two front towers, so the tray swings backward mid-lift. Hard stops at both ends | 14 arms, pivots 2.5 apart at 13.7 and 16.2 high, +/-55.6 deg (c) | 1 motor, chain to a cross shaft in the bridge, then 10T:40T to both sides |
+| Counterbalance | Surgical tubing, towers to arms. Tuned so the unpowered tray still rests down (R102) | by hand | - |
+| Funnel and V stop | Floor wings widen the mouth to 10. A V at 9-11 high seats on the FLOWER tube; 2 switches in its faces | tip at 17.5 from the rear (a) | - |
 
 ## Path of one NECTAR, and clearing a jam
-1. Human sets it on the LOADING ZONE tile in front of the funnel (s, match-90). Jam: back off and come again; a ball against a wing rolls free.
-2. Robot drives onto it; roller pulls it onto the tray floor and it pushes earlier balls back. Jam: reverse roller, re-feed.
-3. Tray lifts. Balls roll forward against the stopped roller. Jam: none expected; a POLLEN that got in is under the roller gap (2.8 in 3.25) and rolls out on lifting (c).
-4. Finger drops behind ball 1. Jam: finger on top of a ball - lift finger, pulse roller, retry.
-5. Roller runs out; ball 1 goes off the lip. Jam: pulse in, then out.
-6. Ball falls about 2 into the 4.0 ring (s). Jam: ball on the rim or backstop - back off a little and bump forward, or leave it (not counted if outside the volume).
-7. It settles on the staged POLLEN (s, match-10: 4 per FLOWER). A full FLOWER leaves it perched and unscored: check before dropping.
+1. The robot stops with its funnel short of the balls. The human releases one NECTAR on the LOADING ZONE tile (s, match-90, G427), at least 6 ahead of the funnel (a), and pulls the hand back over the wall. The human never touches the robot, the wall, or a ball already on the tiles (G425). Then the driver advances. Repeat.
+2. Roller pulls it between the rails; earlier balls are pushed back. Jam: reverse, re-feed.
+3. Tray lifts; rails take the balls off the tiles and they roll to the stopped roller. A POLLEN stays on the floor (c); back out to release it.
+4. Finger drops behind ball 1. Jam: lift finger, pulse roller, retry.
+5. Roller runs out; ball 1 rolls off the rails. Jam: pulse in, then out.
+6. Ball falls about 1 into the 4.0 ring (c). On the rim or backstop: back off and bump forward, or leave it.
+7. It settles on the staged POLLEN (s, match-10). A full FLOWER leaves it perched and unscored.
 
 ## One cycle
-Driver: drives to the FLOWER, presses "up" on the way, noses in until the V stops the robot, presses "place", backs out. Software: lift preset, finger-roller-finger sequence, slow drive while raised. Loading: driver holds "intake" and nudges forward as balls are set down.
+Driver: drives to the FLOWER, presses "up" on the way, noses in until the gamepad rumbles, presses "place", backs out. Software: lift preset, finger-roller-finger sequence, slow drive while raised, lock before 1:00.
 
 ## AUTO and end of match
-- Setup: against the red wall outside the LOADING ZONE, 4 POLLEN on the tiles touching the robot's sides (s, match-09), not in the tray.
+- Setup: against the red wall outside the LOADING ZONE, 4 POLLEN on the tiles touching the outside of the pods (s, match-09), tray resting down and empty.
 - AUTO: drive off the wall and into the LOADING ZONE, ending clear of the wall (LEAVE and PARK).
-- TELEOP before 1:00: practise lines, stay clear. NECTAR from partner TIPS may be loaded early (s, match-87), but not placed (s, match-57).
-- At 1:00: load 4; visit far, right, audience, left FLOWERS; park. Route about 362 in (c, from approximate positions). The driver drops the last FLOWER if time is short, to keep PARK.
+- TELEOP before 1:00: practise lines, stay clear. NECTAR from partner TIPS may be loaded early (s, match-87), not placed (s, match-57).
+- At 1:00: load 4; visit left, audience, right, far FLOWERS; park. Route about 368 (c, approximate positions). Drop the last FLOWER if time is short, to keep PARK.
 
 ## Geometry checks (script)
 | Check | Result |
 |---|---|
-| Start box | 15 x 17.5 x 17.2, inside 18 cube (c) |
-| Longest, mid-lift | 21.8 of 24 (c); width 15 of 18 |
-| Highest point | 28.7 of 29 (c). 0.3 margin |
-| Lip when raised | 23.5 high; underside 1.9 above the ring, 0.6 above backstop top (c; field +/-1, s) |
-| Lip position | 1.0 short of ring centre (c); backstop is 2.9 beyond the lip |
-| Ball capture | A ball released low with its centre over the 2.0 radius touches the inner rim on a side that pushes it inward (c, geometry only; bounce not included). The 0.2 per side is the pass-through gap, not the aim tolerance |
-| V stop | Flower edge of 2.4 radius (s) seats with its centre 1.0 past the V tips (c); flower tube shape assumed |
-| Tray sweep | No tray or roller point enters the bridge or V over the whole lift (c, 601 steps) |
-| Arm to arm gap | 0.64 at the steepest angle (c, 0.9 wide arms a) |
-| Lift torque | about 3.5 N m at level for 1.0 kg lifted (c from a); 0.9 at the cross shaft before counterbalance |
-| Tipping | Raised, tips forward above about 0.4 g braking (c from assumed masses) |
+| Start | 17 x 17.5 x 17.2, inside the 18 cube (c) |
+| Longest, mid-lift | 21.7 of 24; width 17 of 18 (c) |
+| Highest point | 28.2 of 29 (c) |
+| Lip raised | 23.2; 1.0 short of ring centre (c) |
+| Sweep | No tray, roller, servo box or ball point enters the crossbar, bridge, V or motors over the lift (c, 601 steps, motors 1.8 dia a) |
+| Motor length room | about 9.3 between chain planes (c) |
+| Side clearances | roller servo to 3.1 from centre (a), towers from 3.2 |
+| Arm to arm gap | 0.5 at the steepest angle (c, 0.9 arms a) |
+| Ball capture | Centre within 2.0 of ring centre is pushed inward (c, geometry only) |
+| V stop | Flower edge of 2.4 radius (s) seats with its centre 1.0 past the V tips (c); tube shape assumed |
+| Lift torque | about 3.5 N m at level for 1.0 kg, 6.3 for 1.8 kg (c from a); a quarter at the cross shaft, before tubing |
 
-Motor torque and speed, and servo 8 W / 4 A limits (robot-86, 87), are in no file here: check datasheets.
+Motor torque, speed and length are in no file here: check the datasheet before anything is printed.
 
 ## How it's built
-- Printed (about 2.6 kg, a): pod frames in halves, towers, bridge, arms in halves (356 mm long; printer bed assumed 256 mm), tray in halves, roller, finger, funnel, V, mounts, signs.
-- Bought: 3 motors, 2 servos, 4 wheels, sprockets, chain, hex shaft (REV kit part numbers, prices needed), 608 bearings, bolts, tubing, filament. Control hub, battery and switch are not in parts.csv.
-- Cost: needs price. Nothing here is checked against the $450 wish.
-- Assembly, five 2 h practices (a), parts pre-printed: (1) pods, motors, wheels; (2) towers, bridge, electronics, drive it; (3) arms, tray, chain, hard stops, height and width check; (4) roller, finger, funnel, V, wiring; (5) tubing, lift presets, place on a mock FLOWER.
+- Printed (about 3.2 kg with spares, a): pods in halves, towers, motor plates, split bridge, crossbar, arms in halves (356 mm; printer bed assumed 256 mm), tray walls in halves, roller, finger, funnel, V, mounts, signs.
+- Bought: 3 motors (REV-41-1600), 2 servos (REV-41-3334), 4 wheels, sprockets, chain, hex shaft, 608 bearings, bolts, tubing, filament, 2 switches. Not in parts.csv: Control Hub (4 motor ports, 3 used), battery, main switch, Driver Station, gamepad.
+- Cost: needs price. Nothing is checked against the $450 wish.
+- Assembly, five 2 h practices (a; a reviewer counts 7), parts pre-printed: (1) pods, wheels, motors, chains; (2) towers, bridge, crossbar, electronics, drive it; (3) arms, tray, lift chain, hard stops, height and width check; (4) roller, finger, funnel, V, wiring; (5) tubing, presets, signs, place on a mock FLOWER.
 
 ## What's unproven, worst first
-1. **Four FLOWERS in 60 s with a rookie driver**, three of them across the field with the HIVE in the sight line. Test: hand-driven drive base, 4 taped flower spots, time 10 runs.
-2. **Printed four-bar holding the tray steady at 23.5.** Twist, sway, chain slack, and pods joined by only one bridge (the tray sweep blocks any other). Test: build towers, one bridge, arms and a weighted tray; measure lip wobble.
-3. **Lining up in a tank drive.** The V is shallow and may stop the robot without centring it; aim needs about +/-1.5 (a). Test: printed ring at 21.5, V on a box, 20 approaches.
-4. **Ball leaving the lip and staying in.** Test: tray end at 23.5 over a printed ring and backstop, 30 drops with real NECTAR.
-5. **One-at-a-time release** with soft, uneven balls. Test: tray, roller and finger on a bench, 30 releases.
-6. **Scoring rules on the stack** (staged POLLEN counting, capping by the opponent; gaps 3 and 7). Ask in the Q&A.
+1. **Motor length and four FLOWERS in 60 s.** Hold a real HD Hex with UltraPlanetary to a 9.3 gap. Then: hand-driven base, 4 taped spots, HIVE-sized box, 10 timed runs.
+2. **The drop.** V seating, rim contact, bounce, sight from 8 ft. Test: printed ring and backstop at 21.5 and +/-1, 30 drops.
+3. **Slotted tray and roller.** Balls feeding, being picked up by the rails, rolling forward and releasing singly; holed balls may snag. Test: bench tray, level and tilted, 30 releases.
+4. **Printed lift steadiness.** Twist, sway, two chain stages of slack. Test: towers, arms, weighted tray; brake hard, measure the lip.
+5. **Scoring rules on the stack** (gaps 3 and 7). Ask in the Q&A.

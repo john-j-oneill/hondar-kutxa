@@ -1,6 +1,6 @@
 part_number,description,unit_price_usd,pack_qty,used_by,source,seen
 REV-31-1595,Control Hub. All four need one; not in parts.csv (check whether the team already has one),375.00,1,flower-keeper;one-tip-flowers;tip-nonstop;tip-then-flowers,https://www.revrobotics.com/rev-31-1595/,search result
-REV-31-1153,"Expansion Hub. All four have more motors (6-8) than one Control Hub has ports (4), though only tip-then-flowers lists it",275.00,1,flower-keeper;one-tip-flowers;tip-nonstop;tip-then-flowers,https://www.revrobotics.com/rev-31-1153/,search result
+REV-31-1153,"Expansion Hub. Owned (brief-11), so buy none; price for reference only",275.00,1,flower-keeper;one-tip-flowers;tip-nonstop;tip-then-flowers,https://www.revrobotics.com/rev-31-1153/,search result
 REV-31-1417-PK2,Hub-to-hub JST PH 3-pin communication cable 30cm (needed with the Expansion Hub; not confirmed whether the hub box includes one),6.00,2,flower-keeper;one-tip-flowers;tip-nonstop;tip-then-flowers,https://www.revrobotics.com/JST-PH-3-Pin-Communication-Cables/,search result
 REV-31-1392-PK2,Hub-to-hub XT30 power cable 30cm (same note); price is the top of the category range 9.25-10.50 shared with the 50cm pack,10.50,2,flower-keeper;one-tip-flowers;tip-nonstop;tip-then-flowers,https://www.revrobotics.com/XT30-Extension-Cables/,search result
 REV-31-1387,"Main power switch, cable and bracket (the REV part for every concept that needs a switch)",13.00,1,flower-keeper;one-tip-flowers;tip-nonstop;tip-then-flowers,https://www.revrobotics.com/rev-31-1387/,search result

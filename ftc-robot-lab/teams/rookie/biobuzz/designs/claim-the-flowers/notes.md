@@ -23,3 +23,10 @@
 - Pre-load POLLEN beside the robot: they must touch it and stay on our side; check they don't get under wheels.
 - Geometry script: lip z = 0.1 + 14(sin t + sin 56.7), lip x = 17.5 - 14(cos t - cos 56.7); tray floor rises 4 deg rearward.
 - Printed grams are guesses. The strategy gives little score if the opponent caps FLOWERS late.
+
+## After review
+- Motors: considered longitudinal motors with printed bevels (more parts) and widening alone (still under 4 in). Crosswise at front chosen. Top of stack 17.2.
+- Rear stop tabs at rail width so POLLEN passes; crossbar then traps it. Accepted: racking matters more.
+- Rails change which height the ball rides at; rail edges on holed balls is a new unknown.
+- Geometry: lip z 0.1 to 23.2, L 14, script kept in scratch only.
+- Tank drive is still partly habit.

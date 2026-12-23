@@ -23,3 +23,9 @@
 - Count limit: 16 in. of path can take 5 POLLEN, and intake can touch a 5th. Software must be quick.
 - Blocking or defence while aiming is not handled.
 - Parts list is missing hardware (screws, sprocket count on rollers) and the driver station.
+
+## Fix round
+- Kept two flywheel motors (hubs are owned; brief-12 is only a small mark). One motor would save a port but not remove the second hub, since mecanum takes all four Control Hub ports.
+- Shortening the funnel to keep a 5th ball out made its walls steeper. That is a trade against arching; the two-lane fallback would change the count logic.
+- Motor, hub, battery and camera sizes are all assumed. The layout is tight and could fail on real sizes.
+- FLOWER reach margin (0.4 in.) is smaller than the field tolerance.

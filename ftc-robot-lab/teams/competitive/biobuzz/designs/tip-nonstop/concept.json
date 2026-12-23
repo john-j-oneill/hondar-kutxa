@@ -1,14 +1,14 @@
 {
  "strategy": "tip-nonstop",
  "start_in": [
+  17.5,
   17.6,
-  17.8,
-  17.0
+  16.5
  ],
  "max_in": [
+  17.5,
   17.6,
-  17.8,
-  17.0
+  16.5
  ],
  "holds": 4,
  "motors": [
@@ -35,18 +35,19 @@
  ],
  "servos": [
   {
-   "job": "gate at top of ramp",
+   "job": "pop-up gate at top of ramp",
    "qty": 1,
    "part": "REV-41-3334"
   }
  ],
  "path": [
-  "TILE to intake finger roller (13.4 in mouth)",
-  "intake to funnel: two walls narrow to a 4.4 in channel",
-  "channel to 45 degree ramp with 3 finger rollers (holds 4)",
-  "ramp to gate",
-  "gate to flywheel and sprung hood",
-  "flywheel to up CELL (launched, about 65 degrees)"
+  "TILE to intake finger roller (12.8 in mouth)",
+  "roller to short funnel, all under the roller's fingers",
+  "funnel to 3.9 in channel: colour sensor reads the ball",
+  "46 degree ramp with 3 finger rollers (queue of 4)",
+  "ramp crest to pop-up gate",
+  "gate to flywheel and sprung hood (60 degrees of wrap)",
+  "flywheel to up CELL (launched at 65 degrees)"
  ],
  "bought": [
   {
@@ -74,7 +75,7 @@
    "source": "needs price"
   },
   {
-   "what": "hubs to fit mecanum wheels to the drive output",
+   "what": "hubs to fit mecanum wheels to 5 mm hex shaft",
    "part": "needs part number",
    "qty": 4,
    "source": "needs price"
@@ -92,39 +93,15 @@
    "source": "parts.csv"
   },
   {
-   "what": "#25 chain (ramp roller drive)",
-   "part": "REV-41-1365",
-   "qty": 1,
-   "source": "parts.csv"
-  },
-  {
-   "what": "#25 15 tooth sprockets",
-   "part": "REV-41-1339-PK4",
-   "qty": 4,
-   "source": "parts.csv"
-  },
-  {
    "what": "15 mm extrusion 420 mm (frame)",
    "part": "REV-41-1432-PK4",
    "qty": 8,
    "source": "parts.csv"
   },
   {
-   "what": "5 mm hex shaft 400 mm (intake, cut)",
+   "what": "5 mm hex shaft 400 mm (cut: intake, flywheel, rollers, axles)",
    "part": "REV-41-1362-PK4",
-   "qty": 1,
-   "source": "parts.csv"
-  },
-  {
-   "what": "5 mm hex shaft 135 mm (rollers, flywheel)",
-   "part": "REV-41-1349-PK4",
    "qty": 4,
-   "source": "parts.csv"
-  },
-  {
-   "what": "through bore bearings",
-   "part": "REV-41-1326-PK12",
-   "qty": 12,
    "source": "parts.csv"
   },
   {
@@ -134,33 +111,9 @@
    "source": "parts.csv"
   },
   {
-   "what": "Control Hub",
-   "part": "REV-31-1595",
-   "qty": 1,
-   "source": "needs price"
-  },
-  {
-   "what": "main power switch",
-   "part": "needs part number",
-   "qty": 1,
-   "source": "needs price"
-  },
-  {
    "what": "20 A ATM mini blade fuse",
    "part": "needs part number",
    "qty": 1,
-   "source": "needs price"
-  },
-  {
-   "what": "USB camera",
-   "part": "needs part number",
-   "qty": 1,
-   "source": "needs price"
-  },
-  {
-   "what": "beam break sensors (entry, top of ramp)",
-   "part": "needs part number",
-   "qty": 2,
    "source": "needs price"
   },
   {
@@ -174,23 +127,83 @@
    "part": "needs part number",
    "qty": 1,
    "source": "needs price"
+  },
+  {
+   "what": "#25 chain (front drive, ramp rollers, intake)",
+   "part": "REV-41-1365",
+   "qty": 1,
+   "source": "parts.csv"
+  },
+  {
+   "what": "#25 15 tooth sprockets (front drive)",
+   "part": "REV-41-1339-PK4",
+   "qty": 4,
+   "source": "parts.csv"
+  },
+  {
+   "what": "#25 10 tooth sprockets (ramp rollers, intake)",
+   "part": "REV-41-1338-PK4",
+   "qty": 6,
+   "source": "parts.csv"
+  },
+  {
+   "what": "through bore bearings",
+   "part": "REV-41-1326-PK12",
+   "qty": 20,
+   "source": "parts.csv"
+  },
+  {
+   "what": "Control Hub",
+   "part": "REV-31-1595",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "Expansion Hub (owned; more than 4 motor ports needed)",
+   "part": "REV-31-1153",
+   "qty": 1,
+   "source": "teams/competitive/brief.md (brief-11)"
+  },
+  {
+   "what": "main power switch",
+   "part": "REV-31-1387",
+   "qty": 1,
+   "source": "needs price (listed in games/biobuzz/facts/robot.jsonl, robot-122)"
+  },
+  {
+   "what": "USB UVC single-sensor camera",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "colour and distance sensor (channel entrance)",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "beam break sensor (at the gate)",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
   }
  ],
  "printed": [
   {
-   "what": "side plates with bearing seats",
-   "qty": 2,
-   "grams": 220
+   "what": "side plate halves with bearing seats (bolted)",
+   "qty": 4,
+   "grams": 110
   },
   {
-   "what": "ramp floor and channel walls",
-   "qty": 1,
-   "grams": 200
+   "what": "ramp floor and channel walls, in two pieces",
+   "qty": 2,
+   "grams": 100
   },
   {
    "what": "funnel walls",
    "qty": 2,
-   "grams": 60
+   "grams": 40
   },
   {
    "what": "intake TPU finger roller sleeves",
@@ -200,7 +213,7 @@
   {
    "what": "ramp TPU finger rollers",
    "qty": 3,
-   "grams": 35
+   "grams": 25
   },
   {
    "what": "flywheel inertia ring",
@@ -208,33 +221,39 @@
    "grams": 80
   },
   {
-   "what": "sprung hood",
+   "what": "sprung hood with hard stop",
    "qty": 1,
    "grams": 90
   },
   {
-   "what": "motor, camera and sensor mounts",
-   "qty": 8,
+   "what": "thin clear or mesh-pattern lid over the ramp",
+   "qty": 1,
+   "grams": 70
+  },
+  {
+   "what": "motor, camera (keyed) and sensor mounts",
+   "qty": 10,
    "grams": 25
   },
   {
-   "what": "hub and battery tray",
-   "qty": 1,
-   "grams": 120
+   "what": "hub and battery trays",
+   "qty": 3,
+   "grams": 60
   },
   {
-   "what": "alliance sign holders",
-   "qty": 2,
-   "grams": 40
+   "what": "alliance sign plates 6.5 x 2.5 in, both colours",
+   "qty": 4,
+   "grams": 20
   }
  ],
  "software": [
   "field-relative mecanum drive",
-  "ball count from the two beam breaks; reverse the intake after the fourth",
-  "AprilTag aim: turn to the up CELL and read distance",
-  "flywheel velocity control with speed looked up from distance",
-  "fire: gate opens, ramp feeds one ball at a time, waits for speed to recover",
-  "driver NECTAR or POLLEN button for speed trim",
+  "colour sensor: record POLLEN or NECTAR for each queued ball; reverse ramp and intake on opponent NECTAR",
+  "full: sensor position stays occupied or 4 counted, then reverse the intake and hold it reversed",
+  "AprilTag aim at own alliance's up CELL only; wheel speed from distance and next ball's type",
+  "stop feeding when the tags show the HIVE starting to move",
+  "manual fire button: fixed speed, driver aims",
+  "flywheel and all motors off at the end of AUTO and of the MATCH",
   "AUTO path using motor encoders, tag correction before shooting"
  ]
 }

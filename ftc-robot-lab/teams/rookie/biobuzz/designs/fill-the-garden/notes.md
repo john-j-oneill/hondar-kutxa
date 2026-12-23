@@ -24,3 +24,10 @@ C. Intake + rear dump gate: same lateral problem as A, more parts.
 - Omni front / traction rear pivots about the rear axle, so the pen swings sideways a lot when turning near the staged balls.
 - Gate at the mouth can't close on a 5th ball outside; G407 herding risk in a crowd.
 - Body clearance numbers are assumed, not from CAD.
+
+## Fix round
+
+- Gate: overhead bail with a flap replaces the side-hinged crossbar, because side arms had no width. Never-passes-tips versions needed cheeks about 4.6 deep, which leaves only 0.05-0.2 in of depth margin; kept the 2 in "raise early" rule instead.
+- Offset rear axles rather than a gear pair: no new parts or unknown gear spacing.
+- Reviewer's "raise 3 short": the reach is 0.56 with the new hinge, so 2 is enough.
+- Fallback AUTO delivery is untested and adds a different start; only if the Q&A goes against setup placement.

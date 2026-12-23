@@ -21,3 +21,9 @@ Intake alternatives: vertical-axis side wheels (depends on the unknown gap betwe
 ## Habit
 - Two side pods, 90 mm wheels, omni front and traction rear: mostly habit and what the kit has. No mecanum because none is owned; a strafe would help line up.
 - 4 drive motors because the team has spares.
+
+## Fix round
+- Dropped the swing arm instead of floating its pivot: less to build, but loses wall GARDEN balls.
+- Fifth ball stays a software limit. Shortening the tray enough to stop 4 POLLEN would not hold 3 NECTAR.
+- Mecanum (now allowed) would help sideways aim at the pour; not added, since it needs buying and six ports (Expansion Hub).
+- Flap reach to the bottom ball is the weakest point; rigid geometry says the flaps may never get under the ring.

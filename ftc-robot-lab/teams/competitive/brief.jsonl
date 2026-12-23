@@ -8,3 +8,5 @@
 {"id":"brief-08","kind":"context","what":"printable materials","says":"The team can print in PLA, PETG or TPU.","quote":"out of PLA, PETG or TPU"}
 {"id":"brief-09","kind":"context","what":"camera and sensors","says":"The team can buy a camera and sensors.","quote":"Buying a camera and sensors is okay."}
 {"id":"brief-10","kind":"context","what":"mecanum wheels","says":"The team can buy mecanum wheels.","quote":"Mecanum wheels are okay too."}
+{"id":"brief-11","kind":"have","what":"REV Expansion Hub","value":1,"unit":"hubs","part":"REV-31-1153","says":"The team owns plenty of Expansion Hubs. Counted as 1 because a robot may add only one (R701.C).","quote":"we have plenty of them lying around from the old cell phone days"}
+{"id":"brief-12","kind":"prefer","what":"no Expansion Hub needed","says":"Needing an Expansion Hub is a small mark against a robot, not a reason to rule it out.","quote":"We can ding a robot for needing an Expansion Hub"}

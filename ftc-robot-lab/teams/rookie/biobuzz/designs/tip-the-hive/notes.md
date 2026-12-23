@@ -36,3 +36,9 @@ D. Lift and dump: impossible, 29 in. limit vs 53.5 in. lip.
 - AUTO path to the LOADING ZONE is long (about 90 in.) from the audience side.
 - Budget: branded motors with gearboxes may not fit $350 for four plus a servo. Unverified.
 - TIP count may make all of this score only leftover balls (gap 1).
+
+## Fix round
+- Gate kept but moved back; belt now steps per ball, so no between-ball timing.
+- Rejected a second sensor for counting: 4th-ball-at-nose is visible.
+- NECTAR bar vs FLOWER is the weakest new item; the field tolerance swamps the 0.08 in.
+- Narrowing the mouth below 3.6 was the other NECTAR guard; rejected, POLLEN capture becomes +/-0.3 in.

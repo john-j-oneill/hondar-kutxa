@@ -10,50 +10,65 @@
 <text x="380.0" y="64.0" fill="#c22" text-anchor="start" font-size="13">up CELL of our HIVE</text>
 <text x="413.0" y="220.0" fill="#c22" text-anchor="end" font-size="13">lower lip 53.5</text>
 <text x="495.0" y="84.0" fill="#c22" text-anchor="start" font-size="13">upper edge 65.6</text>
-<circle cx="125.0" cy="722.3" r="17.7" stroke="black" fill="none" stroke-width="1.3" stroke-dasharray=""/>
+<circle cx="105.0" cy="722.3" r="17.7" stroke="black" fill="none" stroke-width="1.3" stroke-dasharray=""/>
 <circle cx="215.0" cy="722.3" r="17.7" stroke="black" fill="none" stroke-width="1.3" stroke-dasharray="3 2"/>
 <circle cx="155.0" cy="630.0" r="17.7" stroke="#14c" fill="none" stroke-width="1.3" stroke-dasharray=""/>
 <circle cx="155.0" cy="630.0" r="3.0" stroke="#14c" fill="#14c" stroke-width="1.3" stroke-dasharray=""/>
 <polyline points="113.9,616.7 113.4,618.4 112.9,620.1 112.6,621.9 112.3,623.7 112.0,625.5 111.9,627.3 111.8,629.1 111.8,630.9 111.9,632.7 112.0,634.5 112.3,636.3 112.6,638.1 112.9,639.9 113.4,641.6 113.9,643.3 114.5,645.1 115.2,646.7 115.9,648.4 116.7,650.0 117.6,651.6 118.5,653.1 119.5,654.7 120.6,656.1 121.7,657.5 122.9,658.9 124.1,660.2 125.4,661.5 126.8,662.7 128.2,663.9 129.6,664.9" fill="none" stroke="#14c" stroke-width="2.5" stroke-dasharray=""/>
-<polyline points="130.1,664.7 229.8,733.5" fill="none" stroke="#a60" stroke-width="3" stroke-dasharray=""/>
-<polyline points="170.2,660.5 218.7,695.8" fill="none" stroke="black" stroke-width="2" stroke-dasharray=""/>
+<polyline points="130.1,664.7 215.0,726.4" fill="none" stroke="#a60" stroke-width="3" stroke-dasharray=""/>
+<polyline points="130.1,669.7 210.2,727.9" fill="none" stroke="#555" stroke-width="1.5" stroke-dasharray=""/>
+<polyline points="223.0,733.0 230.0,739.0" fill="none" stroke="#a60" stroke-width="2" stroke-dasharray=""/>
 <circle cx="128.3" cy="667.1" r="4.0" stroke="#a60" fill="none" stroke-width="1.3" stroke-dasharray=""/>
-<circle cx="242.0" cy="699.0" r="16.0" stroke="#a60" fill="none" stroke-width="1.3" stroke-dasharray=""/>
-<circle cx="242.0" cy="699.0" r="5.0" stroke="#a60" fill="none" stroke-width="1.3" stroke-dasharray=""/>
-<rect x="134.0" y="648.0" width="8.0" height="10.0" stroke="#909" fill="#e9d" stroke-width="1.3" stroke-dasharray=""/>
-<circle cx="150.9" cy="663.2" r="14.0" stroke="#b90" fill="#fe6" stroke-width="1.3" stroke-dasharray=""/>
-<circle cx="173.6" cy="679.7" r="14.0" stroke="#b90" fill="#fe6" stroke-width="1.3" stroke-dasharray=""/>
-<circle cx="196.2" cy="696.1" r="14.0" stroke="#b90" fill="#fe6" stroke-width="1.3" stroke-dasharray=""/>
-<circle cx="218.9" cy="712.6" r="14.0" stroke="#b90" fill="#fe6" stroke-width="1.3" stroke-dasharray=""/>
-<rect x="83.0" y="668.0" width="23.0" height="30.0" stroke="#555" fill="none" stroke-width="1.3" stroke-dasharray=""/>
-<polyline points="80.0,734.0 80.0,650.0 120.0,600.0 180.0,600.0 250.0,690.0 250.0,734.0" fill="none" stroke="#777" stroke-width="1" stroke-dasharray="1 0"/>
-<polyline points="270.0,726.0 236.0,725.0 138.0,653.8 137.8,653.6 135.5,651.7 133.3,649.5 131.4,647.2 129.7,644.6 128.3,641.9 127.2,639.0 126.4,636.1 126.0,633.1 125.8,630.0 126.0,626.9 126.4,623.9 127.2,621.0 127.2,621.0 133.4,602.1 139.7,583.5 145.9,565.4 152.1,547.6 158.3,530.2 164.5,513.2 170.7,496.6 176.9,480.4 183.1,464.6 189.3,449.1 195.6,434.1 201.8,419.4 208.0,405.1 214.2,391.2 220.4,377.7 226.6,364.5 232.8,351.8 239.0,339.4 245.2,327.5 251.5,315.9 257.7,304.7 263.9,293.9 270.1,283.4 276.3,273.4 282.5,263.7 288.7,254.5 294.9,245.6 301.1,237.1 307.4,229.0 313.6,221.2 319.8,213.9 326.0,206.9 332.2,200.4 338.4,194.2 344.6,188.4 350.8,183.0 357.0,178.0 363.3,173.3 369.5,169.1 375.7,165.2 381.9,161.7 388.1,158.6 394.3,155.9 400.5,153.6 406.7,151.7 412.9,150.1 419.2,149.0 425.4,148.2 431.6,147.8 437.8,147.8 444.0,148.2 450.2,148.9 456.4,150.1 462.6,151.6 468.8,153.5 475.1,155.9 481.3,158.6 487.5,161.6 493.7,165.1 499.9,169.0 506.1,173.2" fill="none" stroke="#d07" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="223.0" cy="735.5" r="1.6" stroke="#a60" fill="#a60" stroke-width="1.3" stroke-dasharray=""/>
+<polyline points="157.5,652.5 216.6,695.5" fill="none" stroke="black" stroke-width="2" stroke-dasharray=""/>
+<polyline points="216.6,695.5 220.0,694.0" fill="none" stroke="black" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="233.5" cy="699.0" r="24.0" stroke="#a60" fill="none" stroke-width="1.3" stroke-dasharray=""/>
+<circle cx="233.5" cy="699.0" r="3.0" stroke="#a60" fill="none" stroke-width="1.3" stroke-dasharray=""/>
+<circle cx="259.9" cy="705.9" r="2.5" stroke="#c22" fill="#c22" stroke-width="1.3" stroke-dasharray=""/>
+<rect x="230.0" y="724.0" width="29.5" height="16.0" stroke="black" fill="none" stroke-width="1" stroke-dasharray=""/>
+<rect x="146.3" y="657.0" width="6.0" height="10.0" stroke="#909" fill="#e9d" stroke-width="1.3" stroke-dasharray=""/>
+<circle cx="161.5" cy="670.8" r="14.0" stroke="#b90" fill="#fe6" stroke-width="1.3" stroke-dasharray=""/>
+<circle cx="184.1" cy="687.3" r="14.0" stroke="#b90" fill="#fe6" stroke-width="1.3" stroke-dasharray=""/>
+<circle cx="206.8" cy="703.8" r="14.0" stroke="#b90" fill="#fe6" stroke-width="1.3" stroke-dasharray=""/>
+<circle cx="229.4" cy="720.2" r="14.0" stroke="#b90" fill="#fe6" stroke-width="1.3" stroke-dasharray=""/>
+<circle cx="128.0" cy="668.0" r="7.0" stroke="#a60" fill="none" stroke-width="1.3" stroke-dasharray=""/>
+<polyline points="128.0,663.0 233.5,694.0" fill="none" stroke="#666" stroke-width="0.8" stroke-dasharray="4 2"/>
+<rect x="155.0" y="710.0" width="30.0" height="22.0" stroke="#555" fill="none" stroke-width="1.3" stroke-dasharray=""/>
+<rect x="150.0" y="657.0" width="60.0" height="45.0" stroke="#555" fill="none" stroke-width="1.3" stroke-dasharray="4 2"/>
+<polyline points="85.0,734.0 85.0,645.0 120.0,600.0 180.0,600.0 235.0,680.0 235.0,734.0" fill="none" stroke="#777" stroke-width="1" stroke-dasharray=""/>
+<polyline points="290.0,726.0 236.0,725.0 138.0,653.8 137.8,653.6 135.5,651.7 133.3,649.5 131.4,647.2 129.7,644.6 128.3,641.9 127.2,639.0 126.4,636.1 126.0,633.1 125.8,630.0 126.0,626.9 126.4,623.9 127.2,621.0 127.2,621.0 133.4,602.1 139.7,583.5 145.9,565.4 152.1,547.6 158.3,530.2 164.5,513.2 170.7,496.6 176.9,480.4 183.1,464.6 189.3,449.1 195.6,434.1 201.8,419.4 208.0,405.1 214.2,391.2 220.4,377.7 226.6,364.5 232.8,351.8 239.0,339.4 245.2,327.5 251.5,315.9 257.7,304.7 263.9,293.9 270.1,283.4 276.3,273.4 282.5,263.7 288.7,254.5 294.9,245.6 301.1,237.1 307.4,229.0 313.6,221.2 319.8,213.9 326.0,206.9 332.2,200.4 338.4,194.2 344.6,188.4 350.8,183.0 357.0,178.0 363.3,173.3 369.5,169.1 375.7,165.2 381.9,161.7 388.1,158.6 394.3,155.9 400.5,153.6 406.7,151.7 412.9,150.1 419.2,149.0 425.4,148.2 431.6,147.8 437.8,147.8 444.0,148.2 450.2,148.9 456.4,150.1 462.6,151.6 468.8,153.5 475.1,155.9 481.3,158.6 487.5,161.6 493.7,165.1 499.9,169.0 506.1,173.2" fill="none" stroke="#d07" stroke-width="2" stroke-dasharray="7 5"/>
 <text x="170.0" y="340.0" fill="#d07" text-anchor="start" font-size="13">ball path</text>
 <text x="170.0" y="360.0" fill="#d07" text-anchor="start" font-size="12">exit 72 deg, about 201 in/s (computed, no drag)</text>
-<line x1="168.0" y1="618.0" x2="346.0" y2="470.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<line x1="168.0" y1="618.0" x2="346.0" y2="450.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
 <circle cx="168.0" cy="618.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
-<text x="350.0" y="474.0" fill="black" text-anchor="start" font-size="13">flywheel: 90 mm wheel, bare HD Hex motor</text>
-<line x1="127.0" y1="625.0" x2="346.0" y2="500.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<text x="350.0" y="454.0" fill="black" text-anchor="start" font-size="13">flywheel: 90 mm wheel, bare HD Hex motor</text>
+<line x1="127.0" y1="625.0" x2="346.0" y2="480.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
 <circle cx="127.0" cy="625.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
-<text x="350.0" y="504.0" fill="black" text-anchor="start" font-size="13">printed hood, fixed exit angle</text>
-<line x1="138.0" y1="650.0" x2="346.0" y2="530.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
-<circle cx="138.0" cy="650.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
-<text x="350.0" y="534.0" fill="black" text-anchor="start" font-size="13">gate finger: 1 servo</text>
-<line x1="185.0" y1="656.0" x2="346.0" y2="560.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
-<circle cx="185.0" cy="656.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
-<text x="350.0" y="564.0" fill="black" text-anchor="start" font-size="13">clear top plate (lifts off)</text>
-<line x1="190.0" y1="697.0" x2="346.0" y2="610.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
-<circle cx="190.0" cy="697.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
-<text x="350.0" y="614.0" fill="black" text-anchor="start" font-size="13">belt under the balls (HD Hex, geared)</text>
-<line x1="252.0" y1="694.0" x2="346.0" y2="650.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
-<circle cx="252.0" cy="694.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
-<text x="350.0" y="654.0" fill="black" text-anchor="start" font-size="13">flap intake roller (same motor)</text>
-<line x1="136.0" y1="725.0" x2="346.0" y2="695.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
-<circle cx="136.0" cy="725.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
-<text x="350.0" y="699.0" fill="black" text-anchor="start" font-size="13">printed drive wheel, HD Hex (x2)</text>
-<line x1="100.0" y1="680.0" x2="46.0" y2="520.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
-<circle cx="100.0" cy="680.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
-<text x="50.0" y="524.0" fill="black" text-anchor="start" font-size="13">Control Hub</text>
+<text x="350.0" y="484.0" fill="black" text-anchor="start" font-size="13">printed hood, fixed exit angle</text>
+<line x1="149.5" y1="662.0" x2="346.0" y2="510.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<circle cx="149.5" cy="662.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
+<text x="350.0" y="514.0" fill="black" text-anchor="start" font-size="13">gate finger (1 servo), lead ball 2.9 in back</text>
+<line x1="183.0" y1="665.0" x2="346.0" y2="540.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<circle cx="183.0" cy="665.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
+<text x="350.0" y="544.0" fill="black" text-anchor="start" font-size="13">sprung clear plate and flexible lip</text>
+<line x1="200.0" y1="694.0" x2="346.0" y2="570.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<circle cx="200.0" cy="694.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
+<text x="350.0" y="574.0" fill="black" text-anchor="start" font-size="13">open round belt from printed gear pair</text>
+<line x1="245.0" y1="681.0" x2="346.0" y2="600.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<circle cx="245.0" cy="681.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
+<text x="350.0" y="604.0" fill="black" text-anchor="start" font-size="13">flap roller, 4.8 in dia</text>
+<line x1="259.9" y1="705.9" x2="346.0" y2="630.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<circle cx="259.9" cy="705.9" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
+<text x="350.0" y="634.0" fill="black" text-anchor="start" font-size="13">NECTAR bar, underside 3.35 in</text>
+<line x1="209.0" y1="723.0" x2="346.0" y2="660.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<circle cx="209.0" cy="723.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
+<text x="350.0" y="664.0" fill="black" text-anchor="start" font-size="13">belt on a printed bed (intake motor)</text>
+<line x1="200.0" y1="672.0" x2="346.0" y2="690.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<circle cx="200.0" cy="672.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
+<text x="350.0" y="694.0" fill="black" text-anchor="start" font-size="13">Control Hub (side), battery below</text>
+<line x1="105.0" y1="722.0" x2="346.0" y2="718.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<circle cx="105.0" cy="722.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
+<text x="350.0" y="722.0" fill="black" text-anchor="start" font-size="13">printed drive wheel, HD Hex (x2)</text>
 <line x1="80.0" y1="755.0" x2="417.0" y2="755.0" stroke="#555" stroke-width="0.8" stroke-dasharray=""/>
 <line x1="127.0" y1="750.0" x2="127.0" y2="760.0" stroke="#555" stroke-width="1.5" stroke-dasharray=""/>
 <line x1="417.0" y1="750.0" x2="417.0" y2="760.0" stroke="#555" stroke-width="1.5" stroke-dasharray=""/>
@@ -64,41 +79,45 @@
 <rect x="417.0" y="880.0" width="174.0" height="200.0" stroke="#c22" fill="none" stroke-width="2.5" stroke-dasharray=""/>
 <line x1="487.0" y1="1080.0" x2="487.0" y2="880.0" stroke="#c22" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="505.0" y="920.0" fill="#c22" text-anchor="start" font-size="13">up CELL, 20 wide</text>
-<rect x="80.0" y="914.0" width="155.0" height="4.0" stroke="#777" fill="none" stroke-width="1.3" stroke-dasharray=""/>
-<rect x="107.0" y="900.0" width="36.0" height="12.0" stroke="black" fill="#ccc" stroke-width="1.3" stroke-dasharray=""/>
+<rect x="85.0" y="914.0" width="150.0" height="4.0" stroke="#777" fill="none" stroke-width="1.3" stroke-dasharray=""/>
+<rect x="87.3" y="900.0" width="35.4" height="12.0" stroke="black" fill="#ccc" stroke-width="1.3" stroke-dasharray=""/>
 <rect x="197.0" y="900.0" width="36.0" height="12.0" stroke="black" fill="white" stroke-width="1.3" stroke-dasharray="3 2"/>
-<rect x="114.0" y="918.0" width="22.0" height="44.0" stroke="#555" fill="none" stroke-width="1.3" stroke-dasharray=""/>
-<polyline points="138.0,961.5 233.0,961.5 258.0,950.0" fill="none" stroke="black" stroke-width="2" stroke-dasharray=""/>
-<rect x="80.0" y="1042.0" width="155.0" height="4.0" stroke="#777" fill="none" stroke-width="1.3" stroke-dasharray=""/>
-<rect x="107.0" y="1048.0" width="36.0" height="12.0" stroke="black" fill="#ccc" stroke-width="1.3" stroke-dasharray=""/>
+<rect x="94.0" y="918.0" width="22.0" height="44.0" stroke="#555" fill="none" stroke-width="1.3" stroke-dasharray=""/>
+<polyline points="138.0,962.5 230.0,962.5 259.5,949.5" fill="none" stroke="black" stroke-width="2" stroke-dasharray=""/>
+<rect x="85.0" y="1042.0" width="150.0" height="4.0" stroke="#777" fill="none" stroke-width="1.3" stroke-dasharray=""/>
+<rect x="87.3" y="1048.0" width="35.4" height="12.0" stroke="black" fill="#ccc" stroke-width="1.3" stroke-dasharray=""/>
 <rect x="197.0" y="1048.0" width="36.0" height="12.0" stroke="black" fill="white" stroke-width="1.3" stroke-dasharray="3 2"/>
-<rect x="114.0" y="998.0" width="22.0" height="44.0" stroke="#555" fill="none" stroke-width="1.3" stroke-dasharray=""/>
-<polyline points="138.0,998.5 233.0,998.5 258.0,1010.0" fill="none" stroke="black" stroke-width="2" stroke-dasharray=""/>
+<rect x="94.0" y="998.0" width="22.0" height="44.0" stroke="#555" fill="none" stroke-width="1.3" stroke-dasharray=""/>
+<polyline points="138.0,997.5 230.0,997.5 259.5,1010.5" fill="none" stroke="black" stroke-width="2" stroke-dasharray=""/>
+<line x1="259.9" y1="1010.5" x2="259.9" y2="949.5" stroke="#c22" stroke-width="2.5" stroke-dasharray=""/>
 <rect x="137.0" y="972.0" width="36.0" height="16.0" stroke="#14c" fill="#cdf" stroke-width="1.3" stroke-dasharray=""/>
-<rect x="146.0" y="926.0" width="18.0" height="35.0" stroke="#14c" fill="none" stroke-width="1.3" stroke-dasharray=""/>
-<rect x="232.0" y="952.0" width="26.0" height="56.0" stroke="#a60" fill="none" stroke-width="1.3" stroke-dasharray=""/>
-<rect x="130.0" y="964.0" width="106.0" height="32.0" stroke="#a60" fill="none" stroke-width="1.3" stroke-dasharray="2 3"/>
-<rect x="120.0" y="1002.0" width="16.0" height="34.0" stroke="#a60" fill="none" stroke-width="1.3" stroke-dasharray=""/>
-<rect x="83.0" y="935.0" width="27.0" height="90.0" stroke="#555" fill="none" stroke-width="1.3" stroke-dasharray="4 2"/>
-<line x1="275.0" y1="980.0" x2="127.0" y2="980.0" stroke="#d07" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="146.0" y="921.0" width="18.0" height="30.0" stroke="#14c" fill="none" stroke-width="1.3" stroke-dasharray=""/>
+<line x1="155.0" y1="1006.0" x2="155.0" y2="951.0" stroke="#14c" stroke-width="2" stroke-dasharray=""/>
+<rect x="146.0" y="1001.0" width="18.0" height="5.0" stroke="#14c" fill="#cdf" stroke-width="1.3" stroke-dasharray=""/>
+<rect x="209.5" y="964.0" width="48.0" height="32.0" stroke="#a60" fill="none" stroke-width="1.3" stroke-dasharray=""/>
+<rect x="130.0" y="964.0" width="93.0" height="32.0" stroke="#a60" fill="none" stroke-width="1.3" stroke-dasharray="2 3"/>
+<rect x="120.0" y="1002.0" width="16.0" height="28.0" stroke="#a60" fill="none" stroke-width="1.3" stroke-dasharray=""/>
+<rect x="155.0" y="964.0" width="30.0" height="32.0" stroke="#555" fill="none" stroke-width="1.3" stroke-dasharray="4 2"/>
+<rect x="150.0" y="919.0" width="60.0" height="15.0" stroke="#555" fill="none" stroke-width="1.3" stroke-dasharray="4 2"/>
+<line x1="290.0" y1="980.0" x2="127.0" y2="980.0" stroke="#d07" stroke-width="2" stroke-dasharray="7 5"/>
 <line x1="127.0" y1="980.0" x2="440.0" y2="980.0" stroke="#d07" stroke-width="2" stroke-dasharray="7 5"/>
-<line x1="155.0" y1="935.0" x2="626.0" y2="850.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
-<circle cx="155.0" cy="935.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
-<text x="630.0" y="854.0" fill="black" text-anchor="start" font-size="13">flywheel motor</text>
+<line x1="155.0" y1="932.0" x2="626.0" y2="850.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<circle cx="155.0" cy="932.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
+<text x="630.0" y="854.0" fill="black" text-anchor="start" font-size="13">flywheel motor, coupler, long shaft</text>
 <line x1="220.0" y1="904.0" x2="626.0" y2="890.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
 <circle cx="220.0" cy="904.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
 <text x="630.0" y="894.0" fill="black" text-anchor="start" font-size="13">omni wheel (x2)</text>
-<line x1="253.0" y1="956.0" x2="626.0" y2="930.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
-<circle cx="253.0" cy="956.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
-<text x="630.0" y="934.0" fill="black" text-anchor="start" font-size="13">6 in mouth, intake roller</text>
-<line x1="200.0" y1="998.0" x2="626.0" y2="1010.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
-<circle cx="200.0" cy="998.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
+<line x1="259.9" y1="956.0" x2="626.0" y2="930.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<circle cx="259.9" cy="956.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
+<text x="630.0" y="934.0" fill="black" text-anchor="start" font-size="13">6 in mouth with NECTAR bar across it</text>
+<line x1="200.0" y1="997.5" x2="626.0" y2="1010.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<circle cx="200.0" cy="997.5" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
 <text x="630.0" y="1014.0" fill="black" text-anchor="start" font-size="13">ball channel, 3.4 in wide</text>
-<line x1="128.0" y1="1030.0" x2="626.0" y2="1050.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
-<circle cx="128.0" cy="1030.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
-<text x="630.0" y="1054.0" fill="black" text-anchor="start" font-size="13">intake motor (high, over drive motor)</text>
-<line x1="100.0" y1="1018.0" x2="626.0" y2="1090.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
-<circle cx="100.0" cy="1018.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
-<text x="630.0" y="1094.0" fill="black" text-anchor="start" font-size="13">hub and battery at the rear</text>
-<text x="80.0" y="1115.0" fill="#333" text-anchor="start" font-size="13">robot 16 wide x 17.8 long x 14 high; front is to the right</text>
+<line x1="128.0" y1="1026.0" x2="626.0" y2="1050.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<circle cx="128.0" cy="1026.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
+<text x="630.0" y="1054.0" fill="black" text-anchor="start" font-size="13">intake motor</text>
+<line x1="170.0" y1="994.0" x2="626.0" y2="1090.0" stroke="#888" stroke-width="0.8" stroke-dasharray=""/>
+<circle cx="170.0" cy="994.0" r="2.0" stroke="#888" fill="#888" stroke-width="1.3" stroke-dasharray=""/>
+<text x="630.0" y="1094.0" fill="black" text-anchor="start" font-size="13">battery under the ramp</text>
+<text x="80.0" y="1115.0" fill="#333" text-anchor="start" font-size="13">robot 16 wide x 17.6 long x 14 high; front is to the right</text>
 </svg>
