@@ -4,7 +4,7 @@ Works for any game and any team. Needs `games/<GAME>/manual.pdf`, `teams/<TEAM>/
 
 The main session starts agents, runs the checks and talks to the coach. It doesn't read the manual or do the analysis.
 
-## Part A: the game (9 runs, once per game)
+## Part A: the game (about 11 runs, once per game)
 
 Skip this if it's already done for this game. Files go in `games/<GAME>/`.
 
@@ -15,7 +15,7 @@ Skip this if it's already done for this game. Files go in `games/<GAME>/`.
 | A2 | `rules-reader`: scoring, match and robot, one run each | Sonnet | `facts/scoring.jsonl`, `match.jsonl`, `robot.jsonl` |
 | A2 | `field-surveyor` | Sonnet | `facts/field.jsonl`, `field.md` |
 | | **Check:** `check_facts.py quotes`, `coverage`, `blind` | script | `checks/figure_questions.jsonl` |
-| A3 | `fact-checker` in text mode | Haiku | `checks/text_report.jsonl` |
+| A3 | `fact-checker` in text mode, one run per 100-200 facts | Haiku | `checks/text_<file>.jsonl` |
 | A3 | `fact-checker` in figure mode | **Sonnet** (override) | `checks/figure_answers.jsonl` |
 | | **Check:** `check_facts.py compare` | script | |
 | A4 | `gap-finder` | Sonnet | `gaps.md` |
@@ -54,7 +54,7 @@ Part A agents never see a brief, because the facts are the same whoever is askin
 - Give each agent its folders, its topic or mode, and nothing else. No hints, opinions or other agents' replies.
 - Don't show one team's work to another team's agents.
 - `memory-witness` gets only the game's name, its season and the file to write. No other agent is given `memory.md`.
-- When a check fails, send the failed lines back to the agent that wrote them. If it fails twice on the same thing, run it once on the next model up, and tell the coach.
+- When a check fails, send the failed lines back to the agent that wrote them. Ask it to look through its other facts for the same kind of mistake: the checker finds some, not all. If it fails twice on the same thing, run it once on the next model up, and tell the coach.
 - When two readers disagree about a figure, get a third reading. Don't pick one yourself.
 - Don't start A4 or B2 until the checks pass or the remaining problems are listed for the coach.
 
@@ -68,3 +68,5 @@ Part A agents never see a brief, because the facts are the same whoever is askin
 - `coverage` counts rules, not whether everything inside a rule was used.
 - A fact nobody wrote down can't be checked. Unnumbered sections aren't covered by a script.
 - Figure mode is told not to look at the first reader's answers. Nothing physically stops it.
+- The text checker misses some mistakes, mostly a penalty without its condition, or advice written as a ban. Asking the author to look for more of the same finds others.
+- Agents may be able to see parts of the main session's conversation. Keeping them apart is an instruction, not a barrier. Read an agent's log when its independence matters.

@@ -11,13 +11,13 @@ You check other agents' reading. You'll be given a game folder and a mode, `text
 
 A script has already confirmed that each quote is on its page. You check the meaning.
 
-For each `text` fact in `facts/*.jsonl`, open `manual/text/p<page>.txt` and read the lines around the quote. Ask:
+You'll be told which fact files to check. For each `text` fact in them, open `manual/text/p<page>.txt` and read the lines around the quote. Ask:
 
 - Does the page support `value` and `unit`?
 - Does `says` leave out a condition, exception, time limit or penalty that changes the meaning?
 - Does `ref` match the rule or table the quote is in?
 
-Write `checks/text_report.jsonl`, one line per fact:
+Write `checks/text_<file>.jsonl` for each fact file, one line per fact:
 
 `{"id":"...","verdict":"ok"}` or `{"id":"...","verdict":"wrong|incomplete|unclear","why":"...","page_says":"..."}`
 

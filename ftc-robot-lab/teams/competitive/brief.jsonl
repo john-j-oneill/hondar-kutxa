@@ -1,0 +1,8 @@
+{"id":"brief-01","kind":"goal","what":"reach the playoffs at the MN State Championship","says":"The team wants to make it to the playoffs at the MN State Championship.","quote":"wants to make it to the playoffs at the MN State Championship"}
+{"id":"brief-02","kind":"context","what":"team experience level","says":"The team is competitive.","quote":"We are a competitive team"}
+{"id":"brief-03","kind":"have","what":"REV UltraPlanetary motor","value":8,"unit":"motors","part":"REV-41-1600","says":"The team owns 8 REV UltraPlanetary motors.","quote":"We have 8 REV ultraplanetary motors"}
+{"id":"brief-04","kind":"have","what":"REV servo","value":8,"unit":"servos","part":"REV-41-3334","says":"The team owns 8 REV servos.","quote":"8 REV servos"}
+{"id":"brief-05","kind":"have","what":"REV Core Hex motor","value":2,"unit":"motors","part":"REV-41-1300","says":"The team owns 2 REV Core Hex motors.","quote":"2 REV Core Hex motors"}
+{"id":"brief-06","kind":"have","what":"FTC starter bot kit v3.1","value":1,"unit":"kit","kit":"rev-ftc-starter-v3.1","says":"The team owns one full 3.1 starter bot kit.","quote":"as well as a full 3.1 starter bot kit"}
+{"id":"brief-07","kind":"context","what":"printer","says":"The team can print parts on a Bambu H2D.","quote":"We're also able to print parts on our Bambu H2D"}
+{"id":"brief-08","kind":"context","what":"printable materials","says":"The team can print in PLA, PETG or TPU.","quote":"out of PLA, PETG or TPU"}

@@ -1,0 +1,9 @@
+{"id":"brief-01","kind":"context","what":"team experience","value":"","part":"","says":"The team is a rookie team.","quote":"We are a rookie team"}
+{"id":"brief-02","kind":"goal","what":"robot design target","value":"","part":"","says":"The goal is something similar to the REV kitbot.","quote":"so our goal is something similar to the REV kitbot"}
+{"id":"brief-03","kind":"goal","what":"scoring","value":"","part":"","says":"The robot should have one solid way to score, not just move or park.","quote":"basically have one solid way to score (not just move or park)"}
+{"id":"brief-04","kind":"must","what":"motors allowed on the robot","op":"max","value":4,"unit":"motors","says":"Use no more than 4 motors.","quote":"Only use 4 motors and 4 servos max"}
+{"id":"brief-05","kind":"must","what":"servos allowed on the robot","op":"max","value":4,"unit":"servos","says":"Use no more than 4 servos.","quote":"Only use 4 motors and 4 servos max"}
+{"id":"brief-06","kind":"prefer","what":"3D printing","value":"","part":"","says":"3D print everything else if possible (parts that are not bought).","quote":"3D print everything else if possible"}
+{"id":"brief-07","kind":"context","what":"printer","value":"","part":"","says":"The team's printer is a Bambu P2S.","quote":"on our Bambu P2S"}
+{"id":"brief-08","kind":"context","what":"BIOBUZZ kitbot strategy","value":"","part":"","says":"For BIOBUZZ, the REV kitbot launches only pollen; the team calls this a solid strategy.","quote":"For BIOBUZZ, the kitbot chose to launch only pollen, which is a solid strat"}
+{"id":"brief-09","kind":"prefer","what":"scoring strategy resemblance","value":"","part":"","says":"The team does not have to copy the kitbot's pollen launch directly; a scoring strategy in that ballpark is wanted.","quote":"we don't have to copy that strat directly, just something in that ballpark"}

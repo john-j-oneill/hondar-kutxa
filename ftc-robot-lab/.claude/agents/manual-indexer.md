@@ -22,6 +22,7 @@ You'll be given a game folder, `games/<GAME>`.
 - `match`: rules for what robots and people may do before and during a match
 - `robot`: construction rules and inspection limits
 - `field`: the field, its zones and game pieces, plus any page elsewhere with a drawing of them
+- The glossary or definitions go in both `scoring` and `match`. Rules depend on their exact wording, so never skip them.
 - `skipped`: everything else, each with a reason
 
 Every page must be in at least one list. Pages may be in more than one. When unsure, include the page.
