@@ -1,0 +1,4 @@
+# The manual is FIRST's copyright, and these can all be regenerated
+games/*/manual.pdf
+games/*/manual/
+__pycache__/
