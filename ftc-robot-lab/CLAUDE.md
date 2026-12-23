@@ -1,6 +1,8 @@
 # FTC robot lab
 
-**End goal:** a complete, competitive, mostly 3D-printed FTC robot for the game in `games/<GAME>/`: full CAD, print files, bill of materials and assembly steps.
+**End goal:** a complete FTC robot for the game in `games/<GAME>/` that fits the coach's brief: full CAD, print files, bill of materials and assembly steps.
+
+**The brief** is `games/<GAME>/brief.md`. Its limits are as firm as the game rules. Its wishes are tie-breakers. It beats anything in this file or `inventory/`. Every design and review agent from stage 2 on reads `brief.jsonl`.
 
 This is a learning project, not a competition entry. The coach is a mechanical engineer. The students are new 6th and 7th graders, so anything written for them should be short and plain.
 
@@ -28,6 +30,7 @@ The coach approves each stage before the next one starts. Finish a stage, report
 - Tell the coach how many agent runs a round will take before starting it.
 - Save each review unedited in `designs/<concept>/reviews/`. Then summarize where the reviewers disagree.
 - Reviewers agreeing is weak evidence, since they are similar models with similar blind spots.
+- One folder per concept, `designs/<concept>/`: `concept.md` (what reviewers see), `notes.md` (the designer's reasoning, not for reviewers), `reviews/`, `analysis/`, `cad/`.
 - `structures` and `assembly` need CAD. Don't run them before stage 4.
 
 ## Rules
@@ -43,6 +46,6 @@ The coach approves each stage before the next one starts. Finish a stage, report
 
 - CAD in Python with build123d. Export STEP for CAD and 3MF or STL for printing.
 - Millimetres. X right, Y forward, Z up, Z = 0 on the field tiles.
-- Print the structure, brackets, hoods and intakes. Buy the motors, shafts, bearings, wheels and fasteners, unless the coach says otherwise.
+- Unless the brief says otherwise: print the structure, brackets, hoods and intakes, and buy the motors, shafts, bearings, wheels and fasteners.
 - Printed parts should print without supports: overhangs at least 30 degrees from horizontal.
 - Shop limits are in `inventory/shop.md`.

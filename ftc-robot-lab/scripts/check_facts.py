@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check fact files (see pipeline/facts-format.md) against the split manual.
 
+    check_facts.py brief    games/<GAME>   does brief.jsonl match the coach's words?
     check_facts.py quotes   games/<GAME>   is each quote really on its page?
     check_facts.py coverage games/<GAME>   was every rule used or skipped with a reason?
     check_facts.py blind    games/<GAME>   write figure questions with the answers removed
@@ -95,6 +96,30 @@ def coverage(game):
     return f"{total} rules checked", bad
 
 
+def brief(game):
+    words, rows, bad = flat((game / "brief.md").read_text()), read(game / "brief.jsonl"), []
+    left = [True] * len(words)      # letters no quote has covered yet
+    for r in rows:
+        i, q = r.get("id"), flat(r.get("quote", ""))
+        if r.get("kind") not in ("must", "prefer", "context", "unclear"):
+            bad.append(f"{i}: kind must be must, prefer, context or unclear")
+        if not r.get("what") or not r.get("says"):
+            bad.append(f"{i}: needs what and says")
+        if "op" in r and (r["op"] not in ("max", "min", "equals") or "value" not in r):
+            bad.append(f"{i}: op must be max, min or equals, with a value")
+        at = words.find(q) if q else -1
+        if at < 0:
+            bad.append(f"{i}: quote isn't in the brief")
+        while q and at >= 0:
+            left[at:at + len(q)] = [False] * len(q)
+            at = words.find(q, at + 1)
+    if len({r.get("id") for r in rows}) != len(rows):
+        bad.append("an id is missing or used twice")
+    missed = re.findall(r"\w{5,}", "".join(c if keep else " " for c, keep in zip(words, left)))
+    bad += [f"nothing quotes this part of the brief: {m}" for m in missed]
+    return f"{len(rows)} brief lines checked", bad
+
+
 def figure_facts(game):
     return {r["id"]: r for _, r in facts(game) if r.get("kind") == "figure"}
 
@@ -131,7 +156,7 @@ def compare(game):
 
 
 if __name__ == "__main__":
-    jobs = dict(quotes=quotes, coverage=coverage, blind=blind, compare=compare)
+    jobs = dict(brief=brief, quotes=quotes, coverage=coverage, blind=blind, compare=compare)
     if len(sys.argv) != 3 or sys.argv[1] not in jobs:
         sys.exit(__doc__)
     note, bad = jobs[sys.argv[1]](Path(sys.argv[2]))
