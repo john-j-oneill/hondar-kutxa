@@ -7,3 +7,4 @@
 {"id":"brief-07","kind":"context","what":"printer","says":"The team can print parts on a Bambu H2D.","quote":"We're also able to print parts on our Bambu H2D"}
 {"id":"brief-08","kind":"context","what":"printable materials","says":"The team can print in PLA, PETG or TPU.","quote":"out of PLA, PETG or TPU"}
 {"id":"brief-09","kind":"context","what":"camera and sensors","says":"The team can buy a camera and sensors.","quote":"Buying a camera and sensors is okay."}
+{"id":"brief-10","kind":"context","what":"mecanum wheels","says":"The team can buy mecanum wheels.","quote":"Mecanum wheels are okay too."}
