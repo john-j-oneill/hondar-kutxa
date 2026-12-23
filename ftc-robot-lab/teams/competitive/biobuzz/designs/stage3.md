@@ -73,3 +73,7 @@ Neither changes the order.
 ## Motor size confirmed after scoring
 
 The coach supplied REV's drawing for REV-41-1600. The layouts' assumed size was right (100, 110 and 120 mm long with 1, 2 and 3 cartridges), so no layout or score changes. Overlaps the reviews call "placeholder length" are real if two cartridges are used: flower-keeper's drive motors, 0.15 in. The drawing's 3:1 cartridge is really 2.9:1, so both launchers spin about 4% faster than the 3:1 sums say.
+
+## Coach's decision after scoring
+
+Assume the strategies work: the aim is to test this design process, not this game's details. Success rates, ball supply, TIP counts and getting balls out of a FLOWER are taken as given from here on. Unknown field sizes stay marked assumed and don't hold up the next stage. Legality, size limits, parts that fit together and part strength are still checked. The scores above are unchanged.

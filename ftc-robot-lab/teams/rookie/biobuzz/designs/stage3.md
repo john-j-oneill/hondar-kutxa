@@ -78,12 +78,15 @@ Every robot should make its sign plates about 2.75 in. tall, not 2.5.
 ## Questions for the coach
 
 1. Go ahead with tip-the-hive, setting aside the card's first place for fill-the-garden?
-2. Can you measure a FLOWER's middle ring (outside diameter, thickness, height off the TILES)?
-3. Stage 4 would start with tip-the-hive's intake, because its ball supply depends on it. Agreed?
-4. Should future rookie cards scale reliability and ease of building by points scored?
+2. Stage 4 would start with tip-the-hive's intake, because its ball supply depends on it. Agreed?
+3. Should future rookie cards scale reliability and ease of building by points scored?
 
 ## Motor size confirmed after scoring
 
 The coach supplied REV's drawing for REV-41-1600. The layouts' assumed size was right (100, 110 and 120 mm long with 1, 2 and 3 cartridges), so no layout or score changes. tip-the-hive's intake motor really does run 0.45 in. into the side plate with two cartridges; it needs a hole there, or one cartridge and a notch.
 
 To check in stage 4: the drawing shows a version with no cartridges, 90 mm long, with a female 5 mm hex output. It might replace tip-the-hive's motor-to-shaft coupler, which has no part number. The drawing doesn't give its speed ratio. Buying it as a second full kit would add $28.
+
+## Coach's decision after scoring
+
+Assume the strategies work: the aim is to test this design process, not this game's details. Success rates, ball supply, TIP counts and getting balls out of a FLOWER are taken as given from here on. Unknown field sizes stay marked assumed and don't hold up the next stage. Legality, size limits, parts that fit together and part strength are still checked. The scores above are unchanged.
