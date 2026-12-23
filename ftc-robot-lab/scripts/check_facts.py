@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check fact files (see pipeline/facts-format.md) against the split manual.
 
-    check_facts.py brief    games/<GAME>   does brief.jsonl match the coach's words?
+    check_facts.py brief    teams/<TEAM>   does brief.jsonl match the team's words?
     check_facts.py quotes   games/<GAME>   is each quote really on its page?
     check_facts.py coverage games/<GAME>   was every rule used or skipped with a reason?
     check_facts.py blind    games/<GAME>   write figure questions with the answers removed
@@ -96,13 +96,15 @@ def coverage(game):
     return f"{total} rules checked", bad
 
 
-def brief(game):
-    words, rows, bad = flat((game / "brief.md").read_text()), read(game / "brief.jsonl"), []
+def brief(team):
+    words, rows, bad = flat((team / "brief.md").read_text()), read(team / "brief.jsonl"), []
     left = [True] * len(words)      # letters no quote has covered yet
     for r in rows:
         i, q = r.get("id"), flat(r.get("quote", ""))
-        if r.get("kind") not in ("must", "prefer", "context", "unclear"):
-            bad.append(f"{i}: kind must be must, prefer, context or unclear")
+        if r.get("kind") not in ("goal", "must", "prefer", "have", "context", "unclear"):
+            bad.append(f"{i}: unknown kind")
+        if r.get("kind") == "have" and type(r.get("value")) is not int:
+            bad.append(f"{i}: have needs a whole number as its value")
         if not r.get("what") or not r.get("says"):
             bad.append(f"{i}: needs what and says")
         if "op" in r and (r["op"] not in ("max", "min", "equals") or "value" not in r):

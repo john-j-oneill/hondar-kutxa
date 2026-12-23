@@ -1,6 +1,6 @@
 # FTC robot lab
 
-A set of Claude Code agents that take an FTC game manual and a short brief, and work toward a finished robot design. It works for any season's game.
+A set of Claude Code agents that take an FTC game manual and a team's brief, and work toward a finished robot design. It works for any season's game and any team.
 
 ## Starting a run
 
@@ -9,27 +9,40 @@ A set of Claude Code agents that take an FTC game manual and a short brief, and 
 
 ```
 GAME = biobuzz
+TEAM = rookie
 
-BRIEF = We're a rookie team, so something like the REV kitbot is fine.
-4 motors and 4 servos at most. 3D print everything else if possible,
-on our Bambu P3S.
+BRIEF = We are a rookie team, so something similar to the REV kitbot
+would be fine; only use 4 motors and 4 servos max, and 3D print
+everything else if possible on our Bambu P2S.
 
 Read CLAUDE.md, then run stage 1 by following pipeline/stage1.md.
 When it's done, ask me your questions and stop.
 ```
 
-## The brief
+Leave out `BRIEF` to use the one already in `teams/<TEAM>/brief.md`.
 
-Write it however you like. It's saved word for word as `games/<GAME>/brief.md`, then sorted into:
+## Writing a brief
 
-- **Limits** ("4 motors max"): a concept that breaks one is out.
-- **Wishes** ("if possible"): these earn points on the scorecard.
-- **Background** ("rookie team"): sets how fast and how well we assume you'll drive and build.
-- **Unclear**: comes back to you as a question.
+Plain language is fine. Mention what you know of:
 
-Handy things to mention: experience, motor and servo limits, budget, printers and materials, build time, robots to imitate or avoid, and what you care about most (winning, learning, looks, finishing).
+- your goal, such as finishing, learning or making the playoffs
+- experience
+- limits, such as motors, budget or build time
+- parts and kits you own
+- printers, machines and materials
+- robots to imitate or avoid
 
-You can edit `brief.md` later. Only the steps that depend on it are rerun, not the manual reading.
+Say "max" or "only" for a limit, and "if possible" for a wish. Anything unclear comes back as a question.
+
+The manual is read once per game, and each team adds four more agent runs. Changing a brief doesn't mean rereading the manual.
+
+## Teams here
+
+| Team | What it's for |
+|---|---|
+| `rookie` | Example: a first-year team with tight limits |
+| `competitive` | Example: a team aiming for state playoffs |
+| `home` | The coach's own shop |
 
 ## What's here
 
@@ -37,10 +50,11 @@ You can edit `brief.md` later. Only the steps that depend on it are rerun, not t
 |---|---|
 | `CLAUDE.md` | Standing rules for every session |
 | `pipeline/` | Which agents run when, and the fact file format |
-| `.claude/agents/` | Ten stage 1 agents. `strategist`, `rules-inspector`, `drive-coach`, `structures` and `assembly` are drafts for stages 3 and 4. |
-| `scripts/` | Splitting the manual, checking agents' work, working out points |
-| `inventory/` | Parts we own, and the shop. These stay the same from game to game. |
-| `games/<GAME>/` | The manual, the brief and everything worked out from them |
+| `.claude/agents/` | Eleven stage 1 agents. `strategist`, `rules-inspector`, `drive-coach`, `structures` and `assembly` are drafts for stages 3 and 4. |
+| `scripts/` | Splitting the manual, checking agents' work, adding up parts and points |
+| `inventory/kits/` | What's in each kit |
+| `games/<GAME>/` | The manual and the facts about the game |
+| `teams/<TEAM>/` | Each team's brief, parts and designs |
 
 ## Trying it on an older game
 

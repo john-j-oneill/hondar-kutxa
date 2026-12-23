@@ -1,10 +1,17 @@
 # FTC robot lab
 
-**End goal:** a complete FTC robot for the game in `games/<GAME>/` that fits the coach's brief: full CAD, print files, bill of materials and assembly steps.
+**End goal:** a complete FTC robot that suits one game and one team's brief: full CAD, print files, bill of materials and assembly steps.
 
-**The brief** is `games/<GAME>/brief.md`. Its limits are as firm as the game rules. Its wishes are tie-breakers. It beats anything in this file or `inventory/`. Every design and review agent from stage 2 on reads `brief.jsonl`.
+**Where things go**
 
-This is a learning project, not a competition entry. The coach is a mechanical engineer. The students are new 6th and 7th graders, so anything written for them should be short and plain.
+- `games/<GAME>/`: facts about the game. The same for every team, so nothing about a team goes here.
+- `teams/<TEAM>/`: one team's `brief.md`, and its parts. Reused from game to game.
+- `teams/<TEAM>/<GAME>/`: that team's work on that game, including `designs/`.
+- `inventory/kits/`: what's in each kit you can buy.
+
+**The brief** is what the team wants, in its own words. Its limits are as firm as the game rules, and its wishes count on the scorecard. It beats anything in this file. Every design and review agent from stage 2 on reads `brief.jsonl`.
+
+"The coach" means whoever is running the session. Write anything meant for students to suit the team in the brief: short and plain if it doesn't say.
 
 ## Stages
 
@@ -19,23 +26,23 @@ The coach approves each stage before the next one starts. Finish a stage, report
 ## Agents do the work
 
 - Use an agent for almost every step. The main session starts agents, passes files between them, runs checks and talks to the coach.
-- Agents and scripts must work for any game. Anything about one game goes in `games/<GAME>/`.
+- Agents and scripts must work for any game. Anything about one game or team goes in its own folder.
 - Use the cheapest model that passes its checks: Haiku, then Sonnet, then Opus.
 - Stage 1 is described in `pipeline/stage1.md`. Later stages get their own file when we reach them.
 
 ## Running a kill round
 
 - Use `strategist`, `rules-inspector` and `drive-coach`. Run them in parallel, one concept per run.
-- Give each reviewer the concept file, the game folder and the inventory. Don't pass on the designer's reasoning, your own opinion or another reviewer's notes.
+- Give each reviewer the concept file, the game folder, and the team's `brief.jsonl` and `parts.csv`. Don't pass on the designer's reasoning, your own opinion or another reviewer's notes.
 - Tell the coach how many agent runs a round will take before starting it.
-- Save each review unedited in `designs/<concept>/reviews/`. Then summarize where the reviewers disagree.
+- Save each review unedited in `teams/<TEAM>/<GAME>/designs/<concept>/reviews/`. Then summarize where the reviewers disagree.
 - Reviewers agreeing is weak evidence, since they are similar models with similar blind spots.
-- One folder per concept, `designs/<concept>/`: `concept.md` (what reviewers see), `notes.md` (the designer's reasoning, not for reviewers), `reviews/`, `analysis/`, `cad/`.
+- One folder per concept, `teams/<TEAM>/<GAME>/designs/<concept>/`: `concept.md` (what reviewers see), `notes.md` (the designer's reasoning, not for reviewers), `reviews/`, `analysis/`, `cad/`.
 - `structures` and `assembly` need CAD. Don't run them before stage 4.
 
 ## Rules
 
-- **Never invent** part specs, dimensions, rule text or test results. Use the inventory, the manual or a vendor page, and say which.
+- **Never invent** part specs, dimensions, rule text or test results. Use the team's parts list, the manual or a vendor page, and say which.
 - Mark every number as **measured**, **sourced** (with the source) or **assumed**.
 - Cite rule numbers. If the manual is silent, say so.
 - If a script can check it, a script decides. No agent can overrule a failed check.
@@ -48,4 +55,4 @@ The coach approves each stage before the next one starts. Finish a stage, report
 - Millimetres. X right, Y forward, Z up, Z = 0 on the field tiles.
 - Unless the brief says otherwise: print the structure, brackets, hoods and intakes, and buy the motors, shafts, bearings, wheels and fasteners.
 - Printed parts should print without supports: overhangs at least 30 degrees from horizontal.
-- Shop limits are in `inventory/shop.md`.
+- Printers, machines and materials come from the brief.

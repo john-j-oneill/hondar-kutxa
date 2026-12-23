@@ -1,0 +1,36 @@
+category,part_number,description,qty,source
+actuator,REV-41-1600,UltraPlanetary Gearbox Kit & HD Hex Motor,3,https://www.revrobotics.com/rev-45-3529/
+actuator,REV-41-1300,Core Hex Motor,1,https://www.revrobotics.com/rev-45-3529/
+actuator,REV-41-3334,Smart Robot Servo V2,3,https://www.revrobotics.com/rev-45-3529/
+wheel,REV-41-1267,90mm Grip Wheel,4,https://www.revrobotics.com/rev-45-3529/
+wheel,REV-41-1190-PK2,90mm Omni Wheel,2,https://www.revrobotics.com/rev-45-3529/
+wheel,REV-41-1354-PK2,90mm Traction Wheel,2,https://www.revrobotics.com/rev-45-3529/
+wheel,REV-41-2150-PK4,1in Grip Wheel 5mm hex bore soft,8,https://www.revrobotics.com/rev-45-3529/
+wheel,REV-41-2702-PK4,Flap Wheel 5mm hex bore medium,8,https://www.revrobotics.com/rev-45-3529/
+shaft,REV-41-1347-PK4,5mm hex shaft 75mm,8,https://www.revrobotics.com/rev-45-3529/
+shaft,REV-41-1348-PK4,5mm hex shaft 90mm,12,https://www.revrobotics.com/rev-45-3529/
+shaft,REV-41-1349-PK4,5mm hex shaft 135mm,4,https://www.revrobotics.com/rev-45-3529/
+shaft,REV-41-1362-PK4,5mm hex shaft 400mm,4,https://www.revrobotics.com/rev-45-3529/
+shaft,REV-41-1147-PK2,High Strength Hex Hub,8,https://www.revrobotics.com/rev-45-3529/
+bearing,REV-41-1326-PK12,Through Bore Bearing Short,24,https://www.revrobotics.com/rev-45-3529/
+bearing,REV-41-1329-PK12,Through Bore Bearing Long,24,https://www.revrobotics.com/rev-45-3529/
+bearing,REV-41-1317-PK8,15mm Bearing Pillow Block,32,https://www.revrobotics.com/rev-45-3529/
+bearing,REV-41-1327-PK10,Shaft Collar,40,https://www.revrobotics.com/rev-45-3529/
+gear,REV-41-1331-PK8,15 tooth plastic gear,8,https://www.revrobotics.com/rev-45-3529/
+gear,REV-41-1332-PK4,30 tooth plastic gear,4,https://www.revrobotics.com/rev-45-3529/
+gear,REV-41-1334-PK4,45 tooth plastic gear,4,https://www.revrobotics.com/rev-45-3529/
+gear,REV-41-1335-PK4,60 tooth plastic gear,8,https://www.revrobotics.com/rev-45-3529/
+gear,REV-41-1336-PK4,72 tooth plastic gear,4,https://www.revrobotics.com/rev-45-3529/
+gear,REV-41-1337-PK2,90 tooth plastic gear,4,https://www.revrobotics.com/rev-45-3529/
+gear,REV-41-1333-PK2,125 tooth plastic gear,2,https://www.revrobotics.com/rev-45-3529/
+chain,REV-41-1338-PK4,10 tooth #25 sprocket,8,https://www.revrobotics.com/rev-45-3529/
+chain,REV-41-1339-PK4,15 tooth #25 sprocket,4,https://www.revrobotics.com/rev-45-3529/
+chain,REV-41-1340-PK4,20 tooth #25 sprocket,4,https://www.revrobotics.com/rev-45-3529/
+chain,REV-41-1343-PK2,40 tooth #25 sprocket,2,https://www.revrobotics.com/rev-45-3529/
+chain,REV-41-1365,#25 roller chain 10 ft,1,https://www.revrobotics.com/rev-45-3529/
+structure,REV-41-1762,45x15mm C Channel 408mm,4,https://www.revrobotics.com/rev-45-3529/
+structure,REV-41-1767,45x15mm C Channel 248mm,2,https://www.revrobotics.com/rev-45-3529/
+structure,REV-41-1432-PK4,15mm extrusion 420mm,16,https://www.revrobotics.com/rev-45-3529/
+structure,REV-41-1431-PK2,15mm extrusion 225mm,8,https://www.revrobotics.com/rev-45-3529/
+structure,REV-41-1568-PK2,15mm extrusion 120mm,10,https://www.revrobotics.com/rev-45-3529/
+power,REV-31-1302,12V Slim Battery,1,https://www.revrobotics.com/rev-45-3529/
