@@ -1,0 +1,29 @@
+[
+ {
+  "parts": [
+   "left tower",
+   "roller servo"
+  ],
+  "poses": {
+   "lift_quarter": 0.48
+  }
+ },
+ {
+  "parts": [
+   "left upper arm",
+   "roller servo"
+  ],
+  "poses": {
+   "full": 0.03
+  }
+ },
+ {
+  "parts": [
+   "roller servo",
+   "left tubing mid"
+  ],
+  "poses": {
+   "full": 0.06
+  }
+ }
+]

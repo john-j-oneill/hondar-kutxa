@@ -3,7 +3,7 @@
 
     python3 scripts/layout.py teams/<TEAM>/<GAME>/designs/<concept> games/<GAME>
 
-Reads layout.json (format: pipeline/layout-format.md). Writes layout/<pose>.step.
+Reads layout.json (format: pipeline/layout-format.md). Writes layout/<pose>.step and clashes.json.
 Checks every pose for size, overlaps and parts below the floor. Exits 1 on a problem.
 Needs build123d.
 """
@@ -68,6 +68,7 @@ def main(folder, game):
     bad += [f"no basis for {p['name']}" for p in spec["parts"] if p.get("basis") not in ("sourced", "computed", "assumed")]
     if "start" not in spec["poses"]:
         bad.append("no pose named start")
+    clashes = {}
     out = folder / "layout"
     out.mkdir(exist_ok=True)
     for name, pose in spec["poses"].items():
@@ -92,7 +93,7 @@ def main(folder, game):
             both = a & b
             vol = sum(s.volume for s in both.solids()) if both else 0
             if vol > SLIVER:
-                bad.append(f"{name}: {p['name']} overlaps {q['name']} by {vol:.2f} cu in")
+                clashes.setdefault((p["name"], q["name"]), {})[name] = round(vol, 2)
         kids = []
         for p in shown:
             s = placed(in_mm(p), {"moves": {k: in_mm(t) for k, t in pose.get("moves", {}).items()}})
@@ -100,6 +101,9 @@ def main(folder, game):
             s.color = Color(p.get("color", "#999999"))
             kids.append(s)
         export_step(Compound(label=f"{spec['concept']} {name}", children=kids), str(out / f"{name}.step"))
+    bad += [f"{a} overlaps {b} by up to {max(v.values())} cu in: " + ("every pose" if len(v) == len(spec["poses"]) else ", ".join(v))
+            for (a, b), v in clashes.items()]
+    (folder / "clashes.json").write_text(json.dumps([{"parts": k, "poses": v} for k, v in clashes.items()], indent=1) + "\n")
     n = sum(p["basis"] == "assumed" for p in spec["parts"] if "basis" in p)
     print(f"{len(names)} parts, {n} with assumed sizes")
     print("\n".join(bad) or "0 problems")

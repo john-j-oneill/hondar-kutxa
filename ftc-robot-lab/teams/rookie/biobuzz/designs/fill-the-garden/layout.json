@@ -1,0 +1,1849 @@
+{
+ "concept": "fill-the-garden",
+ "parts": [
+  {
+   "name": "deck front R",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    1.0875,
+    -3.675,
+    4.175
+   ],
+   "basis": "assumed",
+   "color": "#dddddd",
+   "size": [
+    6.625,
+    7.35,
+    0.35
+   ]
+  },
+  {
+   "name": "deck front L",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    1.0875,
+    3.675,
+    4.175
+   ],
+   "basis": "assumed",
+   "color": "#dddddd",
+   "size": [
+    6.625,
+    7.35,
+    0.35
+   ]
+  },
+  {
+   "name": "deck rear R",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -5.5375,
+    -3.675,
+    4.175
+   ],
+   "basis": "assumed",
+   "color": "#dddddd",
+   "size": [
+    6.625,
+    7.35,
+    0.35
+   ]
+  },
+  {
+   "name": "deck rear L",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -5.5375,
+    3.675,
+    4.175
+   ],
+   "basis": "assumed",
+   "color": "#dddddd",
+   "size": [
+    6.625,
+    7.35,
+    0.35
+   ]
+  },
+  {
+   "name": "side rail R",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -2.225,
+    -7.05,
+    3.5
+   ],
+   "basis": "assumed",
+   "color": "#aaaaaa",
+   "size": [
+    13.25,
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "name": "sign R",
+   "group": "sign",
+   "shape": "box",
+   "at": [
+    -1.65,
+    -7.425,
+    2.7
+   ],
+   "basis": "assumed",
+   "color": "#cc0000",
+   "size": [
+    7.0,
+    0.15,
+    3.0
+   ]
+  },
+  {
+   "name": "side rail L",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -2.225,
+    7.05,
+    3.5
+   ],
+   "basis": "assumed",
+   "color": "#aaaaaa",
+   "size": [
+    13.25,
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "name": "sign L",
+   "group": "sign",
+   "shape": "box",
+   "at": [
+    -1.65,
+    7.425,
+    2.7
+   ],
+   "basis": "assumed",
+   "color": "#cc0000",
+   "size": [
+    7.0,
+    0.15,
+    3.0
+   ]
+  },
+  {
+   "name": "wheel front R",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    2.35,
+    -6.395,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#222222",
+   "d": 3.54,
+   "len": 0.59,
+   "axis": "y",
+   "ok_with": {
+    "shaft front R": "shaft through hub"
+   }
+  },
+  {
+   "name": "bearing block front R",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    2.35,
+    -7.05,
+    2.05
+   ],
+   "basis": "assumed",
+   "color": "#888888",
+   "size": [
+    1.3,
+    0.6,
+    1.9
+   ],
+   "ok_with": {
+    "bearing front R 1": "bearing pressed into its bore",
+    "bearing front R 2": "bearing pressed into its bore",
+    "shaft front R": "shaft in the bore",
+    "sleeve front R 1": "sleeve sits in the bearing bore inside the block",
+    "sleeve front R 2": "sleeve sits in the bearing bore inside the block"
+   }
+  },
+  {
+   "name": "bearing front R 1",
+   "group": "drive",
+   "shape": "tube",
+   "at": [
+    2.35,
+    -6.89,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#5577aa",
+   "d": 0.866,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.315
+  },
+  {
+   "name": "sleeve front R 1",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    2.35,
+    -6.89,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#ffaa00",
+   "d": 0.315,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.2,
+   "ok_with": {
+    "shaft front R": "sleeve on the hex shaft"
+   }
+  },
+  {
+   "name": "bearing front R 2",
+   "group": "drive",
+   "shape": "tube",
+   "at": [
+    2.35,
+    -7.18,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#5577aa",
+   "d": 0.866,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.315
+  },
+  {
+   "name": "sleeve front R 2",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    2.35,
+    -7.18,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#ffaa00",
+   "d": 0.315,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.2,
+   "ok_with": {
+    "shaft front R": "sleeve on the hex shaft"
+   }
+  },
+  {
+   "name": "shaft front R",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    2.35,
+    -6.465,
+    1.77
+   ],
+   "basis": "assumed",
+   "color": "#444444",
+   "d": 0.2,
+   "len": 1.7300000000000004,
+   "axis": "y"
+  },
+  {
+   "name": "wheel front L",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    2.35,
+    6.395,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#222222",
+   "d": 3.54,
+   "len": 0.59,
+   "axis": "y",
+   "ok_with": {
+    "shaft front L": "shaft through hub"
+   }
+  },
+  {
+   "name": "bearing block front L",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    2.35,
+    7.05,
+    2.05
+   ],
+   "basis": "assumed",
+   "color": "#888888",
+   "size": [
+    1.3,
+    0.6,
+    1.9
+   ],
+   "ok_with": {
+    "bearing front L 1": "bearing pressed into its bore",
+    "bearing front L 2": "bearing pressed into its bore",
+    "shaft front L": "shaft in the bore",
+    "sleeve front L 1": "sleeve sits in the bearing bore inside the block",
+    "sleeve front L 2": "sleeve sits in the bearing bore inside the block"
+   }
+  },
+  {
+   "name": "bearing front L 1",
+   "group": "drive",
+   "shape": "tube",
+   "at": [
+    2.35,
+    6.89,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#5577aa",
+   "d": 0.866,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.315
+  },
+  {
+   "name": "sleeve front L 1",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    2.35,
+    6.89,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#ffaa00",
+   "d": 0.315,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.2,
+   "ok_with": {
+    "shaft front L": "sleeve on the hex shaft"
+   }
+  },
+  {
+   "name": "bearing front L 2",
+   "group": "drive",
+   "shape": "tube",
+   "at": [
+    2.35,
+    7.18,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#5577aa",
+   "d": 0.866,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.315
+  },
+  {
+   "name": "sleeve front L 2",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    2.35,
+    7.18,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#ffaa00",
+   "d": 0.315,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.2,
+   "ok_with": {
+    "shaft front L": "sleeve on the hex shaft"
+   }
+  },
+  {
+   "name": "shaft front L",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    2.35,
+    6.465,
+    1.77
+   ],
+   "basis": "assumed",
+   "color": "#444444",
+   "d": 0.2,
+   "len": 1.7300000000000004,
+   "axis": "y"
+  },
+  {
+   "name": "wheel rear R",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -4.15,
+    -6.395,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#222222",
+   "d": 3.54,
+   "len": 0.59,
+   "axis": "y",
+   "ok_with": {
+    "shaft rear R": "shaft through hub"
+   }
+  },
+  {
+   "name": "bearing block rear R",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -4.15,
+    -7.05,
+    2.05
+   ],
+   "basis": "assumed",
+   "color": "#888888",
+   "size": [
+    1.3,
+    0.6,
+    1.9
+   ],
+   "ok_with": {
+    "bearing rear R 1": "bearing pressed into its bore",
+    "bearing rear R 2": "bearing pressed into its bore",
+    "shaft rear R": "shaft in the bore",
+    "sleeve rear R 1": "sleeve sits in the bearing bore inside the block",
+    "sleeve rear R 2": "sleeve sits in the bearing bore inside the block"
+   }
+  },
+  {
+   "name": "bearing rear R 1",
+   "group": "drive",
+   "shape": "tube",
+   "at": [
+    -4.15,
+    -6.89,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#5577aa",
+   "d": 0.866,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.315
+  },
+  {
+   "name": "sleeve rear R 1",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    -4.15,
+    -6.89,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#ffaa00",
+   "d": 0.315,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.2,
+   "ok_with": {
+    "shaft rear R": "sleeve on the hex shaft"
+   }
+  },
+  {
+   "name": "bearing rear R 2",
+   "group": "drive",
+   "shape": "tube",
+   "at": [
+    -4.15,
+    -7.18,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#5577aa",
+   "d": 0.866,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.315
+  },
+  {
+   "name": "sleeve rear R 2",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    -4.15,
+    -7.18,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#ffaa00",
+   "d": 0.315,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.2,
+   "ok_with": {
+    "shaft rear R": "sleeve on the hex shaft"
+   }
+  },
+  {
+   "name": "shaft rear R",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -4.15,
+    -6.665,
+    1.77
+   ],
+   "basis": "assumed",
+   "color": "#444444",
+   "d": 0.2,
+   "len": 1.33,
+   "axis": "y"
+  },
+  {
+   "name": "wheel rear L",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -6.95,
+    6.395,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#222222",
+   "d": 3.54,
+   "len": 0.59,
+   "axis": "y",
+   "ok_with": {
+    "shaft rear L": "shaft through hub"
+   }
+  },
+  {
+   "name": "bearing block rear L",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -6.95,
+    7.05,
+    2.05
+   ],
+   "basis": "assumed",
+   "color": "#888888",
+   "size": [
+    1.3,
+    0.6,
+    1.9
+   ],
+   "ok_with": {
+    "bearing rear L 1": "bearing pressed into its bore",
+    "bearing rear L 2": "bearing pressed into its bore",
+    "shaft rear L": "shaft in the bore",
+    "sleeve rear L 1": "sleeve sits in the bearing bore inside the block",
+    "sleeve rear L 2": "sleeve sits in the bearing bore inside the block"
+   }
+  },
+  {
+   "name": "bearing rear L 1",
+   "group": "drive",
+   "shape": "tube",
+   "at": [
+    -6.95,
+    6.89,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#5577aa",
+   "d": 0.866,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.315
+  },
+  {
+   "name": "sleeve rear L 1",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    -6.95,
+    6.89,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#ffaa00",
+   "d": 0.315,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.2,
+   "ok_with": {
+    "shaft rear L": "sleeve on the hex shaft"
+   }
+  },
+  {
+   "name": "bearing rear L 2",
+   "group": "drive",
+   "shape": "tube",
+   "at": [
+    -6.95,
+    7.18,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#5577aa",
+   "d": 0.866,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.315
+  },
+  {
+   "name": "sleeve rear L 2",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    -6.95,
+    7.18,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#ffaa00",
+   "d": 0.315,
+   "len": 0.276,
+   "axis": "y",
+   "hole": 0.2,
+   "ok_with": {
+    "shaft rear L": "sleeve on the hex shaft"
+   }
+  },
+  {
+   "name": "shaft rear L",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -6.95,
+    6.665,
+    1.77
+   ],
+   "basis": "assumed",
+   "color": "#444444",
+   "d": 0.2,
+   "len": 1.33,
+   "axis": "y"
+  },
+  {
+   "name": "inner support front R",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    2.35,
+    -5.8,
+    2.65
+   ],
+   "basis": "assumed",
+   "color": "#888888",
+   "size": [
+    0.8,
+    0.4,
+    2.7
+   ],
+   "ok_with": {
+    "shaft front R": "shaft end held in it"
+   }
+  },
+  {
+   "name": "inner support front L",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    2.35,
+    5.8,
+    2.65
+   ],
+   "basis": "assumed",
+   "color": "#888888",
+   "size": [
+    0.8,
+    0.4,
+    2.7
+   ],
+   "ok_with": {
+    "shaft front L": "shaft end held in it"
+   }
+  },
+  {
+   "name": "motor mount R",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -4.15,
+    -5.95,
+    2.45
+   ],
+   "basis": "assumed",
+   "color": "#777777",
+   "size": [
+    2.0,
+    0.2,
+    3.1
+   ],
+   "ok_with": {
+    "shaft rear R": "output passes through",
+    "motor output R": "output passes through"
+   }
+  },
+  {
+   "name": "motor R",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    -4.15,
+    -3.675,
+    1.77
+   ],
+   "basis": "assumed",
+   "color": "#336633",
+   "d": 1.75,
+   "len": 4.35,
+   "axis": "y"
+  },
+  {
+   "name": "motor output R",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    -4.15,
+    -5.975,
+    1.77
+   ],
+   "basis": "assumed",
+   "color": "#99aa99",
+   "d": 0.3,
+   "len": 0.25,
+   "axis": "y",
+   "ok_with": {
+    "shaft rear R": "shaft pushed into the hex output"
+   }
+  },
+  {
+   "name": "motor mount L",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -6.95,
+    5.95,
+    2.45
+   ],
+   "basis": "assumed",
+   "color": "#777777",
+   "size": [
+    2.0,
+    0.2,
+    3.1
+   ],
+   "ok_with": {
+    "shaft rear L": "output passes through",
+    "motor output L": "output passes through"
+   }
+  },
+  {
+   "name": "motor L",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    -6.95,
+    3.675,
+    1.77
+   ],
+   "basis": "assumed",
+   "color": "#336633",
+   "d": 1.75,
+   "len": 4.35,
+   "axis": "y"
+  },
+  {
+   "name": "motor output L",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    -6.95,
+    5.975,
+    1.77
+   ],
+   "basis": "assumed",
+   "color": "#99aa99",
+   "d": 0.3,
+   "len": 0.25,
+   "axis": "y",
+   "ok_with": {
+    "shaft rear L": "shaft pushed into the hex output"
+   }
+  },
+  {
+   "name": "back bar",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    4.525,
+    0.0,
+    2.375
+   ],
+   "basis": "computed",
+   "color": "#bbbbbb",
+   "size": [
+    0.25,
+    12.5,
+    4.25
+   ]
+  },
+  {
+   "name": "cheek R",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    6.75,
+    -6.125,
+    1.725
+   ],
+   "basis": "assumed",
+   "color": "#bbbbbb",
+   "size": [
+    4.2,
+    0.25,
+    2.95
+   ]
+  },
+  {
+   "name": "cheek L",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    6.75,
+    6.125,
+    1.725
+   ],
+   "basis": "assumed",
+   "color": "#bbbbbb",
+   "size": [
+    4.2,
+    0.25,
+    2.95
+   ]
+  },
+  {
+   "name": "gate flap",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    8.575,
+    0.0,
+    3.25
+   ],
+   "basis": "computed",
+   "color": "#2266cc",
+   "size": [
+    0.25,
+    11.8,
+    3.3
+   ],
+   "moves": [
+    "gate"
+   ]
+  },
+  {
+   "name": "gate arm R",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    5.175,
+    -5.6,
+    4.9
+   ],
+   "basis": "computed",
+   "color": "#2266cc",
+   "size": [
+    7.05,
+    0.3,
+    0.2
+   ],
+   "moves": [
+    "gate"
+   ],
+   "ok_with": {
+    "gate flap": "arm fixed to flap",
+    "gate servo": "servo spline drives the arm",
+    "pivot bolt": "pivot"
+   }
+  },
+  {
+   "name": "gate arm L",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    5.175,
+    5.6,
+    4.9
+   ],
+   "basis": "computed",
+   "color": "#2266cc",
+   "size": [
+    7.05,
+    0.3,
+    0.2
+   ],
+   "moves": [
+    "gate"
+   ],
+   "ok_with": {
+    "gate flap": "arm fixed to flap",
+    "gate servo": "servo spline drives the arm",
+    "pivot bolt": "pivot"
+   }
+  },
+  {
+   "name": "gate servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    1.46,
+    -4.6,
+    4.895
+   ],
+   "basis": "sourced",
+   "color": "#cc7700",
+   "size": [
+    1.58,
+    1.5,
+    0.79
+   ],
+   "ok_with": {
+    "hinge post R": "post is the servo mount"
+   }
+  },
+  {
+   "name": "servo ears",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    1.46,
+    -4.25,
+    4.895
+   ],
+   "basis": "assumed",
+   "color": "#cc7700",
+   "size": [
+    2.15,
+    0.1,
+    0.79
+   ],
+   "ok_with": {
+    "gate servo": "same part"
+   }
+  },
+  {
+   "name": "servo mount",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    1.45,
+    -4.25,
+    4.425
+   ],
+   "basis": "assumed",
+   "color": "#888888",
+   "size": [
+    2.2,
+    0.1,
+    0.15
+   ]
+  },
+  {
+   "name": "servo spline",
+   "group": "servo",
+   "shape": "cyl",
+   "at": [
+    1.85,
+    -5.4,
+    4.9
+   ],
+   "basis": "assumed",
+   "color": "#cc7700",
+   "d": 0.25,
+   "len": 0.1,
+   "axis": "y",
+   "ok_with": {
+    "gate arm R": "drives the arm",
+    "gate servo": "same part"
+   }
+  },
+  {
+   "name": "pivot bolt",
+   "group": "printed",
+   "shape": "cyl",
+   "at": [
+    1.85,
+    5.85,
+    4.9
+   ],
+   "basis": "assumed",
+   "color": "#444444",
+   "d": 0.2,
+   "len": 0.8,
+   "axis": "y",
+   "ok_with": {
+    "hinge post L": "bolt in post",
+    "gate arm L": "pivot"
+   }
+  },
+  {
+   "name": "hinge post L",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    1.85,
+    6.0,
+    4.75
+   ],
+   "basis": "assumed",
+   "color": "#888888",
+   "size": [
+    0.5,
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "name": "hinge post R",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    0.15,
+    -4.775,
+    4.825
+   ],
+   "basis": "assumed",
+   "color": "#888888",
+   "size": [
+    0.4,
+    1.15,
+    0.95
+   ]
+  },
+  {
+   "name": "battery tray",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -2.15,
+    0.0,
+    4.4
+   ],
+   "basis": "assumed",
+   "color": "#999999",
+   "size": [
+    5.4,
+    4.2,
+    0.1
+   ]
+  },
+  {
+   "name": "battery",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    -2.145,
+    0.0,
+    4.9025
+   ],
+   "basis": "sourced",
+   "color": "#111111",
+   "size": [
+    4.47,
+    3.56,
+    0.905
+   ]
+  },
+  {
+   "name": "hub shelf",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -2.145,
+    0.0,
+    5.405
+   ],
+   "basis": "assumed",
+   "color": "#999999",
+   "size": [
+    5.63,
+    4.2,
+    0.1
+   ]
+  },
+  {
+   "name": "control hub",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    -2.145,
+    0.0,
+    6.0355
+   ],
+   "basis": "sourced",
+   "color": "#555555",
+   "size": [
+    5.63,
+    4.06,
+    1.161
+   ]
+  },
+  {
+   "name": "main switch",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    -8.35,
+    0.0,
+    4.85
+   ],
+   "basis": "assumed",
+   "color": "#ff6600",
+   "size": [
+    1.0,
+    2.0,
+    1.0
+   ]
+  },
+  {
+   "name": "audience wall",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    9.35,
+    2.45,
+    6
+   ],
+   "basis": "assumed",
+   "color": "#99bbbb",
+   "size": [
+    1,
+    40,
+    12
+   ],
+   "moves": [
+    "fld"
+   ]
+  },
+  {
+   "name": "garden tape 1",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    8.35,
+    -6.05,
+    -0.01
+   ],
+   "basis": "sourced",
+   "color": "#cc2222",
+   "size": [
+    1,
+    23,
+    0.02
+   ],
+   "moves": [
+    "fld"
+   ]
+  },
+  {
+   "name": "garden tape 2",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    7.35,
+    -6.05,
+    -0.01
+   ],
+   "basis": "sourced",
+   "color": "#cc2222",
+   "size": [
+    1,
+    23,
+    0.02
+   ],
+   "moves": [
+    "fld"
+   ]
+  },
+  {
+   "name": "staged 1",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    7.45,
+    -16.15,
+    1.4
+   ],
+   "basis": "sourced",
+   "color": "#ffdd33",
+   "d": 2.8,
+   "moves": [
+    "fld"
+   ]
+  },
+  {
+   "name": "staged 2",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    7.45,
+    -13.35,
+    1.4
+   ],
+   "basis": "sourced",
+   "color": "#ffdd33",
+   "d": 2.8,
+   "moves": [
+    "fld"
+   ]
+  },
+  {
+   "name": "staged 3",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    7.45,
+    -10.55,
+    1.4
+   ],
+   "basis": "sourced",
+   "color": "#ffdd33",
+   "d": 2.8,
+   "moves": [
+    "fld"
+   ]
+  },
+  {
+   "name": "staged 4",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    7.45,
+    -7.75,
+    1.4
+   ],
+   "basis": "sourced",
+   "color": "#ffdd33",
+   "d": 2.8,
+   "moves": [
+    "fld"
+   ]
+  },
+  {
+   "name": "preload 1",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    6.05,
+    -4.6,
+    1.4
+   ],
+   "basis": "sourced",
+   "color": "#ffaa00",
+   "d": 2.8,
+   "moves": [
+    "pre"
+   ]
+  },
+  {
+   "name": "preload 2",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    6.05,
+    -1.8,
+    1.4
+   ],
+   "basis": "sourced",
+   "color": "#ffaa00",
+   "d": 2.8,
+   "moves": [
+    "pre"
+   ]
+  },
+  {
+   "name": "preload 3",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    6.05,
+    1.0,
+    1.4
+   ],
+   "basis": "sourced",
+   "color": "#ffaa00",
+   "d": 2.8,
+   "moves": [
+    "pre"
+   ]
+  },
+  {
+   "name": "preload 4",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    6.05,
+    3.8,
+    1.4
+   ],
+   "basis": "sourced",
+   "color": "#ffaa00",
+   "d": 2.8,
+   "moves": [
+    "pre"
+   ]
+  },
+  {
+   "name": "nectar 1",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    6.525,
+    -3.75,
+    1.875
+   ],
+   "basis": "sourced",
+   "color": "#ee3333",
+   "d": 3.75
+  },
+  {
+   "name": "nectar 2",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    6.525,
+    0,
+    1.875
+   ],
+   "basis": "sourced",
+   "color": "#ee3333",
+   "d": 3.75
+  },
+  {
+   "name": "nectar 3",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    6.525,
+    3.75,
+    1.875
+   ],
+   "basis": "sourced",
+   "color": "#ee3333",
+   "d": 3.75
+  },
+  {
+   "name": "loose pollen",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    8.85,
+    3.8,
+    1.4
+   ],
+   "basis": "sourced",
+   "color": "#ffaa00",
+   "d": 2.8
+  },
+  {
+   "name": "zone wall -X",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    -2.225,
+    10.5,
+    6
+   ],
+   "basis": "assumed",
+   "color": "#99bbbb",
+   "size": [
+    30,
+    1,
+    12
+   ]
+  },
+  {
+   "name": "zone tape inner",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    -2.225,
+    -0.5,
+    -0.01
+   ],
+   "basis": "sourced",
+   "color": "#cc2222",
+   "size": [
+    23,
+    1,
+    0.02
+   ]
+  },
+  {
+   "name": "zone tape rear",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    -13.225,
+    4.5,
+    -0.01
+   ],
+   "basis": "sourced",
+   "color": "#cc2222",
+   "size": [
+    1,
+    11,
+    0.02
+   ]
+  },
+  {
+   "name": "zone tape front",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    8.775,
+    4.5,
+    -0.01
+   ],
+   "basis": "sourced",
+   "color": "#cc2222",
+   "size": [
+    1,
+    11,
+    0.02
+   ]
+  }
+ ],
+ "poses": {
+  "start": {
+   "moves": {
+    "gate": {
+     "rot": [
+      0,
+      -55,
+      0
+     ],
+     "about": [
+      1.85,
+      0,
+      4.9
+     ]
+    }
+   },
+   "hide": [
+    "zone wall -X",
+    "zone tape inner",
+    "zone tape rear",
+    "zone tape front",
+    "nectar 1",
+    "nectar 2",
+    "nectar 3",
+    "loose pollen"
+   ]
+  },
+  "auto_back_6": {
+   "moves": {
+    "gate": {
+     "rot": [
+      0,
+      -55,
+      0
+     ],
+     "about": [
+      1.85,
+      0,
+      4.9
+     ]
+    },
+    "fld": {
+     "move": [
+      6,
+      0,
+      0
+     ]
+    },
+    "pre": {
+     "move": [
+      6,
+      0,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "zone wall -X",
+    "zone tape inner",
+    "zone tape rear",
+    "zone tape front",
+    "nectar 1",
+    "nectar 2",
+    "nectar 3",
+    "loose pollen"
+   ]
+  },
+  "auto_end": {
+   "moves": {
+    "gate": {
+     "rot": [
+      0,
+      -55,
+      0
+     ],
+     "about": [
+      1.85,
+      0,
+      4.9
+     ]
+    }
+   },
+   "hide": [
+    "audience wall",
+    "garden tape 1",
+    "garden tape 2",
+    "staged 1",
+    "staged 2",
+    "staged 3",
+    "staged 4",
+    "preload 1",
+    "preload 2",
+    "preload 3",
+    "preload 4",
+    "nectar 1",
+    "nectar 2",
+    "nectar 3",
+    "loose pollen"
+   ]
+  },
+  "pickup_first": {
+   "moves": {
+    "gate": {
+     "rot": [
+      0,
+      -55,
+      0
+     ],
+     "about": [
+      1.85,
+      0,
+      4.9
+     ]
+    }
+   },
+   "hide": [
+    "zone wall -X",
+    "zone tape inner",
+    "zone tape rear",
+    "zone tape front",
+    "audience wall",
+    "garden tape 1",
+    "garden tape 2",
+    "staged 1",
+    "staged 2",
+    "staged 3",
+    "staged 4",
+    "preload 1",
+    "preload 2",
+    "preload 3",
+    "preload 4",
+    "nectar 1",
+    "nectar 2",
+    "nectar 3"
+   ]
+  },
+  "pickup_fourth": {
+   "moves": {
+    "gate": {
+     "rot": [
+      0,
+      -55,
+      0
+     ],
+     "about": [
+      1.85,
+      0,
+      4.9
+     ]
+    }
+   },
+   "hide": [
+    "zone wall -X",
+    "zone tape inner",
+    "zone tape rear",
+    "zone tape front",
+    "audience wall",
+    "garden tape 1",
+    "garden tape 2",
+    "staged 1",
+    "staged 2",
+    "staged 3",
+    "staged 4",
+    "preload 4",
+    "nectar 1",
+    "nectar 2",
+    "nectar 3"
+   ]
+  },
+  "gate_quarter": {
+   "moves": {
+    "gate": {
+     "rot": [
+      0,
+      -13.75,
+      0
+     ],
+     "about": [
+      1.85,
+      0,
+      4.9
+     ]
+    }
+   },
+   "hide": [
+    "zone wall -X",
+    "zone tape inner",
+    "zone tape rear",
+    "zone tape front",
+    "audience wall",
+    "garden tape 1",
+    "garden tape 2",
+    "staged 1",
+    "staged 2",
+    "staged 3",
+    "staged 4",
+    "nectar 1",
+    "nectar 2",
+    "nectar 3",
+    "loose pollen"
+   ]
+  },
+  "full": {
+   "moves": {
+    "gate": {
+     "rot": [
+      0,
+      -25.7,
+      0
+     ],
+     "about": [
+      1.85,
+      0,
+      4.9
+     ]
+    }
+   },
+   "hide": [
+    "zone wall -X",
+    "zone tape inner",
+    "zone tape rear",
+    "zone tape front",
+    "audience wall",
+    "garden tape 1",
+    "garden tape 2",
+    "staged 1",
+    "staged 2",
+    "staged 3",
+    "staged 4",
+    "nectar 1",
+    "nectar 2",
+    "nectar 3",
+    "loose pollen"
+   ]
+  },
+  "gate_halfway": {
+   "moves": {
+    "gate": {
+     "rot": [
+      0,
+      -27.5,
+      0
+     ],
+     "about": [
+      1.85,
+      0,
+      4.9
+     ]
+    }
+   },
+   "hide": [
+    "zone wall -X",
+    "zone tape inner",
+    "zone tape rear",
+    "zone tape front",
+    "audience wall",
+    "garden tape 1",
+    "garden tape 2",
+    "staged 1",
+    "staged 2",
+    "staged 3",
+    "staged 4",
+    "nectar 1",
+    "nectar 2",
+    "nectar 3",
+    "loose pollen"
+   ]
+  },
+  "carry_pollen": {
+   "moves": {},
+   "hide": [
+    "zone wall -X",
+    "zone tape inner",
+    "zone tape rear",
+    "zone tape front",
+    "audience wall",
+    "garden tape 1",
+    "garden tape 2",
+    "staged 1",
+    "staged 2",
+    "staged 3",
+    "staged 4",
+    "nectar 1",
+    "nectar 2",
+    "nectar 3",
+    "loose pollen"
+   ]
+  },
+  "carry_nectar": {
+   "moves": {},
+   "hide": [
+    "zone wall -X",
+    "zone tape inner",
+    "zone tape rear",
+    "zone tape front",
+    "audience wall",
+    "garden tape 1",
+    "garden tape 2",
+    "staged 1",
+    "staged 2",
+    "staged 3",
+    "staged 4",
+    "preload 1",
+    "preload 2",
+    "preload 3",
+    "preload 4",
+    "loose pollen"
+   ]
+  },
+  "approach_2in_short": {
+   "moves": {
+    "gate": {
+     "rot": [
+      0,
+      -27.5,
+      0
+     ],
+     "about": [
+      1.85,
+      0,
+      4.9
+     ]
+    },
+    "fld": {
+     "move": [
+      2,
+      0,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "zone wall -X",
+    "zone tape inner",
+    "zone tape rear",
+    "zone tape front",
+    "nectar 1",
+    "nectar 2",
+    "nectar 3",
+    "loose pollen"
+   ]
+  },
+  "deliver": {
+   "moves": {
+    "gate": {
+     "rot": [
+      0,
+      -55,
+      0
+     ],
+     "about": [
+      1.85,
+      0,
+      4.9
+     ]
+    }
+   },
+   "hide": [
+    "zone wall -X",
+    "zone tape inner",
+    "zone tape rear",
+    "zone tape front",
+    "nectar 1",
+    "nectar 2",
+    "nectar 3",
+    "loose pollen"
+   ]
+  },
+  "leave_6": {
+   "moves": {
+    "gate": {
+     "rot": [
+      0,
+      -55,
+      0
+     ],
+     "about": [
+      1.85,
+      0,
+      4.9
+     ]
+    },
+    "fld": {
+     "move": [
+      6,
+      0,
+      0
+     ]
+    },
+    "pre": {
+     "move": [
+      6,
+      0,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "zone wall -X",
+    "zone tape inner",
+    "zone tape rear",
+    "zone tape front",
+    "nectar 1",
+    "nectar 2",
+    "nectar 3",
+    "loose pollen"
+   ]
+  }
+ }
+}

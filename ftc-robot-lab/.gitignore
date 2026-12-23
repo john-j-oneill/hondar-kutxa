@@ -2,3 +2,6 @@
 games/*/manual.pdf
 games/*/manual/
 __pycache__/
+
+# rebuilt by scripts/layout.py
+teams/*/*/designs/*/layout/

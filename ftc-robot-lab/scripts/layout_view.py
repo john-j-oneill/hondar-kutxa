@@ -3,7 +3,7 @@
 
     python3 scripts/layout_view.py games/<GAME> OUT.html teams/<TEAM>/<GAME>/designs/<concept> ...
 
-Optional: --shots DIR also saves pictures of every pose (needs node and Playwright).
+Run scripts/layout.py on each first. Optional: --shots DIR also saves pictures of every pose (needs node and Playwright).
 """
 import json, subprocess, sys
 from pathlib import Path
@@ -23,7 +23,8 @@ def main(args):
     facts = {r["id"]: r.get("value") for f in (game / "facts").glob("*.jsonl")
              for r in map(json.loads, filter(str.strip, f.read_text().splitlines())) if "id" in r}
     limits = json.loads((game / "limits.json").read_text())
-    data = [json.loads((f / "layout.json").read_text()) | {"label": f"{f.parents[2].name}: {f.name}"}
+    data = [json.loads((f / "layout.json").read_text()) | {"label": f"{f.parents[2].name.capitalize()}: {f.name.replace('-', ' ')}"}
+            | {"clashes": json.loads((f / "clashes.json").read_text())}
             | {k: [facts[i] for i in limits[k]] for k in ("start_in", "max_in")} for f in folders]
     page = (HERE / "layout_view.html").read_text()
     page = page.replace("/*DATA*/", json.dumps(data).replace("</", "<\\/"))

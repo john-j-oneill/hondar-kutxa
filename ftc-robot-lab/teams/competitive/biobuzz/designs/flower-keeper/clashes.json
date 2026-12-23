@@ -1,0 +1,138 @@
+[
+ {
+  "parts": [
+   "right pod outer wall",
+   "front right drive motor"
+  ],
+  "poses": {
+   "start": 0.36,
+   "load_flower": 0.36,
+   "load_floor": 0.36,
+   "passing_intake": 0.36,
+   "halfway": 0.36,
+   "full": 0.36,
+   "pour_pollen": 0.36,
+   "pour_nectar": 0.36
+  }
+ },
+ {
+  "parts": [
+   "right pod outer wall",
+   "rear right drive motor"
+  ],
+  "poses": {
+   "start": 0.36,
+   "load_flower": 0.36,
+   "load_floor": 0.36,
+   "passing_intake": 0.36,
+   "halfway": 0.36,
+   "full": 0.36,
+   "pour_pollen": 0.36,
+   "pour_nectar": 0.36
+  }
+ },
+ {
+  "parts": [
+   "left pod outer wall",
+   "front left drive motor"
+  ],
+  "poses": {
+   "start": 0.36,
+   "load_flower": 0.36,
+   "load_floor": 0.36,
+   "passing_intake": 0.36,
+   "halfway": 0.36,
+   "full": 0.36,
+   "pour_pollen": 0.36,
+   "pour_nectar": 0.36
+  }
+ },
+ {
+  "parts": [
+   "left pod outer wall",
+   "rear left drive motor"
+  ],
+  "poses": {
+   "start": 0.36,
+   "load_flower": 0.36,
+   "load_floor": 0.36,
+   "passing_intake": 0.36,
+   "halfway": 0.36,
+   "full": 0.36,
+   "pour_pollen": 0.36,
+   "pour_nectar": 0.36
+  }
+ },
+ {
+  "parts": [
+   "intake flaps",
+   "right ramp wall"
+  ],
+  "poses": {
+   "start": 0.04,
+   "load_flower": 0.04,
+   "load_floor": 0.04,
+   "passing_intake": 0.04,
+   "halfway": 0.04,
+   "full": 0.04,
+   "pour_pollen": 0.04,
+   "pour_nectar": 0.04
+  }
+ },
+ {
+  "parts": [
+   "intake flaps",
+   "right funnel inner"
+  ],
+  "poses": {
+   "start": 0.06,
+   "load_flower": 0.06,
+   "load_floor": 0.06,
+   "passing_intake": 0.06,
+   "halfway": 0.06,
+   "full": 0.06,
+   "pour_pollen": 0.06,
+   "pour_nectar": 0.06
+  }
+ },
+ {
+  "parts": [
+   "intake flaps",
+   "flower middle ring"
+  ],
+  "poses": {
+   "load_flower": 0.76,
+   "pour_pollen": 0.76,
+   "pour_nectar": 0.76
+  }
+ },
+ {
+  "parts": [
+   "intake flaps",
+   "flower pipe 2"
+  ],
+  "poses": {
+   "load_flower": 0.78,
+   "pour_pollen": 0.78,
+   "pour_nectar": 0.78
+  }
+ },
+ {
+  "parts": [
+   "tray floor",
+   "intake flaps"
+  ],
+  "poses": {
+   "passing_intake": 0.13
+  }
+ },
+ {
+  "parts": [
+   "tray right wall",
+   "intake flaps"
+  ],
+  "poses": {
+   "passing_intake": 0.14
+  }
+ }
+]

@@ -1,0 +1,3712 @@
+{
+ "concept": "claim-the-flowers",
+ "parts": [
+  {
+   "name": "left pod floor",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -2.25,
+    5.75,
+    1.1
+   ],
+   "basis": "computed",
+   "size": [
+    13.5,
+    2.9,
+    0.2
+   ]
+  },
+  {
+   "name": "left pod inner wall",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -2.25,
+    4.375,
+    2.6
+   ],
+   "basis": "assumed",
+   "size": [
+    13.5,
+    0.15,
+    2.8
+   ]
+  },
+  {
+   "name": "left pod outer wall",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -2.25,
+    7.125,
+    2.6
+   ],
+   "basis": "assumed",
+   "size": [
+    13.5,
+    0.15,
+    2.8
+   ]
+  },
+  {
+   "name": "left pod rear end",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -8.925,
+    5.75,
+    2.6
+   ],
+   "basis": "assumed",
+   "size": [
+    0.15,
+    2.6,
+    2.8
+   ]
+  },
+  {
+   "name": "left pod front end",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    4.425,
+    5.75,
+    2.6
+   ],
+   "basis": "assumed",
+   "size": [
+    0.15,
+    2.6,
+    2.8
+   ]
+  },
+  {
+   "name": "left front axle plate inner",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    5.75,
+    4.375,
+    2.5
+   ],
+   "basis": "assumed",
+   "size": [
+    2.5,
+    0.15,
+    3
+   ]
+  },
+  {
+   "name": "left front axle plate outer",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    5.75,
+    7.125,
+    2.5
+   ],
+   "basis": "assumed",
+   "size": [
+    2.5,
+    0.15,
+    3
+   ]
+  },
+  {
+   "name": "left front wheel",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.5,
+    8.2,
+    1.772
+   ],
+   "basis": "sourced",
+   "d": 3.543,
+   "len": 0.59,
+   "axis": "y",
+   "color": "#222222"
+  },
+  {
+   "name": "left rear omni wheel",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -7,
+    8.2,
+    1.772
+   ],
+   "basis": "sourced",
+   "d": 3.543,
+   "len": 0.59,
+   "axis": "y",
+   "color": "#444444"
+  },
+  {
+   "name": "left front axle",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.5,
+    6.4,
+    1.772
+   ],
+   "basis": "assumed",
+   "d": 0.23,
+   "len": 4.2,
+   "axis": "y",
+   "ok_with": {
+    "left front wheel": "axle in hub",
+    "left front axle plate inner": "bearing",
+    "left front axle plate outer": "bearing",
+    "left front sprocket": "sprocket on axle"
+   }
+  },
+  {
+   "name": "left rear axle",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -7,
+    7.75,
+    1.772
+   ],
+   "basis": "assumed",
+   "d": 0.23,
+   "len": 1.5,
+   "axis": "y",
+   "ok_with": {
+    "left rear omni wheel": "axle in hub",
+    "left pod outer wall": "bearing"
+   }
+  },
+  {
+   "name": "left front sprocket",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.5,
+    5.2,
+    1.772
+   ],
+   "basis": "computed",
+   "d": 1.19,
+   "len": 0.2,
+   "axis": "y",
+   "ok_with": {
+    "left drive chain strand a": "chain on sprocket",
+    "left drive chain strand b": "chain on sprocket"
+   }
+  },
+  {
+   "name": "right pod floor",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -2.25,
+    -5.75,
+    1.1
+   ],
+   "basis": "computed",
+   "size": [
+    13.5,
+    2.9,
+    0.2
+   ]
+  },
+  {
+   "name": "right pod inner wall",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -2.25,
+    -4.375,
+    2.6
+   ],
+   "basis": "assumed",
+   "size": [
+    13.5,
+    0.15,
+    2.8
+   ]
+  },
+  {
+   "name": "right pod outer wall",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -2.25,
+    -7.125,
+    2.6
+   ],
+   "basis": "assumed",
+   "size": [
+    13.5,
+    0.15,
+    2.8
+   ]
+  },
+  {
+   "name": "right pod rear end",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -8.925,
+    -5.75,
+    2.6
+   ],
+   "basis": "assumed",
+   "size": [
+    0.15,
+    2.6,
+    2.8
+   ]
+  },
+  {
+   "name": "right pod front end",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    4.425,
+    -5.75,
+    2.6
+   ],
+   "basis": "assumed",
+   "size": [
+    0.15,
+    2.6,
+    2.8
+   ]
+  },
+  {
+   "name": "right front axle plate inner",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    5.75,
+    -4.375,
+    2.5
+   ],
+   "basis": "assumed",
+   "size": [
+    2.5,
+    0.15,
+    3
+   ]
+  },
+  {
+   "name": "right front axle plate outer",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    5.75,
+    -7.125,
+    2.5
+   ],
+   "basis": "assumed",
+   "size": [
+    2.5,
+    0.15,
+    3
+   ]
+  },
+  {
+   "name": "right front wheel",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.5,
+    -8.2,
+    1.772
+   ],
+   "basis": "sourced",
+   "d": 3.543,
+   "len": 0.59,
+   "axis": "y",
+   "color": "#222222"
+  },
+  {
+   "name": "right rear omni wheel",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -7,
+    -8.2,
+    1.772
+   ],
+   "basis": "sourced",
+   "d": 3.543,
+   "len": 0.59,
+   "axis": "y",
+   "color": "#444444"
+  },
+  {
+   "name": "right front axle",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.5,
+    -6.4,
+    1.772
+   ],
+   "basis": "assumed",
+   "d": 0.23,
+   "len": 4.2,
+   "axis": "y",
+   "ok_with": {
+    "right front wheel": "axle in hub",
+    "right front axle plate inner": "bearing",
+    "right front axle plate outer": "bearing",
+    "right front sprocket": "sprocket on axle"
+   }
+  },
+  {
+   "name": "right rear axle",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -7,
+    -7.75,
+    1.772
+   ],
+   "basis": "assumed",
+   "d": 0.23,
+   "len": 1.5,
+   "axis": "y",
+   "ok_with": {
+    "right rear omni wheel": "axle in hub",
+    "right pod outer wall": "bearing"
+   }
+  },
+  {
+   "name": "right front sprocket",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.5,
+    -5.2,
+    1.772
+   ],
+   "basis": "computed",
+   "d": 1.19,
+   "len": 0.2,
+   "axis": "y",
+   "ok_with": {
+    "right drive chain strand a": "chain on sprocket",
+    "right drive chain strand b": "chain on sprocket"
+   }
+  },
+  {
+   "name": "left drive motor",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    5.4,
+    2.675,
+    14.0
+   ],
+   "basis": "assumed",
+   "d": 1.75,
+   "len": 4.35,
+   "axis": "y",
+   "color": "#ff8800"
+  },
+  {
+   "name": "left drive motor shaft",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    5.4,
+    5.075,
+    14.0
+   ],
+   "basis": "assumed",
+   "d": 0.25,
+   "len": 0.45,
+   "axis": "y",
+   "ok_with": {
+    "left motor plate": "shaft through plate",
+    "left motor sprocket": "sprocket on shaft"
+   }
+  },
+  {
+   "name": "left motor sprocket",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    5.4,
+    5.2,
+    14.0
+   ],
+   "basis": "computed",
+   "d": 1.19,
+   "len": 0.2,
+   "axis": "y",
+   "ok_with": {
+    "left drive chain strand a": "chain on sprocket",
+    "left drive chain strand b": "chain on sprocket"
+   }
+  },
+  {
+   "name": "left drive chain strand a",
+   "group": "drive",
+   "shape": "box",
+   "at": [
+    6.548,
+    5.2,
+    7.94
+   ],
+   "basis": "assumed",
+   "size": [
+    12.277,
+    0.2,
+    0.12
+   ],
+   "rot": [
+    0,
+    84.86,
+    0
+   ],
+   "color": "#885500",
+   "ok_with": {
+    "left motor sprocket": "chain on sprocket",
+    "left front sprocket": "chain on sprocket"
+   }
+  },
+  {
+   "name": "left drive chain strand b",
+   "group": "drive",
+   "shape": "box",
+   "at": [
+    5.352,
+    5.2,
+    7.832
+   ],
+   "basis": "assumed",
+   "size": [
+    12.277,
+    0.2,
+    0.12
+   ],
+   "rot": [
+    0,
+    84.86,
+    0
+   ],
+   "color": "#885500",
+   "ok_with": {
+    "left motor sprocket": "chain on sprocket",
+    "left front sprocket": "chain on sprocket"
+   }
+  },
+  {
+   "name": "left motor plate",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    4.55,
+    4.925,
+    14.0
+   ],
+   "basis": "assumed",
+   "size": [
+    3.5,
+    0.15,
+    6
+   ]
+  },
+  {
+   "name": "left plate spacer low",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    3.6,
+    4.275,
+    11.25
+   ],
+   "basis": "assumed",
+   "size": [
+    1.6,
+    1.15,
+    0.5
+   ]
+  },
+  {
+   "name": "left plate spacer high",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    3.6,
+    4.275,
+    16.5
+   ],
+   "basis": "assumed",
+   "size": [
+    1.6,
+    1.15,
+    0.4
+   ]
+  },
+  {
+   "name": "right drive motor",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    5.4,
+    -2.675,
+    16.0
+   ],
+   "basis": "assumed",
+   "d": 1.75,
+   "len": 4.35,
+   "axis": "y",
+   "color": "#ff8800"
+  },
+  {
+   "name": "right drive motor shaft",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    5.4,
+    -5.075,
+    16.0
+   ],
+   "basis": "assumed",
+   "d": 0.25,
+   "len": 0.45,
+   "axis": "y",
+   "ok_with": {
+    "right motor plate": "shaft through plate",
+    "right motor sprocket": "sprocket on shaft"
+   }
+  },
+  {
+   "name": "right motor sprocket",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    5.4,
+    -5.2,
+    16.0
+   ],
+   "basis": "computed",
+   "d": 1.19,
+   "len": 0.2,
+   "axis": "y",
+   "ok_with": {
+    "right drive chain strand a": "chain on sprocket",
+    "right drive chain strand b": "chain on sprocket"
+   }
+  },
+  {
+   "name": "right drive chain strand a",
+   "group": "drive",
+   "shape": "box",
+   "at": [
+    6.548,
+    -5.2,
+    8.932
+   ],
+   "basis": "assumed",
+   "size": [
+    14.27,
+    0.2,
+    0.12
+   ],
+   "rot": [
+    0,
+    85.579,
+    0
+   ],
+   "color": "#885500",
+   "ok_with": {
+    "right motor sprocket": "chain on sprocket",
+    "right front sprocket": "chain on sprocket"
+   }
+  },
+  {
+   "name": "right drive chain strand b",
+   "group": "drive",
+   "shape": "box",
+   "at": [
+    5.352,
+    -5.2,
+    8.84
+   ],
+   "basis": "assumed",
+   "size": [
+    14.27,
+    0.2,
+    0.12
+   ],
+   "rot": [
+    0,
+    85.579,
+    0
+   ],
+   "color": "#885500",
+   "ok_with": {
+    "right motor sprocket": "chain on sprocket",
+    "right front sprocket": "chain on sprocket"
+   }
+  },
+  {
+   "name": "right motor plate",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    4.55,
+    -4.925,
+    14.0
+   ],
+   "basis": "assumed",
+   "size": [
+    3.5,
+    0.15,
+    6
+   ]
+  },
+  {
+   "name": "right plate spacer low",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    3.6,
+    -4.275,
+    11.25
+   ],
+   "basis": "assumed",
+   "size": [
+    1.6,
+    1.15,
+    0.5
+   ]
+  },
+  {
+   "name": "right plate spacer high",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    3.6,
+    -4.275,
+    16.5
+   ],
+   "basis": "assumed",
+   "size": [
+    1.6,
+    1.15,
+    0.4
+   ]
+  },
+  {
+   "name": "lift motor",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    5.4,
+    2.625,
+    12.0
+   ],
+   "basis": "assumed",
+   "d": 1.75,
+   "len": 4.35,
+   "axis": "y",
+   "color": "#ff8800"
+  },
+  {
+   "name": "lift motor shaft",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    5.4,
+    0.175,
+    12.0
+   ],
+   "basis": "assumed",
+   "d": 0.25,
+   "len": 0.55,
+   "axis": "y",
+   "ok_with": {
+    "lift motor plate": "shaft through plate",
+    "lift motor sprocket": "sprocket on shaft"
+   }
+  },
+  {
+   "name": "lift motor plate",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    5.3,
+    0.375,
+    11.85
+   ],
+   "basis": "assumed",
+   "size": [
+    1.4,
+    0.15,
+    2.1
+   ]
+  },
+  {
+   "name": "lift motor sprocket",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    5.4,
+    0,
+    12
+   ],
+   "basis": "computed",
+   "d": 0.8,
+   "len": 0.2,
+   "axis": "y",
+   "ok_with": {
+    "motor chain strand a": "chain on sprocket",
+    "motor chain strand b": "chain on sprocket"
+   }
+  },
+  {
+   "name": "cross shaft middle sprocket",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    4.8,
+    0,
+    9.8
+   ],
+   "basis": "computed",
+   "d": 0.8,
+   "len": 0.2,
+   "axis": "y",
+   "ok_with": {
+    "cross shaft": "on shaft",
+    "motor chain strand a": "chain on sprocket",
+    "motor chain strand b": "chain on sprocket"
+   }
+  },
+  {
+   "name": "motor chain strand a",
+   "group": "drive",
+   "shape": "box",
+   "at": [
+    5.486,
+    0,
+    10.795
+   ],
+   "basis": "assumed",
+   "size": [
+    2.28,
+    0.2,
+    0.12
+   ],
+   "rot": [
+    0,
+    105.255,
+    0
+   ],
+   "color": "#885500",
+   "ok_with": {
+    "lift motor sprocket": "chain on sprocket",
+    "cross shaft middle sprocket": "chain on sprocket"
+   }
+  },
+  {
+   "name": "motor chain strand b",
+   "group": "drive",
+   "shape": "box",
+   "at": [
+    4.714,
+    0,
+    11.005
+   ],
+   "basis": "assumed",
+   "size": [
+    2.28,
+    0.2,
+    0.12
+   ],
+   "rot": [
+    0,
+    105.255,
+    0
+   ],
+   "color": "#885500",
+   "ok_with": {
+    "lift motor sprocket": "chain on sprocket",
+    "cross shaft middle sprocket": "chain on sprocket"
+   }
+  },
+  {
+   "name": "left tower",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    3.6,
+    3.45,
+    8.85
+   ],
+   "basis": "computed",
+   "size": [
+    1.6,
+    0.5,
+    15.7
+   ],
+   "color": "#777799"
+  },
+  {
+   "name": "left tower foot",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    3.6,
+    4.0,
+    2.0
+   ],
+   "basis": "assumed",
+   "size": [
+    1.6,
+    0.6,
+    2
+   ],
+   "color": "#777799"
+  },
+  {
+   "name": "left front bridge half",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    4.85,
+    2.0,
+    9.8
+   ],
+   "basis": "assumed",
+   "size": [
+    0.9,
+    3.4,
+    2.0
+   ],
+   "color": "#777799",
+   "ok_with": {
+    "cross shaft": "bearing in bridge",
+    "lift motor plate": "plate bolted to bridge"
+   }
+  },
+  {
+   "name": "left lower tower pivot",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    3.91,
+    3.95,
+    13.7
+   ],
+   "basis": "assumed",
+   "d": 0.23,
+   "len": 3.4,
+   "axis": "y",
+   "ok_with": {
+    "left tower": "pivot bearing",
+    "left lower arm": "pivot joint",
+    "left motor plate": "outer bearing for the stub",
+    "left 40T sprocket": "sprocket on stub"
+   }
+  },
+  {
+   "name": "left upper tower pivot",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    3.91,
+    2.975,
+    16.2
+   ],
+   "basis": "assumed",
+   "d": 0.23,
+   "len": 1.45,
+   "axis": "y",
+   "ok_with": {
+    "left tower": "pivot bearing",
+    "left upper arm": "pivot joint"
+   }
+  },
+  {
+   "name": "left 40T sprocket",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    3.91,
+    5.55,
+    13.7
+   ],
+   "basis": "computed",
+   "d": 3.19,
+   "len": 0.2,
+   "axis": "y",
+   "color": "#aa7700",
+   "ok_with": {
+    "left lift chain strand a": "chain on sprocket",
+    "left lift chain strand b": "chain on sprocket"
+   }
+  },
+  {
+   "name": "left 10T sprocket",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    4.8,
+    5.55,
+    9.8
+   ],
+   "basis": "computed",
+   "d": 0.8,
+   "len": 0.2,
+   "axis": "y",
+   "ok_with": {
+    "cross shaft": "on shaft",
+    "left lift chain strand a": "chain on sprocket",
+    "left lift chain strand b": "chain on sprocket"
+   }
+  },
+  {
+   "name": "left lift chain strand a",
+   "group": "drive",
+   "shape": "box",
+   "at": [
+    3.385,
+    5.55,
+    11.529
+   ],
+   "basis": "assumed",
+   "size": [
+    4.174,
+    0.2,
+    0.12
+   ],
+   "rot": [
+    0,
+    -119.422,
+    0
+   ],
+   "color": "#885500",
+   "ok_with": {
+    "left 10T sprocket": "chain on sprocket",
+    "left 40T sprocket": "chain on sprocket"
+   }
+  },
+  {
+   "name": "left lift chain strand b",
+   "group": "drive",
+   "shape": "box",
+   "at": [
+    5.325,
+    5.55,
+    11.971
+   ],
+   "basis": "assumed",
+   "size": [
+    4.174,
+    0.2,
+    0.12
+   ],
+   "rot": [
+    0,
+    -86.288,
+    0
+   ],
+   "color": "#885500",
+   "ok_with": {
+    "left 10T sprocket": "chain on sprocket",
+    "left 40T sprocket": "chain on sprocket"
+   }
+  },
+  {
+   "name": "right tower",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    3.6,
+    -3.45,
+    8.85
+   ],
+   "basis": "computed",
+   "size": [
+    1.6,
+    0.5,
+    15.7
+   ],
+   "color": "#777799"
+  },
+  {
+   "name": "right tower foot",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    3.6,
+    -4.0,
+    2.0
+   ],
+   "basis": "assumed",
+   "size": [
+    1.6,
+    0.6,
+    2
+   ],
+   "color": "#777799"
+  },
+  {
+   "name": "right front bridge half",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    4.85,
+    -2.0,
+    9.8
+   ],
+   "basis": "assumed",
+   "size": [
+    0.9,
+    3.4,
+    2.0
+   ],
+   "color": "#777799",
+   "ok_with": {
+    "cross shaft": "bearing in bridge"
+   }
+  },
+  {
+   "name": "right lower tower pivot",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    3.91,
+    -3.95,
+    13.7
+   ],
+   "basis": "assumed",
+   "d": 0.23,
+   "len": 3.4,
+   "axis": "y",
+   "ok_with": {
+    "right tower": "pivot bearing",
+    "right lower arm": "pivot joint",
+    "right motor plate": "outer bearing for the stub",
+    "right 40T sprocket": "sprocket on stub"
+   }
+  },
+  {
+   "name": "right upper tower pivot",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    3.91,
+    -2.975,
+    16.2
+   ],
+   "basis": "assumed",
+   "d": 0.23,
+   "len": 1.45,
+   "axis": "y",
+   "ok_with": {
+    "right tower": "pivot bearing",
+    "right upper arm": "pivot joint"
+   }
+  },
+  {
+   "name": "right 40T sprocket",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    3.91,
+    -5.55,
+    13.7
+   ],
+   "basis": "computed",
+   "d": 3.19,
+   "len": 0.2,
+   "axis": "y",
+   "color": "#aa7700",
+   "ok_with": {
+    "right lift chain strand a": "chain on sprocket",
+    "right lift chain strand b": "chain on sprocket"
+   }
+  },
+  {
+   "name": "right 10T sprocket",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    4.8,
+    -5.55,
+    9.8
+   ],
+   "basis": "computed",
+   "d": 0.8,
+   "len": 0.2,
+   "axis": "y",
+   "ok_with": {
+    "cross shaft": "on shaft",
+    "right lift chain strand a": "chain on sprocket",
+    "right lift chain strand b": "chain on sprocket"
+   }
+  },
+  {
+   "name": "right lift chain strand a",
+   "group": "drive",
+   "shape": "box",
+   "at": [
+    3.385,
+    -5.55,
+    11.529
+   ],
+   "basis": "assumed",
+   "size": [
+    4.174,
+    0.2,
+    0.12
+   ],
+   "rot": [
+    0,
+    -119.422,
+    0
+   ],
+   "color": "#885500",
+   "ok_with": {
+    "right 10T sprocket": "chain on sprocket",
+    "right 40T sprocket": "chain on sprocket"
+   }
+  },
+  {
+   "name": "right lift chain strand b",
+   "group": "drive",
+   "shape": "box",
+   "at": [
+    5.325,
+    -5.55,
+    11.971
+   ],
+   "basis": "assumed",
+   "size": [
+    4.174,
+    0.2,
+    0.12
+   ],
+   "rot": [
+    0,
+    -86.288,
+    0
+   ],
+   "color": "#885500",
+   "ok_with": {
+    "right 10T sprocket": "chain on sprocket",
+    "right 40T sprocket": "chain on sprocket"
+   }
+  },
+  {
+   "name": "cross shaft",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    4.8,
+    0.0,
+    9.8
+   ],
+   "basis": "assumed",
+   "d": 0.23,
+   "len": 11.3,
+   "axis": "y"
+  },
+  {
+   "name": "rear crossbar",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -8.5,
+    0.0,
+    0.625
+   ],
+   "basis": "computed",
+   "size": [
+    1,
+    8.9,
+    0.75
+   ]
+  },
+  {
+   "name": "left V mount",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    6.2,
+    0.675,
+    10.0
+   ],
+   "basis": "assumed",
+   "size": [
+    1.8,
+    0.45,
+    2
+   ],
+   "ok_with": {
+    "left V face": "one printed part"
+   }
+  },
+  {
+   "name": "left V face",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    7.707,
+    2.252,
+    10
+   ],
+   "basis": "assumed",
+   "size": [
+    3.835,
+    0.2,
+    2.0
+   ],
+   "rot": [
+    0,
+    0,
+    68.587
+   ],
+   "color": "#aa5500"
+  },
+  {
+   "name": "left V switch",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    7.753,
+    2.233,
+    10
+   ],
+   "basis": "assumed",
+   "size": [
+    0.8,
+    0.1,
+    0.4
+   ],
+   "rot": [
+    0,
+    0,
+    68.587
+   ],
+   "color": "#ff0000",
+   "ok_with": {
+    "left V face": "switch recessed in the face"
+   }
+  },
+  {
+   "name": "right V mount",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    6.2,
+    -0.675,
+    10.0
+   ],
+   "basis": "assumed",
+   "size": [
+    1.8,
+    0.45,
+    2
+   ],
+   "ok_with": {
+    "right V face": "one printed part"
+   }
+  },
+  {
+   "name": "right V face",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    7.707,
+    -2.252,
+    10
+   ],
+   "basis": "assumed",
+   "size": [
+    3.835,
+    0.2,
+    2.0
+   ],
+   "rot": [
+    0,
+    0,
+    -68.587
+   ],
+   "color": "#aa5500"
+  },
+  {
+   "name": "right V switch",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    7.753,
+    -2.233,
+    10
+   ],
+   "basis": "assumed",
+   "size": [
+    0.8,
+    0.1,
+    0.4
+   ],
+   "rot": [
+    0,
+    0,
+    -68.587
+   ],
+   "color": "#ff0000",
+   "ok_with": {
+    "right V face": "switch recessed in the face"
+   }
+  },
+  {
+   "name": "left funnel wing",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    6.5,
+    3.65,
+    0.525
+   ],
+   "basis": "assumed",
+   "size": [
+    4.826,
+    0.15,
+    0.95
+   ],
+   "rot": [
+    0,
+    0,
+    34.019
+   ],
+   "color": "#bbbbbb",
+   "ok_with": {
+    "left wing tab": "bolted"
+   }
+  },
+  {
+   "name": "left wing tab",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    6.7,
+    3.95,
+    1.04
+   ],
+   "basis": "assumed",
+   "size": [
+    0.6,
+    1.1,
+    0.12
+   ],
+   "ok_with": {
+    "left front axle plate inner": "bolted"
+   }
+  },
+  {
+   "name": "right funnel wing",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    6.5,
+    -3.65,
+    0.525
+   ],
+   "basis": "assumed",
+   "size": [
+    4.826,
+    0.15,
+    0.95
+   ],
+   "rot": [
+    0,
+    0,
+    -34.019
+   ],
+   "color": "#bbbbbb",
+   "ok_with": {
+    "right wing tab": "bolted"
+   }
+  },
+  {
+   "name": "right wing tab",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    6.7,
+    -3.95,
+    1.04
+   ],
+   "basis": "assumed",
+   "size": [
+    0.6,
+    1.1,
+    0.12
+   ],
+   "ok_with": {
+    "right front axle plate inner": "bolted"
+   }
+  },
+  {
+   "name": "control hub (on edge)",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    -3.385,
+    -5.75,
+    3.23
+   ],
+   "basis": "sourced",
+   "size": [
+    5.63,
+    1.16,
+    4.06
+   ],
+   "color": "#009966"
+  },
+  {
+   "name": "battery (on edge)",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    -3.765,
+    5.755,
+    2.98
+   ],
+   "basis": "sourced",
+   "size": [
+    4.47,
+    0.91,
+    3.56
+   ],
+   "color": "#006633"
+  },
+  {
+   "name": "main switch",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    -8.5,
+    5.7,
+    1.8
+   ],
+   "basis": "assumed",
+   "size": [
+    1,
+    2.0,
+    1.0
+   ],
+   "color": "#cc0000",
+   "ok_with": {
+    "left pod rear end": "switch mounted through the end wall"
+   }
+  },
+  {
+   "name": "left robot sign",
+   "group": "sign",
+   "shape": "box",
+   "at": [
+    -0.3,
+    7.25,
+    2.5
+   ],
+   "basis": "sourced",
+   "size": [
+    6.5,
+    0.1,
+    2.5
+   ],
+   "color": "#dd2222"
+  },
+  {
+   "name": "right robot sign",
+   "group": "sign",
+   "shape": "box",
+   "at": [
+    -0.3,
+    -7.25,
+    2.5
+   ],
+   "basis": "sourced",
+   "size": [
+    6.5,
+    0.1,
+    2.5
+   ],
+   "color": "#dd2222"
+  },
+  {
+   "name": "left lower arm",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -0.045,
+    2.5,
+    7.925
+   ],
+   "basis": "computed",
+   "size": [
+    13.999,
+    0.5,
+    0.9
+   ],
+   "rot": [
+    0,
+    -55.595,
+    0
+   ],
+   "moves": [
+    "lower arms"
+   ],
+   "color": "#3366cc",
+   "ok_with": {
+    "left lower tower pivot": "pivot",
+    "left lower tray pivot": "pivot",
+    "left lower arm end a": "one part",
+    "left lower arm end b": "one part"
+   }
+  },
+  {
+   "name": "left lower arm end a",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    -4,
+    2.5,
+    2.15
+   ],
+   "basis": "computed",
+   "d": 0.9,
+   "len": 0.5,
+   "axis": "y",
+   "moves": [
+    "lower arms"
+   ],
+   "color": "#3366cc",
+   "ok_with": {
+    "left lower tower pivot": "pivot",
+    "left lower tray pivot": "pivot"
+   }
+  },
+  {
+   "name": "left lower arm end b",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    3.91,
+    2.5,
+    13.7
+   ],
+   "basis": "computed",
+   "d": 0.9,
+   "len": 0.5,
+   "axis": "y",
+   "moves": [
+    "lower arms"
+   ],
+   "color": "#3366cc",
+   "ok_with": {
+    "left lower tower pivot": "pivot",
+    "left lower tray pivot": "pivot"
+   }
+  },
+  {
+   "name": "left lower tray pivot",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    -4,
+    2.375,
+    2.15
+   ],
+   "basis": "assumed",
+   "d": 0.23,
+   "len": 0.75,
+   "axis": "y",
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "left tray wall": "bearing",
+    "left pivot bracket": "bearing"
+   }
+  },
+  {
+   "name": "left upper arm",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -0.045,
+    2.5,
+    10.425
+   ],
+   "basis": "computed",
+   "size": [
+    13.999,
+    0.5,
+    0.9
+   ],
+   "rot": [
+    0,
+    -55.595,
+    0
+   ],
+   "moves": [
+    "upper arms"
+   ],
+   "color": "#3366cc",
+   "ok_with": {
+    "left upper tower pivot": "pivot",
+    "left upper tray pivot": "pivot",
+    "left upper arm end a": "one part",
+    "left upper arm end b": "one part"
+   }
+  },
+  {
+   "name": "left upper arm end a",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    -4,
+    2.5,
+    4.65
+   ],
+   "basis": "computed",
+   "d": 0.9,
+   "len": 0.5,
+   "axis": "y",
+   "moves": [
+    "upper arms"
+   ],
+   "color": "#3366cc",
+   "ok_with": {
+    "left upper tower pivot": "pivot",
+    "left upper tray pivot": "pivot"
+   }
+  },
+  {
+   "name": "left upper arm end b",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    3.91,
+    2.5,
+    16.2
+   ],
+   "basis": "computed",
+   "d": 0.9,
+   "len": 0.5,
+   "axis": "y",
+   "moves": [
+    "upper arms"
+   ],
+   "color": "#3366cc",
+   "ok_with": {
+    "left upper tower pivot": "pivot",
+    "left upper tray pivot": "pivot"
+   }
+  },
+  {
+   "name": "left upper tray pivot",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    -4,
+    2.375,
+    4.65
+   ],
+   "basis": "assumed",
+   "d": 0.23,
+   "len": 0.75,
+   "axis": "y",
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "left tray wall": "bearing",
+    "left pivot bracket": "bearing"
+   }
+  },
+  {
+   "name": "right lower arm",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -0.045,
+    -2.5,
+    7.925
+   ],
+   "basis": "computed",
+   "size": [
+    13.999,
+    0.5,
+    0.9
+   ],
+   "rot": [
+    0,
+    -55.595,
+    0
+   ],
+   "moves": [
+    "lower arms"
+   ],
+   "color": "#3366cc",
+   "ok_with": {
+    "right lower tower pivot": "pivot",
+    "right lower tray pivot": "pivot",
+    "right lower arm end a": "one part",
+    "right lower arm end b": "one part"
+   }
+  },
+  {
+   "name": "right lower arm end a",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    -4,
+    -2.5,
+    2.15
+   ],
+   "basis": "computed",
+   "d": 0.9,
+   "len": 0.5,
+   "axis": "y",
+   "moves": [
+    "lower arms"
+   ],
+   "color": "#3366cc",
+   "ok_with": {
+    "right lower tower pivot": "pivot",
+    "right lower tray pivot": "pivot"
+   }
+  },
+  {
+   "name": "right lower arm end b",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    3.91,
+    -2.5,
+    13.7
+   ],
+   "basis": "computed",
+   "d": 0.9,
+   "len": 0.5,
+   "axis": "y",
+   "moves": [
+    "lower arms"
+   ],
+   "color": "#3366cc",
+   "ok_with": {
+    "right lower tower pivot": "pivot",
+    "right lower tray pivot": "pivot"
+   }
+  },
+  {
+   "name": "right lower tray pivot",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    -4,
+    -2.375,
+    2.15
+   ],
+   "basis": "assumed",
+   "d": 0.23,
+   "len": 0.75,
+   "axis": "y",
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "right tray wall": "bearing",
+    "right pivot bracket": "bearing"
+   }
+  },
+  {
+   "name": "right upper arm",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -0.045,
+    -2.5,
+    10.425
+   ],
+   "basis": "computed",
+   "size": [
+    13.999,
+    0.5,
+    0.9
+   ],
+   "rot": [
+    0,
+    -55.595,
+    0
+   ],
+   "moves": [
+    "upper arms"
+   ],
+   "color": "#3366cc",
+   "ok_with": {
+    "right upper tower pivot": "pivot",
+    "right upper tray pivot": "pivot",
+    "right upper arm end a": "one part",
+    "right upper arm end b": "one part"
+   }
+  },
+  {
+   "name": "right upper arm end a",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    -4,
+    -2.5,
+    4.65
+   ],
+   "basis": "computed",
+   "d": 0.9,
+   "len": 0.5,
+   "axis": "y",
+   "moves": [
+    "upper arms"
+   ],
+   "color": "#3366cc",
+   "ok_with": {
+    "right upper tower pivot": "pivot",
+    "right upper tray pivot": "pivot"
+   }
+  },
+  {
+   "name": "right upper arm end b",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    3.91,
+    -2.5,
+    16.2
+   ],
+   "basis": "computed",
+   "d": 0.9,
+   "len": 0.5,
+   "axis": "y",
+   "moves": [
+    "upper arms"
+   ],
+   "color": "#3366cc",
+   "ok_with": {
+    "right upper tower pivot": "pivot",
+    "right upper tray pivot": "pivot"
+   }
+  },
+  {
+   "name": "right upper tray pivot",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    -4,
+    -2.375,
+    4.65
+   ],
+   "basis": "assumed",
+   "d": 0.23,
+   "len": 0.75,
+   "axis": "y",
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "right tray wall": "bearing",
+    "right pivot bracket": "bearing"
+   }
+  },
+  {
+   "name": "left tray wall",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    0.747,
+    2.075,
+    1.745
+   ],
+   "basis": "assumed",
+   "size": [
+    15.377,
+    0.15,
+    2.2
+   ],
+   "rot": [
+    0,
+    4,
+    0
+   ],
+   "moves": [
+    "tray"
+   ],
+   "color": "#0099cc"
+  },
+  {
+   "name": "left tray rail",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    0.745,
+    1.762,
+    0.717
+   ],
+   "basis": "assumed",
+   "size": [
+    15.518,
+    0.475,
+    0.15
+   ],
+   "rot": [
+    0,
+    4,
+    0
+   ],
+   "moves": [
+    "tray"
+   ],
+   "color": "#0099cc"
+  },
+  {
+   "name": "left rear tab",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -6.892,
+    1.6,
+    2.003
+   ],
+   "basis": "assumed",
+   "size": [
+    0.1,
+    0.8,
+    1.35
+   ],
+   "rot": [
+    0,
+    4,
+    0
+   ],
+   "moves": [
+    "tray"
+   ],
+   "color": "#0099cc",
+   "ok_with": {
+    "left tray rail": "one part",
+    "left tray wall": "one part"
+   }
+  },
+  {
+   "name": "left pivot bracket",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -4.0,
+    2.075,
+    4.082
+   ],
+   "basis": "assumed",
+   "size": [
+    0.7,
+    0.15,
+    1.836
+   ],
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "left tray wall": "one part"
+   }
+  },
+  {
+   "name": "left top tie upright",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    0.5,
+    2.075,
+    3.775
+   ],
+   "basis": "assumed",
+   "size": [
+    0.6,
+    0.15,
+    1.851
+   ],
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "left tray wall": "one part",
+    "tray top tie": "one part"
+   }
+  },
+  {
+   "name": "left roller bracket",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    7.2,
+    2.075,
+    3.315
+   ],
+   "basis": "assumed",
+   "size": [
+    0.8,
+    0.15,
+    1.869
+   ],
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "left tray wall": "one part",
+    "roller shaft": "bearing"
+   }
+  },
+  {
+   "name": "left finger tie upright",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    3.9,
+    2.075,
+    3.392
+   ],
+   "basis": "assumed",
+   "size": [
+    0.8,
+    0.15,
+    1.56
+   ],
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "left tray wall": "one part",
+    "finger servo tie": "one part"
+   }
+  },
+  {
+   "name": "right tray wall",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    0.747,
+    -2.075,
+    1.745
+   ],
+   "basis": "assumed",
+   "size": [
+    15.377,
+    0.15,
+    2.2
+   ],
+   "rot": [
+    0,
+    4,
+    0
+   ],
+   "moves": [
+    "tray"
+   ],
+   "color": "#0099cc"
+  },
+  {
+   "name": "right tray rail",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    0.745,
+    -1.762,
+    0.717
+   ],
+   "basis": "assumed",
+   "size": [
+    15.518,
+    0.475,
+    0.15
+   ],
+   "rot": [
+    0,
+    4,
+    0
+   ],
+   "moves": [
+    "tray"
+   ],
+   "color": "#0099cc"
+  },
+  {
+   "name": "right rear tab",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -6.892,
+    -1.6,
+    2.003
+   ],
+   "basis": "assumed",
+   "size": [
+    0.1,
+    0.8,
+    1.35
+   ],
+   "rot": [
+    0,
+    4,
+    0
+   ],
+   "moves": [
+    "tray"
+   ],
+   "color": "#0099cc",
+   "ok_with": {
+    "right tray rail": "one part",
+    "right tray wall": "one part"
+   }
+  },
+  {
+   "name": "right pivot bracket",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -4.0,
+    -2.075,
+    4.082
+   ],
+   "basis": "assumed",
+   "size": [
+    0.7,
+    0.15,
+    1.836
+   ],
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "right tray wall": "one part"
+   }
+  },
+  {
+   "name": "right top tie upright",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    0.5,
+    -2.075,
+    3.775
+   ],
+   "basis": "assumed",
+   "size": [
+    0.6,
+    0.15,
+    1.851
+   ],
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "right tray wall": "one part",
+    "tray top tie": "one part"
+   }
+  },
+  {
+   "name": "right roller bracket",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    7.2,
+    -2.075,
+    3.315
+   ],
+   "basis": "assumed",
+   "size": [
+    0.8,
+    0.15,
+    1.869
+   ],
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "right tray wall": "one part",
+    "roller shaft": "bearing"
+   }
+  },
+  {
+   "name": "right finger tie upright",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    3.9,
+    -2.075,
+    3.392
+   ],
+   "basis": "assumed",
+   "size": [
+    0.8,
+    0.15,
+    1.56
+   ],
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "right tray wall": "one part",
+    "finger servo tie": "one part"
+   }
+  },
+  {
+   "name": "tray top tie",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    0.5,
+    0.0,
+    4.8
+   ],
+   "basis": "assumed",
+   "size": [
+    0.6,
+    4.3,
+    0.2
+   ],
+   "moves": [
+    "tray"
+   ]
+  },
+  {
+   "name": "roller",
+   "group": "intake",
+   "shape": "cyl",
+   "at": [
+    7.2,
+    0.0,
+    3.84
+   ],
+   "basis": "computed",
+   "d": 2.5,
+   "len": 3.9,
+   "axis": "y",
+   "moves": [
+    "tray"
+   ],
+   "color": "#22aa22",
+   "ok_with": {
+    "roller shaft": "on shaft"
+   }
+  },
+  {
+   "name": "roller shaft",
+   "group": "intake",
+   "shape": "cyl",
+   "at": [
+    7.2,
+    0.025,
+    3.84
+   ],
+   "basis": "assumed",
+   "d": 0.23,
+   "len": 4.35,
+   "axis": "y",
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "roller servo": "spline",
+    "roller servo ears": "spline"
+   }
+  },
+  {
+   "name": "roller servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    7.4,
+    2.9,
+    3.84
+   ],
+   "basis": "sourced",
+   "size": [
+    1.58,
+    1.5,
+    0.79
+   ],
+   "moves": [
+    "tray"
+   ],
+   "color": "#cc00cc",
+   "ok_with": {
+    "roller servo ears": "one part"
+   }
+  },
+  {
+   "name": "roller servo ears",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    7.405,
+    2.2,
+    3.84
+   ],
+   "basis": "assumed",
+   "size": [
+    2.15,
+    0.1,
+    0.79
+   ],
+   "moves": [
+    "tray"
+   ],
+   "color": "#cc00cc",
+   "ok_with": {
+    "left roller bracket": "ears screwed to bracket"
+   }
+  },
+  {
+   "name": "finger servo tie",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    3.9,
+    0.0,
+    4.247
+   ],
+   "basis": "assumed",
+   "size": [
+    0.8,
+    4.3,
+    0.15
+   ],
+   "moves": [
+    "tray"
+   ]
+  },
+  {
+   "name": "finger servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    3.9,
+    1.1,
+    4.717
+   ],
+   "basis": "sourced",
+   "size": [
+    1.58,
+    1.5,
+    0.79
+   ],
+   "moves": [
+    "tray"
+   ],
+   "color": "#cc00cc"
+  },
+  {
+   "name": "finger hanger",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    3.9,
+    1.925,
+    3.997
+   ],
+   "basis": "assumed",
+   "size": [
+    0.2,
+    0.15,
+    0.35
+   ],
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "escapement finger": "pivot",
+    "finger servo tie": "bolted"
+   }
+  },
+  {
+   "name": "escapement finger",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    3.9,
+    1.175,
+    3.997
+   ],
+   "basis": "assumed",
+   "size": [
+    0.2,
+    1.35,
+    0.35
+   ],
+   "moves": [
+    "finger",
+    "tray"
+   ],
+   "color": "#cc0066"
+  },
+  {
+   "name": "left tubing low",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    2.06,
+    2.85,
+    12.675
+   ],
+   "basis": "assumed",
+   "size": [
+    8.433,
+    0.2,
+    0.2
+   ],
+   "rot": [
+    0,
+    111.42,
+    0
+   ],
+   "color": "#aaaa00",
+   "ok_with": {
+    "left tubing peg": "looped on the peg"
+   }
+  },
+  {
+   "name": "right tubing low",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    2.06,
+    -2.85,
+    12.675
+   ],
+   "basis": "assumed",
+   "size": [
+    8.433,
+    0.2,
+    0.2
+   ],
+   "rot": [
+    0,
+    111.42,
+    0
+   ],
+   "color": "#aaaa00",
+   "ok_with": {
+    "right tubing peg": "looped on the peg"
+   }
+  },
+  {
+   "name": "left tubing q1",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    1.298,
+    2.85,
+    13.429
+   ],
+   "basis": "assumed",
+   "size": [
+    7.837,
+    0.2,
+    0.2
+   ],
+   "rot": [
+    0,
+    125.986,
+    0
+   ],
+   "color": "#aaaa00",
+   "ok_with": {
+    "left tubing peg": "looped on the peg"
+   }
+  },
+  {
+   "name": "right tubing q1",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    1.298,
+    -2.85,
+    13.429
+   ],
+   "basis": "assumed",
+   "size": [
+    7.837,
+    0.2,
+    0.2
+   ],
+   "rot": [
+    0,
+    125.986,
+    0
+   ],
+   "color": "#aaaa00",
+   "ok_with": {
+    "right tubing peg": "looped on the peg"
+   }
+  },
+  {
+   "name": "left tubing mid",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    0.755,
+    2.85,
+    15.15
+   ],
+   "basis": "assumed",
+   "size": [
+    6.386,
+    0.2,
+    0.2
+   ],
+   "rot": [
+    0,
+    152.994,
+    0
+   ],
+   "color": "#aaaa00",
+   "ok_with": {
+    "left tubing peg": "looped on the peg"
+   }
+  },
+  {
+   "name": "right tubing mid",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    0.755,
+    -2.85,
+    15.15
+   ],
+   "basis": "assumed",
+   "size": [
+    6.386,
+    0.2,
+    0.2
+   ],
+   "rot": [
+    0,
+    152.994,
+    0
+   ],
+   "color": "#aaaa00",
+   "ok_with": {
+    "right tubing peg": "looped on the peg"
+   }
+  },
+  {
+   "name": "left tubing q3",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    1.298,
+    2.85,
+    16.871
+   ],
+   "basis": "assumed",
+   "size": [
+    4.637,
+    0.2,
+    0.2
+   ],
+   "rot": [
+    0,
+    -173.294,
+    0
+   ],
+   "color": "#aaaa00",
+   "ok_with": {
+    "left tubing peg": "looped on the peg"
+   }
+  },
+  {
+   "name": "right tubing q3",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    1.298,
+    -2.85,
+    16.871
+   ],
+   "basis": "assumed",
+   "size": [
+    4.637,
+    0.2,
+    0.2
+   ],
+   "rot": [
+    0,
+    -173.294,
+    0
+   ],
+   "color": "#aaaa00",
+   "ok_with": {
+    "right tubing peg": "looped on the peg"
+   }
+  },
+  {
+   "name": "left tubing high",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    2.06,
+    2.85,
+    17.625
+   ],
+   "basis": "assumed",
+   "size": [
+    3.7,
+    0.2,
+    0.2
+   ],
+   "rot": [
+    0,
+    -146.342,
+    0
+   ],
+   "color": "#aaaa00",
+   "ok_with": {
+    "left tubing peg": "looped on the peg"
+   }
+  },
+  {
+   "name": "right tubing high",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    2.06,
+    -2.85,
+    17.625
+   ],
+   "basis": "assumed",
+   "size": [
+    3.7,
+    0.2,
+    0.2
+   ],
+   "rot": [
+    0,
+    -146.342,
+    0
+   ],
+   "color": "#aaaa00",
+   "ok_with": {
+    "right tubing peg": "looped on the peg"
+   }
+  },
+  {
+   "name": "left tubing peg",
+   "group": "frame",
+   "shape": "cyl",
+   "at": [
+    3.6,
+    2.975,
+    16.6
+   ],
+   "basis": "assumed",
+   "d": 0.25,
+   "len": 0.45,
+   "axis": "y",
+   "ok_with": {
+    "left tower": "peg screwed into tower"
+   }
+  },
+  {
+   "name": "right tubing peg",
+   "group": "frame",
+   "shape": "cyl",
+   "at": [
+    3.6,
+    -2.975,
+    16.6
+   ],
+   "basis": "assumed",
+   "d": 0.25,
+   "len": 0.45,
+   "axis": "y",
+   "ok_with": {
+    "right tower": "peg screwed into tower"
+   }
+  },
+  {
+   "name": "ball 1 down",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    5.7,
+    0,
+    1.8
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#dd2222",
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "roller": "soft flaps squeeze the ball",
+    "left tray rail": "rests on rail",
+    "right tray rail": "rests on rail",
+    "left rear tab": "stop",
+    "right rear tab": "stop"
+   }
+  },
+  {
+   "name": "ball 1 lifted",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    5.7,
+    0,
+    1.406
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#dd2222",
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "roller": "soft flaps squeeze the ball",
+    "left tray rail": "rests on rail",
+    "right tray rail": "rests on rail",
+    "left rear tab": "stop",
+    "right rear tab": "stop"
+   }
+  },
+  {
+   "name": "ball 2 down",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    2.1,
+    0,
+    1.8
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#dd2222",
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "roller": "soft flaps squeeze the ball",
+    "left tray rail": "rests on rail",
+    "right tray rail": "rests on rail",
+    "left rear tab": "stop",
+    "right rear tab": "stop"
+   }
+  },
+  {
+   "name": "ball 2 lifted",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    2.1,
+    0,
+    1.658
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#dd2222",
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "roller": "soft flaps squeeze the ball",
+    "left tray rail": "rests on rail",
+    "right tray rail": "rests on rail",
+    "left rear tab": "stop",
+    "right rear tab": "stop"
+   }
+  },
+  {
+   "name": "ball 3 down",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -1.5,
+    0,
+    1.909
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#dd2222",
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "roller": "soft flaps squeeze the ball",
+    "left tray rail": "rests on rail",
+    "right tray rail": "rests on rail",
+    "left rear tab": "stop",
+    "right rear tab": "stop"
+   }
+  },
+  {
+   "name": "ball 3 lifted",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -1.5,
+    0,
+    1.909
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#dd2222",
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "roller": "soft flaps squeeze the ball",
+    "left tray rail": "rests on rail",
+    "right tray rail": "rests on rail",
+    "left rear tab": "stop",
+    "right rear tab": "stop"
+   }
+  },
+  {
+   "name": "ball 4 down",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -5.1,
+    0,
+    2.161
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#dd2222",
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "roller": "soft flaps squeeze the ball",
+    "left tray rail": "rests on rail",
+    "right tray rail": "rests on rail",
+    "left rear tab": "stop",
+    "right rear tab": "stop"
+   }
+  },
+  {
+   "name": "ball 4 lifted",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -5.1,
+    0,
+    2.161
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#dd2222",
+   "moves": [
+    "tray"
+   ],
+   "ok_with": {
+    "roller": "soft flaps squeeze the ball",
+    "left tray rail": "rests on rail",
+    "right tray rail": "rests on rail",
+    "left rear tab": "stop",
+    "right rear tab": "stop"
+   }
+  },
+  {
+   "name": "pickup ball 1",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    7.2,
+    0,
+    1.8
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#dd2222",
+   "ok_with": {
+    "roller": "soft flaps squeeze the ball",
+    "left tray rail": "rests on rail",
+    "right tray rail": "rests on rail",
+    "left rear tab": "stop",
+    "right rear tab": "stop"
+   }
+  },
+  {
+   "name": "pickup ball 2",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    3.6,
+    0,
+    1.8
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#dd2222",
+   "ok_with": {
+    "roller": "soft flaps squeeze the ball",
+    "left tray rail": "rests on rail",
+    "right tray rail": "rests on rail",
+    "left rear tab": "stop",
+    "right rear tab": "stop"
+   }
+  },
+  {
+   "name": "pickup ball 3",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    0.0,
+    0,
+    1.804
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#dd2222",
+   "ok_with": {
+    "roller": "soft flaps squeeze the ball",
+    "left tray rail": "rests on rail",
+    "right tray rail": "rests on rail",
+    "left rear tab": "stop",
+    "right rear tab": "stop"
+   }
+  },
+  {
+   "name": "pickup ball 4",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -3.6,
+    0,
+    2.056
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#dd2222",
+   "ok_with": {
+    "roller": "soft flaps squeeze the ball",
+    "left tray rail": "rests on rail",
+    "right tray rail": "rests on rail",
+    "left rear tab": "stop",
+    "right rear tab": "stop"
+   }
+  },
+  {
+   "name": "released NECTAR ahead",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    16.3,
+    0,
+    1.8
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#dd2222"
+  },
+  {
+   "name": "preload pollen left 1",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -3.0,
+    8.7,
+    1.4
+   ],
+   "basis": "sourced",
+   "d": 2.8,
+   "color": "#ffdd00"
+  },
+  {
+   "name": "preload pollen left 2",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    1.2,
+    8.7,
+    1.4
+   ],
+   "basis": "sourced",
+   "d": 2.8,
+   "color": "#ffdd00"
+  },
+  {
+   "name": "preload pollen right 1",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -3.0,
+    -8.7,
+    1.4
+   ],
+   "basis": "sourced",
+   "d": 2.8,
+   "color": "#ffdd00"
+  },
+  {
+   "name": "preload pollen right 2",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    1.2,
+    -8.7,
+    1.4
+   ],
+   "basis": "sourced",
+   "d": 2.8,
+   "color": "#ffdd00"
+  },
+  {
+   "name": "flower pollen 1",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    9.5,
+    0,
+    1.4
+   ],
+   "basis": "sourced",
+   "d": 2.8,
+   "color": "#ffdd00"
+  },
+  {
+   "name": "flower pollen 2",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    9.5,
+    0,
+    4.2
+   ],
+   "basis": "sourced",
+   "d": 2.8,
+   "color": "#ffdd00"
+  },
+  {
+   "name": "flower pollen 3",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    9.5,
+    0,
+    7.0
+   ],
+   "basis": "sourced",
+   "d": 2.8,
+   "color": "#ffdd00"
+  },
+  {
+   "name": "flower pollen 4",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    9.5,
+    0,
+    9.8
+   ],
+   "basis": "sourced",
+   "d": 2.8,
+   "color": "#ffdd00"
+  },
+  {
+   "name": "placed NECTAR",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    9.5,
+    0,
+    13.0
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#dd2222"
+  },
+  {
+   "name": "flower lower ring",
+   "group": "field",
+   "shape": "tube",
+   "at": [
+    9.5,
+    0,
+    0.215
+   ],
+   "basis": "sourced",
+   "d": 4.8,
+   "hole": 2.79,
+   "len": 0.43,
+   "axis": "z",
+   "color": "#666666"
+  },
+  {
+   "name": "flower middle ring",
+   "group": "field",
+   "shape": "tube",
+   "at": [
+    9.5,
+    0,
+    3.75
+   ],
+   "basis": "sourced",
+   "d": 4.78,
+   "hole": 4.0,
+   "len": 0.4,
+   "axis": "z",
+   "color": "#666666"
+  },
+  {
+   "name": "flower pipe envelope",
+   "group": "field",
+   "shape": "tube",
+   "at": [
+    9.5,
+    0,
+    12.475
+   ],
+   "basis": "assumed",
+   "d": 4.78,
+   "hole": 4.5,
+   "len": 17.05,
+   "axis": "z",
+   "color": "#666666"
+  },
+  {
+   "name": "flower top ring",
+   "group": "field",
+   "shape": "tube",
+   "at": [
+    9.5,
+    0,
+    21.25
+   ],
+   "basis": "sourced",
+   "d": 4.78,
+   "hole": 4.0,
+   "len": 0.5,
+   "axis": "z",
+   "color": "#666666"
+  },
+  {
+   "name": "flower backstop",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    11.5,
+    0.0,
+    22.125
+   ],
+   "basis": "sourced",
+   "size": [
+    0.2,
+    3.0,
+    1.25
+   ],
+   "color": "#666666"
+  },
+  {
+   "name": "perimeter wall",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    13.0,
+    0.0,
+    3.0
+   ],
+   "basis": "assumed",
+   "size": [
+    1.0,
+    20,
+    6
+   ],
+   "color": "#999999"
+  }
+ ],
+ "poses": {
+  "start": {
+   "moves": {},
+   "hide": [
+    "left tubing q1",
+    "right tubing q1",
+    "left tubing mid",
+    "right tubing mid",
+    "left tubing q3",
+    "right tubing q3",
+    "left tubing high",
+    "right tubing high",
+    "ball 1 down",
+    "ball 1 lifted",
+    "ball 2 down",
+    "ball 2 lifted",
+    "ball 3 down",
+    "ball 3 lifted",
+    "ball 4 down",
+    "ball 4 lifted",
+    "pickup ball 1",
+    "pickup ball 2",
+    "pickup ball 3",
+    "pickup ball 4",
+    "released NECTAR ahead",
+    "flower pollen 1",
+    "flower pollen 2",
+    "flower pollen 3",
+    "flower pollen 4",
+    "placed NECTAR",
+    "field"
+   ]
+  },
+  "pickup": {
+   "moves": {
+    "tray": {
+     "move": [
+      0.0,
+      0,
+      -0.002
+     ]
+    },
+    "lower arms": {
+     "rot": [
+      0,
+      0.0,
+      0
+     ],
+     "about": [
+      3.91,
+      0,
+      13.7
+     ]
+    },
+    "upper arms": {
+     "rot": [
+      0,
+      0.0,
+      0
+     ],
+     "about": [
+      3.91,
+      0,
+      16.2
+     ]
+    }
+   },
+   "hide": [
+    "left tubing q1",
+    "right tubing q1",
+    "left tubing mid",
+    "right tubing mid",
+    "left tubing q3",
+    "right tubing q3",
+    "left tubing high",
+    "right tubing high",
+    "ball 1 down",
+    "ball 1 lifted",
+    "ball 2 down",
+    "ball 2 lifted",
+    "ball 3 down",
+    "ball 3 lifted",
+    "ball 4 down",
+    "ball 4 lifted",
+    "preload pollen left 1",
+    "preload pollen left 2",
+    "preload pollen right 1",
+    "preload pollen right 2",
+    "flower pollen 1",
+    "flower pollen 2",
+    "flower pollen 3",
+    "flower pollen 4",
+    "placed NECTAR",
+    "field"
+   ]
+  },
+  "loaded": {
+   "moves": {
+    "tray": {
+     "move": [
+      0.0,
+      0,
+      -0.002
+     ]
+    },
+    "lower arms": {
+     "rot": [
+      0,
+      0.0,
+      0
+     ],
+     "about": [
+      3.91,
+      0,
+      13.7
+     ]
+    },
+    "upper arms": {
+     "rot": [
+      0,
+      0.0,
+      0
+     ],
+     "about": [
+      3.91,
+      0,
+      16.2
+     ]
+    }
+   },
+   "hide": [
+    "left tubing q1",
+    "right tubing q1",
+    "left tubing mid",
+    "right tubing mid",
+    "left tubing q3",
+    "right tubing q3",
+    "left tubing high",
+    "right tubing high",
+    "ball 1 lifted",
+    "ball 2 lifted",
+    "ball 3 lifted",
+    "ball 4 lifted",
+    "pickup ball 1",
+    "pickup ball 2",
+    "pickup ball 3",
+    "pickup ball 4",
+    "released NECTAR ahead",
+    "preload pollen left 1",
+    "preload pollen left 2",
+    "preload pollen right 1",
+    "preload pollen right 2",
+    "flower pollen 1",
+    "flower pollen 2",
+    "flower pollen 3",
+    "flower pollen 4",
+    "placed NECTAR",
+    "field"
+   ]
+  },
+  "lift_quarter": {
+   "moves": {
+    "tray": {
+     "move": [
+      -3.558,
+      0,
+      3.52
+     ]
+    },
+    "lower arms": {
+     "rot": [
+      0,
+      20.6,
+      0
+     ],
+     "about": [
+      3.91,
+      0,
+      13.7
+     ]
+    },
+    "upper arms": {
+     "rot": [
+      0,
+      20.6,
+      0
+     ],
+     "about": [
+      3.91,
+      0,
+      16.2
+     ]
+    }
+   },
+   "hide": [
+    "left tubing low",
+    "right tubing low",
+    "left tubing mid",
+    "right tubing mid",
+    "left tubing q3",
+    "right tubing q3",
+    "left tubing high",
+    "right tubing high",
+    "ball 1 down",
+    "ball 2 down",
+    "ball 3 down",
+    "ball 4 down",
+    "pickup ball 1",
+    "pickup ball 2",
+    "pickup ball 3",
+    "pickup ball 4",
+    "released NECTAR ahead",
+    "preload pollen left 1",
+    "preload pollen left 2",
+    "preload pollen right 1",
+    "preload pollen right 2",
+    "flower pollen 1",
+    "flower pollen 2",
+    "flower pollen 3",
+    "flower pollen 4",
+    "placed NECTAR",
+    "field"
+   ]
+  },
+  "full": {
+   "moves": {
+    "tray": {
+     "move": [
+      -6.09,
+      0,
+      11.55
+     ]
+    },
+    "lower arms": {
+     "rot": [
+      0,
+      55.6,
+      0
+     ],
+     "about": [
+      3.91,
+      0,
+      13.7
+     ]
+    },
+    "upper arms": {
+     "rot": [
+      0,
+      55.6,
+      0
+     ],
+     "about": [
+      3.91,
+      0,
+      16.2
+     ]
+    }
+   },
+   "hide": [
+    "left tubing low",
+    "right tubing low",
+    "left tubing q1",
+    "right tubing q1",
+    "left tubing q3",
+    "right tubing q3",
+    "left tubing high",
+    "right tubing high",
+    "ball 1 down",
+    "ball 2 down",
+    "ball 3 down",
+    "ball 4 down",
+    "pickup ball 1",
+    "pickup ball 2",
+    "pickup ball 3",
+    "pickup ball 4",
+    "released NECTAR ahead",
+    "preload pollen left 1",
+    "preload pollen left 2",
+    "preload pollen right 1",
+    "preload pollen right 2",
+    "flower pollen 1",
+    "flower pollen 2",
+    "flower pollen 3",
+    "flower pollen 4",
+    "placed NECTAR",
+    "field"
+   ]
+  },
+  "lift_three_quarter": {
+   "moves": {
+    "tray": {
+     "move": [
+      -3.558,
+      0,
+      19.58
+     ]
+    },
+    "lower arms": {
+     "rot": [
+      0,
+      90.6,
+      0
+     ],
+     "about": [
+      3.91,
+      0,
+      13.7
+     ]
+    },
+    "upper arms": {
+     "rot": [
+      0,
+      90.6,
+      0
+     ],
+     "about": [
+      3.91,
+      0,
+      16.2
+     ]
+    }
+   },
+   "hide": [
+    "left tubing low",
+    "right tubing low",
+    "left tubing q1",
+    "right tubing q1",
+    "left tubing mid",
+    "right tubing mid",
+    "left tubing high",
+    "right tubing high",
+    "ball 1 down",
+    "ball 2 down",
+    "ball 3 down",
+    "ball 4 down",
+    "pickup ball 1",
+    "pickup ball 2",
+    "pickup ball 3",
+    "pickup ball 4",
+    "released NECTAR ahead",
+    "preload pollen left 1",
+    "preload pollen left 2",
+    "preload pollen right 1",
+    "preload pollen right 2",
+    "flower pollen 1",
+    "flower pollen 2",
+    "flower pollen 3",
+    "flower pollen 4",
+    "placed NECTAR",
+    "field"
+   ]
+  },
+  "raised_at_flower": {
+   "moves": {
+    "tray": {
+     "move": [
+      0.0,
+      0,
+      23.102
+     ]
+    },
+    "lower arms": {
+     "rot": [
+      0,
+      111.2,
+      0
+     ],
+     "about": [
+      3.91,
+      0,
+      13.7
+     ]
+    },
+    "upper arms": {
+     "rot": [
+      0,
+      111.2,
+      0
+     ],
+     "about": [
+      3.91,
+      0,
+      16.2
+     ]
+    }
+   },
+   "hide": [
+    "left tubing low",
+    "right tubing low",
+    "left tubing q1",
+    "right tubing q1",
+    "left tubing mid",
+    "right tubing mid",
+    "left tubing q3",
+    "right tubing q3",
+    "ball 1 down",
+    "ball 2 down",
+    "ball 3 down",
+    "ball 4 down",
+    "pickup ball 1",
+    "pickup ball 2",
+    "pickup ball 3",
+    "pickup ball 4",
+    "released NECTAR ahead",
+    "preload pollen left 1",
+    "preload pollen left 2",
+    "preload pollen right 1",
+    "preload pollen right 2",
+    "placed NECTAR"
+   ]
+  },
+  "place_at_flower": {
+   "moves": {
+    "tray": {
+     "move": [
+      0.0,
+      0,
+      23.102
+     ]
+    },
+    "lower arms": {
+     "rot": [
+      0,
+      111.2,
+      0
+     ],
+     "about": [
+      3.91,
+      0,
+      13.7
+     ]
+    },
+    "upper arms": {
+     "rot": [
+      0,
+      111.2,
+      0
+     ],
+     "about": [
+      3.91,
+      0,
+      16.2
+     ]
+    },
+    "finger": {
+     "move": [
+      0,
+      0,
+      -1.4
+     ]
+    }
+   },
+   "hide": [
+    "left tubing low",
+    "right tubing low",
+    "left tubing q1",
+    "right tubing q1",
+    "left tubing mid",
+    "right tubing mid",
+    "left tubing q3",
+    "right tubing q3",
+    "ball 1 down",
+    "ball 1 lifted",
+    "ball 2 down",
+    "ball 3 down",
+    "ball 4 down",
+    "pickup ball 1",
+    "pickup ball 2",
+    "pickup ball 3",
+    "pickup ball 4",
+    "released NECTAR ahead",
+    "preload pollen left 1",
+    "preload pollen left 2",
+    "preload pollen right 1",
+    "preload pollen right 2"
+   ]
+  }
+ }
+}
