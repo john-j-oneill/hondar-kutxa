@@ -45,9 +45,9 @@
    "why": "share of matches the robot ends inside the LOADING ZONE (held at its low value for this variant)"
   },
   "d_start": {
-   "value": 12,
+   "value": 16,
    "status": "assumed",
-   "why": "inches, concept: drive forward about 12, then launch"
+   "why": "inches, concept: drive forward about 16, then launch"
   },
   "d_auto": {
    "value": 54,
@@ -60,9 +60,11 @@
    "why": "inches, audience launch spot around the HIVE frame to red LOADING ZONE, from field.md"
   },
   "d_cycle": {
-   "value": 60,
+   "low": 60,
+   "mid": 40,
+   "high": 25,
    "status": "assumed",
-   "why": "inches one way, loose or FLOWER POLLEN to launch spot; spill landing is unknown (gap 2). Far FLOWER is 22, GARDEN 53 (held at its low value for this variant)"
+   "why": "inches one way, loose or FLOWER POLLEN to launch spot; spill landing is unknown (gap 2). Far FLOWER is 22, GARDEN 53"
   },
   "d_switch": {
    "value": 114,

@@ -92,9 +92,9 @@
    "why": "tip-the-hive concept: about 19 in forward from the audience wall to the launch spot"
   },
   "auto_park_dist_in": {
-   "value": 97,
+   "value": 109,
    "status": "assumed",
-   "why": "field.md: audience launch spot to the red LOADING ZONE, straight line"
+   "why": "tip-the-hive concept after review: AUTO route from the launch spot by (-40,-26) and (-40,+26) to the red LOADING ZONE, about 109 in"
   },
   "collect_s": {
    "low": 10,

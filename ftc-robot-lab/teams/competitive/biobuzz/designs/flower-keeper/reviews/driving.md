@@ -1,87 +1,75 @@
-# Drive coach review: flower-keeper
+# Drive coach recheck: flower-keeper, after its fix round
 
-These are opinions from judgment. Nothing here has been built or tested, so no number is measured. Ball, ring and channel sizes are sourced (`field.md`) or from the concept; robot heights and clearances are the concept's assumed values; test counts and offsets are my assumed suggestions.
+Opinions from judgment. No number is measured. FLOWER and ball sizes are sourced (`field.md`); robot and layout sizes are assumed or computed from assumed ones.
 
-## Objections, worst first
+## Earlier findings
 
-**1. The pour has almost no room for error (test it).**
-- What and when: in the last 60 s, a NECTAR leaves a tray 23 in up on two rails with no top crossbar, into a ring with 0.2 in to spare a side. The FLOWER's distance from the wall is only read off a picture, and its width is unknown, so the funnels are guesses.
-- From the station: a ball sits on the ring or drops outside it, and the driver can't tell depth from across the field. An opponent leaning on the robot makes it worse.
-- Test (under 1 h): a printed top ring and backstop, a ledge at lip height, 20 releases at each offset from 0 to 1 in, sideways and in depth, with both ball sizes.
+| Finding | Now | Why |
+|---|---|---|
+| Pour has no margin | Partly fixed | Depth is better: lip at x 5.5, 1.6 in inside the near ring edge. Sideways is not (objection 2) |
+| FLOWER bottom pull unproven | Partly fixed | Pull-out is now assumed to work. Getting there still depends on soft flaps (objection 1). A low NECTAR is still the driver's to spot (G418) |
+| Lip catches under the ring | Partly fixed | The 4 in wall interlock covers raising and lowering; about 1.45 in is needed. It does not stop the drive (objection 4) |
+| One wheel, no count | Partly fixed | A sensor now counts arrivals, not releases (objection 3) |
+| Side hit racks the lift | Partly fixed | Braces added; nothing is drawn at the rail feet |
+| Ball lost behind the ramp | Fixed, pending test | The guard flap closes the ramp top, and the descending tray pushes it rearward |
 
-**2. Pulling POLLEN from the FLOWER bottom is unproven (test it).**
-- What and when: a TPU flap has to drag the ball up over the lower ring while the swing arm sits against the middle ring. On a low battery or with a dented ball, it may spin and only polish it.
-- From the station: the motor runs, no ball comes, the driver rams harder. If a NECTAR is low in that FLOWER, pulling it out is not allowed (G418), and the driver has to spot that from far away.
-- Test: a printed bottom section and a flap roller on a drill, 30 pulls with a full stack.
+## Objections now, worst first
 
-**3. The driver can hit the ring with the lip (confident).**
-- What and when: the tray must be up before arriving, and the robot must back off before lowering. A nervous driver will get the order wrong.
-- From the station: the lip catches under the ring, the robot hangs on the FLOWER, then a cracked tray, a bent slide or a slipped string.
-- Software can't know where the wall is, because there is no sensor for it.
+1. **The flaps have to squeeze under the middle ring (test it).** The layout has them folding 2.5 of a 3.0 in flap (ring width assumed), and hitting the ring top on every turn. From the station: a loud motor, worn flaps, balls that come sometimes. Test: printed bottom section, flap roller at the real axle position on a drill, 30 pulls. If it fails, the fallback (side wheels) is a new intake, not a tweak.
+2. **Balls leave the lip off-centre (confident on the drawn geometry).** A POLLEN rides the right wall, 0.6 in off centre, with its edge at the ring edge; a NECTAR's edge is there too. Any sideways driving error then counts against you. Small change: shift the tray or lip about 0.4 in toward the wheel side.
+3. **The count can drift (test it).** A double or empty tap leaves the software wrong. The tray holds 4 POLLEN, plus one on the ramp, so G407 is reachable. From the station: an extra ball nobody noticed. Small change: a driver button to correct the count, and check the tray by eye. Test: 30 releases of each size, mixed.
+4. **A driver who keeps pushing forward during the lift (hunch).** The lift stops under 4 in, but the robot can still carry a half-raised lip into the ring. Small change: slow or block forward drive there until the tray is up.
+5. **More to build and re-tighten than it looks (hunch).** The layout needs a chain or gears to every drive wheel and another for the lift. Fixed rails need feet on the rear cross member.
 
-**4. One wheel meters two ball sizes, and nothing counts them (test it).**
-- What and when: to hold a 2.8 in POLLEN in a 4.0 in channel, the flaps must reach far enough in that they squash a 3.6 in NECTAR hard.
-- From the station: one tap gives two POLLEN, or none. Last in is first out, so one collection in the wrong order puts the wrong ball in the FLOWER.
-- Test: a tray section and the servo, 30 releases of each size, mixed, on a part-used battery.
+## Layout clashes
 
-**5. A side hit racks the lift (hunch).**
-- What and when: two separate pods, tied low, each carry one rail. A corner collision twists one pod.
-- From the station: the tray rises crooked or stalls halfway. Re-squaring the frame and both slides is not a few-minute job between matches.
-
-**What the students would spend three weeks on:** objections 1 and 2. **Clever for its own sake:** nothing much.
+| Clash | Verdict |
+|---|---|
+| Drive motor and sprocket 0.15 in into each outer wall | Small change: one gearbox cartridge (0.25 spare). Depends on placeholder motor length. Widening the pods would break the 18 in start |
+| Flaps on funnel plate and ramp wall (0.35, 0.2 fold); wheel 0.07 and 0.1 from wall and flaps | Small change: trim walls or flaps |
+| Tray passes through stopped flaps (0.8 fold) | Likely works with TPU; test that it neither tears nor stalls the lift |
+| Flaps on a FLOWER pipe | Pipe positions are invented; can't judge |
+| Flaps on the middle ring | Could break the collecting from FLOWERS (objection 1) |
+| 0.42 in step from ramp to tray | Test; a slightly higher ramp end clears it |
 
 ## Scorecard counts (before the scoring share)
 
-### C5: reliability
+### C5: reliability, before 1, now 2
 
-| Powered function | Count |
+| Item | Count |
 |---|---|
-| Intake flap roller (motor) | 1 |
-| Tray lift (motor) | 1 |
-| Metering wheel (servo) | 1 |
-| **Total** | **3, starting score 2** |
+| Powered: intake roller, tray lift, metering wheel | 3, starting score 2 |
+| Stuck at roller, ramp or tray mouth: reverse | take off 0 |
+| Stuck in tray: pulse the wheel | take off 0 |
+| Pocket behind the ramp: now guarded (guard flap untested) | take off 0 |
 
-| Place an element can stick | Drivers can clear it? | Take off |
-|---|---|---|
-| Roller at floor or FLOWER bottom | Yes: reverse, back off | 0 |
-| Ramp and tray mouth | Yes: reverse both, the arm lifts | 0 |
-| In the tray at the wheel | Yes: pulse out and in | 0 |
-| Open middle behind the ramp: a ball pushed past the ramp top while the tray is up, held by the ramp, both pods and the low cross-member | No: no roller reaches it (my reading of the geometry; test it) | 1 |
+**C5 = 2**
 
-**C5 = 1.** It would be 2 if a guard, or a test, shows a ball can't get into that pocket. Test: raise the tray, run the intake with balls, then try to drive a trapped ball out.
-
-### C6: driving difficulty
+### C6: driving difficulty, before 3, now 3
 
 | Kind of hand line-up | Count |
 |---|---|
 | Collecting from a fixed spot (FLOWER bottom) | 1 |
-| Collecting loose elements (NECTAR in the LOADING ZONE, POLLEN on tiles) | 1 |
+| Collecting loose elements | 1 |
 | Placing into a small opening (FLOWER top) | 1 |
-| **Total** | **3, starting score 3** |
 
-No software line-up and no sensor. The pour needs better than 1 in, but the concept has a wall face and V funnels to guide it, so nothing comes off.
+Starting score 3. The wall and funnels guide the pour, so nothing comes off. The wall sensor does no line-up. **C6 = 3**
 
-**C6 = 3.** It would be 2 if the funnels turn out not to fit a real FLOWER.
+### C7: can this team build it, before 2, now 0
 
-### C7: can this team build it
+| New thing | Count |
+|---|---|
+| Moving assemblies: intake roller, lift with tray, metering wheel, sprung guard flap | 4 |
+| Sensor software: encoder lift presets, ramp ball count, wall interlock | 3 |
+| Bought, not in `parts.csv`: slide pair, distance sensor, string, elastic | 4 |
 
-| New thing | Kind | Count |
-|---|---|---|
-| Intake roller on swing arms | moving assembly | 1 |
-| Slide lift with tray | moving assembly | 1 |
-| Metering wheel | moving assembly | 1 |
-| Lift presets and soft limits from the motor encoder | software using a sensor | 1 |
-| Linear slide pair | bought, not in `parts.csv` | 1 |
-| Lift string | bought, not in `parts.csv` | 1 |
-| Elastic cord | bought, not in `parts.csv` | 1 |
-| **Total** | | **7, starting score 2** |
-
-Judgment calls: AUTO park is not counted, because the concept names no sensor for it (counting it gives 8, same score). String and elastic are counted as two kinds (as one kind the total is 6, score 3).
+Total 11, starting score 0. It is on the edge: 10 would score 1. AUTO park is not counted because no sensor is named for it. **C7 = 0**
 
 ## Result
 
-**C5 = 1, C6 = 3, C7 = 2** (all before the scoring share)
+**C5 = 2, C6 = 3, C7 = 0** (before the scoring share)
 
-- **Verdict:** fix
-- **What dies first:** the tray lip or a slide, the first time a driver arrives at or leaves a FLOWER with the tray at the wrong height.
-- **What I'd steal from this:** squaring up on the wall with V funnels, so the wall and the FLOWER set the aim instead of the driver's eye.
+- **Old verdict:** fix
+- **New verdict:** fix. The remaining changes are small, but the FLOWER intake has to be proven before anything else is built.
+- **What dies first:** the flaps at the FLOWER middle ring.
+- **What I'd steal from this:** squaring up on the wall with funnels, plus a sensor that refuses to move the lift too close.

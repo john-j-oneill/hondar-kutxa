@@ -115,10 +115,7 @@
    "period": "auto",
    "action": "setup: 4 pre-loads left in own GARDEN (scored at match end)",
    "seconds": "0",
-   "points": "p_garden*preload*garden_pts",
-   "let": {
-    "slots": "9-4-preload"
-   }
+   "points": "p_garden*preload*garden_pts"
   },
   {
    "period": "auto",
@@ -128,15 +125,15 @@
   },
   {
    "period": "driver",
-   "action": "wait for NECTAR to enter the LOADING ZONE (last 60 s)",
+   "action": "stay clear of the GARDEN",
    "seconds": "60",
    "points": "0"
   },
   {
    "period": "driver",
-   "action": "1 NECTAR to the GARDEN (only slot left)",
-   "seconds": "collect_s+2*dist_in/speed_ips",
-   "points": "p_garden*min(hold,slots)*garden_pts"
+   "action": "no TELEOP delivery: the strip has no room unless balls are removed",
+   "seconds": "0",
+   "points": "0"
   },
   {
    "period": "driver",

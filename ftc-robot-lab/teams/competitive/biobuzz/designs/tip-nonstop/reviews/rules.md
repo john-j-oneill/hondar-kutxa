@@ -1,55 +1,45 @@
-# Rules review: tip-nonstop
+# Rules review: tip-nonstop (after fix round and 3D layout)
 
-Manual TU12. Checked against `concept.md`, `concept.json`, `sketch.svg`, `field.md` and the team's parts list. Legality only.
+Manual TU12. Checked against `concept.md`, `concept.json`, `sketch.svg`, `layout.md`, `layout.json`, `clashes.json` and `field.md`. Legality only. Most layout sizes are assumed.
 
-**What has to change**
+**Gate: pass.** 8 motors (limit 8), 1 servo (limit 8), 1 Control Hub and 1 Expansion Hub (R701). 8 motor ports for 8 motors, one each (4 per hub is hardware knowledge; R505 allows 2 per port and gives no port count). No spare motor or motor port.
 
-1. **Motor ports (R505, R701).** Eight motors are listed with one Control Hub and no other power regulator. The manual allows 2 motors per hub port but does not say how many ports a hub has. From general hardware knowledge, not the manual, a Control Hub has 4. Mecanum drive needs all 4 separately, which leaves none for the flywheel, intake and ramp. Add a REV Expansion Hub (REV-31-1153, allowed by R701) and put it in the parts list.
-2. **The four-piece limit (G407).** The ramp path fits 5 POLLEN, the 13.4 in. mouth and funnel can hold more balls in front of it, and only software counts. Two balls entering side by side can break the mouth beam once. A physical stop, or a path that fits only 4, would be sturdier.
-3. **Opponent NECTAR (G408).** Nothing tells colours apart or keeps the other alliance's NECTAR out.
+| Earlier finding (rule) | Now |
+|---|---|
+| 8 motors, one hub (R505) | **Fixed.** REV-31-1153 added |
+| Fifth ball (G407, p. 106) | **Partly fixed.** A 5th cannot enter the 3.9 in. channel, but the 4th sits in the funnel, about 9 in. wide there, so extras can sit beside or ahead of it until the reversed roller throws them out. No hard stop |
+| Opponent NECTAR (G408) | **Partly fixed.** Colour sensor and reverse added. See the sensor position below |
+| Size (R102) | **Fixed, tight.** Layout 17.6 x 17.5 x 15.0 in.; about 0.2 in. a side to spare |
+| Moving hood (R105) | **Fixed.** Hard stop listed (not modelled) |
+| HIVE (G417) | **Fixed in software** (own-CELL aim, stop feeding when it moves). Untested. Manual fire relies on the driver |
+| Motors after periods (G403, G404) | **Fixed** |
+| Spilled balls (G409) | **Partly fixed.** Lid covers the ramp. Front and launcher remain open; low risk |
+| Intake at a FLOWER (G415, G418, pp. 109-110) | **Not fixed.** The intake reaches the POLLEN (tips about 0.45 in. past its near face), but fingers also reach about 1.8 in. inside the opening above the middle ring, from the side, between the pipes |
+| Motor, servo (R501, R502) | **Settled:** REV-41-1291 inside; servo 2.1 A and 1.73 W |
+| Switch, camera, removing balls (R603, R708, R203) | **Fixed:** REV-31-1387, UVC camera, lid lifts and rollers turn by hand |
 
-**Findings**
+**Layout clashes and faults**
 
-| Rule (page) | Requires | Concept | Result |
-|---|---|---|---|
-| R102, R103 (119) | Starts within 18 x 18 x 18 in., still, self-supported; pre-loads may stick out | 17.6 x 17.8 x 17 (assumed). Only 0.2 in. a side in width and 0.1 in. in length for signs, screw heads, camera and wheel hubs | risk |
-| R105, G416 (120, 109) | Stays within 18 x 24 x 29 in., held physically; nothing detaches | Nothing deploys; only the banded hood moves. Give it a hard stop | pass |
-| R101 (118), R301, R303 (124-125) | Team-built; no bought game mechanisms; bought parts 1 DoF | Printed and kit parts, mecanum wheels | pass |
-| R501 (129) | Only listed motors; HD Hex is REV-41-1291 | REV-41-1600 bundle; the concept has not confirmed the motor inside is REV-41-1291 | can't tell |
-| R502 (130) | Servo up to 8 W and 4 A stall at 6 V, documented if not pre-approved | One REV-41-3334. Its specs and the pre-approved list are not in the files | can't tell |
-| R503 (131) | 8 motors and 8 servos at most | 8 motors, 1 servo. No spare motor | pass |
-| R505, R701 (131, 136) | Actuators run only from approved devices, 2 motors per port at most | 8 motors, one Control Hub (see above) | fail |
-| R506 (131) | No relays, electromagnets or solenoids | None | pass |
-| R601 (132) | One listed main battery | REV-31-1302 | pass |
-| R603 (132-133) | One listed main switch, accessible, clear of moving parts | Switch has no part number or position | can't tell |
-| R604, R605, R609, R610, R613 (133-136) | Fuse, frame isolation, wire size and colour, sensor power | 18 and 22 AWG listed; 20 A fuse listed; no wiring layout | can't tell |
-| R707, R708 (140) | USB cameras must be single-sensor UVC | "USB camera", no model. A UVC webcam would comply | can't tell |
-| R201, G406 (122-123, 105-106) | No mess; no gouging or routine marking of balls | TPU fingers, grip wheels. No test yet | pass |
-| R202, R203 (123) | No hazards; balls and robot removable with power off | Balls sit behind a gate on an enclosed ramp. How they come out unpowered is not stated | can't tell |
-| R204, R305, R801 (123, 125, 141) | No floor grabbing, no ball replicas in construction, no airflow devices | Flywheel only | pass |
-| R401-R403 (126-128) | Two signs, at least 6.5 x 2.5 in., on the frame, 90 degrees or more apart, with colour and number | "Alliance sign holders" only; no size or position | can't tell |
-| G304 (102) | Own side, on a wall, not in a LOADING ZONE or FLOWER, touching 4 pre-loads | Red at x about -13 on the audience wall with 4 loaded | pass |
-| G402 (104) | No disrupting the opponent's AUTO | Start, GARDEN, left FLOWER and LOADING ZONE are all on red's side | pass |
-| G403, G404 (105) | No powered motion after AUTO or after the match | Not stated for the flywheel. Cut power at both ends; coasting is allowed | risk |
-| G405 (105) | No deliberate ejection | Shots aimed at the CELL; misses in scoring attempts are excused | pass |
-| G407 (106) | Control at most 4. Control includes herding with a flat or concave face (glossary p. 167) | See above | risk |
-| G408 (106-107) | Do not control opponent NECTAR | No colour sorting | risk |
-| G409 (107) | Do not catch or deflect spilled balls before they touch something else | The driver waits. But the ramp and hood show no cover, and a TIP caused by its own shots may spill toward the robot | risk |
-| G410, G418.A (107, 110) | No early NECTAR in FLOWERS; enter only from the top | No FLOWER-top scoring | pass |
-| G415, G418 (109, 110) | No grabbing or tangling with field elements; take only POLLEN, only from the bottom | Finger tips sweep 2.1 to 7.1 in. up (assumed); the middle ring underside is 3.55. Fingers could catch the ring or pipes, drag out a low NECTAR, or pull at balls through the side | risk |
-| G417 (109-110) | Move a HIVE only by launching into an upward CELL | (a) Feeding does not stop when the HIVE starts to tip, so later balls can hit the moving CELL's outside. (b) Aim is not said to use only its own HIVE's tag IDs, so it could launch NECTAR at the opponent's HIVE | risk |
-| G426, G427 (114-115) | NECTAR enters by hand, touches the LOADING ZONE tile before any robot | Drive team must not drop it onto a waiting intake | pass |
+| Fault | Small change? |
+|---|---|
+| 3rd NECTAR hits intake core by 0.25 in. | Yes: core 1.4 to 1.0 in. (core size assumed) |
+| NECTAR hits ramp roller 2 core by 0.2 in. | Yes: thinner hub at roller 2 (0.75 assumed). Moving the roller would lose POLLEN grip |
+| Hood with NECTAR hits camera | Yes: drop camera and switch about 0.3 in. (camera size and hood travel assumed) |
+| Ramp roller fingers overlap | Already cleared by moving roller 3 0.25 in. |
+| **Not flagged by the layout:** colour sensor sits at the **3rd** POLLEN, not the 4th | Yes: move it about 3 in. along the path toward the mouth. As placed it reads "full" at 3, and an opponent NECTAR arriving 4th never reaches it (G408). `concept.md` says 8 in. from the gate is clear with 3 POLLEN; by the layout's positions it is not |
 
-The manual is silent on how many motor ports a hub has. It does not forbid software ball counting, but G407's notes encourage systems and guards that prevent a fifth piece.
+None of these breaks the concept. Also for the builder: the 4th POLLEN sits inside the finger sweep, so "hold reversed when full" may throw it out. That breaks no rule.
 
-**Verdict:** fixable.
+**G418 remedy:** drop the FLOWER step, in AUTO and TELEOP, unless a printed FLOWER test shows the fingers touch nothing above the ring. The answer hangs on assumed ring and pipe sizes.
 
-**Most likely inspection failure or penalty:** controlling a fifth ball, or herding extras in the wide mouth, during a spill sweep (G407).
+**Inspection to-do**
+- Signs: two sides, red and blue plates, white numbers (R401-R403). Make plates at least 2.75 in. tall: 2.25 in. numbers need about 0.25 in. of background all round.
+- Wire gauge and colour, 20 A fuse, frame isolation, hub and sensor power (R601-R613).
+- Guard the switch on the rear face from robot contact (R603).
+- Pick a single-sensor UVC camera (R708); set up Wi-Fi and device names (R705, R711).
+- Trial in a sizing box with screw heads and wiring on.
+- Check balls come out with power off (R203).
 
-**Missing information**
-- A second hub, or how 8 motors are otherwise wired (R505).
-- Motor label inside the REV-41-1600 bundle (R501); servo specs for REV-41-3334 (R502).
-- Camera model; main switch part and position; wiring layout.
-- Sign size and position, and the outer width with signs fitted.
-- How balls are removed with power off; whether the ramp and hood are covered.
-- Whether software stops feeding on a TIP, filters tag IDs by alliance, and stops the flywheel at period ends.
+**Verdict:** old **fixable**, new **legal**.
+
+**Most likely penalty:** controlling a fifth ball in the wide funnel during a spill sweep (G407).

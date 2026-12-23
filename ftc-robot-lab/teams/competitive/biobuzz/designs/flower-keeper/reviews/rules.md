@@ -1,60 +1,59 @@
-# Rules inspection: flower-keeper
+# Rules inspection: flower-keeper (recheck after fix round)
 
-Manual TU12. Checked: `concept.md`, `concept.json`, `sketch.svg`, manual text, `field.md` (FLOWER lines), `gaps.md`, `brief.jsonl`, `parts.csv`. Robot sizes are the concept's assumed values. Nothing here is measured. Script checks were not re-run.
+Manual TU12. Checked: the revised `concept.md`, `concept.json`, `sketch.svg`, `layout.md`, `layout.json`, `clashes.json`. Robot sizes are mostly assumed; nothing is measured.
 
-## Main points
+**Gate result: pass.**
 
-1. **Physical limits are not shown (R105.B).** The concept names "soft limits" for the lift and no hard stop. It names no forward stop for the intake arm. Both need one.
-   - Lift: 21.8 in of travel gives 27.5 in. With the same geometry, more than about 23.3 in of travel passes 29 in (computed). The slide has no part number and is only "at least 22 in travel".
-   - Arm: from the sketch, pivot (x 3.9, z 14) to axle (x 4.7, z 4.2) is 9.8 in. Swung forward to level, the roller reaches x 17.0, so the robot is about 28 in long with the tray low (limit 24, computed).
-2. **Early POLLEN in FLOWERS is unsettled (10.5.2, p. 86).** G410 (p. 107) bans only early NECTAR, but p. 86 says FLOWER scoring cannot begin until the last minute "per G410", and that earlier scoring is subject to penalties. The concept plans early POLLEN. Ask the Q&A. `gaps.md` says to treat no FLOWER scoring before 60 s as the main case.
-3. **Nothing physical stops a fifth element (G407).** Three in the tray and one on the ramp relies on the driver counting. In an 11 in tray, three POLLEN take 8.4 in, leaving 2.6 in of a fourth's 2.8 in (computed). More could then sit on the ramp and in the roller.
-4. **Start size holds only with the tray powered up (R102, R103).** Tray low, the robot is 20.3 in long. Holding it with an initialized OpMode is allowed. Width margin is 0.1 in a side, and the ROBOT SIGNS are not yet placed.
+**Actuators:** 6 of 8 motors, 1 of 8 servos. 4 motor ports for 6 motors (each side's drive pair shares a port, 2 allowed per port, R505), so no spare port without an Expansion Hub.
 
-## Findings
+## Earlier findings
 
-| Rule | Page | Requirement (my words) | Concept | Result |
-|---|---|---|---|---|
-| R102 | 119 | Starts within 18 x 18 x 18 in; pre-loads may stick out | 17.8 x 17.8 x 17.7 (table says 17.6) | **risk**: 0.2 in width and 0.3-0.4 in height margin on assumed sizes; signs add thickness |
-| R103 | 119 | Start shape held mechanically or by an initialized OpMode; no push on the sizing tool | Software holds the lift at lip 13 in, helped by elastic | **pass** if INIT holds it without a stalled or overheating motor |
-| R105.A, G416 | 120, 109 | Within 18 wide x 24 long x 29 tall in play | 17.8 x 20.3 x 27.6 intended | **pass** as drawn |
-| R105.B | 120-121 | Limits enforced physically; software does not count | Lift soft limits; no hard stop on lift or arm described | **can't tell**: show both stops (point 1) |
-| R104 | 119 | No weight limit | No claim otherwise | **pass** |
-| R501, R503 | 129, 131 | Listed motors only; at most 8 motors, 8 servos | 6 REV UltraPlanetary HD Hex (REV-41-1600), 1 servo; team has enough | **pass**: the table lists the HD Hex motor as REV-41-1291 and allows other gearboxes |
-| R502 | 130 | Servo within 8 W and 4 A stall at 6 V, pre-approved or documented | REV-41-3334, "needs datasheet"; the manual's example is a different REV number (1097) | **can't tell**: bring the datasheet or find it on the Inspection Quick Reference |
-| R504.C | 131 | Servo changes only as the maker specifies | Continuous mode | **pass** if set the maker's way |
-| R505 | 131 | Approved power devices; 2 motors per hub motor port | Drive pairs share a port: 4 ports for 6 motors | **pass** |
-| R506, R801 | 131, 141 | No solenoids, relays; restricted air devices | None | **pass** (R801 by heading; none used) |
-| R601 | 132 | One approved 12 V battery | REV-31-1302 | **pass** |
-| R603-R613, R701 | 132-136 | Approved switch, wiring, visibility; one controller | Switch REV-31-1387 and hub REV-31-1595 listed "if not already owned"; neither is in `parts.csv`; no wiring plan | **can't tell**: confirm ownership, layout, switch location, wire sizes |
-| R301, R303 | 124 | No bought task-specific mechanisms; bought items one degree of freedom | Plain linear slide pair; rest printed or generic | **pass** (check the slide once chosen) |
-| R201, R204, R305 | 122, 123, 125 | No damage risk, no floor grabbing, no scoring-element replicas in the robot | TPU flaps, no suction | **pass** |
-| R203 | 123 | Elements and robot removable without power | Open tray, liftable arm | **pass** |
-| R401-R403 | 126-127 | Two signs, 6.5 x 2.5 in minimum, 90 degrees or more apart, on the frame | "Sign mounts" only | **can't tell**: give positions (see R102) |
-| G304 | 102 | Start on own side, touching wall, clear of FLOWER and LOADING ZONE, 4 pre-loads | Wall start; 3 in tray, 1 on TILE touching | **pass** |
-| G401-G403 | 104-105 | No AUTO interference; nothing powered between periods | Leave and park. TELEOP INIT may drive the lift to "hold" | **risk** (G403): TELEOP INIT must not move any actuator |
-| G405 | 105 | No deliberate ejection from the FIELD | Pushes balls into a FLOWER at the wall; misses in scoring attempts are excused | **pass** |
-| G407 | 106, 167 | At most 4 controlled, including pushing with a flat or concave face | No sensor or gate; concave funnel front | **risk** (point 3) |
-| G408 | 106-107 | Never control opponent NECTAR | Intake takes either color; driver must see it | **risk** |
-| G409 | 107 | Do not catch HIVE spill before it touches something else | Open-topped tray | **risk**, low: accidental catches are not the target; stay away during TIPS |
-| G410 | 107 | No NECTAR in a FLOWER before the last 60 s (MAJOR FOUL each) | NECTAR only in the last 60 s; tray is last in, first out | **pass** as planned; a ball of the wrong kind poured early would foul |
-| 10.5.2 | 86 | Note on early FLOWER scoring | Early POLLEN | **risk** (point 2) |
-| G415, G406 | 109, 105 | No grabbing or entangling with field parts; no damage | Funnels wrap a FLOWER (allowed). Low tray's lip could catch under the top ring if driven in wrong | **risk**, low: only a driver and software habit prevents it |
-| G417 | 109-110 | Touch the HIVE only with launched elements | Never launches; top 27.5 in, down CELL 30.6 in (`gaps.md`) | **pass**: lower the tray near the HIVE |
-| G418 | 110 | POLLEN and NECTAR in at the top; only POLLEN out at the bottom | Pours in the top; flaps pull bottom POLLEN; avoids low NECTAR | **pass**; flaps must not drag a NECTAR out |
-| G426, G427 | 114-115 | Human enters NECTAR only when allowed, via LOADING ZONE | Enters at last 60 s | **pass** |
+| Earlier finding | Now | Check |
+|---|---|---|
+| R105.B: no hard stops; arm could reach about 28 in | **fixed** | Arm gone. Bolted stops at 12.0 + 10.7 = 22.7 in, which matches the layout poses. The layout draws only one stop, and it sits beside the middle rail, not in its path; the real stops must catch |
+| Early POLLEN in FLOWERS (10.5.2, G410) | **fixed** | Nothing goes into a FLOWER before the last 60 s |
+| G407: no physical limit | **partly fixed** | Ramp sensor, wheel stop and reverse. 4 POLLEN still fit the tray (10.78 of 11.2 in), so a count failure can give 5 |
+| R102/R103: thin width, signs not placed | **fixed** | 17.75 in with sign plates, 0.125 in a side. Start height 17.27 in the layout (17.1 claimed) |
+| G403: TELEOP init might move the lift | **fixed** | AUTO ends tray low; init moves nothing |
+| R502 servo, motor part number | **fixed** | 2.1 A and 1.73 W at 6 V, inside 4 A and 8 W; HD Hex motor is legal (from search results, pages not opened by me) |
+| G418: passed | **I was wrong** | See below. The earlier arm put the roller in about the same place |
 
-Not in this check: opponent-contact rules (G419-G421) depend on driving, not on this design. The open tray, slide rails and swing arm are exposed, and those rules give exposed mechanisms little protection.
+## New: flaps enter the side of the FLOWER (G418, p. 110): risk
 
-**Verdict:** fixable
+The flaps (radius 3.5 at x 2.9, z 4.75) reach x 6.4 above the middle ring. The FLOWER opening starts at x 3.9. So in rigid geometry they sweep 2.5 in into the scoring volume from the open side, where stacked POLLEN or a NECTAR sit. Touching balls while removing from the bottom is tolerated; moving one through the side is not allowed. A small change may clear it: a fixed printed shield over the roller, above the middle ring, at x 3.8 or less. The flaps would then fold on it about 0.9 in from the axle, which needs test 1. This depends on the assumed ring width and on FLOWER position read from a picture.
 
-**Most likely inspection failure or penalty:** failing the expansion check because the lift and intake arm have no described physical stops (R105.B).
+## Layout clashes
 
-**Missing information:**
-- Lift hard stop, and the slide's part number and full travel
-- Intake arm forward and upward stops
-- Sign positions, and the start width with signs fitted
-- Servo REV-41-3334 datasheet or pre-approval
-- Control Hub and switch ownership, wiring layout
-- What physically prevents a fifth element
-- Q&A answer on POLLEN in FLOWERS before the last minute
+| Clash | Clears with | Breaks concept? |
+|---|---|---|
+| Drive motors 0.15 in into pod outer walls | Hole in each wall (the motor ends flush with the outer face, under the sign plate), or a 1-cartridge gearbox. Do not widen the pods | No; hangs on motor length |
+| Flaps against middle ring and pipe | Shield above; trim flaps to y -1.4 to 0.4 for the pipe | Not shown to; hangs on invented pipe positions and on test 1 |
+| Flaps over funnel plate and ramp wall | Trim flaps or lower the walls | No; wall heights assumed |
+| Tray through stopped flaps | Soft flaps bend 0.8 in | No |
+
+## Current rule status
+
+| Rule (page) | Result | Note |
+|---|---|---|
+| R102, R103 (119) | pass | 17.75 x 17.8 x 17.3. Tray low the robot is 21 in long, so whichever OpMode is initialized before the MATCH (AUTO or TELEOP) must hold the tray up. `concept.json` no longer lists that hold |
+| R105, G416 (120-121, 109) | pass | 17.75 wide, 21.0 long, about 28.1 high with 3 NECTAR raised in the layout (limit 29) |
+| R501-R506 (129-131) | pass | See actuator count |
+| R601-R613, R701 (132-136) | to-do | Wiring not designed; nothing prevents it |
+| R707-R710 (140) | pass | Sensors are not USB. If a sensor uses a laser, it must be Class I and non-visible |
+| R201-R204, R301, R303, R305 (122-125) | pass | Plain slide; part number still needed |
+| R401-R403 (126-127) | to-do | Plates 180 degrees apart. 2.6 in tall meets the 2.5 minimum, but 2.25 in numbers with 0.25 in border need about 2.75 |
+| G304 (102) | pass | Wall start, 3 pre-loads in tray, 1 touching |
+| G407 (106) | risk | See above; the funnel front can also herd balls |
+| G408 (106-107) | risk | Intake takes either color |
+| G409 (107) | risk, low | Open tray |
+| G415, G406 (109, 105) | risk, low | Lip under top ring now blocked by the wall sensor, in software only |
+| G418 (110) | risk | New item above |
+| G405, G410, G417, G426, G427 | pass | |
+
+**Inspection to-do:** show both lift stops; taller sign plates; start-hold in the initialized OpMode; wire sizes and colors; switch reachable and shielded from contact; servo datasheet; slide and sensor part numbers.
+
+**Most likely inspection failure or penalty:** a foul for the flaps moving balls in a FLOWER from the side (G418).
+
+**Missing information:** slide part number and stop design; middle ring width, pipe positions and FLOWER position (field CAD); flap test beside a loaded FLOWER.
+
+**Old verdict:** fixable. **New verdict:** legal (inspection), with the G418 play risk to fix.

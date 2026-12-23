@@ -55,9 +55,9 @@
    "why": "share of matches the robot ends inside the LOADING ZONE (held at its low value for this variant)"
   },
   "d_start": {
-   "value": 12,
+   "value": 16,
    "status": "assumed",
-   "why": "inches, concept: drive forward about 12, then launch"
+   "why": "inches, concept: drive forward about 16, then launch"
   },
   "d_auto": {
    "value": 54,

@@ -121,6 +121,11 @@
    "value": 424,
    "status": "assumed",
    "why": "field.md straight lines: shortest closed route from the red LOADING ZONE to 4 FLOWER(s) and back (far, right, audience, left)"
+  },
+  "advance_in": {
+   "value": 6,
+   "status": "assumed",
+   "why": "claim-the-flowers concept after review: a human releases one NECTAR at least 6 in ahead of the robot, which then drives onto it; same rule for every concept loading NECTAR into the robot for a FLOWER"
   }
  },
  "plan": [
@@ -145,16 +150,16 @@
   {
    "period": "driver",
    "action": "one load of 4 NECTAR, one per FLOWER on one route",
-   "seconds": "collect_s+path_in/speed_ips+n*place_s",
+   "seconds": "collect_s+path_in/speed_ips+n*place_s+4*advance_in/speed_ips",
    "points": "n*p_flower*(bonus_pts+(1+flower_staged_in)*flower_pts)",
    "let": {
-    "t1": "collect_s+one1_in/speed_ips+1*place_s+park_slack_s",
+    "t1": "collect_s+one1_in/speed_ips+1*place_s+park_slack_s+4*advance_in/speed_ips",
     "fit1": "max(0,min(1,1+floor((60-(t1))/60)))",
-    "t2": "collect_s+one2_in/speed_ips+2*place_s+park_slack_s",
+    "t2": "collect_s+one2_in/speed_ips+2*place_s+park_slack_s+4*advance_in/speed_ips",
     "fit2": "max(0,min(1,1+floor((60-(t2))/60)))",
-    "t3": "collect_s+one3_in/speed_ips+3*place_s+park_slack_s",
+    "t3": "collect_s+one3_in/speed_ips+3*place_s+park_slack_s+4*advance_in/speed_ips",
     "fit3": "max(0,min(1,1+floor((60-(t3))/60)))",
-    "t4": "collect_s+one4_in/speed_ips+4*place_s+park_slack_s",
+    "t4": "collect_s+one4_in/speed_ips+4*place_s+park_slack_s+4*advance_in/speed_ips",
     "fit4": "max(0,min(1,1+floor((60-(t4))/60)))",
     "n": "fit1+fit2+fit3+fit4",
     "path_in": "fit1*one1_in+fit2*(one2_in-one1_in)+fit3*(one3_in-one2_in)+fit4*(one4_in-one3_in)"

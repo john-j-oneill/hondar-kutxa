@@ -1,18 +1,34 @@
-# Mechanism review: tip-the-hive
+# Mechanism recheck: tip-the-hive (after fix round)
 
-[S] sourced, [C] computed by my script (positions scaled from `sketch.svg`, about +/-0.1 in.), [A] assumed. Overall size, sideways aim and the no-drag shot (193-209 in/s) check out [C].
+[S] sourced, [C] computed by my script from `layout.json`, [A] assumed.
 
-1. **The ramp may not lift balls.** A belt climbing 36 deg only moves a ball that is pressed from above. Belt-to-plate gap is 2.65 in. [C], so squeeze is 0.30 / 0.15 / **0** in. for balls of 2.95 / 2.8 / 2.65 in. (+/-0.15 [A]); a small ball stalls or rolls back. The 12 in. TPU belt has nothing under it, so sag widens the gap further. The roller lets go just where the plate begins (0.01 in. overlap at 2.8) [C]. **Fix:** a printed bed under the belt, a plate on slots or springs set to 0.15 in. squeeze on the smallest ball, and a flexible lip from the plate to the roller.
-2. **The intake as drawn does not reach a FLOWER ball.** Flap tips (3.2 in., axis 4.1 high) touch a 2.8 ball only if the axis gets within 1.31 in. of its centre horizontally [C]. The axis is above the middle ring's underside (3.55 [S: field-55]), and that ring presumably extends well past 1.31 in. from centre (top opening radius is 2.0 [S]), so the shaft hits it first. **Fix:** TPU flaps of about 4.6 in. diameter (reaches if the axis can come within 2.4 in. [C, A]), roller moved back 0.5 in. to stay under 18 in. Pull-out force is taken as fine (`gaps.md` 6).
-3. **Shot spread is unproven.** At the 72 deg exit, speed must hold about +/-4% [C]. Ball size alone moves squeeze from 0.10 to 0.40 in. around the 0.25 setting [C, A], over only 3.7 in. of contact. With drag and spin (15-35 g [A]) the speed rises to about 197-250 in/s over 21-39 in. [C]; wheel rpm stays modest, so an adjustable preset covers the average, not the scatter. At 25 g a fixed 209 in/s works from 19 to 36 in. [C]. **Fix if the test scatters:** more contact (longer hood), sorted balls.
-4. **The flywheel shaft is too short.** The bought hex shaft is 90 mm = 3.54 in. [S: kit list]; the channel inside is already 3.4 in. [A], leaving 1.8 mm per side for two walls, two bearings, the disc and the motor joint. No coupler is listed. **Fix:** buy a longer 5 mm hex shaft (about 130 mm [A]) and a coupler.
-5. **The lower belt roller has no room.** Belt top is 0.65 in. high [C]. A sleeve around a 608 bearing (radius 0.43-0.55) would reach 0.13-0.34 in. below the floor [C]. **Fix:** bare 8 mm rod as the lower roller with bearings outside the channel (about 0.2 in. clearance), checked over TILE seams.
-6. **It can tip back when pulling away.** Weight sits near the rear axle: front lifts at about 0.3 g (0.29-0.35) [C from masses, A], within what the drive can likely do, and that upsets the shot and AUTO. **Fix:** battery under the ramp near mid-length (about 0.47 g) and an acceleration ramp in software.
+## Earlier findings
+| Finding | Status |
+|---|---|
+| 1 Ramp cannot lift small balls | **Fixed** on paper: bed supports the belt [C]; sprung 2.50-3.00 gap squeezes a 2.65 ball 0.15. Feed untested |
+| 2 Flaps miss the FLOWER ball | **Not fixed** (below) |
+| 3 Shot spread | **Unchanged**, unproven: about +/-4% speed with squeeze varying 0.10-0.40 [C, A] |
+| 4 Flywheel shaft short | **Fixed**: 135 mm shaft [S: kit list]; the 5.31 in. stack just fits |
+| 5 Lower roller below floor | **Fixed**: bare rod, about 0.2-0.3 clear [C] |
+| 6 Tips back | **Fixed**: about 1.0 g [C, A masses] |
 
-Still needs datasheets: HD Hex plus UltraPlanetary length, grip wheel width (must fit the 3.4 in. channel), Control Hub and battery placement (drawn in a 2.7 x 9 x 3 in. space).
+## Still wrong, worst first
+1. **FLOWER pickup fails as drawn.** (a) The ring hole is 2.79 and the ball 2.8, but the ball cannot rest on a 0.43 ring: it drops inside and sits on the TILE (centre 1.4) [C]. The flaps then miss by 0.02 at the stated stop. (b) The 1.0 hub, axis 4.1, hits the middle ring (underside 3.55 [S]); clearing it needs the axis 2.83 from the ball, past the 2.67 reach limit [C; ring radius 2.4 A]. (c) The NECTAR bar meets the second stacked POLLEN about 0.6-1.1 before the flaps reach the bottom one, so it must wedge under the stack and lift it. It passes the ring by only 0.08.
+   **Small change:** flaps on the bare 8 mm axle (no hub), axis 3.15 high and 0.7 further forward, 3.8 dia.; delete the bar and narrow the mouth to 3.3 so NECTAR cannot enter. Axle top is 3.31, under the ring at any distance; reach is 2.8; floor ball passes 0.19 under the axle; length 17.95 [C]. Costs capture width; untested.
+2. **Last small ball may stall before the wheel.** Plate pressure ends 0.5 in. of travel before the wheel touches a 2.65 ball (none for 2.8 or more) [C]; earlier balls are pushed by the next. Extend the plate about 0.5 rearward, checking it clears the wheel.
 
-**Verdict:** fix
+## Layout clashes (none breaks the concept)
+| Clash | Small change |
+|---|---|
+| Intake motor into right side plate, 0.45 | Hole in the plate and space the sign out 0.1 (motor length is a placeholder) |
+| Clear plate and lip inside flap circle, 0.7-1.0 | Cleared by change 1 (axis is then 2.7 from the plate end, flaps 1.9 radius) |
+| Flaps and hub into middle ring; flaps and bar into stacked ball | Change 1; soft flaps only brush the stack |
+| Drive output 0.6 short of wheel | Hex shaft. The fix round dropped the 90 mm shaft pack from the parts list: put it back |
 
-**Most likely failure:** Balls stall or creep on the ramp, or reach the flywheel unevenly, because a rigid fixed-gap belt and plate cannot take up ball size, belt sag and printed-part error.
+Also tight: flywheel motor 0.30 from the side plate (motor length assumed; a hole clears it). Flaps folded 1.6 into the fourth ball on the same motor as the belt: watch for stall.
 
-**Cheapest test that would settle it:** A cardboard or scrap ramp at 36 deg with a real belt, two rollers, a drill and a plate shimmed to gaps of 2.5, 2.65 and 2.8 in., feeding 4 real POLLEN 20 times; then the launcher module alone, 50 shots, for scatter.
+**Old verdict:** fix. **New verdict:** fix.
+
+**Most likely failure:** the intake cannot take POLLEN from a FLOWER, leaving only pre-loads and floor balls.
+
+**Cheapest test that would settle it:** a printed FLOWER bottom and three stacked POLLEN, with the flap roller on a hand-pushed cart at both axis heights, 20 tries each; then 4-ball ramp feed with mixed sizes and 50 launcher shots.

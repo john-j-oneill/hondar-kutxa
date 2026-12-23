@@ -1,18 +1,34 @@
-# Mechanism review: fill-the-garden
+# Mechanism review: fill-the-garden (after the fix round)
 
-(S) sourced, (C) computed by my script, (A) assumed. The pen, gate and two-motor drive are simple and can work. Gate torque is small (about 0.1 Nm for an 80 g bail (C, A), no datasheet checked), size limits are met as drawn, and printed parts fit a 250 mm bed (A). Set pre-loads overlap the GARDEN by 0.9 in (C).
+(S) sourced, (C) computed, (A) assumed. d = inches behind the cheek tips. The pen, the over-the-top gate and the two-motor drive work and fit on paper. The layout reports no overlaps.
 
-## Findings, worst first
+## Earlier findings
 
-1. **The pen cannot place a 5th POLLEN beside our pre-loads.** The concept gives a 0.25 in window; that is for a ball set by hand. Pre-loads end at X -49.25 (C). A ball held in the pen must sit a cheek width (0.25) further right, so its centre is at -47.6 or more, which is also the last position that counts (C). Window: 0. Any build or aim error either bumps the pre-loads or misses. **Fix:** plan on 4 balls unless the strip has been cleared. A thinner 0.1 in cheek gives only 0.15 in.
-2. **Oversize balls break the pen fit.** At +0.15 in diameter (A, gaps.md), 4 POLLEN need 11.8 in against 11.6 inside, so the 4th does not fit the row. Four staged balls then reach X -60.2, and the left cheek set at -60.7 runs 0.5 in into them (C). **Fix:** make the pen 12.0 in inside, and set the start position from the actual 4th staged ball (0.1 in gap), not from the corner. The 4th pre-load still counts (C).
-3. **Raising the gate "1 in short" leaves no room.** The bar's centre reaches 0.96 in past the cheek tips, or 1.16 with its 0.2 in radius (C, radius read from sketch). It strikes the wall by 0.16 in. **Fix:** raise it at least 3 in short. The balls are still pushed by the back bar.
-4. **The gate arms and servo have no place in the width.** Inside the cheeks, a lowered arm runs through a NECTAR at the end of the row (1.1 in from its centre, radius 1.8) (C) and takes pen width. Outside, the pen grows to about 12.6 in or more (A, 0.25 arms) and a lowered arm hits staged balls 0.1 in away. **Fix:** arms and servo outside, above 3 in at the hinge, and gate up before the pen comes within 3 in of the wall beside staged balls (same rule as 3).
-5. **The drive motors are not drawn.** Two HD Hex + UltraPlanetary units end to end must share about 11.4 in between wheels and bearing blocks (A), so each must be 5.7 in or less. Their length is not in the files read and no gear ratio is chosen. **Fix:** check REV's drawing. If too long, stagger them front to back, which the 13.5 in body has room for (A).
-6. **NECTAR clearances are near zero at +0.15 in.** The 3.75 in ball has 0.05 under the 3.8 deck, and is 0.05 too deep for the 3.9 pen with the bar down (C). **Fix:** raise the deck to 4.0 and deepen the pen to 4.0.
+| Finding | Status | Check |
+|---|---|---|
+| 1. No 5th ball beside the pre-loads | Accepted | The concept now plans on 4. The limit remains. |
+| 2. Oversize balls (2.95) | Fixed | 11.8 in a 12.0 pen (C). Started from the real 4th staged ball, the 4th pre-load still reaches into the strip (C). |
+| 3. Raised gate clips the wall | Fixed, relies on the driver | Flap reaches 0.60 past the tips at about 25 degrees (C; concept says 0.56). Raising 2 in short leaves 1.4. |
+| 4. Arms and servo had no width | Fixed | Arms at 4.8 pass over the back bar (top 4.5) and the balls; flap is 0.1 inside each cheek (C). |
+| 5. Motors may not fit | Fixed | Side by side, each has about 11 in of length. Fails only if the cross-section reaches 2.8 (A; check REV's drawing). |
+| 6. NECTAR clearances | Fixed, barely | 0.25 under the deck, 0.05 in the closed pen (C). The flap would only rest on an oversize ball. |
 
-**Verdict:** fix
+## What is still open, worst first
 
-**Most likely failure:** The pen or gate bumps the staged or pre-loaded balls in the tight strip, so deliveries add nothing beyond the 4 pre-loads.
+1. **The raised gate may fall before INIT.** It must be placed raised, tips on the wall. Gravity puts about 0.1 Nm on the hinge (C; 100 g of flap and arms, A), and an unpowered servo's holding torque is unknown. If it drops, the flap rests on the wall, and powering up drives it into the wall and shoves the robot back up to 0.6 in. **Fix:** tighten a lock nut on the pivot bolt until the gate stays up by itself; check the servo still lifts it.
+2. **Cheek joints are not designed.** A 0.25 in cheek takes every wall hit, 4.2 in out from its screws, with 0.1 in to the flap. A bent cheek catches the flap on its top. **Fix:** a flange outboard at the back bar end (behind d 2.95, so it misses staged balls), two screws each.
+3. **Flap arms are thin** (0.2 deep, placeholder): about 0.08 in of sag (C, A). Harmless; make them 0.4 deep.
+4. **AUTO turn after 6 in back:** the nearest cheek corner comes to about 4.6 in off the wall (C; turn centre at the rear wheels, A), against pre-loads reaching 4.2. **Fix:** reverse 8 in.
+5. **Build details:** the 135 mm hex shafts must be cut into short stubs (layout), and the front inner supports are not in the printed list. The offset rear axles are only needed if the motors are too long to sit in line (10 of 12.2 at the placeholder 4.35, A); a common axle removes the scrub.
 
-**Cheapest test that would settle it:** A cardboard pen (12 in inside, with side arms) on a pushed cart, a taped 23 x 2 in strip against a wall and 9 real POLLEN: set 4 pre-loads, back away, then try to add a 5th, 20 times, counting balls in the strip each time.
+## Layout items
+
+- **Gate swing against a wall:** cleared by finding 1 and the 2 in rule. Does not break the concept.
+- **Pen 0.8 past the strip's end:** harmless. The pre-loads can all sit in or partly in the strip.
+- **Tight fits** (0.05 NECTAR, 0.10 flap and staged ball): print tolerance can use them up. Widen or file at build; the 0.10 to the staged ball depends on setting by the feeler.
+
+**Verdict:** old **fix**, new **keep**
+
+**Most likely failure:** A delivery or setup nudges balls in the tight strip, through a skewed approach or a gate that has dropped or snagged.
+
+**Cheapest test that would settle it:** Print one cheek, the flap and arms, mount them with the servo on cardboard, check the gate stays up unpowered and closes freely, then push it on a cart to a taped strip 20 times with real POLLEN.

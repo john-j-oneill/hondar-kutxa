@@ -1,48 +1,39 @@
-# Rules inspection: claim-the-flowers (manual TU12)
+# Rules inspection: claim-the-flowers, after the fix round (manual TU12)
 
-No rule is clearly broken by the design as described. It is not ready to pass: the height margin is very small, stray POLLEN can get into the tray, the hand-loading routine invites human fouls, and several electrical items are not specified.
+**Gate: pass.** Nothing in the changed design breaks a rule. One layout clash stops the lift from moving as drawn. That is a build problem, and it has to be fixed without breaking the size limits.
 
-Fixes needed:
-1. **Height.** Keep real slack under 29 in. My check: upper pivot 16.7 + 14 x sin 56.7 = 28.4 in. at the arm end. A square 0.9 in. arm end reaches 28.65; a rounded 0.45 in. boss reaches 28.85, leaving 0.15 in. (about 4 mm) for print tolerance, joint hardware and play in the hard stops.
-2. **POLLEN in the tray.** The 3.25 in. roller gap lets a 2.8 in. POLLEN in. Five POLLEN in a line (14.0 in.) fit the 15.5 in. tray, and a POLLEN behind a NECTAR would not simply roll out.
-3. **Loading.** Write the human routine so the hand releases NECTAR inside the LOADING ZONE before the robot touches it, and never touches the robot, the wall, or a ball that is on the tiles.
-4. **Unspecified items.** Name the main switch, show where the two signs go, and check the servo specs.
+## Checks on the changed design
 
-Length checked: lowered and raised, the lip is 17.5 in. from the rear; at level the tray sits 14 x (1 - cos 56.7) = 6.3 in. further back, which gives the concept's 21.8 in. (limit 24).
+| Rule (page) | Requirement | What I found | Result |
+|---|---|---|---|
+| R102, R103 (119) | 18 in. cube at start, self-supported | 17 x 17.5 x 17.2 (layout: 17.0 high). Tubing must be tuned so the unpowered tray rests down | pass |
+| R105, G416 (120-121, 109) | 18 x 24 x 29 in., held physically | Top 28.2 (16.2 + 14 x sin 55.6 + 0.45; roller and finger servo also 28.2). Longest about 21.7 at mid-lift. Hard stops both ends | pass |
+| R501, R503 (129, 131) | Listed motors, at most 8 (team 4) | 3 motors, REV-41-1291 inside REV-41-1600. 3 of 4 Control Hub motor ports | pass |
+| R502, R503, R505 (130-131) | 8 W and 4 A servos, at most 8 (team 4), approved power | 2 x REV-41-3334, 1.73 W, 2.1 A, on hub servo ports | pass |
+| R601, R603, R701 (132-133, 136) | Approved battery, switch, controller | REV-31-1302, REV-31-1387 on left pod rear, REV-31-1595 | pass |
+| R401 (126) | Two 6.5 x 2.5 signs, 90 degrees or more apart | Opposite pod faces. Pre-loaded POLLEN cover part of each at the start | pass; to-do |
+| G304 (102) | Start position and pre-loads | 4 POLLEN touch the pod faces, tray empty, against the wall | pass |
+| G407 (106) | Control at most 4 elements | 3.05 rail slot: a POLLEN is not lifted. The lowered tray can still gather POLLEN | risk (low) |
+| G409, G417 (107, 109-110) | No catching from a TIP, no HIVE contact | Route legs stay outside the frame and CELL footprints (checked from field.md positions). Never drives under | pass |
+| G410 (107) | NECTAR in FLOWERS only in the last 60 s | "Place" locked until then | pass |
+| G425, G427 (114-115) | No human contact with robot, wall or a ball on the tiles | Ball released 6 in. or more ahead of a stopped robot, hand withdrawn | pass (drive practice) |
 
-## Findings
+## Earlier findings
+- **Height margin:** fixed (0.15 to 0.8 in.).
+- **POLLEN in the tray:** partly fixed. Lifting leaves POLLEN behind, but the lowered tray can still hold several. The layout's rear tabs (assumed size) leave a 2.4 in. gap, so a 2.8 in. POLLEN would **not** pass between them as the concept says. This does not change the result.
+- **Hand loading:** fixed. Drivers should drop the ball, not set it down.
+- **Switch, signs, servo specs:** fixed or settled.
+- **HIVE contact:** fixed by the route.
 
-| Rule | Page | What the rule requires | What the concept does | Result |
-|---|---|---|---|---|
-| R102, R103 | 119 | Starts inside an 18 in. cube, still and self-supported | 15 x 17.5 x 17.2. Tray rests on tiles. Counterbalance "tuned by hand": too much tubing would lift the arms unpowered | pass (check balance) |
-| R105, G416 | 120-121, 109 | After start within 18 x 24 x 29 in., held physically, not by software | 15 x 21.8 x 28.7, hard stops at both ends. Margin 0.15 to 0.3 in.; signs, wiring and bolt heads not shown in the check | risk |
-| R501, R503; brief 4 motor limit | 129, 131 | Listed motors only, at most 8 (team: 4) | 3 x REV-41-1600 (HD Hex with UltraPlanetary). Table lists the HD Hex as REV-41-1291; show the kit motor is that one | pass |
-| R502, R503; brief 4 servo limit | 130-131 | Servo at most 8 W and 4 A stall at 6 V; team at most 4 | 2 x REV-41-3334. Not among the named examples; specs not in the files | count pass; specs can't tell |
-| R504 | 131 | No servo changes except as the maker specifies | Roller servo run continuous; mode "needs check" | can't tell |
-| R505 | 131 | Actuators only on approved devices, 2 per port | 3 motors, 2 servos, Control Hub | pass |
-| R601 | 132 | One approved 12 V main battery | REV-31-1302 | pass |
-| R603 | 132-133 | One approved main switch, accessible, protected | "needs part number", location not given | can't tell |
-| R605, R609, R610 | 133-135 | Frame carries no current; wire sizes and colours | Wiring not described | can't tell |
-| R606 | 134 | Electronics and hub lights can be shown | Hub in a side pod; access not described | can't tell |
-| R701, R901 | 136, 141 | One Control Hub (or phone plus Expansion Hub); approved Driver Station | REV-31-1595. Driver Station and gamepads not listed | pass; DS can't tell |
-| R101, R301, R303, R305 | 118, 124-125 | Team-built; no bought game mechanisms; no game balls as parts | Printed mechanisms, simple bought parts | pass |
-| R201, R202, G406 | 122-123, 105 | No sharp, messy or hazardous parts; no damage | Chain, tubing, TPU roller. Edges and chain guard not described | pass (check at build) |
-| R203 | 123 | Balls and robot removable with no power | Open tray; lift can be moved by hand (not stated) | pass (likely) |
-| R204, R506, R801 | 123, 131, 141 | No floor grabbing, solenoids or air | None | pass |
-| R401-R403, G414 | 126-128, 108 | Two 6.5 x 2.5 in. signs, at least 90 degrees apart, readable | Two printed sign plates; position not given. Arms and towers may hide them | can't tell |
-| G304 | 102 | Own side, touching wall, not in LOADING ZONE or FLOWER, 4 POLLEN touching robot, motionless | As described | pass |
-| G403, G404 | 105 | No powered movement in transition or after 0:00 | Stated in software list | pass |
-| G407 | 106 | Control at most 4 scoring elements | 4 NECTAR fill 14.4 of 15.5 in. POLLEN, including own pre-loads left loose, can enter; a mix or 5 POLLEN could be held. No guard or sensor | risk |
-| G408 | 106-107 | Never control opponent NECTAR | Loads only own NECTAR by hand; tray would also take a stray opponent one | pass (driver care) |
-| G409 | 107 | Don't catch balls falling from a TIP | Tray is open on top and the route crosses the field. Accidental catches are not the target | risk (low) |
-| G410 | 107 | No NECTAR into a FLOWER before the last 60 s | Loads early, places only after 1:00. A servo or driver error early is a MAJOR FOUL per NECTAR | pass (procedure) |
-| G415 | 108-109 | No grabbing or attaching to field elements | Open V that rests against the FLOWER; the manual allows concave alignment shapes | pass |
-| G417 | 109-110 | Touch the HIVE in no way but launched balls, including through a held ball | Drives slowly with tray raised, top 28.7 in.; down CELL lowest point 30.6 in. (1.9 in. nominal, field +/- 1) and the frame is mid-field. Path under or around the HIVE not given | risk |
-| G418 | 110 | Balls enter FLOWERS only from the top; don't meddle | Drops into the top ring | pass |
-| G425 | 114 | Drive team must not contact the robot, a ball touching robot or tile, or field elements | Human "sets" NECTAR on the tile just ahead of the funnel while the driver nudges forward | risk |
-| G426 | 114 | NECTAR entered only after own TIPS or at 60 s | Loads 4 at 1:00, earlier only after partner TIPS | pass |
-| G427 | 115 | NECTAR touches the LOADING ZONE tile before any robot or field element, no tools | Human sets it on the zone tile; a funnel or ball near the zone edge could break the order | risk (low) |
+## Layout clashes
+- **Roller servo against the left tower and both arms:** real; the lift cannot travel. The 1.5 in. body is sourced, its position assumed. A small change should clear it: move the servo inside the tray walls, behind the roller and beside the finger servo, and drive the roller by gears or a belt. Its top must stay at or below the finger servo's (about 5.1 in. with the tray down) to keep 28.2 raised. Mounting it above the roller would go over 29. I have not run a sweep on this.
+- **Tubing against the servo:** clears with the same move (tubing position assumed).
+- **40T sprockets:** as modelled outboard there is no overlap and no size limit is affected. This depends on the placeholder motor size.
 
-- **Verdict:** fixable.
-- **Most likely inspection failure or penalty:** the raised lift measures over 29 in. because the design leaves only 0.15 to 0.3 in. of margin (R105).
-- **Missing information:** REV-41-3334 torque, speed and stall current, and its continuous mode; main switch part and position; sign positions; wiring, hub placement and Driver Station; hard stop design and tolerance; highest point including hardware and wires; driving route relative to the HIVE with the tray raised.
+## Inspection to-do
+Team number and colour on both signs; keep the POLLEN from covering them; wire sizes and colours (R609, R610); hub lights visible (R606); Driver Station and gamepad (R901); set the servo to continuous mode only as the maker specifies (R504); measure height with wires and bolt heads fitted; re-check size after moving the servo.
+
+- **Old verdict:** fixable.
+- **New verdict:** legal (gate: pass).
+- **Most likely inspection failure or penalty:** a drive-team hand touches a NECTAR on the tiles, or the robot, during loading (G425).
+- **Missing information:** REV-41-3334 continuous mode; new roller drive position; real motor length; hard stop tolerance.

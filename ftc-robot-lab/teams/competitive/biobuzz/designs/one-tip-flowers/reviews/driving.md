@@ -1,86 +1,72 @@
-# Drive coach review: one-tip-flowers
+# Drive coach review: one-tip-flowers (after the fix round)
 
-These are opinions from judgment. Nothing here was built or tested.
+Opinions from judgment, using the revised concept and the blocky layout. Nothing was built or tested. Launching with a flat bumper against the audience wall is still the best part.
 
-The launch position is good. Bumpers on the wall set distance and heading, and the CELL is 20 wide for a 2.8 ball, so a driver a few inches off sideways should still hit. My worries are inside the robot and at the FLOWER.
+## Earlier findings
 
-## Objections, worst first
+| Finding | Status | Check |
+|---|---|---|
+| 1. First ball waits on the wheel | Partly fixed | A gate is the right answer, but the drawn finger swings into the flywheel before it clears a POLLEN (about 0.8 deep) |
+| 2. Long placing chain, tight backstop | Partly fixed | Backstop margin now 1.13 to 1.15, over the +/-1 tolerance. The chain and the pushable tail remain |
+| 3. GARDEN pickup misses | Not fixed as drawn | The roller now reaches, but the left side frame sits 1.65 inside the mouth and the ball hits it |
+| 4. Robot forgets what it holds | Partly fixed | The gate sensor protects the NECTAR lockout. The mouth count can still be wrong |
+| 5. Arching and two sizes | Partly fixed | Sprung floor gone. Funnel arching remains, and NECTAR now overlaps the bare shafts by 0.26 |
 
-**1. The first ball waits against the wheel that launches it. (hunch)**
-- What happens: it rests on the stopped flywheel. On "fire" the wheel spins up with the ball already touching it. One motor drives both roller and conveyor, and nothing gates or senses the ball at the exit.
-- When: the first shot of every load, and every "one ball per press" at a FLOWER.
-- What the drivers see: a dribbled first shot, then a press that feeds nothing or two balls.
-- Test (under 1 h): drill-driven wheel against a board, ball resting on it, start the drill, 20 tries. Then step balls in with a hand crank and count singles.
+## What is still wrong, and the layout clashes
 
-**2. Placing is a long chain on a lifted, cantilevered carriage. (test it)**
-- What happens: lift, flap, V seat, slow flywheel and feed must all be right. The flap clears the backstop by about 0.5, but the field tolerance is +/-1, so droop or a tall FLOWER stops the robot short. A NECTAR has 0.2 a side in the ring. The omni rear lets an opponent swing the tail off the ring. A hit while raised lands on printed sliders.
-- When: every FLOWER trip.
-- What the drivers see: V touching but not seated, balls dropping behind the ring, lift stuck part-way. This is my guess for the three weeks of fixing, and the sliders are not a few-minute repair without spares.
-- Test: cardboard flap on a stick at 22.75 to 23.75 over a mock ring and backstop; drop 30 balls of each size.
+| Problem | Small change, or broken? |
+|---|---|
+| Gate hits flywheel; gate shaft runs through a flap wheel | Small: a pin that drops out through a slot in the rigid floor. **Test it:** 20 single releases with balls touching, since two may go |
+| NECTAR on the shafts. **Test it:** it may wedge, and then only the hatch clears it | Small if the real flap wheel is bigger than the assumed 2.0: raise the shafts about 0.3. Raising them alone loses POLLEN grip |
+| Left frame, funnel and bumper in the mouth | Small: start the left frame behind the intake and drop the left bumper (frame height is from the sketch) |
+| One bumper left for squaring | Small: make the right bumper wide and proud of the fins (1.5 past the chassis), or launches start crooked |
+| Centre fins overlap the FLOWER middle ring by 1.25, sides by 0.5 | Probably not broken: the shaft is below the ring and TPU folds. **Test it:** this drag is on the conveyor motor |
+| Rails pass through the funnel on the way up | Small: slot the funnel walls (funnel size is a placeholder) |
+| Left slider sits in the side frame when down; arm stops have no mount | Small: notch the frame, add a bracket |
 
-**3. The GARDEN pickup does not work as written. (confident, from the concept's dimensions)**
-- What happens: a 9 roller centred on a 16 robot starts 3.5 in from the robot's side. A POLLEN against the wall reaches only 2.8 from it. Driving along the wall, the intake misses every one.
-- When: AUTO's second volley, and in driver control.
-- What you see: the robot slides past the line of balls, or has to turn in nose-first and back out. That costs time the AUTO plan says it has only "if time allows". 4 pre-loads plus these 4 is also only the middle estimate for the first TIP.
-
-**4. The robot's memory of what it holds will be wrong. (hunch)**
-- What happens: one colour sensor at the mouth counts holed balls. Two arrive together, or the driver reverses to clear a jam, and the count and colour order are lost.
-- When: scrambles, and the last minute.
-- What you see: a fifth ball aboard, or NECTAR going out when the driver expected POLLEN, which before 1:00 is a MAJOR FOUL (G410). Nobody can see into the channel from the drive station.
-- Test: sensor on a ramp; 50 balls, including pairs and back-and-forth passes.
-
-**5. Two sizes, one sprung floor, one channel. (test it)**
-- What happens: two POLLEN arch across the 3.9 funnel mouth. A NECTAR (0.15 a side) pushes the floor down, so a POLLEN next to it may lose the flap wheels and stall or roll back.
-- What you see: motor running, nothing coming out. Reverse should usually clear it.
-- Test: cardboard channel at 65 degrees, one driven shaft, 30 mixed feeds with a dented ball.
+None of these needs a different concept. Together they are the first weeks of fixing, and the lift, funnel and gate all have to be redrawn.
 
 ## Counts
 
 ### C5: reliability
 
-| Item | Powered function |
+| Powered function | Count |
 |---|---|
-| 1 | Intake roller and conveyor (one motor, counted once) |
-| 2 | Flywheel |
-| 3 | Carriage lift |
-| 4 | Exit flap servo |
+| Intake roller and conveyor (one motor) | 1 |
+| Flywheel, with its feed gate (part of that hand-over) | 1 |
+| Carriage lift | 1 |
+| Exit flap | 1 |
 
-4 functions: starting score 2. The main action counted is FLOWER placing plus launching. Launching alone would not need the lift.
+4 functions: starting score 2. Stuck places the drivers can't clear: 0, assuming the shaft and gate changes above. If NECTAR wedges under a shaft it is 1. Counting the gate servo as its own function would also lower the score to 1.
 
-| Place a ball could stick | Clearable from the station? |
-|---|---|
-| Funnel and channel | Yes, reverse |
-| Flywheel nip | Yes, lower and reverse |
-| Flap trough or FLOWER top | Yes, raise flap, run forward, drive off |
-| Dropped ball under the raised carriage | Probably, by moving the robot (my judgment; check in CAD) |
-
-Places not clearable: 0. **C5 before share: 2**
+**Before 2, now 2.**
 
 ### C6: driving difficulty
 
 | Line-up | Guide |
 |---|---|
-| 1. Launch spot on the audience wall | Wall; sideways by eye |
-| 2. Collect loose balls (TILES, GARDEN, NECTAR from the LOADING ZONE) | Funnel |
-| 3. Collect from a FLOWER bottom | Nose into FLOWER; sideways by eye |
-| 4. Place into a FLOWER top | V seat |
+| Launch spot | Wall; sideways by eye |
+| Collect loose balls (TILES, GARDEN, LOADING ZONE) | Funnel; the wall in the GARDEN |
+| Collect from a FLOWER bottom | Nose in; sideways by eye |
+| Place into a FLOWER top | V arms |
 
-4 kinds: starting score 2. I did not take off 1: the V guides placing. FLOWER-bottom pickup has no sideways guide, but I can't show it needs better than 1 in. **C6 before share: 2**
+4 kinds: starting score 2. No deduction. **Before 2, now 2.**
 
 ### C7: can this team build it
 
 | Group | Items | Count |
 |---|---|---|
-| Moving assemblies | fin roller arm; conveyor with sprung floor; flywheel; exit flap; lift | 5 |
-| Sensor software | flywheel velocity hold; lift presets by encoder; colour count and reject; AUTO by encoders and IMU | 4 |
-| Bought, not in `parts.csv` | cord; elastic bands; colour sensor (cables excluded as wiring) | 3 |
+| Moving assemblies | fin roller arm; conveyor; flywheel arm with gate; exit flap; lift | 5 |
+| Sensor software | velocity hold; lift presets; mouth count and reject; gate NECTAR lockout (new); AUTO by encoders and IMU | 5 |
+| Bought, not in `parts.csv` | cord; springs or elastic; colour sensor | 3 |
 
-12 new things: **C7 before share: 0.** If the two built-in-encoder features did not count, it would be 10 and score 1. I counted them because they rely on a sensor.
+13 new things: starting score 0. **Before 0 (12 things), now 0.**
 
-## Scorecard scores (before the scoring share)
+## Scores before the scoring share
 
 **C5: 2. C6: 2. C7: 0.**
 
-- **Verdict:** fix
-- **What dies first:** the hand-off into the flywheel, where a ball sits on a stopped wheel with nothing to gate it, so shots and single feeds come out uneven.
-- **What I'd steal from this:** launching with the bumpers squared on the audience wall, which needs no aiming.
+- **Old verdict:** fix
+- **New verdict:** fix
+- **What dies first:** the feed gate, which as drawn hits the flywheel before it lets a ball through.
+- **What I'd steal from this:** squaring on the audience wall to launch, with no aiming.

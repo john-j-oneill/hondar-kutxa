@@ -1,21 +1,32 @@
-# Mechanism review: one-tip-flowers
+# Mechanism recheck: one-tip-flowers (after the fix round)
 
-Inputs are sourced (field, limits), computed (my script, from concept and sketch coordinates) or assumed (marked). Launch speed (208 in/s, window +/-4.8 %, drag ignored), start box, 29 in. height, 24 in. length (about 0.8 spare) and motor count all check out. Nothing here kills it. Worst first.
+Numbers are computed by my scripts from concept and layout positions, on sourced field sizes. Robot and FLOWER ring sizes are mostly assumed. The flap model ignores friction and bounce.
 
-1. **FLOWER bottom intake does not reach.** A POLLEN passes into the 2.79 lower ring and rests on the TILE, centre z 1.4 (computed). With the axle at its lowest (z 3.5), over the ring's front edge 2.4 from the ball (sourced), 1.5 fins miss it by 0.29 (0.02 if it sits on the ring, z 1.83). The concept's "1.47 reach at z 3.2" is above the top of the ball (2.8). **Fix:** centre fins radius 2.0 and axle stop z 2.8 (overlap 0.6), hub under the 3.55 opening.
+## Earlier findings
 
-2. **The sprung floor hits the FLOWER while placing.** Raised, the flywheel contact is at z 21.4, level with the ring top (21.5). NECTAR pushes the floor back 1.0, which is 0.9 toward the FLOWER: face 17.0 becomes 17.9, ring front is at 17.5 (computed). The open V does not help, as the ring itself is in the way. The robot is shoved off the seat or NECTAR wedges. **Fix:** make the floor rigid at the wheel and spring the flywheel away from it instead, or add 1.0 of stand-off.
+| Finding | Status |
+|---|---|
+| 1. Fins miss the POLLEN | **Fixed.** r 2.0 at z 2.8 overlaps 0.62 and the chassis clears the ring by 1.7. The fin tops meet the ring front (1.25 over the 3.55 opening; ring size assumed), so TPU fins must fold and the hub stay under. A weak arm spring would let the roller ride up: at z 4.2 it misses. |
+| 2. Sprung floor hits FLOWER | **Fixed.** Floor rigid, 0.4 to 0.5 clear (+/-0.5). |
+| 3. Grip and stall | **Partly.** 0.35 squeeze on both sizes and about twice the rim force. See new problem 2. |
+| 4. Sizes land apart | **Fixed on paper.** POLLEN lands s 19.87, NECTAR 19.45, but only above about 55 in/s exit (NECTAR 40). Slower, the ball never rides the flap and lands by speed (POLLEN s 19.1 at 35). The 35 I assumed before was too low. |
+| 5. Lift may hang | **Fixed** (pull-down cord); binding still to test. |
+| 6. Hand-over not drawn | **Partly.** Drawn true size. With the axle at 2.8 a POLLEN leaves the fins about 0.25 before shaft 1 takes it, and shaft 3 to flywheel overlaps by only 0.06. Move shaft 1 down 0.3 and shaft 3 up 0.3. |
 
-3. **Flywheel grip is wrong for both sizes.** POLLEN gets 0.2 squeeze, so +/-0.15 diameter (assumed, gaps.md 5) gives 0.05 to 0.35, against a +/-4.8 % speed window. NECTAR gets 1.0 squeeze, yet placing needs roughly 6 % of motor speed (380 rpm, computed from about 35 in/s exit, assumed). A direct HD Hex has about 0.105 Nm stall (assumed, check datasheet), or 2.3 N at the rim: it stalls if NECTAR needs more than about 2 N. A 3:1 cartridge (2000 rpm) is too slow for the 2240 rpm launch. **Fix:** the sprung flywheel from 2, set for about 0.35 squeeze on each size if the travel allows.
+## New problems and layout clashes, worst first
 
-4. **One flap surface places the two sizes in different spots.** A surface giving POLLEN a 2.0 centre radius gives NECTAR 1.6, so NECTAR leaves about 0.4 nearer the robot, with 0.2 a side in the ring (computed). Sideways, the 3.9 channel lets POLLEN wander +/-0.55 against 0.6 ring clearance, before slider play. The ring may funnel some of this in (unproven). **Fix:** V-section flap floor to centre balls, and set the seat distance from drop tests with both sizes.
+1. **NECTAR hits the bare conveyor shafts** (3.34 clear, 3.6 ball, floor now rigid). **Small change:** shafts 3.75 off the floor with about 2.5 flap wheels. Hangs on the assumed 2.0 wheel.
+2. **The flywheel arm tightens itself.** Pivoting on the drive gear, motor torque swings the wheel into the ball: up to 0.30 Nm (assumed motor data), like 7 N of ball force. POLLEN is held by the stop, but NECTAR can be squeezed past 0.35, up to 1.15, and jam. **Small change:** carry the motor on the arm, or test and stiffen the arrangement. Depends on the pivot position.
+3. **Gate finger hits the flywheel** before clearing a ball (about 75 to 88 deg), and its shaft runs through flap wheel 3. **Change:** a gate entering through the side wall. A redesign of one small part, not of the concept.
+4. **Left frame in the mouth, funnel and GARDEN ball.** **Small change:** end that rail behind the funnel (about s 3.5; the wheel axle at s 5.3 stays held) and drop the left bumper. Square up by IMU.
+5. **Rails pass through the funnel; left slider sits in the frame.** **Small change:** notch each funnel wall where the rail passes; move the left rail 0.4 inboard or notch the frame. Funnel and slider sizes are placeholders. Rail length has only 0.3 spare.
+6. **Intake arm stops float** 2.4 from the wall. **Small change:** a bracket. The 0.01 rail-bracket skim is trivial.
 
-5. **Lift may not come down on gravity.** At 50 deg with a 3.5 slider span, it hangs if the carriage's mass is more than 3.3 in. off the rails at friction 0.3, or 2.2 in. at 0.4 (assumed friction). Flywheel and two motors sit high and forward. Rail use is 16.2 of 16.5. **Fix:** add a pull-down cord on the same spool.
+Nothing breaks the concept. Start and raised sizes fit.
 
-6. **Floor-to-channel hand-over is not drawn.** The fins lose a POLLEN about 2.6 up the ramp, and do not touch it on the ramp at all if the arm rides at z 4.6. No flap-wheel shaft positions are given. The sketch draws balls 2.0 across (not 2.8 and 3.6), so channel fit and the 4-ball queue are not shown. The chassis front at z 1 to 2.8 must also be open for the channel. **Fix:** draw true-size balls with the first shaft reaching the ball before 2.5 up the ramp.
+**Old verdict:** fix
+**New verdict:** fix (all small changes, none yet drawn)
 
-**Verdict:** fix
+**Most likely failure:** NECTAR catches or jams on its way up, at the conveyor shafts or under the self-tightening flywheel.
 
-**Most likely failure:** The fin roller cannot drag POLLEN out of a FLOWER bottom, cutting the robot's main supply for filling FLOWERS.
-
-**Cheapest test that would settle it:** Print the FLOWER lower ring and middle-ring underside, load 4 real POLLEN, and pull with a TPU fin wheel on a drill at axle heights 2.8 and 3.5 and fin radii 1.5 and 2.0.
+**Cheapest test that would settle it:** A cardboard 65 deg channel with one flap-wheel shaft and the flywheel on its geared arm; 30 mixed POLLEN and NECTAR feeds at placing speed.

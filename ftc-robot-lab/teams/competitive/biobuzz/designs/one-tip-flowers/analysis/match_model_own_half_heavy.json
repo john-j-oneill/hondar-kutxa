@@ -309,7 +309,7 @@
     "q3": "3+max(0,min(ceil(3*room/load)-3,floor((win-base3)/lc)))",
     "b3": "min(q3*load,3*room)",
     "P3": "fit3*(3*nv+pv*b3)",
-    "N4": "(d_lz_left+(d_flowers+2*d_flower_extra)+d_park_extra)/speed+npick*4/2+4*place+1",
+    "N4": "(d_lz_left+(2*d_lz_left+d_park+2*d_flower_extra)+d_park_extra)/speed+npick*4/2+4*place+1",
     "base4": "first+3*lc+N4",
     "fit4": "min(1,floor(mmax/4))*min(1,floor(win/base4))",
     "q4": "4+max(0,min(ceil(4*room/load)-4,floor((win-base4)/lc)))",

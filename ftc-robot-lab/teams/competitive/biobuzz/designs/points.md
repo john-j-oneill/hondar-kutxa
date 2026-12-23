@@ -21,11 +21,11 @@ Nothing goes into a FLOWER before the last 60 s (`gaps.md`).
 
 ## Bad day
 
-The robot and driver values are all at their low values: `speed`, `park_ok`, `d_cycle`, `collect`, `lineup`, `shoot`, `hit`, `npick`, `place`, `place_ok`, `pplace`, `pplace_ok`. The columns now differ only in the field: balls per TIP, `staged`, `keep`, `flower_cap`. **Read the mid column as the bad day.**
+The robot and driver values are all at their low values: `speed`, `park_ok`, `collect`, `lineup`, `shoot`, `hit`, `npick`, `place`, `place_ok`, `pplace`, `pplace_ok`. `d_cycle` (where spilled POLLEN lands) is the field, so it follows the column, as do balls per TIP, `staged`, `keep` and `flower_cap`. **Read the mid column as the bad day.**
 
 | Concept and plan | Low | Mid | High |
 |---|---|---|---|
-| tip-nonstop | 39.8 / 0 / none | 34.6 / 1 / none | 45.0 / 2 / none |
+| tip-nonstop | 39.8 / 0 / none | 34.6 / 1 / none | 49.8 / 2 / none |
 | tip-then-flowers | 36.2 / 0 / none | 34.5 / 1 / none | 47.6 / 1 / none |
 | one-tip-flowers | 29.6 / 0 / none | 31.6 / 1 / none | 34.5 / 1 / none |
 | flower-keeper | 15.2 / 0 / none | 17.6 / 0 / none | 20.5 / 0 / none |
@@ -57,7 +57,7 @@ These are not the main case. "Early POLLEN" assumes the Q&A allows POLLEN into F
 
 | Alternative, bad day | Low | Mid | High |
 |---|---|---|---|
-| tip-then-flowers, no FLOWER run | 39.8 / 0 / none | 34.6 / 1 / none | 45.0 / 2 / none |
+| tip-then-flowers, no FLOWER run | 39.8 / 0 / none | 34.6 / 1 / none | 49.8 / 2 / none |
 | one-tip-flowers, **early POLLEN allowed** | 29.6 / 0 / none | 31.6 / 1 / none | 42.8 / 1 / none |
 | flower-keeper, **early POLLEN allowed** | 22.7 / 0 / none | 29.3 / 0 / none | 35.9 / 0 / none |
 | one-tip-flowers, NECTAR into FLOWERS it has not filled | 32.6 / 0 / none | 31.6 / 1 / none | 40.4 / 1 / none |
@@ -79,7 +79,7 @@ These are not the main case. "Early POLLEN" assumes the Q&A allows POLLEN into F
 
 - **tip-nonstop.** AUTO: LEAVE, launch 4 pre-loads, more collect-and-launch trips if they fit, park. TELEOP: TIP cycles, swapping sides, then launches left in the up CELL, then PARK. NECTAR it sweeps up is treated as one POLLEN.
 - **tip-then-flowers.** Same TIP play, ending early enough for two LOADING ZONE trips: one NECTAR each, left FLOWER and far FLOWER, then PARK. It empties its POLLEN before the first pickup.
-- **one-tip-flowers.** AUTO as above from the audience wall. TELEOP: finish the first TIP, stop launching, collect a load and wait. Last 60 s: pour POLLEN, then pick up one load of NECTAR and put one on each filled FLOWER, then PARK. If the TIP can't be finished in time, its launches stay in the CELL.
+- **one-tip-flowers.** AUTO as above from the audience wall. TELEOP: finish the first TIP, stop launching, collect a load and wait. Last 60 s: pour POLLEN, then pick up NECTAR (at most 3 a trip) and put one on each filled FLOWER, then PARK. If the TIP can't be finished in time, its launches stay in the CELL.
 - **flower-keeper.** AUTO: LEAVE and PARK, keeping 3 pre-loads. TELEOP: wait at a FLOWER, then the same last 60 s with 3 per load.
 
 The number of FLOWERS and loads is whatever scores most in the time, and it changes by case:
@@ -109,16 +109,16 @@ The number of FLOWERS and loads is whatever scores most in the time, and it chan
 
 - **Hold limit.** No robot ever holds more than 4, or 3 for flower-keeper (match-51). All POLLEN is poured or launched before NECTAR is picked up. The last POLLEN load is collected only up to what fits in the FLOWERS, though it is charged the time of a full load.
 - **Smaller loads.** `collect`, `shoot` and `pplace` are for 4 balls and `npick` for 2 NECTAR. A load of k takes k/4 (or k/2) of that time. Driving, `lineup` and `place` don't shrink. This is assumed and probably kind to small loads.
-- **NECTAR route.** The LOADING ZONE, then the left FLOWER, the far FLOWER, then further ones, then park. A robot carries as many NECTAR as it holds. tip-then-flowers makes one trip each. flower-keeper needs two trips for 4 FLOWERS.
+- **NECTAR route.** The LOADING ZONE, then the left FLOWER, the far FLOWER, then further ones, then park. A robot carries as many NECTAR as it holds. tip-then-flowers makes one trip each. one-tip-flowers and flower-keeper carry at most 3, so need two trips for 4 FLOWERS.
 - **Room.** A FLOWER takes `flower_cap` less `staged` less one NECTAR of our POLLEN (4, 4 and 5 in low, mid and high).
 - **TIP points.** The 6 points of staged NECTAR are subtracted once if the HIVE TIPS.
 
 ## What a concept can't do that its plan needs
 
 - **tip-nonstop:** nothing missing for its plan. It can't score in FLOWERS or deliberately in the GARDEN. Its TIP ranking points rest on picking spilled balls back up fast: only 40 POLLEN exist.
-- **tip-then-flowers:** it can't put POLLEN into a FLOWER (the claw takes NECTAR) or launch NECTAR (the lane is too low). Its plan needs neither. It carries one NECTAR per trip. With the claw loaded it holds 3 POLLEN. Its own notes call room for the 4th ball tight; if it holds only 3 while tipping, these TIP numbers are too high and have not been modelled.
+- **tip-then-flowers:** it can't put POLLEN into a FLOWER (the claw takes NECTAR) or launch NECTAR (the lane is too low). Its plan needs neither. It carries one NECTAR per trip. With the claw loaded it holds 3 POLLEN, which does not affect TIP cycles: the claw is loaded only in the FLOWER run. Its lane now holds 4 POLLEN on paper (assumed part sizes, not laid out); if it holds only 3 while tipping, these TIP numbers are too high and have not been modelled. It drives about 16 in. before the AUTO launch, and takes nothing from FLOWER bottoms in the last 60 s (not modelled: the model has no separate POLLEN sources).
 - **one-tip-flowers:** as described, it can't use the far up CELL, so it has one TIP at most and waits in the first 60 s of TELEOP. Its channel can't reorder balls. Slow placing of NECTAR through the flywheel is unproven, and every FLOWER point depends on it.
-- **flower-keeper:** it never launches, so 0 TIPS and no TIP ranking points in any case. It has no ball sensor: the driver counts. Its own text pours POLLEN before the last minute, which the main case does not allow.
+- **flower-keeper:** it never launches, so 0 TIPS and no TIP ranking points in any case. It no longer collects GARDEN balls (no plan here used them). Its ramp sensor counts to 3. It backs off more than 4 in. before moving the tray; this is taken as part of driving away and lining up.
 
 ## What moves each score
 

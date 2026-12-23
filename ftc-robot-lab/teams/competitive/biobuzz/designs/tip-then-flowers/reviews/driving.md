@@ -1,52 +1,46 @@
-# tip-then-flowers: drive coach review
+# tip-then-flowers: drive coach recheck (after the fix round)
 
-These are opinions from judgment, not measurements. Worst first.
+These are opinions from judgment, not measurements. The count and fit numbers come from the concept and the blocky layout, where many sizes are placeholders.
 
-**1. The shot (test it).** One wheel, one fixed hood, one speed for 28 to 40 in, and the concept's own window is about +/-1.9% on assumed drag. Holed, dented balls and a sagging battery vary more than a speed loop can see. From the station: the light says ready, one ball drops in, the next hits the lip, and the HIVE does not TIP. *Test:* the step 1 rig, 40 worn balls at 28, 34 and 40 in, fresh and low battery.
+## My earlier findings
 
-**2. Feeding from the pile after a TIP (test it).** The first TIP dumps the 3 staged NECTAR in among the POLLEN you are about to collect. NECTAR meets a 3.2 in mouth under a spinning roller. Two POLLEN arriving together can arch where 11.5 in narrows to 3.3. The 4th ball only fits under the roller, so a nervous driver in a pile is likely to grab a 5th (G407). The open-topped funnel and claw lane can also catch spill (G409). Reverse should clear it, but it spits the load out. *Test:* cardboard funnel and roller, 50 pickups from a mixed pile.
+| Finding | Now | What is left |
+|---|---|---|
+| 1. The one-speed shot | **Partly fixed** | The window holds up (my no-spin script gives the same or wider than claimed, drag assumed) and the wheel has speed to spare. Worn balls and a low battery are still untested (test it). |
+| 2. Feeding from the pile | **Partly fixed** | Lid stops spill settling, the lane holds 4 POLLEN, a NECTAR stops at the hub. Arching is unchanged and the claw notch is open on top. See new problem A. |
+| 3. The last-60-s NECTAR run | **Partly fixed** | Stop fingers now set FLOWER depth. Pickup got tighter: 4.6 between jaws for a 3.6 ball is 0.5 a side, not the stated 1. The notch walls are straight, so they guide only to about 1. Chamfer the jaw tips and notch ends (hunch). The 60-s rush remains. |
+| 4. Claw hangs out the back | **Fixed** on the floor | Start length is 15.5. A raised arm is still exposed, and the notch leaves two unbraced rear corners to take hits (hunch). |
+| 5. Dead fire button | **Fixed** | Rumble or light names the failing check, and there is manual fire. Keeping the claw is the team's choice. |
 
-**3. The last-60-s NECTAR run (hunch).** The driver backs jaws with about 1 in of room per side onto a ball he can barely see behind the robot, crosses the field, backs onto a FLOWER with the arm up, does it again, then parks. Five degrees off at pickup means a missed or nudged NECTAR and a second approach. In traffic, expect one FLOWER or none, or a missed PARK. *Test:* jaws on a driven base, 20 full trips against a 60 s clock from the real station spot.
+## New problems, worst first
 
-**4. The claw hangs out the back (confident it gets hit, hunch that it breaks).** It sits 3.8 in behind the frame at floor height, on a long cranked arm driven by plastic gears on a Core Hex. An opponent or wall hits it first. Spare printed jaws are a quick swap; stripped gears or a bent arm are a bad queue. Ask for a bumper or a stow inside the frame.
+**A. Flaps run through the funnel walls (confident, on a placeholder flap radius).** Cutting the walls back shrinks the mouth from 11.5 to about 6.9, so a driver 2 in off starts to miss. A small change clears it: carry the roller 2 in further forward and end the walls 12.5 in ahead of the rear face. Start length becomes 17.5 of 18. Then recheck that a 5th ball cannot sit under the roller.
 
-**5. Three weeks and a dead fire button (hunch).** To score once: roller, funnel, ramp, gate, wheel at speed, tag seen, heading turned, distance in band. If any check fails, the driver holds fire and nothing happens. The distance is by hand, and the up CELL changes sides each TIP. The students will spend their time on wheel speed, tags and packaging two lanes into 17 in. The claw is a second robot bolted on for one minute of play. *Fix:* show which check is failing (light or rumble), and give a no-camera fire override.
+**B. Hard to repair between matches (hunch).** All four drive wheels are now chain driven, the intake chain touches a drive motor, the launch motor touches the side plate and two hubs have no wiring room behind them. One thrown chain is a dead corner, and the fix is buried. A real-part layout may loosen this.
+
+## Other layout clashes
+- **FLOWER bottom (ring 0.92, pipes 0.17):** the soft flaps are meant to fold there, and the hub clears by 0.32, so the intake gets to the opening. No redesign. Pipe positions are assumed; test for snagging.
+- **Jaws graze the stop fingers:** trim or move the fingers about 0.4. Small.
+- **Webcam 5.4 right of the ball lane:** correct the offset in aim software, or it uses much of the 13 degrees of heading room.
 
 ## Counts and scores (before the scoring share)
 
-**C5: powered functions** for the main scoring action (POLLEN into the CELL)
+**C5.** Powered functions: (1) intake roller and ramp rollers, one motor; (2) gate servo, a separately driven job under the frozen table; (3) launch wheel. That gives 3. Stuck places not clearable by reversing or driving: none certain (mouth, lane, gate, hood all reverse). **Before 3, now 3.**
 
-| # | Function |
-|---|---|
-| 1 | Intake roller and ramp rollers (one motor) |
-| 2 | Gate servo |
-| 3 | Launch wheel |
+**C6.** Line-ups: (1) stop in the shooting band; (2) collect loose POLLEN; (3) collect from a fixed spot (NECTAR, FLOWER bottom); (4) place into the FLOWER. That gives 2. No 1 in deduction, because the notch and jaws guide the pickup, the fingers set depth and the concept assumes the NECTAR rolls in. If the 0.5 pickup is judged unguided, it is 1. **Before 2, now 2.**
 
-3 functions gives 3. Stuck places the drivers can't clear from the station: mouth, funnel and ramp (reverse roller), gate (reverse), hood (reverse wheel), jaws (open, drive). None certain, so take off 0. A loose ball lodged in the claw lane is a risk, not counted. **C5 = 3.** (If the claw arm and jaws counted as main action: 5 functions, C5 = 1.)
-
-**C6: kinds of hand line-up**
-
-| # | Line-up |
-|---|---|
-| 1 | Stopping in the 28 to 40 in band to shoot (heading is by webcam, distance by hand) |
-| 2 | Collecting loose POLLEN (TILES, GARDEN) |
-| 3 | Collecting from a fixed spot (NECTAR with the claw in the LOADING ZONE; FLOWER bottom is the same kind) |
-| 4 | Placing into the FLOWER top |
-
-4 kinds gives 2. The 1 in test: claw pickup is about +/-1.0 in, not closer than 1. The FLOWER drop is 0.2 in per side to fall clean, but the concept assumes it rolls in while the ball centre is inside the ring, and the backstop guides depth. So take off 0. **C6 = 2.** (This rests on that roll-in assumption and on the jaws really giving 1 in.)
-
-**C7: new things**
+**C7.**
 
 | Group | Items | Count |
 |---|---|---|
-| Moving assemblies | intake and ramp; gate; launcher; claw arm; claw jaws | 5 |
-| Sensor software | wheel speed control (encoder); AprilTag aim; ball count; field-centric drive (IMU); arm presets (encoder); AUTO drive (encoders, assumed) | 6 |
-| Bought kinds not in parts.csv | mecanum wheels; webcam; count sensors (hubs, switch, wire excluded) | 3 |
+| Moving assemblies (each built thing) | intake roller; ramp rollers; gate; launcher; claw arm; claw jaws | 6 |
+| Sensor software | wheel speed; AprilTag aim; ball count (with claw interlock); field-centric drive; arm presets; AUTO drive | 6 |
+| Bought kinds not in parts.csv | mecanum wheels; webcam; count sensors | 3 |
 
-14 gives **C7 = 0.** (If only camera and count sensors counted as sensor software: 10, C7 = 1. Use the same rule for every concept.)
+15 new things. **Before 0, now 0.** I counted the roller and ramp as one last time; they are two built things, which changes no score.
 
-**Scores:** C5 = 3, C6 = 2, C7 = 0 (before the scoring share)
+**Scores:** C5 = 3, C6 = 2, C7 = 0
 
-- **Verdict:** fix
-- **What dies first:** the shot's repeatability, seen as balls clipping the lip while the HIVE stays put.
-- **What I'd steal from this:** the wide 28 to 42 in shooting band at one speed, with software handling heading, so the driver only has to get roughly there.
+- **Old verdict:** fix. **New verdict:** fix (roller forward, jaw chamfers; no rethink needed)
+- **What dies first:** the shot's repeatability with worn balls.
+- **What I'd steal from this:** the wide shooting band at one speed, with a light that tells the driver why it won't fire.

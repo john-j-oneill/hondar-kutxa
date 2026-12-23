@@ -145,6 +145,16 @@
    "value": 510,
    "status": "assumed",
    "why": "field.md straight lines: two closed routes from the red LOADING ZONE, 1 FLOWER (far) then 3 (right, audience, left)"
+  },
+  "advance_in": {
+   "value": 6,
+   "status": "assumed",
+   "why": "claim-the-flowers concept after review: a human releases one NECTAR at least 6 in ahead of the robot, which then drives onto it; same rule for every concept loading NECTAR into the robot for a FLOWER"
+  },
+  "backoff_in": {
+   "value": 14,
+   "status": "assumed",
+   "why": "stock-the-flowers concept after review: stops 7 in short of a FLOWER to lift, drives in, backs off 7 in; counted as extra driving (upper bound)"
   }
  },
  "plan": [
@@ -172,23 +182,23 @@
    "seconds": "route_s",
    "points": "k*p_flower*(bonus_pts+(1+flower_staged_in)*flower_pts)",
    "let": {
-    "t1": "collect_s+one1_in/speed_ips+1*place_s+park_slack_s",
+    "t1": "collect_s+one1_in/speed_ips+1*place_s+park_slack_s+(1*advance_in+1*backoff_in)/speed_ips",
     "fit1": "max(0,min(1,1+floor((60-(t1))/60)))",
-    "t2": "collect_s+one2_in/speed_ips+2*place_s+park_slack_s",
+    "t2": "collect_s+one2_in/speed_ips+2*place_s+park_slack_s+(2*advance_in+2*backoff_in)/speed_ips",
     "fit2": "max(0,min(1,1+floor((60-(t2))/60)))",
-    "t3": "collect_s+one3_in/speed_ips+3*place_s+park_slack_s",
+    "t3": "collect_s+one3_in/speed_ips+3*place_s+park_slack_s+(3*advance_in+3*backoff_in)/speed_ips",
     "fit3": "max(0,min(1,1+floor((60-(t3))/60)))",
     "n": "fit1+fit2+fit3",
     "path_in": "fit1*one1_in+fit2*(one2_in-one1_in)+fit3*(one3_in-one2_in)",
-    "t23": "2*collect_s+two3_in/speed_ips+3*place_s+park_slack_s",
-    "t24": "2*collect_s+two4_in/speed_ips+4*place_s+park_slack_s",
+    "t23": "2*collect_s+two3_in/speed_ips+3*place_s+park_slack_s+(3*advance_in+3*backoff_in)/speed_ips",
+    "t24": "2*collect_s+two4_in/speed_ips+4*place_s+park_slack_s+(4*advance_in+4*backoff_in)/speed_ips",
     "m4": "max(0,min(1,1+floor((60-(t24))/60)))",
     "m3": "(1-m4)*max(0,min(1,1+floor((60-(t23))/60)))",
     "mixed": "m4+m3",
     "plain": "1-mixed",
     "k": "4*m4+3*m3+plain*n",
-    "route_s": "m4*(2*collect_s+two4_in/speed_ips+4*place_s)+m3*(2*collect_s+two3_in/speed_ips+3*place_s)+plain*(collect_s+path_in/speed_ips+n*place_s)",
-    "trip": "collect_s+2*dist_in/speed_ips+place_s",
+    "route_s": "(m4*(2*collect_s+two4_in/speed_ips+4*place_s)+m3*(2*collect_s+two3_in/speed_ips+3*place_s)+plain*(collect_s+path_in/speed_ips+n*place_s))+k*(advance_in+backoff_in)/speed_ips",
+    "trip": "collect_s+2*dist_in/speed_ips+place_s+backoff_in/speed_ips",
     "r": "max(0,min(k-mixed,floor((60-route_s-park_slack_s)/trip)))"
    }
   },

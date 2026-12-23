@@ -1,16 +1,30 @@
-# flower-keeper: mechanism review
+# flower-keeper: mechanism recheck (after the fix round and 3D layout)
 
-Sourced: field sizes, 18 in start, 29 in limit. Assumed: robot sizes, as in the concept. Computed: by my script. x is forward of robot middle, z is height.
+Sourced: field sizes, 18 in start, 29 in limit. Assumed: robot sizes, middle ring 4.8 wide x 0.45 thick. Computed: by my script. x is forward of robot middle.
 
-1. **Three NECTAR do not fit.** "10.8 in in an 11 in tray" ignores the wheel. A ball parked behind a 1.5 in wheel, its axis 0.8 in behind the lip, needs a tray of **12.3 in** (2.5 in pinch gap, assumed; 12.1 to 12.4 for gaps 2.3 to 2.7). Three POLLEN need 9.1 and fit. **Fix:** carry 2 NECTAR at most, or add 1.5 in to the tray. Adding it at the back breaks the start box (0.1 in spare).
-2. **NECTAR jams under the intake, and the arm cannot lift.** The arm hangs almost straight down from a pivot 9.8 in above the axle, so 3 in of swing raises the axle only 0.47 in. On the floor, NECTAR leaves 0.6 in from axle to ball (0.45 at +0.15 in diameter). The 3.25 in flaps must fold 2.65 to 2.8 in, and any hub or bumper over 0.6 in radius wedges it. **Fix:** let the pivot float up about 1 in in a slot, and keep the hub small.
-3. **The flaps never reach the top of a ball at a wall.** At a FLOWER (axle x 2.9) the tip circle passes z 2.95 over the ball's centre; POLLEN top is 2.8. Contact is on the near shoulder, 43 degrees up, pushing into the FLOWER unless friction exceeds about 1.07 (rigid-contact estimate; flaps bend). The GARDEN ball against the wall is the same (about 1.0). Per gaps.md 6 I take the FLOWER pull as working; the GARDEN pickup is unproven. **Fix if the test fails:** side wheels that grip the ball's equator, or a longer, softer flap geometry proven on the rig.
-4. **The pour has little fore-aft margin.** The lip (x 4.4) is 0.5 in inside the near edge of the ring (3.9 to 7.9). FLOWER positions are good to about ±1 to 2 in (field.md), and tray sag adds to it. If the FLOWER centre stands 2 in from the wall, not 3, balls miss. Sideways is easier than the concept says if balls centred inside the ring roll in (untested). **Fix:** move the lip to about x 5.5 (backstop is at 7.8), or make it an adjustable spout, after reading the CAD.
-5. **The lift is legal only in one layout, and the start pose depends on rigging.** With a fixed rail, one 16.5 in moving rail and a short carriage, 10.9 in each, the rail top reaches **27.9 in** (limit 29; computed). A third full-length member carrying the tray would reach 38.6. The rails overlap 5.6 in; the carriage can be up to 5.6 in long and stay on its rail. The tray can bolt to it by its side walls with the lip at 1.6, no drop bracket. At start (limit 18), lip 13 needs 11.7 in of travel: equal (cascade) motion puts the rail top at 23.0, and carriage-first with 10.9 in gives 18.1. **Fix:** buy or build the carriage version, stop the moving rail at 12.0 in or less, and either use a carriage of 4.8 in or less that moves first through all 11.7 in (top stays 17.3), or hold the lip at 12.2.
-6. **The intake mount is missing.** The pivot (x 3.9, z 14) is inside the FLOWER's footprint (x 3.5 to 8.3). There can be no cross-shaft: it needs two stub pivots at |y| over 3.2, on towers the sketch does not show, with the motor outboard and clear of the metering servo's side of the tray. **Fix:** draw and mock up those towers. The drive motors in 4.9 in pods are also unproven.
+**Earlier findings**
 
-**Verdict:** fix
+| Finding | Now | Check |
+|---|---|---|
+| 3 NECTAR do not fit | fixed, barely | Needs 11.16 of 11.2 at 3.6 in. A rigid 3.75 needs 11.7, so the soft wheel must give, or carry 2 |
+| NECTAR wedges under the swing arm | fixed | Fixed axle: hub clears a 3.75 NECTAR on the ramp by 0.25 (not 0.36). Flaps fold 2.75 of 3.0 |
+| Flaps meet the near side of the ball | not fixed | See 1. GARDEN pickup is now given up |
+| Pour has little fore-aft margin | fixed | Lip at 5.5 suits a FLOWER centre about 0 to 5 in from the wall |
+| Lift layout and start pose | fixed on paper | Top 27.55. Start needs 11.86 of 12.0 carriage travel; if the middle rail moves first, about 28.7 (limit 18) |
+| Intake mount missing | fixed | Cross-axle and bearing plates clear the FLOWER |
 
-**Most likely failure:** NECTAR wedges between the intake hub and the tile or ramp, because the arm cannot rise out of its way.
+**Open, worst first**
 
-**Cheapest test that would settle it:** Spin a printed flap roller on a drill, on its swing arm, and roll NECTAR under it; on the same rig try POLLEN in a printed FLOWER bottom and against a wall.
+1. **The flaps hardly reach the bottom POLLEN.** The concept's 0.40 overlap ignores the middle ring. A flap must bend round the ring's lower front corner (x 3.5, z 3.55) and then misses a centred ball by 0.05; with the ball 0.38 nearer it overlaps 0.32. A ring front at x 3.3 misses; at 3.9 it reaches well. So this hangs on the assumed ring and FLOWER position. I assume the pull works once the intake is in the opening (gaps.md 6), but that is not shown here. **Change:** 4.0 in flaps (overlap 0.16 centred, floor fold 3.25 of 3.5). If they fail, side wheels at ball height, which is a new intake.
+2. **Step and lips at the tray handoff.** The ramp ends at 1.3; the tray floor is at 1.72. Climbing 0.42 takes a push of about 1.0 x POLLEN weight from a lightly pinching wheel and the flap ends. The ramp is also wider (4.8) than the tray (4.0), so an off-centre ball can hit a wall end. **Change:** raise the ramp top to the lip (about 27 degrees) and taper its walls to the tray.
+3. **Drive motor and sprocket overrun each pod by 0.15** (layout, placeholder motor length). Small change clears it: move each inner wall 0.15 inward and trim the funnel plates, or set the sprocket into the wall. Also list the drive and lift chains.
+
+**Other layout clashes:** flaps against the middle ring and a pipe, funnel plate, ramp wall, and tray floor and wall during the lift are all soft flap. None breaks the concept: trim or shift the flap stack 0.1 to 0.35 for the plate and wall. The ring clash is finding 1. Pipe positions are invented.
+
+**Old verdict:** fix
+
+**New verdict:** fix (small changes first; the FLOWER pickup decides it)
+
+**Most likely failure:** The flaps fold over the FLOWER's middle ring and spin past the bottom POLLEN without gripping it.
+
+**Cheapest test that would settle it:** Print the FLOWER bottom with its middle ring at the CAD size, spin 3.5 and 4.0 in flaps on a drill at the axle position, 30 pulls each, then roll a NECTAR under the same roller.

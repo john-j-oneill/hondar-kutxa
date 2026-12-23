@@ -1,61 +1,45 @@
-# Rules review: tip-the-hive
+# Rules review: tip-the-hive (after fix round)
 
-Legality only. Manual TU12. Robot dimensions are the concept's and are **assumed** (no CAD, nothing measured). The official Q&A and Inspection Quick Reference were not read.
+Manual TU12. Positions come from the blocky layout; many of its sizes are **assumed** placeholders, and nothing is measured. The official Q&A and Inspection Quick Reference were not read.
 
-**Summary.** No rule is failed as described. The robot is small, moves no structure after the start, and uses 4 motors and 1 servo. The open items are a possible 5th ball at the intake (G407), ROBOT SIGNS that are not specified enough (R401 to R403), a servo that needs documents (R502), and very little margin in length and in the AUTO path.
+**Gate: pass.** No rule fails at inspection. Motors 4 (2 drive and 1 intake REV-41-1600, 1 flywheel REV-41-1291), servos 1; limits 8 and 8 (R503, p.131). Motor ports 4, one motor each (R505 allows 2); servo ports 1.
 
-## Findings
+## Earlier findings
 
-| Rule (page) | What it requires | What the concept does | Result |
-|---|---|---|---|
-| R102 (119) | Start inside 18 x 18 x 18 in. | 16 x 17.8 x 14 in. Only 0.2 in. to spare in length; bolt heads, signs or flaps could use it up. | pass on paper, **risk** |
-| R103 (119) | Self-supported in the starting shape | Nothing unfolds or leans on a sizer. | pass |
-| R105, G416 (120, 109) | 18 x 24 x 29 in. after start, held physically; no detaching | Same size all match. The clear plate comes off only by hand. | pass |
-| G304 A-F, H (102) | Own side, touching wall, clear of FLOWER and LOADING ZONE, still | Rear on audience wall at X -12.75, red side. | pass |
-| G304.G (102), p.82 | Touching exactly 4 pre-load POLLEN | 4 in the ramp. | pass |
-| R401, R402, R403 (126-127) | 2 signs, 90 degrees or more apart, frame-supported, 6.5 x 2.5 in. red or blue background, white numbers about 2.25 in., only the current colour visible | 2 printed "robot signs". Colours, size, places and alliance swap not given. | **can't tell** |
-| R501 (129) | Listed motors only; gearboxes may be swapped | HD Hex, REV-41-1291 bare; three as REV-41-1600 (HD Hex plus UltraPlanetary; that number is the assembly, not the listed one). | pass |
-| R502 (130) | Servo 8 W and 4 A stall or less at 6 V, with proof if not pre-approved | REV-41-3334. Not among the manual's examples (they are examples only). | **can't tell** |
-| R503, R505 (131) | 8 motors and 8 servos at most; approved power devices, 2 per port | 4 motors, 1 servo, on a Control Hub. | pass |
-| R504, R506 (131) | No modified actuators; no relays or solenoids | None. | pass |
-| R601, R603.A (132-133) | One listed battery and one listed main switch | REV-31-1302 and REV-31-1387. | pass |
-| R603.B (133) | Switch reachable, away from fast parts and pinch points | Location not given. The flywheel area is open at the rear top, near the rear-mounted hub and battery. | **can't tell** |
-| R606, R609, R610 (134-135) | Inspectable electrics; wire sizes and colours | Hub at the rear; wiring not described. | **can't tell** |
-| R701, R706 (136, 138) | Control Hub or phone plus Expansion Hub; core devices unaltered | REV-31-1595. | pass |
-| R901 (141) | An approved Android driver station | "Needs part number". | **can't tell** |
-| R101, R301, R303, R305 (118, 124-125) | Team-built; no bought game-task mechanism; no game balls as parts | Printed by the team; only wheels, shafts, bearings, motors bought. | pass |
-| R201, G406 (122, 105) | No damage or mess, including to the balls | TPU tyres and flaps. A flywheel with 0.25 in. squeeze must not mark or gouge balls; untested. | pass, minor **risk** |
-| R202 (123) | No hazards | Exposed flywheel and printed inertia disc. No rule found requiring a guard; an inspector could still question a disc that may crack. | **risk** |
-| R203 (123) | Balls and robot removable with power off | Lift the clear plate by hand. | pass |
-| R801 (141) | No pneumatics or blowers; flywheels alone are fine | Flywheel. | pass |
-| G407 (106) | CONTROL 4 balls at most (CONTROL includes stuck in or under, p.167) | Ramp holds 4; a 5th fits under the roller. No count sensor, no guard or software stop; driver counts. | **risk** |
-| G408 (106-107) | Never CONTROL opponent NECTAR | A 3.6 in. NECTAR enters the 6 in. mouth, is pulled by the flaps and stops at the 3.4 in. throat. That is likely CONTROL until reversed out. No guard keeps it out. A NECTAR held there with 4 POLLEN also breaks G407. | **risk** |
-| G409 (107) | Don't catch or deflect balls from a TIPPED HIVE before they touch something else | Launches from about 29 in. short of the lip, and the spill is on that side. Top over the ramp is covered; the rear top is open. Where balls land is unknown. | pass, minor **risk** |
-| G417 (109-110) | Affect the HIVE only by launching into an up CELL; no frame hits | Misses while aiming are treated as not STRATEGIC. Feeding on flywheel recovery alone could keep firing at a CELL that is tipping (note p.85). Robot (14 in.) clears the down CELL (30.6 in.). | pass, **risk** |
-| G417 in AUTO (109-110) | Same, frame hits | Path at x below -33. At x = -33 the 16 in. robot's side is at -25; the frame edge is about -24.7 (field.md, +/- 1): 0.3 in. clear on dead reckoning. An accidental bump is likely not STRATEGIC. | **risk** |
-| G418 (110) | Only remove POLLEN, and only from the FLOWER bottom | Flaps reach into the Retrieval Opening. Legal for POLLEN. If a NECTAR has dropped low, flaps must not drag it out. Whether it can get there is unknown. | pass, **risk** |
-| G410 (107) | No NECTAR into a FLOWER before the last 60 s | Cannot handle or place NECTAR. | pass |
-| G415 (109) | No grabbing or entangling field elements | Soft flaps only. | pass |
-| G402 (104) | No disrupting the opponent in AUTO | Stays on the red side. | pass |
-| G403, G404 (105) | No powered movement between AUTO and TELEOP or after the end | A speed-held flywheel must be switched off by the OpMode; coasting is allowed. Stop not stated. | **can't tell** |
-| G405 (105) | No deliberate ejection from the field | Shots are scoring attempts. | pass |
-| 10.5.4 (88) | LEAVE: off the wall. PARK: partly in LOADING ZONE | 19 in. drive, then partly in the red zone. | pass |
+| Rule (page) | Then | Now |
+|---|---|---|
+| R102, R105 (119-120) | 0.2 in. spare | **Fixed.** 17.5 x 16 x 14 in. in the layout, 0.48 spare in length; same in all poses. |
+| R401-R403 (126-127) | Signs unspecified | **Fixed.** 7 x 3 in. plates on both sides, red and blue sets, 2.25 in. white numbers. |
+| R502 (130) | No servo data | **Settled.** 2.1 A, 1.73 W at 6 V (search results), within 4 A and 8 W. |
+| R603.B (133) | Switch not placed | **Fixed.** Rear right outer side, clear of moving parts. |
+| G407 (106, 167) | 5th ball fits | **Partly.** The 4th rests at the nose, so a 5th cannot go up. It can still sit in the funnel mouth under the flaps (up to 0.5 in. contact) and be carried there, which can count as CONTROL. Driver must reverse off. |
+| G408 (106-107) | NECTAR lodges in mouth | **Fixed** on nominal sizes: a bar 3.35 in. up stops a 3.6 in. ball outside. |
+| G417 AUTO (109) | 0.3 in. from frame | **Fixed.** Route at x -40; concept computes 1.9 in. or more. Drift untested. |
+| G417 shooting | Keeps feeding a tipping CELL | **Partly.** Driver releases when the CELL moves; AUTO fires 4 regardless. |
+| G418 (110) | Flaps might drag a NECTAR out | **Fixed.** The bar holds NECTAR clear of the flaps (grazing only). |
+| R202 (123) | Exposed disc | **Fixed.** Guard modelled. |
+| G403, G404 (105) | Flywheel stop not stated | **Fixed.** OpModes stop all motors. |
+| R201, G406 (122, 105) | Ball marking untested | **Not fixed**, minor risk. The layout also has the flaps pressing 1.6 in. into the waiting 4th ball. |
+| G409 (107) | Open rear top | Unchanged, minor risk: a falling ball could lodge at the hood. |
 
-## What would close the risks
+## Inspection to-do (nothing in the design prevents these)
 
-- G407, G408: a physical stop or guard at the mouth so a 5th ball or a NECTAR cannot be drawn in.
-- R102, G417: confirm length in CAD; widen the AUTO path margin.
-- R401 to R403: specify both alliance colours, size and placement.
+Sign swap and fixing (R401-R403); wire sizes and colours, hub visible (R606, R609, R610); guard the outboard switch from robot contact (R603 guidance); buy a legal driver station (R901); name the robot and driver station, change the hub Wi-Fi password (R705, R711).
 
-**Verdict:** legal as described (no rule failed), provided the "can't tell" items are settled; the risks above are fixable.
+## Layout clashes (none is a rule failure)
 
-**Most likely inspection failure or penalty:** a 5th ball held under the intake roller while the ramp is full, because only the driver's counting prevents it (G407).
+| Clash | Small change? |
+|---|---|
+| Intake motor into right side plate (0.45 in. in layout.md) | Yes: hole in the plate; 0.09 in. left to the sign. Hangs on the placeholder motor length. |
+| Clear plate and lip inside flap circle (0.72, 0.99) | Yes: shorten their front end. |
+| Flaps into FLOWER middle ring (tips 1.8 in. past its edge; hub 0.1) | Hub: yes, stop 0.1 in. further back, which cuts ball overlap from 0.27 to about 0.12 (computed). Flaps: only if they bend; test. Hangs on the assumed ring radius and hub size. Contact with the FLOWER is allowed (G418). |
+| Stacked 2nd POLLEN in way of flaps (1.05) and bar (0.22 to 0.66) | Probably: flaps bend and the ball has about 0.6 in. play in the 4 in. ring; 0.66 exceeds it. Removing from the bottom is legal; reach is unproven. |
+| Bar 0.08 in. under middle ring | Yes: lower it to about 3.2 in., which still stops NECTAR but adds to the 2nd-ball overlap. Field tolerance is larger than the gap. |
 
-**Missing information:**
+FLOWER pipes are not modelled, so access past them is unchecked.
 
-- ROBOT SIGN colours, size, locations and how they swap
-- REV-41-3334 power and stall current at 6 V, or its Quick Reference listing
-- Main switch and hub placement, wiring gauge and colours
-- Driver station and gamepad parts
-- Whether the OpMode stops the flywheel at the end of AUTO and of the match
-- CAD dimensions, including bolt heads and signs
+**Old verdict:** legal as described, with "can't tell" items open and fixable risks.
+
+**New verdict:** legal. Gate **pass**.
+
+**Most likely penalty:** a 5th POLLEN carried in the mouth while 4 are held (G407).
