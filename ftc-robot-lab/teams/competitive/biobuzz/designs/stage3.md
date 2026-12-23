@@ -69,4 +69,7 @@ Neither changes the order.
 
 1. Go ahead with tip-nonstop, keeping space for the claw?
 2. Stage 4 would start with the ramp, gate and launcher, because every TIP depends on them. Agreed?
-3. Can you measure an UltraPlanetary motor (length and width) and say how many cartridges you have?
+
+## Motor size confirmed after scoring
+
+The coach supplied REV's drawing for REV-41-1600. The layouts' assumed size was right (100, 110 and 120 mm long with 1, 2 and 3 cartridges), so no layout or score changes. Overlaps the reviews call "placeholder length" are real if two cartridges are used: flower-keeper's drive motors, 0.15 in. The drawing's 3:1 cartridge is really 2.9:1, so both launchers spin about 4% faster than the 3:1 sums say.
