@@ -24,6 +24,8 @@ Write `gaps.md`, worst first. For each gap:
 - **Quickest way to find out**: the field CAD, the official Q&A, a parts page, a measurement or a physical test
 - **Until then**: a range to use, marked assumed, or "don't assume"
 
+Then add a table, **Ranges to use in every match model**: a low, middle and high value for each unknown that changes the score. Low is the pessimistic case. Mark them all assumed. Every team's model will use them as given.
+
 Keep three groups: **Could change the whole strategy**, **Could change a mechanism**, **Minor**.
 
 Rules:

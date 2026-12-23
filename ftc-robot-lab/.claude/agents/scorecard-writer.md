@@ -16,7 +16,8 @@ Write `scorecard.md`:
 3. **Anchors.** For each criterion, what 0, 3 and 5 look like. Use counts or numbers where you can. Two people should land within one point of each other.
 4. **Who scores it.** A script or a named agent. No agent scores its own work.
 5. **Baseline.** The simplest robot, scored as an example. A concept that doesn't beat it is out.
-6. **Close calls.** The gap that counts as a tie, and what breaks it.
+6. **Benchmark.** If the brief names a robot to measure against, such as a vendor's starter robot, add a table comparing a concept with it: expected points, cost of bought parts, number of bought parts, motors and servos. Leave its numbers blank and say what source each needs, unless a file you were given has them. Never reward looking like it.
+7. **Close calls.** The gap that counts as a tie, and what breaks it.
 
 Rules:
 

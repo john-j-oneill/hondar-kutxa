@@ -1,0 +1,93 @@
+{
+ "periods": {
+  "auto": 30,
+  "driver": 120
+ },
+ "parameters": {
+  "leave_pts": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-48"
+  },
+  "apark_pts": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-49"
+  },
+  "tpark_pts": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-50"
+  },
+  "p_leave": {
+   "low": 0.9,
+   "mid": 0.95,
+   "high": 1,
+   "status": "assumed",
+   "why": "Rookie autonomous driving off the wall; nearly certain"
+  },
+  "p_apark": {
+   "low": 0.4,
+   "mid": 0.7,
+   "high": 0.9,
+   "status": "assumed",
+   "why": "Rookie autonomous reaching the LOADING ZONE, about 8 ft from the launch spot"
+  },
+  "p_tpark": {
+   "low": 0.6,
+   "mid": 0.8,
+   "high": 0.95,
+   "status": "assumed",
+   "why": "Driver parking before 0:00"
+  },
+  "speed_ips": {
+   "low": 20,
+   "mid": 30,
+   "high": 40,
+   "status": "assumed",
+   "why": "Average speed including turns and acceleration; no drivetrain chosen"
+  },
+  "park_dist_in": {
+   "low": 97,
+   "mid": 75,
+   "high": 51,
+   "status": "assumed",
+   "why": "field.md: red LOADING ZONE to launch spot, far (51 in) or audience side (97 in)"
+  },
+  "park_slack_s": {
+   "low": 5,
+   "mid": 3,
+   "high": 2,
+   "status": "assumed",
+   "why": "Turning into the zone and margin before 0:00"
+  },
+  "auto_park_dist_in": {
+   "value": 97,
+   "status": "assumed",
+   "why": "field.md: audience launch spot to the red LOADING ZONE, straight line"
+  }
+ },
+ "plan": [
+  {
+   "period": "auto",
+   "action": "drive off the wall",
+   "seconds": "3",
+   "points": "p_leave*leave_pts"
+  },
+  {
+   "period": "auto",
+   "action": "drive to LOADING ZONE, park",
+   "seconds": "auto_park_dist_in/speed_ips",
+   "points": "p_apark*apark_pts"
+  },
+  {
+   "period": "driver",
+   "action": "drive to LOADING ZONE, park",
+   "seconds": "park_time",
+   "points": "p_tpark*tpark_pts",
+   "let": {
+    "park_time": "park_dist_in/speed_ips+park_slack_s"
+   }
+  }
+ ]
+}

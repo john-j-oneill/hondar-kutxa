@@ -1,5 +1,5 @@
 {"id":"robot-01","verdict":"ok"}
-{"id":"robot-02","verdict":"unclear","why":"The says text uses 'may not be added without re-inspection', but the page (I301/I302 area, p22) says teams 'should not add' uninspected components without re-inspection. The page is advisory wording, so the stronger 'may not' overstates it.","page_says":"they should not add any un-inspected COMPONENTS to the ROBOT without re-inspection"}
+{"id":"robot-02","verdict":"ok"}
 {"id":"robot-03","verdict":"ok"}
 {"id":"robot-04","verdict":"ok"}
 {"id":"robot-05","verdict":"ok"}

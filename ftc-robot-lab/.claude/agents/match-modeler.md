@@ -12,7 +12,7 @@ You'll be given a game folder and a team folder, `teams/<TEAM>`. Write your file
 1. List every scoring action with its points, limits and fact id.
 2. Work out distances from `field.md`.
 3. Break each action into collect, drive, line up, score and return. Give each a low, middle and high time that suits the team the brief describes. Say so if the brief doesn't describe one. If it has a `goal`, say what that goal seems to need, such as wins or ranking points.
-4. Write `match_model.json`. Point values and limits are `sourced`, with fact ids. Times and success rates are `assumed`, with a reason. Use the ranges in `gaps.md` for unknowns.
+4. Write `match_model.json`. Point values and limits are `sourced`, with fact ids. Times and success rates are `assumed`, with a reason. Multiply points by success chances, so each total is an average over many matches. Say so wherever a total appears, and give the most and least one real match could score for the simplest robot beside it. Use the ranges in `gaps.md` for unknowns about the game, exactly as given: they must be the same for every team. Subtract any points the alliance would have had for free that the plan gives up.
 5. Run the script. Fix any case that runs over time.
 6. Write a second model, `match_model_simple.json`: the simplest robot that could score at all. Every later concept has to beat it.
 
@@ -21,6 +21,7 @@ Check that the plan respects:
 - how many pieces a robot may hold, and how many exist
 - when each action is allowed, and when it's counted
 - what happens to pieces after scoring
+- how many times each action can be done before it fills up, runs out or triggers something else. Don't call one action better than another by points per second alone if it can only be done once
 - points the alliance gets for doing nothing. List these separately, and don't credit them to the robot.
 
 Assume the partner does nothing, then say which results need a partner.

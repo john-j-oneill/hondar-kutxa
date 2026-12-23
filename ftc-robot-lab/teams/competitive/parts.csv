@@ -1,7 +1,7 @@
 category,part_number,description,qty,from
-actuator,REV-41-1600,REV UltraPlanetary motor,11,8 brief-03 + 3 brief-06 rev-ftc-starter-v3.1
-actuator,REV-41-3334,REV servo,11,8 brief-04 + 3 brief-06 rev-ftc-starter-v3.1
-actuator,REV-41-1300,REV Core Hex motor,3,2 brief-05 + 1 brief-06 rev-ftc-starter-v3.1
+actuator,REV-41-1600,UltraPlanetary Gearbox Kit & HD Hex Motor,11,8 brief-03 + 3 brief-06 rev-ftc-starter-v3.1
+actuator,REV-41-3334,Smart Robot Servo V2,11,8 brief-04 + 3 brief-06 rev-ftc-starter-v3.1
+actuator,REV-41-1300,Core Hex Motor,3,2 brief-05 + 1 brief-06 rev-ftc-starter-v3.1
 wheel,REV-41-1267,90mm Grip Wheel,4,4 brief-06 rev-ftc-starter-v3.1
 wheel,REV-41-1190-PK2,90mm Omni Wheel,2,2 brief-06 rev-ftc-starter-v3.1
 wheel,REV-41-1354-PK2,90mm Traction Wheel,2,2 brief-06 rev-ftc-starter-v3.1

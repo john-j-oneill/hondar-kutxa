@@ -13,6 +13,9 @@
     "points": "6*goal_pts"}]
 }
 
+Points may include success chances, so a total is the average over many matches
+played that way, not a score one match could have.
+
 "low" is the pessimistic case, even if the number is bigger. "seconds" and
 "points" may use parameter names, + - * / // %, min, max, floor and ceil.
 A step may give "let": {"name": "expression"} to name a result for later steps.
@@ -75,7 +78,8 @@ def main(path):
     over = False
     for c in ("low", "mid", "high"):
         rows, used, total = run(model, case(c))
-        print(f"\n## {c}: {total:.1f} points\n\n| Period | Action | Seconds | Points | Points/s |\n|---|---|---|---|---|")
+        print(f"\n## {c}: {total:.1f} points on average\n")
+        print("| Period | Action | Seconds | Points | Points/s |\n|---|---|---|---|---|")
         for per, act, s, p in rows:
             print(f"| {per} | {act} | {s:.1f} | {p:.1f} | {f'{p / s:.2f}' if s else '-'} |")
         for per, s in used.items():

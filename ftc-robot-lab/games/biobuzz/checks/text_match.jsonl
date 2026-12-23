@@ -29,7 +29,9 @@
 {"id": "match-29", "verdict": "ok"}
 {"id": "match-30", "verdict": "ok"}
 {"id": "match-31", "verdict": "ok"}
-{"id": "match-32", "verdict": "wrong", "why": "The fact gives RED CARD as the penalty for any G303 failure. G303 says RED CARD only if the robot is not compliant with G303.B (inspection/eligibility) and participates. Failures of A, C or D get a quick-fix hold, or DISABLED or re-inspection if no quick remedy.", "page_says": "Violation: The MATCH will not start until all requirements are met if there is a quick remedy. DISABLED if it is not a quick remedy, and, at the discretion of the Head REFEREE, ROBOT must be re-inspected. RED CARD if a team's ROBOT is not compliant with G303.B participates in the MATCH."}
+{"id": "match-32", "verdict": "ok"}
+{"id": "match-112", "verdict": "ok"}
+{"id": "match-113", "verdict": "ok"}
 {"id": "match-33", "verdict": "ok"}
 {"id": "match-34", "verdict": "ok"}
 {"id": "match-35", "verdict": "ok"}

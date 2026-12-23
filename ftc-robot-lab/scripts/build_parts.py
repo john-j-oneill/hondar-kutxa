@@ -4,7 +4,7 @@
     python3 scripts/build_parts.py teams/<TEAM>
 
 Reads the "have" lines in brief.jsonl and the kits in inventory/kits/.
-Writes teams/<TEAM>/parts.csv. Exits 1 if a kit has no parts list yet.
+Writes teams/<TEAM>/parts.csv, with the vendor's description where a kit list has one. Exits 1 if a kit has no parts list yet.
 """
 import csv, json, sys
 from pathlib import Path
@@ -13,6 +13,7 @@ from pathlib import Path
 def main(team):
     kits = Path(__file__).resolve().parent.parent / "inventory" / "kits"
     parts, missing = {}, []
+    vendor = {k["part_number"]: k for f in kits.glob("*.csv") for k in csv.DictReader(f.open()) if k["part_number"]}
 
     def add(number, name, category, qty, origin):
         row = parts.setdefault(number or name, [category, number or "?", name, 0, []])
@@ -25,7 +26,8 @@ def main(team):
         if r.get("kind") != "have":
             continue
         if not r.get("kit"):
-            add(r.get("part"), r["what"], "", int(r["value"]), r["id"])
+            v = vendor.get(r.get("part"), {})
+            add(r.get("part"), v.get("description", r["what"]), v.get("category", ""), int(r["value"]), r["id"])
         elif not (f := kits / f"{r['kit']}.csv").exists():
             missing.append(r["kit"])
         else:

@@ -53,8 +53,9 @@ Part A agents never see a brief, because the facts are the same whoever is askin
 
 - Give each agent its folders, its topic or mode, and nothing else. No hints, opinions or other agents' replies.
 - Don't show one team's work to another team's agents.
+- Agents running at the same time share one scratch folder. Give each its own subfolder in its prompt.
 - `memory-witness` gets only the game's name, its season and the file to write. No other agent is given `memory.md`.
-- When a check fails, send the failed lines back to the agent that wrote them. Ask it to look through its other facts for the same kind of mistake: the checker finds some, not all. If it fails twice on the same thing, run it once on the next model up, and tell the coach.
+- When a check fails, send the failed lines back to the agent that wrote them. Ask it to look through its other facts for the same kind of mistake: the checker finds some, not all. Then have the checker recheck every corrected fact, so its report isn't out of date. If it fails twice on the same thing, run it once on the next model up, and tell the coach.
 - When two readers disagree about a figure, get a third reading. Don't pick one yourself.
 - Don't start A4 or B2 until the checks pass or the remaining problems are listed for the coach.
 

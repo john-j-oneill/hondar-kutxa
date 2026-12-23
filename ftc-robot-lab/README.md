@@ -11,9 +11,9 @@ A set of Claude Code agents that take an FTC game manual and a team's brief, and
 GAME = biobuzz
 TEAM = rookie
 
-BRIEF = We are a rookie team, so something similar to the REV kitbot
-would be fine; only use 4 motors and 4 servos max, and 3D print
-everything else if possible on our Bambu P2S.
+BRIEF = We are a rookie team, so we want one solid way to score, as
+good as the REV kitbot but cheaper. Only use 4 motors and 4 servos
+max, and 3D print everything else if possible on our Bambu P2S.
 
 Read CLAUDE.md, then run stage 1 by following pipeline/stage1.md.
 When it's done, ask me your questions and stop.

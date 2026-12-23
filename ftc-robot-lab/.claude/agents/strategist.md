@@ -13,7 +13,7 @@ Do this:
 
 1. List every scoring action the concept attempts, with its points and rule or page number.
 2. Estimate one full cycle in seconds: collect, drive, align, score, return. Count possession limits and how many game pieces really exist.
-3. Work out expected points for autonomous, driver control and endgame. Give a low, middle and high case, with the arithmetic.
+3. Work out expected points for autonomous, driver control and endgame. Give a low, middle and high case, with the arithmetic. Say whether they're averages or scores one match could have.
 4. Compare with the simplest robot that could score, such as one that only does the easiest task reliably. If the concept doesn't clearly beat that, say so.
 5. Name what the concept ignores, and whether skipping it is right.
 6. Say what happens with a weak partner and with an opponent playing defense.

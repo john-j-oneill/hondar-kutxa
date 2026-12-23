@@ -1,0 +1,251 @@
+{
+ "periods": {
+  "auto": 30,
+  "driver": 120
+ },
+ "parameters": {
+  "leave_pts": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-48"
+  },
+  "apark_pts": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-49"
+  },
+  "tpark_pts": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-50"
+  },
+  "p_leave": {
+   "low": 0.9,
+   "mid": 0.95,
+   "high": 1,
+   "status": "assumed",
+   "why": "Rookie autonomous driving off the wall; nearly certain"
+  },
+  "p_apark": {
+   "low": 0.4,
+   "mid": 0.7,
+   "high": 0.9,
+   "status": "assumed",
+   "why": "Rookie autonomous reaching the LOADING ZONE, about 8 ft from the launch spot"
+  },
+  "p_tpark": {
+   "low": 0.6,
+   "mid": 0.8,
+   "high": 0.95,
+   "status": "assumed",
+   "why": "Driver parking before 0:00"
+  },
+  "speed_ips": {
+   "low": 20,
+   "mid": 30,
+   "high": 40,
+   "status": "assumed",
+   "why": "Average speed including turns and acceleration; no drivetrain chosen"
+  },
+  "park_dist_in": {
+   "low": 97,
+   "mid": 75,
+   "high": 51,
+   "status": "assumed",
+   "why": "field.md: red LOADING ZONE to launch spot, far (51 in) or audience side (97 in)"
+  },
+  "park_slack_s": {
+   "low": 5,
+   "mid": 3,
+   "high": 2,
+   "status": "assumed",
+   "why": "Turning into the zone and margin before 0:00"
+  },
+  "tip_pts": {
+   "value": 20,
+   "status": "sourced",
+   "source": "score-51, score-52"
+  },
+  "left_pts": {
+   "value": 2,
+   "status": "sourced",
+   "source": "score-53"
+  },
+  "staged_nectar": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-16"
+  },
+  "preload": {
+   "value": 4,
+   "status": "sourced",
+   "source": "score-10"
+  },
+  "hold": {
+   "value": 4,
+   "status": "sourced",
+   "source": "match-51"
+  },
+  "start_dist_in": {
+   "value": 15,
+   "status": "assumed",
+   "why": "field.md: audience wall to a launch spot about 29 in from the up CELL opening"
+  },
+  "auto_park_dist_in": {
+   "value": 97,
+   "status": "assumed",
+   "why": "field.md: audience launch spot to the red LOADING ZONE, straight line"
+  },
+  "collect_s": {
+   "low": 10,
+   "mid": 6,
+   "high": 3.5,
+   "status": "assumed",
+   "why": "Gather 4 POLLEN from a FLOWER bottom or the floor; pull-out force and spill unknown (gaps 2, 6)"
+  },
+  "dist_in": {
+   "low": 60,
+   "mid": 40,
+   "high": 25,
+   "status": "assumed",
+   "why": "One way, source to launch spot. field.md: FLOWERS are 16 to 53 in from a launch spot on the same side"
+  },
+  "line_s": {
+   "low": 4,
+   "mid": 2.5,
+   "high": 1.5,
+   "status": "assumed",
+   "why": "Turn and settle to aim; no zone or protection defined (gap 4)"
+  },
+  "launch_s": {
+   "low": 5,
+   "mid": 3,
+   "high": 2,
+   "status": "assumed",
+   "why": "Feed and launch 4 POLLEN one at a time"
+  },
+  "hit": {
+   "low": 0.5,
+   "mid": 0.7,
+   "high": 0.85,
+   "status": "assumed",
+   "why": "Share of driver-controlled launches that stay in the CELL; rebound unknown (gap 8)"
+  },
+  "hit_auto": {
+   "low": 0.4,
+   "mid": 0.65,
+   "high": 0.85,
+   "status": "assumed",
+   "why": "Autonomous launches from a preset spot, rookie team"
+  },
+  "first_need": {
+   "low": 15,
+   "mid": 8,
+   "high": 4,
+   "status": "assumed",
+   "why": "POLLEN in the CELL to TIP with the 3 staged NECTAR (gap 1 range 4 to 15)"
+  },
+  "later_extra": {
+   "low": 6,
+   "mid": 4,
+   "high": 3,
+   "status": "assumed",
+   "why": "Extra POLLEN for later TIPS, which start without 3 NECTAR; ball masses unknown (gaps 1, 5)"
+  },
+  "switch_s": {
+   "low": 9,
+   "mid": 6,
+   "high": 3,
+   "status": "assumed",
+   "why": "After each TIP: wait to settle and move to the other side's launch spot (gap 2)"
+  }
+ },
+ "plan": [
+  {
+   "period": "auto",
+   "action": "drive off wall to launch spot",
+   "seconds": "start_dist_in/speed_ips",
+   "points": "p_leave*leave_pts",
+   "let": {
+    "auto_in": "preload*hit_auto",
+    "auto_has": "min(1,floor(auto_in/first_need))",
+    "later_need": "first_need+later_extra",
+    "cycle": "collect_s+2*dist_in/speed_ips+line_s+launch_s",
+    "switch_per": "switch_s*hold*hit/later_need",
+    "park_time": "park_dist_in/speed_ips+park_slack_s",
+    "cycles": "floor((120-park_time)/(cycle+switch_per))",
+    "total": "auto_in+cycles*hold*hit",
+    "has_tip": "min(1,floor(total/first_need))",
+    "tips": "has_tip*(1+floor(max(0,total-first_need)/later_need))",
+    "used": "has_tip*(first_need+(tips-1)*later_need)",
+    "left": "total-used"
+   }
+  },
+  {
+   "period": "auto",
+   "action": "line up",
+   "seconds": "line_s",
+   "points": "0"
+  },
+  {
+   "period": "auto",
+   "action": "launch 4 pre-loads (a TIP if enough)",
+   "seconds": "launch_s",
+   "points": "auto_has*tip_pts"
+  },
+  {
+   "period": "auto",
+   "action": "drive to LOADING ZONE, park",
+   "seconds": "auto_park_dist_in/speed_ips",
+   "points": "p_apark*apark_pts"
+  },
+  {
+   "period": "driver",
+   "action": "collect (all cycles)",
+   "seconds": "cycles*collect_s",
+   "points": "0"
+  },
+  {
+   "period": "driver",
+   "action": "drive out and back (all cycles)",
+   "seconds": "cycles*2*dist_in/speed_ips",
+   "points": "0"
+  },
+  {
+   "period": "driver",
+   "action": "line up (all cycles)",
+   "seconds": "cycles*line_s",
+   "points": "0"
+  },
+  {
+   "period": "driver",
+   "action": "launch (all cycles): TIPS",
+   "seconds": "cycles*launch_s",
+   "points": "(tips-auto_has)*tip_pts"
+  },
+  {
+   "period": "driver",
+   "action": "wait and switch sides after TIPS",
+   "seconds": "cycles*switch_per",
+   "points": "0"
+  },
+  {
+   "period": "driver",
+   "action": "park",
+   "seconds": "park_time",
+   "points": "p_tpark*tpark_pts"
+  },
+  {
+   "period": "driver",
+   "action": "end: balls left in up CELL",
+   "seconds": "0",
+   "points": "left*left_pts"
+  },
+  {
+   "period": "driver",
+   "action": "end: staged NECTAR points given up by tipping",
+   "seconds": "0",
+   "points": "-has_tip*staged_nectar*left_pts"
+  }
+ ]
+}

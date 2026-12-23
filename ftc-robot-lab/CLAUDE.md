@@ -47,6 +47,7 @@ The coach approves each stage before the next one starts. Finish a stage, report
 - Cite rule numbers. If the manual is silent, say so.
 - If a script can check it, a script decides. No agent can overrule a failed check.
 - Don't look for `results/`, and don't search the web for this game's robots, strategies or scores. Web searches for vendor part specs are fine.
+- **A vendor's starter robot is a yardstick, not a template.** Compare our design with it on points, cost and parts. Don't copy its design, even where that's legal. Its price and performance need a source like any other number.
 - If you recognize a game from training, say so. Don't pass memory off as analysis.
 
 ## Design conventions
