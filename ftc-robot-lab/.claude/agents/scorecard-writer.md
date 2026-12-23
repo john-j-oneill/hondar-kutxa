@@ -24,6 +24,8 @@ Rules:
 - Don't count the same strength twice.
 - Don't favour a kind of robot. If a criterion names a mechanism, rewrite it.
 - Judge the numbers a concept claims with the same model and assumptions for all of them.
+- A robot gets no credit for the reliability or easy driving of something it doesn't do. The simplest robot should land near the bottom of the scale. If it scores above 25, fix the anchors.
+- If the `goal` depends on something the points total doesn't show, such as ranking points, give that its own criterion.
 - The weights follow the team's `goal`. Say how. If there's no goal, say so and ask for one.
 - Every `prefer` in the brief must show up in a criterion. Cite its id. Never make one a gate.
 - List `unclear` lines for the coach instead of choosing a meaning.
