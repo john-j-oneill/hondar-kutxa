@@ -4,9 +4,11 @@ Nothing is designed yet. Numbers are **sourced** (manual TU12) or **assumed**. N
 
 ## The brief
 
-- **Goal:** one solid way to score, in the ballpark of the REV kitbot.
+- **Goal:** score in one meaningful way, not just move or park.
 - **Limits:** 4 motors and 4 servos.
-- **Wishes:** 3D print everything else if possible (Bambu P2S). Measure ourselves against the kitbot, don't copy it.
+- **Build:** kids can assemble it in about 4 or 5 two-hour practices.
+- **Cost:** $250-350 of motors and servos, $50-100 of filament, and a few shafts and bearings (skateboard bearings if possible). Cheaper is better.
+- **Wish:** 3D print everything else if possible (Bambu P2S).
 
 Sorted brief: [brief.jsonl](../brief.jsonl). Parts check: [inventory_check.md](inventory_check.md).
 
@@ -51,9 +53,9 @@ All 12, with ways to find out: [gaps.md](../../../games/biobuzz/gaps.md).
 
 ## Scorecard (draft)
 
-[scorecard.md](scorecard.md): average points 25, bad day 20, reliability 15, biggest unknown 10, driving 10, building 10, team wishes 10. The leave-and-park robot scores 14.
+[scorecard.md](scorecard.md): scoring points 20, scoring match after match 20, build time 20, cost 15, driving 10, bad day 8, biggest unknown 7. The leave-and-park robot scores 0, because it has no real way to score.
 
-**Suggested change:** being cheaper than the kitbot is worth only 2 points of 100. If that's a main aim, make cost its own line at 15, taking 10 from average points and 5 from the bad day.
+The cost score leaves out the robot controller, battery and driver station. Wheels, fasteners and wiring aren't in the dollar figure either.
 
 ## From memory, kept separate
 
@@ -67,14 +69,14 @@ An agent with no access to the manual was asked what it knew about BIOBUZZ. It r
 | Rules covered (script) | 115 of 115 |
 | Figures read twice, separately | 67 of 67 agree |
 | Meaning of text facts (second agent) | 427 of 428 pass. The other is a conflict in the manual about ranking point thresholds. |
-| Scorecard's bad-day figures (script) | Match |
+| Match model write-up against the script | Match |
 
 **Not done:** the field CAD, setup guide and official Q&A haven't been read. No parts prices or datasheets, because this session can't reach REV's site. The tool limits on agents weren't enforced, so some used tools they'd been told not to.
 
-**Assumed for this example team:** no budget, no parts on hand, and an average rookie level of practice.
+**Assumed for this example team:** no motors, servos or other parts on hand, and an average rookie level of practice.
 
 ## Questions for the coach
 
-1. Do you approve the scorecard, and the change to how cost counts?
-2. Can you get the BIOBUZZ kitbot's parts list and price, and any idea of how it scores in a match? Without them, "as good for less" can't be checked.
+1. Do you approve the scorecard?
+2. Should wheels, fasteners and the control electronics count toward the cost?
 3. Can you get near a HIVE to count balls per TIP and film where they land?

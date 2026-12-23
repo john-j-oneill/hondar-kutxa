@@ -1,237 +1,202 @@
 # Scorecard: rookie team, BIOBUZZ
 
-Written before any concept existed. **Draft until the coach approves it. After that it is frozen.**
+Written before any concept exists, against `brief.jsonl` brief-01 to brief-11. Frozen once the coach approves it. Weights and anchor cut-offs are **assumed** (judgment) unless a brief id is given.
 
-Total = sum of (weight x score / 5), out of 100.
+## 1. Gates (pass or fail, before scoring)
 
-The brief's goals are one solid way to score, not just moving or parking (brief-03), in the ballpark of the REV kitbot (brief-02). So:
-
-- "Solid" puts 45 of the 100 points on the bad day, the unknown and reliability.
-- "In the ballpark" means expected points stop earning credit at the yardstick.
-- "Rookie team" (brief-01) gives weight to driving and building.
-- The brief names no wins or ranking points, so neither is scored.
-
-## What each concept must state
-
-A missing item makes that gate or criterion fail or score 0.
-
-- Each scoring action, and its match plan in order, including the last TIP or ending if any.
-- The path of a scoring element from field to scored, step by step, and how each jam is cleared.
-- What the driver must do by hand and judgment in one cycle.
-- Every motor, servo and sensor, and every software feature the claimed points need.
-- A parts list: each part marked bought or printed; bought parts with vendor part number, quantity, price and page.
-- Starting size and largest size.
-- For each major mechanism, where the design came from.
-
-## 1. Gates
-
-Pass or fail, checked before scoring. "Unclear" goes to the coach and is not a pass.
-
-| Gate | Pass if | Rule | Who decides |
-|---|---|---|---|
-| G1 Legal | No rule broken by the robot or its match plan | R101, R301, R503, R801, game rules | `rules-inspector` |
-| G2 Size | Starts within 18 x 18 x 18 in; stays within 18 x 24 x 29 in, limited physically | R102, R105, G416 | `rules-inspector` |
-| G3 Parts we can get | Every bought part has a vendor part number and page, and is allowed where the manual lists allowed parts | R501, R601, R603, R701 and related | `inventory-clerk` |
-| G4 Motors | 4 or fewer on the whole robot | brief-04 | `inventory-clerk` |
-| G5 Servos | 4 or fewer on the whole robot | brief-05 | `inventory-clerk` |
-
-- No script checks these yet. If one is written, it decides instead.
-- `parts.csv` is empty, so no gate asks what the team already owns.
-- A concept that uses a bought StarterBot mechanism is "unclear" on G1 until someone confirms it is an official StarterBot (R301).
-
-## 2. Criteria, weights and anchors
-
-| # | Criterion | Weight | Brief |
-|---|---|---|---|
-| C1 | Expected points | 25 | brief-02, brief-03 |
-| C2 | Bad-day result | 20 | brief-03 |
-| C3 | If the biggest unknown goes wrong | 10 | brief-03 |
-| C4 | Reliability of the scoring action | 15 | brief-03 |
-| C5 | Driving difficulty | 10 | brief-01 |
-| C6 | Can this team build it | 10 | brief-01 |
-| C7 | Team's wishes: printed, own design, leaner than the kitbot | 10 | brief-06, brief-08, brief-09 |
-
-### Rules for every concept's numbers
-
-- All concepts use `match_model.json`'s shared values (all **assumed**) for drive speed, collect, line-up, launch, success rates and field unknowns.
-- A concept may differ only in structure: what it does, how many it holds, how far it travels, what runs in AUTO.
-- An action the model lacks gets low, mid and high values set once, then used for every concept with that action.
-- A concept's own claim replaces a shared value only after a measured test. The same test result then applies to every concept it fits.
-- "Yardstick" below means the model's launch-only full robot. It is **not** a measurement of the kitbot.
-
-### C1 Expected points (mid-case total)
-
-| Score | Mid-case total |
-|---|---|
-| 0 | 10.3 or less (simplest robot) |
-| 1 | over 10.3, under 20 |
-| 2 | 20 to under 30 |
-| 3 | 30 to under 40 |
-| 4 | 40 to under 48.8 |
-| 5 | 48.8 or more (yardstick) |
-
-### C2 Bad-day result
-
-The total with robot and driver values at **low** and field unknowns at **mid**. Robot and driver values are success rates, speeds, times and distances. Field unknowns are tested in C3, so they are not counted twice.
-
-| Score | Bad-day total |
-|---|---|
-| 0 | 7.7 or less (simplest robot) |
-| 1 | over 7.7, under 13 |
-| 2 | 13 to under 18 |
-| 3 | 18 to under 22 |
-| 4 | 22 to under 24.9 |
-| 5 | 24.9 or more (yardstick) |
-
-The 24.9 and 7.7 were checked with `scripts/match_model.py`.
-
-### C3 If the biggest unknown goes wrong
-
-Set one field unknown to **low** and everything else to mid. Field unknowns are balls per TIP (`first_need` and `later_extra` together), the wait and switch after a TIP, and any unknown an added action depends on, such as the opponent removing balls. Use whichever hurts that concept most.
-
-Share kept = (wrong-way total - 10.3) / (mid total - 10.3).
-
-| Score | Share kept |
-|---|---|
-| 0 | under 0.25, or mid total less than 5 above 10.3 |
-| 1 | 0.25 to under 0.40 |
-| 2 | 0.40 to under 0.55 |
-| 3 | 0.55 to under 0.70 |
-| 4 | 0.70 to under 0.85 |
-| 5 | 0.85 or more |
-
-The yardstick keeps 0.74 (38.8 against 48.8), so it scores 4.
-
-### C4 Reliability of the scoring action
-
-This covers failures the points model does not: jams, stuck elements and breakage. It does not cover misses.
-
-Count **hand-offs**: each place an element passes from one surface or moving part to another, from the field until it is scored. Count **traps**: places an element or the robot can stick that the driver cannot clear from the drive station.
-
-| Score | What it looks like |
-|---|---|
-| 0 | No scoring action beyond LEAVE and PARK; or 6 or more hand-offs; or 2 or more traps |
-| 1 | 5 hand-offs, at most 1 trap |
-| 2 | 4 hand-offs and 1 trap |
-| 3 | 4 hand-offs and no trap; or 3 or fewer and 1 trap |
-| 4 | 3 hand-offs, no trap |
-| 5 | 2 or fewer hand-offs, no trap |
-
-Then take off 1 (not below 0) if a part needed to score sticks out past the frame unguarded when it can be hit.
-
-### C5 Driving difficulty
-
-Count the judgments the driver makes in one scoring cycle:
-
-1. Stop on a spot, within less than 6 in.
-2. Aim a heading, within less than 10 degrees.
-3. Time a release or action.
-4. Choose a speed, height or angle.
-5. Count elements held or scored.
-6. Move to a different scoring spot as the field changes.
-
-A judgment does not count if hardware or software does it. Software that does it counts in C6. The 6 in. and 10 degree limits are **assumed**; a concept claiming looser ones must say why.
-
-| Score | Judgments |
-|---|---|
-| 0 | 5 or more, or no scoring action |
-| 1 | 4 |
-| 2 | 3 |
-| 3 | 2 |
-| 4 | 1 |
-| 5 | 0 |
-
-### C6 Can this team build it
-
-Burden = moving assemblies besides the drive base (powered or not) + sensor-based software features the claimed points need (for example camera aiming, odometry, held wheel speed).
-
-| Score | Burden |
-|---|---|
-| 0 | 6 or more |
-| 1 | 5 |
-| 2 | 4 |
-| 3 | 3 |
-| 4 | 2 |
-| 5 | 1 or 0 |
-
-### C7 Team's wishes (add the three parts)
-
-| Part | 2 | 1 | 0 |
-|---|---|---|---|
-| **Printed** (brief-06): share of structure, brackets, hoods, guides and intake parts that are printed, by count; fasteners, wheels, shafts, bearings, motors and electronics left out | 80% or more | 50% to under 80% | under 50%, or no such parts |
-| **Own design** (brief-08): major mechanisms taken from the kitbot's files or bought as its kit mechanisms | none | some, but not the scoring one | the scoring one |
-
-| Part | 1 | 0 |
+| Gate | Rule | Who decides |
 |---|---|---|
-| **Leaner than the kitbot** (brief-09): cost of bought parts, both figures from vendor pages | below the kitbot's | equal or higher, or either figure unsourced |
+| Legal | Every manual rule the concept touches. Any **fail** is out. | `rules-inspector` |
+| Size | R102: starts within 18 x 18 x 18 in (p.119). R105, G416: at most 18 x 24 x 29 in after the start, physically limited (p.120). The concept states its sizes. | `rules-inspector` |
+| Parts we can get | Every bought part has a vendor page showing it can be bought, and is legal (R501, R503, R601, R603, R701). Every printed part fits the Bambu P2S (brief-08) by the maker's published build volume. | `parts-researcher` (availability, sizes), `rules-inspector` (legality) |
+| brief-05 | At most 4 motors, all mechanisms together. | `rules-inspector` counts the actuator list (a script should replace this) |
+| brief-06 | At most 4 servos, all mechanisms together. | Same |
+| Beats the simplest robot | Mid-case total more than 2 points above 10.3, and scorecard total above the baseline's (section 5). | `scripts/match_model.py`, then the scorecard sum |
 
-So 0 is all three at 0, 3 is for example printed 2 + own design 1, and 5 is all three at full. Looking like the kitbot, or launching POLLEN as it does (brief-12, brief-13), costs nothing: only where the design came from matters. No score is given for looking different.
+A `rules-inspector` answer of **risk** or **can't tell** is not a fail. The concept states the missing detail once and is checked again.
 
-## 3. Who scores it
+## 2. Scores
 
-No one scores a concept they wrote or filled in the design of.
+The goal is one meaningful way to score (brief-02), for a rookie team (brief-01). So scoring points and scoring them match after match carry the most together (A + B = 40). Building and driving it come next (F + E = 30). C and D check that the points hold up (15). Cost is 15: a strong wish, but cheapness is worth nothing on a robot that does not score.
 
-| Criteria | Scorer |
+Total = sum of weight x score / 5, out of 100.
+
+| | Criterion | Weight | Serves |
+|---|---|---|---|
+| A | Scoring points, mid case | 20 | brief-02 |
+| B | Scores match after match (hardware) | 20 | brief-02 |
+| C | Bad day | 8 | brief-02 |
+| D | The biggest unknown goes the wrong way | 7 | brief-02 |
+| E | Driving difficulty for this team | 10 | brief-01 |
+| F | This team can build it | 20 | brief-01, brief-03, brief-07 |
+| G1 | Cost of motors and servos | 9 | brief-09, brief-04 |
+| G2 | Cost of filament | 3 | brief-11, brief-04 |
+| G3 | Shafts, bearings and other bought hardware | 3 | brief-10, brief-07 |
+
+G1 to G3 are one cost criterion worth 15.
+
+**No scoring action other than LEAVE and PARK means 0 on everything, A to G3.**
+
+**Scoring points** = the script's total minus its LEAVE and PARK rows. Balls left at the end and NECTAR points given up are included.
+
+### Same assumptions for every concept
+
+- Shared values come from `match_model.json`, unchanged: speed, collect, line-up and launch times, success rates, parking and HIVE counts. A concept's own speed or accuracy claims are not used.
+- A concept changes only what follows from its design: which action it does, how many pieces it holds (at most 4), and distances from `field.md`.
+- Before any concept is scored, `match-modeler` writes one shared set of values for actions not yet modelled (FLOWER, GARDEN, NECTAR), starting from the times behind "Points per second" in `match_model.md`.
+- Before any concept is scored, `parts-researcher` fixes one price list, one filament price per kg, one filament density and one print fill fraction, each with its source or marked assumed.
+
+## 3. Anchors
+
+### A. Scoring points, mid case (weight 20)
+
+| 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| 0 or less | above 0, under 10 | 10 to under 20 | 20 to under 30 | 30 to under 40 | 40 or more |
+
+### B. Scores match after match (weight 20)
+
+Count the **hardware steps** that must all work to score once: picking up, each hand-over of a piece from one part of the robot to another, and each placing or sending. Driving and aiming are in E. Hit rates are in the model.
+
+| Score | Hardware steps |
 |---|---|
-| C1, C2, C3 | `scripts/match_model.py`, on a model file that a fresh `match-modeler` run writes from the concept under the shared values. C2 and C3 need variant files with the values fixed as above |
-| C4, C5, C6 | `drive-coach`, reporting the counted items as a list, not only the score |
-| C7 | `inventory-clerk`, from the concept's parts list |
+| 5 | 1 or 2 |
+| 4 | 3 |
+| 3 | 4 |
+| 2 | 5 |
+| 1 | 6 or more |
+| 0 | no scoring action |
 
-## 4. Baseline: the simplest robot
+Take off 1 (not below 0) if a likely jam cannot be cleared from the driver station. Name where it jams.
 
-It only drives: LEAVE and both PARKS. It passes the gates if built legally with 4 or fewer motors and servos.
+### C. Bad day (weight 8)
 
-| Criterion | Basis | Score | Points |
-|---|---|---|---|
-| C1 | mid 10.3 | 0 | 0 |
-| C2 | bad day 7.7 | 0 | 0 |
-| C3 | nothing above 10.3 | 0 | 0 |
-| C4 | no scoring action | 0 | 0 |
-| C5 | no scoring action | 0 | 0 |
-| C6 | burden 0 | 5 | 10 |
-| C7 | own design 2, no printed mechanism parts, cost not compared | 2 | 4 |
-| **Total** | | | **14** |
+Run the **low** case with the HIVE counts (`first_need`, `later_extra`) held at **mid**, so they are not counted again in D. Score the share of mid-case scoring points that survives.
 
-**A concept is out** unless its total is more than 19 (the baseline plus the tie margin) **and** its mid-case total is above 10.3. A concept with no way to score beyond LEAVE and PARK is out (brief-03).
+### D. The biggest unknown goes the wrong way (weight 7)
 
-## 5. Benchmark: the REV kitbot
+Run the **mid** case with only the bad event for the concept's action changed. Score the share of mid-case scoring points that survives.
 
-Reported beside the total. Nothing here is scored except cost, through C7. The $250 and $1000 in the brief are examples only and are not used (brief-11).
+| Action | Bad event |
+|---|---|
+| HIVE | `first_need` and `later_extra` at low: 15 balls for the first TIP, 21 for later ones (gap 1) |
+| GARDEN | opponent removes half the balls (share **assumed**; removal allowed, score-45) |
+| FLOWER or NECTAR | opponent takes away half of those points (share **assumed**; gaps 3, 4; score-37) |
 
-| Measure | Concept | Kitbot | Source the kitbot figure needs |
-|---|---|---|---|
-| Expected points, low / mid / high | | | The kitbot's mechanism from REV's build guide, run through the same model. Measured match data, if the coach has it, is better |
-| Cost of bought parts | | | REV's vendor page prices for the kitbot's full bill of materials |
-| Number of bought parts | | | REV's kitbot bill of materials |
-| Motors / servos | | | REV's kitbot bill of materials |
+A concept with two actions applies each event to its own points.
 
-`inventory/kits/rev-ftc-starter-v3.1.csv` lists a REV starter kit, not the BIOBUZZ kitbot's parts, so it is not used to fill this table.
+### Shares for C and D
 
-Compare like with like: state whether each cost includes the control system, battery and drive base.
+| 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| under 10% | 10 to under 30% | 30 to under 50% | 50 to under 70% | 70 to under 85% | 85% or more |
+
+If mid-case scoring points are under 10, C and D are capped at 2: keeping most of very little is not a good bad day.
+
+### E. Driving difficulty (weight 10)
+
+Count two things. **Aim room:** how far off the robot can be and still score, estimated the same way for all from `field.md` (half of target width minus piece width, and the heading error that allows at that distance). **Driver actions:** button presses or timed decisions per scoring attempt, beyond steering, including counting pieces.
+
+| Score | Aim room | Driver actions |
+|---|---|---|
+| 5 | 6 in. and 15 degrees or more | 0 or 1 |
+| 3 | about 3 in. and 8 degrees | 3 |
+| 0 | 1 in. or 3 degrees or less, or no scoring action | 5 or more |
+
+Score each column and take the lower. Values between rows score between.
+
+### F. This team can build it (weight 20)
+
+Estimated 2-hour practices for kids to assemble it, without programming, by this fixed table (all **assumed**):
+
+| Item | Practices |
+|---|---|
+| Drive base with control system and wiring | 2.5 |
+| Each powered moving assembly beyond the drive | 1 |
+| Each unpowered assembly | 0.5 |
+| Each step that cuts, drills or glues a made part instead of 3D printing it (brief-07) | 0.5 |
+
+| Score | Estimate (brief-03 asks for about 4-5) |
+|---|---|
+| 5 | 5 or fewer |
+| 4 | 5.5 |
+| 3 | 6 |
+| 2 | 6.5 or 7 |
+| 1 | 7.5 or 8 |
+| 0 | more than 8, or no scoring action |
+
+### G. Cost (weight 15)
+
+Counted: motors, servos, filament, shafts, bearings, and other bought hardware. **Not counted:** robot controller, battery and driver station (the brief does not mention them). Field items and game pieces are not counted either. `parts.csv` lists nothing, so nothing is treated as owned.
+
+| Score | G1: motors and servos (brief-09: $250-350) | G2: filament (brief-11: $50-100) |
+|---|---|---|
+| 5 | $250 or less | $50 or less |
+| 4 | over $250, to $300 | over $50, to $75 |
+| 3 | over $300, to $350 | over $75, to $100 |
+| 2 | over $350, to $425 | over $100, to $125 |
+| 1 | over $425, to $550 | over $125, to $150 |
+| 0 | over $550 | over $150 |
+
+Filament = printed mass of all the concept's parts, including a rough allowance for supports and one spare of each part likely to break, at the shared price.
+
+**G3: shafts, bearings and other hardware** (brief-10: "a few"; the counts are **assumed**)
+
+| Score | Bought shafts plus bearings |
+|---|---|
+| 5 | 8 or fewer |
+| 4 | 9 to 12 |
+| 3 | 13 to 16 |
+| 2 | 17 to 20 |
+| 1 | 21 to 24 |
+| 0 | more than 24 |
+
+Take off 1 (not below 0) if a bought bearing is used where a skateboard bearing would fit (brief-10). Take off 1 if something is bought that could be printed (brief-07).
+
+Always report the dollar sum of motors, servos and filament next to brief-04's $300-450.
+
+## 4. Who scores
+
+No agent scores a concept it designed. Each reviewer scores one concept per run, without the designer's notes or other reviews.
+
+| Criterion | Who |
+|---|---|
+| A, C, D | `match-modeler` writes the concept's model file from the shared values; `scripts/match_model.py` computes; the bands are read off |
+| B, E, F | `drive-coach`, showing its counts |
+| G1 to G3 | `parts-researcher` lists parts, masses and prices with sources; a script adds them (not yet written) |
+
+## 5. Baseline: the simplest robot
+
+It drives: LEAVE and both PARKS. Script totals: 7.7 / 10.3 / 12.2 points (low / mid / high), averages over many matches (`match_model.md`).
+
+| | A | B | C | D | E | F | G1 | G2 | G3 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Score | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0 / 100** |
+
+It has no scoring action beyond moving and parking, so it gets no credit for being reliable, easy to drive, easy to build or cheap. A concept that does not beat it is out (section 1).
 
 ## 6. Close calls
 
-Totals **5 points or less apart are a tie** (one step on the heaviest criterion). Break it in this order:
+Totals **5 points or less** apart are a tie (one band on a weight-20 criterion is 4 points). Break it in this order:
 
-1. Higher bad-day total.
-2. Lower C6 burden.
-3. Lower cost of bought parts.
-4. The coach.
+1. Higher B.
+2. Lower sum of motors, servos and filament (brief-04: the cheaper the better).
+3. Fewer practices in F.
+4. The coach decides.
 
 ## For the coach
 
-**The two weights I am least sure of**
+**Unclear lines in the brief:** none are marked `unclear`.
 
-- **C1 Expected points, 25.** If it drops to 15 and C4 rises to 25, a simple low-scoring robot could pass one that reaches the yardstick. If it rises to 35 (taken from C4 and C6), a harder robot with more points gains, and the team takes on more build and tuning risk.
-- **C7 Team's wishes, 10.** If it drops to 5, printing and cost mostly decide ties. If it rises to 20, a cheaper, more printed concept could beat one that scores more reliably.
+**Check these before approving:**
 
-**To check before approving**
+- The cost score leaves out the robot controller, battery and driver station, because the brief does not mention them. They still have to be bought or owned.
+- Wheels, fasteners, wiring and the power switch are not named in the brief either. They are not in the dollar figures; G3 only penalizes buying what could be printed.
+- `parts.csv` is empty. If you own motors or servos, say so: this card prices all of them.
 
-- The brief has no `unclear` lines. These readings are mine, so please confirm them:
-  - "In the ballpark of the REV kitbot" (brief-02) is read as points near the yardstick, with no extra credit above it. It could also mean similar cost or complexity.
-  - "3D print everything else if possible" (brief-06) is read as a wish, so it is not a gate.
-  - "Own design" (brief-08) allows the same strategy as the kitbot, as long as its mechanisms are not copied.
-- There is no budget in the brief. If there is one, add it as a gate.
-- "Leaner than the kitbot" scores 0 for every concept until the kitbot's cost is sourced. Get that figure before concepts are scored.
-- The C2, C4, C5 and C6 cut-offs are judgment calls (**assumed**). They have not been tried on a real concept.
-- Balls per TIP is the largest unknown. A test there is worth more than any change to these weights.
+**The two weights I am least sure of:**
+
+1. **Cost (15).** "The cheaper the better" could justify 25. If the extra 10 came from A, a cheaper robot that scores fewer points could overtake a dearer one that scores more: one motor-and-servo band would be worth 3 points and one points band only 2. At 5, cost would do little beyond breaking ties.
+2. **F, build time (20).** brief-03 is a wish, not a limit. At 10, with the other 10 moved to A, a concept with one more powered assembly that scores a points band higher would clearly win. At 20, those two roughly cancel.
+
+Also weak: D's "half the points" for GARDEN, FLOWER and NECTAR is a guess, while the HIVE event uses the range in `gaps.md`. This could tilt D for or against HIVE concepts.

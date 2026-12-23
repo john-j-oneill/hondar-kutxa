@@ -117,6 +117,8 @@ Then multiply by the scoring share.
 
 No agent that designed a concept scores any part of it. Scoring runs get the concept file, this scorecard, the game folder, `brief.jsonl` and `parts.csv`. They don't get `notes.md` or other reviews.
 
+Each concept reports its cost of bought parts. It is not scored.
+
 | Criterion | Who |
 |---|---|
 | C1 to C4, and the scoring share | `match-modeler` writes the model files (one run covering all concepts together); `scripts/match_model.py` gives the numbers |
@@ -155,22 +157,7 @@ The simplest robot: a drive base only. LEAVE, PARK in AUTO and at the end, and p
 
 **A concept is out unless its total is more than 12** (the baseline plus the tie margin) **and its middle-case total is above 18.1 points.**
 
-## 6. Benchmark: the vendor's starter robot
-
-The brief does not name a robot to measure against; it only says the team owns the v3.1 starter bot kit (brief-06). `CLAUDE.md` says to use a vendor's starter robot as a yardstick, so this table is here. **It is not scored and is not a gate. Looking like the starter robot earns nothing.**
-
-| Measure | Concept | Starter robot | Source needed for the starter robot |
-|---|---|---|---|
-| Expected points, middle case | | | Its build guide (vendor page), then the same model and assumptions as section 4 |
-| Bad-day points | | | Same |
-| Cost of bought parts | | | Vendor price pages, with the date read. Price every part at list price, owned or not, for both robots |
-| New money for this team | | | The same prices, only for parts not in `parts.csv` |
-| Number of bought parts | | | Vendor's bill of materials for the robot (pieces, not packs) |
-| Motors and servos | | | Vendor's build guide |
-
-`inventory/kits/rev-ftc-starter-v3.1.csv` lists what is in the kit, not what the built robot uses, so the blanks stay blank. No file read for this scorecard says which game the v3.1 starter robot was designed for. Confirm that from the vendor before comparing points.
-
-## 7. Close calls
+## 6. Close calls
 
 Totals **6 points or less apart are a tie.** Two scorers can differ by one on each of C5, C6 and C7, which is at most 6 points.
 
@@ -202,5 +189,5 @@ The ranking-point thresholds may change (score-69). If they do, the coach decide
 - **The scoring share** is my way of giving no credit for things a robot doesn't do. A concept under 55 middle-case points loses part of its C5, C6 and C7 scores.
 - **The "out" line is low** now that the baseline is 6. The 18.1-point condition and the comparison between concepts do most of the work.
 - **The bad day and heavy HIVE overlap with C1 and C2**, since a stronger scorer usually also does better under them.
-- **Cost and part count** are reported (section 6) but not scored, because the brief doesn't ask for low cost. If it should count, add it to the brief as a `prefer` line before this is frozen.
+- **Cost of bought parts** is reported but not scored, because the brief doesn't ask for low cost. If it should count, add it to the brief as a `prefer` line before this is frozen.
 - **Control, power and wiring parts** (robot controller, main switch, fuse, signs, wire) are not in `parts.csv`. Does the team have them? G3 assumes it can get them.

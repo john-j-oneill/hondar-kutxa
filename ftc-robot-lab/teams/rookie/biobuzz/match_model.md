@@ -9,10 +9,8 @@ That is why fractions appear. Every time and success rate is **assumed**. Point 
 
 ## The team and its goal
 
-- Rookie team (brief-01). The goals are a robot in the ballpark of the REV kitbot (brief-02) with one solid way to score, not just moving or parking (brief-03).
-- The team does not want to copy the kitbot, but would rather measure against it (brief-08, brief-09). The $250 and $1000 prices in the brief are only an example (brief-10, brief-11).
-- The kitbot launches only POLLEN, which the team calls solid but need not copy (brief-12, brief-13).
-- The model counts one scoring action, launching POLLEN into the up CELL of our HIVE, plus leaving and parking. It is a yardstick for comparing concepts. It is **not** a measurement of the kitbot: we have no timing or scoring data for it.
+- Rookie team (brief-01). The goal is a robot that scores in one meaningful way, not just moving or parking (brief-02).
+- The model counts one scoring action, launching POLLEN into the up CELL of our HIVE, plus leaving and parking. It's one example of what a single scoring action can be worth, not a target or a design.
 - The brief names no wins or ranking points as a goal. It appears to need a robot that scores reliably, match after match.
 
 ## Scoring actions
