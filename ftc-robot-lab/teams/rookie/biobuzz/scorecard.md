@@ -1,6 +1,6 @@
 # Scorecard: rookie team, BIOBUZZ
 
-Written before any concept exists, against `brief.jsonl` brief-01 to brief-11. Frozen once the coach approves it. Weights and anchor cut-offs are **assumed** (judgment) unless a brief id is given.
+Written before any concept exists, against `brief.jsonl` brief-01 to brief-12. Frozen once the coach approves it. Weights and anchor cut-offs are **assumed** (judgment) unless a brief id is given.
 
 ## 1. Gates (pass or fail, before scoring)
 
@@ -17,23 +17,23 @@ A `rules-inspector` answer of **risk** or **can't tell** is not a fail. The conc
 
 ## 2. Scores
 
-The goal is one meaningful way to score (brief-02), for a rookie team (brief-01). So scoring points and scoring them match after match carry the most together (A + B = 40). Building and driving it come next (F + E = 30). C and D check that the points hold up (15). Cost is 15: a strong wish, but cheapness is worth nothing on a robot that does not score.
+The goal is one meaningful way to score (brief-02), for a rookie team (brief-01). So scoring points and scoring them match after match carry the most together (A + B = 45). Building and driving it come next (F + E = 30). C and D check that the points hold up (15). Cost is 10. It checks that a design is within budget: below that, spending less earns nothing more, so no one gains by dropping a motor the robot needs (brief-12).
 
 Total = sum of weight x score / 5, out of 100.
 
 | | Criterion | Weight | Serves |
 |---|---|---|---|
-| A | Scoring points, mid case | 20 | brief-02 |
+| A | Scoring points, mid case | 25 | brief-02 |
 | B | Scores match after match (hardware) | 20 | brief-02 |
 | C | Bad day | 8 | brief-02 |
 | D | The biggest unknown goes the wrong way | 7 | brief-02 |
 | E | Driving difficulty for this team | 10 | brief-01 |
 | F | This team can build it | 20 | brief-01, brief-03, brief-07 |
-| G1 | Cost of motors and servos | 9 | brief-09, brief-04 |
+| G1 | Cost of motors and servos | 4 | brief-09, brief-04, brief-12 |
 | G2 | Cost of filament | 3 | brief-11, brief-04 |
 | G3 | Shafts, bearings and other bought hardware | 3 | brief-10, brief-07 |
 
-G1 to G3 are one cost criterion worth 15.
+G1 to G3 are one cost criterion worth 10.
 
 **No scoring action other than LEAVE and PARK means 0 on everything, A to G3.**
 
@@ -48,7 +48,7 @@ G1 to G3 are one cost criterion worth 15.
 
 ## 3. Anchors
 
-### A. Scoring points, mid case (weight 20)
+### A. Scoring points, mid case (weight 25)
 
 | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -125,16 +125,14 @@ Estimated 2-hour practices for kids to assemble it, without programming, by this
 | 1 | 7.5 or 8 |
 | 0 | more than 8, or no scoring action |
 
-### G. Cost (weight 15)
+### G. Cost (weight 10)
 
 Counted: motors, servos, filament, shafts, bearings, and other bought hardware. **Not counted:** robot controller, battery and driver station (the brief does not mention them). Field items and game pieces are not counted either. `parts.csv` lists nothing, so nothing is treated as owned.
 
 | Score | G1: motors and servos (brief-09: $250-350) | G2: filament (brief-11: $50-100) |
 |---|---|---|
-| 5 | $250 or less | $50 or less |
-| 4 | over $250, to $300 | over $50, to $75 |
-| 3 | over $300, to $350 | over $75, to $100 |
-| 2 | over $350, to $425 | over $100, to $125 |
+| 5 | $350 or less | $100 or less |
+| 3 | over $350, to $425 | over $100, to $125 |
 | 1 | over $425, to $550 | over $125, to $150 |
 | 0 | over $550 | over $150 |
 
@@ -177,12 +175,13 @@ It has no scoring action beyond moving and parking, so it gets no credit for bei
 
 ## 6. Close calls
 
-Totals **5 points or less** apart are a tie (one band on a weight-20 criterion is 4 points). Break it in this order:
+Totals **5 points or less** apart are a tie (one band on the heaviest criterion is 5 points). Break it in this order:
 
 1. Higher B.
-2. Lower sum of motors, servos and filament (brief-04: the cheaper the better).
+2. Higher A.
 3. Fewer practices in F.
-4. The coach decides.
+4. Lower sum of motors, servos and filament.
+5. The coach decides.
 
 ## For the coach
 
@@ -196,7 +195,7 @@ Totals **5 points or less** apart are a tie (one band on a weight-20 criterion i
 
 **The two weights I am least sure of:**
 
-1. **Cost (15).** "The cheaper the better" could justify 25. If the extra 10 came from A, a cheaper robot that scores fewer points could overtake a dearer one that scores more: one motor-and-servo band would be worth 3 points and one points band only 2. At 5, cost would do little beyond breaking ties.
-2. **F, build time (20).** brief-03 is a wish, not a limit. At 10, with the other 10 moved to A, a concept with one more powered assembly that scores a points band higher would clearly win. At 20, those two roughly cancel.
+1. **Cost (10).** It only separates designs that go over budget. If money is tighter than the brief suggests, lower the budget instead of raising this weight.
+2. **F, build time (20).** brief-03 is a wish, not a limit. At 10, with the other 10 moved to A, a concept with one more powered assembly that scores a points band higher would clearly win. At 20, the two are close: 4 points against 5.
 
 Also weak: D's "half the points" for GARDEN, FLOWER and NECTAR is a guess, while the HIVE event uses the range in `gaps.md`. This could tilt D for or against HIVE concepts.

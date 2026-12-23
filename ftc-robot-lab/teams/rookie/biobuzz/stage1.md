@@ -7,7 +7,7 @@ Nothing is designed yet. Numbers are **sourced** (manual TU12) or **assumed**. N
 - **Goal:** score in one meaningful way, not just move or park.
 - **Limits:** 4 motors and 4 servos.
 - **Build:** kids can assemble it in about 4 or 5 two-hour practices.
-- **Cost:** $250-350 of motors and servos, $50-100 of filament, and a few shafts and bearings (skateboard bearings if possible). Cheaper is better.
+- **Cost:** $250-350 of motors and servos, $50-100 of filament, and a few shafts and bearings (skateboard bearings if possible). Staying within that is enough: don't drop motors the robot needs to save more.
 - **Wish:** 3D print everything else if possible (Bambu P2S).
 
 Sorted brief: [brief.jsonl](../brief.jsonl). Parts check: [inventory_check.md](inventory_check.md).
@@ -53,9 +53,9 @@ All 12, with ways to find out: [gaps.md](../../../games/biobuzz/gaps.md).
 
 ## Scorecard (draft)
 
-[scorecard.md](scorecard.md): scoring points 20, scoring match after match 20, build time 20, cost 15, driving 10, bad day 8, biggest unknown 7. The leave-and-park robot scores 0, because it has no real way to score.
+[scorecard.md](scorecard.md): scoring points 25, scoring match after match 20, build time 20, cost 10, driving 10, bad day 8, biggest unknown 7. The leave-and-park robot scores 0, because it has no real way to score.
 
-The cost score leaves out the robot controller, battery and driver station. Wheels, fasteners and wiring aren't in the dollar figure either.
+Any cost within budget gets full marks. The cost score leaves out the robot controller, battery and driver station. Wheels, fasteners and wiring aren't in the dollar figure either.
 
 ## From memory, kept separate
 
