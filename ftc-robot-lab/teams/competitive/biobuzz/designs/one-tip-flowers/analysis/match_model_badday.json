@@ -65,9 +65,11 @@
    "why": "inches one way, audience launch spot to own GARDEN (53) or left FLOWER (55), from field.md"
   },
   "d_cycle": {
-   "value": 60,
+   "low": 60,
+   "mid": 40,
+   "high": 25,
    "status": "assumed",
-   "why": "inches one way, loose or FLOWER POLLEN to launch spot; spill landing is unknown (gap 2). Far FLOWER is 22, GARDEN 53 (held at its low value for this variant)"
+   "why": "inches one way, loose or FLOWER POLLEN to launch spot; spill landing is unknown (gap 2). Far FLOWER is 22, GARDEN 53"
   },
   "d_flowers": {
    "value": 157,
