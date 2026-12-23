@@ -109,6 +109,9 @@ Facts about the field are the same for every team, so every team's model uses th
 |---|---|---|---|---|
 | POLLEN that must land for the first TIP, on top of the 3 staged NECTAR | 15 | 8 | 4 | 1 |
 | POLLEN that must land for each later TIP, from an empty CELL | 21 | 12 | 7 | 1 |
+| Share of balls pushed towards a GARDEN that end up scoring (the strip is 2 in. deep) | 0.4 | 0.7 | 0.9 | - |
+
+**When POLLEN may go into a FLOWER.** The note on p. 86 (score-36) says no FLOWER scoring before one minute remains, "per G410". G410 itself (p. 107, match-57) bans only NECTAR. Until the official Q&A settles it, every model's main case puts nothing into a FLOWER before the last 60 s. Show early POLLEN as an alternative.
 
 ## Questions for the coach
 

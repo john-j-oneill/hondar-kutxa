@@ -1,0 +1,223 @@
+{
+ "strategy": "tip-then-flowers",
+ "start_in": [
+  17,
+  17.8,
+  17
+ ],
+ "max_in": [
+  17,
+  23.1,
+  26.5
+ ],
+ "holds": 4,
+ "motors": [
+  {
+   "job": "drive",
+   "qty": 4,
+   "part": "REV-41-1600"
+  },
+  {
+   "job": "launch wheel (HD Hex, no gear cartridges)",
+   "qty": 1,
+   "part": "REV-41-1600"
+  },
+  {
+   "job": "intake roller and ramp rollers",
+   "qty": 1,
+   "part": "REV-41-1600"
+  },
+  {
+   "job": "claw arm, 2:1 gears",
+   "qty": 1,
+   "part": "REV-41-1300"
+  }
+ ],
+ "servos": [
+  {
+   "job": "claw jaws",
+   "qty": 1,
+   "part": "REV-41-3334"
+  },
+  {
+   "job": "gate before launch wheel",
+   "qty": 1,
+   "part": "REV-41-3334"
+  }
+ ],
+ "path": [
+  "POLLEN: TILES, GARDEN or FLOWER bottom to intake roller",
+  "intake roller to funnel and ramp",
+  "ramp to gate (waits)",
+  "gate to launch wheel and hood",
+  "launch wheel to up CELL",
+  "NECTAR: human player places it on the LOADING ZONE TILE",
+  "TILE to claw jaws",
+  "claw lifted by arm to above FLOWER top",
+  "jaws open, NECTAR drops into FLOWER"
+ ],
+ "bought": [
+  {
+   "what": "mecanum wheel set, about 90-100 mm, 5 mm hex",
+   "part": "needs part number",
+   "qty": 4,
+   "source": "needs price"
+  },
+  {
+   "what": "HD Hex motor with UltraPlanetary",
+   "part": "REV-41-1600",
+   "qty": 6,
+   "source": "parts.csv"
+  },
+  {
+   "what": "Core Hex motor",
+   "part": "REV-41-1300",
+   "qty": 1,
+   "source": "parts.csv"
+  },
+  {
+   "what": "Smart Robot Servo V2",
+   "part": "REV-41-3334",
+   "qty": 2,
+   "source": "parts.csv"
+  },
+  {
+   "what": "90 mm grip wheel as launch wheel and flywheel mass",
+   "part": "REV-41-1267",
+   "qty": 2,
+   "source": "parts.csv"
+  },
+  {
+   "what": "flap wheels for intake roller",
+   "part": "REV-41-2702-PK4",
+   "qty": 8,
+   "source": "parts.csv"
+  },
+  {
+   "what": "1 in grip wheels for ramp rollers",
+   "part": "REV-41-2150-PK4",
+   "qty": 8,
+   "source": "parts.csv"
+  },
+  {
+   "what": "15 mm extrusion 420 mm (frame, towers, arm)",
+   "part": "REV-41-1432-PK4",
+   "qty": 10,
+   "source": "parts.csv"
+  },
+  {
+   "what": "#25 chain and sprockets (intake, front drive)",
+   "part": "REV-41-1365",
+   "qty": 1,
+   "source": "parts.csv"
+  },
+  {
+   "what": "gears for arm 2:1",
+   "part": "REV-41-1332-PK4, REV-41-1335-PK4",
+   "qty": 2,
+   "source": "parts.csv"
+  },
+  {
+   "what": "battery",
+   "part": "REV-31-1302",
+   "qty": 1,
+   "source": "parts.csv"
+  },
+  {
+   "what": "Control Hub (team may already own)",
+   "part": "REV-31-1595",
+   "qty": 1,
+   "source": "games/biobuzz/facts/robot.jsonl; needs price"
+  },
+  {
+   "what": "Expansion Hub (7 motors need more than 4 ports run singly)",
+   "part": "REV-31-1153",
+   "qty": 1,
+   "source": "games/biobuzz/facts/robot.jsonl; needs price"
+  },
+  {
+   "what": "main power switch",
+   "part": "REV-31-1387",
+   "qty": 1,
+   "source": "games/biobuzz/facts/robot.jsonl; needs price"
+  },
+  {
+   "what": "UVC webcam",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "ball-count sensors (break-beam or distance)",
+   "part": "needs part number",
+   "qty": 2,
+   "source": "needs price"
+  }
+ ],
+ "printed": [
+  {
+   "what": "hood with TPU liner",
+   "qty": 1,
+   "grams": 140
+  },
+  {
+   "what": "launch side plates",
+   "qty": 2,
+   "grams": 70
+  },
+  {
+   "what": "ramp floor pan",
+   "qty": 1,
+   "grams": 120
+  },
+  {
+   "what": "funnel walls",
+   "qty": 2,
+   "grams": 60
+  },
+  {
+   "what": "gate and servo mount",
+   "qty": 1,
+   "grams": 30
+  },
+  {
+   "what": "cranked arm end and claw frame",
+   "qty": 1,
+   "grams": 60
+  },
+  {
+   "what": "claw jaws with TPU pads",
+   "qty": 2,
+   "grams": 20
+  },
+  {
+   "what": "arm pivot towers and hard stops",
+   "qty": 2,
+   "grams": 60
+  },
+  {
+   "what": "motor mounts and chain guards",
+   "qty": 4,
+   "grams": 35
+  },
+  {
+   "what": "camera and sensor mounts",
+   "qty": 3,
+   "grams": 15
+  },
+  {
+   "what": "robot signs",
+   "qty": 2,
+   "grams": 40
+  }
+ ],
+ "software": [
+  "mecanum drive, field-centric",
+  "launch wheel speed control (one set speed), shot allowed only when at speed",
+  "gate feeds one ball per shot",
+  "ball count from sensors; intake stops at 4, or 3 while the claw holds NECTAR",
+  "AprilTag aim: heading and distance from the up CELL cluster",
+  "arm presets: floor, carry, FLOWER, with soft limits inside the hard stops",
+  "AUTO: drive out, launch pre-loads, park in LOADING ZONE"
+ ]
+}

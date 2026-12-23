@@ -1,0 +1,209 @@
+{
+ "strategy": "stock-the-flowers",
+ "start_in": [
+  16,
+  17.8,
+  13.5
+ ],
+ "max_in": [
+  16,
+  23.7,
+  27.3
+ ],
+ "holds": 4,
+ "motors": [
+  {
+   "job": "drive, one per side",
+   "qty": 2,
+   "part": "REV-41-1600 HD Hex with UltraPlanetary"
+  },
+  {
+   "job": "four-bar lift",
+   "qty": 1,
+   "part": "REV-41-1600 HD Hex with UltraPlanetary"
+  },
+  {
+   "job": "intake roller",
+   "qty": 1,
+   "part": "REV-41-1600 HD Hex with UltraPlanetary"
+  }
+ ],
+ "servos": [
+  {
+   "job": "hopper gate rocker",
+   "qty": 1,
+   "part": "REV-41-3334 Smart Robot Servo V2"
+  }
+ ],
+ "path": [
+  "floor (or out of a FLOWER bottom with the rake, then floor) to intake roller at the rear",
+  "roller and 47 degree ramp to the rear of the hopper",
+  "roll down the 8 degree hopper to the closed gate",
+  "four-bar raises the hopper, level, to the FLOWER",
+  "V fork seats on the FLOWER top ring",
+  "gate rocker releases one ball",
+  "ball rolls off the lip, meets the backstop, drops into the FLOWER"
+ ],
+ "bought": [
+  {
+   "what": "drive, lift and intake motors",
+   "part": "REV-41-1600",
+   "qty": 4,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv (part number only; team does not list owning it; needs price)"
+  },
+  {
+   "what": "gate servo",
+   "part": "REV-41-3334",
+   "qty": 1,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv (part number only; team does not list owning it; needs price)"
+  },
+  {
+   "what": "omni wheels, rear (pack of 2)",
+   "part": "REV-41-1190-PK2",
+   "qty": 1,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv (part number only; team does not list owning it; needs price)"
+  },
+  {
+   "what": "5mm hex shaft 90mm (pack of 4): wheels and intake",
+   "part": "REV-41-1348-PK4",
+   "qty": 2,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv (part number only; team does not list owning it; needs price)"
+  },
+  {
+   "what": "5mm hex shaft 400mm (pack of 4): lift cross shaft, cut",
+   "part": "REV-41-1362-PK4",
+   "qty": 1,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv (part number only; team does not list owning it; needs price)"
+  },
+  {
+   "what": "608 skateboard bearings",
+   "part": "needs part number",
+   "qty": 16,
+   "source": "needs price"
+  },
+  {
+   "what": "M8 bolts and locknuts for link joints, M3 hardware",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "surgical tubing or rubber bands: lift counterbalance, intake deploy",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "Control Hub, if not owned",
+   "part": "REV-31-1595",
+   "qty": 1,
+   "source": "games/biobuzz/facts/robot.jsonl (robot-150); needs price"
+  },
+  {
+   "what": "12V battery, switch, fuse, wiring, gamepads, if not owned",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  }
+ ],
+ "printed": [
+  {
+   "what": "frame side rails, in two pieces each",
+   "qty": 4,
+   "grams": 120
+  },
+  {
+   "what": "frame cross members",
+   "qty": 3,
+   "grams": 60
+  },
+  {
+   "what": "lift tower sides with motor mount",
+   "qty": 2,
+   "grams": 140
+  },
+  {
+   "what": "four-bar links, 12 in pivot to pivot, printed on the bed diagonal",
+   "qty": 4,
+   "grams": 55
+  },
+  {
+   "what": "coupler plates",
+   "qty": 2,
+   "grams": 35
+  },
+  {
+   "what": "hopper halves with rear flap",
+   "qty": 2,
+   "grams": 110
+  },
+  {
+   "what": "gate rocker",
+   "qty": 1,
+   "grams": 20
+  },
+  {
+   "what": "V fork",
+   "qty": 1,
+   "grams": 45
+  },
+  {
+   "what": "intake ramp",
+   "qty": 1,
+   "grams": 90
+  },
+  {
+   "what": "intake side plates",
+   "qty": 2,
+   "grams": 35
+  },
+  {
+   "what": "intake roller core and TPU flaps",
+   "qty": 1,
+   "grams": 110
+  },
+  {
+   "what": "driven wheel hubs with TPU tread",
+   "qty": 2,
+   "grams": 85
+  },
+  {
+   "what": "gears: lift reduction and intake",
+   "qty": 5,
+   "grams": 30
+  },
+  {
+   "what": "drive and intake motor mounts",
+   "qty": 3,
+   "grams": 40
+  },
+  {
+   "what": "shaft sleeves, spacers, bearing blocks",
+   "qty": 1,
+   "grams": 90
+  },
+  {
+   "what": "POLLEN rake, TPU prongs",
+   "qty": 1,
+   "grams": 25
+  },
+  {
+   "what": "electronics tray and battery holder",
+   "qty": 1,
+   "grams": 120
+  },
+  {
+   "what": "robot sign plates",
+   "qty": 2,
+   "grams": 40
+  }
+ ],
+ "software": [
+  "tank drive",
+  "lift presets LOW and FLOWER using the motor encoder",
+  "gate pulse: one press releases one ball",
+  "intake run and reverse",
+  "AUTO: LEAVE and PARK using drive encoders",
+  "rumble at 1:00 left so the driver knows NECTAR is allowed"
+ ]
+}

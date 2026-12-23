@@ -1,0 +1,240 @@
+{
+ "strategy": "tip-nonstop",
+ "start_in": [
+  17.6,
+  17.8,
+  17.0
+ ],
+ "max_in": [
+  17.6,
+  17.8,
+  17.0
+ ],
+ "holds": 4,
+ "motors": [
+  {
+   "job": "drive",
+   "qty": 4,
+   "part": "REV-41-1600 UltraPlanetary HD Hex (motor allowed only if it is REV-41-1291)"
+  },
+  {
+   "job": "flywheel",
+   "qty": 2,
+   "part": "REV-41-1600 UltraPlanetary HD Hex (motor allowed only if it is REV-41-1291)"
+  },
+  {
+   "job": "intake roller",
+   "qty": 1,
+   "part": "REV-41-1600 UltraPlanetary HD Hex (motor allowed only if it is REV-41-1291)"
+  },
+  {
+   "job": "ramp rollers",
+   "qty": 1,
+   "part": "REV-41-1600 UltraPlanetary HD Hex (motor allowed only if it is REV-41-1291)"
+  }
+ ],
+ "servos": [
+  {
+   "job": "gate at top of ramp",
+   "qty": 1,
+   "part": "REV-41-3334"
+  }
+ ],
+ "path": [
+  "TILE to intake finger roller (13.4 in mouth)",
+  "intake to funnel: two walls narrow to a 4.4 in channel",
+  "channel to 45 degree ramp with 3 finger rollers (holds 4)",
+  "ramp to gate",
+  "gate to flywheel and sprung hood",
+  "flywheel to up CELL (launched, about 65 degrees)"
+ ],
+ "bought": [
+  {
+   "what": "HD Hex motor with UltraPlanetary gearbox",
+   "part": "REV-41-1600",
+   "qty": 8,
+   "source": "parts.csv"
+  },
+  {
+   "what": "gate servo",
+   "part": "REV-41-3334",
+   "qty": 1,
+   "source": "parts.csv"
+  },
+  {
+   "what": "flywheel wheels, 90 mm grip",
+   "part": "REV-41-1267",
+   "qty": 2,
+   "source": "parts.csv"
+  },
+  {
+   "what": "mecanum wheels, about 4 in",
+   "part": "needs part number",
+   "qty": 4,
+   "source": "needs price"
+  },
+  {
+   "what": "hubs to fit mecanum wheels to the drive output",
+   "part": "needs part number",
+   "qty": 4,
+   "source": "needs price"
+  },
+  {
+   "what": "60 tooth gear (flywheel)",
+   "part": "REV-41-1335-PK4",
+   "qty": 2,
+   "source": "parts.csv"
+  },
+  {
+   "what": "30 tooth gear (flywheel)",
+   "part": "REV-41-1332-PK4",
+   "qty": 2,
+   "source": "parts.csv"
+  },
+  {
+   "what": "#25 chain (ramp roller drive)",
+   "part": "REV-41-1365",
+   "qty": 1,
+   "source": "parts.csv"
+  },
+  {
+   "what": "#25 15 tooth sprockets",
+   "part": "REV-41-1339-PK4",
+   "qty": 4,
+   "source": "parts.csv"
+  },
+  {
+   "what": "15 mm extrusion 420 mm (frame)",
+   "part": "REV-41-1432-PK4",
+   "qty": 8,
+   "source": "parts.csv"
+  },
+  {
+   "what": "5 mm hex shaft 400 mm (intake, cut)",
+   "part": "REV-41-1362-PK4",
+   "qty": 1,
+   "source": "parts.csv"
+  },
+  {
+   "what": "5 mm hex shaft 135 mm (rollers, flywheel)",
+   "part": "REV-41-1349-PK4",
+   "qty": 4,
+   "source": "parts.csv"
+  },
+  {
+   "what": "through bore bearings",
+   "part": "REV-41-1326-PK12",
+   "qty": 12,
+   "source": "parts.csv"
+  },
+  {
+   "what": "12 V slim battery",
+   "part": "REV-31-1302",
+   "qty": 1,
+   "source": "parts.csv"
+  },
+  {
+   "what": "Control Hub",
+   "part": "REV-31-1595",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "main power switch",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "20 A ATM mini blade fuse",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "USB camera",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "beam break sensors (entry, top of ramp)",
+   "part": "needs part number",
+   "qty": 2,
+   "source": "needs price"
+  },
+  {
+   "what": "rubber bands or springs (hood)",
+   "part": "needs part number",
+   "qty": 4,
+   "source": "needs price"
+  },
+  {
+   "what": "wire (18 and 22 AWG)",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  }
+ ],
+ "printed": [
+  {
+   "what": "side plates with bearing seats",
+   "qty": 2,
+   "grams": 220
+  },
+  {
+   "what": "ramp floor and channel walls",
+   "qty": 1,
+   "grams": 200
+  },
+  {
+   "what": "funnel walls",
+   "qty": 2,
+   "grams": 60
+  },
+  {
+   "what": "intake TPU finger roller sleeves",
+   "qty": 4,
+   "grams": 30
+  },
+  {
+   "what": "ramp TPU finger rollers",
+   "qty": 3,
+   "grams": 35
+  },
+  {
+   "what": "flywheel inertia ring",
+   "qty": 2,
+   "grams": 80
+  },
+  {
+   "what": "sprung hood",
+   "qty": 1,
+   "grams": 90
+  },
+  {
+   "what": "motor, camera and sensor mounts",
+   "qty": 8,
+   "grams": 25
+  },
+  {
+   "what": "hub and battery tray",
+   "qty": 1,
+   "grams": 120
+  },
+  {
+   "what": "alliance sign holders",
+   "qty": 2,
+   "grams": 40
+  }
+ ],
+ "software": [
+  "field-relative mecanum drive",
+  "ball count from the two beam breaks; reverse the intake after the fourth",
+  "AprilTag aim: turn to the up CELL and read distance",
+  "flywheel velocity control with speed looked up from distance",
+  "fire: gate opens, ramp feeds one ball at a time, waits for speed to recover",
+  "driver NECTAR or POLLEN button for speed trim",
+  "AUTO path using motor encoders, tag correction before shooting"
+ ]
+}

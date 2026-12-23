@@ -1,0 +1,30 @@
+{"strategy":"flower-keeper",
+ "start_in":[17.8,17.8,17.7],"max_in":[17.8,20.3,27.6],"holds":3,
+ "motors":[{"job":"drive","qty":4,"part":"REV-41-1600"},{"job":"tray lift","qty":1,"part":"REV-41-1600"},{"job":"intake flap roller","qty":1,"part":"REV-41-1600"}],
+ "servos":[{"job":"metering side wheel (continuous rotation, needs datasheet)","qty":1,"part":"REV-41-3334"}],
+ "path":["floor or FLOWER bottom to intake flap roller","flap roller up the fixed ramp to the metering wheel","metering wheel into the tray (held)","tray rides the slide up to 22.9 in","metering wheel pushes one ball off the lip into the FLOWER top"],
+ "bought":[
+  {"what":"UltraPlanetary HD Hex motor and gearbox","part":"REV-41-1600","qty":6,"source":"parts.csv"},
+  {"what":"Smart Robot Servo V2","part":"REV-41-3334","qty":1,"source":"parts.csv"},
+  {"what":"90 mm omni wheel","part":"REV-41-1190-PK2","qty":2,"source":"parts.csv"},
+  {"what":"90 mm traction wheel","part":"REV-41-1354-PK2","qty":2,"source":"parts.csv"},
+  {"what":"15 mm extrusion, C channel, bearings, hex shafts, collars","part":"REV-41-1432-PK4 and others in the kit","qty":1,"source":"parts.csv"},
+  {"what":"#25 chain and sprockets for the intake","part":"REV-41-1365","qty":1,"source":"parts.csv"},
+  {"what":"12V Slim Battery","part":"REV-31-1302","qty":1,"source":"parts.csv"},
+  {"what":"two-stage linear slide, about 16.5 in closed, at least 22 in travel, pair","part":"needs part number","qty":1,"source":"needs part number"},
+  {"what":"lift string and elastic cord","part":"needs part number","qty":1,"source":"needs price"},
+  {"what":"robot controller, main switch and fuse, if not already owned","part":"REV-31-1595, REV-31-1387","qty":1,"source":"needs price"}
+ ],
+ "printed":[
+  {"what":"tray with lip","qty":1,"grams":220},
+  {"what":"metering flap wheel, TPU","qty":1,"grams":30},
+  {"what":"intake flap roller with hub bumper, TPU on a PETG core","qty":1,"grams":90},
+  {"what":"intake swing arms","qty":2,"grams":60},
+  {"what":"fixed ramp","qty":1,"grams":80},
+  {"what":"V funnel plates and wall bumpers","qty":2,"grams":70},
+  {"what":"slide mounts and tray brackets","qty":4,"grams":45},
+  {"what":"lift spools","qty":2,"grams":15},
+  {"what":"motor, electronics and sign mounts","qty":8,"grams":30}
+ ],
+ "software":["tank drive","lift presets: load, start, pour, with motor encoder and soft limits","hold lift at the start position","meter one ball: timed pulse of the servo","intake forward and reverse","AUTO: leave the wall and park in the LOADING ZONE"]
+}

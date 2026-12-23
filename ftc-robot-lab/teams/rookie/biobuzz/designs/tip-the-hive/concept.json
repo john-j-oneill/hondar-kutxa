@@ -1,0 +1,225 @@
+{
+ "strategy": "tip-the-hive",
+ "start_in": [
+  16,
+  17.8,
+  14
+ ],
+ "max_in": [
+  16,
+  17.8,
+  14
+ ],
+ "holds": 4,
+ "motors": [
+  {
+   "job": "drive",
+   "qty": 2,
+   "part": "REV-41-1600"
+  },
+  {
+   "job": "intake roller and belt",
+   "qty": 1,
+   "part": "REV-41-1600"
+  },
+  {
+   "job": "flywheel",
+   "qty": 1,
+   "part": "REV-41-1291"
+  }
+ ],
+ "servos": [
+  {
+   "job": "feed gate",
+   "qty": 1,
+   "part": "REV-41-3334"
+  }
+ ],
+ "path": [
+  "floor or FLOWER bottom to intake roller",
+  "intake roller to belt channel",
+  "belt channel to gate (up to 4 balls wait)",
+  "gate to flywheel and hood",
+  "hood exit, through the air, into the up CELL"
+ ],
+ "bought": [
+  {
+   "what": "HD Hex motor with UltraPlanetary gearbox",
+   "part": "REV-41-1600",
+   "qty": 3,
+   "source": "part number from inventory/kits/rev-ftc-starter-v3.1.csv; needs price"
+  },
+  {
+   "what": "bare HD Hex motor (flywheel)",
+   "part": "REV-41-1291",
+   "qty": 1,
+   "source": "allowed-list number from games/biobuzz/facts/robot.jsonl; needs price"
+  },
+  {
+   "what": "servo",
+   "part": "REV-41-3334",
+   "qty": 1,
+   "source": "part number from inventory/kits/rev-ftc-starter-v3.1.csv; needs price"
+  },
+  {
+   "what": "90 mm grip wheel (flywheel)",
+   "part": "REV-41-1267",
+   "qty": 1,
+   "source": "part number from inventory/kits/rev-ftc-starter-v3.1.csv; needs price"
+  },
+  {
+   "what": "90 mm omni wheel, pack of 2",
+   "part": "REV-41-1190-PK2",
+   "qty": 1,
+   "source": "part number from inventory/kits/rev-ftc-starter-v3.1.csv; needs price"
+  },
+  {
+   "what": "5 mm hex shaft 90 mm, pack of 4",
+   "part": "REV-41-1348-PK4",
+   "qty": 1,
+   "source": "part number from inventory/kits/rev-ftc-starter-v3.1.csv; needs price"
+  },
+  {
+   "what": "through bore bearing, pack of 12 (2 used, flywheel)",
+   "part": "REV-41-1326-PK12",
+   "qty": 1,
+   "source": "part number from inventory/kits/rev-ftc-starter-v3.1.csv; needs price"
+  },
+  {
+   "what": "608 skateboard bearing",
+   "part": "needs part number",
+   "qty": 12,
+   "source": "needs price"
+  },
+  {
+   "what": "8 mm smooth rod for rollers",
+   "part": "needs part number",
+   "qty": 2,
+   "source": "needs price"
+  },
+  {
+   "what": "fasteners, heat-set inserts, round belt",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "Control Hub",
+   "part": "REV-31-1595",
+   "qty": 1,
+   "source": "allowed-list number from games/biobuzz/facts/robot.jsonl; needs price"
+  },
+  {
+   "what": "12V Slim battery",
+   "part": "REV-31-1302",
+   "qty": 1,
+   "source": "part number from inventory/kits/rev-ftc-starter-v3.1.csv; needs price"
+  },
+  {
+   "what": "main power switch",
+   "part": "REV-31-1387",
+   "qty": 1,
+   "source": "allowed-list number from games/biobuzz/facts/robot.jsonl; needs price"
+  },
+  {
+   "what": "driver station and gamepad",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  }
+ ],
+ "printed": [
+  {
+   "what": "side plate, in two halves",
+   "qty": 2,
+   "grams": 260
+  },
+  {
+   "what": "cross brace",
+   "qty": 4,
+   "grams": 60
+  },
+  {
+   "what": "channel side wall with funnel",
+   "qty": 2,
+   "grams": 120
+  },
+  {
+   "what": "clear top plate",
+   "qty": 1,
+   "grams": 90
+  },
+  {
+   "what": "launcher hood",
+   "qty": 1,
+   "grams": 130
+  },
+  {
+   "what": "flywheel bearing mount",
+   "qty": 2,
+   "grams": 45
+  },
+  {
+   "what": "flywheel inertia disc",
+   "qty": 1,
+   "grams": 60
+  },
+  {
+   "what": "intake flap roller (TPU flaps)",
+   "qty": 1,
+   "grams": 70
+  },
+  {
+   "what": "belt roller sleeve",
+   "qty": 2,
+   "grams": 20
+  },
+  {
+   "what": "flat belt (TPU)",
+   "qty": 1,
+   "grams": 40
+  },
+  {
+   "what": "pulley",
+   "qty": 4,
+   "grams": 10
+  },
+  {
+   "what": "motor mount",
+   "qty": 4,
+   "grams": 40
+  },
+  {
+   "what": "drive wheel with TPU tyre",
+   "qty": 2,
+   "grams": 90
+  },
+  {
+   "what": "hub and battery tray",
+   "qty": 1,
+   "grams": 150
+  },
+  {
+   "what": "robot sign",
+   "qty": 2,
+   "grams": 40
+  },
+  {
+   "what": "gate finger",
+   "qty": 1,
+   "grams": 15
+  },
+  {
+   "what": "omni wheel bearing sleeve",
+   "qty": 2,
+   "grams": 8
+  }
+ ],
+ "software": [
+  "tank drive with a slow mode for lining up",
+  "flywheel speed control from the motor encoder, preset adjustable",
+  "one button shoots: gate and belt release one ball each time the flywheel is back at speed",
+  "intake run / reverse; low-power flywheel reverse for jams",
+  "AUTO: drive to launch spot on encoders and hub IMU, shoot 4, drive to LOADING ZONE"
+ ]
+}

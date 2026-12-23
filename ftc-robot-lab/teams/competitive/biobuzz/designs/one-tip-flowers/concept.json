@@ -1,0 +1,203 @@
+{
+ "strategy": "one-tip-flowers",
+ "start_in": [
+  16,
+  17,
+  17.2
+ ],
+ "max_in": [
+  16,
+  23.2,
+  27
+ ],
+ "holds": 4,
+ "motors": [
+  {
+   "job": "drive",
+   "qty": 4,
+   "part": "REV-41-1600"
+  },
+  {
+   "job": "intake roller and conveyor (on carriage)",
+   "qty": 1,
+   "part": "REV-41-1600"
+  },
+  {
+   "job": "flywheel (on carriage)",
+   "qty": 1,
+   "part": "REV-41-1600"
+  },
+  {
+   "job": "carriage lift",
+   "qty": 1,
+   "part": "REV-41-1600"
+  }
+ ],
+ "servos": [
+  {
+   "job": "exit flap (launch or place)",
+   "qty": 1,
+   "part": "REV-41-3334"
+  }
+ ],
+ "path": [
+  "floor or FLOWER bottom to fin roller",
+  "fin roller to sprung-floor channel",
+  "channel to flywheel at the exit",
+  "flywheel to up CELL (flap up, carriage down)",
+  "flywheel over flap into FLOWER top (flap down, carriage raised)"
+ ],
+ "bought": [
+  {
+   "what": "15mm extrusion 420mm, lift rails",
+   "part": "REV-41-1432-PK4",
+   "qty": 2,
+   "source": "teams/competitive/parts.csv"
+  },
+  {
+   "what": "15mm extrusion and C channel, chassis",
+   "part": "REV-41-1762",
+   "qty": 4,
+   "source": "teams/competitive/parts.csv"
+  },
+  {
+   "what": "90mm traction wheels, front",
+   "part": "REV-41-1354-PK2",
+   "qty": 2,
+   "source": "teams/competitive/parts.csv"
+  },
+  {
+   "what": "90mm omni wheels, rear",
+   "part": "REV-41-1190-PK2",
+   "qty": 2,
+   "source": "teams/competitive/parts.csv"
+  },
+  {
+   "what": "90mm grip wheel, flywheel",
+   "part": "REV-41-1267",
+   "qty": 1,
+   "source": "teams/competitive/parts.csv"
+  },
+  {
+   "what": "flap wheels, conveyor (3 shafts)",
+   "part": "REV-41-2702-PK4",
+   "qty": 6,
+   "source": "teams/competitive/parts.csv"
+  },
+  {
+   "what": "5mm hex shafts",
+   "part": "REV-41-1348-PK4",
+   "qty": 6,
+   "source": "teams/competitive/parts.csv"
+  },
+  {
+   "what": "bearings",
+   "part": "REV-41-1326-PK12",
+   "qty": 16,
+   "source": "teams/competitive/parts.csv"
+  },
+  {
+   "what": "#25 sprockets, conveyor chain",
+   "part": "REV-41-1339-PK4",
+   "qty": 4,
+   "source": "teams/competitive/parts.csv"
+  },
+  {
+   "what": "#25 chain",
+   "part": "REV-41-1365",
+   "qty": 1,
+   "source": "teams/competitive/parts.csv"
+  },
+  {
+   "what": "cord for lift",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "elastic bands for sprung floor and intake arm",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "colour sensor at the intake mouth",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "longer motor, encoder, servo and sensor cables to the carriage",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  }
+ ],
+ "printed": [
+  {
+   "what": "channel walls and ramp lip",
+   "qty": 2,
+   "grams": 140
+  },
+  {
+   "what": "sprung floor panels",
+   "qty": 2,
+   "grams": 60
+  },
+  {
+   "what": "lift slider blocks",
+   "qty": 4,
+   "grams": 30
+  },
+  {
+   "what": "exit flap",
+   "qty": 1,
+   "grams": 45
+  },
+  {
+   "what": "V arms and brackets",
+   "qty": 1,
+   "grams": 60
+  },
+  {
+   "what": "flywheel and motor mounts",
+   "qty": 2,
+   "grams": 50
+  },
+  {
+   "what": "TPU fin roller sleeves",
+   "qty": 3,
+   "grams": 35
+  },
+  {
+   "what": "intake arms and funnel",
+   "qty": 2,
+   "grams": 55
+  },
+  {
+   "what": "rail brackets (50 deg)",
+   "qty": 4,
+   "grams": 35
+  },
+  {
+   "what": "lift spool and pulley",
+   "qty": 2,
+   "grams": 20
+  },
+  {
+   "what": "front bumpers",
+   "qty": 2,
+   "grams": 25
+  }
+ ],
+ "software": [
+  "tank drive with slow mode",
+  "flywheel velocity hold at launch and place speeds",
+  "lift to hard-stop presets by encoder",
+  "flap positions",
+  "colour sensor: count to 4, reverse on opponent NECTAR",
+  "feed one ball per button press",
+  "60 s timer lockout on NECTAR feed into a FLOWER",
+  "AUTO by drive encoders and IMU"
+ ]
+}
