@@ -73,7 +73,7 @@ Anchors: 14.2 = 0, 35 = 3, 55 = 5.
 ## Variant check, and one correction
 
 - **Heavy:** all four files changed only what the scorecard says (`first`, plus `later` where the plan uses it). Plans and periods match the main files.
-- **Bad day:** all four also held `d_cycle` at its low value (60 in.). It is where the spilled POLLEN lands, which is the field, not the robot or drivers, so it is now back to the main file's entry (middle 40) in all four. The middle totals and the C3 scores are the same either way. Only time used and the bad-day low and high columns move, so the bad-day high column in `points.md` is out of date.
+- **Bad day:** all four also held `d_cycle` at its low value (60 in.). It is where the spilled POLLEN lands, which is the field, not the robot or drivers, so it is now back to the main file's entry (middle 40) in all four. The middle totals and the C3 scores are the same either way. Apart from time used, one figure moves: tip-nonstop's bad-day high total is now 49.8, not the 45.0 in `points.md`.
 - The other bad-day changes match the scorecard. `keep`, `staged` and `flower_cap` stay as in the main file (field and opponent).
 
 ## Choices made where the scorecard is open (same for all four)
