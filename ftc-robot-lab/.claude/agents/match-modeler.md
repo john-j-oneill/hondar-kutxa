@@ -1,6 +1,6 @@
 ---
 name: match-modeler
-description: Stage 1, step 5. Models what a strong match looks like for one robot, in actions, seconds and points. A script does the arithmetic.
+description: Stage 1, step 5, and stage 2. Models what a strong match looks like for one robot, in actions, seconds and points. A script does the arithmetic.
 tools: Bash, Read, Grep, Glob, Write
 model: sonnet
 ---
@@ -37,3 +37,11 @@ Write `match_model.md`:
 Never do arithmetic in your head: if a number matters, get it from the script. Don't use remembered scores.
 
 Reply with the three totals, the simple robot's total, and the assumption that matters most.
+
+## Stage 2 modes
+
+If you're told a mode, do that instead of steps 1 to 6. The rules above still apply.
+
+**Shared values.** Write one set of low, middle and high values for every scoring action in the game, so all concepts are judged alike. Keep every value already in `match_model.json`, and add the actions it leaves out. Write `action_values.json` (the same `parameters` format, plus the seconds and points expression for each action) and a short `action_values.md` saying where each value comes from. Don't open `designs/`.
+
+**Concepts.** Read `scorecard.md`, `action_values.json` and each `designs/<concept>/concept.md` and `concept.json`, but never `notes.md`. For each concept, write the model files the scorecard asks for in `designs/<concept>/analysis/`, using the shared values. Only change what follows from the design: which actions, how many pieces it holds, and distances. Then write `designs/points.md`: one table of all concepts from the script's output, the plan you used for each, and anything a concept can't do that its plan needs. Don't give scorecard totals or pick a winner.

@@ -51,7 +51,7 @@ Details: [match_model.md](match_model.md).
 
 All 12, with ways to find out: [gaps.md](../../../games/biobuzz/gaps.md).
 
-## Scorecard (draft)
+## Scorecard (approved)
 
 [scorecard.md](scorecard.md): scoring points 25, scoring match after match 20, build time 20, cost 10, driving 10, bad day 8, biggest unknown 7. The leave-and-park robot scores 0, because it has no real way to score.
 
@@ -77,6 +77,6 @@ An agent with no access to the manual was asked what it knew about BIOBUZZ. It r
 
 ## Questions for the coach
 
-1. Do you approve the scorecard?
+1. Do you approve the scorecard? **Yes, 2026-12-23.**
 2. Should wheels, fasteners and the control electronics count toward the cost?
 3. Can you get near a HIVE to count balls per TIP and film where they land?

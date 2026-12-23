@@ -54,7 +54,7 @@ Details: [match_model.md](match_model.md).
 
 All 12, with ways to find out: [gaps.md](../../../games/biobuzz/gaps.md).
 
-## Scorecard (draft)
+## Scorecard (approved)
 
 [scorecard.md](scorecard.md): ranking-point actions 30, other points 15, bad day 15, reliability 15, biggest unknown 10, building 10, driving 5. The simplest robot scores 6.
 
@@ -86,6 +86,6 @@ An agent with no access to the manual was asked what it knew about BIOBUZZ. It r
 
 ## Questions for the coach
 
-1. Do you approve the scorecard?
+1. Do you approve the scorecard? **Yes, 2026-12-23.**
 2. Can you get near a HIVE to count balls per TIP and film where they land? This is worth more than any other test.
 3. Can you get a few real POLLEN and NECTAR, to time collecting and test shots?

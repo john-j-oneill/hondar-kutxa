@@ -1,6 +1,6 @@
 # BIOBUZZ scorecard, competitive team
 
-Written before any concept existed. **Draft until the coach approves it; then frozen.**
+Written before any concept existed. **Approved by the coach and frozen on 2026-12-23.**
 
 **Goal:** reach the playoffs at the MN State Championship (brief-01). Teams are ranked by average ranking points (score-84), then match points without fouls (score-85), TIPS (score-86) and AUTO points (score-87). A win is worth 3 ranking points (score-60). SWARM (score-62) and the two POLLINATOR thresholds, 4 and 7 TIPS (score-63, 64), are worth 1 each.
 

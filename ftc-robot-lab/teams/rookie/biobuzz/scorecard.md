@@ -1,6 +1,6 @@
 # Scorecard: rookie team, BIOBUZZ
 
-Written before any concept exists, against `brief.jsonl` brief-01 to brief-12. Frozen once the coach approves it. Weights and anchor cut-offs are **assumed** (judgment) unless a brief id is given.
+Written before any concept exists, against `brief.jsonl` brief-01 to brief-12. **Approved by the coach and frozen on 2026-12-23.** Weights and anchor cut-offs are **assumed** (judgment) unless a brief id is given.
 
 ## 1. Gates (pass or fail, before scoring)
 
