@@ -34,7 +34,7 @@ One robot, with a partner that does nothing. These are **averages over many matc
 | Robot | Cautious guesses | Middle | Optimistic |
 |---|---|---|---|
 | Launch, park, then NECTAR in 2 FLOWERS | 36.2 (0 TIPS) | 73.5 (2 TIPS) | 170.4 (7 TIPS) |
-| Same, without the FLOWERS | 39.8 (1 TIP) | 66.5 (3 TIPS) | 167.0 (8 TIPS) |
+| Same, without the FLOWERS | 39.8 (0 TIPS) | 66.5 (3 TIPS) | 167.0 (8 TIPS) |
 | Leave, park, push balls into the GARDEN | 14.2 | 18.1 | 20.2 |
 
 - One real match of the simplest robot scores 0 to 21.
