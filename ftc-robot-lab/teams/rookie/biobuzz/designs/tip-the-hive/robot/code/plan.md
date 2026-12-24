@@ -71,7 +71,7 @@ While Shooter is not IDLE or BLOCKED, trigger and B are ignored and the intake i
 | **Shoot with the flywheel off** | WAIT goes to BLOCKED at once if the flywheel is OFF or FAILED, not after 5 s. `note` says `press A` or `flywheel failed: check cable, Y for backup` |
 | **Backup flywheel** | Y, only when FAILED: state `BACKUP`, power target / 6000 with no speed feedback, counted as ready after `BACKUP_S` = 3 s, 0.8 s between shots. A switches it off |
 | **TeleOp drive** | Motors `RUN_WITHOUT_ENCODER`, so a loose encoder cable can't send a side to full power. AUTO keeps `RUN_USING_ENCODER`. Turn stick x `TURN_SCALE` = 0.5. The 0.4 s ramp applies to forward only; turning starts and stops at once |
-| **Buzzes** (gamepad 1; `buzz` on the screen shows the last) | flywheel becomes READY: `1 short`. BLOCKED or FAILED: `1 long`. Park warning: `3 short` |
+| **Buzzes** (gamepad 1; `buzz` on the screen shows the last) | flywheel READY for the first time after being switched on or its target changed: `1 short`, not after every shot. BLOCKED or FAILED: `1 long`. Park warning: `3 short` |
 | **End of TeleOp** | `TELEOP_S` = 119, because PLAY comes after the field's clock starts. `PARK_WARN_S` = 104 |
 | **TeleOp INIT** | sends the servo nothing: the robot must stay still between AUTO and TELEOP (G403). The first `loop` closes the gate. AUTO INIT still closes it |
 | **AUTO choice** | During INIT, dpad up `SHOOT + PARK` (default), dpad down `SHOOT ONLY` (ends `DONE` after step 2, which already LEAVEs). Screen key `plan` |
