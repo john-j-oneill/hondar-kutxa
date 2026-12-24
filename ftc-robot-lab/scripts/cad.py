@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Check and export one mechanism's CAD. Format: pipeline/cad-format.md.
 
-    python3 scripts/cad.py teams/<TEAM>/<GAME>/designs/<concept> [--fast] [--only TEXT]
+    python3 scripts/cad.py teams/<TEAM>/<GAME>/designs/<concept> [--fast] [--only TEXT] [--steps]
 
 --fast skips slicing. --only checks overlaps for parts whose name has TEXT, and exports nothing.
+--steps writes a STEP file for every pose, not just the first.
 Exits 1 on a problem. Needs build123d, trimesh and, without --fast, prusa-slicer.
 """
 import base64, importlib.util, json, math, re, shutil, subprocess, sys, tempfile
@@ -65,11 +66,14 @@ def slice_one(job):
     p, stl, support = job
     with tempfile.TemporaryDirectory() as t:
         out = Path(t) / "x.gcode"
-        cmd = ["prusa-slicer", "--export-gcode", "--output", out, "--nozzle-diameter", "0.4", "--layer-height", "0.2",
+        cmd = ["prusa-slicer", "--export-gcode", "--gcode-flavor", "marlin2", "--output", out, "--nozzle-diameter", "0.4", "--layer-height", "0.2",
                "--bed-shape", "0x0,400x0,400x400,0x400", "--max-print-height", "400", "--center", "200,200",
-               "--perimeters", p.get("walls", 3), "--fill-density", f"{p.get('infill', 20)}%", "--fill-pattern", "gyroid",
+               "--perimeters", p.get("walls", 3), "--fill-density", f"{p.get('infill', 20)}%", "--fill-pattern", "grid",
                "--filament-density", DENSITY[p["material"]], "--temperature", TEMP[p["material"]],
                "--perimeter-speed", "120", "--infill-speed", "150", "--external-perimeter-speed", "80",
+               "--solid-infill-speed", "120", "--top-solid-infill-speed", "80", "--small-perimeter-speed", "40", "--bridge-speed", "40",
+               "--gap-fill-speed", "60", "--travel-speed", "250",
+               *(x for a in ("x", "y", "extruding", "travel") for x in (f"--machine-max-acceleration-{a}", "5000")), "--machine-max-acceleration-e", "5000", "--support-material-speed", "100", "--support-material-interface-speed", "60",
                "--max-volumetric-speed", "4" if p["material"] == "TPU" else "15"]
         r = subprocess.run([str(c) for c in cmd + (["--support-material"] if support else []) + [stl]], capture_output=True, text=True)
         if not out.exists():
@@ -80,7 +84,7 @@ def slice_one(job):
     return {"grams": round(grams, 1), "minutes": d * 1440 + h * 60 + m}
 
 
-def main(folder, fast, only):
+def main(folder, fast, only, steps):
     cad = folder / "cad"
     m = load(cad / "model.py")
     parts, poses, oks = m.PARTS, m.POSES, getattr(m, "OK", [])
@@ -108,7 +112,7 @@ def main(folder, fast, only):
                 used.add(i)
                 return True
 
-    hits, near, seen = {}, {}, set()
+    hits, near, seen = {}, {}, {}   # seen: pair -> {both parts' positions: overlap already found there}
     for name, pose in poses.items():
         shown = [(p, place(p, pose)) for p in parts if name in p.get("poses", poses)]
         box = {p["name"]: s.bounding_box() for p, s in shown}
@@ -117,19 +121,21 @@ def main(folder, fast, only):
             if only and not any(only in n for n in pair) or p["kind"] == q["kind"] == "field":
                 continue
             moving = p.get("moves") != q.get("moves")
-            if not moving and pair in seen:
-                continue
-            seen.add(pair)
-            if apart(box[pair[0]], box[pair[1]], CLOSE) or allowed(*pair):
-                continue
-            both = a & b
-            vol = sum(s.volume for s in both.solids()) if both else 0
-            if vol > SLIVER:
+            where = tuple(tuple(matrix(pose[g])) if (g := x.get("moves")) in pose else None for x in (p, q)) if moving else None
+            old = seen.setdefault(pair, {})
+            if where not in old:
+                old[where] = 0
+                if apart(box[pair[0]], box[pair[1]], CLOSE) or allowed(*pair):
+                    continue
+                both = a & b
+                vol = sum(s.volume for s in both.solids()) if both else 0
+                if vol > SLIVER:
+                    old[where] = vol
+                elif moving and "ball" not in (p["kind"], q["kind"]) and (d := a.distance_to(b)) < CLOSE:
+                    near[pair] = min(near.get(pair, 9), round(d, 2))
+            if old[where]:
                 soft = (p.get("soft") or q.get("soft")) and "ball" in (p["kind"], q["kind"])
-                hits.setdefault(pair, {"soft": bool(soft), "poses": {}})["poses"].update(
-                    dict.fromkeys([name] if moving else [n for n in poses if all(n in x.get("poses", poses) for x in (p, q))], round(vol, 1)))
-            elif moving and "ball" not in (p["kind"], q["kind"]) and (d := a.distance_to(b)) < CLOSE:
-                near[pair] = min(near.get(pair, 9), round(d, 2))
+                hits.setdefault(pair, {"soft": bool(soft), "poses": {}})["poses"][name] = round(old[where], 1)
     for (a, b), v in hits.items():
         line = f"{a} overlaps {b} by up to {max(v['poses'].values())} mm3: {', '.join(v['poses'])}"
         (notes if v["soft"] else bad).append(("squeeze: " if v["soft"] else "") + line)
@@ -142,7 +148,7 @@ def main(folder, fast, only):
     for d in ("step", "print"):
         shutil.rmtree(cad / d, ignore_errors=True)
         (cad / d).mkdir()
-    for name, pose in poses.items():
+    for name, pose in list(poses.items())[:None if steps else 1]:
         kids = []
         for p in parts:
             if name in p.get("poses", poses):
@@ -202,4 +208,4 @@ if __name__ == "__main__":
     rest = [x for x in a if not x.startswith("--")]
     if len(rest) != 1:
         sys.exit(__doc__)
-    sys.exit(main(Path(rest[0]).resolve(), "--fast" in a, only))
+    sys.exit(main(Path(rest[0]).resolve(), "--fast" in a, only, "--steps" in a))

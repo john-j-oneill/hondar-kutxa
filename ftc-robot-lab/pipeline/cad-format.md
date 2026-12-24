@@ -29,7 +29,7 @@ Then run:
 python3 scripts/cad.py teams/<TEAM>/<GAME>/designs/<concept>
 ```
 
-It checks every solid, every overlap in every pose, the size on the printer, overhangs under 30 degrees and slicing. It writes `cad/step/`, `cad/print/` (STL files, already turned for printing), `cad/report.json` and `cad/view.json`. Use `--fast` to skip slicing while you work, and `--only <text>` to look at the overlaps of matching parts.
+`--steps` writes a STEP file for every pose instead of just the first. It checks every solid, every overlap in every pose, the size on the printer, overhangs under 30 degrees and slicing. It writes `cad/step/`, `cad/print/` (STL files, already turned for printing), `cad/report.json` and `cad/view.json`. Use `--fast` to skip slicing while you work, and `--only <text>` to look at the overlaps of matching parts.
 
 Print times come from PrusaSlicer with ordinary settings, not from Bambu's slicer, so treat them as rough.
 
