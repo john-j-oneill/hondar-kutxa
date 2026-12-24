@@ -50,13 +50,31 @@ docker run -d --init --name ftc-robot-lab --restart unless-stopped --user 99:100
 
 Open `http://<server>:4096`, log in as `opencode` with your password, and open the project folder `/work/ftc-robot-lab`. Add your model accounts in OpenCode's settings. They're saved in `config/`, outside the repository.
 
+## Start a run
+
+`../README.md` has the prompts. Use a new OpenCode session for each stage. To run one of the example teams again, delete its `teams/<TEAM>/<GAME>/` folder first, or the agents can read the last answer:
+
+```bash
+rm -r /mnt/user/appdata/ftc-robot-lab/repo/ftc-robot-lab/teams/rookie/biobuzz
+```
+
+Stage 6 downloads the FTC SDK and stage 4 the vendors' part files, so the container needs the internet.
+
+## Update to a newer version
+
+```bash
+docker run --rm --user 99:100 -v /mnt/user/appdata/ftc-robot-lab/repo:/git alpine/git pull
+```
+
+Then repeat step 2, run `docker rm -f ftc-robot-lab`, and repeat step 6.
+
 ## Trying other models
 
 Change the model lines in `lab.env`, remove the container with `docker rm -f ftc-robot-lab`, and run step 6 again. Restarting it isn't enough, because Docker reads that file only when it creates the container.
 
 - **Main** runs the whole process and talks to you. Use a strong model.
 - **Small, medium and large** are the agents marked haiku, sonnet and opus.
-- `field-surveyor`, `fact-checker-figures`, `rules-reader` and `concept-designer` look at pictures, so main and medium need a model that can read images.
+- Main and many of the medium agents look at pictures, so both need a model that can read images.
 
 To compare models fairly, use a separate copy of the project for each one. Otherwise a model can read the last one's answers.
 
@@ -65,5 +83,5 @@ To compare models fairly, use a separate copy of the project for each one. Other
 - **Keep it on your home network.** Anyone with the password can run commands in the container. Use a VPN from outside, not a forwarded port.
 - The container can only change the two folders mapped into it.
 - It can't push to GitHub until you give it a login.
-- Web searches ask you first. They go through OpenCode's own search service, not yet tried here.
+- Web searches and pages ask you first, and the agent waits until you answer. They go through OpenCode's own search service, not yet tried here.
 - To change a tool version, edit `Dockerfile` or `requirements.in`, build again, and run the self-check. `requirements.txt` is made from `requirements.in` with `uv pip compile --python-version 3.13 --python-platform x86_64-manylinux_2_28 --generate-hashes`.

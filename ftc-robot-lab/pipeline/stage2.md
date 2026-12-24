@@ -11,7 +11,7 @@ Four robots per team that differ in strategy. Words, a sketch and numbers. No CA
 | C3 | `match-modeler` in concepts mode, one per team | Sonnet | `designs/<concept>/analysis/`, `designs/points.md` |
 | C4 | main session | | `designs/stage2.md` |
 
-About 7 runs per team. C1's two runs can go together. `games/<GAME>/limits.json` must name the facts that hold the limits.
+About 7 runs per team. C1's two runs can go together. `check_concept.py` needs stage 1's `games/<GAME>/limits.json`.
 
 ## Rules for the main session
 

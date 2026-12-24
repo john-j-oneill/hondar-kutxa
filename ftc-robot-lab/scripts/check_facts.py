@@ -6,6 +6,7 @@
     check_facts.py coverage games/<GAME>   was every rule used or skipped with a reason?
     check_facts.py blind    games/<GAME>   write figure questions with the answers removed
     check_facts.py compare  games/<GAME>   compare the blind answers with the facts
+    check_facts.py limits   games/<GAME>   does limits.json name real facts, in inches and counts?
 
 Exits 1 if anything fails.
 """
@@ -157,8 +158,24 @@ def compare(game):
     return f"{len(rows)} figure facts compared", bad
 
 
+def limits(game):
+    known = {r["id"]: r for _, r in facts(game) if "id" in r}
+    lim = json.loads((game / "limits.json").read_text())
+    bad = [f"no {k}: three facts, or plain numbers if the game sets no limit" for k in ("start_in", "max_in") if len(lim.get(k, [])) != 3]
+    bad += [f"unknown limit {k}" for k in set(lim) - {"start_in", "max_in", "motors", "servos", "holds"}]
+    for k, v in lim.items():
+        for i in v if isinstance(v, list) else [v]:
+            r = known.get(i, {"value": i, "unit": "in", "what": "no limit"})
+            print(f"{k}: {r['value']} {r['unit']} ({r['what']})")
+            if not isinstance(r["value"], (int, float)):
+                bad.append(f"{k}: {i} is not a fact with a number")
+            elif k.endswith("_in") and r["unit"] != "in":
+                bad.append(f"{k}: {i} is in {r['unit'] or 'no unit'}, not in")
+    return f"{len(lim)} limits", bad
+
+
 if __name__ == "__main__":
-    jobs = dict(brief=brief, quotes=quotes, coverage=coverage, blind=blind, compare=compare)
+    jobs = dict(limits=limits, brief=brief, quotes=quotes, coverage=coverage, blind=blind, compare=compare)
     if len(sys.argv) != 3 or sys.argv[1] not in jobs:
         sys.exit(__doc__)
     note, bad = jobs[sys.argv[1]](Path(sys.argv[2]))

@@ -12,6 +12,8 @@ You replace guesses with sizes from the real part. You'll be given a list of par
 3. Look closer with short build123d scripts when the summary isn't enough: which side a feature is on, a hex socket's depth, where the shaft sits against the mounting holes, which edge a connector is on. Load one big model at a time. A picture settles most doubts about orientation.
 4. Update `inventory/dimensions.csv`. In `notes`, describe the part so a modeler can draw it without the file: a named origin and axes, then hole sizes, spacing and depth, shaft position, bore, connector sides. Set `source` to the file's address and `seen` to `vendor model` or `vendor drawing`. Keep the columns and valid CSV.
 
+5. If `teams/<TEAM>/printer.json` is missing, write it from the maker's page for the printer in the brief: `{"name": "...", "bed_mm": [x, y, z], "source": "..."}`. `bed_mm` is the space one nozzle can reach. With several printers, use the one the brief prefers, or else the smallest.
+
 The files belong to the vendor. Sizes go in the repository; files, and pictures of them, don't.
 
 If you're given a design, compare every size it marks `assumed`, and every bought part's shape and holes, with the real one. Write `measured.md` where you're told: a table of part, what the CAD has, the real size with its source, and what has to change in which module, most serious first. List what already matched in one line. Don't edit any `model.py`.

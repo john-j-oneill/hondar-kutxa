@@ -78,7 +78,7 @@ def main(folder, game):
         boxes = {p["name"]: s.bounding_box() for p, s in solids}
         robot = [boxes[p["name"]] for p in shown if p["group"] not in ("ball", "field")]
         size = [max(getattr(b.max, a) for b in robot) - min(getattr(b.min, a) for b in robot) for a in "XYZ"]
-        cap = [facts[i] for i in limits["start_in" if name == "start" else "max_in"]]
+        cap = [facts.get(i, i) for i in limits["start_in" if name == "start" else "max_in"]]
         print(f"{name}: {size[0]:.2f} long, {size[1]:.2f} wide, {size[2]:.2f} high; limit {cap}")
         if any(a > b + 1e-6 for a, b in zip(sorted(size[:2]) + [size[2]], sorted(cap[:2]) + [cap[2]])):
             bad.append(f"{name}: too big, {[round(v, 2) for v in size]} in {cap}")

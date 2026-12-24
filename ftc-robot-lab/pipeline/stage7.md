@@ -7,7 +7,7 @@ A short report of how one team's run went, then a clean folder with only the cho
 | T1 | main session | | `report/`: pictures, `tokens.json` |
 | T2 | `report-writer` | Sonnet | `report/report.html`, `README.md` |
 | T3 | main session | | runs `scripts/report.py`, looks at every page |
-| T4 | `fact-checker`, a fresh one, on the report | Sonnet | its reply lists what's wrong |
+| T4 | `fact-checker` in report mode | **Sonnet** (override) | its reply lists what's wrong |
 | T5 | `report-writer` again, one round | Sonnet | fixes |
 | T6 | main session | | `report.pdf`; commits and pushes; `scripts/tidy.py` |
 
@@ -16,7 +16,7 @@ That is 3 agent runs per team.
 ## Pictures and tokens
 
 - The stopped concepts: `scripts/layout_view.py ... --clean DIR`. The finished robot: `scripts/cad_view.py ... --clean DIR` on its `robot/` folder, after `scripts/robot.py`. Then `scripts/report.py <folder> --pictures DIR ...` trims them.
-- `scripts/tokens.py` reads Claude Code's logs. If the run used another program, put its own figures in `tokens.json`, or say in the report that they aren't known. Don't estimate them.
+- `scripts/tokens.py` reads Claude Code's logs or OpenCode's database; its help says where they are. If it can't sort an agent, it names it. If the figures can't be read, say so in the report. Don't estimate them.
 
 ## Checking the report
 

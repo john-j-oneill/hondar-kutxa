@@ -130,7 +130,7 @@ def limits(folder):
     facts = {r["id"]: r.get("value") for f in (game / "facts").glob("*.jsonl")
              for r in map(json.loads, filter(str.strip, f.read_text().splitlines())) if "id" in r}
     lim = json.loads((game / "limits.json").read_text())
-    return {k: [facts[i] for i in lim[k]] for k in ("start_in", "max_in")}
+    return {k: [facts.get(i, i) for i in lim[k]] for k in ("start_in", "max_in")}
 
 
 def figures(folder, m):

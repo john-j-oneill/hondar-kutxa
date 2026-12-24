@@ -27,7 +27,7 @@ def main(args):
     limits = json.loads((game / "limits.json").read_text())
     data = [json.loads((f / "layout.json").read_text()) | {"label": f"{f.parents[2].name.capitalize()}: {f.name.replace('-', ' ')}"}
             | {"clashes": json.loads((f / "clashes.json").read_text())}
-            | {k: [facts[i] for i in limits[k]] for k in ("start_in", "max_in")} for f in folders]
+            | {k: [facts.get(i, i) for i in limits[k]] for k in ("start_in", "max_in")} for f in folders]
     page = (HERE / "layout_view.html").read_text()
     page = page.replace("/*DATA*/", json.dumps(data).replace("</", "<\\/"))
     page = page.replace("/*BUNDLE*/", (HERE / "vendor" / "three-bundle.js").read_text().replace("</script", "<\\/script"))

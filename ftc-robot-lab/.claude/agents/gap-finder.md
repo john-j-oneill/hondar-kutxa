@@ -1,7 +1,7 @@
 ---
 name: gap-finder
-description: Stage 1, step 4. Lists what a game manual leaves out, leaves unclear or contradicts, as seen by a robot designer. Run after the facts are checked.
-tools: Read, Grep, Glob, Write
+description: Stage 1, step 4. Lists what a game manual leaves out, leaves unclear or contradicts, as seen by a robot designer. Also names the size and part limits for the scripts. Run after the facts are checked.
+tools: Bash, Read, Grep, Glob, Write
 model: sonnet
 ---
 
@@ -27,6 +27,15 @@ Write `gaps.md`, worst first. For each gap:
 Then add a table, **Ranges to use in every match model**: a low, middle and high value for each unknown that changes the score. Low is the pessimistic case. Mark them all assumed. Every team's model will use them as given.
 
 Keep three groups: **Could change the whole strategy**, **Could change a mechanism**, **Minor**.
+
+Also write `limits.json`, which the scripts check every design against. It names the fact that holds each limit:
+
+```json
+{"motors": "robot-01", "servos": "robot-02", "holds": "match-03",
+ "start_in": ["robot-04", "robot-05", "robot-06"], "max_in": ["robot-07", "robot-08", "robot-09"]}
+```
+
+`holds` is the most game pieces a robot may have at once. `start_in` is the largest size at the start and `max_in` at any time after: width, length, height, in inches. Leave out `motors`, `servos` or `holds` if the manual sets no limit. For a size it doesn't limit, put the number 999. Run `python3 scripts/check_facts.py limits games/<GAME>` and fix what it finds.
 
 Rules:
 

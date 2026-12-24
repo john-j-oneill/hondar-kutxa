@@ -5,7 +5,7 @@ Real CAD for the part of each chosen robot most likely to fail, ready to print a
 | Step | Agent | Model | Writes |
 |---|---|---|---|
 | M1 | main session | | picks the mechanism: the one most points depend on, whose failure would sink the robot |
-| M1 | `part-measurer`, one per team | Sonnet | real sizes of the bought parts, in `inventory/dimensions.csv` |
+| M1 | `part-measurer`, one per team | Sonnet | real sizes of the bought parts, in `inventory/dimensions.csv`; `teams/<TEAM>/printer.json` if it's missing |
 | M2 | `cad-modeler`, one per mechanism | Sonnet | `designs/<concept>/cad/model.py`, `cad.md` |
 | M2 | `scripts/cad.py` | | `cad/print/`, `cad/step/`, `report.json`: fit, overlaps, printer size, overhangs, time and filament |
 | M3 | `structures`, `assembly` and `mechanism-skeptic` in CAD mode, one each | Sonnet | `cad/reviews/` |

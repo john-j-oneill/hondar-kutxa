@@ -5,7 +5,7 @@
 
 games/<GAME>/limits.json says which fact holds each limit, for example
 {"motors": "robot-01", "start_in": ["robot-02", "robot-03", "robot-04"]}.
-Sizes are width, length, height. Limits in the brief come from its "must" lines.
+Sizes are width, length, height in inches; a plain number stands for a limit the game doesn't set. Limits in the brief come from its "must" lines.
 Exits 1 if anything is over a limit or missing.
 """
 import json, sys
@@ -30,7 +30,7 @@ def main(folder, game):
 
     facts = {r["id"]: r["value"] for f in (game / "facts").glob("*.jsonl") for r in lines(f) if "id" in r}
     limits = json.loads((game / "limits.json").read_text())
-    value = lambda ref: [facts[i] for i in ref] if isinstance(ref, list) else facts[ref]
+    value = lambda ref: [facts.get(i, i) for i in ref] if isinstance(ref, list) else facts[ref]
     count = {k: sum(x["qty"] for x in c[k]) for k in ("motors", "servos")} | {"holds": c["holds"]}
     for k, n in count.items():
         caps = [(value(limits[k]), "game")] if k in limits else []

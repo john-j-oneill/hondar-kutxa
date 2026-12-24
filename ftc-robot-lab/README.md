@@ -1,6 +1,6 @@
 # FTC robot lab
 
-A set of Claude Code agents that take an FTC game manual and a team's brief, and work toward a finished robot design and the Java that runs it. It's meant to work for any season's game and any team.
+A set of Claude Code agents that take an FTC game manual and a team's brief, and work toward a finished robot design and the Java that runs it. It also runs in OpenCode, with other models. It's meant to work for any season's game and any team.
 
 ## See what it made
 
@@ -47,6 +47,20 @@ When it's done, ask me your questions and stop.
 ```
 
 Leave out `BRIEF` to use the one already in `teams/<TEAM>/brief.md`.
+
+**Each later stage** goes in a new session, which uses far fewer tokens than one long one. Everything the stage needs is in the files:
+
+```
+GAME = biobuzz
+TEAM = rookie
+
+I approve stage 1. My answers to its questions: ...
+
+Read CLAUDE.md, then run stage 2 by following pipeline/stage2.md.
+When it's done, report and stop.
+```
+
+**To run a finished team again,** work in a fresh copy and delete `teams/<TEAM>/<GAME>/` there first, or the agents can read the last answer. Delete `games/<GAME>/` too, except `manual.pdf`, to have the manual read again.
 
 ## Running it in OpenCode
 

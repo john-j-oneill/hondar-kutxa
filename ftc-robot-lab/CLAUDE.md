@@ -31,16 +31,16 @@ The coach approves each stage before the next one starts. Finish a stage, report
 - Use an agent for almost every step. The main session starts agents, passes files between them, runs checks and talks to the coach.
 - Agents and scripts must work for any game. Anything about one game or team goes in its own folder.
 - Use the cheapest model that passes its checks: Haiku, then Sonnet, then Opus.
-- In OpenCode, those names mean the small, medium and large models, and each agent's model is already set. For figure mode, use `fact-checker-figures`.
+- In OpenCode, those names mean the small, medium and large models, and each agent's model is already set. For figure mode and report mode, use `fact-checker-figures`. To give an agent a second round, pass its `task_id`.
 - The stages are described in `pipeline/stage1.md` to `stage7.md`.
 - Start every agent's description with its stage and team, like `S4 rookie: launcher CAD`, or `S1: read the manual` for shared work. `scripts/tokens.py` sorts the token count by it.
 
 ## Running a kill round
 
-- Use `strategist`, `rules-inspector` and `drive-coach`. Run them in parallel, one concept per run.
+- Use `rules-inspector`, `mechanism-skeptic` and `drive-coach`. Run them in parallel, one concept per run.
 - Give each reviewer the concept file, the game folder, and the team's `brief.jsonl` and `parts.csv`. Don't pass on the designer's reasoning, your own opinion or another reviewer's notes.
 - Tell the coach how many agent runs a round will take before starting it.
-- Save each review unedited in `teams/<TEAM>/<GAME>/designs/<concept>/reviews/`. Then summarize where the reviewers disagree.
+- Each review is saved unedited in `teams/<TEAM>/<GAME>/designs/<concept>/reviews/`. Then summarize where the reviewers disagree.
 - Reviewers agreeing is weak evidence, since they are similar models with similar blind spots.
 - One folder per concept, `teams/<TEAM>/<GAME>/designs/<concept>/`: `concept.md` (what reviewers see), `notes.md` (the designer's reasoning, not for reviewers), `reviews/`, `analysis/`, `cad/`.
 - `structures` and `assembly` need CAD. Don't run them before stage 4.

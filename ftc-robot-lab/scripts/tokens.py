@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Add up the tokens a run used, from Claude Code's own logs.
+"""Add up the tokens a run used, from Claude Code's logs or OpenCode's database.
 
     python3 scripts/tokens.py LOGS TEAM OUT.json [STAGES.json]
 
-LOGS is the session's folder under ~/.claude/projects/. Only usage numbers and agents' short descriptions are read.
+LOGS is the run's folder under ~/.claude/projects/, or OpenCode's ~/.local/share/opencode/opencode.db, where only
+sessions started in this lab's folder count. Only usage numbers and agents' short descriptions are read.
 An agent belongs to a stage and team if its description starts like "S4 rookie:"; without a team it is shared.
 STAGES.json covers runs that weren't named that way: a list of [pattern, stage, team or ""], first match wins.
 """
-import collections, json, re, sys
+import collections, json, re, sqlite3, sys
 from pathlib import Path
 
 if len(sys.argv) < 4:
@@ -25,7 +26,12 @@ def place(text):
 
 
 best = {}     # a reply is logged several times while it is written: keep its last and largest count
-for f in logs.rglob("*.jsonl"):
+if logs.suffix == ".db":
+    here = str(Path(__file__).resolve().parent.parent)
+    for i, parent, text, *n in sqlite3.connect(f"file:{logs}?mode=ro", uri=True).execute(
+            "select id, parent_id, title, tokens_input + tokens_cache_write, tokens_cache_read, tokens_output + tokens_reasoning from session where directory = ?", (here,)):
+        best[i] = (n, (*place(text), i, text) if parent else ("main", "", i, ""))
+for f in logs.rglob("*.jsonl") if logs.is_dir() else []:
     meta = f.with_suffix("").with_suffix(".meta.json")
     text = json.loads(meta.read_text()).get("description", "") if meta.exists() else ""
     who = (*place(text), f.name, text) if "subagents" in f.parts else ("main", "", f.name, "")

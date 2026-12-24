@@ -18,7 +18,8 @@ Skip this if it's already done for this game. Files go in `games/<GAME>/`.
 | A3 | `fact-checker` in text mode, one run per 100-200 facts | Haiku | `checks/text_<file>.jsonl` |
 | A3 | `fact-checker` in figure mode | **Sonnet** (override) | `checks/figure_answers.jsonl` |
 | | **Check:** `check_facts.py compare` | script | |
-| A4 | `gap-finder` | Sonnet | `gaps.md` |
+| A4 | `gap-finder` | Sonnet | `gaps.md`, `limits.json` |
+| | **Check:** `check_facts.py limits` | script | |
 
 ## Part B: the team (4 runs, once per team)
 
