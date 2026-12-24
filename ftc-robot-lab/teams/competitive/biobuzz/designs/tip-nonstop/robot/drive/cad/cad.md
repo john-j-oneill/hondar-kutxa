@@ -29,7 +29,7 @@ Two PETG side assemblies (front and rear inner plate, lapped over Y -56 to -24, 
 | Wheel or bent axle | collar set screw from below (turn the wheel till it faces down), pull the cartridge out (**catch the collar**), 4 x M4 to move the wheel | 4 to 6 |
 | Rear motor | cartridge, 4 screws through the outer plate, plugs, 16 inward, down | 8 to 10 |
 | Front motor | cartridge, chain link, outer plate, sprocket and shaft, 4 screws, re-tension | **12 to 18** |
-| Hubs | sign (2 screws, 85 forward, out), 4 screws, lift | 4 to 6 |
+| Hubs | sign (2 screws, 85 forward, out), 4 screws, pull straight out sideways | 4 to 6 |
 
 If a front motor will not fit between matches, play on three wheels and swap after. **Between matches:** each shaft end still flush with its hub; tug each wheel.
 
@@ -37,7 +37,7 @@ If a front motor will not fit between matches, play on three wheels and swap aft
 
 ## Buy (cables and small parts are not drawn)
 
-1 m RS485 3-pin (along the rear rail); motor and encoder cables 50 cm with `REV-31-1413`/`1408` and joiners `1429`/`1388`; XT30 extensions (2 x 30 cm battery to switch, 2 hub to hub); #25 master links, 1 five-pack; spare 20 A fuses; 4 hubs for spare cartridges; M4x18 16, the screws above, M3 nyloc, washers, hook-and-loop strap, zip ties, thread locker. Wheels and fixed parts are in `bom.csv`.
+1 m RS485 3-pin (along the rear rail); motor and encoder cables 50 cm with `REV-31-1413`/`1408` and joiners `1429`/`1388`; XT30 extensions (2 x 30 cm battery to switch, 2 x 50 cm hub to hub); #25 master links, 1 five-pack; spare 20 A fuses; 4 hubs for spare cartridges; M4x18 16, the screws above, M3 nyloc, washers, hook-and-loop strap, zip ties, thread locker. Wheels and fixed parts are in `bom.csv`.
 
 **Wiring:** battery lead loops back to the left notch; tie its XT30 joint to the two tie holes there, outside the plate. Front motor leads run diagonally to the plate hole (Y -60 to -44). Rear rail tie heads underneath.
 

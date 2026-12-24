@@ -2,7 +2,7 @@
  "printer": "Bambu H2D, one nozzle",
  "total": {
   "printed_parts": 153,
-  "grams": 3670,
+  "grams": 3667,
   "hours": 135.4
  },
  "problems": [],
@@ -125,8 +125,8 @@
    ],
    "overhang_mm2": 127,
    "file": "launcher-motor-brace-right.stl",
-   "grams": 114.2,
-   "minutes": 251
+   "grams": 113.1,
+   "minutes": 249
   },
   {
    "name": "launcher: motor cap right",
@@ -153,8 +153,8 @@
    ],
    "overhang_mm2": 124,
    "file": "launcher-motor-brace-left.stl",
-   "grams": 114.5,
-   "minutes": 252
+   "grams": 113.3,
+   "minutes": 250
   },
   {
    "name": "launcher: motor cap left",
@@ -1735,7 +1735,7 @@
    ],
    "overhang_mm2": 554,
    "file": "drive-rear-inner-plate-right.stl",
-   "grams": 162.7,
+   "grams": 162.6,
    "minutes": 322
   },
   {

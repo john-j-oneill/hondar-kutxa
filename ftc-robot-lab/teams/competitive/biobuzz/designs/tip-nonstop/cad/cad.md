@@ -22,7 +22,7 @@ On the robot, `robot/joining.md` rules: rail nuts are loaded first (**now also 2
 10. Hood pins, band posts, bands. Beam sensors, sensor arms (after the tray and colour screws, which they cover), leads, lid.
 11. On the robot: lower it onto the rails and ties. Four foot screws into the old nuts, **two more into the rear rail, and one M3x10 down through each side plate's tab into its tie.** Tighten the tie screws last, with the feet tight, so the tie doesn't pull the plate.
 
-**Service.** Lifting the launcher out takes 4 screws more than before (2 rear feet, 2 ties); the ties stay on the drive. Flywheel shaft: caps and braces off (long driver from outside), both motor plates, 30T gears, loosen the two collars, draw the shaft out to the right. Lid: **the intake's roller cover comes off first** (both pieces).
+**Service.** Lifting the launcher out: **the intake's roller cover comes off first**; it takes 4 screws more than before (2 rear feet, 2 ties); the ties stay on the drive. Flywheel shaft: caps and braces off (long driver from outside), both motor plates, 30T gears, loosen the two collars, draw the shaft out to the right. Lid: **the intake's roller cover comes off first** (both pieces).
 
 **Leads:** the right gate sensor's goes through the 5 mm hole in the right plate and out of the big hexagon in the left, where the ramp motor's lead leaves too and the motor backs out.
 

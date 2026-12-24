@@ -354,6 +354,7 @@ def motor_brace(side, lab):
     for k in (-1, 1):
         q = (side * mid, y + k * CAP_DY, MG[1])
         tools.append(Solid.make_cylinder(INSERT_HOLE / 2, 8.0, Plane(origin=(q[0], q[1], q[2] - 8.0), z_dir=(0, 0, 1))))
+    tools.append(box(*sp(PLATE_OUT - 1, 80), -62, -30, 215, 231.5))      # room to come out past the drive's bay roof
     printed(f"motor brace {lab}", cut(b, *tools), (0, 90 * side, 0), walls=5, infill=40)
     # cap
     xs = sorted((side * BR_X0, side * BR_X1))
@@ -889,7 +890,7 @@ for side, lab in ((1, "right"), (-1, "left")):
     bought(f"screw head tie {lab} top", zscrew(*top, z1 + 7, -1, 10), "M3x10 socket head")
     holes = []
     for i, c in enumerate(TIE_DRIVE_PTS):
-        holes.append(xcyl(*sp(TIE_X1, TIE_X1 + INSERT_L), *c, INSERT_HOLE / 2))
+        holes.append(xcyl(*sp(TIE_X1, TIE_X1 + INSERT_L + 0.8), *c, INSERT_HOLE / 2))   # 0.8 spare for the screw's tip
         screw(f"head tie {lab} drive {i}", side * (TIE_X1 - 4), *c, -side, 8)
         insert(f"head tie {lab} drive {i}", *sp(TIE_X1, TIE_X1 + INSERT_L), *c)
     CUTS.append((f"drive: rear inner plate {lab}", fuse(*holes) if len(holes) == 1 else Compound(holes), "inserts for the head tie"))

@@ -2,8 +2,8 @@
  "printer": "Bambu H2D, one nozzle",
  "total": {
   "printed_parts": 79,
-  "grams": 1545,
-  "hours": 57.9
+  "grams": 1543,
+  "hours": 57.8
  },
  "problems": [],
  "notes": [
@@ -340,8 +340,8 @@
    ],
    "overhang_mm2": 127,
    "file": "motor-brace-right.stl",
-   "grams": 114.2,
-   "minutes": 251
+   "grams": 113.1,
+   "minutes": 249
   },
   {
    "name": "motor cap right",
@@ -368,8 +368,8 @@
    ],
    "overhang_mm2": 124,
    "file": "motor-brace-left.stl",
-   "grams": 114.5,
-   "minutes": 252
+   "grams": 113.3,
+   "minutes": 250
   },
   {
    "name": "motor cap left",
