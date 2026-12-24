@@ -16,7 +16,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 /** Intake, ramp, gate, the two break beams, the colour sensor and the queue of balls aboard. */
 public class BallPath {
-    public enum State { IDLE, COLLECT, COAST, FULL_EJECT, FULL, WRONG, SPIT, UNJAM, FEED_WAIT, OPEN }
+    public enum State { IDLE, COLLECT, COAST, FULL_EJECT, FULL, WRONG, SPIT, UNJAM, FEED_WAIT, OPEN, BACK_OFF }
 
     private static final char POLLEN = 'P', NECTAR = 'N';
 
@@ -24,6 +24,7 @@ public class BallPath {
     public boolean wantSpit, wantUnjam, wantFire, wantCollect;
     public boolean ignoreSensors;
     public double benchGate = Double.NaN;   // Bench moves the servo by hand while not feeding
+    public boolean servoOn = true;          // false: send the servo nothing (TeleOp INIT, G403)
 
     private final boolean red;
     private final DcMotorEx intake, ramp;
@@ -34,6 +35,11 @@ public class BallPath {
 
     private final List<Character> balls = new ArrayList<>();   // front (next to shoot) first
     private boolean beamFull;               // the full beam said full; kept until a ball leaves
+    private boolean lastByBeam;             // the 4th ball was found by the beam, so it may need the intake
+    private boolean releaseCollect;         // after a wrong colour, until RT is let go
+    private boolean rampJammed;             // the ramp never turned in a feed, until RB is let go
+    private boolean awaitingDip;            // the gate opened and that ball isn't counted yet
+    private boolean countedMiss;            // this opening was already called a miss
     private State state = State.IDLE;
     private double since;                   // when this state began
     private int shots, misses, missesInARow, wrongBalls;
@@ -52,7 +58,6 @@ public class BallPath {
         intake = motor(map, "intake", DcMotorSimple.Direction.REVERSE);
         ramp = motor(map, "ramp", DcMotorSimple.Direction.FORWARD);
         gate = map.get(Servo.class, "gate");
-        gate.setPosition(Tuning.GATE_CLOSED);
         gateBeam = beam(map, "gateBeam");
         fullBeam = beam(map, "fullBeam");
         colour = map.get(NormalizedColorSensor.class, "colour");
@@ -79,6 +84,7 @@ public class BallPath {
     public int shots() { return shots; }
     public int misses() { return misses; }
     public int missesInARow() { return missesInARow; }
+    public boolean rampJammed() { return rampJammed; }
     public int wrongBalls() { return wrongBalls; }
     public boolean gateBlocked() { return gateBlocked; }
     public boolean fullBlocked() { return fullBlocked; }
@@ -109,7 +115,7 @@ public class BallPath {
 
     public void clearBalls() {
         balls.clear();
-        beamFull = false;
+        beamFull = lastByBeam = false;
     }
 
     public void startMissCount() {
@@ -133,6 +139,7 @@ public class BallPath {
     }
 
     public void update(double time, Flywheel flywheel, boolean feedBlocked, double intakeScale) {
+        watchShot(time, flywheel);
         watchColour(time);
         watchFullBeam(time);
         watchGateBeam(time);
@@ -153,6 +160,7 @@ public class BallPath {
         boolean redBall = !blue && c.red > Tuning.RED_OVER_GREEN * c.green;
         if (red ? blue : redBall) {
             wrongBalls++;
+            releaseCollect = true;
             wrongUntil = time + Tuning.WARN_S;
             enter(State.WRONG, time);
         } else if (time >= noCountUntil && balls.size() < 4) {
@@ -170,7 +178,7 @@ public class BallPath {
         if (fullBeamSince < 0) fullBeamSince = time;
         if (time - fullBeamSince <= Tuning.FULL_BEAM_S || full()) return;
         if (balls.size() < 3) fullWarnUntil = time + Tuning.WARN_S;
-        beamFull = true;
+        beamFull = lastByBeam = true;
         while (balls.size() < 4) balls.add(POLLEN);
     }
 
@@ -183,8 +191,34 @@ public class BallPath {
         if (time - gateBeamSince >= Tuning.BEAM_STUCK_S) gateWarnUntil = time + Tuning.WARN_S;
     }
 
+    /** The wheel slowing down is how we know a ball left, even just after the gate has closed. */
+    private void watchShot(double time, Flywheel flywheel) {
+        if (!awaitingDip) return;
+        boolean gateOpen = state == State.OPEN || state == State.BACK_OFF;
+        if (!gateOpen && time - gateClosedAt > Tuning.LATE_DIP_S) {
+            awaitingDip = false;
+            return;
+        }
+        // an rpm near zero is a lost encoder or a jam, not a shot
+        if (flywheel.state() != Flywheel.State.SPIN || flywheel.target() != targetAtOpen
+                || flywheel.rpm() < Tuning.DIP_FAILED_FRACTION * targetAtOpen
+                || rpmAtOpen - flywheel.rpm() < Tuning.DIP_FRACTION * targetAtOpen) return;
+        if (countedMiss) misses--;
+        shoot();
+        if (state == State.OPEN) enter(State.FEED_WAIT, time);
+    }
+
     private void chooseState(double time, Flywheel flywheel, boolean feedBlocked) {
         if (ignoreSensors) beamFull = false;
+        if (!wantFire && state != State.OPEN) rampJammed = false;
+        if (!wantCollect) releaseCollect = false;
+        if (state == State.BACK_OFF) {
+            if (time - since < Tuning.BACK_OFF_S) return;
+            enter(State.IDLE, time);
+        } else if (state == State.OPEN) {
+            keepFeeding(time, flywheel, feedBlocked);
+            return;
+        }
         if (wantSpit) {
             enter(State.SPIT, time);
             if (time - since >= Tuning.SPIT_EMPTY_S) clearBalls();
@@ -203,8 +237,8 @@ public class BallPath {
             if (ignoreSensors) enter(State.IDLE, time);
             else if (time - since >= length) enter(State.FULL, time);
         } else if (wantFire) {
-            feed(time, flywheel, feedBlocked);
-        } else if (state == State.FEED_WAIT || state == State.OPEN) {
+            startFeed(time, flywheel, feedBlocked);
+        } else if (state == State.FEED_WAIT) {
             enter(State.IDLE, time);
         } else {
             collect(time);
@@ -212,12 +246,15 @@ public class BallPath {
     }
 
     private void collect(double time) {
+        boolean wanted = wantCollect && !releaseCollect;
         if (state == State.FULL) {
-            if (!wantCollect || ignoreSensors) enter(State.IDLE, time);
+            // the ramp finishes its run even if RT is let go, or a second NECTAR stays at the entrance
+            boolean settled = time - since >= Tuning.FULL_SETTLE_S;
+            if (ignoreSensors || (!wanted && settled)) enter(State.IDLE, time);
         } else if (state == State.COLLECT) {
             if (full()) enter(State.FULL_EJECT, time);
-            else if (!wantCollect) enter(State.COAST, time);
-        } else if (wantCollect) {
+            else if (!wanted) enter(State.COAST, time);
+        } else if (wanted) {
             enter(full() ? State.FULL : State.COLLECT, time);
         } else if (state == State.COAST && time - since >= Tuning.COAST_S) {
             enter(State.IDLE, time);
@@ -225,50 +262,49 @@ public class BallPath {
     }
 
     /** The only way the gate opens: from FEED_WAIT with the flywheel ready. No button gets past this. */
-    private void feed(double time, Flywheel flywheel, boolean feedBlocked) {
-        if (state != State.OPEN) {
-            enter(State.FEED_WAIT, time);
-            if (flywheel.ready() && !feedBlocked && time - gateClosedAt >= Tuning.GATE_SETTLE_S) {
-                rpmAtOpen = flywheel.rpm();
-                targetAtOpen = flywheel.target();
-                enter(State.OPEN, time);
-            }
-            return;
-        }
-        double fall = rpmAtOpen - flywheel.rpm();
-        // close if anything changed under us; an rpm near zero is a lost encoder, not a shot
-        boolean abort = feedBlocked || flywheel.state() != Flywheel.State.SPIN
+    private void startFeed(double time, Flywheel flywheel, boolean feedBlocked) {
+        enter(State.FEED_WAIT, time);
+        if (rampJammed || !flywheel.ready() || feedBlocked || time - gateClosedAt < Tuning.GATE_SETTLE_S) return;
+        rpmAtOpen = flywheel.rpm();
+        targetAtOpen = flywheel.target();
+        awaitingDip = true;
+        countedMiss = false;
+        enter(State.OPEN, time);
+    }
+
+    /** Letting go of RB doesn't come here: a shot in progress is finished. */
+    private void keepFeeding(double time, Flywheel flywheel, boolean feedBlocked) {
+        boolean stopNow = wantSpit || wantUnjam || feedBlocked || flywheel.state() != Flywheel.State.SPIN
                 || flywheel.target() != targetAtOpen
                 || flywheel.rpm() < Tuning.DIP_FAILED_FRACTION * targetAtOpen;
-        if (abort) {
-            enter(State.FEED_WAIT, time);
-        } else if (fall >= Tuning.DIP_FRACTION * targetAtOpen) {
-            shoot();
-            enter(State.FEED_WAIT, time);
+        if (stopNow) {
+            // the flag would come down on a ball half way through, so roll it back first
+            enter(State.BACK_OFF, time);
         } else if (time - since >= Tuning.FEED_LIMIT_S) {
             misses++;
             missesInARow++;
-            noDipUntil = time + Tuning.WARN_S;
-            // the ramp never turned in all that time: it is jammed, so leave it off until RB is let go
-            if (Math.abs(rampSpeed) < Tuning.STALL_CPS) rampStalled = true;
+            countedMiss = true;
+            if (Math.abs(rampSpeed) < Tuning.STALL_CPS) rampJammed = true;
+            else noDipUntil = time + Tuning.WARN_S;
             enter(State.FEED_WAIT, time);
         }
     }
 
     private void shoot() {
+        awaitingDip = false;
         shots++;
         missesInARow = 0;
         beamFull = false;
         if (!balls.isEmpty()) balls.remove(0);
+        if (balls.isEmpty()) lastByBeam = false;
     }
 
     private void enter(State next, double time) {
         if (next == state) return;
-        if (state == State.OPEN) gateClosedAt = time;
-        // a new state gets a new try, but going round between the two firing states is not new
-        boolean stillFiring = (state == State.OPEN || state == State.FEED_WAIT)
-                && (next == State.OPEN || next == State.FEED_WAIT);
-        if (!stillFiring) intakeStalled = rampStalled = false;
+        boolean gateWasOpen = state == State.OPEN || state == State.BACK_OFF;
+        if (gateWasOpen && next != State.OPEN && next != State.BACK_OFF) gateClosedAt = time;
+        // a new state gets a new try
+        intakeStalled = rampStalled = false;
         state = next;
         since = time;
         intakeSlowSince = rampSlowSince = -1;
@@ -287,9 +323,10 @@ public class BallPath {
             case UNJAM: up = -Tuning.UNJAM_RAMP; break;
             case OPEN:
                 up = Tuning.FEED_RAMP;
-                // the last ball can be resting on the intake
-                in = fullBlocked && !ignoreSensors ? Tuning.FEED_INTAKE : 0;
+                // the last ball can be resting on the intake, and the eject may have moved it off the beam
+                in = lastByBeam || (fullBlocked && !ignoreSensors) ? Tuning.FEED_INTAKE : 0;
                 break;
+            case BACK_OFF: up = -Tuning.REVERSE_RAMP; break;
             default: break;
         }
         in = Range.clip(in * intakeScale, -1, 1);
@@ -301,9 +338,18 @@ public class BallPath {
         intake.setPower(intakeStalled ? 0 : in);
         ramp.setPower(rampStalled ? 0 : up);
 
-        double position = state == State.OPEN ? Tuning.GATE_OPEN : Tuning.GATE_CLOSED;
-        if (state != State.OPEN && !Double.isNaN(benchGate)) position = benchGate;
-        gate.setPosition(position);
+        boolean open = state == State.OPEN || state == State.BACK_OFF;
+        double position = open ? Tuning.GATE_OPEN : Tuning.GATE_CLOSED;
+        if (!open && !Double.isNaN(benchGate)) position = benchGate;
+        setGate(position);
+    }
+
+    private void setGate(double position) {
+        if (servoOn) gate.setPosition(position);
+    }
+
+    public void closeGate() {
+        setGate(Tuning.GATE_CLOSED);
     }
 
     private static double slowSince(double since, double time, double power, double speed) {
@@ -313,20 +359,29 @@ public class BallPath {
 
     public void addWarnings(List<String> warnings, double time) {
         if (intakeStalled) warnings.add("INTAKE STALL");
-        if (rampStalled) warnings.add("RAMP STALL");
+        if (rampStalled || rampJammed) warnings.add("RAMP STALL");
         if (time < noDipUntil) warnings.add("NO DIP");
         if (time < wrongUntil) warnings.add("WRONG COLOUR");
         if (time < gateWarnUntil) warnings.add("GATE BEAM");
         if (time < fullWarnUntil) warnings.add("FULL BEAM");
     }
 
-    /** Everything off and the gate closed. */
-    public void stop(double time) {
+    /** The X button: stop, but a ball under the flag is rolled back first. */
+    public void cancel(double time) {
         wantSpit = wantUnjam = wantFire = wantCollect = false;
         benchGate = Double.NaN;
+        rampJammed = false;
+        if (state == State.OPEN) enter(State.BACK_OFF, time);
+        else if (state != State.BACK_OFF) enter(State.IDLE, time);
+    }
+
+    /** Everything off and the gate closed at once. For STOP and the end of a period. */
+    public void stop(double time) {
+        cancel(time);
         enter(State.IDLE, time);
+        awaitingDip = false;
         intake.setPower(0);
         ramp.setPower(0);
-        gate.setPosition(Tuning.GATE_CLOSED);
+        closeGate();
     }
 }

@@ -67,11 +67,13 @@ public class Robot {
         nextMotor = (nextMotor + 1) % motors.length;
         budget(dt);
 
-        aim.update(time, camera.fresh(), drive.heading(), ballPath.wantFire);
+        // a shot still going after RB is let go needs the wheel and the cell watch
+        boolean shooting = ballPath.state() == BallPath.State.OPEN;
+        aim.update(time, camera.fresh(), drive.heading(), ballPath.wantFire || shooting, camera.ok());
         if (aim.state() != Aim.State.OFF) drive.turn(aim.turnPower());
         boolean unjam = ballPath.wantUnjam && !ballPath.wantSpit;
-        flywheel.update(time, dt, ballPath.nextRpm(), ballPath.wantFire, unjam,
-                ballPath.state() != BallPath.State.OPEN);
+        flywheel.update(time, dt, ballPath.nextRpm(), ballPath.wantFire, shooting, unjam,
+                !shooting && ballPath.state() != BallPath.State.BACK_OFF);
         ballPath.update(time, flywheel, aim.feedBlocked(), intakeScale);
         drive.update(dt, driveScale);
     }
@@ -92,7 +94,8 @@ public class Robot {
 
     public List<String> warnings(double time) {
         List<String> warnings = new ArrayList<>();
-        if (flywheel.state() == Flywheel.State.LOST) warnings.add("FLY ENCODER? D-pad down");
+        if (flywheel.encoderLost()) warnings.add("FLY ENCODER? D-pad down");
+        if (flywheel.state() == Flywheel.State.STUCK) warnings.add("FLY STUCK");
         ballPath.addWarnings(warnings, time);
         return warnings;
     }

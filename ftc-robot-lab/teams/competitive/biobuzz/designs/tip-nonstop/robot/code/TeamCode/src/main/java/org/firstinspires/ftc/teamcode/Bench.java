@@ -52,7 +52,7 @@ public class Bench extends RobotOp {
         if (path.wantFire) path.benchGate = Double.NaN;
         if (gamepad1.x) {
             rpm = 0;
-            path.stop(time);
+            path.cancel(time);
             robot.flywheel.off();
         }
         robot.flywheel.benchRpm = rpm;

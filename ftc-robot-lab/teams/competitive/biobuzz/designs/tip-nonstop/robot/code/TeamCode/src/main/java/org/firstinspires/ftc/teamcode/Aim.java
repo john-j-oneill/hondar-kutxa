@@ -13,7 +13,10 @@ public class Aim {
     private final String audienceName, farName;
     private State state = State.OFF;
     private boolean audience = true;
-    private String block;                   // "NOT UP" or "HIVE MOVING", null when feeding is allowed
+    private String block;                   // why feeding isn't allowed, null when it is
+    private boolean seenInTurn;             // the cell was seen raised during this turn
+    private boolean hiveMoved;              // kept for AUTO: a tipped HIVE stays tipped
+    private int locks;                      // turns that ended with the cell in sight
     private double targetHeading, turnPower, turnStart, inToleranceSince = -1;
     private double upHeight = Double.NaN;   // height of the cell when we first saw it raised
     private int lowFrames;
@@ -29,6 +32,8 @@ public class Aim {
     public boolean audienceCell() { return audience; }
     public boolean blocked() { return block != null; }
     public boolean feedBlocked() { return blocked() || state == State.TURN; }
+    public boolean hiveMoved() { return hiveMoved; }
+    public int locks() { return locks; }
     public double turnPower() { return turnPower; }
     public String screenState() { return block != null ? block : state.name(); }
 
@@ -37,8 +42,11 @@ public class Aim {
         return (audience ? audienceSeenUp : farSeenUp) >= time;
     }
 
+    /** A new aim also forgets why the last one refused. */
     public void start(double time, double heading) {
         chooseCell(heading);
+        forgetCell();
+        seenInTurn = false;
         state = State.TURN;
         targetHeading = audience ? 0 : 180;
         turnStart = time;
@@ -53,6 +61,22 @@ public class Aim {
 
     public void resetTimers() {
         audienceSeenUp = farSeenUp = -100;
+        hiveMoved = false;
+    }
+
+    /** AUTO's first volley: our CELL is up at the start by rule, so not seeing it doesn't stop us. */
+    public void ignoreNoTarget() {
+        if ("NO TARGET".equals(block)) block = null;
+    }
+
+    private void forgetCell() {
+        upHeight = Double.NaN;
+        lowFrames = 0;
+        block = null;
+    }
+
+    private String cellName() {
+        return audience ? audienceName : farName;
     }
 
     private void chooseCell(double heading) {
@@ -72,19 +96,18 @@ public class Aim {
         return Drive.wrap(heading - Math.toDegrees(Math.atan2(s.x, behind)));
     }
 
-    public void update(double time, List<TagCamera.Sight> fresh, double heading, boolean fireHeld) {
+    public void update(double time, List<TagCamera.Sight> fresh, double heading, boolean fireHeld,
+            boolean cameraOk) {
         boolean watching = state != State.OFF || fireHeld;
         if (!watching) {
             chooseCell(heading);
-            upHeight = Double.NaN;
-            lowFrames = 0;
-            block = null;
+            forgetCell();
         }
         if (fresh != null) {
             noteRaised(time, fresh);
             if (watching) watchCell(fresh);
         }
-        if (state == State.TURN) turn(time, fresh, heading);
+        if (state == State.TURN) turn(time, fresh, heading, cameraOk);
     }
 
     private void noteRaised(double time, List<TagCamera.Sight> fresh) {
@@ -97,25 +120,29 @@ public class Aim {
 
     private void watchCell(List<TagCamera.Sight> fresh) {
         for (TagCamera.Sight s : fresh) {
-            if (!s.cluster.equals(audience ? audienceName : farName)) continue;
+            if (!s.cluster.equals(cellName())) continue;
             double h = height(s);
             if (Double.isNaN(upHeight)) {
                 if (h < Tuning.CELL_UP_MIN_IN) block = "NOT UP";
                 else upHeight = h;
             } else if (h < upHeight - Tuning.TIP_DROP_IN) {
                 lowFrames++;
-                if (lowFrames >= Tuning.TIP_FRAMES) block = "HIVE MOVING";
+                if (lowFrames >= Tuning.TIP_FRAMES) {
+                    block = "HIVE MOVING";
+                    hiveMoved = true;
+                }
             } else {
                 lowFrames = 0;
             }
         }
     }
 
-    private void turn(double time, List<TagCamera.Sight> fresh, double heading) {
+    private void turn(double time, List<TagCamera.Sight> fresh, double heading, boolean cameraOk) {
         if (fresh != null) {
             for (TagCamera.Sight s : fresh) {
-                boolean ours = s.cluster.equals(audienceName) || s.cluster.equals(farName);
-                if (ours && height(s) >= Tuning.CELL_UP_MIN_IN) targetHeading = headingTo(s, heading);
+                if (!s.cluster.equals(cellName()) || height(s) < Tuning.CELL_UP_MIN_IN) continue;
+                targetHeading = headingTo(s, heading);
+                seenInTurn = true;
             }
         }
         double error = Drive.wrap(targetHeading - heading);
@@ -128,10 +155,16 @@ public class Aim {
             turnPower = -Math.signum(error) * size;
             inToleranceSince = -1;
         }
+        // with a camera, don't settle for the IMU heading before it has had the whole turn to find the cell
         boolean held = inToleranceSince >= 0 && time - inToleranceSince >= Tuning.AIM_HOLD_S;
-        if (held || time - turnStart >= Tuning.AIM_LIMIT_S) {
-            state = State.DONE;
-            turnPower = 0;
-        }
+        if ((held && (seenInTurn || !cameraOk)) || time - turnStart >= Tuning.AIM_LIMIT_S) finish(cameraOk);
+    }
+
+    private void finish(boolean cameraOk) {
+        state = State.DONE;
+        turnPower = 0;
+        if (block != null) return;
+        if (seenInTurn) locks++;
+        else if (cameraOk) block = "NO TARGET";
     }
 }

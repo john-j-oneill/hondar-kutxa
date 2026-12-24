@@ -8,8 +8,10 @@ public abstract class TeleOpBase extends RobotOp {
     private boolean over;
     // after X, a button still held does nothing until it is let go
     private boolean skipFire, skipCollect, skipSpit, skipUnjam;
-    private int lastCount, lastWrong;
-    private boolean lastFull;
+    private int lastCount, lastWrong, lastLocks;
+    private boolean lastFull, refusedThisPress;
+    private double startHeldSince = -1;
+    private boolean zeroed;
     private String rumble = "none";
 
     protected TeleOpBase(boolean red) {
@@ -22,6 +24,8 @@ public abstract class TeleOpBase extends RobotOp {
         double carried = Drive.carriedHeadingDeg;
         robot.drive.setHeading(Double.isNaN(carried) ? 0 : carried);
         Drive.carriedHeadingDeg = Double.NaN;
+        // the servo must not move before PLAY (G403)
+        robot.ballPath.servoOn = false;
     }
 
     @Override
@@ -31,6 +35,7 @@ public abstract class TeleOpBase extends RobotOp {
             // the period has ended: nothing may move again
             robot.allOff(time);
         } else {
+            robot.ballPath.servoOn = true;
             buttons();
         }
         robot.update(time);
@@ -41,7 +46,7 @@ public abstract class TeleOpBase extends RobotOp {
     private void buttons() {
         if (gamepad1.backWasPressed()) robot.ballPath.ignoreSensors = !robot.ballPath.ignoreSensors;
         if (gamepad2.backWasPressed()) robot.drive.fieldRelative = !robot.drive.fieldRelative;
-        if (gamepad1.startWasPressed()) robot.drive.setHeading(0);
+        zeroHeadingButton();
         flywheelButtons();
         ballButtons();
         if (gamepad1.aWasPressed()) robot.aim.start(time, robot.drive.heading());
@@ -49,14 +54,29 @@ public abstract class TeleOpBase extends RobotOp {
         driveSticks();
     }
 
+    /** Start held on its own for a second. Start with A or B is how a gamepad is claimed. */
+    private void zeroHeadingButton() {
+        if (!gamepad1.start || gamepad1.a || gamepad1.b) {
+            startHeldSince = -1;
+            zeroed = false;
+            return;
+        }
+        if (startHeldSince < 0) startHeldSince = time;
+        if (!zeroed && time - startHeldSince >= Tuning.START_HOLD_S) {
+            robot.drive.setHeading(0);
+            zeroed = true;
+        }
+    }
+
+    /** These work on both gamepads. A single | so that both presses are used up. */
     private void flywheelButtons() {
         Flywheel fly = robot.flywheel;
-        if (gamepad1.yWasPressed()) fly.wallShot = !fly.wallShot;
-        if (gamepad1.dpadUpWasPressed()) fly.idleOn = !fly.idleOn;
-        if (gamepad1.dpadDownWasPressed()) fly.swapEncoder();
+        if (gamepad1.yWasPressed() | gamepad2.yWasPressed()) fly.wallShot = !fly.wallShot;
+        if (gamepad1.dpadUpWasPressed() | gamepad2.dpadUpWasPressed()) fly.idleOn = !fly.idleOn;
+        if (gamepad1.dpadDownWasPressed() | gamepad2.dpadDownWasPressed()) fly.swapEncoder();
         double base = fly.wallShot ? Tuning.WALL_RPM : robot.ballPath.nextRpm();
-        if (gamepad1.dpadLeftWasPressed()) fly.trim(base, -1);
-        if (gamepad1.dpadRightWasPressed()) fly.trim(base, 1);
+        if (gamepad1.dpadLeftWasPressed() | gamepad2.dpadLeftWasPressed()) fly.trim(base, -1);
+        if (gamepad1.dpadRightWasPressed() | gamepad2.dpadRightWasPressed()) fly.trim(base, 1);
     }
 
     private void ballButtons() {
@@ -77,7 +97,7 @@ public abstract class TeleOpBase extends RobotOp {
         skipUnjam = gamepad1.b;
         skipCollect = gamepad1.right_trigger > 0.5;
         skipSpit = gamepad1.left_trigger > 0.5;
-        robot.ballPath.stop(time);
+        robot.ballPath.cancel(time);
         robot.flywheel.idleOn = false;
         robot.flywheel.off();
         robot.aim.off();
@@ -97,25 +117,48 @@ public abstract class TeleOpBase extends RobotOp {
         return Math.abs(value) > Tuning.DEADBAND ? value : 0;
     }
 
-    /** Full beats the blips, and a wrong colour beats both. */
+    /** One rumble per loop, the most urgent first. */
     private void rumble() {
         BallPath path = robot.ballPath;
         int count = path.count();
         boolean full = path.full();
+        Flywheel.State wheel = robot.flywheel.state();
+        boolean refused = path.wantFire && (robot.aim.blocked()
+                || wheel == Flywheel.State.LOST || wheel == Flywheel.State.STUCK);
+        if (!path.wantFire) refusedThisPress = false;
+
         if (path.wrongBalls() != lastWrong) {
-            gamepad1.runRumbleEffect(new Gamepad.RumbleEffect.Builder()
-                    .addStep(1, 1, 500).addStep(0, 0, 250).addStep(1, 1, 500).build());
-            rumble = "2 long";
+            send(longs(2), "2 long");
+        } else if (refused && !refusedThisPress) {
+            send(longs(3), "refused");
+            refusedThisPress = true;
         } else if (full && !lastFull) {
-            gamepad1.rumble(800);
-            rumble = "1 long";
+            send(new Gamepad.RumbleEffect.Builder().addStep(1, 1, Tuning.FULL_RUMBLE_MS).build(), "1 long");
+        } else if (robot.aim.locks() != lastLocks) {
+            send(new Gamepad.RumbleEffect.Builder().addStep(1, 1, Tuning.LOCKED_RUMBLE_MS).build(), "locked");
         } else if (count != lastCount && count > 0) {
             gamepad1.rumbleBlips(count);
+            gamepad2.rumbleBlips(count);
             rumble = count + " short";
         }
         lastWrong = path.wrongBalls();
+        lastLocks = robot.aim.locks();
         lastFull = full;
         lastCount = count;
+    }
+
+    private static Gamepad.RumbleEffect longs(int times) {
+        Gamepad.RumbleEffect.Builder effect = new Gamepad.RumbleEffect.Builder();
+        for (int i = 0; i < times; i++) {
+            effect.addStep(1, 1, Tuning.LONG_RUMBLE_MS).addStep(0, 0, Tuning.LONG_RUMBLE_MS / 2);
+        }
+        return effect.build();
+    }
+
+    private void send(Gamepad.RumbleEffect effect, String name) {
+        gamepad1.runRumbleEffect(effect);
+        gamepad2.runRumbleEffect(effect);
+        rumble = name;
     }
 
     @Override

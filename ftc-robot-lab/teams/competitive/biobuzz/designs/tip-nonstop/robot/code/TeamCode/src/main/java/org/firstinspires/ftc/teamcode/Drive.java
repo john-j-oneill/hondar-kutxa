@@ -26,6 +26,8 @@ public class Drive {
     private final double frameDeg;          // heading that counts as 0 in the alliance frame
     private final DcMotorEx[] wheels;       // FL, FR, RL, RR
     private final int[] lastCounts = new int[4];
+    private final double[] asked = new double[4];     // counts per second, last sent to the wheels
+    private final double[] speed = new double[4];     // counts per second, measured
     private final IMU imu;
     private double headingOffset, heading;
     private double x, y;                    // inches, alliance frame
@@ -108,7 +110,20 @@ public class Drive {
     public void halt() {
         mode = Mode.STOPPED;
         forward = right = turn = 0;
-        for (DcMotorEx m : wheels) m.setVelocity(0);
+        for (int i = 0; i < 4; i++) {
+            asked[i] = 0;
+            wheels[i].setVelocity(0);
+        }
+    }
+
+    /** A wheel told to move and hardly turning: we are against something. */
+    public boolean pushing() {
+        for (int i = 0; i < 4; i++) {
+            double want = Math.abs(asked[i]);
+            if (want > Tuning.PUSH_ASKED_IPS * Tuning.COUNTS_PER_IN
+                    && speed[i] * Math.signum(asked[i]) < Tuning.PUSH_MOVING_FRACTION * want) return true;
+        }
+        return false;
     }
 
     private double yaw() {
@@ -122,6 +137,7 @@ public class Drive {
             int now = wheels[i].getCurrentPosition();
             moved[i] = (now - lastCounts[i]) / Tuning.COUNTS_PER_IN;
             lastCounts[i] = now;
+            speed[i] = wheels[i].getVelocity();
         }
         double f = (moved[0] + moved[1] + moved[2] + moved[3]) / 4;
         double r = (moved[0] - moved[1] - moved[2] + moved[3]) / 4 / Tuning.STRAFE_SLIP;
@@ -171,6 +187,9 @@ public class Drive {
         };
         double biggest = 1;
         for (double p : power) biggest = Math.max(biggest, Math.abs(p));
-        for (int i = 0; i < 4; i++) wheels[i].setVelocity(power[i] / biggest * scale * Tuning.DRIVE_MAX_CPS);
+        for (int i = 0; i < 4; i++) {
+            asked[i] = power[i] / biggest * scale * Tuning.DRIVE_MAX_CPS;
+            wheels[i].setVelocity(asked[i]);
+        }
     }
 }

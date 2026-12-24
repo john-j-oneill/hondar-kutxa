@@ -13,6 +13,7 @@ public abstract class AutoBase extends RobotOp {
     private Step step = Step.BACK;
     private double stepStart;
     private int thrownAtStart;
+    private double pushingSince = -1;
 
     protected AutoBase(boolean red, boolean shortAuto) {
         super(red);
@@ -29,6 +30,7 @@ public abstract class AutoBase extends RobotOp {
         robot.drive.setHeading(startHeading());
         robot.drive.setPosition(Tuning.START_X, Tuning.START_Y);
         robot.ballPath.preload(Tuning.FIRE_BALLS);
+        robot.ballPath.closeGate();
     }
 
     @Override
@@ -43,6 +45,7 @@ public abstract class AutoBase extends RobotOp {
     public void loop() {
         if (time >= Tuning.AUTO_END_S && step != Step.DONE) go(Step.DONE);
         else if (time >= Tuning.PARK_BY_S && step.compareTo(Step.PARK1) < 0) go(Step.PARK1);
+        checkPushing();
         runStep();
         robot.update(time);
         show();
@@ -52,6 +55,19 @@ public abstract class AutoBase extends RobotOp {
     public void stop() {
         if (robot != null) Drive.carriedHeadingDeg = robot.drive.heading();
         super.stop();
+    }
+
+    /** Driving on would only push harder, and the odometry is wrong from here: end AUTO. */
+    private void checkPushing() {
+        boolean driving = step == Step.BACK || step == Step.TO_GARDEN || step == Step.SWEEP
+                || step == Step.BACK_OUT || step == Step.TO_LAUNCH || step == Step.PARK1
+                || step == Step.PARK2 || step == Step.PARK3;
+        if (!driving || !robot.drive.pushing()) {
+            pushingSince = -1;
+            return;
+        }
+        if (pushingSince < 0) pushingSince = time;
+        if (time - pushingSince >= Tuning.PUSH_S) go(Step.DONE);
     }
 
     /** What a step switches on when it begins. */
@@ -71,6 +87,7 @@ public abstract class AutoBase extends RobotOp {
                 break;
             case FIRE1:
             case FIRE2:
+                if (next == Step.FIRE1) robot.aim.ignoreNoTarget();
                 thrownAtStart = path.shots() + path.misses();
                 path.startMissCount();
                 path.wantFire = true;
@@ -80,7 +97,6 @@ public abstract class AutoBase extends RobotOp {
                 break;
             case TO_GARDEN:
                 robot.aim.off();
-                path.clearBalls();
                 drive.goTo(Tuning.GARDEN_X, Tuning.GARDEN_Y, Tuning.AUTO_SPEED);
                 break;
             case SWEEP:
@@ -175,18 +191,19 @@ public abstract class AutoBase extends RobotOp {
         BallPath path = robot.ballPath;
         return path.shots() + path.misses() - thrownAtStart >= Tuning.FIRE_BALLS
                 || path.missesInARow() >= Tuning.FIRE_MISSES
-                || robot.aim.blocked();
+                || path.rampJammed() || robot.aim.blocked();
     }
 
     /** Only if our cell is still up: a tipped HIVE leaves nothing to shoot the GARDEN balls at. */
     private boolean gardenWorthIt() {
-        return !shortAuto && !robot.aim.blocked() && time <= Tuning.GARDEN_LATEST_S
+        return !shortAuto && !robot.aim.hiveMoved() && !robot.aim.blocked() && !robot.ballPath.full()
+                && time <= Tuning.GARDEN_LATEST_S
                 && robot.aim.sawUpSince(time - Tuning.SEEN_RECENTLY_S);
     }
 
     private boolean secondShotAllowed() {
         // counted from just before the step: the turn can finish before the camera has sent a new frame
-        return !robot.aim.blocked() && time <= Tuning.FIRE2_LATEST_S
+        return !robot.aim.hiveMoved() && !robot.aim.blocked() && time <= Tuning.FIRE2_LATEST_S
                 && robot.aim.sawUpSince(stepStart - Tuning.SEEN_RECENTLY_S);
     }
 

@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.util.Range;
 
 /** Two motors geared to one wheel: one speed loop on one encoder, the same power to both. */
 public class Flywheel {
-    public enum State { OFF, SPIN, LOST, BACK }
+    public enum State { OFF, SPIN, LOST, BACK, STUCK }
 
     public boolean idleOn;                  // keep spinning between shots
     public boolean wallShot;
@@ -18,7 +18,8 @@ public class Flywheel {
     private boolean useLeft = true;
     private State state = State.OFF;
     private double trim, target, rpmLeft, rpmRight, sum, power;
-    private double slowSince = -1;
+    private double slowSince = -1, stuckSince = -1;
+    private boolean encoderLost;            // stays until the drivers swap encoders
     private int readyLoops;
 
     public Flywheel(HardwareMap map) {
@@ -40,14 +41,16 @@ public class Flywheel {
     public double rpmLeft() { return rpmLeft; }
     public double rpmRight() { return rpmRight; }
     public boolean usingLeft() { return useLeft; }
+    public boolean encoderLost() { return encoderLost; }
     public boolean ready() { return readyLoops >= Tuning.READY_LOOPS; }
     public int leftCounts() { return left.getCurrentPosition(); }
     public DcMotorEx[] motors() { return new DcMotorEx[] {left, right}; }
 
     public void swapEncoder() {
         useLeft = !useLeft;
+        encoderLost = false;
         sum = 0;
-        slowSince = -1;
+        slowSince = stuckSince = -1;
         readyLoops = 0;
         if (state == State.LOST) state = State.SPIN;
     }
@@ -58,7 +61,7 @@ public class Flywheel {
     }
 
     public void resetTimers() {
-        slowSince = -1;
+        slowSince = stuckSince = -1;
         sum = 0;
         readyLoops = 0;
     }
@@ -68,15 +71,20 @@ public class Flywheel {
         rpmRight = right.getVelocity() * 60 / Tuning.FLY_COUNTS_PER_REV;
     }
 
-    /** ballRpm is what the next ball wants. unjam runs the wheel slowly backward once it has stopped. */
-    public void update(double time, double dt, double ballRpm, boolean fire, boolean unjam, boolean gateClosed) {
+    /**
+     * ballRpm is what the next ball wants. fire is RB; shooting means a shot is still on its way.
+     * unjam runs the wheel slowly backward once it has stopped.
+     */
+    public void update(double time, double dt, double ballRpm, boolean fire, boolean shooting,
+            boolean unjam, boolean gateClosed) {
         target = Double.isNaN(benchRpm)
                 ? Range.clip((wallShot ? Tuning.WALL_RPM : ballRpm) + trim, Tuning.RPM_MIN, Tuning.RPM_MAX)
                 : Range.clip(benchRpm, 0, Tuning.RPM_MAX);
-        boolean wanted = (idleOn || fire) && !unjam;
-        changeState(wanted, unjam);
+        boolean wanted = (idleOn || fire || shooting) && !unjam;
+        changeState(wanted, unjam, fire);
         power = powerFor(dt, gateClosed);
-        checkEncoder(time);
+        checkEncoder();
+        checkTooSlow(time);
         // Either encoder may cut the power: they share the wheel, so a dead one can't hide an overspeed.
         if (state != State.BACK && Math.max(rpmLeft, rpmRight) > Tuning.RPM_CUT) power = 0;
         // feeding a slow wheel would jam the ball in the launcher, so low Bench speeds are never "ready"
@@ -87,22 +95,25 @@ public class Flywheel {
         right.setPower(power);
     }
 
-    private void changeState(boolean wanted, boolean unjam) {
+    private void changeState(boolean wanted, boolean unjam, boolean fire) {
         // both encoders, so a dead one can't make a spinning wheel look stopped
         boolean stopped = Math.max(Math.abs(rpmLeft), Math.abs(rpmRight)) < Tuning.STOPPED_RPM;
-        if (state == State.BACK) {
+        if (state == State.STUCK) {
+            // only letting everything go gets another try
+            if (!fire && !idleOn) state = State.OFF;
+        } else if (state == State.BACK) {
             if (!unjam) state = State.OFF;
         } else if (!wanted) {
             state = unjam && stopped ? State.BACK : State.OFF;
         } else if (state == State.OFF) {
-            state = State.SPIN;
+            state = encoderLost ? State.LOST : State.SPIN;
             sum = 0;
-            slowSince = -1;
+            slowSince = stuckSince = -1;
         }
     }
 
     private double powerFor(double dt, boolean gateClosed) {
-        if (state == State.OFF) return 0;
+        if (state == State.OFF || state == State.STUCK) return 0;
         if (state == State.BACK) return -Tuning.BACK_POWER;
         if (state == State.LOST) return Range.clip(Tuning.FLY_FF * target, 0, 1);
         double error = target - rpm();
@@ -112,17 +123,35 @@ public class Flywheel {
         return Range.clip(Tuning.FLY_FF * target + Tuning.FLY_P * error + sum, 0, 1);
     }
 
-    /** Lots of power and no speed means the encoder cable is out: a speed loop would run flat out. */
-    private void checkEncoder(double time) {
-        if (state != State.SPIN || power <= Tuning.LOST_POWER || rpm() >= Tuning.LOST_RPM) {
-            slowSince = -1;
-            return;
+    /** The two encoders share the wheel, so if only ours reads nothing its cable is out. */
+    private void checkEncoder() {
+        double other = Math.abs(useLeft ? rpmRight : rpmLeft);
+        if (state == State.SPIN && Math.abs(rpm()) < Tuning.LOST_RPM && other > Tuning.LOST_OTHER_RPM) loseEncoder();
+    }
+
+    /** Lots of power and no speed for a while: a jammed wheel if both encoders agree, else a dead encoder. */
+    private void checkTooSlow(double time) {
+        boolean pushing = (state == State.SPIN || state == State.LOST) && power > Tuning.LOST_POWER
+                && Math.abs(rpm()) < Tuning.LOST_RPM;
+        boolean bothSlow = pushing && Math.max(Math.abs(rpmLeft), Math.abs(rpmRight)) < Tuning.LOST_RPM;
+        if (!pushing) slowSince = -1;
+        else if (slowSince < 0) slowSince = time;
+        if (!bothSlow) stuckSince = -1;
+        else if (stuckSince < 0) stuckSince = time;
+
+        if (stuckSince >= 0 && time - stuckSince >= Tuning.LOST_S) {
+            state = State.STUCK;
+            power = 0;
+        } else if (!bothSlow && state == State.SPIN && slowSince >= 0 && time - slowSince >= Tuning.LOST_S) {
+            loseEncoder();
         }
-        if (slowSince < 0) slowSince = time;
-        if (time - slowSince >= Tuning.LOST_S) {
-            state = State.LOST;
-            power = Range.clip(Tuning.FLY_FF * target, 0, 1);
-        }
+    }
+
+    /** From here the power is worked out from the target alone: a speed loop would run flat out. */
+    private void loseEncoder() {
+        encoderLost = true;
+        state = State.LOST;
+        power = Range.clip(Tuning.FLY_FF * target, 0, 1);
     }
 
     public void off() {

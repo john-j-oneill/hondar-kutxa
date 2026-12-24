@@ -28,6 +28,7 @@ public final class Tuning {
     public static final double LOST_S = 1.0;                 // A, seconds
     public static final double STOPPED_RPM = 100;            // A, slow enough to run backward
     public static final double BACK_POWER = 0.15;            // A
+    public static final double LOST_OTHER_RPM = 1000;        // A, the other encoder this fast: ours is dead
 
     // Feeding
     public static final double DIP_FRACTION = 0.05;          // A, of target: a ball was thrown
@@ -36,6 +37,8 @@ public final class Tuning {
     public static final double GATE_SETTLE_S = 0.25;         // A, seconds closed before it opens again
     public static final double FEED_RAMP = 0.5;              // S (software.md), power
     public static final double FEED_INTAKE = 0.5;            // A, power
+    public static final double BACK_OFF_S = 0.2;             // A, seconds the ramp runs back before the flag closes
+    public static final double LATE_DIP_S = 0.2;             // A, a dip this soon after closing is still a shot
 
     // Gate servo. Find both positions on the Bench OpMode.
     public static final double GATE_CLOSED = 0.50;           // A
@@ -100,8 +103,19 @@ public final class Tuning {
     public static final double STALL_POWER = 0.2;            // A
     public static final double STALL_CPS = 100;              // A, encoder counts per second
     public static final double STALL_S = 1.0;                // A
-    public static final double TELEOP_END_S = 120;           // S
+    public static final double TELEOP_END_S = 119;           // A, PLAY comes after the field's clock starts
     public static final double AUTO_END_S = 29.0;            // A
+
+    // Driver
+    public static final double START_HOLD_S = 1.0;           // A, so claiming a gamepad doesn't zero the heading
+    public static final int LOCKED_RUMBLE_MS = 300;          // A
+    public static final int LONG_RUMBLE_MS = 500;            // A, each of the 2 or 3 long ones
+    public static final int FULL_RUMBLE_MS = 800;            // A
+
+    // AUTO pushing on something: a wheel asked for this much and hardly turning ends AUTO
+    public static final double PUSH_ASKED_IPS = 8;           // A, inches per second
+    public static final double PUSH_MOVING_FRACTION = 0.25;  // A, of what was asked
+    public static final double PUSH_S = 0.4;                 // A
 
     // AUTO. Red field inches, blue is the same numbers turned 180 degrees. All A.
     public static final double AUTO_SPEED = 33;              // inches per second
@@ -128,6 +142,6 @@ public final class Tuning {
     public static final double BACK_OUT_LIMIT_S = 1.5;
     public static final double LAUNCH_LEG_LIMIT_S = 3;
     public static final double PARK1_LIMIT_S = 3;
-    public static final double PARK2_LIMIT_S = 4.5;
+    public static final double PARK2_LIMIT_S = 3.6;
     public static final double PARK3_LIMIT_S = 2;
 }
