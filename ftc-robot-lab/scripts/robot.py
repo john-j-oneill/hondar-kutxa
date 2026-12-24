@@ -112,6 +112,11 @@ def build(folder):
     return parts, {k: {g: l for g, l in v.items() if g in used} for k, v in poses.items()}, oks, bad
 
 
+def starts(text, number):
+    """True if a part's text starts with this part number, so 'REV-41-1347 (in the REV-41-1600 box)' is not a 1600."""
+    return re.match(rf"{re.escape(number)}(?![\w-])", text)
+
+
 def limits(folder):
     game = LAB / "games" / folder.parents[2].name
     facts = {r["id"]: r.get("value") for f in (game / "facts").glob("*.jsonl")
@@ -152,7 +157,7 @@ def figures(folder, m):
         elif p.get("mass_g"):
             g = p["mass_g"]
         else:
-            g = next((v for k, v in known.items() if re.search(rf"(?<![\w-]){re.escape(k)}(?![\w-])", p["part"])), None)
+            g = next((v for k, v in known.items() if starts(p["part"], k)), None)
             if g is None:
                 g = p["solid"].volume / 1000 * STEEL
                 guessed.append((round(g), p["name"]))
@@ -181,7 +186,7 @@ def figures(folder, m):
             r["stock"] += p.get("uses", 1)
     cost, unpriced = 0.0, []
     for r in rows.values():
-        k = next((k for k in prices if re.search(rf"(?<![\w-]){re.escape(re.sub(r'-PK[0-9]+$', '', k))}(?![\w-])", r["part"])), None)
+        k = next((k for k in prices if starts(r["part"], re.sub(r"-PK[0-9]+$", "", k))), None)
         r["price"], r["pack"] = (prices[k]["unit_price_usd"], float(prices[k]["pack_qty"] or 1)) if k else ("", 1)
         r["listing"] = k or ""
     packs = {}

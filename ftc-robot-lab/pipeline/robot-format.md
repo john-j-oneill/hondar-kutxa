@@ -43,7 +43,7 @@ PARTS = [...] + neighbours(__file__, "intake", "drive", cuts=CUTS, adds=ADDS)
 
 - **neighbours** gives the other modules' real parts as stand-ins, so your own check finds clashes with them. A module that isn't written yet is skipped, so build to `interfaces.md` there.
 - **CUTS** and **ADDS** change a part another module owns. Use them for bolt holes and small bosses. Anything bigger is a request to that module, in `interfaces.md`.
-- Bought parts take two more keys: `"mass_g"` if it's known and not in `dimensions.csv`, and `"uses"` if a piece takes less than one of what the shop sells: 0.4 for 160 mm cut from a 400 mm rod.
+- A bought part's `"part"` starts with its part number, which finds its price and mass. Bought parts take two more keys: `"mass_g"` if it's known and not in `dimensions.csv`, and `"uses"` if a piece takes less than one of what the shop sells: 0.4 for 160 mm cut from a 400 mm rod.
 - A module's `print/` leaves out other modules' cuts. **Print from `robot/cad/print/` only.**
 
 ## Checks
