@@ -11,7 +11,7 @@ Two PETG side assemblies (front and rear inner plate, lapped over Y -56 to -24, 
 ## Build order
 
 1. Inserts; bearings into all plates (long ones from the inner face, flange inward). Tap the 24 rail end holes and 4 brace holes M3. Drill 3.4 across each side rail 8 from its front end, through both slots.
-2. **Load the rail nuts first:** flywheel and middle rails 2 on top (launcher feet) and 2 underneath (tray) each; rear rail 2 on top (camera) and 2 underneath (strip); each side rail 5 in the inner slot, 2 in the outer.
+2. **Load the rail nuts first:** flywheel and middle rails 2 on top (launcher feet) and 2 underneath (tray) each; rear rail 4 on top (camera, launcher rear feet) and 2 underneath (strip); each side rail 5 in the inner slot, 2 in the outer.
 3. Motors to the inner plates (4 x M3x10). Front collars into their pockets.
 4. **On a flat table:** lap front to rear (2 x M3x8), cross rails (**4** x M3x16 per end), then side rails: they cover the upper rail screws. Washers under the screws at Y 30, 70 and 95; at 95 an M3x25 through the rail with a nyloc outside.
 5. Tray, latch, strap, rear rail strip, camera post. Chain, sprockets, shoe. Outer plates (rear M3x25, front M3x10).

@@ -2,8 +2,8 @@
  "printer": "Bambu H2D, one nozzle",
  "total": {
   "printed_parts": 153,
-  "grams": 3667,
-  "hours": 135.4
+  "grams": 3668,
+  "hours": 135.5
  },
  "problems": [],
  "notes": [
@@ -39,7 +39,7 @@
   "supports: drive: rear inner plate left has 529 mm2 of flat underside in the air",
   "supports: drive: front outer plate right has 208 mm2 of flat underside in the air",
   "supports: drive: front outer plate left has 208 mm2 of flat underside in the air",
-  "supports: drive: battery tray has 186 mm2 of flat underside in the air",
+  "supports: drive: battery tray has 209 mm2 of flat underside in the air",
   "supports: drive: switch box has 689 mm2 of flat underside in the air",
   "supports: drive: camera cradle has 194 mm2 of flat underside in the air"
  ],
@@ -993,7 +993,7 @@
    ],
    "overhang_mm2": 34,
    "file": "launcher-foot-1-right.stl",
-   "grams": 7.5,
+   "grams": 7.4,
    "minutes": 17
   },
   {
@@ -1957,10 +1957,10 @@
     107.0,
     117.8
    ],
-   "overhang_mm2": 186,
+   "overhang_mm2": 209,
    "file": "drive-battery-tray.stl",
-   "grams": 112.3,
-   "minutes": 295
+   "grams": 113.3,
+   "minutes": 301
   },
   {
    "name": "drive: battery latch",

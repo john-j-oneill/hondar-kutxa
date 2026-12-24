@@ -515,6 +515,7 @@ def tray():
     for x in (-112.0, -35.0):
         for y in (RAILS_Y[1], RAILS_Y[2]):
             t.append(zcyl(RZ0 - 6, RZ0 + 1, x, y, CLEAR / 2))
+        t.append(zcyl(16.0, BZ0 + 1, x, RAILS_Y[1], 3.5))      # screw and driver pass up through the floor
     t += [prism_xz([(a, 46.0), (a + 16, 30.0), (b - 16, 30.0), (b, 46.0), (b - 16, 62.0), (a + 16, 62.0)], -200, 0)
           for a, b in ((-112.0, -76.0), (-68.0, -32.0))]      # pointed windows in both walls
     for x in STRAP_SLOTS:                 # hook-and-loop strap: two slots in each wall and a shallow channel between them

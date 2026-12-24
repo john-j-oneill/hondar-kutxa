@@ -849,7 +849,7 @@ for j, y in enumerate(FEET_Y):
         ya, yb = y + FOOT_OFF[0], y + FOOT_OFF[1]
         ft = fuse(box(*sp(PLATE_OUT, PLATE_OUT + 6), ya, yb, z0, z0 + 32),
                   box(*sp(PLATE_OUT, PLATE_OUT + 24), ya, yb, z0, z0 + 8))
-        fx = side * (PLATE_OUT + 11)
+        fx = side * (PLATE_OUT + (16 if j == 1 and side > 0 else 11))      # right middle: clear of chain A, so a straight driver reaches it
         fc = foot_screw_pt(y)
         ft = cut(ft, xcyl(*sp(55, 90), *fc, SCREW_CLEAR / 2), Solid.make_cylinder(SCREW_CLEAR / 2, 10, Plane((fx, y, z0 - 1))),
                  *letter("R" if side > 0 else "L", side * (PLATE_OUT + 6), side, fc[0] - side * 3.5, z0 + 10))

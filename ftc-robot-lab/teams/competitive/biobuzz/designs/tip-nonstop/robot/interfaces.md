@@ -43,7 +43,7 @@ mm; X right, Y forward, Z up. **M** measured (CAD), **S** sourced, **A** assumed
 
 | Joint | Screws | Centres; direction; insert or nut |
 |---|---|---|
-| launcher feet to cross rails | 6 x M3x12 | (X +/-73; Y -207.5, -99.2, -12.8), down; nuts in the top slot |
+| launcher feet to cross rails | 6 x M3x12 | (X +/-73, right middle X 78; Y -207.5, -99.2, -12.8), down; nuts in the top slot |
 | **head ties** to rear inner plates | 2 per side, M3x8 | (Y -76, -68; Z 170), outward from 151; inserts in the plate, cut by the launcher |
 | side plates to head ties | 1 per side, M3x10 | (X +/-68, Y -72), down from Z 227; insert in the tie |
 | cross rail ends to inner plates | **4** per end, M3x16 | (Y rail +/-5; Z 78.7, 88.7), inward from 161; end holes tapped |

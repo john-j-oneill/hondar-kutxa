@@ -164,7 +164,7 @@
   "motors": 8,
   "servos": 1
  },
- "parts_usd": 547.34,
+ "parts_usd": 272.34,
  "outside_budget_usd": 388.0,
  "unpriced": [
   "REV-41-1267 90 mm grip wheel",
@@ -216,7 +216,7 @@
  "filament": {
   "PETG": {
    "grams": 3256,
-   "usd": 55.31
+   "usd": 55.33
   },
   "TPU": {
    "grams": 303,

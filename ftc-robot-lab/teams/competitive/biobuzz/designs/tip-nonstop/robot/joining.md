@@ -4,7 +4,7 @@
 
 ## Found
 
-Nothing stops the geometry going together. Fixed since this check: deeper holes for the head tie screws, a trimmed corner on the flywheel braces, and the service text (hubs pull out sideways; the roller cover comes off before the launcher or its lid). Still open, in order of weight:
+Nothing stops the geometry going together. Fixed since this check: deeper holes for the head tie screws, a trimmed corner on the flywheel braces, and the service text (hubs pull out sideways; the roller cover comes off before the launcher or its lid). The build guide's author then found two battery tray screws and the launcher's right middle foot screw out of a straight driver's reach: the tray floor now has holes for them, and the foot screw moved to X 78. Still open, in order of weight:
 
 | Problem | Owner | Change |
 |---|---|---|

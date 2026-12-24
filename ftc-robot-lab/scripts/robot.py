@@ -203,6 +203,11 @@ def figures(folder, m):
             packs[r["listing"]] = packs.get(r["listing"], 0) + r["stock"] / r["pack"]
         else:
             unpriced.append(r["part"])
+    have = folder.parents[3] / "parts.csv"             # what the team owns is not bought
+    for r in csv.DictReader(have.open()) if have.exists() else []:
+        k = r["part_number"]
+        if k in packs:
+            packs[k] = max(0, packs[k] - float(r["qty"] or 0) / float(prices[k]["pack_qty"] or 1))
     buy = {k: -int(-round(v, 6) // 1) for k, v in packs.items()}
     apart = {k for k in buy if any(re.match(x, k) for x in spec.get("apart", []))}
     cost, other = (sum(float(prices[k]["unit_price_usd"]) * n for k, n in buy.items() if (k in apart) == w) for w in (False, True))

@@ -2,8 +2,8 @@
  "printer": "Bambu H2D, one nozzle",
  "total": {
   "printed_parts": 45,
-  "grams": 1626,
-  "hours": 54.6
+  "grams": 1627,
+  "hours": 54.7
  },
  "problems": [],
  "notes": [
@@ -13,7 +13,7 @@
   "supports: rear inner plate left has 529 mm2 of flat underside in the air",
   "supports: front outer plate right has 208 mm2 of flat underside in the air",
   "supports: front outer plate left has 208 mm2 of flat underside in the air",
-  "supports: battery tray has 186 mm2 of flat underside in the air",
+  "supports: battery tray has 209 mm2 of flat underside in the air",
   "supports: switch box has 689 mm2 of flat underside in the air",
   "supports: camera cradle has 194 mm2 of flat underside in the air"
  ],
@@ -405,10 +405,10 @@
     107.0,
     117.8
    ],
-   "overhang_mm2": 186,
+   "overhang_mm2": 209,
    "file": "battery-tray.stl",
-   "grams": 112.3,
-   "minutes": 295
+   "grams": 113.3,
+   "minutes": 301
   },
   {
    "name": "battery latch",
