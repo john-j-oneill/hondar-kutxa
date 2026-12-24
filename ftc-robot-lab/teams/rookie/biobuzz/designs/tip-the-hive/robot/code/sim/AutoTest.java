@@ -237,18 +237,27 @@ public class AutoTest {
         t.r.checkAllOff("end");
     }
 
+    /** Driving, with at least half a second left before the step's own limit (step 6: 7 s, step 8: 3 s). */
+    private static boolean inLastDrive(Trace t) {
+        boolean six = t.at.containsKey(6) && !t.at.containsKey(7) && t.at.get(6)[3] > 22.5;
+        boolean eight = t.at.containsKey(8) && t.at.get(8)[3] > 26.5;
+        return (six || eight) && !t.r.still(t.r.left, t.r.right);
+    }
+
     public void everythingIsOffAt29sEvenIfStillDriving() throws Exception {
-        // Slow shooting, and drives slowed until one is still going at 28.8 s without passing its own limit.
+        // Slow shooting, and drives slowed until one is still going at 28.96 s without passing its own limit.
         Trace t = null;
         for (double load = 0.45; load < 0.70; load += 0.01) {
             t = played(new AutoRed());
             t.r.fly.lag = 0.9;
             t.r.left.load = t.r.right.load = load;
-            t.run(28.8);
-            if (!t.r.still(t.r.left, t.r.right)) break;
+            t.run(28.96);
+            if (inLastDrive(t)) break;
         }
-        check(!t.r.still(t.r.left, t.r.right), "test setup: no load keeps the robot driving at 28.8 s. " + t.r.state());
-        t.run(0.4);
+        check(inLastDrive(t), "test setup: no load keeps the robot driving at 28.96 s. " + t.r.state());
+        t.run(0.14);
+        // DONE would mean the robot got there by itself, and its step's own limit is still far off
+        check(t.r.s.screen.get("auto").startsWith("ABORTED"), "the 29 s cut-off should have ended AUTO. " + t.r.state());
         t.r.checkAllOff("29 s into AUTO");
         RobotSim r = t.r;
         r.during(3, () -> r.still(r.left, r.right, r.intake, r.fly), "after 29 s nothing may start");
