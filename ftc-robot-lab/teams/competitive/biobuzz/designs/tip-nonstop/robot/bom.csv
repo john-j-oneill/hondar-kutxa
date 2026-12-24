@@ -1,25 +1,26 @@
 part,pieces,listing,price_usd,pack_qty,packs_to_buy
 1309-0016-2005 goBILDA Sonic Hub 5 hex,4,1309-0016-2005,7.99,1.0,4
-2.5 mm zip tie (to choose),18,,,,
+2.5 mm zip tie (to choose),20,,,,
 "3213-3606-0002 mecanum wheel, file 3606-0000",2,3213-3606-0002,169.99,4.0,1
 "3213-3606-0002 mecanum wheel, file 3606-0100",2,3213-3606-0002,169.99,4.0,1
 "960-000694 Logitech C270, clip removed",1,960-000694,29.99,1.0,1
-Adafruit-2168 break beam (one of the pair),2,Adafruit-2168,5.95,1.0,4
-Adafruit-2168 break beam (second pair),2,Adafruit-2168,5.95,1.0,4
-M3 extrusion nut (to choose),24,,,,
-"M3 heat-set insert, 4 long (to choose)",117,,,,
+Adafruit-2168 break beam (one of the pair),2,Adafruit-2168,5.95,1.0,2
+Adafruit-2168 break beam (second pair),2,Adafruit-2168,5.95,1.0,2
+M3 extrusion nut (to choose),29,,,,
+"M3 heat-set insert, 4 long (to choose)",141,,,,
 M3 hex nut (to choose),1,,,,
+M3 nyloc nut (to choose),2,,,,
 M3 washer 7 mm OD (to choose),4,,,,
-M3 washer 9 mm OD (to choose),13,,,,
-M3x10 socket head (to choose),51,,,,
+M3 washer 9 mm OD (to choose),19,,,,
+M3x10 socket head (to choose),83,,,,
 M3x12 socket head (to choose),20,,,,
-M3x16 socket head (to choose),20,,,,
+M3x16 socket head (to choose),32,,,,
 M3x20 socket head (to choose),12,,,,
-M3x25 socket head (to choose),13,,,,
+M3x25 socket head (to choose),15,,,,
 M3x6 set screw (to choose),1,,,,
 M3x6 socket head (sold with the horn) (to choose),1,,,,
 M3x6 socket head (to choose),4,,,,
-M3x8 socket head (to choose),71,,,,
+M3x8 socket head (to choose),68,,,,
 M4x18 socket head (to choose),16,,,,
 REV-31-1153 REV Expansion Hub,1,REV-31-1153,275.00,1.0,1
 REV-31-1302 12V slim battery,1,,,,
@@ -38,8 +39,7 @@ REV-41-1339 15 tooth #25 sprocket,4,,,,
 "REV-41-1347 5 mm hex, 30 mm piece",1,,,,
 "REV-41-1347 5 mm hex, 35 mm piece",2,,,,
 "REV-41-1348 5 mm hex shaft 90 mm, cut to 37",2,,,,
-"REV-41-1348 5 mm hex shaft 90 mm, cut to 50",2,,,,
-"REV-41-1348 5 mm hex shaft 90 mm, cut to 54",2,,,,
+"REV-41-1348 5 mm hex shaft 90 mm, cut to 72",4,,,,
 "REV-41-1362 5 mm hex, cut to 360",1,,,,
 "REV-41-1362 5 mm hex, cut to length",4,,,,
 "REV-41-1365 #25 chain, 30 links",1,,,,
@@ -47,10 +47,11 @@ REV-41-1339 15 tooth #25 sprocket,4,,,,
 "REV-41-1365 #25 chain, 56 links",2,,,,
 "REV-41-1365 #25 chain, 72 links",1,,,,
 "REV-41-1432 15 mm extrusion, cut to 298",3,,,,
-"REV-41-1432 15 mm extrusion, cut to 300",2,,,,
+"REV-41-1432 15 mm extrusion, cut to 318",2,,,,
 "REV-41-1432 15 mm extrusion, cut to 322",1,,,,
 REV-41-1600 UltraPlanetary HD Hex,8,,,,
 REV-41-1828 aluminium servo horn V2,1,REV-41-1828,7.75,1.0,1
 REV-41-3334 Smart Robot Servo V2,1,,,,
+"hook-and-loop strap, 15 wide, about 250 long (to choose)",1,,,,
 "square tube 8 x 8 x 1, aluminium 6061-T6, 301 long (to choose)",1,,,,
 "thin rubber band, single loop, about 1 N at rest (to choose)",4,,,,

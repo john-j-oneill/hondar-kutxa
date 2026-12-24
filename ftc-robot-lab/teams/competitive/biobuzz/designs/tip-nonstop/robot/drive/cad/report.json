@@ -1,23 +1,115 @@
 {
  "printer": "Bambu H2D, one nozzle",
- "total": {
-  "printed_parts": 34,
-  "grams": 1289,
-  "hours": 44.5
- },
+ "total": {},
  "problems": [],
  "notes": [
-  "supports: front inner plate right has 619 mm2 of flat underside in the air",
-  "supports: rear inner plate right has 516 mm2 of flat underside in the air",
-  "supports: front inner plate left has 627 mm2 of flat underside in the air",
-  "supports: rear inner plate left has 491 mm2 of flat underside in the air",
-  "supports: front outer plate right has 240 mm2 of flat underside in the air",
-  "supports: rear outer plate right has 103 mm2 of flat underside in the air",
-  "supports: front outer plate left has 240 mm2 of flat underside in the air",
-  "supports: rear outer plate left has 103 mm2 of flat underside in the air",
+  "supports: front inner plate right has 721 mm2 of flat underside in the air",
+  "supports: rear inner plate right has 554 mm2 of flat underside in the air",
+  "supports: front inner plate left has 729 mm2 of flat underside in the air",
+  "supports: rear inner plate left has 529 mm2 of flat underside in the air",
+  "supports: front outer plate right has 208 mm2 of flat underside in the air",
+  "supports: front outer plate left has 208 mm2 of flat underside in the air",
+  "supports: battery tray has 186 mm2 of flat underside in the air",
+  "supports: switch box has 689 mm2 of flat underside in the air",
   "supports: camera cradle has 194 mm2 of flat underside in the air"
  ],
  "printed": [
+  {
+   "name": "axle spacer wheel front right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.6,
+    12.6,
+    11.2
+   ],
+   "overhang_mm2": 0,
+   "file": "axle-spacer-wheel-front-right.stl"
+  },
+  {
+   "name": "axle spacer bore front right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.6,
+    12.6,
+    7.8
+   ],
+   "overhang_mm2": 0,
+   "file": "axle-spacer-bore-front-right.stl"
+  },
+  {
+   "name": "axle spacer wheel front left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.6,
+    12.6,
+    11.2
+   ],
+   "overhang_mm2": 0,
+   "file": "axle-spacer-wheel-front-left.stl"
+  },
+  {
+   "name": "axle spacer bore front left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.6,
+    12.6,
+    7.8
+   ],
+   "overhang_mm2": 0,
+   "file": "axle-spacer-bore-front-left.stl"
+  },
+  {
+   "name": "axle spacer wheel rear right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.6,
+    12.6,
+    11.2
+   ],
+   "overhang_mm2": 0,
+   "file": "axle-spacer-wheel-rear-right.stl"
+  },
+  {
+   "name": "axle spacer bore rear right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.6,
+    12.6,
+    7.8
+   ],
+   "overhang_mm2": 0,
+   "file": "axle-spacer-bore-rear-right.stl"
+  },
+  {
+   "name": "axle spacer wheel rear left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.6,
+    12.6,
+    11.2
+   ],
+   "overhang_mm2": 0,
+   "file": "axle-spacer-wheel-rear-left.stl"
+  },
+  {
+   "name": "axle spacer bore rear left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.6,
+    12.6,
+    7.8
+   ],
+   "overhang_mm2": 0,
+   "file": "axle-spacer-bore-rear-left.stl"
+  },
   {
    "name": "chain shoe right",
    "material": "PETG",
@@ -28,9 +120,7 @@
     13.0
    ],
    "overhang_mm2": 0,
-   "file": "chain-shoe-right.stl",
-   "grams": 4.2,
-   "minutes": 15
+   "file": "chain-shoe-right.stl"
   },
   {
    "name": "chain shoe left",
@@ -42,9 +132,7 @@
     13.0
    ],
    "overhang_mm2": 0,
-   "file": "chain-shoe-left.stl",
-   "grams": 4.2,
-   "minutes": 15
+   "file": "chain-shoe-left.stl"
   },
   {
    "name": "front inner plate right",
@@ -52,27 +140,23 @@
    "qty": 1,
    "size_mm": [
     84.0,
-    230.0,
+    256.0,
     28.0
    ],
-   "overhang_mm2": 619,
-   "file": "front-inner-plate-right.stl",
-   "grams": 159.8,
-   "minutes": 303
+   "overhang_mm2": 721,
+   "file": "front-inner-plate-right.stl"
   },
   {
    "name": "rear inner plate right",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    185.0,
+    188.0,
     220.0,
     12.0
    ],
-   "overhang_mm2": 516,
-   "file": "rear-inner-plate-right.stl",
-   "grams": 169.7,
-   "minutes": 324
+   "overhang_mm2": 554,
+   "file": "rear-inner-plate-right.stl"
   },
   {
    "name": "front inner plate left",
@@ -80,27 +164,23 @@
    "qty": 1,
    "size_mm": [
     84.0,
-    230.0,
+    256.0,
     28.0
    ],
-   "overhang_mm2": 627,
-   "file": "front-inner-plate-left.stl",
-   "grams": 159.9,
-   "minutes": 303
+   "overhang_mm2": 729,
+   "file": "front-inner-plate-left.stl"
   },
   {
    "name": "rear inner plate left",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    185.0,
+    188.0,
     220.0,
     12.0
    ],
-   "overhang_mm2": 491,
-   "file": "rear-inner-plate-left.stl",
-   "grams": 155.2,
-   "minutes": 304
+   "overhang_mm2": 529,
+   "file": "rear-inner-plate-left.stl"
   },
   {
    "name": "front outer plate right",
@@ -109,12 +189,10 @@
    "size_mm": [
     40.0,
     195.0,
-    12.0
+    19.0
    ],
-   "overhang_mm2": 240,
-   "file": "front-outer-plate-right.stl",
-   "grams": 35.4,
-   "minutes": 74
+   "overhang_mm2": 208,
+   "file": "front-outer-plate-right.stl"
   },
   {
    "name": "rear outer plate right",
@@ -123,12 +201,10 @@
    "size_mm": [
     59.0,
     75.0,
-    12.0
+    19.0
    ],
-   "overhang_mm2": 103,
-   "file": "rear-outer-plate-right.stl",
-   "grams": 23.1,
-   "minutes": 56
+   "overhang_mm2": 72,
+   "file": "rear-outer-plate-right.stl"
   },
   {
    "name": "rear spacer block right 0",
@@ -140,9 +216,7 @@
     16.0
    ],
    "overhang_mm2": 0,
-   "file": "rear-spacer-block-right-0.stl",
-   "grams": 7.1,
-   "minutes": 20
+   "file": "rear-spacer-block-right-0.stl"
   },
   {
    "name": "rear spacer block right 1",
@@ -154,9 +228,7 @@
     16.0
    ],
    "overhang_mm2": 0,
-   "file": "rear-spacer-block-right-1.stl",
-   "grams": 7.1,
-   "minutes": 20
+   "file": "rear-spacer-block-right-1.stl"
   },
   {
    "name": "rear spacer top right",
@@ -168,9 +240,7 @@
     16.0
    ],
    "overhang_mm2": 0,
-   "file": "rear-spacer-top-right.stl",
-   "grams": 2.1,
-   "minutes": 9
+   "file": "rear-spacer-top-right.stl"
   },
   {
    "name": "front outer plate left",
@@ -179,12 +249,10 @@
    "size_mm": [
     40.0,
     195.0,
-    12.0
+    19.0
    ],
-   "overhang_mm2": 240,
-   "file": "front-outer-plate-left.stl",
-   "grams": 35.4,
-   "minutes": 73
+   "overhang_mm2": 208,
+   "file": "front-outer-plate-left.stl"
   },
   {
    "name": "rear outer plate left",
@@ -193,12 +261,10 @@
    "size_mm": [
     59.0,
     75.0,
-    12.0
+    19.0
    ],
-   "overhang_mm2": 103,
-   "file": "rear-outer-plate-left.stl",
-   "grams": 23.1,
-   "minutes": 56
+   "overhang_mm2": 72,
+   "file": "rear-outer-plate-left.stl"
   },
   {
    "name": "rear spacer block left 0",
@@ -210,9 +276,7 @@
     16.0
    ],
    "overhang_mm2": 0,
-   "file": "rear-spacer-block-left-0.stl",
-   "grams": 7.1,
-   "minutes": 20
+   "file": "rear-spacer-block-left-0.stl"
   },
   {
    "name": "rear spacer block left 1",
@@ -224,9 +288,7 @@
     16.0
    ],
    "overhang_mm2": 0,
-   "file": "rear-spacer-block-left-1.stl",
-   "grams": 7.1,
-   "minutes": 20
+   "file": "rear-spacer-block-left-1.stl"
   },
   {
    "name": "rear spacer top left",
@@ -238,9 +300,43 @@
     16.0
    ],
    "overhang_mm2": 0,
-   "file": "rear-spacer-top-left.stl",
-   "grams": 2.1,
-   "minutes": 9
+   "file": "rear-spacer-top-left.stl"
+  },
+  {
+   "name": "hub cap right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    54.4,
+    99.0,
+    9.7
+   ],
+   "overhang_mm2": 14,
+   "file": "hub-cap-right.stl"
+  },
+  {
+   "name": "hub cap left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    54.4,
+    99.0,
+    9.7
+   ],
+   "overhang_mm2": 14,
+   "file": "hub-cap-left.stl"
+  },
+  {
+   "name": "rear rail strip",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    78.0,
+    15.0,
+    21.2
+   ],
+   "overhang_mm2": 0,
+   "file": "rear-rail-strip.stl"
   },
   {
    "name": "battery tray",
@@ -251,10 +347,8 @@
     107.0,
     117.8
    ],
-   "overhang_mm2": 30,
-   "file": "battery-tray.stl",
-   "grams": 106.9,
-   "minutes": 260
+   "overhang_mm2": 186,
+   "file": "battery-tray.stl"
   },
   {
    "name": "battery latch",
@@ -266,9 +360,7 @@
     6.0
    ],
    "overhang_mm2": 5,
-   "file": "battery-latch.stl",
-   "grams": 2.9,
-   "minutes": 6
+   "file": "battery-latch.stl"
   },
   {
    "name": "switch box",
@@ -277,12 +369,10 @@
    "size_mm": [
     50.0,
     42.0,
-    11.0
+    23.0
    ],
-   "overhang_mm2": 46,
-   "file": "switch-box.stl",
-   "grams": 13.3,
-   "minutes": 29
+   "overhang_mm2": 689,
+   "file": "switch-box.stl"
   },
   {
    "name": "fit coupon switch",
@@ -294,9 +384,7 @@
     3.0
    ],
    "overhang_mm2": 0,
-   "file": "fit-coupon-switch.stl",
-   "grams": 12.7,
-   "minutes": 24
+   "file": "fit-coupon-switch.stl"
   },
   {
    "name": "camera post",
@@ -304,13 +392,11 @@
    "qty": 1,
    "size_mm": [
     42.0,
-    15.0,
-    82.8
+    82.8,
+    23.0
    ],
-   "overhang_mm2": 39,
-   "file": "camera-post.stl",
-   "grams": 18.9,
-   "minutes": 50
+   "overhang_mm2": 57,
+   "file": "camera-post.stl"
   },
   {
    "name": "camera cradle",
@@ -322,121 +408,103 @@
     36.0
    ],
    "overhang_mm2": 194,
-   "file": "camera-cradle.stl",
-   "grams": 22.7,
-   "minutes": 51
+   "file": "camera-cradle.stl"
   },
   {
    "name": "sign holder right",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    72.0,
+    74.0,
     176.0,
-    6.5
+    5.8
    ],
    "overhang_mm2": 0,
-   "file": "sign-holder-right.stl",
-   "grams": 32.3,
-   "minutes": 60
+   "file": "sign-holder-right.stl"
   },
   {
    "name": "sign panel right",
    "material": "PLA",
    "qty": 2,
    "size_mm": [
-    69.9,
+    71.9,
     171.8,
-    2.8
+    2.5
    ],
    "overhang_mm2": 38,
-   "file": "sign-panel-right.stl",
-   "grams": 27.3,
-   "minutes": 54
+   "file": "sign-panel-right.stl"
   },
   {
    "name": "sign leg right 0",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    35.0,
+    39.5,
     57.0,
     24.0
    ],
-   "overhang_mm2": 24,
-   "file": "sign-leg-right-0.stl",
-   "grams": 11.9,
-   "minutes": 23
+   "overhang_mm2": 38,
+   "file": "sign-leg-right-0.stl"
   },
   {
    "name": "sign leg right 1",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    35.0,
+    39.5,
     57.0,
     24.0
    ],
-   "overhang_mm2": 24,
-   "file": "sign-leg-right-1.stl",
-   "grams": 11.9,
-   "minutes": 23
+   "overhang_mm2": 38,
+   "file": "sign-leg-right-1.stl"
   },
   {
    "name": "sign holder left",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    72.0,
+    74.0,
     176.0,
-    6.5
+    5.8
    ],
    "overhang_mm2": 0,
-   "file": "sign-holder-left.stl",
-   "grams": 32.3,
-   "minutes": 60
+   "file": "sign-holder-left.stl"
   },
   {
    "name": "sign panel left",
    "material": "PLA",
    "qty": 2,
    "size_mm": [
-    69.9,
+    71.9,
     171.8,
-    2.8
+    2.5
    ],
    "overhang_mm2": 38,
-   "file": "sign-panel-left.stl",
-   "grams": 27.3,
-   "minutes": 54
+   "file": "sign-panel-left.stl"
   },
   {
    "name": "sign leg left 0",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    35.0,
+    39.5,
     57.0,
     24.0
    ],
-   "overhang_mm2": 24,
-   "file": "sign-leg-left-0.stl",
-   "grams": 11.9,
-   "minutes": 23
+   "overhang_mm2": 38,
+   "file": "sign-leg-left-0.stl"
   },
   {
    "name": "sign leg left 1",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    35.0,
+    39.5,
     57.0,
     24.0
    ],
-   "overhang_mm2": 24,
-   "file": "sign-leg-left-1.stl",
-   "grams": 11.9,
-   "minutes": 23
+   "overhang_mm2": 38,
+   "file": "sign-leg-left-1.stl"
   },
   {
    "name": "bay roof right",
@@ -448,9 +516,7 @@
     43.9
    ],
    "overhang_mm2": 16,
-   "file": "bay-roof-right.stl",
-   "grams": 43.6,
-   "minutes": 99
+   "file": "bay-roof-right.stl"
   },
   {
    "name": "bay roof left",
@@ -462,9 +528,7 @@
     43.9
    ],
    "overhang_mm2": 17,
-   "file": "bay-roof-left.stl",
-   "grams": 43.6,
-   "minutes": 99
+   "file": "bay-roof-left.stl"
   }
  ],
  "bought": [
@@ -485,12 +549,12 @@
   },
   {
    "name": "side rail right",
-   "part": "REV-41-1432 15 mm extrusion, cut to 300",
+   "part": "REV-41-1432 15 mm extrusion, cut to 318",
    "basis": "sourced"
   },
   {
    "name": "side rail left",
-   "part": "REV-41-1432 15 mm extrusion, cut to 300",
+   "part": "REV-41-1432 15 mm extrusion, cut to 318",
    "basis": "sourced"
   },
   {
@@ -535,7 +599,7 @@
   },
   {
    "name": "shaft front right axle",
-   "part": "REV-41-1348 5 mm hex shaft 90 mm, cut to 50",
+   "part": "REV-41-1348 5 mm hex shaft 90 mm, cut to 72",
    "basis": "computed"
   },
   {
@@ -585,7 +649,7 @@
   },
   {
    "name": "shaft front left axle",
-   "part": "REV-41-1348 5 mm hex shaft 90 mm, cut to 50",
+   "part": "REV-41-1348 5 mm hex shaft 90 mm, cut to 72",
    "basis": "computed"
   },
   {
@@ -635,7 +699,7 @@
   },
   {
    "name": "shaft rear right axle",
-   "part": "REV-41-1348 5 mm hex shaft 90 mm, cut to 54",
+   "part": "REV-41-1348 5 mm hex shaft 90 mm, cut to 72",
    "basis": "computed"
   },
   {
@@ -685,7 +749,7 @@
   },
   {
    "name": "shaft rear left axle",
-   "part": "REV-41-1348 5 mm hex shaft 90 mm, cut to 54",
+   "part": "REV-41-1348 5 mm hex shaft 90 mm, cut to 72",
    "basis": "computed"
   },
   {
@@ -864,17 +928,32 @@
    "basis": "assumed"
   },
   {
-   "name": "insert cheek 115 R",
+   "name": "insert cheek 115 80 R",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "insert cheek 150 R",
+   "name": "insert cheek 115 98 R",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "insert cheek 190 R",
+   "name": "insert cheek 150 80 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cheek 150 98 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cheek 190 80 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cheek 190 98 R",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
@@ -914,7 +993,7 @@
    "basis": "assumed"
   },
   {
-   "name": "insert lap 38 R",
+   "name": "insert lap 80 R",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
@@ -969,6 +1048,16 @@
    "basis": "assumed"
   },
   {
+   "name": "insert hub cap 130 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert hub cap 185 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
    "name": "insert switch box 0",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
@@ -1019,6 +1108,36 @@
    "basis": "assumed"
   },
   {
+   "name": "screw rail end right 6",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end right 7",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end right 8",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end right 9",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end right 10",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end right 11",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
    "name": "screw side rail right 0",
    "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
@@ -1049,6 +1168,11 @@
    "basis": "assumed"
   },
   {
+   "name": "washer side rail right 3",
+   "part": "M3 washer 9 mm OD (to choose)",
+   "basis": "assumed"
+  },
+  {
    "name": "screw side rail right 3",
    "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
@@ -1056,6 +1180,11 @@
   {
    "name": "nut side rail right 3",
    "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "washer side rail right 4",
+   "part": "M3 washer 9 mm OD (to choose)",
    "basis": "assumed"
   },
   {
@@ -1069,17 +1198,47 @@
    "basis": "assumed"
   },
   {
-   "name": "insert cheek 115 L",
+   "name": "washer side rail right 5",
+   "part": "M3 washer 9 mm OD (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw side rail right 5",
+   "part": "M3x25 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut side rail right 5",
+   "part": "M3 nyloc nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cheek 115 80 L",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "insert cheek 150 L",
+   "name": "insert cheek 115 98 L",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "insert cheek 190 L",
+   "name": "insert cheek 150 80 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cheek 150 98 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cheek 190 80 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cheek 190 98 L",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
@@ -1119,7 +1278,7 @@
    "basis": "assumed"
   },
   {
-   "name": "insert lap 38 L",
+   "name": "insert lap 80 L",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
@@ -1174,6 +1333,16 @@
    "basis": "assumed"
   },
   {
+   "name": "insert hub cap 130 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert hub cap 185 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
    "name": "screw lap left 0",
    "part": "M3x8 socket head (to choose)",
    "basis": "assumed"
@@ -1214,6 +1383,36 @@
    "basis": "assumed"
   },
   {
+   "name": "screw rail end left 6",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end left 7",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end left 8",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end left 9",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end left 10",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end left 11",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
    "name": "screw side rail left 0",
    "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
@@ -1244,6 +1443,11 @@
    "basis": "assumed"
   },
   {
+   "name": "washer side rail left 3",
+   "part": "M3 washer 9 mm OD (to choose)",
+   "basis": "assumed"
+  },
+  {
    "name": "screw side rail left 3",
    "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
@@ -1254,6 +1458,11 @@
    "basis": "assumed"
   },
   {
+   "name": "washer side rail left 4",
+   "part": "M3 washer 9 mm OD (to choose)",
+   "basis": "assumed"
+  },
+  {
    "name": "screw side rail left 4",
    "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
@@ -1261,6 +1470,21 @@
   {
    "name": "nut side rail left 4",
    "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "washer side rail left 5",
+   "part": "M3 washer 9 mm OD (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw side rail left 5",
+   "part": "M3x25 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut side rail left 5",
+   "part": "M3 nyloc nut (to choose)",
    "basis": "assumed"
   },
   {
@@ -1404,6 +1628,46 @@
    "basis": "assumed"
   },
   {
+   "name": "screw hub cap right 130",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub cap right 185",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub cap left 130",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub cap left 185",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw strip 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut strip 0",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw strip 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut strip 1",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
    "name": "battery",
    "part": "REV-31-1302 12V slim battery",
    "basis": "sourced"
@@ -1456,6 +1720,11 @@
   {
    "name": "screw latch",
    "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "battery strap",
+   "part": "hook-and-loop strap, 15 wide, about 250 long (to choose)",
    "basis": "assumed"
   },
   {
@@ -1549,12 +1818,12 @@
    "basis": "assumed"
   },
   {
-   "name": "insert sign right -185 129",
+   "name": "insert sign right -174 129",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "insert sign right -185 143",
+   "name": "insert sign right -174 143",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
@@ -1609,12 +1878,12 @@
    "basis": "assumed"
   },
   {
-   "name": "insert sign left -185 129",
+   "name": "insert sign left -174 129",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "insert sign left -185 143",
+   "name": "insert sign left -174 143",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
@@ -1750,6 +2019,16 @@
   },
   {
    "name": "zip tie plate left 2",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie plate left joint 0",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie plate left joint 1",
    "part": "2.5 mm zip tie (to choose)",
    "basis": "assumed"
   }

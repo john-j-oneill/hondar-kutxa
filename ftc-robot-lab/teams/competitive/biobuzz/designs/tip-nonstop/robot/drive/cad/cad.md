@@ -1,58 +1,82 @@
 # CAD: drive base and electronics
 
-`model.py`, checked against the launcher and the intake: 0 problems, full run. 34 printed parts, **1291 g** (budget 1100), about 44 h (PrusaSlicer, rough). Module mass about **5.9 kg** (budget 5.5; estimate). `TEAM_NUMBER = "00000"` is one constant in `model.py`.
+**Print only from `robot/cad/print/`.**
 
-Two PETG side assemblies (a front and a rear inner plate, half-lapped over Y -30 to 5, plus outer plates), three 298 cross rails, two 300 side rails. Rear wheels direct; front wheels on 56 links of #25, 15T to 15T at 130.2. Every axle: plain bearing at 161, **long** REV-41-1329 at 177 in a 20 boss reaching to 189, 0.4 inside the wheel hub. Front axle held by a collar inside the inner plate (set screw from below); rear by a collar against the outer bearing; front motor shaft by a blind hole in the outer plate. Bay roofs (1.6 plate, 6 degrees, falling to the rear) close the pockets beside the launcher.
+`model.py`, full run against the launcher and the intake: 0 problems. 45 printed parts, **1626 g** (budget 1100), about 55 h (PrusaSlicer, rough). Module about **6.3 kg** (budget 5.5; estimate). `TEAM_NUMBER = "00000"` is one constant in `model.py`.
 
-## Assembly order
+Two PETG side assemblies (front and rear inner plate, lapped over Y -56 to -24, **behind** the middle rail; outer plates), three 298 cross rails, two **318** side rails (Y -215 to 103). Rear wheels direct; front wheels on 56 links of #25. Drive gearing is now **4:1 + 5:1** (317 rpm, about 1.6 m/s), the same motor as intake and ramp. **No set screw in any drive motor.**
 
-1. Inserts. Bearings into all plates. M3 motor set screws tight, as interfaces.md says.
-2. Rear motors to rear inner plates (4 x M3x10 from the outer face), shaft already in the socket. Front motors to front inner plates. Front axle: collar into its pocket from inside, push the shaft through the bearing into it, tighten from below.
-3. **On a flat table:** lap front to rear plates (2 x M3x8), cross rails (M3x16; the middle rail's two go through the lap), side rails (M3x10 and nuts). Keep all four axle corners down while tightening.
-4. Battery tray under the two front-most rails (4 x M3x8, nuts), latch. Camera post on the rear rail (before the cradle, which covers its screws).
-5. Sprockets, chain, shoe. Rear collars. Rear spacers and outer plates (M3x25); front outer plates (4 x M3x10).
-6. Launcher. Then the intake: **cheeks before the front wheels** (a wheel covers two of each cheek's three screws), funnel, roller, chain, guard.
-7. Hub on each axle against the boss with 0.4 gap, **pinch screws tight with the wheel off**, then wheel, 4 x M4x18. Turn the axle until a pinch screw head points fore or aft; a 3 mm key then reaches it.
-8. REV hubs (M3x16), switch box and switch, wiring, ties, bay roofs (push the peg in, one M3x10 from outside), camera cradle, signs (bench-build frame and legs; one M3x8 per leg into a rail nut).
+**Axle cartridge (all four the same):** shaft 72, the wheel hub on the **outer** side of the web, an 11.2 spacer, wheel, 4 x M4x18 from inside. The long bearing sits at |X| 185 to 196, in a boss inside the wheel's recess. An 8 spacer and the collar (rear, 169 to 177) or sprocket (front) hold it endwise; the front also has its collar at 148 to 156.
 
-**Screws:** M3x8 26, M3x10 41, M3x16 20, M3x25 10 = 97 (budget 100); M4x18 16; inserts 59; extrusion nuts 20; bearings 8 short + 4 long; 4 collars; 15 zip ties. Cheek and funnel screws are the intake's; their 10 inserts are here.
+## Build order
 
-**Service (times assumed):** battery: turn the latch flat, slide out left. Axle: wheel, hub, collar, pull out. Front motor: wheel, hub, chain link, 4 outer-plate screws, plate, sprocket, 4 screws; slide 33 inward, drop. Rear motor: wheel, hub, loosen collar, 4 screws through the outer plate's holes; slide 50 inward, drop. Hubs: two sign screws. No launcher removal for any of these.
+1. Inserts; bearings into all plates (long ones from the inner face, flange inward). Tap the 24 rail end holes and 4 brace holes M3. Drill 3.4 across each side rail 8 from its front end, through both slots.
+2. **Load the rail nuts first:** flywheel and middle rails 2 on top (launcher feet) and 2 underneath (tray) each; rear rail 2 on top (camera) and 2 underneath (strip); each side rail 5 in the inner slot, 2 in the outer.
+3. Motors to the inner plates (4 x M3x10). Front collars into their pockets.
+4. **On a flat table:** lap front to rear (2 x M3x8), cross rails (**4** x M3x16 per end), then side rails: they cover the upper rail screws. Washers under the screws at Y 30, 70 and 95; at 95 an M3x25 through the rail with a nyloc outside.
+5. Tray, latch, strap, rear rail strip, camera post. Chain, sprockets, shoe. Outer plates (rear M3x25, front M3x10).
+6. Funnel to the front inner plates (intake), **then** the launcher. Cheeks, brace, roller, chain, guard.
+7. Cartridges, **after the cheeks**. Hub on the shaft, end flush with the hub's outer face, **pinch screws tight with medium thread locker**; spacer; wheel; 4 x M4x18 with thread locker. Outer spacer in the bearing bore, collar (rear) or sprocket (front) held in the gap, slide the axle in, tighten the collar **from below**.
+8. REV hubs, switch, wiring, ties, bay roofs, hub end caps (M3x8), cradle, signs last (they cover the cap screws).
 
-## Strength (computed; loads and material strengths assumed)
+**Screws:** M3x8 32, M3x10 41, M3x16 32, M3x25 12 = 117; M4x18 16; inserts 69; extrusion nuts 22; nyloc 2; 9 mm washers 6; bearings 8 short + 4 long; 4 collars; 17 zip ties. All motor screws are M3x10.
 
-PETG 45 MPa, SUS303 400 MPa (annealed could be 240), hit 600 N, TILE-edge drop 16 mm with 3 mm give = 510 N on a wheel.
+## Repairs (times assumed; practise with a timer)
+
+| Job | Steps | Minutes |
+|---|---|---|
+| Battery | strap, latch, slide out left, unplug at the notch | 1 to 2 |
+| Wheel or bent axle | collar set screw from below (turn the wheel till it faces down), pull the cartridge out (**catch the collar**), 4 x M4 to move the wheel | 4 to 6 |
+| Rear motor | cartridge, 4 screws through the outer plate, plugs, 16 inward, down | 8 to 10 |
+| Front motor | cartridge, chain link, outer plate, sprocket and shaft, 4 screws, re-tension | **12 to 18** |
+| Hubs | sign (2 screws, 85 forward, out), 4 screws, lift | 4 to 6 |
+
+If a front motor will not fit between matches, play on three wheels and swap after. **Between matches:** each shaft end still flush with its hub; tug each wheel.
+
+**Spares:** 4 cartridges (shaft, **spare goBILDA hub**, spacer) already pinched; a wheel of each hand if money allows; the **3 spare motors** the team owns, built 4:1 + 5:1 (one with cartridges re-stacked for the flywheel) and labelled; 2 motor shafts; a front and a rear outer plate of each side; a front inner plate of each side; sign legs, camera post, latch, chain shoe, hub cap. Mark L/R and F/R on mirrored parts.
+
+## Buy (cables and small parts are not drawn)
+
+1 m RS485 3-pin (along the rear rail); motor and encoder cables 50 cm with `REV-31-1413`/`1408` and joiners `1429`/`1388`; XT30 extensions (2 x 30 cm battery to switch, 2 hub to hub); #25 master links, 1 five-pack; spare 20 A fuses; 4 hubs for spare cartridges; M4x18 16, the screws above, M3 nyloc, washers, hook-and-loop strap, zip ties, thread locker. Wheels and fixed parts are in `bom.csv`.
+
+**Wiring:** battery lead loops back to the left notch; tie its XT30 joint to the two tie holes there, outside the plate. Front motor leads run diagonally to the plate hole (Y -60 to -44). Rear rail tie heads underneath.
+
+## Strength (computed; loads and materials assumed)
 
 | What | Result |
 |---|---|
-| **Axle**, wheel centre 15.4 outboard of the bearing | yields at about **340 N** radial (200 if annealed); the 510 N drop is 600 MPa: **it can take a set** |
-| Front plate, 600 N side hit at Y 165 (worst at Y 95, with the outboard rib) | 14 MPa |
-| Front half-lap, 510 N under one front wheel (82 Nm at Y 5) | about 24 MPa |
-| Outer plate and nose block / rear spacers, 920 N at the outer bearing | under 10 MPa |
-| Cheek screws, 100 N at Z 200 inward / outward, before the brace shares | 360 N / 1.3 kN in all (about 120 / 430 each). Inserts 4 long in 12 mm plate, 6 walls; pull-out 600 to 800 N assumed |
-| Battery, 20 g toward the latch (111 N) | latch bar 31 MPa |
-| Sign, 100 N corner hit | legs about 44 MPa: **they give above about 100 N**; wheels stick out 4 further than the signs |
+| Axle, radial hit | arm 7.4 to the bush's end, 11.9 to its middle: yields at **704 / 438 N** (420 / 262 if annealed). Was 339 / 262 |
+| Side hit, 600 N inward on a front outer plate (CalculiX, plates and side rail, rail ends clamped, 7 and 5.5 mm mesh) | front tip moves **22 mm** (old shape, same model: 27); front screw 2.2 to 2.3 kN, through the rail, 43 MPa under its washer (was about 160 MPa on a slot nut); lap 11 MPa; plate about 27 MPa overall and 40 to 50 near the screws (p99, clamp corners left out) |
+| Camera post, push at the camera | about 320 N (was about 70) |
+| Sign legs | about 170 N a leg before yielding (was about 55) |
 
-**Flat on the floor:** the two sides can twist against each other only through the cross rails. With the launcher holding the middle of two of them, about 860 Nm/rad (rail torsion constant assumed), a wheel lifts off at about **3 to 4 mm** out of plane. Enough for TILE seams; build it flat.
+Good for a 600 N hit with little to spare; **not for 2 kN**. Clamped rail ends flatter the joint.
 
-## Changed from interfaces.md
+## For the programmer
 
-Long outer bearings and a boss instead of the rear 6 spacer. Front axle 148..198 with a collar. Front outer plate on 2 standoffs and a nose block, 4 x M3x10 (not 3 x M3x25). Front inner plates reach Z 106 behind the cheeks. Sign frames Y -214.5..-38.5, Z 120..192, |X| 211..217.8. **Added:** bay roofs, |X| 105..161, Y -212..103, Z to 245.
+Ramp keeps running until the flywheel's speed dips, then the gate closes and the ramp stops. Acceleration limit about 0.5 g and a current limit on the drive motors. A button that ignores the beam and colour sensors; timeouts on both beams; stick movement cancels auto-aim. Ball count by gamepad rumble (no light).
 
-## Printing
+## Before printing
 
-No supports wanted. The check lists flat ceilings: motor boss pockets (22 bridge), bearing recesses, counterbores, slots. Print `fit coupon switch` first (hole with one dot 27.5, two dots 28.5) and the launcher's PETG coupon (bearing 9.1, insert 4.0). Sign panels: one of each in red and one in blue, filament changed for the raised number.
+Print `fit coupon switch` and the launcher's coupon. Measure: C270 body (73 x 32 x 30 assumed), switch hole, chain width, XT30 and motor plug length (25 of room), battery lead. Ceilings listed by the check are hole, pocket and slot bridges; no supports wanted. Sign panels: one red and one blue per side. Changed from `interfaces.md`: lap, side rails, side rail screws, hub positions, sign frames |X| 215.5 to 222 and Z 118 to 192, sign legs Y -174 and -60, camera 7 forward, outer bearing and axle layout.
 
-**Spares:** 4 axles (cut from the 8 spare 90 mm shafts), 2 front outer plates, 1 front inner plate of each hand, 1 chain shoe, sign legs, a latch.
+## Findings
 
-## Measure or buy before printing
-
-C270 body without clip (73 x 32 x 30 assumed; slots and fixed back stop take about 5). Switch hole. Chain width (7.8 assumed). Plug lengths at the hubs (20 assumed). Battery lead: about 410 of path for 150 + 300. Switch lead length. REV hub corner flanges (9.6). To buy: 16 M4x18 and the cables in interfaces.md section 6.
-
-## Worries
-
-- The axle. It is the robot's fuse; a bigger shaft is not possible with this wheel hub.
-- A ball can still sit, shallow, on top: on the roller fingers right of centre (X 114, Y 140; the roller should throw it), between the left roof's front edge and the intake motor (10 mm dip), and on the hood (9 mm dip). Test by dropping balls.
-- A 1.6 roof reaching 130 past its front screw will flex.
-- The sign legs, and the latch turning under vibration (only friction and a 0.8 nib).
-- Bay roofs are not in the plan. The launcher lifts straight out between them with 1 mm at its full-queue sensors (|X| 104); take them off if it snags.
+| Finding | Done | Still open |
+|---|---|---|
+| Axle bends (structures 1, driving 5) | cartridge above; pull outward, so the bent end passes no bearing | pinch screws only reachable with the axle out; a kN hit still bends it |
+| Side hit on front half (structures 2) | washers, through bolt at Y 95, lap moved behind the rail, front plates 90% infill | FEM figures above; +0.3 kg; bench test |
+| Rail end screws (structures 3) | 4 per end, tongue to Z 91 | tap the holes |
+| Cheek screws (structures 6) | second insert row at Z 98 | none |
+| Hubs and plugs rearmost (structures 5) | hubs 10 forward and 3.5 up, 4 mm end caps | see hub lights from the gap's front or top (R606) |
+| Sign digits, legs, plug room (rules 1, 6; joining) | 57 digits, 7 thick, 25 behind each hub, slide off 85 forward | team number |
+| Battery latch and plug (rules 3, assembly 4, coach 2) | strap across the latch, joint at the notch | mock up with the real lead |
+| Ball under the back (rules 5) | strip to Z 55, X -39 to 39 | none |
+| Switch (rules 7) | lips to \|X\| 184, "POWER" engraved (paint it) | none |
+| Length, ties (rules 8) | nothing drawn behind Y -215.9 | gauge at 17.9 in |
+| Camera post (coach 1) | 14 deep, printed lying down, camera 7 ahead of the rear | aim check after a knock |
+| Motors (assembly 1, mechanism 4) | 4:1 + 5:1, 3 spares | current on a shoving test |
+| Set screw, nuts, order, RS485 (joining, assembly 2) | as above | none |
+| Motor boss pocket (assembly 8) | 1.0 clearance | none |
+| Service times, hidden screws (assembly 5, 6) | honest times; thread locker; wheels-off torque check before each event | front motor is slow |
+| Ball traps (G407) | 67 to 95 balls dropped on the whole top with the intake's cover | one 9 mm dip on the launcher's hood (launcher) |

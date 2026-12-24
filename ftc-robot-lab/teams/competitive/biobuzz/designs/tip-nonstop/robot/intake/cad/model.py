@@ -48,8 +48,8 @@ FL_T = 3.0                              # block flange on the cheek's outer face
 BLOCK_SCREWS = [(186.0, AXLE[1] - 13.5), (186.0, AXLE[1] + 13.5)]
 BRACE_Y, BRACE_Z, BRACE_X = (200.0, 215.0), (196.0, 211.0), 161.0
 BRACE_SCREWS = [(202.5, 198.5), (212.5, 208.5)]
-PLATE_SCREWS = [(115.0, 80.0), (150.0, 80.0), (190.0, 80.0)]
-GUARD_SCREWS = [(139.0, 167.0), (148.0, 227.0)]
+PLATE_SCREWS = [(y, z) for y in (115.0, 150.0, 190.0) for z in (80.0, 98.0)]
+GUARD_SCREWS = [(139.0, 167.0), (146.0, 215.0)]
 
 # ---------------------------------------------------------------- drive
 MOTOR = (175.0, 233.9)                  # (Y, Z): 107.95 from the axle = 44 links of #25 with two 10 tooth
@@ -58,7 +58,8 @@ MOTOR_AF, MOTOR_L = 38.0, 110.0         # sourced REV-41-1600, two cartridges
 MOTOR_CAP_D, MOTOR_CAP_L = 38.8, 12.0
 MOTOR_BOSS_D, MOTOR_BOSS_L = 22.0, 6.0
 MOTOR_SOCKET, MOTOR_SET_AT = 10.0, 4.3  # sourced model
-MOTOR_SCREWS = [(MOTOR[0] + dy, MOTOR[1] + dz) for dy in (-8.0, 8.0) for dz in (-13.86, 13.86)]
+# the upper four of the face's six holes (32 circle), so no key has to pass the chain
+MOTOR_SCREWS = [(MOTOR[0] + 16 * cos(radians(a)), MOTOR[1] + 16 * sin(radians(a))) for a in (0, 60, 120, 180)]
 CB_MOTOR = 1.2                          # head counterbore, so it stays clear of the guard
 SPR_PD, SPR_OD, SPR_W, SPR_PLATE, SPR_BOSS = 20.55, 23.36, 15.0, 2.8, 9.0   # sourced REV-41-1338 model
 CHAIN_X, CHAIN_W, CHAIN_H = 174.5, 7.8, 5.8       # width and height assumed
@@ -238,7 +239,7 @@ bought("screw hub set", Solid.make_cylinder(1.5, 6.0, Plane(origin=(SET_X, AXLE[
 def bearing(name, side, long):
     b = fuse(name, xcyl(side * CH_IN, side * (CH_IN + (9 if long else 3)), AXLE, 4.5), xcyl(side * (CH_IN - 2), side * CH_IN, AXLE, 6.5))
     bought(f"bearing {name}", cut(name, b, hexbar(-200, 200, AXLE)),
-           "REV-41-1329 through bore bearing long" if long else "REV-41-1326 through bore bearing short", "sourced", moves=ROLL)
+           "REV-41-1329 through bore bearing long" if long else "REV-41-1326 through bore bearing short", "sourced", moves=ROLL, mass_g=1.0)
 
 
 bearing("roller left", -1, False)
@@ -272,7 +273,7 @@ bought("collar roller", collar, "REV-41-1327 shaft collar", "sourced", moves=ROL
 
 def sprocket(name, c, **kw):
     s = fuse(name, xcyl(-CHAIN_X - SPR_PLATE / 2, -CHAIN_X + SPR_PLATE / 2, c, SPR_OD / 2), xcyl(-167.0, -182.0, c, SPR_BOSS / 2))
-    bought(f"sprocket {name}", cut(name, s, hexbar(-200, 0, c)), "REV-41-1338 10 tooth #25", "sourced", **kw)
+    bought(f"sprocket {name}", cut(name, s, hexbar(-200, 0, c)), "REV-41-1338 10 tooth #25", "sourced", mass_g=5, **kw)
 
 
 sprocket("roller", AXLE, moves=ROLL)
@@ -307,9 +308,10 @@ _v = (MOTOR[0] - AXLE[0], MOTOR[1] - AXLE[1])
 CENTRES = hypot(*_v)
 CHAIN_LEN = 2 * CENTRES + 10 * 6.35
 bought("chain", one(band(SPR_PD / 2 + CHAIN_H / 2, SPR_PD / 2 - CHAIN_H / 2, -CHAIN_X - CHAIN_W / 2, -CHAIN_X + CHAIN_W / 2, [AXLE, MOTOR]), "chain"),
-       f"REV-41-1365 #25 chain, {LINKS} links", "computed", uses=LINKS / 480, poses="fitted")
+       f"REV-41-1365 #25 chain, {LINKS} links", "computed", uses=LINKS / 480, poses="fitted", mass_g=39)
 
 # ================================================================ cheeks
+COVER_SIDE = {1: (150.0, 222.0), -1: (134.0, 237.0)}                    # (Y, Z) of the roller cover's screw through each cheek
 def cheek(side):
     s = prism([(CH_Y0, CH_Z0), (CH_Y1, CH_Z0), (CH_Y1, CH_Z1), (140, CH_Z1), (CH_Y0, 200)], side * CH_IN, side * CH_OUT)
     X = lambda c, d: xcyl(side * (CH_IN - 1), side * (CH_OUT + 1), c, d / 2)
@@ -317,7 +319,8 @@ def cheek(side):
     tools += [X(c, INSERT_HOLE) for c in BLOCK_SCREWS]
     tools += [X(c, SCREW_CLEAR) for c in PLATE_SCREWS + BRACE_SCREWS]
     # zip ties for the motor lead, down the rear edge of the left cheek (both cheeks have them: one print file each anyway)
-    tools += [X((y, z + d), 4.0) for y, z in ((112.0, 185.0), (112.0, 140.0), (112.0, 100.0)) for d in (-4, 4)]
+    tools += [X((y, z + d), 4.0) for y, z in ((112.0, 185.0), (112.0, 140.0), (112.0, 120.0)) for d in (-4, 4)]
+    tools.append(X(COVER_SIDE[side], SCREW_CLEAR))
     if side < 0:
         tools.append(prism(hull([(MOTOR, 11.2), ((MOTOR[0], MOTOR[1] + ADJ), 11.2)]), side * (CH_IN - 1), side * (CH_OUT + 1)))
         for c in MOTOR_SCREWS:
@@ -337,18 +340,93 @@ brace = box(-BRACE_X, BRACE_X, *BRACE_Y, *BRACE_Z)
 mid = ((BRACE_Y[0] + BRACE_Y[1]) / 2, (BRACE_Z[0] + BRACE_Z[1]) / 2)
 brace = cut("brace", brace, *[xcyl(-200, 200, (mid[0] + a, mid[1] + b), 1.25) for a, b in ((0, 0), (5, 5), (-5, -5), (5, -5), (-5, 5))],
             *[box(-200, 200, mid[0] + a0, mid[0] + a1, mid[1] + b0, mid[1] + b1)
-              for a0, a1, b0, b1 in ((-1.75, 1.75, 3.5, 8), (-1.75, 1.75, -8, -3.5), (3.5, 8, -1.75, 1.75), (-8, -3.5, -1.75, 1.75))])
-bought("top brace", brace, "REV-41-1432 15 mm extrusion, cut to 322", "sourced", uses=0.77)
+              for a0, a1, b0, b1 in ((-1.75, 1.75, 2.0, 8), (-1.75, 1.75, -8, -2.0), (2.0, 8, -1.75, 1.75), (-8, -2.0, -1.75, 1.75),
+                                     (-2.85, 2.85, 3.5, 6.3), (-2.85, 2.85, -6.3, -3.5), (3.5, 6.3, -2.85, 2.85), (-6.3, -3.5, -2.85, 2.85))])
+bought("top brace", brace, "REV-41-1432 15 mm extrusion, cut to 322", "sourced", uses=0.77, mass_g=round(brace.volume * 2.7e-3, 1))
 OK.append(("screw brace *", "top brace", "self-tapped into the end holes"))
 
 for side, lab in ((1, "right"), (-1, "left")):
     for i, c in enumerate(BRACE_SCREWS):
-        screw_x(f"brace {lab} {i}", side * CH_OUT, c, side, 12)
+        screw_x(f"brace {lab} {i}", side * CH_OUT, c, side, 10)
     for i, c in enumerate(BLOCK_SCREWS):
         screw_x(f"block {lab} {i}", side * (CH_OUT + FL_T), c, side, 8, poses="fitted")
         insert_x(f"block {lab} {i}", side * (CH_OUT - INSERT_L), side * CH_OUT, c)
     for i, c in enumerate(PLATE_SCREWS):
         screw_x(f"cheek plate {lab} {i}", side * CH_OUT, c, side, 10)
+
+# ================================================================ cover over the roller (G407): nothing from the HIVE rests on the fingers
+# Right piece: one slope from the right bay roof's front edge down over the brace. Left piece: a ridge over the motor and its plugs.
+COVER_T, COVER_SPLIT = 1.8, -25.0
+COVER_R = [(103.0, 245.6), (215.0, 213.8)]                                # (Y, Z) of the top face
+COVER_L = [(103.0, 245.6), (175.0, 260.5), (196.0, 249.0), (215.0, 214.0)]
+BRACE_NUT_Y, NUT_SEAT = 207.5, 214.0
+COVER_BRACE_X = {1: (-12.0, 90.0), -1: (-90.0,)}                     # screws down into nuts in the brace's top slot
+LID_SLOPE = (278.9 - 204.1) / (151.2 - 79.0)                              # the launcher lid's top face
+
+
+def shell(line, x0, x1):
+    "A sheet COVER_T thick (measured upright, so never thinner than COVER_T * cos of its slope) under the line."
+    out = []
+    for (y0, z0), (y1, z1) in zip(line, line[1:]):
+        k = hypot(y1 - y0, z1 - z0) / (y1 - y0)
+        t = min(COVER_T * k, 3.2)
+        out.append(prism([(y0, z0), (y1, z1), (y1, z1 - t), (y0, z0 - t)], x0, x1))
+        out.append(xcyl(x0, x1, (y1, z1 - t / 2 - 0.2), t / 2 - 0.2)) if y1 < line[-1][0] else None
+    return out
+
+
+def slots(x0, x1, line):
+    "6 wide along the fall line, so the drivers see in and a ball rolls across them."
+    tools = []
+    x = x0
+    while x + 6 <= x1:
+        tools.append(box(x, x + 6, line[0], line[1], 195, 290))
+        x += 12.0
+    return tools
+
+
+def lid_room():
+    z = lambda y: 278.9 - (y - 79.0) * LID_SLOPE + 0.4
+    return prism([(60, 150), (170, 150), (170, z(170)), (60, z(60))], -56.5, 56.5)
+
+
+def top_of(line, y):
+    for (y0, z0), (y1, z1) in zip(line, line[1:]):
+        if y0 <= y <= y1:
+            return z0 + (z1 - z0) * (y - y0) / (y1 - y0)
+
+
+for side, lab, line in ((1, "right", COVER_R), (-1, "left", COVER_L)):
+    x0, x1 = (COVER_SPLIT, BRACE_X) if side > 0 else (-BRACE_X, COVER_SPLIT)
+    bits = shell(line, x0, x1)
+    y, z = COVER_SIDE[side]
+    under = lambda a: (a, top_of(line, a) - 0.5)      # inside the sheet, so nothing stands proud of the face on the bed
+    tab = prism([(y - 5.0, z - 4.5), (y + 5.0, z - 4.5), under(y + 5.0), under(y - 5.0)], side * 155.0, side * BRACE_X)
+    bits.append(tab)
+    holes = COVER_BRACE_X[side]
+    if side > 0:
+        bits += [prism([(202.0, BRACE_Z[1]), (213.0, BRACE_Z[1]), under(213.0), under(202.0)], bx - 6, bx + 6) for bx in holes]
+        # a rib down the free edge
+        bits.append(prism([(112.0, top_of(line, 112.0) - 6.0), (210.0, top_of(line, 210.0) - 6.0), under(210.0), under(112.0)], x0, x0 + 2.0))
+    else:
+        bits.append(box(x0, x1, 200.0, 215.0, BRACE_Z[1], NUT_SEAT))      # a foot the whole width: prints on its side
+    s = fuse(f"cover {lab}", *bits)
+    tools = [xcyl(side * 154.0, side * 162.0, (y, z), INSERT_HOLE / 2), lid_room(),
+             box(-200, 200, 215.0, 240, 150, 300), box(-200, 200, 200.0, 240, 150, BRACE_Z[1])]
+    for bx in holes:
+        tools += [Solid.make_cylinder(SCREW_CLEAR / 2, 80, Plane(origin=(bx, BRACE_NUT_Y, 190), z_dir=(0, 0, 1))),
+                  Solid.make_cylinder(3.3, 60, Plane(origin=(bx, BRACE_NUT_Y, NUT_SEAT), z_dir=(0, 0, 1)))]
+    tools += slots(x0 + 6, x1 - 14, (118.0, 190.0)) if side > 0 else []      # the left one is over the motor
+    printed(f"roller cover {lab}", cut(f"cover {lab}", s, *tools), (196, 0, 0) if side > 0 else (0, -90, 0), walls=3, infill=40)
+    for i, bx in enumerate(holes):
+        up = lambda z: Plane(origin=(bx, BRACE_NUT_Y, z), z_dir=(0, 0, 1))
+        bought(f"nut cover {lab} {i}", cut("nut", box(bx - 2.75, bx + 2.75, BRACE_NUT_Y - 2.75, BRACE_NUT_Y + 2.75, BRACE_Z[1] - 3.3, BRACE_Z[1] - 1.3),
+                                           Solid.make_cylinder(1.5, 6, up(BRACE_Z[1] - 5))), "M3 extrusion nut", mass_g=0.4)
+        head = cut("h", Solid.make_cylinder(2.75, 3, up(NUT_SEAT)), Solid.make_cylinder(1.25, 2, up(NUT_SEAT + 1)))
+        bought(f"screw cover brace {lab} {i}", fuse("s", head, Solid.make_cylinder(1.5, 8, up(NUT_SEAT - 8))), "M3x8 socket head")
+    screw_x(f"cover side {lab}", side * CH_OUT, (y, z), side, 10)
+    insert_x(f"cover {lab}", side * (BRACE_X - INSERT_L), side * BRACE_X, (y, z))
+OK.append(("screw cover brace *", "nut cover *", "thread"))
 
 # ================================================================ chain guard
 G_IN, G_FACE, G_OUT = 169.2, 182.4, 184.4

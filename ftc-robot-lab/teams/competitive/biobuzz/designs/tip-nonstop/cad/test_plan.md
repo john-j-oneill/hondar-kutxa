@@ -31,9 +31,9 @@ Print the two fit coupons (11 g, 0.5 h), check every fit and fix the constants. 
 | Band posts for rear pin | 206.5/245.1; **199.6/255**; 191.6/266.4 |
 | Gate: right plate 8.3 mm hole; left plate servo shaft | 201.2/119.8 |
 
-**Cardboard floor:** straight at 46 degrees. Mark along it from the start: gate sensor 160, gate paddle 222. For test 1 only, after 200 bend it over on a 33 mm radius and tape it under the wheels to stand in for the hood.
+**Cardboard floor:** straight at 46 degrees. Mark along it from the start: gate sensor 160, gate paddle 222 (its face; it opens by tipping up the ramp). For test 1 only, after 200 bend it over on a 33 mm radius and tape it under the wheels to stand in for the hood.
 
-**Shafts (mm):** flywheel 156, roller 1 155, rollers 2 and 3 170, motor stubs 35, ramp stub 30. **Bearing holes:** the bearings sit flange inside, barrel only 3 long, and gear, sprocket and collar bosses (9 dia) must not drop into the hole: drill 6.5 through, then 9 mm only 3.2 deep from the inner face (ramp motor boss hole stays 22.4). For test 3 cut an 18 mm wide floor slot from 140 to 226 for the flag. The plate screws into wood need M3x25.
+**Shafts (mm):** flywheel 156, roller 1 155, rollers 2 and 3 170, motor stubs 35, ramp stub 30. **Bearing holes:** the bearings sit flange inside, barrel only 3 long, and gear, sprocket and collar bosses (9 dia) must not drop into the hole: drill 6.5 through, then 9 mm only 3.2 deep from the inner face (ramp motor boss hole stays 22.4). For test 3 cut an 18 mm wide floor slot from 140 to the end of the cardboard for the flag (it stands at 222 to 227 and tips up the ramp). The plate screws into wood need M3x25.
 
 **Power:** Control Hub and the 12 V battery. Ramp motor at half power (the planned limit). Flywheel motors turn opposite ways, on velocity control. Show wheel rpm and ramp motor current on the Driver Station. Test sensors can be taped in place.
 
@@ -53,7 +53,7 @@ Write: number arriving, where any stopped, current, chain skips, damage. **Pass*
 
 Write: rpm, band, scale readings, balls in out of 20, stalls, hood sticking. **Pass** 16/20 or better in all six sets. **Adjust** 12 to 15. **Stop** under 12, or a hood that jams. (16 and 12 are the match model's middle 0.8 and low 0.6 hit rates.)
 
-**Test 3. Does the gate feed one at a time?** Fit flag, horn and servo, and tape the gate sensors at 160. Software: stop the ramp when the beam sees a ball leave, close the gate, wait for wheel speed, restart. Draw a line across flag and horn. 20 runs of 4 small POLLEN, 10 of 4 big POLLEN, 10 of 2 big NECTAR, at 36 in.
+**Test 3. Does the gate feed one at a time?** Fit flag, horn and servo, and tape the gate sensors at 160. Software: as in cad.md, keep the ramp running until the flywheel speed dips, then close the gate and stop the ramp, wait for wheel speed, restart. Flywheel on, wheels fitted. Draw a line across flag and horn. 20 runs of 4 small POLLEN, 10 of 4 big POLLEN, 10 of 2 big NECTAR, at 36 in.
 Write: doubles, balls left behind, seconds for 4, rpm before each shot, whether the line moved. **Pass** no doubles, none left, 4 POLLEN in 2.5 s or less. **Adjust** 2.5 to 4 s. **Stop** any double that timing cannot cure, or over 4 s. (Times are the match model's.)
 
 **Test 4. Do the feet hold?** Two feet on a 6 mm plywood stand-in (M3 and nuts at the side holes), on a clamped 225 mm extrusion. Pull sideways with a luggage scale 155 mm above the rail, outward 3 times, then inward 3 times. Also heat-set one insert in the PETG coupon and pull its screw straight out. Stand clear of the line of pull.
@@ -70,7 +70,7 @@ Write: force at first whitening, crack or movement. **Pass** feet 10 kg (100 N) 
 
 | Test | First | Second |
 |---|---|---|
-| 1 | `ROLLER_R` 42: longer if small balls stall | `ROLLER_HUB` or blade thickness in `finger_disc` (NECTAR drag); `R1`, `R2` for a dead spot |
+| 1 | `ROLLER_R` 42, `ROLLER_1_R` 47: longer if small balls stall | `ROLLER_HUB` or blade thickness in `finger_disc` (NECTAR drag); `R1`, `R2` for a dead spot |
 | 2 | `ANCHORS` distance 60 (band pull) and wheel rpm | `SQUEEZE` 6.35 (moves the hood) |
 | 3 | stop and restart timing (software) | `S_GATE` 226 or `FLAG_UP` 30 |
 | 4 | foot base width 24 and thickness 8, in the feet section | `foot_screw_pt` height 25 |

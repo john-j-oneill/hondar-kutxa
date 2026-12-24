@@ -1,39 +1,45 @@
 {
  "printer": "Bambu H2D, one nozzle",
  "total": {
-  "printed_parts": 71,
-  "grams": 1137,
-  "hours": 43.9
+  "printed_parts": 75,
+  "grams": 1386,
+  "hours": 53.2
  },
  "problems": [],
  "notes": [
   "squeeze: keepout intake fingers overlaps ball small pollen in small pollen entrance by up to 52500.7 mm3: small pollen entrance",
   "squeeze: finger disc 3-3 overlaps ball small pollen in small pollen roller 3 by up to 154.3 mm3: small pollen roller 3",
   "squeeze: finger disc 3-4 overlaps ball small pollen in small pollen roller 3 by up to 156.6 mm3: small pollen roller 3",
+  "squeeze: finger disc 1-3 overlaps ball small pollen in small pollen at gate by up to 0.9 mm3: small pollen at gate",
+  "squeeze: finger disc 1-4 overlaps ball small pollen in small pollen at gate by up to 1.0 mm3: small pollen at gate",
   "squeeze: finger disc 2-2 overlaps ball small pollen in small pollen roller 2 by up to 56.4 mm3: small pollen roller 2",
   "squeeze: finger disc 2-5 overlaps ball small pollen in small pollen roller 2 by up to 62.9 mm3: small pollen roller 2",
+  "squeeze: finger disc 1-3 overlaps ball small pollen in small pollen roller 1 by up to 11.8 mm3: small pollen roller 1",
+  "squeeze: finger disc 1-4 overlaps ball small pollen in small pollen roller 1 by up to 13.1 mm3: small pollen roller 1",
+  "squeeze: finger disc 1-3 overlaps ball small pollen in small pollen touching wheel by up to 11.8 mm3: small pollen touching wheel",
+  "squeeze: finger disc 1-4 overlaps ball small pollen in small pollen touching wheel by up to 13.1 mm3: small pollen touching wheel",
   "squeeze: keepout intake fingers overlaps ball big pollen in big pollen entrance by up to 87726.7 mm3: big pollen entrance",
   "squeeze: finger disc 3-3 overlaps ball big pollen in big pollen roller 3 by up to 317.1 mm3: big pollen roller 3",
   "squeeze: finger disc 3-4 overlaps ball big pollen in big pollen roller 3 by up to 319.2 mm3: big pollen roller 3",
-  "squeeze: finger disc 1-3 overlaps ball big pollen in big pollen at gate by up to 85.1 mm3: big pollen at gate",
-  "squeeze: finger disc 1-4 overlaps ball big pollen in big pollen at gate by up to 88.3 mm3: big pollen at gate",
+  "squeeze: finger disc 1-3 overlaps ball big pollen in big pollen at gate by up to 271.2 mm3: big pollen at gate",
+  "squeeze: finger disc 1-4 overlaps ball big pollen in big pollen at gate by up to 277.6 mm3: big pollen at gate",
   "squeeze: finger disc 2-1 overlaps ball big pollen in big pollen roller 2 by up to 39.2 mm3: big pollen roller 2",
   "squeeze: finger disc 2-2 overlaps ball big pollen in big pollen roller 2 by up to 227.0 mm3: big pollen roller 2",
   "squeeze: finger disc 2-5 overlaps ball big pollen in big pollen roller 2 by up to 234.1 mm3: big pollen roller 2",
   "squeeze: finger disc 2-6 overlaps ball big pollen in big pollen roller 2 by up to 46.7 mm3: big pollen roller 2",
-  "squeeze: finger disc 1-3 overlaps ball big pollen in big pollen crest by up to 77.2 mm3: big pollen crest",
-  "squeeze: finger disc 1-4 overlaps ball big pollen in big pollen crest by up to 79.8 mm3: big pollen crest",
-  "squeeze: finger disc 1-3 overlaps ball big pollen in big pollen roller 1 by up to 246.3 mm3: big pollen roller 1",
-  "squeeze: finger disc 1-4 overlaps ball big pollen in big pollen roller 1 by up to 248.4 mm3: big pollen roller 1",
-  "squeeze: finger disc 1-3 overlaps ball big pollen in big pollen touching wheel by up to 246.3 mm3: big pollen touching wheel",
-  "squeeze: finger disc 1-4 overlaps ball big pollen in big pollen touching wheel by up to 248.4 mm3: big pollen touching wheel",
+  "squeeze: finger disc 1-3 overlaps ball big pollen in big pollen crest by up to 226.9 mm3: big pollen crest",
+  "squeeze: finger disc 1-4 overlaps ball big pollen in big pollen crest by up to 233.0 mm3: big pollen crest",
+  "squeeze: finger disc 1-3 overlaps ball big pollen in big pollen roller 1 by up to 352.1 mm3: big pollen roller 1",
+  "squeeze: finger disc 1-4 overlaps ball big pollen in big pollen roller 1 by up to 354.3 mm3: big pollen roller 1",
+  "squeeze: finger disc 1-3 overlaps ball big pollen in big pollen touching wheel by up to 352.1 mm3: big pollen touching wheel",
+  "squeeze: finger disc 1-4 overlaps ball big pollen in big pollen touching wheel by up to 354.3 mm3: big pollen touching wheel",
   "squeeze: keepout intake fingers overlaps ball small nectar in small nectar entrance by up to 171331.7 mm3: small nectar entrance",
   "squeeze: finger disc 3-0 overlaps ball small nectar in small nectar roller 3 by up to 38.6 mm3: small nectar roller 3",
   "squeeze: finger disc 3-3 overlaps ball small nectar in small nectar roller 3 by up to 1280.3 mm3: small nectar roller 3",
   "squeeze: finger disc 3-4 overlaps ball small nectar in small nectar roller 3 by up to 1293.7 mm3: small nectar roller 3",
   "squeeze: finger disc 3-7 overlaps ball small nectar in small nectar roller 3 by up to 48.6 mm3: small nectar roller 3",
-  "squeeze: finger disc 1-3 overlaps ball small nectar in small nectar at gate by up to 553.6 mm3: small nectar at gate",
-  "squeeze: finger disc 1-4 overlaps ball small nectar in small nectar at gate by up to 558.7 mm3: small nectar at gate",
+  "squeeze: finger disc 1-3 overlaps ball small nectar in small nectar at gate by up to 765.8 mm3: small nectar at gate",
+  "squeeze: finger disc 1-4 overlaps ball small nectar in small nectar at gate by up to 770.9 mm3: small nectar at gate",
   "squeeze: finger disc 2-1 overlaps ball small nectar in small nectar at gate by up to 48.5 mm3: small nectar at gate",
   "squeeze: finger disc 2-2 overlaps ball small nectar in small nectar at gate by up to 211.8 mm3: small nectar at gate",
   "squeeze: finger disc 2-5 overlaps ball small nectar in small nectar at gate by up to 217.8 mm3: small nectar at gate",
@@ -42,16 +48,16 @@
   "squeeze: finger disc 2-2 overlaps ball small nectar in small nectar roller 2 by up to 664.5 mm3: small nectar roller 2",
   "squeeze: finger disc 2-5 overlaps ball small nectar in small nectar roller 2 by up to 697.7 mm3: small nectar roller 2",
   "squeeze: finger disc 2-6 overlaps ball small nectar in small nectar roller 2 by up to 350.3 mm3: small nectar roller 2",
-  "squeeze: finger disc 1-3 overlaps ball small nectar in small nectar crest by up to 683.8 mm3: small nectar crest",
-  "squeeze: finger disc 1-4 overlaps ball small nectar in small nectar crest by up to 688.5 mm3: small nectar crest",
+  "squeeze: finger disc 1-3 overlaps ball small nectar in small nectar crest by up to 897.0 mm3: small nectar crest",
+  "squeeze: finger disc 1-4 overlaps ball small nectar in small nectar crest by up to 901.7 mm3: small nectar crest",
   "squeeze: finger disc 2-1 overlaps ball small nectar in small nectar crest by up to 26.3 mm3: small nectar crest",
   "squeeze: finger disc 2-2 overlaps ball small nectar in small nectar crest by up to 170.6 mm3: small nectar crest",
   "squeeze: finger disc 2-5 overlaps ball small nectar in small nectar crest by up to 176.4 mm3: small nectar crest",
   "squeeze: finger disc 2-6 overlaps ball small nectar in small nectar crest by up to 31.7 mm3: small nectar crest",
-  "squeeze: finger disc 1-3 overlaps ball small nectar in small nectar roller 1 by up to 1013.6 mm3: small nectar roller 1",
-  "squeeze: finger disc 1-4 overlaps ball small nectar in small nectar roller 1 by up to 1019.0 mm3: small nectar roller 1",
-  "squeeze: finger disc 1-3 overlaps ball small nectar in small nectar touching wheel by up to 1013.6 mm3: small nectar touching wheel",
-  "squeeze: finger disc 1-4 overlaps ball small nectar in small nectar touching wheel by up to 1019.0 mm3: small nectar touching wheel",
+  "squeeze: finger disc 1-3 overlaps ball small nectar in small nectar roller 1 by up to 1228.7 mm3: small nectar roller 1",
+  "squeeze: finger disc 1-4 overlaps ball small nectar in small nectar roller 1 by up to 1234.2 mm3: small nectar roller 1",
+  "squeeze: finger disc 1-3 overlaps ball small nectar in small nectar touching wheel by up to 1228.7 mm3: small nectar touching wheel",
+  "squeeze: finger disc 1-4 overlaps ball small nectar in small nectar touching wheel by up to 1234.2 mm3: small nectar touching wheel",
   "squeeze: keepout intake fingers overlaps ball big nectar in big nectar entrance by up to 238444.2 mm3: big nectar entrance",
   "squeeze: finger disc 2-2 overlaps ball big nectar in big nectar roller 3 by up to 56.3 mm3: big nectar roller 3",
   "squeeze: finger disc 2-5 overlaps ball big nectar in big nectar roller 3 by up to 61.5 mm3: big nectar roller 3",
@@ -59,8 +65,8 @@
   "squeeze: finger disc 3-3 overlaps ball big nectar in big nectar roller 3 by up to 2159.2 mm3: big nectar roller 3",
   "squeeze: finger disc 3-4 overlaps ball big nectar in big nectar roller 3 by up to 2166.8 mm3: big nectar roller 3",
   "squeeze: finger disc 3-7 overlaps ball big nectar in big nectar roller 3 by up to 222.3 mm3: big nectar roller 3",
-  "squeeze: finger disc 1-3 overlaps ball big nectar in big nectar at gate by up to 830.7 mm3: big nectar at gate",
-  "squeeze: finger disc 1-4 overlaps ball big nectar in big nectar at gate by up to 835.2 mm3: big nectar at gate",
+  "squeeze: finger disc 1-3 overlaps ball big nectar in big nectar at gate by up to 1044.8 mm3: big nectar at gate",
+  "squeeze: finger disc 1-4 overlaps ball big nectar in big nectar at gate by up to 1049.3 mm3: big nectar at gate",
   "squeeze: finger disc 2-1 overlaps ball big nectar in big nectar at gate by up to 246.2 mm3: big nectar at gate",
   "squeeze: finger disc 2-2 overlaps ball big nectar in big nectar at gate by up to 545.7 mm3: big nectar at gate",
   "squeeze: finger disc 2-5 overlaps ball big nectar in big nectar at gate by up to 563.7 mm3: big nectar at gate",
@@ -71,27 +77,29 @@
   "squeeze: finger disc 2-6 overlaps ball big nectar in big nectar roller 2 by up to 836.1 mm3: big nectar roller 2",
   "squeeze: finger disc 3-3 overlaps ball big nectar in big nectar roller 2 by up to 119.6 mm3: big nectar roller 2",
   "squeeze: finger disc 3-4 overlaps ball big nectar in big nectar roller 2 by up to 121.3 mm3: big nectar roller 2",
-  "squeeze: finger disc 1-3 overlaps ball big nectar in big nectar crest by up to 1058.8 mm3: big nectar crest",
-  "squeeze: finger disc 1-4 overlaps ball big nectar in big nectar crest by up to 1062.8 mm3: big nectar crest",
+  "squeeze: finger disc 1-3 overlaps ball big nectar in big nectar crest by up to 1274.1 mm3: big nectar crest",
+  "squeeze: finger disc 1-4 overlaps ball big nectar in big nectar crest by up to 1278.2 mm3: big nectar crest",
   "squeeze: finger disc 2-1 overlaps ball big nectar in big nectar crest by up to 171.3 mm3: big nectar crest",
   "squeeze: finger disc 2-2 overlaps ball big nectar in big nectar crest by up to 327.6 mm3: big nectar crest",
   "squeeze: finger disc 2-5 overlaps ball big nectar in big nectar crest by up to 333.0 mm3: big nectar crest",
   "squeeze: finger disc 2-6 overlaps ball big nectar in big nectar crest by up to 181.8 mm3: big nectar crest",
-  "squeeze: finger disc 1-3 overlaps ball big nectar in big nectar roller 1 by up to 1925.6 mm3: big nectar roller 1",
-  "squeeze: finger disc 1-4 overlaps ball big nectar in big nectar roller 1 by up to 1944.4 mm3: big nectar roller 1",
+  "squeeze: finger disc 1-3 overlaps ball big nectar in big nectar roller 1 by up to 2159.5 mm3: big nectar roller 1",
+  "squeeze: finger disc 1-4 overlaps ball big nectar in big nectar roller 1 by up to 2180.0 mm3: big nectar roller 1",
   "squeeze: finger disc 2-2 overlaps ball big nectar in big nectar roller 1 by up to 16.1 mm3: big nectar roller 1",
   "squeeze: finger disc 2-5 overlaps ball big nectar in big nectar roller 1 by up to 18.8 mm3: big nectar roller 1",
-  "squeeze: finger disc 1-3 overlaps ball big nectar in big nectar touching wheel by up to 1925.6 mm3: big nectar touching wheel",
-  "squeeze: finger disc 1-4 overlaps ball big nectar in big nectar touching wheel by up to 1944.4 mm3: big nectar touching wheel",
+  "squeeze: finger disc 1-3 overlaps ball big nectar in big nectar touching wheel by up to 2159.5 mm3: big nectar touching wheel",
+  "squeeze: finger disc 1-4 overlaps ball big nectar in big nectar touching wheel by up to 2180.0 mm3: big nectar touching wheel",
   "squeeze: finger disc 2-2 overlaps ball big nectar in big nectar touching wheel by up to 16.1 mm3: big nectar touching wheel",
   "squeeze: finger disc 2-5 overlaps ball big nectar in big nectar touching wheel by up to 18.8 mm3: big nectar touching wheel",
+  "squeeze: finger disc 1-3 overlaps ball small pollen 1 in full queue small pollen by up to 0.9 mm3: full queue small pollen",
+  "squeeze: finger disc 1-4 overlaps ball small pollen 1 in full queue small pollen by up to 1.0 mm3: full queue small pollen",
   "squeeze: finger disc 2-2 overlaps ball small pollen 2 in full queue small pollen by up to 2.1 mm3: full queue small pollen",
   "squeeze: finger disc 2-5 overlaps ball small pollen 2 in full queue small pollen by up to 3.3 mm3: full queue small pollen",
   "squeeze: finger disc 3-3 overlaps ball small pollen 3 in full queue small pollen by up to 10.9 mm3: full queue small pollen",
   "squeeze: finger disc 3-4 overlaps ball small pollen 3 in full queue small pollen by up to 12.2 mm3: full queue small pollen",
   "squeeze: keepout intake fingers overlaps ball small pollen 4 in full queue small pollen by up to 69029.5 mm3: full queue small pollen",
-  "squeeze: finger disc 1-3 overlaps ball big pollen 1 in full queue big pollen by up to 85.1 mm3: full queue big pollen",
-  "squeeze: finger disc 1-4 overlaps ball big pollen 1 in full queue big pollen by up to 88.3 mm3: full queue big pollen",
+  "squeeze: finger disc 1-3 overlaps ball big pollen 1 in full queue big pollen by up to 271.2 mm3: full queue big pollen",
+  "squeeze: finger disc 1-4 overlaps ball big pollen 1 in full queue big pollen by up to 277.6 mm3: full queue big pollen",
   "squeeze: finger disc 2-2 overlaps ball big pollen 2 in full queue big pollen by up to 3.9 mm3: full queue big pollen",
   "squeeze: finger disc 2-5 overlaps ball big pollen 2 in full queue big pollen by up to 6.2 mm3: full queue big pollen",
   "squeeze: finger disc 3-3 overlaps ball big pollen 2 in full queue big pollen by up to 67.8 mm3: full queue big pollen",
@@ -101,8 +109,8 @@
   "squeeze: keepout intake fingers overlaps ball big pollen 3 in full queue big pollen by up to 14119.5 mm3: full queue big pollen",
   "squeeze: keepout intake fingers overlaps ball big pollen 4 in full queue big pollen by up to 117914.7 mm3: full queue big pollen",
   "squeeze: keepout intake fingers overlaps ball big nectar in big nectar in funnel by up to 299969.2 mm3: big nectar in funnel",
-  "squeeze: finger disc 1-3 overlaps ball big nectar 1 in three big nectar by up to 830.7 mm3: three big nectar",
-  "squeeze: finger disc 1-4 overlaps ball big nectar 1 in three big nectar by up to 835.2 mm3: three big nectar",
+  "squeeze: finger disc 1-3 overlaps ball big nectar 1 in three big nectar by up to 1044.8 mm3: three big nectar",
+  "squeeze: finger disc 1-4 overlaps ball big nectar 1 in three big nectar by up to 1049.3 mm3: three big nectar",
   "squeeze: finger disc 2-1 overlaps ball big nectar 1 in three big nectar by up to 246.2 mm3: three big nectar",
   "squeeze: finger disc 2-1 overlaps ball big nectar 2 in three big nectar by up to 37.2 mm3: three big nectar",
   "squeeze: finger disc 2-2 overlaps ball big nectar 1 in three big nectar by up to 545.7 mm3: three big nectar",
@@ -118,8 +126,120 @@
   "squeeze: keepout intake fingers overlaps ball big nectar 3 in three big nectar by up to 279129.9 mm3: three big nectar",
   "squeeze: finger disc 2-2 overlaps ball small pollen next in follower gate closed by up to 12.1 mm3: follower gate closed",
   "squeeze: finger disc 2-5 overlaps ball small pollen next in follower gate closed by up to 15.2 mm3: follower gate closed",
-  "squeeze: finger disc 2-2 overlaps ball small pollen next 2 in follower gate half by up to 12.1 mm3: follower gate half",
-  "squeeze: finger disc 2-5 overlaps ball small pollen next 2 in follower gate half by up to 15.2 mm3: follower gate half",
+  "squeeze: finger disc 2-2 overlaps ball small pollen next 2 in follower gate half by up to 19.0 mm3: follower gate half",
+  "squeeze: finger disc 2-5 overlaps ball small pollen next 2 in follower gate half by up to 22.7 mm3: follower gate half",
+  "squeeze: finger disc 1-3 overlaps ball small pollen in gate 24 waiting small pollen by up to 0.9 mm3: gate 24 waiting small pollen",
+  "squeeze: finger disc 1-4 overlaps ball small pollen in gate 24 waiting small pollen by up to 1.0 mm3: gate 24 waiting small pollen",
+  "squeeze: finger disc 1-3 overlaps ball big pollen in gate 24 waiting big pollen by up to 271.2 mm3: gate 24 waiting big pollen",
+  "squeeze: finger disc 1-4 overlaps ball big pollen in gate 24 waiting big pollen by up to 277.6 mm3: gate 24 waiting big pollen",
+  "squeeze: finger disc 1-3 overlaps ball small nectar in gate 24 waiting small nectar by up to 765.8 mm3: gate 24 waiting small nectar",
+  "squeeze: finger disc 1-4 overlaps ball small nectar in gate 24 waiting small nectar by up to 770.9 mm3: gate 24 waiting small nectar",
+  "squeeze: finger disc 2-1 overlaps ball small nectar in gate 24 waiting small nectar by up to 48.5 mm3: gate 24 waiting small nectar",
+  "squeeze: finger disc 2-2 overlaps ball small nectar in gate 24 waiting small nectar by up to 211.8 mm3: gate 24 waiting small nectar",
+  "squeeze: finger disc 2-5 overlaps ball small nectar in gate 24 waiting small nectar by up to 217.8 mm3: gate 24 waiting small nectar",
+  "squeeze: finger disc 2-6 overlaps ball small nectar in gate 24 waiting small nectar by up to 56.0 mm3: gate 24 waiting small nectar",
+  "squeeze: finger disc 1-3 overlaps ball big nectar in gate 24 waiting big nectar by up to 1044.8 mm3: gate 24 waiting big nectar",
+  "squeeze: finger disc 1-4 overlaps ball big nectar in gate 24 waiting big nectar by up to 1049.3 mm3: gate 24 waiting big nectar",
+  "squeeze: finger disc 2-1 overlaps ball big nectar in gate 24 waiting big nectar by up to 246.2 mm3: gate 24 waiting big nectar",
+  "squeeze: finger disc 2-2 overlaps ball big nectar in gate 24 waiting big nectar by up to 545.7 mm3: gate 24 waiting big nectar",
+  "squeeze: finger disc 2-5 overlaps ball big nectar in gate 24 waiting big nectar by up to 563.7 mm3: gate 24 waiting big nectar",
+  "squeeze: finger disc 2-6 overlaps ball big nectar in gate 24 waiting big nectar by up to 257.2 mm3: gate 24 waiting big nectar",
+  "squeeze: finger disc 1-3 overlaps ball small nectar in gate 24 waiting small nectar hood out by up to 765.8 mm3: gate 24 waiting small nectar hood out",
+  "squeeze: finger disc 1-4 overlaps ball small nectar in gate 24 waiting small nectar hood out by up to 770.9 mm3: gate 24 waiting small nectar hood out",
+  "squeeze: finger disc 2-1 overlaps ball small nectar in gate 24 waiting small nectar hood out by up to 48.5 mm3: gate 24 waiting small nectar hood out",
+  "squeeze: finger disc 2-2 overlaps ball small nectar in gate 24 waiting small nectar hood out by up to 211.8 mm3: gate 24 waiting small nectar hood out",
+  "squeeze: finger disc 2-5 overlaps ball small nectar in gate 24 waiting small nectar hood out by up to 217.8 mm3: gate 24 waiting small nectar hood out",
+  "squeeze: finger disc 2-6 overlaps ball small nectar in gate 24 waiting small nectar hood out by up to 56.0 mm3: gate 24 waiting small nectar hood out",
+  "squeeze: finger disc 1-3 overlaps ball big nectar in gate 24 waiting big nectar hood out by up to 1044.8 mm3: gate 24 waiting big nectar hood out",
+  "squeeze: finger disc 1-4 overlaps ball big nectar in gate 24 waiting big nectar hood out by up to 1049.3 mm3: gate 24 waiting big nectar hood out",
+  "squeeze: finger disc 2-1 overlaps ball big nectar in gate 24 waiting big nectar hood out by up to 246.2 mm3: gate 24 waiting big nectar hood out",
+  "squeeze: finger disc 2-2 overlaps ball big nectar in gate 24 waiting big nectar hood out by up to 545.7 mm3: gate 24 waiting big nectar hood out",
+  "squeeze: finger disc 2-5 overlaps ball big nectar in gate 24 waiting big nectar hood out by up to 563.7 mm3: gate 24 waiting big nectar hood out",
+  "squeeze: finger disc 2-6 overlaps ball big nectar in gate 24 waiting big nectar hood out by up to 257.2 mm3: gate 24 waiting big nectar hood out",
+  "squeeze: finger disc 1-3 overlaps ball small pollen in gate 48 waiting small pollen by up to 0.9 mm3: gate 48 waiting small pollen",
+  "squeeze: finger disc 1-4 overlaps ball small pollen in gate 48 waiting small pollen by up to 1.0 mm3: gate 48 waiting small pollen",
+  "squeeze: finger disc 1-3 overlaps ball big pollen in gate 48 waiting big pollen by up to 271.2 mm3: gate 48 waiting big pollen",
+  "squeeze: finger disc 1-4 overlaps ball big pollen in gate 48 waiting big pollen by up to 277.6 mm3: gate 48 waiting big pollen",
+  "squeeze: finger disc 1-3 overlaps ball small nectar in gate 48 waiting small nectar by up to 765.8 mm3: gate 48 waiting small nectar",
+  "squeeze: finger disc 1-4 overlaps ball small nectar in gate 48 waiting small nectar by up to 770.9 mm3: gate 48 waiting small nectar",
+  "squeeze: finger disc 2-1 overlaps ball small nectar in gate 48 waiting small nectar by up to 48.5 mm3: gate 48 waiting small nectar",
+  "squeeze: finger disc 2-2 overlaps ball small nectar in gate 48 waiting small nectar by up to 211.8 mm3: gate 48 waiting small nectar",
+  "squeeze: finger disc 2-5 overlaps ball small nectar in gate 48 waiting small nectar by up to 217.8 mm3: gate 48 waiting small nectar",
+  "squeeze: finger disc 2-6 overlaps ball small nectar in gate 48 waiting small nectar by up to 56.0 mm3: gate 48 waiting small nectar",
+  "squeeze: finger disc 1-3 overlaps ball big nectar in gate 48 waiting big nectar by up to 1044.8 mm3: gate 48 waiting big nectar",
+  "squeeze: finger disc 1-4 overlaps ball big nectar in gate 48 waiting big nectar by up to 1049.3 mm3: gate 48 waiting big nectar",
+  "squeeze: finger disc 2-1 overlaps ball big nectar in gate 48 waiting big nectar by up to 246.2 mm3: gate 48 waiting big nectar",
+  "squeeze: finger disc 2-2 overlaps ball big nectar in gate 48 waiting big nectar by up to 545.7 mm3: gate 48 waiting big nectar",
+  "squeeze: finger disc 2-5 overlaps ball big nectar in gate 48 waiting big nectar by up to 563.7 mm3: gate 48 waiting big nectar",
+  "squeeze: finger disc 2-6 overlaps ball big nectar in gate 48 waiting big nectar by up to 257.2 mm3: gate 48 waiting big nectar",
+  "squeeze: finger disc 1-3 overlaps ball small nectar in gate 48 waiting small nectar hood out by up to 765.8 mm3: gate 48 waiting small nectar hood out",
+  "squeeze: finger disc 1-4 overlaps ball small nectar in gate 48 waiting small nectar hood out by up to 770.9 mm3: gate 48 waiting small nectar hood out",
+  "squeeze: finger disc 2-1 overlaps ball small nectar in gate 48 waiting small nectar hood out by up to 48.5 mm3: gate 48 waiting small nectar hood out",
+  "squeeze: finger disc 2-2 overlaps ball small nectar in gate 48 waiting small nectar hood out by up to 211.8 mm3: gate 48 waiting small nectar hood out",
+  "squeeze: finger disc 2-5 overlaps ball small nectar in gate 48 waiting small nectar hood out by up to 217.8 mm3: gate 48 waiting small nectar hood out",
+  "squeeze: finger disc 2-6 overlaps ball small nectar in gate 48 waiting small nectar hood out by up to 56.0 mm3: gate 48 waiting small nectar hood out",
+  "squeeze: finger disc 1-3 overlaps ball big nectar in gate 48 waiting big nectar hood out by up to 1044.8 mm3: gate 48 waiting big nectar hood out",
+  "squeeze: finger disc 1-4 overlaps ball big nectar in gate 48 waiting big nectar hood out by up to 1049.3 mm3: gate 48 waiting big nectar hood out",
+  "squeeze: finger disc 2-1 overlaps ball big nectar in gate 48 waiting big nectar hood out by up to 246.2 mm3: gate 48 waiting big nectar hood out",
+  "squeeze: finger disc 2-2 overlaps ball big nectar in gate 48 waiting big nectar hood out by up to 545.7 mm3: gate 48 waiting big nectar hood out",
+  "squeeze: finger disc 2-5 overlaps ball big nectar in gate 48 waiting big nectar hood out by up to 563.7 mm3: gate 48 waiting big nectar hood out",
+  "squeeze: finger disc 2-6 overlaps ball big nectar in gate 48 waiting big nectar hood out by up to 257.2 mm3: gate 48 waiting big nectar hood out",
+  "squeeze: finger disc 1-3 overlaps ball small pollen in gate 71 waiting small pollen by up to 0.9 mm3: gate 71 waiting small pollen",
+  "squeeze: finger disc 1-4 overlaps ball small pollen in gate 71 waiting small pollen by up to 1.0 mm3: gate 71 waiting small pollen",
+  "squeeze: finger disc 1-3 overlaps ball big pollen in gate 71 waiting big pollen by up to 271.2 mm3: gate 71 waiting big pollen",
+  "squeeze: finger disc 1-4 overlaps ball big pollen in gate 71 waiting big pollen by up to 277.6 mm3: gate 71 waiting big pollen",
+  "squeeze: finger disc 1-3 overlaps ball small nectar in gate 71 waiting small nectar by up to 765.8 mm3: gate 71 waiting small nectar",
+  "squeeze: finger disc 1-4 overlaps ball small nectar in gate 71 waiting small nectar by up to 770.9 mm3: gate 71 waiting small nectar",
+  "squeeze: finger disc 2-1 overlaps ball small nectar in gate 71 waiting small nectar by up to 48.5 mm3: gate 71 waiting small nectar",
+  "squeeze: finger disc 2-2 overlaps ball small nectar in gate 71 waiting small nectar by up to 211.8 mm3: gate 71 waiting small nectar",
+  "squeeze: finger disc 2-5 overlaps ball small nectar in gate 71 waiting small nectar by up to 217.8 mm3: gate 71 waiting small nectar",
+  "squeeze: finger disc 2-6 overlaps ball small nectar in gate 71 waiting small nectar by up to 56.0 mm3: gate 71 waiting small nectar",
+  "squeeze: finger disc 1-3 overlaps ball big nectar in gate 71 waiting big nectar by up to 1044.8 mm3: gate 71 waiting big nectar",
+  "squeeze: finger disc 1-4 overlaps ball big nectar in gate 71 waiting big nectar by up to 1049.3 mm3: gate 71 waiting big nectar",
+  "squeeze: finger disc 2-1 overlaps ball big nectar in gate 71 waiting big nectar by up to 246.2 mm3: gate 71 waiting big nectar",
+  "squeeze: finger disc 2-2 overlaps ball big nectar in gate 71 waiting big nectar by up to 545.7 mm3: gate 71 waiting big nectar",
+  "squeeze: finger disc 2-5 overlaps ball big nectar in gate 71 waiting big nectar by up to 563.7 mm3: gate 71 waiting big nectar",
+  "squeeze: finger disc 2-6 overlaps ball big nectar in gate 71 waiting big nectar by up to 257.2 mm3: gate 71 waiting big nectar",
+  "squeeze: finger disc 1-3 overlaps ball small nectar in gate 71 waiting small nectar hood out by up to 765.8 mm3: gate 71 waiting small nectar hood out",
+  "squeeze: finger disc 1-4 overlaps ball small nectar in gate 71 waiting small nectar hood out by up to 770.9 mm3: gate 71 waiting small nectar hood out",
+  "squeeze: finger disc 2-1 overlaps ball small nectar in gate 71 waiting small nectar hood out by up to 48.5 mm3: gate 71 waiting small nectar hood out",
+  "squeeze: finger disc 2-2 overlaps ball small nectar in gate 71 waiting small nectar hood out by up to 211.8 mm3: gate 71 waiting small nectar hood out",
+  "squeeze: finger disc 2-5 overlaps ball small nectar in gate 71 waiting small nectar hood out by up to 217.8 mm3: gate 71 waiting small nectar hood out",
+  "squeeze: finger disc 2-6 overlaps ball small nectar in gate 71 waiting small nectar hood out by up to 56.0 mm3: gate 71 waiting small nectar hood out",
+  "squeeze: finger disc 1-3 overlaps ball big nectar in gate 71 waiting big nectar hood out by up to 1044.8 mm3: gate 71 waiting big nectar hood out",
+  "squeeze: finger disc 1-4 overlaps ball big nectar in gate 71 waiting big nectar hood out by up to 1049.3 mm3: gate 71 waiting big nectar hood out",
+  "squeeze: finger disc 2-1 overlaps ball big nectar in gate 71 waiting big nectar hood out by up to 246.2 mm3: gate 71 waiting big nectar hood out",
+  "squeeze: finger disc 2-2 overlaps ball big nectar in gate 71 waiting big nectar hood out by up to 545.7 mm3: gate 71 waiting big nectar hood out",
+  "squeeze: finger disc 2-5 overlaps ball big nectar in gate 71 waiting big nectar hood out by up to 563.7 mm3: gate 71 waiting big nectar hood out",
+  "squeeze: finger disc 2-6 overlaps ball big nectar in gate 71 waiting big nectar hood out by up to 257.2 mm3: gate 71 waiting big nectar hood out",
+  "squeeze: finger disc 1-3 overlaps ball small pollen in gate 95 waiting small pollen by up to 0.9 mm3: gate 95 waiting small pollen",
+  "squeeze: finger disc 1-4 overlaps ball small pollen in gate 95 waiting small pollen by up to 1.0 mm3: gate 95 waiting small pollen",
+  "squeeze: finger disc 1-3 overlaps ball big pollen in gate 95 waiting big pollen by up to 271.2 mm3: gate 95 waiting big pollen",
+  "squeeze: finger disc 1-4 overlaps ball big pollen in gate 95 waiting big pollen by up to 277.6 mm3: gate 95 waiting big pollen",
+  "squeeze: finger disc 1-3 overlaps ball small nectar in gate 95 waiting small nectar by up to 765.8 mm3: gate 95 waiting small nectar",
+  "squeeze: finger disc 1-4 overlaps ball small nectar in gate 95 waiting small nectar by up to 770.9 mm3: gate 95 waiting small nectar",
+  "squeeze: finger disc 2-1 overlaps ball small nectar in gate 95 waiting small nectar by up to 48.5 mm3: gate 95 waiting small nectar",
+  "squeeze: finger disc 2-2 overlaps ball small nectar in gate 95 waiting small nectar by up to 211.8 mm3: gate 95 waiting small nectar",
+  "squeeze: finger disc 2-5 overlaps ball small nectar in gate 95 waiting small nectar by up to 217.8 mm3: gate 95 waiting small nectar",
+  "squeeze: finger disc 2-6 overlaps ball small nectar in gate 95 waiting small nectar by up to 56.0 mm3: gate 95 waiting small nectar",
+  "squeeze: finger disc 1-3 overlaps ball big nectar in gate 95 waiting big nectar by up to 1044.8 mm3: gate 95 waiting big nectar",
+  "squeeze: finger disc 1-4 overlaps ball big nectar in gate 95 waiting big nectar by up to 1049.3 mm3: gate 95 waiting big nectar",
+  "squeeze: finger disc 2-1 overlaps ball big nectar in gate 95 waiting big nectar by up to 246.2 mm3: gate 95 waiting big nectar",
+  "squeeze: finger disc 2-2 overlaps ball big nectar in gate 95 waiting big nectar by up to 545.7 mm3: gate 95 waiting big nectar",
+  "squeeze: finger disc 2-5 overlaps ball big nectar in gate 95 waiting big nectar by up to 563.7 mm3: gate 95 waiting big nectar",
+  "squeeze: finger disc 2-6 overlaps ball big nectar in gate 95 waiting big nectar by up to 257.2 mm3: gate 95 waiting big nectar",
+  "squeeze: finger disc 1-3 overlaps ball small nectar in gate 95 waiting small nectar hood out by up to 765.8 mm3: gate 95 waiting small nectar hood out",
+  "squeeze: finger disc 1-4 overlaps ball small nectar in gate 95 waiting small nectar hood out by up to 770.9 mm3: gate 95 waiting small nectar hood out",
+  "squeeze: finger disc 2-1 overlaps ball small nectar in gate 95 waiting small nectar hood out by up to 48.5 mm3: gate 95 waiting small nectar hood out",
+  "squeeze: finger disc 2-2 overlaps ball small nectar in gate 95 waiting small nectar hood out by up to 211.8 mm3: gate 95 waiting small nectar hood out",
+  "squeeze: finger disc 2-5 overlaps ball small nectar in gate 95 waiting small nectar hood out by up to 217.8 mm3: gate 95 waiting small nectar hood out",
+  "squeeze: finger disc 2-6 overlaps ball small nectar in gate 95 waiting small nectar hood out by up to 56.0 mm3: gate 95 waiting small nectar hood out",
+  "squeeze: finger disc 1-3 overlaps ball big nectar in gate 95 waiting big nectar hood out by up to 1044.8 mm3: gate 95 waiting big nectar hood out",
+  "squeeze: finger disc 1-4 overlaps ball big nectar in gate 95 waiting big nectar hood out by up to 1049.3 mm3: gate 95 waiting big nectar hood out",
+  "squeeze: finger disc 2-1 overlaps ball big nectar in gate 95 waiting big nectar hood out by up to 246.2 mm3: gate 95 waiting big nectar hood out",
+  "squeeze: finger disc 2-2 overlaps ball big nectar in gate 95 waiting big nectar hood out by up to 545.7 mm3: gate 95 waiting big nectar hood out",
+  "squeeze: finger disc 2-5 overlaps ball big nectar in gate 95 waiting big nectar hood out by up to 563.7 mm3: gate 95 waiting big nectar hood out",
+  "squeeze: finger disc 2-6 overlaps ball big nectar in gate 95 waiting big nectar hood out by up to 257.2 mm3: gate 95 waiting big nectar hood out",
   "close: sleeve guide right 0 to side plate right, 0.2 mm",
   "close: washer guide right 0 to side plate right, 0.3 mm",
   "close: sleeve guide right 1 to side plate right, 0.2 mm",
@@ -132,7 +252,11 @@
   "close: servo horn to gate servo, 0.0 mm",
   "close: hood half left to servo horn, 0.4 mm",
   "close: channel half right to hood half right, 0.07 mm",
-  "close: channel half left to hood half left, 0.07 mm"
+  "close: channel half right to hood half left, 0.07 mm",
+  "close: channel half left to hood half right, 0.07 mm",
+  "close: channel half left to hood half left, 0.07 mm",
+  "supports: motor brace right has 127 mm2 of flat underside in the air",
+  "supports: motor brace left has 124 mm2 of flat underside in the air"
  ],
  "printed": [
   {
@@ -189,7 +313,7 @@
    "overhang_mm2": 92,
    "file": "flywheel-motor-plate-right.stl",
    "grams": 20.9,
-   "minutes": 60
+   "minutes": 61
   },
   {
    "name": "flywheel motor plate left",
@@ -203,7 +327,63 @@
    "overhang_mm2": 92,
    "file": "flywheel-motor-plate-left.stl",
    "grams": 20.9,
-   "minutes": 61
+   "minutes": 60
+  },
+  {
+   "name": "motor brace right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    107.3,
+    54.0,
+    103.0
+   ],
+   "overhang_mm2": 127,
+   "file": "motor-brace-right.stl",
+   "grams": 114.2,
+   "minutes": 251
+  },
+  {
+   "name": "motor cap right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    26.8,
+    54.0,
+    30.0
+   ],
+   "overhang_mm2": 51,
+   "file": "motor-cap-right.stl",
+   "grams": 13.6,
+   "minutes": 31
+  },
+  {
+   "name": "motor brace left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    107.3,
+    54.0,
+    103.0
+   ],
+   "overhang_mm2": 124,
+   "file": "motor-brace-left.stl",
+   "grams": 114.5,
+   "minutes": 252
+  },
+  {
+   "name": "motor cap left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    26.8,
+    54.0,
+    30.0
+   ],
+   "overhang_mm2": 50,
+   "file": "motor-cap-left.stl",
+   "grams": 13.6,
+   "minutes": 31
   },
   {
    "name": "roller spacer 1-0",
@@ -252,28 +432,28 @@
    "material": "TPU",
    "qty": 1,
    "size_mm": [
-    84.0,
-    84.0,
+    94.0,
+    94.0,
     12.0
    ],
    "overhang_mm2": 0,
    "file": "finger-disc-1-3.stl",
-   "grams": 8.5,
-   "minutes": 33
+   "grams": 9.6,
+   "minutes": 36
   },
   {
    "name": "finger disc 1-4",
    "material": "TPU",
    "qty": 1,
    "size_mm": [
-    84.0,
-    84.0,
+    94.0,
+    94.0,
     12.0
    ],
    "overhang_mm2": 0,
    "file": "finger-disc-1-4.stl",
-   "grams": 8.5,
-   "minutes": 33
+   "grams": 9.6,
+   "minutes": 36
   },
   {
    "name": "roller spacer 1-5",
@@ -678,8 +858,8 @@
    ],
    "overhang_mm2": 85,
    "file": "channel-half-right.stl",
-   "grams": 70.8,
-   "minutes": 140
+   "grams": 72.6,
+   "minutes": 144
   },
   {
    "name": "channel half left",
@@ -692,50 +872,50 @@
    ],
    "overhang_mm2": 67,
    "file": "channel-half-left.stl",
-   "grams": 70.1,
-   "minutes": 139
+   "grams": 72.0,
+   "minutes": 144
   },
   {
    "name": "hood half right",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    90.0,
+    91.7,
     126.4,
     55.0
    ],
-   "overhang_mm2": 84,
+   "overhang_mm2": 86,
    "file": "hood-half-right.stl",
-   "grams": 47.4,
-   "minutes": 102
+   "grams": 44.1,
+   "minutes": 96
   },
   {
    "name": "hood half left",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    90.0,
+    91.7,
     126.4,
     55.0
    ],
-   "overhang_mm2": 67,
+   "overhang_mm2": 69,
    "file": "hood-half-left.stl",
-   "grams": 47.0,
-   "minutes": 100
+   "grams": 43.4,
+   "minutes": 95
   },
   {
    "name": "hood joint strap",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    29.4,
-    43.8,
-    40.0
+    56.0,
+    11.2,
+    4.0
    ],
-   "overhang_mm2": 28,
+   "overhang_mm2": 0,
    "file": "hood-joint-strap.stl",
-   "grams": 8.7,
-   "minutes": 26
+   "grams": 2.4,
+   "minutes": 7
   },
   {
    "name": "sleeve guide right 0",
@@ -959,7 +1139,7 @@
    "overhang_mm2": 51,
    "file": "lid.stl",
    "grams": 38.5,
-   "minutes": 104
+   "minutes": 103
   },
   {
    "name": "side plate right",
@@ -972,8 +1152,8 @@
    ],
    "overhang_mm2": 0,
    "file": "side-plate-right.stl",
-   "grams": 223.3,
-   "minutes": 400
+   "grams": 223.7,
+   "minutes": 405
   },
   {
    "name": "side plate left",
@@ -986,8 +1166,8 @@
    ],
    "overhang_mm2": 8,
    "file": "side-plate-left.stl",
-   "grams": 217.5,
-   "minutes": 390
+   "grams": 217.9,
+   "minutes": 395
   },
   {
    "name": "foot 0 right",
@@ -1084,7 +1264,7 @@
    ],
    "overhang_mm2": 30,
    "file": "foot-1-left.stl",
-   "grams": 7.5,
+   "grams": 7.1,
    "minutes": 17
   },
   {
@@ -1213,22 +1393,22 @@
   },
   {
    "name": "screw flywheel motor right 0",
-   "part": "M3x8 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
    "name": "screw flywheel motor right 1",
-   "part": "M3x8 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
    "name": "screw flywheel motor right 2",
-   "part": "M3x8 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
    "name": "screw flywheel motor right 3",
-   "part": "M3x8 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
@@ -1278,22 +1458,22 @@
   },
   {
    "name": "screw flywheel motor left 0",
-   "part": "M3x8 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
    "name": "screw flywheel motor left 1",
-   "part": "M3x8 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
    "name": "screw flywheel motor left 2",
-   "part": "M3x8 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
    "name": "screw flywheel motor left 3",
-   "part": "M3x8 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
@@ -1333,6 +1513,126 @@
   },
   {
    "name": "insert motor plate left 3",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert motor cap right -1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor cap right -1",
+   "part": "M3x12 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert motor cap right 1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor cap right 1",
+   "part": "M3x12 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor brace right 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert motor brace right 0",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor brace right 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert motor brace right 1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor brace right 2",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert motor brace right 2",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor brace right 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert motor brace right 3",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert motor cap left -1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor cap left -1",
+   "part": "M3x12 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert motor cap left 1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor cap left 1",
+   "part": "M3x12 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor brace left 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert motor brace left 0",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor brace left 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert motor brace left 1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor brace left 2",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert motor brace left 2",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor brace left 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert motor brace left 3",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
@@ -1473,22 +1773,22 @@
   },
   {
    "name": "screw ramp motor 0",
-   "part": "M3x8 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
    "name": "screw ramp motor 1",
-   "part": "M3x8 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
    "name": "screw ramp motor 2",
-   "part": "M3x8 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
    "name": "screw ramp motor 3",
-   "part": "M3x8 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {

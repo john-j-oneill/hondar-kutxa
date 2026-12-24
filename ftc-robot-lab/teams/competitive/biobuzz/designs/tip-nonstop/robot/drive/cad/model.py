@@ -6,7 +6,7 @@ Positions are those of ../../interfaces.md. |X| is used for mirrored parts: s = 
 import sys
 from math import sin, cos, radians, pi, hypot
 from pathlib import Path
-from build123d import Solid, Face, Wire, Vector, Plane, Location
+from build123d import Solid, Face, Wire, Vector, Plane, Location, Text, extrude
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[8] / "scripts"))
 from robot import neighbours
@@ -29,13 +29,17 @@ Y_F, Y_R, Y_MF = 165.0, -167.0, 34.8          # front axle, rear axle and rear m
 XW = 203.4                                    # wheel mid plane
 PI0, PI1 = 149.0, 161.0                       # inner plates
 PO0, PO1 = 177.0, 183.0                       # outer plates
-BOSS_X = 189.0                                # outer bearing boss: 0.4 inside the wheel hub's back face
+BOSS_X = 196.0                                # outer bearing boss tip, inside the wheel's inner recess
+LONG_F = 185.0                                # outer long bearing: flange 185..187, barrel 187..196
+HUB_X = XW + 14.0                             # wheel hub's outer face: it sits on the OUTER side of the wheel's web
+AXLE_X0, AXLE_X1 = 145.2, XW + 13.8           # all four axles the same: 72 long
 RAILS_Y = (-207.5, -99.2, -12.8)
 RZ0, RZ1 = 76.2, 91.2                         # cross rails
 MOTOR_L = 110.0                               # sourced REV-41-1600 drawing, two cartridges
-HUB_SCREWS = [(y, z) for y in (-207.5, -79.5) for z in (111.5, 199.5)]
-SIDE_RAIL_Y = (-200.0, -125.0, -60.0, 30.0, 70.0)
-SIGN_LEGS = (-185.0, -60.0)
+HUB_SCREWS = [(y, z) for y in (-197.5, -69.5) for z in (115.0, 203.0)]
+SIDE_RAIL_Y = (-200.0, -125.0, -60.0, 30.0, 70.0, 95.0)
+SIDE_RAIL_END = 103.0                          # as far forward as the cheeks (105) allow
+SIGN_LEGS = (-174.0, -60.0)           # the rear one just ahead of the XT30 space
 
 # chain: REV-41-1339 15T, #25 (sourced); chain width and height assumed
 PITCH = 6.35
@@ -160,7 +164,11 @@ def extrusion(name, a0, a1, c, along):
 for y, lab in zip(RAILS_Y, ("rear", "flywheel", "middle")):
     extrusion(f"cross rail {lab}", -PI0, PI0, (y, (RZ0 + RZ1) / 2), 0)
 for s, lab in ((1, "right"), (-1, "left")):
-    extrusion(f"side rail {lab}", -215.0, 85.0, (s * 168.5, 95.5), 1)
+    extrusion(f"side rail {lab}", -215.0, SIDE_RAIL_END, (s * 168.5, 95.5), 1)
+
+for i, p in enumerate([q for q in PARTS if q["name"].startswith("side rail")]):
+    s_ = 1 if p["name"].endswith("right") else -1
+    p["solid"] = cut(p["solid"], xcyl(s_ * 150, s_ * 190, SIDE_RAIL_Y[5], 95.5, CLEAR / 2))      # the drilled hole
 
 # ================================================================ wheels, hubs, shafts
 def wheel(name, s, y, hand):
@@ -173,26 +181,26 @@ def wheel(name, s, y, hand):
 
 def wheel_hub(name, s, y):
     "goBILDA 1309-0016-2005: body 25.4 x 32 x 8, boss 14 x 2, two pinch screws 6.4 off the axis, 4 from the back face."
-    x0 = XW - 6 - 8          # back face 189.4
-    body = xcyl(s * x0, s * (x0 + 8), y, AXLE_Z, 16.0) & box(s * x0, s * (x0 + 8), y - 16, y + 16, AXLE_Z - 12.7, AXLE_Z + 12.7)
-    body = fuse(body.solids()[0], xcyl(s * (x0 + 8), s * (x0 + 10), y, AXLE_Z, 7.0))
+    x0 = HUB_X               # back face 217.4, boss toward the web
+    body = xcyl(s * x0, s * (x0 - 8), y, AXLE_Z, 16.0) & box(s * x0, s * (x0 - 8), y - 16, y + 16, AXLE_Z - 12.7, AXLE_Z + 12.7)
+    body = fuse(body.solids()[0], xcyl(s * (x0 - 8), s * (x0 - 10), y, AXLE_Z, 7.0))
     k = 0.7071
-    tools = [hexbar(s * (x0 - 1), s * (x0 + 11), y, AXLE_Z, 5.05)]
-    tools += [xcyl(s * (x0 - 1), s * (x0 + 11), y + a, AXLE_Z + b, 2.0) for a in (-8, 8) for b in (-8, 8)]
+    tools = [hexbar(s * (x0 + 1), s * (x0 - 11), y, AXLE_Z, 5.05)]
+    tools += [xcyl(s * (x0 + 1), s * (x0 - 11), y + a, AXLE_Z + b, 2.0) for a in (-8, 8) for b in (-8, 8)]
     for e in (1, -1):        # pinch screw bores (the screws come with the hub)
-        c = (s * (x0 + 4), y - e * 6.4 * k, AXLE_Z + e * 6.4 * k)
+        c = (s * (x0 - 4), y - e * 6.4 * k, AXLE_Z + e * 6.4 * k)
         d = (0, e * k, e * k)
         tools += [cyl((c[0], c[1] - d[1] * 16, c[2] - d[2] * 16), d, 2.0, 32), cyl((c[0], c[1] + d[1] * 6, c[2] + d[2] * 6), d, 3.5, 12)]
     bought(name, cut(body, *tools), "1309-0016-2005 goBILDA Sonic Hub 5 hex", "sourced", mass_g=14)
 
 def shaft(name, s, x0, x1, y):
-    # axles are cut from 90 mm stock; the front motors' shafts from the front axles' 40 mm offcuts
+    # axles are cut from 90 mm stock, one each; the two front motor shafts from one more
     bought(f"shaft {name}", hexbar(s * x0, s * x1, y, AXLE_Z), f"REV-41-1348 5 mm hex shaft 90 mm, cut to {x1 - x0:.0f}", "computed",
-           uses=0 if "motor" in name else 1)
+           uses=0.5 if "motor" in name else 1)
 
 def bearing(name, s, face, y, long=False):
     "Flange 2 thick from |X| = face toward the barrel: inner plate bearings face inward, outer ones outward."
-    out = 1 if face == PO0 else -1
+    out = 1 if face in (PO0, LONG_F) else -1
     bl = 9.0 if long else 3.0
     b = fuse(xcyl(s * face, s * (face + out * 2.0), y, AXLE_Z, 6.5), xcyl(s * (face + out * 2.0), s * (face + out * (2 + bl)), y, AXLE_Z, 4.5))
     bought(f"bearing {name}", cut(b, hexbar(-250, 250, y, AXLE_Z)),
@@ -210,15 +218,18 @@ for end, y in (("front", Y_F), ("rear", Y_R)):
         wheel(f"{n} wheel", s, y, HANDS[end, s])
         wheel_hub(f"{n} wheel hub", s, y)
         for i, (a, b) in enumerate(((8, 8), (-8, 8), (8, -8), (-8, -8))):
-            screw(f"{n} wheel M4 {i}", (s * (XW + 6), y + a, AXLE_Z + b), (-s, 0, 0), 18, 4.0)
+            screw(f"{n} wheel M4 {i}", (s * (XW - 6), y + a, AXLE_Z + b), (s, 0, 0), 18, 4.0)     # from the web's inner face
         bearing(f"{n} axle inner", s, PI1, y)
-        bearing(f"{n} axle outer", s, PO0, y, long=True)
+        bearing(f"{n} axle outer", s, LONG_F, y, long=True)
+        shaft(f"{n} axle", s, AXLE_X0, AXLE_X1, y)
         if end == "front":
-            shaft(f"{n} axle", s, 148.0, 198.0, y)
             collar(f"{n} axle", s, 148.0, 156.0, y, -1)
         else:
-            shaft(f"{n} axle", s, 145.0, 199.0, y)
-            collar(f"{n} axle", s, 169.0, 177.0, y, 1)
+            collar(f"{n} axle", s, 169.0, 177.0, y, -1)
+        # two printed spacers hold the axle endwise: bearing to hub, and collar (front: sprocket) to the bearing's flange
+        for tag, a, b, up in (("wheel", BOSS_X + 0.1, HUB_X - 10.1, 1), ("bore", PO0 + 0.1, LONG_F - 0.1, 1)):
+            ring = cut(xcyl(s * a, s * b, y, AXLE_Z, 6.3), xcyl(s * 100, s * 250, y, AXLE_Z, SHAFT_HOLE / 2))
+            printed(f"axle spacer {tag} {n}", ring, (0, -90 * s, 0), walls=4, infill=90)
 
 # ================================================================ drive motors
 def motor_pts(y):
@@ -232,7 +243,7 @@ def motor(name, s, y):
     m = cut(m, hexbar(s * tip, s * (tip - 10.2), *c, 5.02), xcyl(s * tip, s * (tip - 2), *c, 4.5),
             cyl((s * (tip - 4.3), y, AXLE_Z), (0, 1, 0), 1.5, 12),
             *[xcyl(s * PI0, s * (PI0 - 10), p, q, 1.5) for p, q in motor_pts(y)])
-    bought(f"drive motor {name}", m, "REV-41-1600 UltraPlanetary HD Hex", "sourced")
+    bought(f"drive motor {name}", m, "REV-41-1600 UltraPlanetary HD Hex", "sourced", mass_g=441.5)     # 3-cartridge figure
     for i, (p, q) in enumerate(motor_pts(y)):
         screw(f"motor {name} {i}", (s * (PI1 - 7.0), p, q), (-s, 0, 0), 10)
 
@@ -266,10 +277,12 @@ for s, lab in ((1, "right"), (-1, "left")):
     screw(f"chain shoe {lab}", (s * 167.0, SHOE_Y, SHOE_SCREW_Z), (-s, 0, 0), 10)
 
 # ================================================================ inner plates
-TONGUE = [(5, 27), (-16, 27), (-16, 49), (-30, 49), (-30, 86), (5, 86)]
-LAP_SCREWS = [(-24.0, 60.0), (-4.0, 38.0)]
-END_SCREWS = [(y + d, 78.7) for y in RAILS_Y for d in (-5.0, 5.0)]
-CHEEK = [(115.0, 80.0), (150.0, 80.0), (190.0, 80.0)]
+# the lap sits BEHIND the middle cross rail: the front plate is full thickness where it leaves the rail
+FRONT_Y0, LAP_Y0 = -24.0, -56.0
+TONGUE = [(FRONT_Y0 + 0.1, 49), (LAP_Y0, 49), (LAP_Y0, 91), (FRONT_Y0 + 0.1, 91)]
+LAP_SCREWS = [(-46.0, 60.0), (-34.0, 80.0)]
+END_SCREWS = [(y + d, z) for y in RAILS_Y for d in (-5.0, 5.0) for z in (78.7, 88.7)]      # all four corner holes
+CHEEK = [(y, z) for y in (115.0, 150.0, 190.0) for z in (80.0, 98.0)]
 FUNNEL = [(146.0, 30.0), (146.0, 60.0)]
 F_STAND = [(10.0, 48.0, 5.0), (103.0, 48.0, 6.0)]          # y, z, radius
 NOSE = [(192.0, 36.0), (192.0, 60.0)]
@@ -290,7 +303,7 @@ def axle_seat(s, y, pocket):
     if pocket == "collar":
         t.append(xcyl(s * (PI0 - 1), s * 156.0, y, AXLE_Z, 7.0))
     else:
-        t.append(xcyl(s * (PI0 - 1), s * (PI0 + 6.2), y, AXLE_Z, BOSS_POCKET / 2))
+        t.append(xcyl(s * (PI0 - 1), s * (PI0 + 7.0), y, AXLE_Z, BOSS_POCKET / 2))      # 1 over the boss
     return t
 
 def motor_holes(s, y):
@@ -299,14 +312,14 @@ def motor_holes(s, y):
         t += [xcyl(s * (PI0 - 1), s * (PI1 + 1), p, q, CLEAR / 2), xcyl(s * (PI1 - 7.0), s * (PI1 + 1), p, q, CBORE_D / 2)]
     return t
 
-def side_rail_holes(s, y):
-    return [xcyl(s * (PI0 - 1), s * (PI1 + 1), y, 95.5, CLEAR / 2), xcyl(s * (PI0 - 1), s * (PI0 + 6), y, 95.5, CBORE_D / 2)]
+def side_rail_holes(s, y, washer=False):
+    return [xcyl(s * (PI0 - 1), s * (PI1 + 1), y, 95.5, CLEAR / 2), xcyl(s * (PI0 - 1), s * (PI0 + 6), y, 95.5, 4.7 if washer else CBORE_D / 2)]
 
 def front_inner(s):
-    body = box(s * PI0, s * PI1, 5.0, 200.0, 22.0, 91.0)
+    body = box(s * PI0, s * PI1, FRONT_Y0, 200.0, 22.0, 91.0)
     adds = [prism(TONGUE, s * PI0, s * 155.0)]
-    adds.append(prism([(106.0, 90.0), (196.0, 90.0), (192.0, 106.0), (110.0, 106.0)], s * PI0, s * PI1))
-    adds += [prism([(y - 10, 90.0), (y - 8, 101.5), (y + 8, 101.5), (y + 10, 90.0)], s * PI0, s * PI1) for y in (30.0, 70.0)]
+    adds.append(prism([(106.0, 90.0), (197.0, 90.0), (195.0, 106.0), (110.0, 106.0)], s * PI0, s * PI1))
+    adds += [prism([(a, 90.0), (a + 2, 103.0), (b - 1.5, 103.0), (b, 90.0)], s * PI0, s * PI1) for a, b in ((20.0, 40.0), (60.0, 104.5))]
     adds.append(prism([(40.0, 69.0), (108.0, 69.0), (104.0, 87.8), (48.0, 87.8)], s * (PI1 - 0.1), s * 176.0) &
                 box(s * 150, s * 177, 40.0, 104.6, 60.0, 90.0))
     adds[-1] = adds[-1].solids()[0]
@@ -317,18 +330,20 @@ def front_inner(s):
     t.append(zcyl(20.0, AXLE_Z - 6.0, s * 152.0, Y_F, 1.8))                  # 1.5 key to the axle collar's set screw, from below
     for y, z in CHEEK:
         t.append(ins_hole((s * PI1, y, z), (-s, 0, 0), 10.0 - 6.0 + TIP))
-        insert(f"cheek {y:.0f} {'R' if s > 0 else 'L'}", (s * PI1, y, z), (-s, 0, 0))
+        insert(f"cheek {y:.0f} {z:.0f} {'R' if s > 0 else 'L'}", (s * PI1, y, z), (-s, 0, 0))
     for y, z in FUNNEL:
         t.append(ins_hole((s * PI0, y, z), (s, 0, 0), 8.0 - 3.0 + TIP))
         insert(f"funnel {z:.0f} {'R' if s > 0 else 'L'}", (s * PI0, y, z), (s, 0, 0))
     for i, (y, z) in enumerate([(y, z) for y, z, r in F_STAND] + NOSE):
         t.append(ins_hole((s * PO0, y, z), (-s, 0, 0), PO0 - (PO1 - CBORE_H - 10.0) + TIP))
         insert(f"front outer {i} {'R' if s > 0 else 'L'}", (s * PO0, y, z), (-s, 0, 0))
-    for y in (30.0, 70.0):
-        t += side_rail_holes(s, y)
+    for y in SIDE_RAIL_Y[3:]:
+        t += side_rail_holes(s, y, washer=True)
     for y, z in END_SCREWS:
         if y > -30:
-            t.append(xcyl(s * (PI0 - 1), s * (PI1 + 1), y, z, CLEAR / 2))
+            t += [xcyl(s * (PI0 - 1), s * (PI1 + 1), y, z, CLEAR / 2), xcyl(s * (PI1 - CBORE_H), s * (PI1 + 1), y, z, CBORE_D / 2)]
+    if s < 0:
+        t.append(box(-170, -140, FRONT_Y0 - 1, -16.0, 10.0, 47.0))             # battery's way out
     for y, z in LAP_SCREWS:
         t.append(ins_hole((s * 155.0, y, z), (-s, 0, 0), 8.0))
         insert(f"lap {z:.0f} {'R' if s > 0 else 'L'}", (s * 155.0, y, z), (-s, 0, 0))
@@ -337,16 +352,19 @@ def front_inner(s):
     t += [zcyl(60.0, 95.0, s * 169.0, y, 1.7) for y in (88.0, 98.0)]      # tie through the rib (intake motor lead)
     return cut(p, *t)
 
+CAP_Y, CAP_Z = -208.2, (130.0, 185.0)
+
 def rear_inner(s):
     low = box(s * PI0, s * PI1, -215.0, 5.0, 22.0, 106.0)
-    up = box(s * 155.0, s * PI1, -215.0, 5.0, 105.9, 207.0)
+    up = box(s * 155.0, s * PI1, -215.0, 5.0, 105.9, 210.0)
     bosses = [xcyl(s * 151.0, s * 155.1, y, z, 6.0) for y, z in HUB_SCREWS]
     p = fuse(low, up, *bosses)
-    pocket = prism([(5.1, 26.8), (-16.2, 26.8), (-16.2, 48.8), (-30.2, 48.8), (-30.2, 86.2), (5.1, 86.2)], s * (PI0 - 1), s * 155.1)
-    t = [pocket] + axle_seat(s, Y_R, "motor") + motor_holes(s, Y_R)
+    pocket = [box(s * (PI0 - 1), s * (PI1 + 1), FRONT_Y0 - 0.2, 5.1, 21.0, 92.0),                    # the front plate's full part
+              box(s * (PI0 - 1), s * 155.1, LAP_Y0 - 0.2, FRONT_Y0, 48.8, 91.2)]                     # and its tongue
+    t = pocket + axle_seat(s, Y_R, "motor") + motor_holes(s, Y_R)
     for y in SIDE_RAIL_Y[:3]:
         t += side_rail_holes(s, y)
-    for y, z in END_SCREWS:
+    for y, z in [q for q in END_SCREWS if q[0] < -30]:
         t += [xcyl(s * (PI0 - 1), s * (PI1 + 1), y, z, CLEAR / 2), xcyl(s * (PI1 - CBORE_H), s * (PI1 + 1), y, z, CBORE_D / 2)]
     for y, z in LAP_SCREWS:
         t += [xcyl(s * (PI0 - 1), s * (PI1 + 1), y, z, CLEAR / 2), xcyl(s * (PI1 - CBORE_H), s * (PI1 + 1), y, z, CBORE_D / 2)]
@@ -357,13 +375,19 @@ def rear_inner(s):
         t.append(ins_hole((s * PI1, y, z), (-s, 0, 0), PI1 - (PI1 + 9.6 - 16.0) + TIP))
         insert(f"hub {i} {'R' if s > 0 else 'L'}", (s * PI1, y, z), (-s, 0, 0))
     # windows behind the hub: less plastic, air round the hub's back
-    t += [rrect(-196.0, -150.0, 124.0, 188.0, s * 140, s * 170, 8.0), rrect(-136.0, -92.0, 124.0, 188.0, s * 140, s * 170, 8.0)]
+    t += [rrect(-186.0, -140.0, 127.5, 191.5, s * 140, s * 170, 8.0), rrect(-126.0, -82.0, 127.5, 191.5, s * 140, s * 170, 8.0)]
     # motor and encoder leads come out just ahead of the hub, above the side rail
-    t += [rrect(-70.0, -54.0, z, z + 12.0, s * 140, s * 170, 5.0) for z in (108.0, 126.0)]
+    t += [rrect(-60.0, -44.0, z, z + 12.0, s * 140, s * 170, 5.0) for z in (108.0, 126.0)]
     for y, z in REAR_TIES:
         t += tie_holes(s, y, z, 140.0, 170.0)
     t.append(xcyl(s * 154.0, s * 162.0, -140.0, 196.0, 2.15))       # bay roof: its peg
     t.append(xcyl(s * 154.0, s * 162.0, -28.0, 196.0, CLEAR / 2))    # and its one screw, from outside
+    for z in CAP_Z:                                                    # hub end cap, screwed to the outer face
+        t.append(ins_hole((s * PI1, CAP_Y, z), (-s, 0, 0), 4.5))
+        insert(f"hub cap {z:.0f} {'R' if s > 0 else 'L'}", (s * PI1, CAP_Y, z), (-s, 0, 0))
+    if s < 0:
+        for y in (-75.0, -95.0):                                       # ties the battery's XT30 joint outside the left notch
+            t += tie_holes(s, y, 58.0, 140.0, 170.0)
     if s > 0:
         t.append(rrect(-39.0, -5.0, 119.0, 151.0, 140.0, 170.0, 3.0))           # switch terminals
         for i, (y, z) in enumerate(SWITCH_SCREWS):
@@ -375,7 +399,7 @@ def rear_inner(s):
     return cut(p, *t)
 
 for s, lab in ((1, "right"), (-1, "left")):
-    printed(f"front inner plate {lab}", front_inner(s), (0, -90 * s, 0), walls=6, infill=40)
+    printed(f"front inner plate {lab}", front_inner(s), (0, -90 * s, 0), walls=8, infill=90)      # near solid: the side hit load path (100 will not slice)
     printed(f"rear inner plate {lab}", rear_inner(s), (0, 90 * s, 0), walls=4, infill=25)
     for i, (y, z) in enumerate(LAP_SCREWS):
         screw(f"lap {lab} {i}", (s * (PI1 - CBORE_H), y, z), (-s, 0, 0), 8)
@@ -383,20 +407,32 @@ for s, lab in ((1, "right"), (-1, "left")):
         screw(f"rail end {lab} {i}", (s * (PI1 - CBORE_H), y, z), (-s, 0, 0), 16)
         OK.append((f"screw rail end {lab} {i}", "cross rail *", "self-tapped into the extrusion's end hole"))
     for i, y in enumerate(SIDE_RAIL_Y):
-        screw(f"side rail {lab} {i}", (s * (PI0 + 6), y, 95.5), (s, 0, 0), 10)
-        nut(f"side rail {lab} {i}", s * 163.4, y, 95.5, 0)
+        big = y > 0                        # front half: 9 mm washer on the floor of a 9.4 counterbore
+        if big:
+            bought(f"washer side rail {lab} {i}", cut(xcyl(s * (PI0 + 5.2), s * (PI0 + 6), y, 95.5, 4.5), xcyl(s * 100, s * 200, y, 95.5, 1.6)),
+                   "M3 washer 9 mm OD")
+        if y > 90:                         # through the rail (drill 3.4 across it), nyloc outside: no slot lips to pull out
+            screw(f"side rail {lab} {i}", (s * (PI0 + 6 - 0.8), y, 95.5), (s, 0, 0), 25)
+            bought(f"nut side rail {lab} {i}", cut(box(s * 176.0, s * 180.0, y - 2.75, y + 2.75, 92.75, 98.25), xcyl(s * 100, s * 200, y, 95.5, 1.5)),
+                   "M3 nyloc nut", mass_g=0.5)
+        else:
+            screw(f"side rail {lab} {i}", (s * (PI0 + 6 - (0.8 if big else 0.0)), y, 95.5), (s, 0, 0), 10)
+            nut(f"side rail {lab} {i}", s * 163.4, y, 95.5, 0)
 
 # ================================================================ outer plates
 def outer_axle(s, y):
-    "Long bearing from the inner face; a 20 dia boss carries it out to the wheel hub."
-    return [xcyl(s * (PO0 - 0.1), s * (PO0 + BRG_REC_T), y, AXLE_Z, BRG_REC / 2),
-            xcyl(s * PO0, s * (PO0 + 11.2), y, AXLE_Z, BRG_SEAT / 2), xcyl(s * PO0, s * (BOSS_X + 1), y, AXLE_Z, SHAFT_HOLE / 2)]
+    "Long bearing from the inner face, carried out into the wheel's recess."
+    return [xcyl(s * (PO0 - 0.1), s * (LONG_F + 2.0), y, AXLE_Z, BRG_REC / 2),           # flange passes, stops at 187
+            xcyl(s * (LONG_F + 1.9), s * (BOSS_X + 1), y, AXLE_Z, BRG_SEAT / 2)]
+def outer_boss(s, y):
+    "24 dia under the wheel to 193, then 14.5 inside the circle of the M4 heads to 196."
+    return [xcyl(s * (PO1 - 0.1), s * 193.0, y, AXLE_Z, 12.0), xcyl(s * 192.9, s * BOSS_X, y, AXLE_Z, 7.25)]
 def outer_screw(s, y, z):
     return [xcyl(s * (PO0 - 1), s * (PO1 + 1), y, z, CLEAR / 2), xcyl(s * (PO1 - CBORE_H), s * (PO1 + 1), y, z, CBORE_D / 2)]
 
 for s, lab in ((1, "right"), (-1, "left")):
     p = rrect(4.0, 199.0, 28.0, 68.0, s * PO0, s * PO1, 6.0)
-    p = fuse(p, xcyl(s * (PO1 - 0.1), s * BOSS_X, Y_F, AXLE_Z, 10.0))
+    p = fuse(p, *outer_boss(s, Y_F))
     t = outer_axle(s, Y_F)
     t += [xcyl(s * (PO0 - 0.1), s * (PO0 + BRG_REC_T), Y_MF, AXLE_Z, BRG_REC / 2),
           xcyl(s * PO0, s * (PO0 + 5.1), Y_MF, AXLE_Z, BRG_SEAT / 2)]          # blind: keeps the motor's shaft in
@@ -408,7 +444,7 @@ for s, lab in ((1, "right"), (-1, "left")):
         screw(f"front outer {lab} {i}", (s * (PO1 - CBORE_H), y, z), (-s, 0, 0), 10)
 
     p = rrect(-205.0, -130.0, 28.0, 87.0, s * PO0, s * PO1, 8.0)
-    p = fuse(p, xcyl(s * (PO1 - 0.1), s * BOSS_X, Y_R, AXLE_Z, 10.0))
+    p = fuse(p, *outer_boss(s, Y_R))
     t = outer_axle(s, Y_R)
     for y, z in R_STAND:
         t += outer_screw(s, y, z)
@@ -424,7 +460,7 @@ for s, lab in ((1, "right"), (-1, "left")):
     printed(f"rear spacer top {lab}", b, (0, 90 * s, 0), walls=5, infill=60)
 
 # ================================================================ hubs
-HY, HZ = -143.5, 155.5
+HY, HZ = -133.5, 159.0          # 10 further forward than the plates' back end, and 3.5 up off the sign legs
 def hub_pt(s, xh, yh, zh):
     "Point of the REV hub's own axes (X across, Y out of the connector face, Z along) on the robot."
     return (s * (PI1 + yh), HY - zh, HZ - s * xh)
@@ -441,6 +477,22 @@ for s, lab, part, what in ((1, "right", "REV-31-1595", "control hub"), (-1, "lef
     # room the plugs need in front of the connector face (assumed 20 for an XT30 with its bend, 12 for the motor plugs)
     PARTS.append({"name": f"keepout xt30 plugs {lab}", "kind": "field", "solid": hub_box(s, -34, -24, 29.6, 49.5, 54, 68)})
     PARTS.append({"name": f"keepout motor plugs {lab}", "kind": "field", "solid": hub_box(s, -19, 36, 29.6, 41.5, 53, 69)})
+
+# end caps: between a robot backing into us and the hubs' ends and plugs. Plate from the rear plate to the sign frame.
+for s, lab in ((1, "right"), (-1, "left")):
+    cap = fuse(box(s * PI1, s * 215.4, -215.0, -211.0, 108.0, 207.0), box(s * PI1, s * 165.0, -211.1, -205.3, 118.0, 198.0))
+    cap = cut(cap, *[xcyl(s * 150, s * 175, CAP_Y, z, CLEAR / 2) for z in CAP_Z])
+    printed(f"hub cap {lab}", cap, (90, 0, 0), walls=5, infill=40)
+    for z in CAP_Z:
+        screw(f"hub cap {lab} {z:.0f}", (s * 165.0, CAP_Y, z), (-s, 0, 0), 8)
+
+# strip under the rear rail: stops a POLLEN going under, between the rear motors
+st = fuse(box(-39.0, 39.0, -215.0, -200.0, RZ0 - 4, RZ0), box(-39.0, 39.0, -215.0, -212.0, 55.0, RZ0 - 3.9))
+st = cut(st, *[zcyl(RZ0 - 6, RZ0 + 1, x, -207.5, CLEAR / 2) for x in (-28.0, 28.0)])
+printed("rear rail strip", st, (180, 0, 0), walls=4, infill=40)
+for i, x in enumerate((-28.0, 28.0)):
+    screw(f"strip {i}", (x, -207.5, RZ0 - 4), (0, 0, 1), 8)
+    nut(f"strip {i}", x, -207.5, RZ0 + 2.4, 2)
 
 # ================================================================ battery, tray, latch
 BX0, BX1, BY0, BY1, BZ0, BZ1 = -130.0, -16.5, -110.0, -19.5, 20.0, 43.0      # sourced REV-31-1302 maximum sizes
@@ -465,7 +517,11 @@ def tray():
             t.append(zcyl(RZ0 - 6, RZ0 + 1, x, y, CLEAR / 2))
     t += [prism_xz([(a, 46.0), (a + 16, 30.0), (b - 16, 30.0), (b, 46.0), (b - 16, 62.0), (a + 16, 62.0)], -200, 0)
           for a, b in ((-112.0, -76.0), (-68.0, -32.0))]      # pointed windows in both walls
+    for x in STRAP_SLOTS:                 # hook-and-loop strap: two slots in each wall and a shallow channel between them
+        t += [box(x - 1.5, x + 1.5, -120.0, -5.0, 22.0, 39.0)]
+    t += [box(STRAP_SLOTS[0], STRAP_SLOTS[1], -111.5, -110.1, 22.0, 39.0), box(STRAP_SLOTS[0], STRAP_SLOTS[1], -19.4, -18.0, 22.0, 39.0)]
     return cut(p, *t)
+STRAP_SLOTS = (-125.0, -117.0)
 printed("battery tray", tray(), (0, 90, 0), walls=5, infill=30)
 insert("latch", (-130.3, LY, LZ), (1, 0, 0))
 for i, (x, y) in enumerate([(x, y) for x in (-112.0, -35.0) for y in (RAILS_Y[1], RAILS_Y[2])]):
@@ -476,6 +532,16 @@ latch = fuse(latch, xcyl(-136.3, -130.3, LY, LZ, 6.5))
 latch = cut(latch, xcyl(-140, -120, LY, LZ, CLEAR / 2), xcyl(-131.3, -130.2, LY, 18.3, 1.2))
 printed("battery latch", latch, (0, 90, 0), walls=8, infill=90)
 screw("latch", (-136.3, LY, LZ), (1, 0, 0), 10)
+def strap():
+    "Across the outside of the latch: holds the latch shut and the battery in. Ends through the walls' slots."
+    zz = (23.0, 38.0)
+    bits = [box(-137.5, -136.3, -114.4, -15.0, *zz)]
+    for a, b, inner in ((-114.4, -113.2, -110.8), (-16.0, -15.0, -18.7)):
+        bits += [box(-137.5, STRAP_SLOTS[0] + 0.5, a, b, *zz), box(STRAP_SLOTS[0] - 0.5, STRAP_SLOTS[0] + 0.5, a, inner, *zz),
+                 box(STRAP_SLOTS[0] - 0.5, STRAP_SLOTS[1] + 0.5, inner - 0.4, inner + 0.4, *zz),
+                 box(STRAP_SLOTS[1] - 0.5, STRAP_SLOTS[1] + 0.5, a, inner, *zz)]
+    return fuse(*bits)
+bought("battery strap", strap(), "hook-and-loop strap, 15 wide, about 250 long", mass_g=6)
 PARTS.append({"name": "keepout battery way out", "kind": "field", "solid": box(-215.0, -137.0, BY0, BY1, BZ0, BZ1)})
 
 # ================================================================ switch, its box, and the test piece
@@ -485,7 +551,11 @@ sy, sz = SWITCH_C
 sb = rrect(-43.0, -1.0, 110.0, 160.0, PI1, 172.0, 4.0)
 sb = cut(sb, box(PI1 - 1, 169.0, -39.5, -4.5, 121.0, 149.0), switch_hole(168, 173, sy, sz),
          *[t for y, z in SWITCH_SCREWS for t in (xcyl(PI1 - 1, 173, y, z, CLEAR / 2), xcyl(167.5, 173, y, z, CBORE_D / 2))])
-printed("switch box", sb, (0, 90, 0), walls=4, infill=40)
+# lips to |X| 184 above, below and ahead: the rocker (180.5) sits inside them
+sb = fuse(sb, box(171.9, 184.0, -40.0, -2.0, 144.0, 152.0), box(171.9, 184.0, -40.0, -2.0, 119.0, 126.0), box(171.9, 184.0, -6.0, -2.0, 119.0, 152.0))
+label = Text("POWER", font_size=7.0).moved(Plane(origin=(183.4, -22.0, 148.0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)).location)
+sb = cut(sb, *[q for f in label.faces() for q in [extrude(f, amount=1.0, dir=(1, 0, 0))]])
+printed("switch box", sb, (0, -90, 0), walls=4, infill=40)
 for i, (y, z) in enumerate(SWITCH_SCREWS):
     screw(f"switch box {i}", (167.5, y, z), (-1, 0, 0), 10)
 sw = fuse(box(172.0, 174.0, sy - 15.1, sy + 15.1, sz - 6.8, sz + 6.8),                       # bezel
@@ -502,7 +572,7 @@ printed("fit coupon switch", cp, (0, 90, 0), walls=4, infill=40)
 CA = radians(48.0)
 CD = (-cos(CA), sin(CA))        # (y, z) the way it looks
 CU = (sin(CA), cos(CA))         # (y, z) its own up
-CC = (-188.0, 188.0)
+CC = (-181.0, 188.0)          # 7 ahead of the rearmost place it could be: a flat thing hits wheels and rails first
 CAM_W, CAM_H, CAM_D = 73.0, 32.0, 30.0       # assumed body without clip: to be measured
 def cp_(m, k):
     "(y, z) of a point m along the view and k below the camera's centre."
@@ -510,17 +580,19 @@ def cp_(m, k):
 def cprism(m0, m1, k0, k1, x0, x1):
     return prism([cp_(m0, k0), cp_(m1, k0), cp_(m1, k1), cp_(m0, k1)], x0, x1)
 bought("camera", cprism(-CAM_D / 2, CAM_D / 2, -CAM_H / 2, CAM_H / 2, -CAM_W / 2, CAM_W / 2), "960-000694 Logitech C270, clip removed", "assumed", mass_g=75)
-PIVOT, LOCK = (-209.0, 169.0), (-209.0, 155.0)
-post = fuse(box(-21.0, 21.0, -215.0, -200.0, RZ1, RZ1 + 5.0), box(-10.0, 10.0, -213.0, -205.0, RZ1 + 4.9, 170.0),
-            xcyl(-10.0, 10.0, -209.0, 170.0, 4.0),
-            *[prism_xz([(s * 9.9, RZ1 + 4.9), (s * 16.0, RZ1 + 4.9), (s * 9.9, RZ1 + 22.0)], -213.0, -205.0) for s in (1, -1)])
+PIVOT, LOCK = (-202.0, 169.0), (-202.0, 155.0)
+POST_Y0, POST_Y1 = -206.0, -192.0          # 14 deep, printed lying on its front face so no layer crosses the bending
+post = fuse(box(-21.0, 21.0, -215.0, POST_Y1, RZ1, RZ1 + 5.0), box(-10.0, 10.0, POST_Y0, POST_Y1, RZ1 + 4.9, 170.0),
+            box(-10.0, 10.0, POST_Y0, POST_Y1, 169.9, 174.0),
+            *[prism_xz([(s * 9.9, RZ1 + 4.9), (s * 16.0, RZ1 + 4.9), (s * 9.9, RZ1 + 22.0)], POST_Y0, POST_Y1) for s in (1, -1)])
 t = [zcyl(RZ1 - 1, RZ1 + 6, x, -207.5, CLEAR / 2) for x in (-16.0, 16.0)]
 t += [zcyl(RZ1 + 4.0, 140.0, x, -207.5, 3.2) for x in (-16.0, 16.0)]
 for s in (1, -1):
     for i, q in enumerate((PIVOT, LOCK)):
         t.append(ins_hole((s * 10.0, q[0], q[1]), (-s, 0, 0), 8.0 - 3.8 + TIP))
         insert(f"camera {i} {'R' if s > 0 else 'L'}", (s * 10.0, q[0], q[1]), (-s, 0, 0))
-printed("camera post", cut(post, *t), (0, 0, 0), walls=5, infill=50)
+t.append(cprism(-40.0, 40.0, -30.0, CAM_H / 2 + 5.5, -40.0, 40.0))       # top sloped under the cradle floor and its ties
+printed("camera post", cut(post, *t), (-90, 0, 0), walls=5, infill=50, qty=1)
 for i, x in enumerate((-16.0, 16.0)):
     screw(f"camera post {i}", (x, -207.5, RZ1 + 5.0), (0, 0, -1), 8)
     nut(f"camera post {i}", x, -207.5, RZ1 - 2.4, 2)
@@ -551,11 +623,11 @@ for i, m in enumerate((-7.0, 7.0)):
 
 # ================================================================ signs
 SY0, SY1 = -214.5, -38.5
-SZ0, SZ1 = 120.0, 192.0
-XB0, XB1, XF = 211.0, 215.4, 217.5      # frame back, groove floor, panel face
+SZ0, SZ1 = 118.0, 192.0
+XB0, XB1, XF = 215.5, 219.4, 221.3      # frame back (25 clear of the hub's face), groove floor, panel face; digits end at 222
 SEG = {"a": (0, 1, 1, 1), "g": (0, .5, 1, .5), "d": (0, 0, 1, 0), "f": (0, .5, 0, 1), "b": (1, .5, 1, 1), "e": (0, 0, 0, .5), "c": (1, 0, 1, .5)}
 DIGIT = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abfgcd"]
-DW, DH, DS, DG = 24.0, 44.0, 6.5, 7.0
+DW, DH, DS, DG = 24.0, 57.0, 6.5, 7.0       # R403.A: about 57 tall
 for s, lab in ((1, "right"), (-1, "left")):
     back = box(s * XB0, s * XB1, SY0, SY1, SZ0, SZ1)
     def side_wall(y, inward):
@@ -563,8 +635,7 @@ for s, lab in ((1, "right"), (-1, "left")):
     bot = prism_xz([(s * (XB1 - 0.1), SZ0), (s * (XB1 - 0.1), SZ0 + 1.9), (s * XF, SZ0 + 4.0), (s * XF, SZ0)], SY0, SY1)
     ridge = ycyl(-136.5, -116.5, s * (XB1 - 1.0), SZ1 - 7.0, 1.5)
     fr = fuse(back, side_wall(SY0, 1), side_wall(SY1, -1), bot, ridge)
-    t = [rrect(a, b, 136.0, 180.0, s * 200, s * (XB1 - 1.6), 8.0) for a, b in ((-168.0, -132.0), (-122.0, -80.0))]
-    t = [rrect(a, b, 136.0, 180.0, s * 200, s * 230, 8.0) for a, b in ((-168.0, -140.0), (-112.0, -80.0))]
+    t = [rrect(a, b, 136.0, 180.0, s * 200, s * 230, 8.0) for a, b in ((-156.0, -128.0), (-112.0, -80.0))]
     for y in SIGN_LEGS:
         for z in (129.0, 143.0):
             t.append(ins_hole((s * XB0, y, z), (s, 0, 0), XB1 - XB0))
@@ -585,18 +656,19 @@ for s, lab in ((1, "right"), (-1, "left")):
             a, b, c, d = SEG[seg]
             ua, ub = u0 + a * (DW - DS), u0 + c * (DW - DS) + DS
             va, vb = zc - DH / 2 + b * (DH - DS), zc - DH / 2 + d * (DH - DS) + DS
-            marks.append(box(s * (XF - 0.01), s * (XF + 0.8), mid + s * ua, mid + s * ub, va, vb))
+            marks.append(box(s * (XF - 0.01), s * (XF + 0.7), mid + s * ua, mid + s * ub, va, vb))
     printed(f"sign panel {lab}", fuse(pn, *marks), (0, -90 * s, 0), material="PLA", walls=3, infill=40, qty=2)
     for j, y in enumerate(SIGN_LEGS):
-        pts = [(176.0, 92.0), (180.0, 92.0), (180.0, 99.5), (211.0, 99.5), (211.0, 149.0), (206.0, 149.0), (206.0, 103.5), (176.0, 103.5)]
+        pts = [(176.0, 92.0), (180.0, 92.0), (180.0, 99.5), (XB0, 99.5), (XB0, 149.0), (XB0 - 7, 149.0), (XB0 - 7, 106.5), (176.0, 106.5)]
         leg = prism_xz([(s * x, z) for x, z in pts], y - 12.0, y + 12.0)
         leg = cut(leg, xcyl(s * 170, s * 185, y, 95.5, CLEAR / 2),
-                  *[xcyl(s * 200, s * 215, y, z, CLEAR / 2) for z in (129.0, 143.0)])
+                  *[xcyl(s * 200, s * 220, y, z, CLEAR / 2) for z in (129.0, 143.0)],
+                  *[xcyl(s * 200, s * (XB0 - 4.5), y, z, CBORE_D / 2) for z in (129.0, 143.0)])
         printed(f"sign leg {lab} {j}", leg, (90, 0, 0), walls=6, infill=50)
         screw(f"sign leg {lab} {j}", (s * 180.0, y, 95.5), (-s, 0, 0), 8)
         nut(f"sign leg {lab} {j}", s * 173.6, y, 95.5, 0)
         for z in (129.0, 143.0):
-            screw(f"sign frame {lab} {j} {z:.0f}", (s * 206.0, y, z), (s, 0, 0), 8)
+            screw(f"sign frame {lab} {j} {z:.0f}", (s * (XB0 - 4.5), y, z), (s, 0, 0), 8)
 
 # ================================================================ bay roofs (side pocket covers)
 # Without them a ball falling from above stays in the pocket between the launcher and each rear plate (G407). Sloped 6 degrees:
@@ -622,7 +694,7 @@ for s, lab in ((1, "right"), (-1, "left")):
 # ================================================================ cable ties
 def rail_tie(name, x, y):
     "Round a cross rail, with room for a cable bundle under it."
-    loop = box(x - 1.25, x + 1.25, y - 8.7, y + 8.7, RZ0 - 8.1, RZ1 + 1.1)
+    loop = box(x - 1.25, x + 1.25, y - 8.4, y + 8.4, RZ0 - 8.1, RZ1 + 0.8)
     loop = cut(loop, box(x - 3, x + 3, y - 7.6, y + 7.6, RZ0 - 7.0, RZ1))
     bought(f"zip tie rail {name}", loop, "2.5 mm zip tie", mass_g=0.4)
 for i, (x, y) in enumerate([(-142.0, RAILS_Y[2]), (8.0, RAILS_Y[2]), (115.0, RAILS_Y[2]),
@@ -637,6 +709,8 @@ def plate_tie(name, s, y, z, back, front):
 for s, lab in ((1, "right"), (-1, "left")):
     for i, (y, z) in enumerate(REAR_TIES):
         plate_tie(f"{lab} {i}", s, y, z, 155.0, PI1)
+for i, y in enumerate((-75.0, -95.0)):
+    plate_tie(f"left joint {i}", -1, y, 58.0, PI0, PI1)
 
 # ================================================================ neighbours and allowed contact
 PARTS += neighbours(__file__, "launcher", "intake")
@@ -646,8 +720,10 @@ OK += [
     ("screw side rail *", "nut side rail *", "thread"),
     ("screw tray *", "nut tray *", "thread"),
     ("screw camera post *", "nut camera post *", "thread"),
+    ("screw strip *", "nut strip *", "thread"),
     ("screw sign leg *", "nut sign leg *", "thread"),
     ("chain *", "sprocket *", "chain on teeth"),
+    ("battery strap", "keepout battery way out", "undone to slide the battery out"),
 ]
 
 POSES = {"empty": {}}

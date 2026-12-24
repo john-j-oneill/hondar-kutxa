@@ -1,10 +1,6 @@
 {
  "printer": "Bambu H2D, one nozzle",
- "total": {
-  "printed_parts": 34,
-  "grams": 522,
-  "hours": 24.0
- },
+ "total": {},
  "problems": [],
  "notes": [
   "squeeze: finger disc 10 overlaps ball small pollen in small pollen roller by up to 246.2 mm3: small pollen roller",
@@ -43,9 +39,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-0.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-0.stl"
   },
   {
    "name": "finger disc 1",
@@ -57,9 +51,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-1.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-1.stl"
   },
   {
    "name": "finger disc 2",
@@ -71,9 +63,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-2.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-2.stl"
   },
   {
    "name": "finger disc 3",
@@ -85,9 +75,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-3.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-3.stl"
   },
   {
    "name": "finger disc 4",
@@ -99,9 +87,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-4.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-4.stl"
   },
   {
    "name": "finger disc 5",
@@ -113,9 +99,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-5.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-5.stl"
   },
   {
    "name": "finger disc 6",
@@ -127,9 +111,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-6.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-6.stl"
   },
   {
    "name": "finger disc 7",
@@ -141,9 +123,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-7.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-7.stl"
   },
   {
    "name": "roller spacer 8",
@@ -155,9 +135,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "roller-spacer-8.stl",
-   "grams": 0.8,
-   "minutes": 5
+   "file": "roller-spacer-8.stl"
   },
   {
    "name": "finger disc 9",
@@ -169,9 +147,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-9.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-9.stl"
   },
   {
    "name": "finger disc 10",
@@ -183,9 +159,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-10.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-10.stl"
   },
   {
    "name": "roller spacer 11",
@@ -197,9 +171,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "roller-spacer-11.stl",
-   "grams": 0.8,
-   "minutes": 5
+   "file": "roller-spacer-11.stl"
   },
   {
    "name": "roller spacer 12",
@@ -211,9 +183,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "roller-spacer-12.stl",
-   "grams": 0.8,
-   "minutes": 5
+   "file": "roller-spacer-12.stl"
   },
   {
    "name": "finger disc 13",
@@ -225,9 +195,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-13.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-13.stl"
   },
   {
    "name": "finger disc 14",
@@ -239,9 +207,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-14.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-14.stl"
   },
   {
    "name": "roller spacer 15",
@@ -253,9 +219,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "roller-spacer-15.stl",
-   "grams": 0.8,
-   "minutes": 5
+   "file": "roller-spacer-15.stl"
   },
   {
    "name": "finger disc 16",
@@ -267,9 +231,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-16.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-16.stl"
   },
   {
    "name": "finger disc 17",
@@ -281,9 +243,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-17.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-17.stl"
   },
   {
    "name": "finger disc 18",
@@ -295,9 +255,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-18.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-18.stl"
   },
   {
    "name": "finger disc 19",
@@ -309,9 +267,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-19.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-19.stl"
   },
   {
    "name": "finger disc 20",
@@ -323,9 +279,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-20.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-20.stl"
   },
   {
    "name": "finger disc 21",
@@ -337,9 +291,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-21.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-21.stl"
   },
   {
    "name": "finger disc 22",
@@ -351,9 +303,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-22.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-22.stl"
   },
   {
    "name": "finger disc 23",
@@ -365,9 +315,7 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-23.stl",
-   "grams": 8.7,
-   "minutes": 34
+   "file": "finger-disc-23.stl"
   },
   {
    "name": "roller end hub right",
@@ -379,9 +327,7 @@
     14.5
    ],
    "overhang_mm2": 12,
-   "file": "roller-end-hub-right.stl",
-   "grams": 2.9,
-   "minutes": 11
+   "file": "roller-end-hub-right.stl"
   },
   {
    "name": "roller end hub left",
@@ -393,9 +339,7 @@
     14.5
    ],
    "overhang_mm2": 0,
-   "file": "roller-end-hub-left.stl",
-   "grams": 3.0,
-   "minutes": 11
+   "file": "roller-end-hub-left.stl"
   },
   {
    "name": "bearing block right",
@@ -407,9 +351,7 @@
     9.0
    ],
    "overhang_mm2": 0,
-   "file": "bearing-block-right.stl",
-   "grams": 11.2,
-   "minutes": 23
+   "file": "bearing-block-right.stl"
   },
   {
    "name": "bearing block left",
@@ -421,9 +363,7 @@
     9.0
    ],
    "overhang_mm2": 45,
-   "file": "bearing-block-left.stl",
-   "grams": 11.2,
-   "minutes": 23
+   "file": "bearing-block-left.stl"
   },
   {
    "name": "cheek right",
@@ -435,9 +375,7 @@
     6.0
    ],
    "overhang_mm2": 0,
-   "file": "cheek-right.stl",
-   "grams": 83.2,
-   "minutes": 143
+   "file": "cheek-right.stl"
   },
   {
    "name": "cheek left",
@@ -449,9 +387,31 @@
     6.0
    ],
    "overhang_mm2": 16,
-   "file": "cheek-left.stl",
-   "grams": 82.5,
-   "minutes": 150
+   "file": "cheek-left.stl"
+  },
+  {
+   "name": "roller cover right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    186.0,
+    116.9,
+    15.7
+   ],
+   "overhang_mm2": 63,
+   "file": "roller-cover-right.stl"
+  },
+  {
+   "name": "roller cover left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    49.5,
+    112.0,
+    136.0
+   ],
+   "overhang_mm2": 16,
+   "file": "roller-cover-left.stl"
   },
   {
    "name": "chain guard",
@@ -463,9 +423,7 @@
     17.4
    ],
    "overhang_mm2": 46,
-   "file": "chain-guard.stl",
-   "grams": 22.8,
-   "minutes": 51
+   "file": "chain-guard.stl"
   },
   {
    "name": "funnel half right",
@@ -477,9 +435,7 @@
     59.3
    ],
    "overhang_mm2": 42,
-   "file": "funnel-half-right.stl",
-   "grams": 44.4,
-   "minutes": 95
+   "file": "funnel-half-right.stl"
   },
   {
    "name": "funnel half left",
@@ -491,9 +447,7 @@
     59.3
    ],
    "overhang_mm2": 42,
-   "file": "funnel-half-left.stl",
-   "grams": 44.4,
-   "minutes": 95
+   "file": "funnel-half-left.stl"
   },
   {
    "name": "floor lip",
@@ -505,9 +459,7 @@
     4.4
    ],
    "overhang_mm2": 0,
-   "file": "floor-lip.stl",
-   "grams": 38.7,
-   "minutes": 140
+   "file": "floor-lip.stl"
   }
  ],
  "bought": [
@@ -598,12 +550,12 @@
   },
   {
    "name": "screw brace right 0",
-   "part": "M3x12 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
    "name": "screw brace right 1",
-   "part": "M3x12 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
@@ -642,13 +594,28 @@
    "basis": "assumed"
   },
   {
+   "name": "screw cheek plate right 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate right 4",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate right 5",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
    "name": "screw brace left 0",
-   "part": "M3x12 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
    "name": "screw brace left 1",
-   "part": "M3x12 socket head (to choose)",
+   "part": "M3x10 socket head (to choose)",
    "basis": "assumed"
   },
   {
@@ -684,6 +651,71 @@
   {
    "name": "screw cheek plate left 2",
    "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate left 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate left 4",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate left 5",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut cover right 0",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cover brace right 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut cover right 1",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cover brace right 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cover side right",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cover right",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut cover left 0",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cover brace left 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cover side left",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cover left",
+   "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
   {

@@ -93,6 +93,7 @@ R3 = add(R2, _u23, -63.5)                  # computed: 30 pitch loop with two 10
 R1 = (-8.6, 298.3)            # hand-over to wheel (mechanism review, fault 3)
 ROLLER_R, ROLLER_HUB = 42.0, 9.0           # computed: a 67 POLLEN is never more than a few mm from a finger
 SLOT_L, BLADE_W = 12.0, 11.4
+ROLLER_1_R = 47.0        # computed: the top roller overlaps a held small POLLEN by 8, not 3
 # eight 12 mm slots along each shaft; a disc in these, spacers in the rest, so neighbours' fingers pass each other
 DISCS = {1: (3, 4), 2: (1, 2, 5, 6), 3: (0, 3, 4, 7)}
 MG = (A[0] + MOD * (30 + 60) / 2, A[1])    # flywheel motor gear axis, computed 33.75
@@ -114,8 +115,8 @@ S_GATE = 226.0          # paddle axis, mm up the ramp: in the sprung part, so a 
 G_DEPTH = 61.5          # below the 46 degree line: under the hood at full travel
 G = floor(S_GATE, -G_DEPTH)
 FLAG_UP = 30.0          # paddle above the floor
-GATE_OPEN = 90.0
-PADDLE_HALF, SLOT_HALF = 7.0, 9.0   # narrow paddle so a POLLEN barely sags into the slot
+GATE_OPEN = -95.0       # computed: the paddle tips UP the ramp, away from the held ball; 95 clears the hood when it is out
+PADDLE_HALF, SLOT_HALF = 7.0, 8.5   # narrow paddle so a POLLEN barely sags into the hood's slot (1.1)
 
 # intake parts that belong to another mechanism (layout.json)
 INTAKE = (160.0, 116.8)
@@ -172,6 +173,12 @@ def printed(name, solid, up, material="PETG", walls=3, infill=25, **kw):
 def bought(name, solid, part, basis="assumed", **kw):
     if not part.startswith(("REV-", "Adafruit-")):
         part += " (to choose)"
+    for start, density in (("REV-41-1335", 1.41), ("REV-41-1332", 1.41), ("REV-41-1326", 1.41),     # acetal gears and bushes,
+                           ("REV-41-1828", 2.70), ("thin rubber", 1.1)):                             # aluminium horn, rubber:
+        if part.startswith(start):                                                                   # no weighed figure, so
+            kw.setdefault("mass_g", round(solid.volume / 1000 * density, 1))                         # volume x density, not steel
+    if part.startswith("Adafruit-2168"):
+        kw.setdefault("uses", 0.5)                                                                   # one sold unit is a pair
     PARTS.append({"name": name, "kind": "bought", "solid": solid, "part": part, "basis": basis, **kw})
 
 def screw(name, seat, y, z, sx, length, **kw):
@@ -284,6 +291,7 @@ printed("wheel spacer", spacer, (0, 90, 0), infill=60)
 shaft("flywheel", -FLY_X, FLY_X, A)
 
 # ---------------------------------------------------------------- flywheel motor plates (both the same part)
+MOTOR_CB = 1.2            # counterbore under a motor screw head, so M3x10 gives 5.2 of thread, flywheel and ramp
 SO_SEAT = 77.0            # standoff screw head, sunk so an M3x20 reaches its insert
 STANDOFFS = [(MG[0] + dy, MG[1] + dz) for dy, dz in ((24, 22), (24, -22), (-8, 31), (-8, -31))]
 for side, lab in ((1, "right"), (-1, "left")):
@@ -293,25 +301,89 @@ for side, lab in ((1, "right"), (-1, "left")):
     p = fuse(p, *[xcyl(*sp(PLATE_OUT, MP_IN + 0.1), c[0], c[1], 4.6) for c in STANDOFFS])
     holes = [xcyl(*sp(MP_IN - 1, MP_OUT + 1), *MG, BOSS_HOLE / 2)]
     for c in motor_screw_pts(MG, FLY_A):
-        holes += [xcyl(*sp(MP_IN - 1, MP_OUT + 1), *c, SCREW_CLEAR / 2), xcyl(*sp(MP_IN - 1, MP_IN + CBORE_H), *c, CBORE_D / 2)]
+        holes += [xcyl(*sp(MP_IN - 1, MP_OUT + 1), *c, SCREW_CLEAR / 2), xcyl(*sp(MP_IN - 1, MP_IN + MOTOR_CB), *c, CBORE_D / 2)]
     for c in STANDOFFS:
         holes += [xcyl(*sp(PLATE_OUT - 1, MP_OUT + 1), *c, SCREW_CLEAR / 2), xcyl(*sp(SO_SEAT, MP_OUT + 1), *c, CBORE_D / 2)]
     p = cut(p, *holes)
     printed(f"flywheel motor plate {lab}", p, (0, 90 * side, 0), walls=4, infill=40)
     motor(f"flywheel motor {lab}", side * MP_OUT, -side, MG, MOTOR_L1)
     for i, c in enumerate(motor_screw_pts(MG, FLY_A)):
-        screw(f"flywheel motor {lab} {i}", side * (MP_IN + CBORE_H), *c, -side, 8)
+        screw(f"flywheel motor {lab} {i}", side * (MP_IN + MOTOR_CB), *c, -side, 10)
     for i, c in enumerate(STANDOFFS):
         screw(f"motor plate {lab} {i}", side * SO_SEAT, *c, side, 20)
         insert(f"motor plate {lab} {i}", *sp(PLATE_OUT - INSERT_L, PLATE_OUT), *c)
 
+# ---------------------------------------------------------------- braces under the flywheel motors (they shook at 34 to 56 Hz)
+# Two walls in X-Z, a web across their top, a V saddle under the motor and a screwed cap over it. Prints standing on the saddle end.
+BR_X0, BR_X1 = 135.0, 165.0                  # saddle and cap, along the motor
+BRACE_DY = ((-17.0, -11.0), (8.0, 14.0))    # the walls, from the motor's axis: clear of chain A (right side)
+BRACE_SCREWS = [(MG[0] + dy, z) for dy in (-6.5, 3.0) for z in (244.0, 284.0)]
+CAP_DY = 23.3
+def motor_hex(c, grow, x0, x1):
+    r = (MOTOR_AF + 2 * grow) / 2 / cos(pi / 6)
+    return prism([(c[0] + r * cos(i * pi / 3 + pi / 2), c[1] + r * sin(i * pi / 3 + pi / 2)) for i in range(6)], x0, x1)
+def yprism(pts, y0, y1):
+    "Prism along Y from (x, z) points."
+    w = Wire.make_polygon([Vector(x, y0, z) for x, z in pts], close=True)
+    return Solid.extrude(Face(w), Vector(0, y1 - y0, 0))
+def zprism(pts, z0, z1):
+    w = Wire.make_polygon([Vector(x, y, z0) for x, y in pts], close=True)
+    return Solid.extrude(Face(w), Vector(0, 0, z1 - z0))
+def motor_brace(side, lab):
+    X = lambda pts: [(side * x, v) for x, v in pts]
+    y = MG[0]
+    bits = [yprism(X([(PLATE_OUT, 228), (72, 228), (BR_X1, 303), (BR_X1, 312), (BR_X0, 312), (122, 296), (PLATE_OUT, 296)]), y + a, y + b)
+            for a, b in BRACE_DY]
+    bits.append(yprism(X([(PLATE_OUT, 290), (124, 290), (BR_X0 + 1, 303), (BR_X0 + 1, 312), (122, 296), (PLATE_OUT, 296)]), y + BRACE_DY[0][1] - 0.1, y + BRACE_DY[1][0] + 0.1))
+    bits.append(box(*sorted((side * BR_X0, side * BR_X1)), y - 27.0, y + 27.0, 303.0, MG[1]))
+    for edge in ([(PLATE_OUT, 228), (72, 228), (BR_X1, 303), (BR_X1 - 8, 303), (72 - 2, 234), (PLATE_OUT, 234)],     # two webs close the box:
+                 [(PLATE_OUT, 290), (122, 290), (BR_X0, 306), (BR_X0, 312), (122, 296), (PLATE_OUT, 296)]):              # the walls alone swayed fore and aft
+        bits.append(yprism(X(edge), y + BRACE_DY[0][1] - 0.1, y + BRACE_DY[1][0] + 0.1))
+    for wall, tip in ((BRACE_DY[0][1], -2.0), (BRACE_DY[1][0], -1.5)):        # screw pads, 45 degrees under them
+        reach = abs(tip - wall)
+        bits.append(zprism(X([(PLATE_OUT, y + wall - 0.1), (PLATE_OUT, y + wall + 0.1), (PLATE_OUT, y + tip), (68, y + tip),
+                               (68 + reach, y + wall), (68 + reach, y + wall - 0.1)] if tip > wall else
+                            [(PLATE_OUT, y + wall + 0.1), (68 + reach, y + wall + 0.1), (68 + reach, y + wall), (68, y + tip), (PLATE_OUT, y + tip)]),
+                           236.0, 288.0))
+    b = fuse(*bits)
+    tools = [motor_hex(MG, 0.15, *sorted((side * 80, side * 190)))]
+    for c in BRACE_SCREWS:
+        tools += [xcyl(*sorted((side * 60, side * 90)), *c, SCREW_CLEAR / 2), xcyl(*sorted((side * 68, side * 190)), *c, CBORE_D / 2)]     # and the driver's way in
+    mid = (BR_X0 + BR_X1) / 2
+    for k in (-1, 1):
+        q = (side * mid, y + k * CAP_DY, MG[1])
+        tools.append(Solid.make_cylinder(INSERT_HOLE / 2, 8.0, Plane(origin=(q[0], q[1], q[2] - 8.0), z_dir=(0, 0, 1))))
+    printed(f"motor brace {lab}", cut(b, *tools), (0, 90 * side, 0), walls=5, infill=40)
+    # cap
+    xs = sorted((side * BR_X0, side * BR_X1))
+    z0 = MG[1] + 0.3
+    cap = fuse(motor_hex(MG, 4.5, *xs).intersect(box(*xs, y - 30, y + 30, z0, z0 + 40)).solids()[0],
+               box(*xs, y - 27.0, y + 27.0, z0, z0 + 6.0))
+    holes = [motor_hex(MG, 0.05, *sorted((side * 80, side * 190)))]
+    for k in (-1, 1):
+        q = (side * mid, y + k * CAP_DY)
+        holes.append(Solid.make_cylinder(SCREW_CLEAR / 2, 30.0, Plane(origin=(*q, MG[1] - 5.0), z_dir=(0, 0, 1))))
+        holes.append(Solid.make_cylinder(CBORE_D / 2, 30.0, Plane(origin=(*q, z0 + 6.0), z_dir=(0, 0, 1))))
+        ins = cut(Solid.make_cylinder(INSERT_HOLE / 2, INSERT_L, Plane(origin=(*q, MG[1] - INSERT_L), z_dir=(0, 0, 1))),
+                  Solid.make_cylinder(1.5, INSERT_L, Plane(origin=(*q, MG[1] - INSERT_L), z_dir=(0, 0, 1))))
+        bought(f"insert motor cap {lab} {k}", ins, "M3 heat-set insert, 4 long")
+        head = Solid.make_cylinder(2.75, 3.0, Plane(origin=(*q, z0 + 6.0), z_dir=(0, 0, 1)))
+        shank = Solid.make_cylinder(1.5, 12.0, Plane(origin=(*q, z0 + 6.0), z_dir=(0, 0, -1)))
+        bought(f"screw motor cap {lab} {k}", fuse(head, shank), "M3x12 socket head")
+    printed(f"motor cap {lab}", cut(cap, *holes), (0, 90 * side, 0), walls=5, infill=40)
+    for i, c in enumerate(BRACE_SCREWS):
+        screw(f"motor brace {lab} {i}", side * 68.0, *c, side, 10)
+        insert(f"motor brace {lab} {i}", *sorted((side * (PLATE_OUT - INSERT_L), side * PLATE_OUT)), *c)
+for side, lab in ((1, "right"), (-1, "left")):
+    motor_brace(side, lab)
+
 # ================================================================ finger rollers
-def finger_disc(c, x0):
+def finger_disc(c, x0, reach=ROLLER_R):
     hub = xcyl(x0, x0 + SLOT_L, *c, ROLLER_HUB / 2)
     blades = []
     for i in range(8):
         d, e = (cos(i * pi / 4), sin(i * pi / 4)), (-sin(i * pi / 4), cos(i * pi / 4))
-        blades.append(prism([add(add(c, d, q), e, w) for q, w in ((3.6, -1.0), (ROLLER_R, -0.9), (ROLLER_R, 0.9), (3.6, 1.0))], x0, x0 + BLADE_W))
+        blades.append(prism([add(add(c, d, q), e, w) for q, w in ((3.6, -1.0), (reach, -0.9), (reach, 0.9), (3.6, 1.0))], x0, x0 + BLADE_W))
     return cut(fuse(hub, *blades), hexbar(-60, 60, c, HEX_BORE))
 
 def spacer_tube(c, x0):
@@ -324,7 +396,7 @@ for i, c in ((1, R1), (2, R2), (3, R3)):
     for k in range(8):
         x0 = -48.0 + SLOT_L * k
         if k in DISCS[i]:
-            printed(f"finger disc {i}-{k}", finger_disc(c, x0), (0, -90, 0), material="TPU", walls=3, infill=20, soft=True)
+            printed(f"finger disc {i}-{k}", finger_disc(c, x0, ROLLER_1_R if i == 1 else ROLLER_R), (0, -90, 0), material="TPU", walls=3, infill=20, soft=True)
         else:
             printed(f"roller spacer {i}-{k}", spacer_tube(c, x0), (0, -90, 0), walls=3, infill=40)
     shaft(f"roller {i}", -LEFT_X, ENDS[i], c)
@@ -376,7 +448,7 @@ BR_W = 5.0
 STUB_END = BR_X + BRG_L
 bought("ramp stub shaft", hexbar(PLATE_IN + MOTOR_BOSS_L - MOTOR_SOCKET, STUB_END, MOTOR), "REV-41-1347 5 mm hex, 30 mm piece", "computed")
 for i, c in enumerate(motor_screw_pts(MOTOR, RAMP_A)):
-    screw(f"ramp motor {i}", PLATE_OUT - CBORE_H, *c, 1, 8)
+    screw(f"ramp motor {i}", PLATE_OUT - MOTOR_CB, *c, 1, 10)
 BR_SEAT = 82.0
 BR = [(MOTOR[0] + 23 * cos(radians(a)), MOTOR[1] + 23 * sin(radians(a))) for a in (200, 260)]   # clear of the feet's screws
 br = prism(hull([(c, 5.2) for c in BR] + [(MOTOR, 8.5)]), BR_X, BR_X + BR_W)
@@ -417,13 +489,23 @@ CS_HOLE = nt(-10.25, 20.0, -6.75, 6.75)   # body, plus room above it for the cab
 def obround(x0, x1, c, d=6.0, long=10.0):
     "Beam hole, long up and down, so the sensor can be slid into line."
     return prism(hull([((c[0], c[1] - (long - d) / 2), d / 2), ((c[0], c[1] + (long - d) / 2), d / 2)]), x0, x1)
-GATE_SLOT = prism([floor(140, 25), floor(S_GATE + 4, 25), floor(S_GATE + 4, -34), floor(140, -34)], -SLOT_HALF, SLOT_HALF)
+def gate_slot():
+    "The hood's slot: everything the paddle passes, closed to open, with the hood anywhere in its travel (hood at rest)."
+    pts = [G]
+    for d in (0.0, TRAVEL):
+        for k in range(0, 17):
+            th = radians(-GATE_OPEN * k / 16)
+            for r in (0.0, G_DEPTH + FLAG_UP):
+                for t in (-4.0, 1.0):
+                    along, up = r * sin(th) + t * cos(th), r * cos(th) - t * sin(th)
+                    pts.append((G[0] + along * T[0] + up * N[0] - U[0] * d, G[1] + along * T[1] + up * N[1] - U[1] * d))
+    return prism(hull([(p, 1.0) for p in pts], 16), -SLOT_HALF, SLOT_HALF)
 for side, lab in ((1, "right"), (-1, "left")):
     sp = lambda a, b: sorted((side * a, side * b))
     wall = prism(WALL_PTS, *sp(HALF_CH, PLATE_IN))
     fl = prism([floor(0, 0), floor(S_LIP, 0), floor(S_LIP, -FLOOR_T), floor(0, -FLOOR_T)], *sp(0.0, HALF_CH + 0.1))
     half = fuse(wall, fl)
-    tools = [SWEEP, mouth_cut(side), GATE_SLOT, obround(*sp(40, 70), BEAM)]
+    tools = [SWEEP, mouth_cut(side), obround(*sp(40, 70), BEAM)]
     for c in TRAY_SCREWS.values():
         tools += [xcyl(*sp(PLATE_IN - INSERT_L - 0.5, PLATE_IN + 1), *c, INSERT_HOLE / 2), xcyl(*sp(50.4, PLATE_IN), *c, SCREW_CLEAR / 2)]
     if side < 0:
@@ -440,9 +522,7 @@ def hood_profile(inner_in, outer):
         pts += [floor(s0, 0)] + arc(CC, RC, 46, 5, 10) + [hood_pt(p) for p in range(8, 66, 3)] + [hood_pt(65)]
     else:
         pts += [floor(s0, 6)] + [hood_pt(p, RH - inner_in) for p in range(3, 66, 2)] + [hood_pt(65, RH - inner_in)]
-    pad = 2.0 if outer == SHELL_T else 0.0      # thicker back under the strap, so an insert keeps 2.5 mm of skin
-    pts += [hood_pt(p, RH + outer) for p in (65, 59, 53, 47, 44.5)] + [hood_pt(p, RH + outer + pad) for p in (44, 38, 32, 26, 20)]
-    pts += [hood_pt(p, RH + outer) for p in (19.5, 14, 8, 5)] + arc(CC, RC - outer, 5, 46, 10) + [floor(s0, -outer)]
+    pts += [hood_pt(p, RH + outer) for p in (65, 59, 53, 47, 44, 38, 32, 26, 20, 14, 8, 5)] + arc(CC, RC - outer, 5, 46, 10) + [floor(s0, -outer)]
     return pts
 
 SHELL_T, FL_IN = 4.5, 15.0
@@ -457,35 +537,37 @@ def horn_slot():
 FL_X0, FL_X1 = 50.0, 55.0
 PIN_PHI = (16.0, 56.0)
 PINS = [hood_pt(p, RH - 8.0) for p in PIN_PHI]
-STRAP_PHI = (20.0, 44.0)
+# the two halves are joined under the crest, below where the paddle goes
+STRAP_S, PAD_T, STRAP_T = (188.8, 200.0), 7.0, 4.0     # along the floor; the back of the pad below it; the strap
+STRAP_S_SCREW, STRAP_X = 194.4, (9.0, 21.0)
+def crest_box(h0, h1, x0, x1):
+    return prism([floor(STRAP_S[0], h0), floor(STRAP_S[1], h0), floor(STRAP_S[1], h1), floor(STRAP_S[0], h1)], x0, x1)
 for side, lab in ((1, "right"), (-1, "left")):
     sp = lambda a, b: sorted((side * a, side * b))
     shell = prism(hood_profile(0, SHELL_T), *sp(0.0, FL_X0 + 0.1))
     fl = prism(hood_profile(FL_IN, SHELL_T), *sp(FL_X0, FL_X1))
-    h = fuse(shell, fl)
+    h = fuse(shell, fl, crest_box(-PAD_T, -SHELL_T + 0.3, *sp(0.0, FL_X1)))
     tools = []
     for c in PINS:
         tools.append(xcyl(*sp(FL_X1 - INSERT_L, FL_X1 + 1), *c, INSERT_HOLE / 2))
-    for phi in (26.0, 38.0):
-        d = (-sin(radians(phi)), -cos(radians(phi)))
-        q = hood_pt(phi, RH + 2.5)
-        tools.append(Solid.make_cylinder(INSERT_HOLE / 2, INSERT_L + 0.3, Plane(origin=(side * 12.0, q[0], q[1]), z_dir=(0, d[0], d[1]))))
-    h = cut(h, GATE_SLOT, *tools, *(horn_slot() if side < 0 else []), *letter("R" if side > 0 else "L", side * FL_X1, side, hood_pt(36, RH - 6)[0] - side * 3.5, hood_pt(36, RH - 6)[1] - 5))
+    q = floor(STRAP_S_SCREW, -PAD_T)
+    for x in STRAP_X:
+        tools.append(Solid.make_cylinder(INSERT_HOLE / 2, INSERT_L + 0.3, Plane(origin=(side * x, q[0], q[1]), z_dir=(0, N[0], N[1]))))
+    h = cut(h, gate_slot(), *tools, *(horn_slot() if side < 0 else []), *letter("R" if side > 0 else "L", side * FL_X1, side, hood_pt(36, RH - 6)[0] - side * 3.5, hood_pt(36, RH - 6)[1] - 5))
     printed(f"hood half {lab}", h, (0, 90 * side, 0), walls=4, infill=25, moves="hood")
-strap = prism([hood_pt(p, RH + SHELL_T + 2.0) for p in (20, 26, 32, 38, 44)] + [hood_pt(p, RH + SHELL_T + 6.0) for p in (44, 38, 32, 26, 20)], -20.0, 20.0)
+strap = crest_box(-PAD_T - STRAP_T, -PAD_T, -28.0, 28.0)
 for side, lab in ((1, "right"), (-1, "left")):
-    for j, phi in enumerate((26.0, 38.0)):
-        d = (-sin(radians(phi)), -cos(radians(phi)))
-        q = hood_pt(phi, RH + 2.5)
-        pl = Plane(origin=(side * 12.0, q[0], q[1]), z_dir=(0, d[0], d[1]))
-        strap = cut(strap, Solid.make_cylinder(SCREW_CLEAR / 2, 14.0, pl))
+    for j, x in enumerate(STRAP_X):
+        q = floor(STRAP_S_SCREW, -PAD_T)
+        pl = Plane(origin=(side * x, q[0], q[1]), z_dir=(0, N[0], N[1]))
+        strap = cut(strap, Solid.make_cylinder(SCREW_CLEAR / 2, 14.0, Plane(origin=(side * x, *floor(STRAP_S_SCREW, -PAD_T - STRAP_T - 2)), z_dir=(0, N[0], N[1]))))
         ins = cut(Solid.make_cylinder(INSERT_HOLE / 2, INSERT_L, pl), Solid.make_cylinder(1.5, INSERT_L, pl))
         bought(f"insert hood strap {lab} {j}", ins, "M3 heat-set insert, 4 long", moves="hood")
-        seat = hood_pt(phi, RH + SHELL_T + 6.0)
-        head = Solid.make_cylinder(2.75, 3.0, Plane(origin=(side * 12.0, seat[0], seat[1]), z_dir=(0, d[0], d[1])))
-        shank = Solid.make_cylinder(1.5, 8.0, Plane(origin=(side * 12.0, seat[0], seat[1]), z_dir=(0, -d[0], -d[1])))
+        seat = floor(STRAP_S_SCREW, -PAD_T - STRAP_T)
+        head = Solid.make_cylinder(2.75, 3.0, Plane(origin=(side * x, seat[0], seat[1]), z_dir=(0, -N[0], -N[1])))
+        shank = Solid.make_cylinder(1.5, 8.0, Plane(origin=(side * x, seat[0], seat[1]), z_dir=(0, N[0], N[1])))
         bought(f"screw hood strap {lab} {j}", fuse(head, shank), "M3x8 socket head", moves="hood")
-printed("hood joint strap", strap, (0, 90, 0), infill=40, moves="hood")
+printed("hood joint strap", strap, (46, 0, 0), infill=40, moves="hood")
 
 # ---------------------------------------------------------------- hood guide pins, band posts, bands
 ANCHORS = [add(c, U, -60.0) for c in PINS]
@@ -654,6 +736,7 @@ LEAD = (-22.0, 156.0)        # right break beam's lead goes in here, under the f
 def side_plate(side):
     sp = lambda a, b: sorted((side * a, side * b))
     circles = [(A, 14), (MG, 14), (MOTOR, 24), (R1, 10), (R2, 10), (R3, 10), (G, 12), (COLOUR, 11), (TRAY_SCREWS["low"], 7)]
+    circles += [(c, 7) for c in BRACE_SCREWS]
     circles += [(CS_TIE, 6)] + [(c, 7) for c in [(BEAM[0], BEAM[1] - BEAM_TIE_Z), (BEAM[0], BEAM[1] + BEAM_TIE_Z)]]
     circles += [((y + o, RAIL_TOP + 8), 8) for y in FEET_Y for o in (-4, 16)]
     circles += [(foot_screw_pt(y), 7) for y in FEET_Y] + [(c, 7) for c in ARM_SCREWS + SPARE_ANCHORS + ZIPS] + [(IDLER, 8), (LEAD, 6)]
@@ -674,7 +757,7 @@ def side_plate(side):
     for c in (A, MG, R1, R2, R3):
         tools.extend(seat_cut(PLATE_IN, side, *c, PLATE_OUT))
     thru(G, 8.3) if side > 0 else None
-    for c in STANDOFFS + ANCHORS + SPARE_ANCHORS + ARM_SCREWS:
+    for c in STANDOFFS + ANCHORS + SPARE_ANCHORS + ARM_SCREWS + BRACE_SCREWS:
         ins(c)
     for c in ZIPS:
         thru((c[0], c[1] - 4), 4.0); thru((c[0], c[1] + 4), 4.0)
@@ -703,7 +786,8 @@ def side_plate(side):
         thru(IDLER_IN, SCREW_CLEAR); thru(IDLER_OUT, SCREW_CLEAR)
         thru(LEAD, 5.0)
         for c in motor_screw_pts(MOTOR, RAMP_A):
-            cbore(c)
+            thru(c, SCREW_CLEAR)
+            tools.append(xcyl(*sp(PLATE_OUT - MOTOR_CB, PLATE_OUT + 1), *c, CBORE_D / 2))
         for c in BR:
             ins(c)
     else:
@@ -755,7 +839,9 @@ for j, y in enumerate(RAIL_Y):
         fc = foot_screw_pt(y)
         ft = cut(ft, xcyl(*sp(55, 90), *fc, SCREW_CLEAR / 2), Solid.make_cylinder(SCREW_CLEAR / 2, 10, Plane((fx, y, z0 - 1))),
                  *letter("R" if side > 0 else "L", side * (PLATE_OUT + 6), side, fc[0] - side * 3.5, z0 + 10))
-        printed(f"foot {j} {lab}", ft, (90, 0, 0), walls=4, infill=50)
+        if j == 1 and side < 0:       # the ramp motor backs out past here
+            ft = cut(ft, box(-86.0, -62.0 + 0.01, y - 30.0, -13.4, 106.0, 124.0))
+        printed(f"foot {j} {lab}", ft, (-90, 0, 0) if j == 1 and side < 0 else (90, 0, 0), walls=4, infill=50)
         screw(f"foot {j} {lab} side", side * (PLATE_OUT + 6), *fc, side, 12)
         insert(f"foot {j} {lab}", *sp(PLATE_OUT - INSERT_L, PLATE_OUT), *fc)
         bought(f"screw foot {j} {lab} down", zscrew(fx, y, z0 + 8, -1, 12), "M3x12 socket head")
@@ -886,7 +972,18 @@ pose("three big nectar", balls=[(f"big nectar {k + 1}", r, path(gate_s(r) - k * 
 r = BALLS["small pollen"] / 2
 d = lift(r)
 pose("follower gate closed", balls=[("small pollen fed", r, on_hood(35, r, d)), ("small pollen next", r, path(124, r))])
-pose("follower gate half", gate=GATE_OPEN / 2, balls=[("small pollen fed 2", r, on_hood(35, r, d)), ("small pollen next 2", r, path(124, r))])
+pose("follower gate half", gate=GATE_OPEN / 2, balls=[("small pollen next 2", r, path(150, r))])      # the fed ball has left; the follower is 23 mm on
+# the gate moving with a ball waiting at it, hood at rest and pushed out; and with a follower that has coasted up to it
+for k in (1, 2, 3, 4):
+    deg = round(-GATE_OPEN * k / 4)
+    for label in ("small pollen", "big pollen", "small nectar", "big nectar"):
+        r = BALLS[label] / 2
+        pose(f"gate {deg} waiting {label}", gate=GATE_OPEN * k / 4, balls=[(label, r, path(gate_s(r), r))])
+    for label in ("small nectar", "big nectar"):
+        r = BALLS[label] / 2
+        pose(f"gate {deg} waiting {label} hood out", hood=TRAVEL, gate=GATE_OPEN * k / 4, balls=[(label, r, path(gate_s(r), r))])
+    r = BALLS["small pollen"] / 2
+    pose(f"gate {deg} follower late", gate=GATE_OPEN * k / 4, balls=[("small pollen late", r, path(180.0, r))])
 for name, (hd, balls) in BALL_AT.items():
     for label, r, c in balls:
         keep_ = Solid.make_sphere(r, Plane((0, c[0], c[1])))
@@ -908,6 +1005,7 @@ for tag, poses_, shift in (("rest", REST, 0.0), ("stretched", MOVED, TRAVEL)):
             bought(f"band {tag} {lab} {i}", band, "thin rubber band, single loop, about 1 N at rest", "assumed", poses=poses_)
 
 OK += [
+    ("gate flag", "keepout hood travel", "it turns in the hood's own slot"),
     ("ball *", "flywheel wheel *", "the wheel squeezes the ball: that is the launch"),
     ("screw *", "insert *", "thread"),
     ("screw foot*", "nut foot*", "thread"),
@@ -922,8 +1020,6 @@ OK += [
     ("sleeve guide *", "keepout hood travel", "rides with the hood"),
     ("screw hood pin *", "keepout hood travel", "rides with the hood"),
     ("insert hood pin *", "keepout hood travel", "rides with the hood"),
-    ("insert hood strap *", "keepout hood travel", "the hood's own room"),
-    ("screw hood strap *", "keepout hood travel", "the hood's own room"),
     ("zip tie *", "beam sensor *", "tie round it"),
     ("zip tie colour sensor", "colour sensor", "tie over the flange"),
     ("band *", "sleeve *", "band hooked on the sleeve"),
