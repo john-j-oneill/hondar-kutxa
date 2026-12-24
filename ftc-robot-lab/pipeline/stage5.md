@@ -5,6 +5,7 @@ The rest of the chosen robot in CAD, joined, checked and reviewed as one machine
 | Step | Agent | Model | Writes (in `designs/<concept>/robot/`) |
 |---|---|---|---|
 | R1 | `part-measurer`, and `parts-researcher` for prices | Sonnet | real sizes in `inventory/dimensions.csv`, missing prices in `prices.csv` |
+| R1b | the stage 4 mechanism's `cad-modeler` | Sonnet | that CAD corrected to R1's real sizes, before anything is built round it |
 | R2 | `integrator` | Sonnet | `interfaces.md`, `robot.json`: the modules, and where they meet |
 | R3 | `cad-modeler`, one per new module | Sonnet | `<module>/cad/`; `scripts/cad.py` checks each |
 | R4 | `scripts/robot.py`, then `integrator` in join mode | Sonnet | `cad/`, `figures.json`, `bom.csv`; `joining.md` says who fixes each clash |
@@ -13,7 +14,7 @@ The rest of the chosen robot in CAD, joined, checked and reviewed as one machine
 | R7 | `integrator` in join mode again, then `build-writer` | Sonnet | `joining.md` and `interfaces.md` as fixed; then `build_guide.md`, `software.md` |
 | R8 | main session | | `designs/stage5.md`, one viewer page |
 
-With two new modules that is 15 agent runs per robot. R3's runs go together, and so do R5's and R6's.
+With two new modules that is 16 agent runs per robot. R3's runs go together, and so do R5's and R6's.
 
 ## Rules for the main session
 

@@ -7,7 +7,7 @@ model: sonnet
 
 You replace guesses with sizes from the real part. You'll be given a list of part numbers, and perhaps a design to compare.
 
-1. Run `python3 scripts/library.py`. For a REV part that isn't in `inventory/library.csv`, use `--add <part number>`. For another vendor, look for the file's address on its own site. If there's no file, put the part on your "please add" list for the coach. Don't guess, and don't search for memory's sake.
+1. Run `python3 scripts/library.py`. For a REV or goBILDA part that isn't in `inventory/library.csv`, use `--add <part number>`. For another vendor, look for the file's address on its own site. If there's no file, put the part on your "please add" list for the coach. Don't guess, and don't search for memory's sake.
 2. Read each part's `inventory/library/<part>.json`: overall size, and every round hole and boss in the model's own axes. Read the drawing too: its dimensions and tolerances win over the model. Where they differ, record both.
 3. Look closer with short build123d scripts when the summary isn't enough: which side a feature is on, a hex socket's depth, where the shaft sits against the mounting holes, which edge a connector is on. Load one big model at a time. A picture settles most doubts about orientation.
 4. Update `inventory/dimensions.csv`. In `notes`, describe the part so a modeler can draw it without the file: a named origin and axes, then hole sizes, spacing and depth, shaft position, bore, connector sides. Set `source` to the file's address and `seen` to `vendor model` or `vendor drawing`. Keep the columns and valid CSV.

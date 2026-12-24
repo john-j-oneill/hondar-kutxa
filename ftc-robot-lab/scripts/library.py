@@ -3,13 +3,14 @@
 
     python3 scripts/library.py                    everything in inventory/library.csv
     python3 scripts/library.py REV-31-1387 ...    only these
-    python3 scripts/library.py --add REV-41-1431  add a REV part if REV has files for it, then fetch it
+    python3 scripts/library.py --add REV-41-1431 1309-0016-2005
+                                                  add REV or goBILDA parts, if the vendor has files, then fetch
 
 Files land in inventory/library/, which Git ignores: they belong to the vendor. A file you put there
 yourself, named <part number>.STEP or .pdf, is used as it is. Each model is measured into <part number>.json:
 its size and every round hole and boss, in the model's own axes. Exits 1 if a file is missing or has changed.
 """
-import csv, hashlib, io, json, subprocess, sys, zipfile
+import csv, hashlib, io, json, re, subprocess, sys, zipfile
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
@@ -17,6 +18,7 @@ INV = Path(__file__).resolve().parent.parent / "inventory"
 LIST, LIB = INV / "library.csv", INV / "library"
 COLS = ["part_number", "file", "url", "inside_zip", "sha256"]
 REV = "https://www.revrobotics.com/content"
+GOBILDA = "https://www.gobilda.com/content/step_files"
 
 
 def get(url):
@@ -26,6 +28,21 @@ def get(url):
 
 def real(data, name):
     return data[:4] == b"%PDF" if name.lower().endswith("pdf") else data[:9] == b"ISO-10303"
+
+
+def offered(n):
+    """The files a vendor has for a part number: (file name here, url, name inside the zip)."""
+    if re.fullmatch(r"\d{4}-\d{4}-\d{4}", n):
+        data = get(url := f"{GOBILDA}/{n}.zip")
+        if data[:2] != b"PK":
+            return []
+        inside = [i for i in zipfile.ZipFile(io.BytesIO(data)).namelist() if i.lower().endswith((".step", ".stp"))]
+        inside = [i for i in inside if "joined" not in i] or inside     # "joined" is the same part as one lump
+        if len(inside) == 1:
+            return [(f"{n}.STEP", url, inside[0])]
+        return [(f"{n}_{Path(i).stem.replace(' assembly', '').replace(' ', '-')}.STEP", url, i) for i in inside]
+    urls = (f"{n}.STEP", f"{REV}/cad/{n}.STEP"), (f"{n}.pdf", f"{REV}/docs/{n}-DR.pdf")
+    return [(f, u, "") for f, u in urls if real(get(u), f)]
 
 
 def fetch(row):
@@ -84,12 +101,11 @@ def main(args):
     rows = list(csv.DictReader(LIST.open())) if LIST.exists() else []
     if "--add" in args:
         args.remove("--add")
-        for n in args:
-            for file, url in ((f"{n}.STEP", f"{REV}/cad/{n}.STEP"), (f"{n}.pdf", f"{REV}/docs/{n}-DR.pdf")):
-                if not any(r["file"] == file for r in rows) and real(get(url), file):
-                    rows.append(dict(zip(COLS, (n, file, url, "", ""))))
-            if not any(r["part_number"] == n for r in rows):
-                print(f"{n}: REV has no files under that number")
+        with ThreadPoolExecutor(4) as pool:
+            for n, found in zip(args, pool.map(offered, args)):
+                rows += [dict(zip(COLS, (n, f, u, i, ""))) for f, u, i in found if not any(r["file"] == f for r in rows)]
+                if not any(r["part_number"] == n for r in rows):
+                    print(f"{n}: got no files for that number. The vendor has none, or the network refuses its site")
     want = [r for r in rows if not args or r["part_number"] in args]
     with ThreadPoolExecutor(6) as pool:
         got = list(pool.map(fetch, want))
