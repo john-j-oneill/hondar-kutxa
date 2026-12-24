@@ -250,7 +250,8 @@ public class AutoTest {
         check(!t.r.still(t.r.left, t.r.right), "test setup: no load keeps the robot driving at 28.8 s. " + t.r.state());
         t.run(0.4);
         t.r.checkAllOff("29 s into AUTO");
-        t.r.during(3, () -> t.r.still(t.r.left, t.r.right, t.r.intake, t.r.fly), "after 29 s nothing may start");
+        RobotSim r = t.r;
+        r.during(3, () -> r.still(r.left, r.right, r.intake, r.fly), "after 29 s nothing may start");
     }
 
     public void stopWhileAutoFeedsClosesTheGate() throws Exception {
