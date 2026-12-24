@@ -33,6 +33,7 @@ Rules:
 - For every part on a motor, servo or shaft, say what turns it and what stops it sliding off. A smooth hole pushed on a servo spline is neither: screw the part to the servo's horn. Check that a screw's head is bigger than the hole it sits on.
 - A steel shaft turning in a printed hole needs a bearing, unless you show with numbers that it stays cool.
 - Mounting holes on a bought part come from its drawing, with their angle to the part's shape. If the angle isn't recorded, mark it `assumed`.
+- Put in every neighbouring part from `layout.json` that comes near yours as a `field` part, walls and funnels too. List any you left out in `cad.md`.
 - **Never invent** a bought part's size. Use the inventory files; if it's missing, mark it `assumed` and list it to be measured.
 - Real problems stay visible. Don't hide a clash with `OK`, delete the part, or shrink a bought part to pass.
 - Look at your model. Make pictures with `scripts/cad_view.py ... --shots` into your scratch folder and view several poses, including the cut view. Check that nothing floats and the ball path is open.

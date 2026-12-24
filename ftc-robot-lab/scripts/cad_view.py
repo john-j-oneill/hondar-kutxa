@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Put mechanisms' CAD into one web page that works offline.
 
-    python3 scripts/cad_view.py OUT.html teams/<TEAM>/<GAME>/designs/<concept> ... [--shots DIR]
+    python3 scripts/cad_view.py OUT.html teams/<TEAM>/<GAME>/designs/<concept> ... [--shots DIR [--poses A,B]]
 
-Run scripts/cad.py on each first. --shots also saves pictures of every pose (needs node and Playwright).
+Run scripts/cad.py on each first. --shots also saves pictures of every pose (needs node and Playwright), and
+--poses only of those whose name contains A or B. A picture takes a few seconds.
 """
 import json, subprocess, sys
 from pathlib import Path
@@ -16,6 +17,11 @@ if "--shots" in a:
     i = a.index("--shots")
     shots = Path(a[i + 1]).resolve()
     del a[i:i + 2]
+want = [""]
+if "--poses" in a:
+    i = a.index("--poses")
+    want = a[i + 1].split(",")
+    del a[i:i + 2]
 if len(a) < 2:
     sys.exit(__doc__)
 out, folders = Path(a[0]), [Path(f).resolve() for f in a[1:]]
@@ -25,5 +31,5 @@ out.write_text(page.replace("/*BUNDLE*/", (HERE / "vendor/three-bundle.js").read
 if shots:
     shots.mkdir(parents=True, exist_ok=True)
     jobs = [f"{f.name}-{p}-{v}|r={i}&p={p}&v={v}" + ("&s=1" if v == "cut" else "") for i, (f, d) in enumerate(zip(folders, data))
-            for p in d["poses"] for v in ("corner", "back", "cut")]
+            for p in d["poses"] if any(w in p for w in want) for v in ("corner", "back", "cut")]
     subprocess.run(["node", "-e", SHOT, "x", str(out.resolve()), str(shots), *jobs], check=True)
