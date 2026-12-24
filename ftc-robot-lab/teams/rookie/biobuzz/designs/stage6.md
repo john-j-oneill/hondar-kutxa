@@ -1,16 +1,17 @@
 # Stage 6 results: rookie team, BIOBUZZ
 
-The Java for `tip-the-hive`: driver control, AUTO for both alliances, and a bench program for measuring and tuning. It compiles against the FTC SDK 12.0.0 and passes 154 tests on a pretend robot. **It has never run on a real robot, or been built in Android Studio.**
+The Java for `tip-the-hive`: driver control, AUTO for both alliances, and a bench program for measuring and tuning. It compiles against the FTC SDK 12.0.0 and passes 160 tests on a pretend robot. **It has never run on a real robot, or been built in Android Studio.**
 
 ## What it does
 
 | Program | What it does |
 |---|---|
 | Hive TeleOp | Drive, collect, shoot while a button is held. Everything switches off 119 s after PLAY |
-| Hive AUTO Red / Blue | Drives out 19 in, runs five feed steps for four balls, then parks in the LOADING ZONE. `SHOOT ONLY` can be picked before the match |
+| Hive AUTO Red / Blue | Drives out 19 in, runs five feed steps for four balls, then parks in the LOADING ZONE |
+| Hive AUTO Red / Blue shoot only | The same, but stops after shooting |
 | Hive Bench | Runs one thing at a time, for motor directions, gate positions, feed step, wheel speed and driving distance |
 
-It's 11 files and about 1,570 lines. The numbers to tune are in `Tuning.java`; AUTO's distances and angles are in `AutoBase.java`.
+It's 13 files and about 1590 lines. The numbers to tune are in `Tuning.java`; AUTO's distances and angles are in `AutoBase.java`.
 
 ## What the tests can and can't show
 
@@ -33,7 +34,6 @@ They show the logic is right: the order of things, time limits, what happens whe
 
 ## Still open
 
-- **Which AUTO is the default?** `SHOOT + PARK`, as planned. The drive coach and the code's writer would rather have `SHOOT ONLY` until the route is proven. The coach decides.
 - **AUTO parks by counting wheel turns,** for about 100 inches. Wheel slip adds up.
 - **It can't see the HIVE tip.** If it tips during AUTO's shots, spilled balls could land on the robot.
 - **It can't count balls.** The driver stops at four.
@@ -48,7 +48,7 @@ They show the logic is right: the order of things, time limits, what happens whe
 3. Feed step: 60 mm of ball per step.
 4. Counts per inch, by pushing the robot 40 inches.
 5. Wheel speed. Do stage 5's slow spin-up first, because the towers may shake.
-6. Driving, then AUTO with `SHOOT ONLY`, then the full route.
+6. Driving, then the shoot only AUTO. Pick the full one once it has worked several times running.
 
 Put what you measure in `Tuning.java` and mark it measured.
 

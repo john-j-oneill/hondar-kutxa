@@ -38,6 +38,10 @@ public class InitTest {
 
     public void autoBlueInitMovesNothing() throws Exception { quietInInit(new AutoBlue(), "AUTO blue"); }
 
+    public void autoRedShootOnlyInitMovesNothing() throws Exception { quietInInit(new AutoRedShoot(), "AUTO red shoot only"); }
+
+    public void autoBlueShootOnlyInitMovesNothing() throws Exception { quietInInit(new AutoBlueShoot(), "AUTO blue shoot only"); }
+
     public void benchInitMovesNothingAndSendsNoServo() throws Exception {
         RobotSim r = new RobotSim(new BenchTest());
         pressEverything(r);
@@ -67,6 +71,12 @@ public class InitTest {
         Autonomous red = AutoRed.class.getAnnotation(Autonomous.class), blue = AutoBlue.class.getAnnotation(Autonomous.class);
         check(red.name().equals("Hive AUTO Red") && red.preselectTeleOp().equals("Hive TeleOp"), "AutoRed name or preselected TeleOp is wrong: " + red);
         check(blue.name().equals("Hive AUTO Blue") && blue.preselectTeleOp().equals("Hive TeleOp"), "AutoBlue name or preselected TeleOp is wrong: " + blue);
+        Class<?>[] shoot = {AutoRedShoot.class, AutoBlueShoot.class};
+        String[] names = {"Hive AUTO Red shoot only", "Hive AUTO Blue shoot only"};
+        for (int i = 0; i < 2; i++) {
+            Autonomous a = shoot[i].getAnnotation(Autonomous.class);
+            check(a != null && a.name().equals(names[i]) && a.preselectTeleOp().equals("Hive TeleOp"), shoot[i].getSimpleName() + " should be \"" + names[i] + "\": " + a);
+        }
         check(BenchTest.class.getAnnotation(TeleOp.class) == null && BenchTest.class.getAnnotation(Autonomous.class) == null,
                 "BenchTest must be in the Utility menu only, not pickable for a match");
     }

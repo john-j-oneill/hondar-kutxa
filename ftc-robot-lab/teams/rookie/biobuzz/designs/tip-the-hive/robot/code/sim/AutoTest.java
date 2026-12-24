@@ -3,6 +3,8 @@ import static ftcsim.Sim.*;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import java.util.*;
 import org.firstinspires.ftc.teamcode.AutoBlue;
+import org.firstinspires.ftc.teamcode.AutoBlueShoot;
+import org.firstinspires.ftc.teamcode.AutoRedShoot;
 import org.firstinspires.ftc.teamcode.AutoRed;
 
 /** plan.md section 5. Steps: 1 drive 19, 2 shoot, 3 turn to 47, 4 drive 37, 5 turn 0, 6 drive 52, 7 turn 69, 8 drive 11,
@@ -17,7 +19,7 @@ public class AutoTest {
 
         Trace(OpMode o) throws Exception {
             r = new RobotSim(o).limitServo();
-            if (o instanceof AutoBlue) { r.x = 12.75; r.y = 70.2; r.startHeading = 270; }
+            if (o.getClass().getSimpleName().startsWith("AutoBlue")) { r.x = 12.75; r.y = 70.2; r.startHeading = 270; }
             else { r.x = -12.75; r.y = -70.2; r.startHeading = 90; }
             r.load(67.3, 74.9, 67.3, 74.9);
         }
@@ -279,56 +281,69 @@ public class AutoTest {
         t.r.checkAllOff("Stop during an AUTO drive");
     }
 
-    // ---- the INIT choice
-
-    private static void initTap(RobotSim r, RobotSim.Button b) {
-        b.set(true);
-        r.s.initLoop(0.06);
-        b.set(false);
-        r.s.initLoop(0.06);
-    }
+    // ---- the four programs: the choice is which one is picked on the Driver Station
 
     private static void shootOnly(OpMode o, int side) throws Exception {
-        Trace t = new Trace(o);
-        t.r.s.initLoop(0.1);
-        check(t.r.line("plan").contains("SHOOT + PARK"), "plan should default to SHOOT + PARK: " + t.r.s.screen);
-        initTap(t.r, t.r.down());
-        check(t.r.line("plan").contains("SHOOT ONLY"), "dpad down in INIT: SHOOT ONLY: " + t.r.s.screen);
-        t.r.play();
+        Trace t = played(o);
         t.run(29.5);
-        check(t.r.word("auto").equals("DONE"), "SHOOT ONLY ends DONE. " + t.r.state());
-        check(!t.at.containsKey(3) && !t.at.containsKey(4), "SHOOT ONLY must not go on after step 2, saw steps " + t.at.keySet());
-        near(t.r.travelled, 19, 2, "SHOOT ONLY drives only the 19 in (LEAVE)");
-        near(t.r.x, side * -12.75, 2, "x at the end");
-        near(t.r.y, side * -51, 3, "y at the end");
-        check(t.r.opens == 5 && t.r.thrown == 4, "SHOOT ONLY still shoots: " + t.r.opens + " steps, " + t.r.thrown + " thrown");
-        t.r.checkAllOff("end of SHOOT ONLY");
+        RobotSim r = t.r;
+        check(r.line("plan").contains("SHOOT ONLY"), "plan should say SHOOT ONLY: " + r.s.screen);
+        check(r.word("alliance").equals(side == 1 ? "RED" : "BLUE"), "alliance line: " + r.s.screen);
+        check(r.word("auto").equals("DONE"), "shoot only ends DONE. " + r.state());
+        check(!t.at.containsKey(3) && !t.at.containsKey(4), "shoot only must not go on after step 2, saw steps " + t.at.keySet());
+        near(r.travelled, 19, 2, "shoot only drives just the 19 in (LEAVE)");
+        near(r.x, side * -12.75, 2, "x at the end");
+        near(r.y, side * -51, 3, "y at the end");
+        check(r.opens == 5 && r.thrown == 4 && r.pinched == 0 && r.openedNotReady == 0, "shooting: " + r.opens + " steps, "
+                + r.thrown + " thrown, gate on a ball " + r.pinched + ", opened not ready " + r.openedNotReady);
+        check(t.minHive > 4 && (side == 1 ? t.maxX < 0 : t.minX > 0), "HIVE clearance " + t.minHive + ", or crossed the middle line");
+        r.checkAllOff("end of shoot only");
     }
 
-    public void shootOnlyRedStaysAfterShooting() throws Exception { shootOnly(new AutoRed(), 1); }
+    public void redShootOnlyStaysAfterShooting() throws Exception { shootOnly(new AutoRedShoot(), 1); }
 
-    public void shootOnlyBlueStaysAfterShooting() throws Exception { shootOnly(new AutoBlue(), -1); }
+    public void blueShootOnlyStaysAfterShooting() throws Exception { shootOnly(new AutoBlueShoot(), -1); }
 
-    private static void downThenUp(OpMode o, int side) throws Exception {
+    public void theParkProgramsSayShootAndPark() throws Exception {
+        for (OpMode o : new OpMode[] {new AutoRed(), new AutoBlue()}) {
+            Trace t = played(o);
+            t.run(0.2);
+            check(t.r.line("plan").contains("SHOOT + PARK"), o.getClass().getSimpleName() + " plan line: " + t.r.s.screen);
+        }
+    }
+
+    /** Presses every dpad direction during INIT, then plays. */
+    private static Trace afterDpadInInit(OpMode o) throws Exception {
         Trace t = new Trace(o);
-        initTap(t.r, t.r.down());
-        initTap(t.r, t.r.up());
-        check(t.r.line("plan").contains("SHOOT + PARK"), "dpad up in INIT: SHOOT + PARK: " + t.r.s.screen);
+        for (RobotSim.Button b : new RobotSim.Button[] {t.r.down(), t.r.up(), t.r.dLeft(), t.r.dRight(), t.r.down()}) {
+            b.set(true);
+            t.r.s.initLoop(0.1);
+            b.set(false);
+            t.r.s.initLoop(0.1);
+        }
         t.r.play();
         t.run(29.5);
-        check(t.r.word("auto").equals("DONE"), "route should finish. " + t.r.state());
+        check(t.r.word("auto").equals("DONE"), "should finish. " + t.r.state());
+        return t;
+    }
+
+    private static void parksAnyway(OpMode o, int side) throws Exception {
+        Trace t = afterDpadInInit(o);
+        check(t.r.line("plan").contains("SHOOT + PARK"), "dpad in INIT must change nothing: " + t.r.s.screen);
         route(t, side);
     }
 
-    public void dpadUpBringsBackTheParkRed() throws Exception { downThenUp(new AutoRed(), 1); }
-
-    public void dpadUpBringsBackTheParkBlue() throws Exception { downThenUp(new AutoBlue(), -1); }
-
-    public void dpadAfterPlayChangesNothing() throws Exception {
-        Trace t = played(new AutoRed());
-        t.run(0.2);
-        t.r.tap(t.r.down());
-        t.run(29);
-        route(t, 1);
+    private static void staysAnyway(OpMode o) throws Exception {
+        Trace t = afterDpadInInit(o);
+        check(t.r.line("plan").contains("SHOOT ONLY"), "dpad in INIT must change nothing: " + t.r.s.screen);
+        near(t.r.travelled, 19, 2, "shoot only after dpad presses in INIT");
     }
+
+    public void dpadInInitChangesNothingRed() throws Exception { parksAnyway(new AutoRed(), 1); }
+
+    public void dpadInInitChangesNothingBlue() throws Exception { parksAnyway(new AutoBlue(), -1); }
+
+    public void dpadInInitChangesNothingRedShootOnly() throws Exception { staysAnyway(new AutoRedShoot()); }
+
+    public void dpadInInitChangesNothingBlueShootOnly() throws Exception { staysAnyway(new AutoBlueShoot()); }
 }

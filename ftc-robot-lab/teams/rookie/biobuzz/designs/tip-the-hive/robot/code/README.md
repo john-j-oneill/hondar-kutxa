@@ -10,7 +10,7 @@ In `TeamCode/src/main/java/org/firstinspires/ftc/teamcode/`:
 |---|---|
 | `Tuning.java` | the numbers you change. Start here |
 | `TipTeleOp.java` | driver control ("Hive TeleOp"): buttons, buzzes, match timer |
-| `AutoBase.java` | the AUTO steps. `AutoRed.java` and `AutoBlue.java` only name the alliance |
+| `AutoBase.java` | the AUTO steps. `AutoRed`, `AutoBlue`, `AutoRedShoot` and `AutoBlueShoot` are the four programs that run them |
 | `BenchTest.java` | "Hive Bench": try one motor or the gate at a time |
 | `Robot.java` | puts the parts below together |
 | `Drive.java` | the two drive wheels |
@@ -81,9 +81,16 @@ While shooting, check the gate never closes onto a ball. If balls stop short of 
 
 ## AUTO, only after all of that
 
-Start with the back against your wall, square, 4 POLLEN loaded (red: audience wall, X -12.75; blue: far wall, X +12.75). During INIT, **dpad down = SHOOT ONLY**, dpad up = SHOOT + PARK. The screen's `plan` line shows which. It starts on SHOOT + PARK.
+Start with the back against your wall, square, 4 POLLEN loaded (red: audience wall, X -12.75; blue: far wall, X +12.75). Pick the program on the Driver Station before every match:
 
-**Use SHOOT ONLY until the full route has worked several times running.** SHOOT ONLY drives out 19 in, shoots and stops. The route has only been checked on paper: try it with no partner robot, a hand on Stop, and watch for the HIVE frame. Distances and headings are in the `STEPS` list in `AutoBase.java`; speeds and turn settings (`AUTO_POWER`, `TURN_KP` and friends) are in `Tuning.java`. If a drive or turn gets stuck or takes too long, AUTO stops for good and says `ABORTED`.
+| Program | Does |
+|---|---|
+| Hive AUTO Red shoot only, Hive AUTO Blue shoot only | drives out 19 in, shoots, stops |
+| Hive AUTO Red, Hive AUTO Blue | the same, then drives the route and parks |
+
+The screen's `plan` line says `SHOOT ONLY` or `SHOOT + PARK`.
+
+**Use the shoot only programs until the full route has worked several times running.** The route has only been checked on paper: try it with no partner robot, a hand on Stop, and watch for the HIVE frame. Distances and headings are in the `STEPS` list in `AutoBase.java`; speeds and turn settings (`AUTO_POWER`, `TURN_KP` and friends) are in `Tuning.java`. If a drive or turn gets stuck or takes too long, AUTO stops for good and says `ABORTED`.
 
 ## Controls card (gamepad 1)
 
@@ -99,6 +106,8 @@ Start with the back against your wall, square, 4 POLLEN loaded (red: audience wa
 | right bumper (hold) | shoot (press A first) |
 | Y | backup flywheel, only after `FAILED` |
 | X | stop everything |
+
+In AUTO no buttons do anything: your choice is the program you pick.
 
 | Buzz | Means |
 |---|---|
