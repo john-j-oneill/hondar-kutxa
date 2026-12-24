@@ -99,6 +99,8 @@ public final class Tuning {
     public static final double TURN_MIN = 0.12;         // power, ASSUMED
     public static final double TURN_MAX = 0.35;         // power, ASSUMED
     public static final double TURN_TOL_DEG = 3;        // close enough, degrees, ASSUMED
+    // Facing this many degrees away from a straight drive's heading means something is badly wrong. ASSUMED.
+    public static final double OFF_COURSE_DEG = 25;
     public static final double SETTLE_S = 0.25;         // pause after each move, seconds, ASSUMED
     /** Feed steps in AUTO. COMPUTED: 4 balls and one spare. */
     public static final int AUTO_FEEDS = 5;

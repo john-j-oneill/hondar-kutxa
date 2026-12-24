@@ -128,7 +128,7 @@ public abstract class AutoBase extends OpMode {
             shoot(now);
         } else if (time - stepStart >= now.limit) {
             finish("ABORTED TIMEOUT");  // we no longer know where we are, so don't drive on
-        } else if (stuck()) {
+        } else if (stuck() || offCourse(now)) {
             finish("ABORTED STUCK");
         } else if (now.kind == Kind.DRIVE) {
             driveStraight(now);
@@ -203,6 +203,14 @@ public abstract class AutoBase extends OpMode {
             rightSeenAt = time;
         }
         return time - leftSeenAt >= Tuning.STALL_S || time - rightSeenAt >= Tuning.STALL_S;
+    }
+
+    /**
+     * A drive encoder that comes unplugged makes its wheel run flat out, and steering then takes that side's
+     * power away, so stuck() can't see it. The robot swinging off its heading gives it away.
+     */
+    private boolean offCourse(Step now) {
+        return now.kind == Kind.DRIVE && Math.abs(headingError(now.heading)) > Tuning.OFF_COURSE_DEG;
     }
 
     private void settle() {
