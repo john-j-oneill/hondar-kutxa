@@ -1,0 +1,170 @@
+package org.firstinspires.ftc.teamcode;
+
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
+import java.util.Locale;
+
+/**
+ * Shooting, and the gate servo. While shoot is held: wait for the flywheel, open the gate,
+ * run one feed step, close the gate, and go round again.
+ */
+public class Shooter {
+    public enum State { IDLE, WAIT, OPENING, FEEDING, CLOSING, BLOCKED }
+
+    private final Servo gate;
+    private final Flywheel flywheel;
+    private final Intake intake;
+    private State state = State.IDLE;
+    private double since;               // when the current state began
+    private boolean held;
+    private boolean fed;                // a feed step ran on this trip round
+    private boolean jammed;             // that feed step stalled
+    private int feeds;
+    private String note = "";
+
+    public Shooter(HardwareMap hardwareMap, Flywheel flywheel, Intake intake) {
+        // The servo is not moved here, so building the robot never moves anything.
+        gate = hardwareMap.get(Servo.class, "gate");
+        this.flywheel = flywheel;
+        this.intake = intake;
+    }
+
+    public void setHeld(boolean shootHeld) {
+        held = shootHeld;
+    }
+
+    public void update(double time) {
+        switch (state) {
+            case IDLE:
+                if (held) {
+                    note = "";
+                    enter(State.WAIT, time);
+                }
+                break;
+            case WAIT:
+                if (!held) {
+                    enter(State.IDLE, time);
+                } else if (flywheel.ready()) {
+                    fed = false;
+                    jammed = false;
+                    enter(State.OPENING, time);
+                } else if (time - since >= Tuning.WAIT_LIMIT_S) {
+                    note = "flywheel not ready: press A first";
+                    enter(State.BLOCKED, time);
+                }
+                break;
+            case OPENING:
+                if (!held || !flywheel.running()) {
+                    enter(State.CLOSING, time);
+                } else if (time - since >= Tuning.GATE_S) {
+                    intake.startFeed(time);
+                    fed = intake.feeding();
+                    jammed = intake.stalled();
+                    enter(State.FEEDING, time);
+                }
+                break;
+            case FEEDING:
+                // Letting go of shoot does not cut a step short: half a step leaves a ball in the gate.
+                if (!flywheel.running()) {
+                    intake.stop(time);
+                    enter(State.CLOSING, time);
+                } else if (intake.stalled()) {
+                    jammed = true;
+                    note = "intake stalled while feeding";
+                    enter(State.CLOSING, time);
+                } else if (!intake.feeding()) {
+                    if (intake.feedTimedOut()) {
+                        note = "feed step hit its time limit";
+                    }
+                    enter(State.CLOSING, time);
+                }
+                break;
+            case CLOSING:
+                if (time - since >= Tuning.GATE_S) {
+                    finishTrip(time);
+                }
+                break;
+            case BLOCKED:
+                if (!held) {
+                    note = "";          // the driver has seen it
+                    enter(State.IDLE, time);
+                }
+                break;
+            default:
+                enter(State.IDLE, time);
+                break;
+        }
+        moveGate();
+    }
+
+    private void finishTrip(double time) {
+        if (fed) {
+            feeds++;
+            fed = false;
+        }
+        if (jammed) {
+            enter(State.BLOCKED, time);
+        } else if (held) {
+            enter(State.WAIT, time);
+        } else {
+            enter(State.IDLE, time);
+        }
+    }
+
+    /** Gives up shooting: gate closed now. The caller also stops the intake. */
+    public void stop(double time) {
+        held = false;
+        fed = false;
+        jammed = false;
+        if (state != State.IDLE) {
+            if (intake.feeding()) {
+                intake.stop(time);
+            }
+            enter(State.IDLE, time);
+        }
+        moveGate();
+    }
+
+    private void enter(State next, double time) {
+        state = next;
+        since = time;
+    }
+
+    private void moveGate() {
+        gate.setPosition(gateOpen() ? Tuning.GATE_OPEN : Tuning.GATE_CLOSED);
+    }
+
+    public boolean gateOpen() {
+        return state == State.OPENING || state == State.FEEDING;
+    }
+
+    /** True while the shooter is in charge of the intake. */
+    public boolean busy() {
+        return state != State.IDLE && state != State.BLOCKED;
+    }
+
+    public boolean blocked() {
+        return state == State.BLOCKED;
+    }
+
+    /** Feed steps run since the OpMode started. */
+    public int feeds() {
+        return feeds;
+    }
+
+    /** Why the last shot went wrong, or "" if nothing did. */
+    public String note() {
+        return note;
+    }
+
+    public String status() {
+        return String.format(Locale.US, "%s feeds=%d at=%.1f", state, feeds, since);
+    }
+
+    // ---- only for the bench test ----
+
+    /** Sends the gate to any position, to find the open and closed values. */
+    public void benchGate(double position) {
+        gate.setPosition(position);
+    }
+}
