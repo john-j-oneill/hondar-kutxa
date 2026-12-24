@@ -13,3 +13,6 @@ opencode.json
 # rebuilt by scripts/cad.py and robot.py
 teams/**/cad/step/
 teams/**/cad/view.json
+
+# vendors own these; scripts/library.py downloads them
+inventory/library/

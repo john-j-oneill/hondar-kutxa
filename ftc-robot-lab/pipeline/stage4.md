@@ -5,6 +5,7 @@ Real CAD for the part of each chosen robot most likely to fail, ready to print a
 | Step | Agent | Model | Writes |
 |---|---|---|---|
 | M1 | main session | | picks the mechanism: the one most points depend on, whose failure would sink the robot |
+| M1 | `part-measurer`, one per team | Sonnet | real sizes of the bought parts, in `inventory/dimensions.csv` |
 | M2 | `cad-modeler`, one per mechanism | Sonnet | `designs/<concept>/cad/model.py`, `cad.md` |
 | M2 | `scripts/cad.py` | | `cad/print/`, `cad/step/`, `report.json`: fit, overlaps, printer size, overhangs, time and filament |
 | M3 | `structures`, `assembly` and `mechanism-skeptic` in CAD mode, one each | Sonnet | `cad/reviews/` |
@@ -12,7 +13,7 @@ Real CAD for the part of each chosen robot most likely to fail, ready to print a
 | M5 | `test-planner` | Sonnet | `cad/test_plan.md`, `test_results.csv` |
 | M6 | main session | | `designs/stage4.md`, one viewer page |
 
-That is six agent runs per mechanism. M3's three can go together, and M5 can't start before M4.
+That is six agent runs per mechanism, and one per team to measure parts. M3's three can go together, and M5 can't start before M4.
 
 ## Rules for the main session
 

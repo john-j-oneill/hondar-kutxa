@@ -4,7 +4,7 @@ The rest of the chosen robot in CAD, joined, checked and reviewed as one machine
 
 | Step | Agent | Model | Writes (in `designs/<concept>/robot/`) |
 |---|---|---|---|
-| R1 | `parts-researcher` | Sonnet | sizes and prices still missing, in `inventory/dimensions.csv` and `prices.csv` |
+| R1 | `part-measurer`, and `parts-researcher` for prices | Sonnet | real sizes in `inventory/dimensions.csv`, missing prices in `prices.csv` |
 | R2 | `integrator` | Sonnet | `interfaces.md`, `robot.json`: the modules, and where they meet |
 | R3 | `cad-modeler`, one per new module | Sonnet | `<module>/cad/`; `scripts/cad.py` checks each |
 | R4 | `scripts/robot.py`, then `integrator` in join mode | Sonnet | `cad/`, `figures.json`, `bom.csv`; `joining.md` says who fixes each clash |
@@ -13,11 +13,12 @@ The rest of the chosen robot in CAD, joined, checked and reviewed as one machine
 | R7 | `build-writer` | Sonnet | `build_guide.md`, `software.md` |
 | R8 | main session | | `designs/stage5.md`, one viewer page |
 
-With two new modules that is 13 agent runs per robot. R3's runs go together, and so do R5's and R6's.
+With two new modules that is 14 agent runs per robot. R3's runs go together, and so do R5's and R6's.
 
 ## Rules for the main session
 
 - The rules in the earlier stage files still apply. Tell the coach how many runs are coming.
+- **Real sizes first.** Don't start R3 while the vendor has a model nobody has measured. Ask the coach for the files on the measurer's "please add" list.
 - **Two or three new modules.** Each has to be buildable and testable on a bench. The stage 4 mechanism is a module as it stands.
 - Read `interfaces.md` before R3. Two modules must never own the same part, bolt pattern or space.
 - After R3 and R6, run `scripts/cad.py` on every module and then `scripts/robot.py`. Look at the pictures. A check that passes means the parts fit, not that the robot works.

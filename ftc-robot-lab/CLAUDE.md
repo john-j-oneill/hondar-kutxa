@@ -8,6 +8,7 @@
 - `teams/<TEAM>/`: one team's `brief.md`, and its parts. Reused from game to game.
 - `teams/<TEAM>/<GAME>/`: that team's work on that game, including `designs/`.
 - `inventory/kits/`: what's in each kit you can buy.
+- `inventory/library.csv`: where to download vendors' models and drawings. `scripts/library.py` puts the files in `inventory/library/`, which Git ignores because they're the vendors'. Sizes taken from them go in `inventory/dimensions.csv`.
 
 **The brief** is what the team wants, in its own words. Its limits are as firm as the game rules, and its wishes count on the scorecard. It beats anything in this file. Every design and review agent from stage 2 on reads `brief.jsonl`.
 
