@@ -7,7 +7,7 @@ Without --do it only lists them. Keeps README.md, report.pdf, prices.csv, and th
 The chosen design is the one with a robot/robot.json. Everything stays in Git's history, so --do refuses unless all of it
 is committed and pushed. Then it lists what's left that still mentions a file that's gone.
 """
-import re, subprocess, sys
+import re, shutil, subprocess, sys
 from pathlib import Path
 
 LAB = Path(__file__).resolve().parent.parent
@@ -62,6 +62,11 @@ print("before tidying:", git("rev-parse", "--short", "HEAD"))
 for i in range(0, len(go), 200):
     git("rm", "-q", "--", *map(str, go[i:i + 200]))
 print(f"removed {len(go)} files, kept {len(files) - len(go)}")
+for d in home.glob("designs/*/layout"):      # rebuilt files that Git ignores
+    shutil.rmtree(d)
+for d in home.glob("designs/*"):
+    if d.is_dir() and not any(d.iterdir()):
+        d.rmdir()
 
 names = {p.name for p in LAB.rglob("*") if p.is_file() and ".git" not in p.parts}
 gone = {f.name for f in go} - names

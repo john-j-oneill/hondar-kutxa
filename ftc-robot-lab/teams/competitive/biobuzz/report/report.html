@@ -20,7 +20,7 @@
 <p>Teams are ranked on ranking points: 3 for a win, plus bonuses, including one each for 4 and 7 tips. The goal was the state playoffs. <b>All point figures here are averages from a match model with assumed times and success rates</b>, for one robot with an idle partner and no opponent.</p>
 <table>
 <tr><th>Stage<th>What was done<th>What came out</tr>
-<tr><td>1. The game<td>Read the manual, modelled a match, fixed a scorecard before any design existed<td>A robot that only drives averages 18.1 points. TIPs carry 40 of the 100 scorecard points</tr>
+<tr><td>1. The game<td>Read the manual, modelled a match, fixed a scorecard before any design existed<td>A very simple robot (drives, parks, pushes balls into the GARDEN) averages 18.1 points. TIPs carry 40 of the 100 scorecard points</tr>
 <tr><td>2. Concepts<td>Four robots designed separately<td>Two launchers and two that mainly fill <i>FLOWERS</i> (tall ball holders on the walls)</tr>
 <tr><td>3. Kill round<td>Legality, mechanism and driving reviews; scoring<td>All four passed the legality, size and match-time gates. The tip-every-time launcher was recommended. The coach then had supply, hit rates and tip counts taken as working, to test the design process</tr>
 <tr><td>4. Riskiest part<td>Ramp, gate and launcher as CAD<td>66 printable parts and a test plan; no physical test was run</tr>
@@ -30,11 +30,11 @@
 
 <h2>Designs that were cut</h2>
 <div class="cuts">
-<div><img src="tip-then-flowers.jpg" alt="Block layout of the launcher with a claw arm"><h3>Tip, then flowers (52.4)</h3><p>Launch until the last minute, then put a NECTAR into each of two FLOWERS with a claw.</p><p><b>Why cut:</b> it scored highest and averaged more points (73.5), but within the 6-point tie margin. The tie-break, ranking-point actions, went against it (3.5 to 4.0 out of 5): it averaged 2 tips to the winner's 3. It also needs a second mechanism in a tighter space.</p></div>
+<div><img src="tip-then-flowers.jpg" alt="Block layout of the launcher with a claw arm"><h3>Tip, then flowers (52.4)</h3><p>Launch until the last minute, then put a NECTAR into each of two FLOWERS with a claw.</p><p><b>Why cut:</b> it scored highest and averaged more points (73.5), but within the 6-point tie margin. The tie-break, ranking-point actions, went against it (3.5 to 4.0 out of 5): it averaged 2 tips to the winner's 3. For it: it scored more reliable (3.0 to 2.0) and its mechanism review said keep, where the winner's said fix. The winner was easier to drive (5.0 to 2.0).</p></div>
 <div><img src="one-tip-flowers.jpg" alt="Block layout with a sloped ball channel and a chute on a lift"><h3>One tip, then flowers (30.1)</h3><p>Launch until the first tip, then feed balls into FLOWERS.</p><p><b>Why cut:</b> at most one tip, so neither tip bonus; 48.0 points on average; five powered functions; placing balls gently with a launcher was unproven.</p></div>
-<div><img src="flower-keeper.jpg" alt="Block layout with a ball tray raised on two slides"><h3>Flower keeper (18.4)</h3><p>Never launch; lift a tray to fill FLOWERS and own them.</p><p><b>Why cut:</b> no tips at all and 34.0 points on average; a reviewer also found it might miss the bottom ball in a FLOWER. It was the one plan that did not depend on how heavy the HIVE is.</p></div>
+<div><img src="flower-keeper.jpg" alt="Block layout with a ball tray raised on two slides"><h3>Flower keeper (18.4)</h3><p>Never launch; lift a tray to fill FLOWERS and own them.</p><p><b>Why cut:</b> no tips at all and 34.0 points on average; a reviewer also found it might miss the bottom ball in a FLOWER. It alone needed no Expansion Hub. Its rules review found a foul risk (G418) from its flaps moving balls in a FLOWER.</p></div>
 </div>
-<p><b>Why the winner won, narrowly.</b> <i>Tip nonstop</i> (49.7) never stops to visit FLOWERS: 66.5 points and 3 tips on average (39.8 and no tips on cautious guesses, 167.0 and 8 on hopeful ones). The scorecard total favoured the other launcher; only the tie rule put this one first. The tie-break was fragile: 2 to 5 inches of extra driving per trip would have reversed it. Keeping room to add a claw was advised; the finished robot has none. The points were worked out from the early concept, not from the finished robot.</p>
+<p><b>Why the winner won, narrowly.</b> <i>Tip nonstop</i> (49.7) never stops to visit FLOWERS: 66.5 points and 3 tips on average (39.8 and no tips on cautious guesses, 167.0 and 8 on hopeful ones). The scorecard total favoured the other launcher; only the tie rule put this one first. The tie-break was fragile: 2 to 5 inches of extra driving per trip would have reversed it, though at 10 to 20 inches the winner leads again (49.4 to 44.0). The finished robot has no claw. The points were worked out from the early concept, not from the finished robot.</p>
 
 <h2>Problems found on the way</h2>
 <ul>
@@ -42,7 +42,7 @@
 <li><b>Motor screw holes were at the wrong angles on all three launcher motors.</b> Reviewers found it; the holes were moved to match the maker's drawing.</li>
 <li><b>It would have shaken near shooting speed.</b> A vibration model found a resonance at 37.5 Hz; the launch wheels turn 39.5 times a second. Tying the launcher to the frame moved it to 32 and 50 Hz.</li>
 <li><b>The feed could not have fired properly.</b> A mechanism review found the gate pushing into the waiting ball and the ramp stopping before the ball reached the wheels. Both were fixed.</li>
-<li><b>The code broke ball rules.</b> A rules review found it could take back an opponent's ball it had just spat out, and could pick up a fifth ball after autonomous; tests found a ball counted twice. All fixed.</li>
+<li><b>The code broke ball rules.</b> A rules review found it could take back an opponent's ball it had just spat out, and could pick up a fifth ball after autonomous; tests found a ball counted twice. Fixed in simulation; the count can still go wrong if a ball is rolled back.</li>
 </ul>
 
 <h2>Not proven yet</h2>
@@ -51,7 +51,7 @@
 <li><b>Shaking:</b> 32 Hz is only 20% below the planned speed (the goal was 25%), and real joints could move 50 Hz closer. Stay out of 2800 to 3250 rpm.</li>
 <li><b>Code:</b> never run on a real robot or built in Android Studio. The camera part has never run anywhere. The long autonomous route passes within about 2 in of the walls.</li>
 <li><b>Ball handling:</b> a fifth ball is stopped only by software; a small ball can rest 9 mm deep on the hood over the launch wheels' path.</li>
-<li><b>Toughness and repairs:</b> a hard side hit is close to the plastic's limit at the front corners. A drive motor swap takes 8 to 18 minutes, too long between matches.</li>
+<li><b>Toughness and repairs:</b> a hard side hit is close to the plastic's limit at the front corners. A drive motor swap takes 8 to 18 minutes (a reviewer's estimate, not timed), too long between matches.</li>
 <li><b>Unfinished:</b> two cable routes are not designed. The motor inside the motor kit and the servo's power draw still need confirming for inspection.</li>
 </ul>
 <p><b>Test first:</b> print the fit pieces and try the real parts; measure the assumed sizes; run the launcher on a plywood rig (does the ramp carry both ball sizes, do 16 of 20 shots go in, does it feed one at a time) before the long prints; then spin up slowly and listen for shaking, and check the camera early.</p>

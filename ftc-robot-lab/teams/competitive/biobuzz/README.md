@@ -8,7 +8,7 @@ Report on how it was chosen: [report.pdf](report.pdf)
 |---|---|
 | Build guide (shopping list, assembly, wiring, pit card) | [build_guide.md](designs/tip-nonstop/robot/build_guide.md) |
 | Print files (print the robot from here) | [robot/cad/print/](designs/tip-nonstop/robot/cad/print/) |
-| Test pieces to print first | [launcher](designs/tip-nonstop/cad/print/), [switch](designs/tip-nonstop/robot/drive/cad/print/) |
+| Test pieces to print first | [fit-coupon-petg](designs/tip-nonstop/cad/print/fit-coupon-petg.stl), [fit-coupon-tpu-bore](designs/tip-nonstop/cad/print/fit-coupon-tpu-bore.stl), [fit-coupon-switch](designs/tip-nonstop/robot/drive/cad/print/fit-coupon-switch.stl) |
 | Parts list | [bom.csv](designs/tip-nonstop/robot/bom.csv) |
 | Ports, directions and software needs | [software.md](designs/tip-nonstop/robot/software.md) |
 | Code, and how to load and tune it | [code/](designs/tip-nonstop/robot/code/README.md) |
