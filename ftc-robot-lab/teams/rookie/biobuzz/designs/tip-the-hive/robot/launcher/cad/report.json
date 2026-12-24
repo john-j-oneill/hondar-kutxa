@@ -1,0 +1,290 @@
+{
+ "printer": "Bambu P2S",
+ "total": {
+  "printed_parts": 8,
+  "grams": 221,
+  "hours": 8.1
+ },
+ "problems": [],
+ "notes": [
+  "squeeze: flywheel wheel overlaps ball at wheel by up to 3542.2 mm3: ball at wheel",
+  "squeeze: flywheel wheel overlaps ball mid hood by up to 9963.9 mm3: ball mid hood",
+  "squeeze: flywheel wheel overlaps ball at exit by up to 9963.9 mm3: ball at exit"
+ ],
+ "printed": [
+  {
+   "name": "left tower",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    173.7,
+    167.7,
+    6.0
+   ],
+   "overhang_mm2": 97,
+   "file": "left-tower.stl",
+   "grams": 45.5,
+   "minutes": 92
+  },
+  {
+   "name": "right tower",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    173.7,
+    167.7,
+    6.0
+   ],
+   "overhang_mm2": 51,
+   "file": "right-tower.stl",
+   "grams": 48.4,
+   "minutes": 93
+  },
+  {
+   "name": "hood",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    123.0,
+    55.8,
+    105.0
+   ],
+   "overhang_mm2": 25,
+   "file": "hood.stl",
+   "grams": 63.5,
+   "minutes": 137
+  },
+  {
+   "name": "tie bar",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    112.6,
+    8.0,
+    6.0
+   ],
+   "overhang_mm2": 0,
+   "file": "tie-bar.stl",
+   "grams": 4.7,
+   "minutes": 9
+  },
+  {
+   "name": "left spacer",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    10.0,
+    10.0,
+    39.8
+   ],
+   "overhang_mm2": 0,
+   "file": "left-spacer.stl",
+   "grams": 2.9,
+   "minutes": 23
+  },
+  {
+   "name": "right spacer",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    11.0,
+    11.0,
+    47.8
+   ],
+   "overhang_mm2": 0,
+   "file": "right-spacer.stl",
+   "grams": 3.7,
+   "minutes": 24
+  },
+  {
+   "name": "flywheel disc",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    89.0,
+    89.0,
+    8.0
+   ],
+   "overhang_mm2": 28,
+   "file": "flywheel-disc.stl",
+   "grams": 30.2,
+   "minutes": 62
+  },
+  {
+   "name": "disc guard",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    102.7,
+    104.5,
+    14.5
+   ],
+   "overhang_mm2": 46,
+   "file": "disc-guard.stl",
+   "grams": 22.1,
+   "minutes": 46
+  }
+ ],
+ "bought": [
+  {
+   "name": "screw left wall 1",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert left wall 1",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw left wall 2",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert left wall 2",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw left wall 3",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert left wall 3",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw left hood 1",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw left hood 2",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor rear",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor front",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw right wall 1",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert right wall 1",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw right wall 2",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert right wall 2",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw right wall 3",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert right wall 3",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw right hood 1",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw right hood 2",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert guard 1",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert guard 2",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert left hood 1",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert left hood 2",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert right hood 1",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert right hood 2",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "flywheel motor",
+   "part": "REV-41-1600 with no cartridge (1:1)",
+   "basis": "sourced"
+  },
+  {
+   "name": "flywheel shaft",
+   "part": "REV-41-1349 5 mm hex shaft 135 mm",
+   "basis": "sourced"
+  },
+  {
+   "name": "flywheel wheel",
+   "part": "REV-41-1267 90 mm grip wheel",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 flywheel",
+   "part": "walmart-15065414976 608",
+   "basis": "sourced"
+  },
+  {
+   "name": "grub screw disc",
+   "part": "M3x4 grub screw (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert disc",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw guard 1",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw guard 2",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  }
+ ]
+}

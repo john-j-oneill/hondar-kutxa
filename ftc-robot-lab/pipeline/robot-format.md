@@ -29,6 +29,8 @@ Same axes everywhere: millimetres, X right, Y forward, Z up, Z = 0 on the TILES,
 - **path** is relative to `robot/`. **rest** is the module's pose when a robot pose doesn't name one. **drop** lists parts that aren't on the robot, or stand in for another module.
 - **poses:** the first is used for mass, balance and the parts list, so it must show every bought part once. Together they must show every module pose that reaches outside its own space.
 - On the robot, every part is called `<module>: <part name>`.
+- **apart** (optional) lists starts of part numbers the brief keeps out of the parts budget, such as the control system. They're added up separately.
+- A module's own `OK` entries come along, except ones that excuse a ball meeting another module: the robot's poses must show that it really clears.
 - **ok** is for pairs in different modules, with the real reason. Never use it to hide a clash.
 
 ## In a module

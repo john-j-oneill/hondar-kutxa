@@ -627,6 +627,7 @@ def pose(name, ball_list=(), gap=GAP_MIN, gate=0):
 FLOWER_Y = F[0] + 48.0
 pose("empty")
 pose("plate at top of travel", gap=GAP_MAX)
+pose("launching", gap=GAP_MAX, gate=OPEN)     # no ball: used by the whole robot
 for k, d in POLLEN.items():
     r = d / 2
     lift = max(GAP_MIN, d)

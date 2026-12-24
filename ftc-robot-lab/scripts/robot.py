@@ -91,7 +91,12 @@ def build(folder):
             continue
         for k, u in use.items():
             poses[k] |= {f"{n}: {g}": loc for g, loc in m.POSES[u].items()}
-        oks += [(f"{n}: {a}", f"{n}: {b}", why) for a, b, why in getattr(m, "OK", [])]
+        far = lambda x: any(x.startswith(f"{o}: ") for o in mods)
+        ball = [p["name"] for p in m.PARTS if p["kind"] == "ball"]
+        for a, b, why in getattr(m, "OK", []):
+            if (far(a) or far(b)) and any(fnmatch(x, y) for x in ball for y in (a, b)):
+                continue   # a stand-in doesn't move, so a module may excuse a ball that meets one; the robot may not
+            oks.append((a if far(a) else f"{n}: {a}", b if far(b) else f"{n}: {b}", why))
         for p in m.PARTS:
             if dropped(p, spec["modules"][n]):
                 continue
@@ -184,7 +189,7 @@ def figures(folder, m):
             r = rows.setdefault(p["part"], {"part": p["part"], "pieces": 0, "stock": 0.0})
             r["pieces"] += 1
             r["stock"] += p.get("uses", 1)
-    cost, unpriced = 0.0, []
+    unpriced = []
     for r in rows.values():
         k = next((k for k in prices if starts(r["part"], re.sub(r"-PK[0-9]+$", "", k))), None)
         r["price"], r["pack"] = (prices[k]["unit_price_usd"], float(prices[k]["pack_qty"] or 1)) if k else ("", 1)
@@ -196,7 +201,8 @@ def figures(folder, m):
         else:
             unpriced.append(r["part"])
     buy = {k: -int(-round(v, 6) // 1) for k, v in packs.items()}
-    cost = sum(float(prices[k]["unit_price_usd"]) * n for k, n in buy.items())
+    apart = {k for k in buy if any(re.match(x, k) for x in spec.get("apart", []))}
+    cost, other = (sum(float(prices[k]["unit_price_usd"]) * n for k, n in buy.items() if (k in apart) == w) for w in (False, True))
     grams = {}
     for r in report["printed"]:
         grams[r["material"]] = grams.get(r["material"], 0) + (r.get("grams") or 0) * r["qty"]
@@ -213,7 +219,7 @@ def figures(folder, m):
     motors = {k: sum(r["pieces"] for r in rows.values() if re.match(v, r["part"])) for k, v in spec.get("count", {}).items()}
     out = {"size_in": sizes, "limits_in": lim, "mass_kg": round(total / 1000, 2), "centre_of_mass_mm": at, "tips_at_g": tip,
            "mass_guessed_from_steel": sorted(guessed, reverse=True)[:12], "count": motors,
-           "parts_usd": round(cost, 2), "unpriced": unpriced, "filament": fil, "problems": bad}
+           "parts_usd": round(cost, 2), "outside_budget_usd": round(other, 2), "unpriced": unpriced, "filament": fil, "problems": bad}
     (folder / "figures.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: v for k, v in out.items() if k not in ("size_in", "problems")}, indent=1))
     print("largest", max(sizes.values()), "in")

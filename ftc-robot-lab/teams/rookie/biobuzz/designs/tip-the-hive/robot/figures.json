@@ -1,0 +1,159 @@
+{
+ "size_in": {
+  "start": [
+   15.43,
+   17.56,
+   12.8
+  ],
+  "plate at top of travel": [
+   15.43,
+   17.56,
+   12.8
+  ],
+  "floor pickup L": [
+   15.43,
+   17.56,
+   12.8
+  ],
+  "flower pickup L": [
+   15.43,
+   17.56,
+   12.8
+  ],
+  "four held S": [
+   15.43,
+   17.56,
+   12.8
+  ],
+  "four held L": [
+   15.43,
+   17.56,
+   12.8
+  ],
+  "gate open L": [
+   15.43,
+   17.56,
+   12.8
+  ],
+  "ball at wheel": [
+   15.43,
+   17.56,
+   12.8
+  ],
+  "ball mid hood": [
+   15.43,
+   17.56,
+   12.8
+  ],
+  "ball at exit": [
+   15.43,
+   17.56,
+   12.8
+  ]
+ },
+ "limits_in": {
+  "start_in": [
+   18,
+   18,
+   18
+  ],
+  "max_in": [
+   18,
+   24,
+   29
+  ]
+ },
+ "mass_kg": 5.45,
+ "centre_of_mass_mm": [
+  -0.4,
+  -47.7,
+  116.6
+ ],
+ "tips_at_g": {
+  "front": 1.22,
+  "back": 1.01,
+  "right": 1.57,
+  "left": 1.57
+ },
+ "mass_guessed_from_steel": [
+  [
+   152,
+   "intake: round belt"
+  ],
+  [
+   130,
+   "intake: flap axle 8mm rod"
+  ],
+  [
+   48,
+   "intake: upper roller 8mm rod"
+  ],
+  [
+   39,
+   "intake: tension idler 8mm rod"
+  ],
+  [
+   39,
+   "intake: lower roller 8mm rod"
+  ],
+  [
+   23,
+   "launcher: flywheel shaft"
+  ],
+  [
+   18,
+   "launcher: 608 flywheel"
+  ],
+  [
+   18,
+   "intake: 608 upper roller right"
+  ],
+  [
+   18,
+   "intake: 608 upper roller left"
+  ],
+  [
+   18,
+   "intake: 608 tension idler right"
+  ],
+  [
+   18,
+   "intake: 608 tension idler left"
+  ],
+  [
+   18,
+   "intake: 608 motor shaft"
+  ]
+ ],
+ "count": {
+  "motors": 4,
+  "servos": 1
+ },
+ "parts_usd": 359.01,
+ "outside_budget_usd": 448.0,
+ "unpriced": [
+  "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 44",
+  "round 25T horn supplied with REV-41-3334 (measure; else to choose)",
+  "M3x4 grub screw (to choose)",
+  "M3x30 socket head (to choose)",
+  "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+  "REV-41-1349 5 mm hex shaft 135 mm",
+  "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 52",
+  "REV-41-1326 5 mm hex through bore bearing, short",
+  "REV-41-1349 5 mm hex shaft 135 mm, cut to 60",
+  "REV-41-1190 90 mm omni wheel",
+  "hook-and-loop strap 10 mm (to choose)",
+  "cable tie 4.8 mm (to choose)"
+ ],
+ "filament": {
+  "TPU": {
+   "grams": 202,
+   "usd": 8.47
+  },
+  "PETG": {
+   "grams": 1734,
+   "usd": 32.94
+  }
+ },
+ "problems": []
+}
