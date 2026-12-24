@@ -101,6 +101,56 @@ Stick f = -left_y, s = left_x, turn t = right_x (clockwise +), deadband 0.05. Fi
 
 **Current:** total = sum of the last reading of all 8. Over 15 A: drive scale falls 1.0/s to 0.4, then intake scale to 0.5. Under 13 A: recover, intake first.
 
+### Added after the tests and reviews (these win over everything else in this plan)
+
+**Flywheel**
+
+| Rule | |
+|---|---|
+| Dead encoder | The one in use reads under `LOST_RPM` while the other reads over 1000: LOST at once, not after 1 s. LOST lasts through new RB presses until D-pad down swaps the encoder |
+| Stuck wheel | Both encoders under `LOST_RPM` for `LOST_S` with power on: state `STUCK`, power 0 until RB is up and idle is off. `warn` `FLY STUCK`, not `FLY ENCODER?` |
+
+**Ball path**
+
+| Rule | |
+|---|---|
+| RB released while OPEN | The shot in progress finishes: the ramp runs until the dip or the 1 s limit, then the gate closes. No new one starts |
+| Any other stop while OPEN (X, LT, B, a block from Aim, flywheel no longer SPIN, target changed) | New state `BACK_OFF`: gate stays open, ramp -0.5 for `BACK_OFF_S` = 0.2, intake 0, then the gate closes and the new state starts. The flag would otherwise close onto a ball half way through (the flag's sweep and the ball overlap by up to 35 mm). STOP, `TELEOP_END_S` and `AUTO_END_S` cut everything at once |
+| Late dip | For `LATE_DIP_S` = 0.2 after the gate closes, with the flywheel still in SPIN at the same target, a dip still counts as a shot, once |
+| Counting | Balls count only while being brought in (COLLECT, COAST, FULL_EJECT, FULL) |
+| Last POLLEN | The full beam made the queue 4: the intake runs `FEED_INTAKE` in every OPEN until the queue is empty, whatever the beam says, because the eject may have moved that ball off the beam |
+| Full, RT let go early | The 0.4 s of ramp in FULL always finishes |
+| Wrong colour | After WRONG, collecting stays off until RT is released, or the robot takes the same NECTAR in again (G408) |
+| Ramp jammed in a feed | `RAMP STALL` only, without `NO DIP` |
+
+**Aim**
+
+| Rule | |
+|---|---|
+| Which CELL | Only the cluster of `cell` counts. The other own cluster is ignored, even if it is up |
+| Nothing seen | Camera ok, but no up sighting of that CELL during TURN: `aim` ends as `NO TARGET` and blocks feeding. Without a camera it ends as `DONE`, as before. RB without A stays the driver's own shot |
+| Clearing a block | Pressing A again clears any block and aims anew. RB up with aim off still clears it |
+
+**Driver**
+
+| Rule | |
+|---|---|
+| Start | heading = 0 only after being held 1 s with A and B up, because Start + A claims a gamepad |
+| gamepad2 | D-pad (all four) and Y do the same as on gamepad1; Back switches the steering. Both gamepads rumble |
+| New rumbles | aim ends as DONE with a sighting: `locked`, one of 0.3 s. RB pressed or held while feeding is blocked, or the flywheel is LOST or STUCK: `refused`, 3 long, once per press |
+| Idle | starts off |
+| End of TeleOp | `TELEOP_END_S` = 119: PLAY comes after the field's clock starts (G404) |
+| TeleOp INIT | sends the servo nothing (G403); the first `loop` closes the gate. AUTO INIT still closes it |
+
+**AUTO**
+
+| Rule | |
+|---|---|
+| FIRE1 | `NO TARGET` doesn't stop it: the CELL is up at the start by rule. `NOT UP` and `HIVE MOVING` do |
+| HIVE MOVING | remembered to the end of AUTO: no GARDEN, no FIRE2 |
+| Queue | never emptied by the program. Balls left after FIRE1 stay counted; with 4 aboard, skip the GARDEN |
+| Pushing on something | in any `go` step, wheels asked for more than 8 in/s and moving at under a quarter of it for 0.4 s: AUTO ends there, everything off. `PARK2` limit 3.6 s |
+
 ## 3. Shared names
 
 | OpMode name | Class (public, not final) |
@@ -152,7 +202,7 @@ protected TagCamera makeCamera() { return new WebcamTags(hardwareMap); }
 | `rpm` / `target` | whole numbers |
 | `ready` | `yes` / `no` |
 | `encoder` | `L` / `R` |
-| `aim` | `OFF` `TURN` `DONE` `NOT UP` `HIVE MOVING` |
+| `aim` | `OFF` `TURN` `DONE` `NO TARGET` `NOT UP` `HIVE MOVING` |
 | `cell` | `audience` / `far` |
 | `heading` | degrees, 0 decimals |
 | `sensors` | `on` / `IGNORED` |
@@ -162,8 +212,8 @@ protected TagCamera makeCamera() { return new WebcamTags(hardwareMap); }
 | `shot` | `normal` / `wall` |
 | `idle` | `on` / `off` |
 | `amps` | total, 1 decimal |
-| `rumble` | last sent: `1 short` to `4 short`, `1 long`, `2 long` |
-| `warn` | any of `FLY ENCODER? D-pad down`, `INTAKE STALL`, `RAMP STALL`, `NO DIP`, `WRONG COLOUR`, `GATE BEAM`, `FULL BEAM`, `TIME`, joined by `; `. The last five but TIME stay 3 s |
+| `rumble` | last sent: `1 short` to `4 short`, `1 long`, `2 long`, `locked`, `refused` |
+| `warn` | any of `FLY ENCODER? D-pad down`, `FLY STUCK`, `INTAKE STALL`, `RAMP STALL`, `NO DIP`, `WRONG COLOUR`, `GATE BEAM`, `FULL BEAM`, `TIME`, joined by `; `. The last five but TIME stay 3 s |
 | `loop` | ms |
 | AUTO: `step`, `pose` | step name; `x, y` in alliance frame, 0 decimals |
 | Bench: `counts`, `rpmL`, `rpmR`, `low rpm`, `servo`, `rgb`, `mm` | |

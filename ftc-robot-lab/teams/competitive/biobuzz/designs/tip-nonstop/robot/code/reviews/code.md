@@ -1,0 +1,13 @@
+# tip-nonstop: code review
+
+Paths are under `TeamCode/.../teamcode/`. The three known test failures are left out. Probes ran on a copy with the pretend robot.
+
+1. **Shown. A stopped flywheel is taken for a dead encoder and powered into the stall.** `Flywheel.java:116-127`. A ball lodged at the wheel (both encoders read 0) with idle on or RB held: after 1 s the state is LOST, and power stays at 0.57 for as long as it is wanted (probe: still 0.57 after 20 s). Both motors can overheat, and the screen says `FLY ENCODER? D-pad down`. **Fix:** if *both* encoders read under `LOST_RPM` for `LOST_S`, cut power until RB and idle are off, and warn `FLY STUCK`.
+
+2. **Shown. A shot that lands just after the gate closes is not counted.** `BallPath.java:207, 243`. Let go of RB as the ball reaches the wheel (probe: 170-180 ms after the gate opened): the ball is thrown, but the count stays 4 with 3 aboard. The next volley throws 3, then ends on `NO DIP` with `1 P` for a ball that isn't there, until LT is held 1.5 s. `full` also comes a ball early. X, a trim press or `HIVE MOVING` take the same path. **Fix:** for about 0.2 s after leaving OPEN, while the flywheel is still spinning to the same target, count the dip if it comes.
+
+3. **Suspected (traced, not run). AUTO can drive into the HIVE frame.** `AutoBase.java:160-161, 193-195`. PARK2's guard trusts wheel odometry. If a partner or a ball stops the strafe in PARK1 and the mecanum wheels slip, x still counts to -44 while the robot is near x = -13. PARK2 then drives +y into the frame (|x| < 24.7) and pushes through PARK2 and PARK3, up to 6.5 s. **Fix:** make PARK1 drive into the -x side wall for a set time and reset x from the wall before PARK2, or park only as far as y = -55 when that can't be confirmed.
+
+4. **Shown in the pretend robot. A dead flywheel encoder gets 1 s of full power before LOST.** `Flywheel.java:79-81, 116-127`. The healthy encoder holds it by switching power between 1 and 0 at 2800 rpm (peak 2860 here; a slower real loop will overshoot further, toward the 2980 resonance). It happens again on every new RB press. **Fix:** if the used encoder reads under `LOST_RPM` while the other reads over 1000, declare LOST at once.
+
+**Checked, nothing to fix.** `WebcamTags` matches SDK 12 and FIRST's AprilTag sample: the four cluster names, the current-game library, fresh detections and `ftcPose` axes; it still needs a first run on the camera. Bulk reads cover the encoders, velocities and beams. A loop is about 13 bus commands (2 bulk reads, 4 drive velocities, 2 flywheel powers, 1 current, about 2 each for IMU and colour distance), so expect 25 to 40 ms (estimate). AUTO's step limits end everything by 29 s.
