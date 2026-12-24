@@ -23,6 +23,8 @@ public class Pretend {
     // C travel from resting on the gate to touching the wheel (cad/model.py geometry): small pollen, small nectar
     static final double POLLEN_TO_WHEEL = 45, NECTAR_TO_WHEEL = 30;
     static final double POLLEN_R = 33.65, NECTAR_R = 43.8;  // M small pollen, small nectar (cad/model.py BALLS)
+    static final double BIG_POLLEN_R = 37.45, BIG_NECTAR_R = 47.65;   // M
+    static final double CLOSE_TAKES = 0.1;                  // A seconds the flag takes to come up (a real 95 degrees: nearer 0.2)
     static final double MOUTH_S = -90, OUT_S = -95;         // A where a ball enters, and where it has left the robot
     // A the reversing intake slips on a ball for this long before it drags it. Chosen so the plan's 0.25 s
     //   full-eject leaves the 4th POLLEN on the full beam; nothing measured says it will
@@ -57,7 +59,8 @@ public class Pretend {
     public static class Ball {
         public double s, r;
         public final char kind;                              // P pollen, R red nectar, B blue nectar
-        Ball(char k, double s) { kind = k; this.s = s; r = k == 'P' ? POLLEN_R : NECTAR_R; }
+        Ball(char k, double s) { this(k, s, false); }
+        Ball(char k, double s, boolean big) { kind = k; this.s = s; r = k == 'P' ? (big ? BIG_POLLEN_R : POLLEN_R) : (big ? BIG_NECTAR_R : NECTAR_R); }
     }
 
     public final Sim s;
@@ -68,6 +71,9 @@ public class Pretend {
     // balls and faults
     public final List<Ball> balls = new ArrayList<>();       // on board, any order
     public int thrown, ejected;
+    public boolean big;                                      // balls offered from now on are the biggest size
+    public final List<String> buzz1 = new ArrayList<>(), buzz2 = new ArrayList<>();   // rumbles sent to each gamepad
+    private double closing = -1;
     public final List<Double> throwRpm = new ArrayList<>(), openRpm = new ArrayList<>();
     public final List<String> openWhileSlow = new ArrayList<>();
     public final List<String> pinched = new ArrayList<>();  // the flag closed onto a ball standing part way through
@@ -115,6 +121,7 @@ public class Pretend {
         boolean auto = mode.startsWith("auto");
         y = (red ? -1 : 1) * (auto ? 62.8 : 58.8);           // AUTO touches the wall; TeleOp starts at the launch spot
         psi = red ? 0 : 180;
+        s.motor("ramp").lag = 0.03;                          // A a geared ramp stops within about 10 mm
         s.physics.add(this::step);
         op = make(mode, red);
         boolean handed = !Double.isNaN(carry);
@@ -165,7 +172,7 @@ public class Pretend {
     public void place(double nx, double ny, double npsi) { s.yawDegrees += npsi - psi; x = nx; y = ny; psi = npsi; }
 
     /** A ball held in the mouth: it goes nowhere until a roller takes it. */
-    public Ball offer(char kind) { Ball b = new Ball(kind, MOUTH_S); balls.add(b); return b; }
+    public Ball offer(char kind) { Ball b = new Ball(kind, MOUTH_S, big); balls.add(b); return b; }
 
     /** The driver collects these one by one with RT, as at the start of a TeleOp. */
     public void collect(String kinds) {
@@ -249,6 +256,9 @@ public class Pretend {
     // ---- every loop, after the motors have moved
     private void step() {
         double dt = s.dt;
+        com.qualcomm.robotcore.hardware.Gamepad.RumbleEffect e;
+        if ((e = op.gamepad1.rumbleQueue.poll()) != null) buzz1.add(String.valueOf(e.steps.size()));
+        if ((e = op.gamepad2.rumbleQueue.poll()) != null) buzz2.add(String.valueOf(e.steps.size()));
         wheelStep(dt);
         ballStep(dt);
         sensors();
@@ -287,12 +297,16 @@ public class Pretend {
                 openWhileSlow.add("t=" + s.time + " gate opened at " + (int) rpm() + " rpm, target " + t);
         }
         if (open && rpm() < 1800) openWhileSlow.add("t=" + s.time + " gate open with the wheel at " + (int) rpm() + " rpm");
-        if (!open && gateWasOpen)
-            for (Ball b : balls)
-                if (b.s > gateRest(b.r) + 1) {
-                    pinched.add(String.format("t=%.2f a %c ball %.0f mm past the flag's face", s.time, b.kind, b.s - gateRest(b.r)));
-                    b.s = gateRest(b.r);             // the flag comes up from ahead of it and pushes it back (CAD geometry)
-                }
+        if (open) closing = -1;
+        if (!open && gateWasOpen) {                          // the flag starts up through whatever is past its face
+            closing = s.time + CLOSE_TAKES;
+            meets("as the gate was told to close");
+        }
+        if (closing >= 0 && s.time >= closing - 1e-6) {
+            closing = -1;
+            meets("while the flag came up");
+        }
+        boolean flagDown = open || closing >= 0;
         gateWasOpen = open;
         if (jammed) return;
         reversing = in < -100 ? reversing + dt : 0;
@@ -304,10 +318,13 @@ public class Pretend {
             double v = b.s < 0 ? in * INTAKE_MM * drag : up * RAMP_MM;
             double was = b.s, to = b.s + v * dt;
             double stop = gateRest(b.r);
-            if (!open && was <= stop + 3 && to > stop) to = stop;
+            if (!flagDown && was <= stop + 3 && to > stop) to = stop;
             if (ahead != null && to > ahead.s - ahead.r - b.r) to = Math.max(Math.min(was, ahead.s - ahead.r - b.r), ahead.s - ahead.r - b.r);
             b.s = to;
-            if (b.s < OUT_S) { it.remove(); ejected++; continue; }
+            if (b.s < OUT_S) {
+                if (in < 0) { it.remove(); ejected++; continue; }   // only a roller running out throws a ball out
+                b.s = Math.max(b.s, OUT_S);                  // pushed back by the column, it stays in the mouth
+            }
             if (b.s > gateRest(b.r) + (b.kind == 'P' ? POLLEN_TO_WHEEL : NECTAR_TO_WHEEL)) {
                 it.remove();
                 thrown++;
@@ -319,6 +336,22 @@ public class Pretend {
             }
             ahead = b;
         }
+    }
+
+    private void meets(String when) {
+        for (Ball b : balls)
+            if (b.s > gateRest(b.r) + 1 && pinched.size() < 6)
+                pinched.add(String.format("t=%.2f the flag met a %c ball %.0f mm past its face, %s", s.time, b.kind, b.s - gateRest(b.r), when));
+    }
+
+    /** The wheel takes the front ball now. */
+    public void fling() {
+        balls.sort((a, b) -> Double.compare(b.s, a.s));
+        balls.remove(0);
+        thrown++;
+        wheel *= THROW_KEEPS;
+        s.motor("flywheelLeft").speed = -wheel;
+        s.motor("flywheelRight").speed = wheel;
     }
 
     private boolean blocks(double at, double h) {

@@ -85,14 +85,52 @@ public class DriveTest {
         sticks(p, 0.03, -0.03, 0.03);
         p.run(1);
         p.allStill("sticks at 0.03");
+        sticks(p, 0, 0.2, 0);
+        p.run(1);
+        check(Math.abs(p.asked("driveFL")) > 100, "a stick at 0.2 should drive");
     }
 
-    public void startZeroesTheHeading() throws Exception {
+    public void startZeroesTheHeadingOnlyWhenHeldASecondAlone() throws Exception {
+        for (int with = 0; with < 4; with++) {
+            Pretend p = Pretend.teleop(true);
+            p.play().run(0.1);
+            p.place(p.x, p.y, 90);
+            p.run(0.1);
+            for (String w : W) p.s.motor(w).load = 1;          // held still, so that A's aim cannot turn it
+            p.s.pad1.a = with == 2;
+            p.s.pad1.b = with == 3;
+            p.s.pad1.start = true;
+            p.run(with == 0 ? 0.6 : 1.4);
+            p.s.pad1.start = p.s.pad1.a = p.s.pad1.b = false;
+            p.run(0.1);
+            double h = Double.parseDouble(p.say("heading"));
+            if (with == 1) near(h, 0, 2, "heading after Start held 1.4 s");
+            else check(Math.abs(h) > 20, (with == 0 ? "a 0.6 s Start" : with == 2 ? "Start with A" : "Start with B") + " zeroed the heading: " + h);
+        }
+    }
+
+    public void theSecondGamepadHasTheDpadAndYAndNothingElse() throws Exception {
         Pretend p = Pretend.teleop(true);
-        p.play().run(0.1);
-        p.place(p.x, p.y, 90);
-        p.press(g -> g.start = true, g -> g.start = false);
-        near(Double.parseDouble(p.say("heading")), 0, 2, "heading on screen after Start");
+        p.play().run(0.3);
+        check(p.say("idle").equals("off"), "idle should start off: " + p.say("idle"));
+        p.s.pad2.right_trigger = p.s.pad2.left_trigger = 1;
+        p.s.pad2.right_bumper = p.s.pad2.a = p.s.pad2.b = true;
+        p.s.pad2.left_stick_y = p.s.pad2.right_stick_x = -1;
+        p.run(1);
+        p.allStill("gamepad2 sticks, triggers and buttons");
+        p.s.pad2.right_trigger = p.s.pad2.left_trigger = 0;
+        p.s.pad2.right_bumper = p.s.pad2.a = p.s.pad2.b = false;
+        p.s.pad2.left_stick_y = p.s.pad2.right_stick_x = 0;
+        p.s.pad2.y = true; p.run(0.5); p.s.pad2.y = false; p.run(0.1);
+        check(p.say("shot").equals("wall"), "gamepad2 Y: " + p.say("shot"));
+        p.s.pad2.dpad_right = true; p.run(0.5); p.s.pad2.dpad_right = false; p.run(0.1);
+        check(p.say("target").equals("2305"), "gamepad2 right: " + p.say("target"));
+        p.s.pad2.dpad_left = true; p.run(0.5); p.s.pad2.dpad_left = false; p.run(0.1);
+        check(p.say("target").equals("2280"), "gamepad2 left: " + p.say("target"));
+        p.s.pad2.dpad_up = true; p.run(0.5); p.s.pad2.dpad_up = false; p.run(1.5);
+        check(p.say("idle").equals("on") && p.rpm() > 2000, "gamepad2 up: idle " + p.say("idle") + ", " + (int) p.rpm() + " rpm");
+        p.s.pad2.dpad_down = true; p.run(0.5); p.s.pad2.dpad_down = false; p.run(0.1);
+        check(p.say("encoder").equals("R"), "gamepad2 down: " + p.say("encoder"));
     }
 
     public void secondGamepadBackSwitchesToRobotRelativeAndBack() throws Exception {

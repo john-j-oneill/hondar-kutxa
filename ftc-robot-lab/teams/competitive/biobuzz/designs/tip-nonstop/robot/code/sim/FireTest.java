@@ -85,15 +85,15 @@ public class FireTest {
         check(p.count() == 1, "count after one shot: " + p.say("balls"));
     }
 
-    public void lettingGoInTheMiddleOfAFeedShutsTheGate() throws Exception {
+    public void lettingGoInTheMiddleOfAFeedFinishesThatShotOnly() throws Exception {
         Pretend p = loaded("PPPP");
         rb(p, true);
         check(p.until(5, p::gateOpen), "never opened");
         rb(p, false);
-        p.run(0.06);
-        check(p.gateShut(), "gate open after RB released");
-        near(p.asked("ramp"), 0, 1, "ramp after RB released");
-        near(p.asked("intake"), 0, 1, "intake after RB released");
+        p.run(3);
+        check(p.thrown == 1 && p.count() == 3, "RB let go during a feed: fired " + p.thrown + ", count " + p.say("balls"));
+        check(p.gateShut() && p.asked("ramp") == 0 && p.asked("intake") == 0, "not stopped afterwards");
+        check(p.pinched.isEmpty(), "" + p.pinched);
     }
 
     public void aTapOfFireNeverOpensTheGate() throws Exception {
@@ -103,6 +103,9 @@ public class FireTest {
         rb(p, false);
         p.run(2);
         check(p.openRpm.isEmpty() && p.thrown == 0, "a 0.1 s tap fired");
+        rb(p, true);
+        p.run(5);
+        check(p.thrown == 2, "held, it should fire: " + p.thrown);
     }
 
     public void noDipInOneSecondClosesTheGateAndKeepsTheCount() throws Exception {
@@ -132,6 +135,17 @@ public class FireTest {
             p.run(0.02);
             check(p.gateShut(), "gate opened with the flywheel stalled");
         }
+        p.s.pad1.x = p.s.pad1.a = false;
+        p.s.pad1.right_bumper = false;
+        p.s.pad1.right_trigger = 0;
+        p.s.pad1.right_stick_x = 0.3f;
+        p.run(0.2);
+        p.s.pad1.right_stick_x = 0;
+        p.s.motor("flywheelLeft").load = 0;
+        p.run(0.5);
+        rb(p, true);
+        p.run(8);
+        check(!p.openRpm.isEmpty(), "with the wheel freed, RB pressed afresh should open the gate, or the block above proved nothing");
     }
 
     public void gateBeamStuckEitherWayDoesNotStopFiring() throws Exception {
@@ -244,20 +258,38 @@ public class FireTest {
         }
     }
 
-    public void deadLeftEncoderIsFlaggedAndDpadDownUsesTheRight() throws Exception {
-        Pretend p = loaded("PP");
-        p.s.motor("flywheelLeft").encoderUnplugged = true;
-        rb(p, true);
-        p.run(1.5);
-        check(p.say("warn").contains("FLY ENCODER?"), "no FLY ENCODER? within 1.5 s: warn '" + p.say("warn") + "'");
-        p.run(2);
-        check(p.say("ready").equals("no") && p.thrown == 0 && p.gateShut(), "without an encoder the gate must stay shut");
-        near(p.rpm(), 2370, 150, "open-loop speed with a dead encoder");
-        tap(p, "down");
-        p.run(5);
-        check(p.say("encoder").equals("R"), "screen encoder: " + p.say("encoder"));
-        check(p.thrown == 2, "after switching to the right encoder it should fire: " + p.thrown);
-        for (double v : p.throwRpm) near(v, 2370, 110, "rpm on the right encoder");
+    public void aDeadEncoderOnEitherSideIsFlaggedAtOnceAndNeverOverspeeds() throws Exception {
+        for (boolean left : new boolean[] {true, false})
+            for (boolean spinning : new boolean[] {false, true}) {
+                String dead = left ? "flywheelLeft" : "flywheelRight", what = dead + (spinning ? " dies at speed" : " dead from rest");
+                Pretend p = loaded("PP");
+                if (!left) tap(p, "down");                       // use the right one, then lose it
+                if (spinning) { idleOn(p); p.run(2); }
+                p.s.motor(dead).encoderUnplugged = true;
+                if (!spinning) rb(p, true);
+                double peak = 0;
+                for (int i = 0; i < 75; i++) {
+                    p.run(0.02);
+                    peak = Math.max(peak, p.rpm());
+                }
+                check(p.say("warn").contains("FLY ENCODER?"), what + ": no warning within 1.5 s: " + p.say("warn"));
+                for (int press = 0; press < 3; press++) {        // and again on every new press
+                    rb(p, false);
+                    p.run(0.3);
+                    rb(p, true);
+                    for (int i = 0; i < 75; i++) {
+                        p.run(0.02);
+                        peak = Math.max(peak, p.rpm());
+                    }
+                }
+                check(peak < 2800, what + ": the wheel reached " + (int) peak + " rpm, must stay under 2800");
+                check(p.thrown == 0 && p.gateShut(), what + ": fed without a speed reading");
+                near(p.rpm(), 2370, 150, what + ": open-loop speed");
+                tap(p, "down");
+                p.run(5);
+                check(p.thrown == 2, what + ": after swapping encoder it should fire: " + p.thrown);
+                for (double v : p.throwRpm) near(v, 2370, 110, "rpm on the good encoder");
+            }
     }
 
     public void bothEncodersDeadNeverOpensTheGate() throws Exception {
@@ -276,13 +308,168 @@ public class FireTest {
         rb(p, true);
         check(p.until(5, p::gateOpen), "never opened");
         p.s.motor("flywheelLeft").encoderUnplugged = true;
-        p.run(0.1);
-        check(p.gateShut(), "the speed reading fell to 0: the gate should close at once");
+        p.run(0.35);
+        check(p.gateShut(), "gate still open 0.35 s after the encoder died");
         check(p.count() == 4, "a fall to 0 rpm is a dead encoder, not a shot: " + p.say("balls"));
         p.run(1.5);
         for (int i = 0; i < 150; i++) {
             p.run(0.02);
             check(p.gateShut(), "gate opened again with the encoder dead");
         }
+    }
+
+
+    public void aStuckWheelIsCutUntilRbIsUpAndIdleOff() throws Exception {
+        Pretend p = loaded("PP");
+        p.s.motor("flywheelLeft").load = p.s.motor("flywheelRight").load = 1;
+        rb(p, true);
+        p.run(0.5);
+        check(p.asked("flywheelRight") > 500, "the wheel should be trying: " + p.asked("flywheelRight"));
+        p.run(1.1);
+        near(p.asked("flywheelLeft"), 0, 1, "power into a stuck wheel after 1.6 s");
+        near(p.asked("flywheelRight"), 0, 1, "power into a stuck wheel after 1.6 s");
+        check(p.say("warn").contains("FLY STUCK") && !p.say("warn").contains("ENCODER"), "warn " + p.say("warn"));
+        for (int i = 0; i < 200; i++) {
+            p.run(0.02);
+            near(p.asked("flywheelRight"), 0, 1, "still stuck with RB held");
+        }
+        rb(p, false);
+        p.s.motor("flywheelLeft").load = p.s.motor("flywheelRight").load = 0;
+        p.run(0.3);
+        rb(p, true);
+        p.run(5);
+        check(p.thrown == 2, "freed, RB up and pressed again should fire: " + p.thrown);
+    }
+
+    // ---- the gate must never come down on a ball, and the count must stay true
+
+    private static final String[] STOPS = {"RB let go", "X", "B", "LT", "A", "HIVE moving", "wall shot", "trim"};
+
+    private static void stop(Pretend p, String what) {
+        switch (what) {
+            case "RB let go": rb(p, false); p.run(0.1); break;
+            case "X": p.s.pad1.x = true; p.run(0.1); p.s.pad1.x = false; break;
+            case "B": p.s.pad1.b = true; p.run(0.1); p.s.pad1.b = false; break;
+            case "LT": p.s.pad1.left_trigger = 1; p.run(0.1); p.s.pad1.left_trigger = 0; break;
+            case "A": p.s.pad1.a = true; p.run(0.1); p.s.pad1.a = false; break;
+            case "HIVE moving": p.tip(true); p.run(0.1); break;
+            case "wall shot": p.s.pad1.y = true; p.run(0.1); p.s.pad1.y = false; break;
+            default: p.s.pad1.dpad_right = true; p.run(0.1); p.s.pad1.dpad_right = false;
+        }
+    }
+
+    private static void sameAsAboard(Pretend p, String what) {
+        check(p.pinched.isEmpty(), what + ": " + p.pinched);
+        check(p.count() == p.balls.size(), what + ": the screen says " + p.say("balls") + " but " + p.balls.size() + " are aboard");
+    }
+
+    private static void stopped(String kinds, boolean big) throws Exception {
+        for (String how : STOPS)
+            for (int ball = 0; ball < 2; ball++)                      // during the first shot, and the second
+                for (double after : new double[] {0.02, 0.06, 0.10, 0.12, 0.14}) {
+                    Pretend p = playing();
+                    p.big = big;
+                    p.collect(kinds);
+                    String what = (big ? "big " : "small ") + kinds + ", " + how + " " + after + " s into feed " + (ball + 1);
+                    check(p.count() == kinds.length(), what + ": loading gave " + p.say("balls"));
+                    rb(p, true);
+                    final int n = ball;
+                    check(p.until(8, () -> p.openRpm.size() == n + 1), what + ": feed never started, " + p.say("balls") + " " + p.say("aim"));
+                    p.run(after);
+                    stop(p, how);
+                    p.run(1.5);
+                    sameAsAboard(p, what);
+                    // clear whatever the stop left, then fire the rest
+                    rb(p, false);
+                    if (how.equals("HIVE moving")) p.tip(true);
+                    p.s.pad1.right_stick_x = 0.3f;
+                    p.run(0.1);
+                    p.s.pad1.right_stick_x = 0;
+                    p.run(1);
+                    rb(p, true);
+                    p.run(9);
+                    sameAsAboard(p, what + ", then fire again");
+                    check(p.balls.isEmpty(), what + ": the next volley left " + p.balls.size() + " aboard");
+                }
+    }
+
+    public void noStopClosesTheGateOnASmallPollen() throws Exception { stopped("PPPP", false); }
+
+    public void noStopClosesTheGateOnABigPollen() throws Exception { stopped("PPPP", true); }
+
+    public void noStopClosesTheGateOnASmallNectar() throws Exception { stopped("RR", false); }
+
+    public void noStopClosesTheGateOnABigNectar() throws Exception { stopped("RR", true); }
+
+    public void aShotThatLandsJustAfterTheGateClosesIsCountedOnce() throws Exception {
+        for (double late : new double[] {0.04, 0.12}) {
+            Pretend p = loaded("PPPP");
+            p.jammed = true;
+            rb(p, true);
+            check(p.until(8, p::gateOpen), "never opened");
+            check(p.until(2, p::gateShut), "never closed");
+            p.run(late);
+            p.fling();
+            p.run(0.04);
+            check(p.count() == 3, "dip " + late + " s after the gate closed: count " + p.say("balls"));
+            rb(p, false);
+        }
+        Pretend p = loaded("PPPP");
+        p.jammed = true;
+        rb(p, true);
+        check(p.until(8, p::gateOpen), "never opened");
+        check(p.until(2, p::gateShut), "never closed");
+        rb(p, false);
+        p.run(0.5);
+        p.wheel *= 0.9;                              // something brushes the wheel long after
+        p.run(0.2);
+        check(p.count() == 4, "a dip half a second after the gate closed is no shot: " + p.say("balls"));
+    }
+
+    public void collectingAgainAfterOneShotDoesNotCountTheFourthBallTwice() throws Exception {
+        Pretend p = loaded("PPPP");                  // the 4th was counted by the full beam, never by the colour sensor
+        rb(p, true);
+        check(p.until(8, () -> !p.openRpm.isEmpty()), "never opened");
+        rb(p, false);
+        p.run(2);
+        p.s.pad1.right_trigger = 1;
+        p.run(2);
+        p.s.pad1.right_trigger = 0;
+        p.run(1.5);
+        check(p.count() == p.balls.size() && p.count() == 3, "3 aboard, screen says " + p.say("balls"));
+    }
+
+    public void theFourthPollenIsFetchedEvenIfItIsOffTheBeam() throws Exception {
+        Pretend p = loaded("PPPP");
+        p.balls.sort((a, b) -> Double.compare(b.s, a.s));
+        p.balls.get(3).s = -60;
+        rb(p, true);
+        p.run(10);
+        check(p.thrown == 4 && p.count() == 0, "4th ball off the beam: fired " + p.thrown + ", count " + p.say("balls"));
+    }
+
+    public void refusingToShootRumblesOncePerPress() throws Exception {
+        for (String why : new String[] {"stuck", "encoder"}) {
+            Pretend p = loaded("PP");
+            if (why.equals("stuck")) p.s.motor("flywheelLeft").load = p.s.motor("flywheelRight").load = 1;
+            else p.s.motor("flywheelLeft").encoderUnplugged = true;
+            int before = p.buzz1.size();
+            rb(p, true);
+            p.run(3);
+            check(p.buzz1.size() == before + 1 && p.say("rumble").equals("refused"), why + ": " + (p.buzz1.size() - before) + " rumbles, last " + p.say("rumble"));
+            rb(p, false);
+            p.run(0.3);
+            rb(p, true);
+            p.run(2);
+            check(p.buzz1.size() == before + 2 && p.buzz2.size() == p.buzz1.size(), why + ", second press: " + (p.buzz1.size() - before) + " and pad 2 " + p.buzz2.size());
+        }
+        Pretend p = loaded("PP");
+        int before = p.buzz1.size();
+        rb(p, true);
+        for (int i = 0; i < 300; i++) {
+            p.run(0.02);
+            check(!p.say("rumble").equals("refused"), "an ordinary volley was rumbled as refused");
+        }
+        check(p.thrown == 2 && p.buzz1.size() <= before + 2, "an ordinary volley of 2: at most one rumble a shot, got " + (p.buzz1.size() - before));
     }
 }

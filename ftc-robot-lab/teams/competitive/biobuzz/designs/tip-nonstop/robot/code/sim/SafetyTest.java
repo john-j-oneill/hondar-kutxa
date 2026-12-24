@@ -12,16 +12,24 @@ public class SafetyTest {
         p.s.pad1.right_trigger = 1;
     }
 
-    public void nothingMovesBeforePlayAndTheGateIsShut() throws Exception {
+    public void nothingMovesBeforePlay() throws Exception {
         for (Pretend p : new Pretend[] {Pretend.teleop(true), Pretend.teleop(false), Pretend.auto(true), Pretend.auto(false),
                 Pretend.autoShort(true), Pretend.autoShort(false), Pretend.bench()}) {
             mashEverything(p);
+            String n = p.op.getClass().getSuperclass().getSimpleName();
             for (int i = 0; i < 100; i++) {
                 p.s.initLoop(0.02);
-                p.allStill(p.op.getClass().getSuperclass().getSimpleName() + " before PLAY");
+                p.allStill(n + " before PLAY");
             }
-            check(!Double.isNaN(p.s.servo("gate").position) && p.gateShut(),
-                    p.op.getClass().getSuperclass().getSimpleName() + ": gate servo at " + p.s.servo("gate").position + " in INIT, should be closed");
+            double at = p.s.servo("gate").position;
+            if (n.startsWith("TeleOp")) {
+                check(Double.isNaN(at), n + ": INIT must send the servo nothing, sent " + at);
+                p.s.pad1.right_trigger = 0;
+                p.s.pad1.a = p.s.pad1.right_bumper = p.s.pad1.b = p.s.pad1.dpad_up = false;
+                p.s.pad1.left_stick_y = p.s.pad1.right_stick_x = 0;
+                p.play().run(0.04);
+                check(p.gateShut(), n + ": the first loop should close the gate");
+            } else if (n.startsWith("Auto")) check(p.gateShut(), n + ": AUTO INIT should close the gate, it is at " + at);
         }
     }
 
@@ -37,16 +45,18 @@ public class SafetyTest {
         check(Math.abs(p.asked("driveFL")) > 2000, "with no camera the robot should still drive, FL asked " + p.asked("driveFL"));
     }
 
-    public void atTwoMinutesEverythingStopsForGood() throws Exception {
+    public void atOneNineteenEverythingStopsForGood() throws Exception {
         Pretend p = Pretend.teleop(true);
         p.play();
         p.collect("PPPP");
         p.press(g -> g.dpad_up = true, g -> g.dpad_up = false);
-        p.run(119 - p.s.time);
+        p.run(117 - p.s.time);
         p.s.pad1.right_bumper = true;
         p.s.pad1.left_stick_y = -0.3f;
-        p.run(121 - p.s.time);
-        p.allStill("1 s after the 120 s TeleOp");
+        p.run(118.7 - p.s.time);
+        check(p.asked("driveFL") != 0 && p.asked("flywheelRight") > 0, "should still be working at 118.7 s");
+        p.run(119.1 - p.s.time);
+        p.allStill("at 119.1 s of TeleOp");
         check(p.gateShut(), "gate at " + p.s.servo("gate").position + " after TeleOp ended, should be closed");
         check(p.say("warn").contains("TIME"), "warn should say TIME, says '" + p.say("warn") + "'");
         p.s.pad1.right_bumper = false;

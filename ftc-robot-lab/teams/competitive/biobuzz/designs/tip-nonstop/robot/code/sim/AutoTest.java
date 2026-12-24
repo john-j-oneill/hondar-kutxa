@@ -151,6 +151,7 @@ public class AutoTest {
         final int[] n = {0};
         Log log = run(p, 30.5, (q, step, l) -> { if (++n[0] % 25 == 0) q.jumpX = n[0] % 50 == 0 ? 15 : -15; });
         safe(p, log);
+        check(p.thrown >= 4, "fired " + p.thrown);
         parked(p);
         off(p);
     }
@@ -182,14 +183,32 @@ public class AutoTest {
     public void oneBlockedWheelStillEndsAllOff() throws Exception {
         Pretend p = Pretend.auto(true);
         p.s.motor("driveFL").load = 1;
-        endsOff(p, "driveFL blocked");
+        run(p);
+        off(p);
     }
 
-    public void stalledDriveStillFiresAndEndsAllOff() throws Exception {
+    public void pushingOnSomethingEndsAutoWithEverythingOff() throws Exception {
+        for (String at : new String[] {"BACK", "TO_GARDEN", "TO_LAUNCH", "PARK1", "PARK2"})
+            for (double load : new double[] {1, 0.85}) {     // held, and creeping at 15 percent
+                Pretend p = Pretend.auto(true);
+                p.play();
+                if (!at.equals("BACK")) check(p.until(25, () -> p.say("step").equals(at)), "never reached " + at);
+                for (String n : Pretend.DRIVE) p.s.motor(n).load = load;
+                p.run(1.6);
+                p.allStill("pushing in " + at + " at load " + load + " for 1.6 s, step " + p.say("step"));
+                for (int i = 0; i < 100; i++) {
+                    p.run(0.1);
+                    p.allStill("after giving up in " + at);
+                }
+            }
+    }
+
+    public void aDriveThatIsOnlySomewhatSlowDoesNotEndAuto() throws Exception {
         Pretend p = Pretend.auto(true);
-        for (String n : Pretend.DRIVE) p.s.motor(n).load = 1;
-        Log log = endsOff(p, "whole drive stalled");
-        check(!log.at.containsKey("PARK2"), "PARK1 timed out still right of x -35.4: PARK2 would cut through the frame, " + log.at);
+        for (String n : Pretend.DRIVE) p.s.motor(n).load = 0.4;
+        Log log = run(p);
+        check(log.at.containsKey("PARK1") && log.at.containsKey("PARK2"), "60 percent speed is not pushing: " + log.at);
+        off(p);
     }
 
     public void parkFirstLegCutShortNeverStartsTheSecond() throws Exception {
@@ -211,6 +230,7 @@ public class AutoTest {
             p.play();
             check(p.until(25, () -> p.say("step").equals(busy)), "never reached " + busy);
             p.run(0.3);
+            check(p.s.motors.values().stream().anyMatch(m -> m.asked() != 0), "nothing was running in " + busy);
             p.s.time = 29.1;
             p.run(0.1);
             off(p);
@@ -222,7 +242,12 @@ public class AutoTest {
     public void deadDriveEncoderStillEndsAllOff() throws Exception {
         Pretend p = Pretend.auto(true);
         p.s.motor("driveRR").encoderUnplugged = true;
-        endsOff(p, "driveRR encoder dead");
+        // A dead encoder looks like a wheel that won't turn, so the pushing rule ends AUTO. That is safe: it no longer knows where it is.
+        p.run(6);
+        check(p.say("step").equals("DONE"), "driveRR encoder dead: AUTO should have ended, step " + p.say("step"));
+        p.allStill("driveRR encoder dead");
+        p.run(24);
+        p.allStill("driveRR encoder dead, 30 s");
     }
 
     public void flywheelNeverReadyLetsTheFireStepTimeOut() throws Exception {
@@ -234,11 +259,62 @@ public class AutoTest {
         parked(p);
     }
 
-    public void jammedBallsEndTheVolleyAfterTwoMisses() throws Exception {
+    public void jammedBallsStayCountedAndTheGardenIsSkipped() throws Exception {
         Pretend p = Pretend.auto(true);
         p.jammed = true;
-        Log log = endsOff(p, "balls jammed");
+        Log log = run(p);
         check(log.at.containsKey("SETTLE") && log.at.get("SETTLE") - log.at.get("FIRE1") < 4.5, "two misses in a row should end FIRE1: " + log.at);
+        check(!log.at.containsKey("TO_GARDEN"), "4 still aboard: no GARDEN, " + log.at);
+        check(p.count() == 4 && p.balls.size() == 4, "count " + p.say("balls") + ", aboard " + p.balls.size());
+        parked(p);
+        off(p);
+    }
+
+    public void ballsLeftAfterTheFirstVolleyStayCountedAndThereIsNeverAFifth() throws Exception {
+        for (int fired = 1; fired <= 3; fired++) {
+            Pretend p = Pretend.auto(true);
+            final int n = fired;
+            final int[] most = {4};
+            Log log = run(p, 29.3, (q, step, l) -> {
+                if (step.equals("FIRE1") && q.thrown == n) q.jammed = true;
+                if (step.equals("SETTLE") || step.equals("TO_GARDEN")) q.jammed = false;
+                if (step.equals("TO_GARDEN")) check(q.count() == 4 - n, "count on the way to the GARDEN " + q.say("balls") + ", aboard " + (4 - n));
+                most[0] = Math.max(most[0], q.balls.size());
+            });
+            check(log.at.containsKey("SWEEP"), "never swept with " + (4 - n) + " aboard: " + log.at);
+            check(most[0] <= 4, "had " + most[0] + " balls aboard");
+            check(p.count() == p.balls.size(), "end: screen " + p.say("balls") + ", aboard " + p.balls.size());
+        }
+    }
+
+    public void aTipIsRememberedEvenIfTheCellComesBack() throws Exception {
+        for (boolean red : new boolean[] {true, false}) {
+            Pretend p = Pretend.auto(red);
+            final double[] at = {-1};
+            final boolean[] back = {false};
+            Log log = run(p, 30.5, (q, step, l) -> {
+                if (at[0] < 0 && q.thrown == 2) { at[0] = q.s.time; q.tip(q.red); }
+                if (!back[0] && at[0] >= 0 && q.s.time > at[0] + 0.3) { back[0] = true; q.tip(q.red); }
+            });
+            noGarden(p, log, "tipped and came back");
+        }
+    }
+
+    public void noTargetDoesNotStopTheFirstVolleyButNotUpDoes() throws Exception {
+        for (boolean red : new boolean[] {true, false}) {
+            Pretend p = Pretend.auto(red);
+            p.blank = true;
+            Log log = run(p);
+            check(p.thrown == 4, "camera sees no tags: FIRE1 should still fire, fired " + p.thrown);
+            noGarden(p, log, "no tags");
+            p = Pretend.auto(red);
+            p.tip(red);
+            p.run(0);
+            log = run(p);
+            check(p.thrown == 0, "own CELL down at the start: fired " + p.thrown);
+            check(p.count() == 4, "count " + p.say("balls"));
+            noGarden(p, log, "CELL down");
+        }
     }
 
     public void stopInTheMiddleHandsTheHeadingToTeleOp() throws Exception {

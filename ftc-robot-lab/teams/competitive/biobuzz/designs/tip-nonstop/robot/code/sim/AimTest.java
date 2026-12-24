@@ -27,10 +27,12 @@ public class AimTest {
                 if (noCamera == 1) p.cameraOk = false; else p.blank = true;
                 p.play().run(0.2);
                 p.place(p.x, p.y, start);
+                p.run(0.1);                          // the program reads the heading once a loop
                 a(p);
                 p.run(1.6);
                 facing(p, Math.abs(start) <= 90 ? 0 : 180, 4, "A from " + start + " with no tags");
-                check(p.say("aim").equals("DONE"), "aim should be DONE after 1.8 s, is " + p.say("aim"));
+                String end = noCamera == 1 ? "DONE" : "NO TARGET";
+                check(p.say("aim").equals(end), "aim should end as " + end + ", is " + p.say("aim"));
                 p.allStill("aim done");
                 check(p.say("cell").equals(Math.abs(start) <= 90 ? "audience" : "far"), "cell " + p.say("cell"));
             }
@@ -46,6 +48,7 @@ public class AimTest {
                     p.run(1);
                     p.place(cx + side, far ? 58.8 : -58.8, far ? 180 : 0);
                     double want = backTo(p, cx, ty);
+                    p.run(0.1);          // the code reads the heading once per loop
                     a(p);
                     p.run(1.8);
                     facing(p, want, 3.5, (red ? "red " : "blue ") + (far ? "far" : "audience") + " cell, robot " + side + " in x from it");
@@ -61,10 +64,12 @@ public class AimTest {
             p.cells.remove(p.ownName(true));
             p.tip(!red);                             // and the opponent's cell at this end comes up
             p.run(1);
-            p.place(red ? -3 : 3, far ? 58.8 : -58.8, far ? 180 : 0);
+            p.place(red ? -3 : 3, far ? 58.8 : -58.8, (far ? 180 : 0) + 12);
+            p.run(0.1);
             a(p);
             p.run(1.8);
-            facing(p, far ? 180 : 0, 3.5, "only the opponent's tags are in view, so stay on the IMU heading");
+            facing(p, far ? 180 : 0, 3.5, "only the opponent's tags in view: turn to the IMU heading, not to them");
+            check(p.say("aim").equals("NO TARGET"), "aim " + p.say("aim"));
         }
     }
 
@@ -77,11 +82,17 @@ public class AimTest {
         p.blank = true;
         p.place(p.x, p.y, 89);
         p.s.pad1.right_bumper = true;
+        p.run(0.1);
         p.s.pad1.a = true;
+        int turning = 0;
         for (int i = 0; i < 40; i++) {
             p.run(0.02);
-            if (p.say("aim").equals("TURN")) check(p.gateShut(), "gate open while the robot is still turning");
+            if (p.say("aim").equals("TURN")) {
+                turning++;
+                if (turning > 15) check(p.gateShut(), "gate still open while the robot is turning");   // the back-off takes 0.2 s
+            }
         }
+        check(turning > 25 && p.rpm() > 2200, "this test needs a long turn with the wheel at speed: " + turning + " loops, " + (int) p.rpm() + " rpm");
     }
 
     public void eitherStickAndXCancelAim() throws Exception {
@@ -99,17 +110,21 @@ public class AimTest {
         }
     }
 
-    public void aDownCellSaysNotUpAndBlocksFire() throws Exception {
-        Pretend p = playing(true);
-        p.collect("PP");
-        p.tip(true);
-        p.run(1);
-        a(p);
-        p.run(0.5);
-        check(p.say("aim").equals("NOT UP"), "own cell is down, aim should say NOT UP: " + p.say("aim"));
-        p.s.pad1.right_bumper = true;
-        p.run(4);
-        check(p.thrown == 0 && p.openRpm.isEmpty(), "fired at a down CELL");
+    public void aDownCellBlocksFireWhetherOrNotItsTagsCanBeSeen() throws Exception {
+        for (double graze : new double[] {0, 10}) {          // 10: a camera that cannot read a tag nearly edge-on
+            Pretend p = playing(true);
+            p.minGraze = graze;
+            p.collect("PP");
+            p.tip(true);
+            p.run(1);
+            a(p);
+            p.run(1.8);
+            String aim = p.say("aim");
+            check(aim.equals("NOT UP") || aim.equals("NO TARGET"), "own cell is down, aim says " + aim);
+            p.s.pad1.right_bumper = true;
+            p.run(4);
+            check(p.thrown == 0 && p.openRpm.isEmpty(), "fired at a down CELL (tags " + (graze == 0 ? "seen" : "unseen") + ")");
+        }
     }
 
     public void fireAloneAlsoWatchesTheCell() throws Exception {
@@ -205,5 +220,98 @@ public class AimTest {
         p.run(1.8);
         facing(p, want, 3.5, "camera quiet after the first sighting");
         check(p.say("aim").equals("DONE"), "aim " + p.say("aim"));
+    }
+
+
+    public void theOtherOwnCellInViewIsNotAimedAt() throws Exception {
+        Pretend p = playing(true);
+        p.collect("PP");
+        p.cells.remove("RED AUDIENCE");              // the near one unseen, the far own one up and in view
+        p.tip(true);
+        p.tip(true);
+        p.cells.get("RED SCORING")[3] = 1;
+        p.run(1);
+        p.place(-3, -58.8, 0);
+        p.run(0.1);
+        a(p);
+        p.run(1.8);
+        facing(p, 0, 3.5, "only the cluster of this end's CELL counts");
+        check(p.say("aim").equals("NO TARGET"), "aim " + p.say("aim"));
+        p.s.pad1.right_bumper = true;
+        p.run(3);
+        check(p.thrown == 0, "fired with NO TARGET");
+    }
+
+    private static Pretend noTarget() throws Exception {
+        Pretend p = playing(true);
+        p.collect("PP");
+        p.blank = true;
+        a(p);
+        p.run(1.8);
+        check(p.say("aim").equals("NO TARGET"), "aim " + p.say("aim"));
+        p.s.pad1.right_bumper = true;
+        p.run(3);
+        check(p.thrown == 0 && p.openRpm.isEmpty(), "fed with NO TARGET");
+        p.s.pad1.right_bumper = false;
+        p.run(0.2);
+        return p;
+    }
+
+    public void pressingAAgainClearsNoTargetAndAimsAnew() throws Exception {
+        Pretend p = noTarget();
+        p.blank = false;
+        a(p);
+        p.run(1.8);
+        check(p.say("aim").equals("DONE"), "second A with the tags back: " + p.say("aim"));
+        p.s.pad1.right_bumper = true;
+        p.run(6);
+        check(p.thrown == 2, "should fire now, fired " + p.thrown);
+    }
+
+    public void aStickAndRbUpClearNoTarget() throws Exception {
+        Pretend p = noTarget();
+        p.s.pad1.right_stick_x = 0.3f;
+        p.run(0.1);
+        p.s.pad1.right_stick_x = 0;
+        p.run(0.5);
+        p.s.pad1.right_bumper = true;
+        p.run(6);
+        check(p.thrown == 2, "RB without A is the driver's own shot, fired " + p.thrown);
+    }
+
+    public void aClearsAHiveMovingBlock() throws Exception {
+        Pretend p = firingAimed();
+        p.tip(true);
+        p.run(1);
+        p.s.pad1.right_bumper = false;
+        p.tip(true);
+        p.run(1);
+        int shots = p.thrown;
+        a(p);
+        p.run(1.8);
+        p.s.pad1.right_bumper = true;
+        p.run(4);
+        check(p.thrown > shots, "A again should clear HIVE MOVING: aim " + p.say("aim"));
+    }
+
+
+    public void lockingRumblesOnceAndOnlyWithASighting() throws Exception {
+        Pretend p = playing(true);
+        a(p);
+        p.run(4);
+        check(p.buzz1.size() == 1 && p.buzz2.equals(p.buzz1) && p.say("rumble").equals("locked"),
+                "aim with a sighting: rumbles " + p.buzz1.size() + " and " + p.buzz2.size() + ", last " + p.say("rumble"));
+        p = playing(true);
+        p.cameraOk = false;
+        a(p);
+        p.run(3);
+        check(p.say("aim").equals("DONE") && p.buzz1.isEmpty(), "no camera: aim " + p.say("aim") + ", rumbles " + p.buzz1.size());
+        p = playing(true);
+        p.blank = true;
+        a(p);
+        p.run(2);
+        p.s.pad1.right_bumper = true;
+        p.run(3);
+        check(p.buzz1.size() == 1 && p.say("rumble").equals("refused"), "RB with NO TARGET: " + p.buzz1.size() + " rumbles, " + p.say("rumble"));
     }
 }

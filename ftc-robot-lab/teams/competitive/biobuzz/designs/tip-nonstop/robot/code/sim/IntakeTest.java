@@ -48,8 +48,9 @@ public class IntakeTest {
 
     public void aBallThatStaysInFrontOfTheSensorCountsOnce() throws Exception {
         Pretend p = playing(true);
-        p.colourStuck = "near";
         rt(p, 1);
+        p.run(0.2);
+        p.colourStuck = "near";
         p.run(3);
         check(p.count() == 1, "colour sensor reading near for 3 s should count 1, counted " + p.count());
     }
@@ -218,8 +219,8 @@ public class IntakeTest {
         p.s.pad1.right_bumper = true;
         check(p.until(5, p::gateOpen), "never fired");
         p.s.pad1.x = true;
-        p.run(0.06);
-        check(p.gateShut(), "X did not shut the gate");
+        p.run(0.35);                                 // the ramp backs off first
+        check(p.gateShut() && p.pinched.isEmpty(), "X did not shut the gate cleanly: " + p.pinched);
         p.s.pad1.x = false;
         p.run(2);
         check(p.gateShut() && p.asked("ramp") == 0 && p.asked("flywheelRight") == 0, "RB still held after X must be ignored");
@@ -317,5 +318,53 @@ public class IntakeTest {
         p.run(5);
         check(!p.say("warn").contains("BEAM"), "4 balls resting on both beams raised: " + p.say("warn"));
         check(p.say("beams").startsWith("gate blocked, full "), "screen beams: " + p.say("beams"));
+    }
+
+
+    public void theOpponentsNectarIsNotTakenAgainWhileRtStaysDown() throws Exception {
+        for (boolean red : new boolean[] {true, false}) {
+            Pretend p = playing(red);
+            rt(p, 1);
+            p.offer(red ? 'B' : 'R');
+            int ejects = 0, forwardAfter = 0;
+            boolean back = false;
+            for (int i = 0; i < 250; i++) {
+                p.run(0.02);
+                boolean now = p.asked("intake") < -100;
+                if (now && !back) ejects++;
+                if (!now && ejects > 0 && p.asked("intake") > 1) forwardAfter++;
+                back = now;
+            }
+            check(ejects == 1 && forwardAfter == 0, "RT held 5 s: " + ejects + " ejects, intake ran forward again for " + forwardAfter + " loops");
+            rt(p, 0);
+            p.run(0.2);
+            p.collect("P");
+            check(p.count() == 1, "after letting go and pulling again it should collect: " + p.say("balls"));
+        }
+    }
+
+    public void theRampFinishesAfterFullEvenIfRtIsLetGo() throws Exception {
+        Pretend p = playing(false);
+        p.collect("B");
+        rt(p, 1);
+        p.offer('B');
+        check(p.until(3, () -> p.asked("intake") < -100), "never full");
+        rt(p, 0);
+        double ramp = 0;
+        for (int i = 0; i < 80; i++) {
+            p.run(0.02);
+            if (p.asked("ramp") > 100 && p.asked("intake") >= -100) ramp += 0.02;
+        }
+        check(ramp >= 0.33, "ramp should still run its 0.4 s after the eject, ran " + ramp);
+    }
+
+    public void gamepadRumblesOncePerEventOnBoth() throws Exception {
+        Pretend p = playing(true);
+        p.collect("P");
+        check(p.buzz1.size() == 1 && p.buzz2.equals(p.buzz1), "one ball: rumbles " + p.buzz1.size() + " and " + p.buzz2.size());
+        rt(p, 1);
+        p.offer('B');
+        p.run(4);
+        check(p.buzz1.size() == 2 && p.buzz2.equals(p.buzz1), "wrong colour: rumbles " + p.buzz1.size() + " and " + p.buzz2.size());
     }
 }
