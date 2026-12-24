@@ -7,7 +7,7 @@ import java.util.Locale;
 
 /** The one motor that drives the collecting flaps and the ramp belt. */
 public class Intake {
-    public enum State { OFF, COLLECT, REVERSE, FEED, CUT, STALLED }
+    public enum State { OFF, COLLECT, REVERSE, FEED, SEAT, CUT, STALLED }
 
     private final DcMotorEx motor;
     private State state = State.OFF;
@@ -17,7 +17,8 @@ public class Intake {
     private boolean reverseAsked;
     private double power = Tuning.INTAKE_POWER;
     private int counts;
-    private int feedStart;
+    private int moveStart;              // position when a feed or seat step began
+    private int moveCounts;             // how far that step should go
     private int stallCounts;            // position the last time the motor was seen moving
     private double stallSince;
     private boolean feedTimedOut;
@@ -42,14 +43,23 @@ public class Intake {
     }
 
     /** Starts one feed step. Only the Shooter and the bench test call this. Refused while stalled. */
-    public void startFeed(double time) {
+    public void startFeed(double time, int stepCounts) {
         if (state == State.STALLED) {
             return;
         }
         power = Tuning.INTAKE_POWER;
-        feedStart = counts;
+        moveStart = counts;
+        moveCounts = stepCounts;
         feedTimedOut = false;
         enter(State.FEED, time);
+    }
+
+    /** Pushes the waiting balls back against the closed gate. Only the Shooter calls this. */
+    public void startSeat(double time) {
+        power = Tuning.INTAKE_POWER;
+        moveStart = counts;
+        moveCounts = Tuning.SEAT_COUNTS;
+        enter(State.SEAT, time);
     }
 
     public void update(double time, boolean shooterBusy) {
@@ -94,12 +104,18 @@ public class Intake {
                 break;
             case FEED:
                 // Check for a stall before the time limit, so a jam is reported as a jam.
-                if (Math.abs(counts - feedStart) >= Tuning.FEED_COUNTS) {
+                if (Math.abs(counts - moveStart) >= moveCounts) {
                     enter(State.OFF, time);
                 } else if (stuck(time)) {
                     enter(State.STALLED, time);
                 } else if (time - since >= Tuning.FEED_LIMIT_S) {
                     feedTimedOut = true;
+                    enter(State.OFF, time);
+                }
+                break;
+            case SEAT:
+                // No stall check: the balls stopping against the gate is what we want here.
+                if (Math.abs(counts - moveStart) >= moveCounts || time - since >= Tuning.SEAT_LIMIT_S) {
                     enter(State.OFF, time);
                 }
                 break;
@@ -153,7 +169,7 @@ public class Intake {
     }
 
     private void drive() {
-        if (state == State.COLLECT || state == State.FEED) {
+        if (state == State.COLLECT || state == State.FEED || state == State.SEAT) {
             motor.setPower(power);
         } else if (state == State.REVERSE) {
             motor.setPower(-Tuning.INTAKE_POWER);
@@ -164,6 +180,10 @@ public class Intake {
 
     public boolean feeding() {
         return state == State.FEED;
+    }
+
+    public boolean seating() {
+        return state == State.SEAT;
     }
 
     public boolean stalled() {

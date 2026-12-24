@@ -8,6 +8,9 @@ import java.util.Locale;
 /**
  * Try one thing at a time, with the robot ON BLOCKS and no balls (except for FEED).
  * dpad left/right: choose. dpad up/down: change the number. A: run it. X: stop.
+ *
+ * The numbers changed here are this test's own copies. TeleOp and AUTO don't see them: write the ones you
+ * like into Tuning.java.
  */
 @Utility(name = "Hive Bench", description = "Check motors, gate, feed step and speed. Robot on blocks.")
 public class BenchTest extends OpMode {
@@ -20,10 +23,18 @@ public class BenchTest extends OpMode {
     private int shownCounts;
     private int leftZero;
     private int rightZero;
+    private double gateClosed;
+    private double gateOpen;
+    private int feedCounts;
+    private int rpm;
 
     @Override
     public void init() {
         robot = new Robot(hardwareMap);     // nothing moves until a button is pressed
+        gateClosed = Tuning.GATE_CLOSED;
+        gateOpen = Tuning.GATE_OPEN;
+        feedCounts = Tuning.FEED_COUNTS;
+        rpm = Tuning.RPM_START;
         showScreen();
     }
 
@@ -75,22 +86,22 @@ public class BenchTest extends OpMode {
         robot.flywheel.off(time);
     }
 
-    /** dpad up (+1) or down (-1). Found values go straight into Tuning until the app restarts. */
+    /** dpad up (+1) or down (-1). */
     private void change(int direction) {
         switch (item) {
             case GATE_CLOSED:
-                Tuning.GATE_CLOSED = Range.clip(Tuning.GATE_CLOSED + 0.01 * direction, 0, 1);
+                gateClosed = Range.clip(gateClosed + 0.01 * direction, 0, 1);
                 break;
             case GATE_OPEN:
-                Tuning.GATE_OPEN = Range.clip(Tuning.GATE_OPEN + 0.01 * direction, 0, 1);
+                gateOpen = Range.clip(gateOpen + 0.01 * direction, 0, 1);
                 break;
             case FEED:
-                Tuning.FEED_COUNTS = Range.clip(Tuning.FEED_COUNTS + 20 * direction, 20, 1200);
+                feedCounts = Range.clip(feedCounts + 20 * direction, 20, 1200);
                 break;
             case SPEED:
-                Tuning.RPM_START = Range.clip(Tuning.RPM_START + Tuning.RPM_STEP * direction,
+                rpm = Range.clip(rpm + Tuning.RPM_STEP * direction,
                         Tuning.RPM_MIN, Tuning.RPM_MAX);
-                robot.flywheel.setTarget(Tuning.RPM_START, time);
+                robot.flywheel.setTarget(rpm, time);
                 break;
             default:
                 break;                  // nothing to change on the other items
@@ -101,11 +112,11 @@ public class BenchTest extends OpMode {
     private void press() {
         armed = true;
         if (item == Item.FEED && !robot.intake.feeding()) {
-            robot.shooter.benchGate(Tuning.GATE_CLOSED);
+            robot.shooter.benchGate(gateClosed);
             gateMoved = true;
-            robot.intake.startFeed(time);
+            robot.intake.startFeed(time, feedCounts);
         } else if (item == Item.SPEED) {
-            robot.flywheel.setTarget(Tuning.RPM_START, time);
+            robot.flywheel.setTarget(rpm, time);
             robot.flywheel.toggle(time);
         } else if (item == Item.COUNTS) {
             leftZero = robot.drive.leftCounts();
@@ -137,7 +148,7 @@ public class BenchTest extends OpMode {
             case GATE_CLOSED:
             case GATE_OPEN:
                 if (armed) {
-                    robot.shooter.benchGate(item == Item.GATE_OPEN ? Tuning.GATE_OPEN : Tuning.GATE_CLOSED);
+                    robot.shooter.benchGate(item == Item.GATE_OPEN ? gateOpen : gateClosed);
                     gateMoved = true;
                 }
                 break;
@@ -160,13 +171,13 @@ public class BenchTest extends OpMode {
     private String value() {
         switch (item) {
             case GATE_CLOSED:
-                return String.format(Locale.US, "%.2f", Tuning.GATE_CLOSED);
+                return String.format(Locale.US, "%.2f", gateClosed);
             case GATE_OPEN:
-                return String.format(Locale.US, "%.2f", Tuning.GATE_OPEN);
+                return String.format(Locale.US, "%.2f", gateOpen);
             case FEED:
-                return String.valueOf(Tuning.FEED_COUNTS);
+                return String.valueOf(feedCounts);
             case SPEED:
-                return String.valueOf(Tuning.RPM_START);
+                return String.valueOf(rpm);
             case COUNTS:
                 return "left=" + (robot.drive.leftCounts() - leftZero)
                         + " right=" + (robot.drive.rightCounts() - rightZero);
@@ -196,7 +207,7 @@ public class BenchTest extends OpMode {
         stopMotors();
         // Only close a gate that this test moved.
         if (gateMoved) {
-            robot.shooter.benchGate(Tuning.GATE_CLOSED);
+            robot.shooter.benchGate(gateClosed);
         }
     }
 }

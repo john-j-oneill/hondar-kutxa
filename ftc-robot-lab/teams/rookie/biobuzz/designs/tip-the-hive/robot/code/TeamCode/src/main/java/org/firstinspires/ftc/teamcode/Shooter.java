@@ -6,10 +6,10 @@ import java.util.Locale;
 
 /**
  * Shooting, and the gate servo. While shoot is held: wait for the flywheel, open the gate,
- * run one feed step, close the gate, and go round again.
+ * run one feed step, close the gate, push the other balls back against it, and go round again.
  */
 public class Shooter {
-    public enum State { IDLE, WAIT, OPENING, FEEDING, CLOSING, BLOCKED }
+    public enum State { IDLE, WAIT, OPENING, FEEDING, CLOSING, SEATING, BLOCKED }
 
     private final Servo gate;
     private final Flywheel flywheel;
@@ -57,7 +57,7 @@ public class Shooter {
                 if (!held || !flywheel.running()) {
                     enter(State.CLOSING, time);
                 } else if (time - since >= Tuning.GATE_S) {
-                    intake.startFeed(time);
+                    intake.startFeed(time, Tuning.FEED_COUNTS);
                     fed = intake.feeding();
                     jammed = intake.stalled();
                     enter(State.FEEDING, time);
@@ -81,7 +81,15 @@ public class Shooter {
                 break;
             case CLOSING:
                 if (time - since >= Tuning.GATE_S) {
-                    finishTrip(time);
+                    finishClosing(time);
+                }
+                break;
+            case SEATING:
+                if (!flywheel.running()) {
+                    intake.stop(time);
+                    enter(State.IDLE, time);
+                } else if (!intake.seating()) {
+                    goRound(time);
                 }
                 break;
             case BLOCKED:
@@ -97,18 +105,27 @@ public class Shooter {
         moveGate();
     }
 
-    private void finishTrip(double time) {
-        if (fed) {
+    private void finishClosing(double time) {
+        boolean stepRan = fed;
+        fed = false;
+        if (stepRan) {
             feeds++;
-            fed = false;
         }
         if (jammed) {
             enter(State.BLOCKED, time);
-        } else if (held) {
-            enter(State.WAIT, time);
+        } else if (!stepRan) {
+            goRound(time);
+        } else if (flywheel.running()) {
+            intake.startSeat(time);
+            enter(State.SEATING, time);
         } else {
-            enter(State.IDLE, time);
+            enter(State.IDLE, time);    // the flywheel was switched off: stop here
         }
+    }
+
+    /** Next ball if shoot is still held. */
+    private void goRound(double time) {
+        enter(held ? State.WAIT : State.IDLE, time);
     }
 
     /** Gives up shooting: gate closed now. The caller also stops the intake. */
@@ -117,7 +134,7 @@ public class Shooter {
         fed = false;
         jammed = false;
         if (state != State.IDLE) {
-            if (intake.feeding()) {
+            if (intake.feeding() || intake.seating()) {
                 intake.stop(time);
             }
             enter(State.IDLE, time);

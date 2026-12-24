@@ -125,7 +125,8 @@ public abstract class AutoBase extends OpMode {
 
     /** A failed shot is not a reason to stay put: give up on it and drive the route. */
     private void shoot(Step now) {
-        boolean done = robot.shooter.feeds() >= Tuning.AUTO_FEEDS;
+        boolean enough = robot.shooter.feeds() >= Tuning.AUTO_FEEDS;
+        boolean done = enough && !robot.shooter.busy();     // let the last step finish tidily
         boolean failed = robot.flywheel.failed() || robot.shooter.blocked() || time - stepStart >= now.limit;
         if (done || failed) {
             robot.shooter.stop(time);
@@ -135,7 +136,7 @@ public abstract class AutoBase extends OpMode {
             }
             begin(step + 1);
         } else {
-            robot.shooter.setHeld(true);
+            robot.shooter.setHeld(!enough);
         }
     }
 

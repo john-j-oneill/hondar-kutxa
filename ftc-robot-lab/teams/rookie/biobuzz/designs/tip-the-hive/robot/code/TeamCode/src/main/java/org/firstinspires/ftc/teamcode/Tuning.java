@@ -11,8 +11,8 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
  *   COMPUTED = calculated from other numbers
  *   ASSUMED  = a sensible guess. Check these first.
  *
- * The values without "final" can be changed by the Hive Bench OpMode while you test. Those changes are
- * forgotten when the app restarts, so type the values you like into this file.
+ * The Hive Bench OpMode tries other values on its own copies. A match only ever uses what is written here,
+ * so type the values you like into this file.
  */
 public final class Tuning {
     private Tuning() { }
@@ -35,9 +35,13 @@ public final class Tuning {
     /** Motor power for collecting and feeding. ASSUMED. */
     public static final double INTAKE_POWER = 0.5;
     /** Encoder counts for one feed step (about 120 mm of belt). COMPUTED: measure on the bench. */
-    public static int FEED_COUNTS = 508;
-    /** A feed step gives up after this many seconds. ASSUMED. */
-    public static final double FEED_LIMIT_S = 1.0;
+    public static final int FEED_COUNTS = 508;
+    /** A feed step gives up after this many seconds. ASSUMED. Longer than STALL_S, so a jam shows as a stall. */
+    public static final double FEED_LIMIT_S = 2.0;
+    // After each feed step the belt pushes the waiting balls back against the closed gate, so that every
+    // ball starts its step from the same place. COMPUTED: 40 mm of belt.
+    public static final int SEAT_COUNTS = 170;
+    public static final double SEAT_LIMIT_S = 0.4;      // seconds, ASSUMED
     /** Length of one jam-clearing reverse pulse, seconds. ASSUMED. Long reverses empty the robot. */
     public static final double REVERSE_S = 0.2;
     /** Longest we let the belt run into the closed gate, seconds. ASSUMED. */
@@ -48,7 +52,7 @@ public final class Tuning {
 
     // ---- flywheel ----
     /** Speed the flywheel starts at, rpm. COMPUTED range is 2200 to 2700. */
-    public static int RPM_START = 2200;
+    public static final int RPM_START = 2200;
     public static final int RPM_MIN = 2000;       // rpm, COMPUTED
     public static final int RPM_MAX = 3000;       // rpm, ASSUMED: shaking has not been checked above this
     public static final int RPM_STEP = 50;        // rpm per dpad press, ASSUMED
@@ -71,8 +75,8 @@ public final class Tuning {
 
     // ---- gate and shooting ----
     // Servo positions, 0 to 1. ASSUMED: find them on the bench before shooting. Open may be the other way.
-    public static double GATE_CLOSED = 0.50;
-    public static double GATE_OPEN = 0.72;
+    public static final double GATE_CLOSED = 0.50;
+    public static final double GATE_OPEN = 0.72;
     /** Time the servo needs to move, seconds. ASSUMED. */
     public static final double GATE_S = 0.2;
     /** Longest to wait for the flywheel while shoot is held, seconds. ASSUMED. */
@@ -88,8 +92,8 @@ public final class Tuning {
     public static final double TURN_MAX = 0.35;         // power, ASSUMED
     public static final double TURN_TOL_DEG = 3;        // close enough, degrees, ASSUMED
     public static final double SETTLE_S = 0.25;         // pause after each move, seconds, ASSUMED
-    /** Feed steps in AUTO. COMPUTED: more than 4, because later balls start further back. */
-    public static final int AUTO_FEEDS = 6;
+    /** Feed steps in AUTO. COMPUTED: 4 balls and one spare. */
+    public static final int AUTO_FEEDS = 5;
     public static final double AUTO_STOP_S = 29;        // everything off, SOURCE: AUTO is 30 s
 
     // ---- match timer ----

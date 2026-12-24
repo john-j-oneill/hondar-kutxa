@@ -20,9 +20,9 @@ Sensors: four motor encoders, hub heading sensor (USB side up). **No ball sensor
 
 ## By itself, in order
 
-**Shoot (while held):** flywheel up to speed, **then** open gate, wait about 0.2 s, run one feed step, close gate, wait for speed again, repeat. Release: finish the step, close the gate. Never open the gate with the flywheel slow or off.
+**Shoot (while held):** flywheel up to speed, **then** open gate, wait about 0.2 s, run one feed step, close gate, **seat the queue**, wait for speed again, repeat. Release: finish the step, close the gate. Never open the gate with the flywheel slow or off.
 
-**Feed step: every ball moves about 60 mm** (55 to 67 works), whatever its size, because the program cannot tell sizes. A large-ball step (75) closes the gate onto the next small ball; 60 gets the lead ball to the wheel and keeps ball 2 behind the gate. Balls sit 67 to 75 mm apart, so each later one starts 7 to 15 mm further back, and the 4th stops 8 to 18 mm short of the wheel (computed). **Four balls therefore take up to six steps:** AUTO runs six, and the driver keeps holding shoot. **The belt has to run about twice that: start at 120 mm of belt,** about 3.5 turns of the intake output shaft (computed). A ball rolling between a moving belt and a still plate goes half as far as the belt. It goes further if it slides, and past the end of the plate. So set the step on the bench: mark a ball's place, run one step, measure, and adjust until it moves 60 mm. Do it with small and large balls.
+**Feed step: every ball moves about 60 mm** (55 to 67 works), whatever its size, because the program cannot tell sizes. A large-ball step (75) closes the gate onto the next small ball; 60 gets the lead ball to the wheel and keeps ball 2 behind the gate. Balls sit 67 to 75 mm apart, so each later one starts 7 to 15 mm further back, and the 4th stops 8 to 18 mm short of the wheel (computed). The gate would then close onto it. **So after every step, with the gate closed, run the belt about 40 mm more (0.4 s at most).** That pushes the waiting balls back against the gate, and every ball starts from the same place. Four balls take four steps; AUTO runs five, one spare. **The belt has to run about twice that: start at 120 mm of belt,** about 3.5 turns of the intake output shaft (computed). A ball rolling between a moving belt and a still plate goes half as far as the belt. It goes further if it slides, and past the end of the plate. So set the step on the bench: mark a ball's place, run one step, measure, and adjust until it moves 60 mm. Do it with small and large balls.
 
 **Jam:** reverse only in pulses of about 0.2 s; one motor drives flaps and belt, so a long reverse empties the robot.
 
@@ -47,7 +47,7 @@ Start: rear against the audience wall at X -12.75 in, facing +Y, 4 POLLEN pre-lo
 
 1. Start the flywheel.
 2. Drive forward about 19 in (this also LEAVEs).
-3. Stop. Shoot with six feed steps.
+3. Stop. Shoot with five feed steps.
 4. Stop the flywheel.
 5. Drive on encoders and heading by way of (x -40, y -26) and (-40, +26) to the red LOADING ZONE; stop partly inside. About 100 in. (119 in. with step 2).
 6. Stop all motors.

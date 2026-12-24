@@ -13,7 +13,7 @@ Files: package `org.firstinspires.ftc.teamcode`; configuration `TeamCode/src/mai
 | Speeds | Drive 6000/18.9 = 318 rpm = 1.50 m/s free (C). Belt: 1147 rpm, gears 20 to 40 (M) = 573 rpm on 10 mm sleeve + 2 mm belt: **0.66 to 0.72 m/s**, not 0.8 |
 | Feed | 120 mm belt / 34.6 mm per output turn (0.5 x 2 pi x 11) = 3.47 turns = **508 counts** (C) |
 | Directions | `software.md` agrees with the CAD's gears and belts |
-| **Fixed step runs short** | From the CAD review (C): lead ball at 221.5 small/217.4 large mm up the ramp, wheel touches at 267/251, balls 67.3/74.9 apart, step 60. Each later ball starts 7 to 15 mm further back; the 4th stops 8 to 18 mm short of the wheel. Extra steps fix it, so **AUTO runs 6, not 4** |
+| **Fixed step runs short** | From the CAD review (C): lead ball at 221.5 small/217.4 large mm up the ramp, wheel touches at 267/251, balls 67.3/74.9 apart, step 60. Each later ball starts 7 to 15 mm further back; the 4th stops 8 to 18 mm short of the wheel. The gate would then close onto that ball. So after each step, with the gate closed, the belt **seats** the queue: it runs `SEAT_COUNTS` to push the balls back against the gate, and every ball starts from the same place. Four balls take 4 steps; **AUTO runs 5**, one spare |
 | AUTO points | They are the middle of the rear axle (turning centre, A). Driving totals 119 in, not 109 |
 | Heading sensor | The configuration names `ControlHubImuBHI260AP`, the one in Control Hubs sold now. A hub from before late 2022 has a BNO055: change the tag to `LynxEmbeddedIMU`. The code is the same |
 | Added | TeleOp switches everything off 120 s after PLAY (`TELEOP_S` = 0 turns that off for practice, and `match` then shows `PRACTICE`); screen says PARK NOW at 105 s; flywheel fails safe if it doesn't turn (unplugged encoder would mean full power) |
@@ -33,10 +33,11 @@ Files: package `org.firstinspires.ftc.teamcode`; configuration `TeamCode/src/mai
 | COLLECT | power `INTAKE_POWER` | released: OFF; `COLLECT_LIMIT_S` continuous: CUT; stall: STALLED; B: REVERSE |
 | REVERSE | `-INTAKE_POWER` for `REVERSE_S` | time: OFF (COLLECT again if trigger still held) |
 | FEED | (Shooter only) `INTAKE_POWER` until moved `FEED_COUNTS` | counts or `FEED_LIMIT_S`: OFF; stall: STALLED |
+| SEAT | (Shooter only) `INTAKE_POWER` until moved `SEAT_COUNTS` | counts or `SEAT_LIMIT_S`: OFF. Standing still against the gate is normal here, so it is never a stall |
 | CUT | stopped | trigger released: OFF; B: REVERSE |
 | STALLED | stopped (stall is checked before `FEED_LIMIT_S`) | trigger and shoot both released: OFF; B: REVERSE |
 
-While Shooter is not IDLE or BLOCKED, trigger and B are ignored and the intake is still except during FEED. FEED may start from CUT.
+While Shooter is not IDLE or BLOCKED, trigger and B are ignored and the intake is still except during FEED and SEAT. FEED may start from CUT.
 
 **Flywheel** (target clamped to `RPM_MIN..RPM_MAX`; "in band" = within `READY_BAND` of target)
 
@@ -57,7 +58,8 @@ While Shooter is not IDLE or BLOCKED, trigger and B are ignored and the intake i
 | WAIT | waits for flywheel | flywheel READY: OPENING; released: IDLE; `WAIT_LIMIT_S`: BLOCKED |
 | OPENING | gate open | `GATE_S`: FEEDING; released, or flywheel OFF/FAILED: CLOSING (no feed) |
 | FEEDING | starts one Intake FEED | counts or limit: CLOSING; stall: CLOSING, then BLOCKED; flywheel OFF/FAILED: stop intake, CLOSING. Release does **not** cut it. A speed dip (SPIN_UP) is ignored |
-| CLOSING | gate closed | `GATE_S`: BLOCKED after a stall; else WAIT if held, else IDLE. `feeds` + 1 if a step ran (resets when the OpMode starts) |
+| CLOSING | gate closed | `GATE_S`: BLOCKED after a stall; SEATING if a feed step ran, else WAIT if held, else IDLE. `feeds` + 1 if a step ran (resets when the OpMode starts) |
+| SEATING | gate closed; Intake SEAT | Intake done: WAIT if held, else IDLE. Flywheel OFF/FAILED: stop intake, IDLE |
 | BLOCKED | | released: IDLE |
 
 ## 3. Shared names
@@ -73,7 +75,7 @@ OpModes: `TipTeleOp` `@TeleOp(name="Hive TeleOp")`; `AutoRed` `@Autonomous(name=
 | intake | REVERSE | negative |
 | flywheel | FORWARD | positive |
 
-**`Tuning`** (public static final unless the bench changes it)
+**`Tuning`** (all `public static final`; BenchTest keeps its own copies, so a value tried on the bench never reaches a match)
 
 | Constant | Start | Unit, basis |
 |---|---|---|
@@ -82,7 +84,8 @@ OpModes: `TipTeleOp` `@TeleOp(name="Hive TeleOp")`; `AutoRed` `@Autonomous(name=
 | `SLOW_POWER` / `ACCEL_S` | 0.35 / 0.4 | power / s, C (tipping) |
 | `INTAKE_POWER` | 0.5 | A |
 | `FEED_COUNTS` | 508 | counts, C; bench |
-| `FEED_LIMIT_S`, `REVERSE_S` | 1.0, 0.2 | s, A |
+| `FEED_LIMIT_S`, `REVERSE_S` | 2.0, 0.2 | s, A. A step takes about 0.4 s; longer than `STALL_S`, so a jam halfway is reported as a stall |
+| `SEAT_COUNTS`, `SEAT_LIMIT_S` | 170, 0.4 | counts, C: 40 mm of belt, 20 mm of ball; the furthest-back ball needs 15. s, A |
 | `COLLECT_LIMIT_S`, `STALL_S`, `STALL_COUNTS` | 10, 1.0, 20 | s, s, counts, A |
 | `RPM_START`, `RPM_MIN`, `RPM_MAX`, `RPM_STEP` | 2200, 2000, 3000, 50 | rpm, C / A (shake not checked above 3000) |
 | `FLY_COUNTS_PER_REV` | 28 | S |
@@ -94,7 +97,7 @@ OpModes: `TipTeleOp` `@TeleOp(name="Hive TeleOp")`; `AutoRed` `@Autonomous(name=
 | `AUTO_POWER`, `AUTO_MIN_POWER`, `SLOWDOWN_IN` | 0.4, 0.15, 8 | A |
 | `HEADING_KP`, `TURN_KP`, `TURN_MIN`, `TURN_MAX` | 0.02, 0.012, 0.12, 0.35 | power per degree / power, A |
 | `TURN_TOL_DEG`, `SETTLE_S` | 3, 0.25 | A |
-| `AUTO_FEEDS` | 6 | C (section 1) |
+| `AUTO_FEEDS` | 5 | C (section 1) |
 | `AUTO_STOP_S`, `TELEOP_S`, `PARK_WARN_S` | 29, 120, 105 | s, S (rules) / A |
 
 IMU: `RevHubOrientationOnRobot(LogoFacingDirection.RIGHT, UsbFacingDirection.UP)` (C from build guide). `resetYaw()` at PLAY. `start()` saves `time`; all match and AUTO times count from it. `Robot.stopAll()` (also called by `stop()`) closes the gate. Yaw is positive counter-clockwise.
@@ -104,12 +107,12 @@ IMU: `RevHubOrientationOnRobot(LogoFacingDirection.RIGHT, UsbFacingDirection.UP)
 | Key | Value |
 |---|---|
 | `flywheel` | `OFF/SPIN_UP/READY/FAILED rpm=2195 target=2200 at=3.2` |
-| `shooter` | `IDLE/WAIT/OPENING/FEEDING/CLOSING/BLOCKED feeds=3 at=4.0` |
-| `intake` | `OFF/COLLECT/REVERSE/FEED/CUT/STALLED at=1.0` |
+| `shooter` | `IDLE/WAIT/OPENING/FEEDING/CLOSING/SEATING/BLOCKED feeds=3 at=4.0` |
+| `intake` | `OFF/COLLECT/REVERSE/FEED/SEAT/CUT/STALLED at=1.0` |
 | `gate` | `OPEN` or `CLOSED` |
 | `drive` | `NORMAL`, `SLOW` or `STOP` |
 | `match` | TeleOp: `PRACTICE` when `TELEOP_S` is 0, else `87 s left`; `PARK NOW 15 s left`; `ENDED` |
-| `auto` | `2/9 SHOOT` (step number of the section 5 table, name `DRIVE/SHOOT/TURN/STOP`), then `DONE` or `ABORTED TIMEOUT` / `ABORTED STUCK` |
+| `auto` | `2/9 SHOOT` (step number of the section 5 table, name `DRIVE/SHOOT/TURN/STOP`), then `DONE` in place of `9/9`, or `ABORTED TIMEOUT` / `ABORTED STUCK` |
 | `alliance` | AUTO only: `RED` or `BLUE` |
 
 ## 4. Controls (gamepad 1 only)
@@ -181,7 +184,7 @@ Test physics (in `sim/`, A): yaw rate (deg/s) = (rightFwd - leftFwd) / 47.5 / 14
 3. Drive: full stick takes about 0.4 s to full; release ramps down; slow caps at 0.35.
 4. A toggles; flywheel asks 1027 counts/s; screen SPIN_UP then READY with `at=`. dpad changes by 50, clamped 2000..3000.
 5. Flywheel never ready (`load=0.3`): FAILED by 4 s, power 0. `encoderUnplugged` or `dead`: FAILED by 0.6 s.
-6. Shoot: gate never leaves closed while flywheel is OFF, FAILED or out of band at opening; opens, 0.2 s, intake runs until `FEED_COUNTS` (power drops within +60 counts; the pretend motor then coasts up to about 150 more), closes, waits for READY again, repeats while held.
+6. Shoot: gate never leaves closed while flywheel is OFF, FAILED or out of band at opening; opens, 0.2 s, intake runs until `FEED_COUNTS` (power drops within +60 counts; the pretend motor then coasts up to about 150 more), closes, seats the queue, waits for READY again, repeats while held. The gate never closes onto a ball.
 The servo is only ever sent `GATE_CLOSED` or `GATE_OPEN` outside BenchTest.
 7. Release during a feed: it completes, gate closes, no more. Release in OPENING: no feed.
 8. A or X during a feed: intake stops, gate closes. Stuck intake during feed: gate closes within 1.2 s.
@@ -191,7 +194,7 @@ The servo is only ever sent `GATE_CLOSED` or `GATE_OPEN` outside BenchTest.
 12. B: one 0.2 s pulse per press, even if held.
 13. X: all off and gate closed; drive zero while held.
 14. TeleOp 120 s: all off, gate closed, `ENDED`, buttons dead; `PARK NOW` from 105 s. TeleOp INIT moves nothing (G403). After `stop()` the gate is closed.
-15. AUTO red and blue: same motor history; flywheel on, 19 in, 6 feeds with READY before each, then route; final headings and distances as the table (+/-2 in, +/-4 deg); `DONE` before 30 s; everything off and gate closed (G403).
+15. AUTO red and blue: same motor history; flywheel on, 19 in, 5 feeds with READY before each, then route; final headings and distances as the table (+/-2 in, +/-4 deg); `DONE` before 30 s; everything off and gate closed (G403).
 16. AUTO, drive motor `load=1` or encoder unplugged: ABORTED within the step's limit, all off. IMU frozen (no yaw physics): turn times out, ABORTED.
 17. AUTO, flywheel dead: no gate opening, still drives the route and ends `DONE`.
 18. AUTO at 29 s with anything running: all off.
