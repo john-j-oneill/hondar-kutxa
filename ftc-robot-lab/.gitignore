@@ -9,3 +9,7 @@ teams/*/*/designs/*/layout/
 # rebuilt by scripts/build_opencode.py
 .opencode/
 opencode.json
+
+# rebuilt by scripts/cad.py
+teams/*/*/designs/*/cad/step/
+teams/*/*/designs/*/cad/view.json
