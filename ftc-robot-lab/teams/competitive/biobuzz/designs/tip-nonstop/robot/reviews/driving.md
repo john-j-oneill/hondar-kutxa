@@ -1,0 +1,25 @@
+# Drive coach review: tip-nonstop robot
+
+These are opinions. Positions and sizes are read from the joined CAD; forces and times are my estimates (assumed). Worst first.
+
+1. **The camera post snaps or the cradle gets knocked.** Confident it is exposed; test the force. The cradle ends at Y -214 and the rear wheels at -215, so anything flat or high that hits the back reaches the camera. The post is 20 x 8 mm PETG printed standing up, so the layers break across: about 70 N at the camera (25 MPa between layers assumed). From the station, aim just stops working. **Fix (drive):** print the post lying on its side, deepen it from 8 to 14 mm toward +Y (the hood keep-out is higher up), and add it to the spares. If the hit test still breaks it, add a hoop off the rear rail no further back than Y -220.
+
+2. **The battery latch can fall open.** Confident on the shape. The pivot is at Z 13 and the bar goes up to Z 38, so gravity pulls it open once vibration gets it past the 0.8 mm nib. A side hit from the left also throws the battery into it. You see a dead robot. **Fix (drive):** a hook-and-loop strap over the tray's left end as a second hold.
+
+3. **One bad sensor or wire can stop the whole cycle, and nobody has written the driver's controls.** Confident. A stuck full beam reads "full" and the intake never runs. A gate beam that never sees a ball leave keeps the ramp feeding with no wait for wheel speed. A bad colour sensor may reverse good balls. Also, concept.md says reverse when full, the launcher cad.md says stop and don't reverse, and it also says to eject a third NECTAR. **Fix (drive module's software sheet, one page):** one "ignore sensors" button; timeouts on both beams; any stick movement cancels auto-aim; one written full/eject rule; both flywheel motors driven from one encoder, switchable to the other, so one dead encoder or motor doesn't make them fight (one motor has speed to spare: 4140 rpm free, 2370 needed).
+
+4. **Without tags in view there is no aim.** Confident on the gap, test the numbers. The camera only covers part of the field, and if the driver is turned more than about 20 degrees "press aim" has nothing to turn to. With the camera dead, "manual fire" leaves a 12-year-old judging heading from side on. **Fix (software, no parts):** the hub's IMU turns to the known launch heading first, then the camera refines. Add a "wall shot" button: push the intake end square into the wall behind the launch spot (d about 41 in.) and shoot at about 212 in./s, the middle of concept.md's 202 to 222 window. Test it on a real CELL.
+
+5. **A corner hit bends an axle, and the written repair would jam.** Confident it bends (cad.md: about 340 N; 11 kg stopping from 1 m/s in 10 mm is about 550 N). "Wheel, hub, collar, pull out" drags the bent end through bearings. **Fix (drive, mostly procedure):** always pull outward, outer plate and shaft together: wheel off, loosen the inner collar, outer plate screws, pull. Build two spare corners (outer plate, bearing, shaft, hub) before the event, and add rear outer plates to the spare list, which has only front ones. The ramp motor has no service time and is buried behind a chain, a bracket, a plate and the bay roof, and without it you can't score: time that swap once, and if it is over 8 minutes add key holes (drive, right rear plate). The team owns 11 UltraPlanetary motors and the robot uses 8, so gear and stub the 3 spares now.
+
+6. **The drivers can't see how many balls are aboard.** Confident. From the ALLIANCE AREA the side plates, bay roofs, hubs and signs hide the ramp, and nothing on the robot lights up. They will drive round the HIVE with two balls, or keep sweeping when full. A young driver won't read the phone. **Fix (drive):** an indicator light on a spare port, high and visible from both sides, showing full, wrong colour and aim locked. Gamepad rumble too, if your gamepads have it.
+
+7. **A full-stick launch forward nearly lifts the front wheels.** Hunch. Balance is 151 mm ahead of the rear axle and 146 mm high, so the front wheels carry 46% at rest and about 10% at 0.8 g. The robot yaws or wanders off line, mostly when strafing as well. It won't actually tip on flat tiles (needs 1.04 g back, 1.23 g front, 1.33 g sideways), and braked it slides before a hit below about 170 mm can roll it. **Fix (software):** limit acceleration to about 0.5 g.
+
+Also **test** (drive): the XT30 plug space behind each sign ends 0.5 mm short of the sign holder, and the sign legs give at about 100 N. Plug everything in, push the sign hard and watch for a power drop. If it drops, move the holders out 2 mm (they stay inside the wheels).
+
+The intake mouth is forgiving, the flywheel carries on with one motor, and the front chains are well covered. I'd leave those alone.
+
+- **Verdict:** fix
+- **What dies first:** the camera or the battery latch in the first hard shove, because both are held more weakly than the things around them.
+- **What I'd steal from this:** the wide soft-fingered mouth with a launcher that shoots out the back, so one heading serves for sweeping in and backing into a 10 inch launch band.
