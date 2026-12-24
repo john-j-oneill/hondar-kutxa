@@ -9,7 +9,7 @@ public class TipTeleOp extends OpMode {
     private Robot robot;
     private double startTime;
     private String buzz = "";           // the last buzz, also shown on the screen
-    private boolean wasReady;
+    private boolean readyBuzzDue;       // one "ready" buzz per switch-on or speed change
     private boolean wasBlocked;
     private boolean wasFailed;
     private boolean parkBuzzed;
@@ -55,21 +55,31 @@ public class TipTeleOp extends OpMode {
 
         if (gamepad1.aWasPressed()) {
             robot.flywheel.toggle(time);
+            readyBuzzDue = true;
         }
         if (gamepad1.yWasPressed()) {
             robot.flywheel.backup(time);
+            readyBuzzDue = true;
         }
         if (gamepad1.dpadUpWasPressed()) {
-            robot.flywheel.setTarget(robot.flywheel.target() + Tuning.RPM_STEP, time);
+            changeSpeed(Tuning.RPM_STEP);
         }
         if (gamepad1.dpadDownWasPressed()) {
-            robot.flywheel.setTarget(robot.flywheel.target() - Tuning.RPM_STEP, time);
+            changeSpeed(-Tuning.RPM_STEP);
         }
         if (gamepad1.bWasPressed()) {
             robot.intake.requestReverse();
         }
         robot.intake.setButtons(gamepad1.right_trigger > 0.5, gamepad1.right_bumper);
         robot.shooter.setHeld(gamepad1.right_bumper);
+    }
+
+    private void changeSpeed(int rpm) {
+        double before = robot.flywheel.target();
+        robot.flywheel.setTarget(before + rpm, time);
+        if (robot.flywheel.target() != before) {
+            readyBuzzDue = true;
+        }
     }
 
     /** Presses made while X is held must not happen later. */
@@ -86,7 +96,9 @@ public class TipTeleOp extends OpMode {
         boolean ready = robot.flywheel.ready();
         boolean blocked = robot.shooter.blocked();
         boolean failed = robot.flywheel.failed();
-        if (ready && !wasReady) {
+        // Not after every shot: the wheel dips and recovers each time.
+        if (ready && readyBuzzDue) {
+            readyBuzzDue = false;
             gamepad1.rumbleBlips(1);
             buzz = "1 short";
         }
@@ -99,7 +111,6 @@ public class TipTeleOp extends OpMode {
             gamepad1.rumbleBlips(3);
             buzz = "3 short";
         }
-        wasReady = ready;
         wasBlocked = blocked;
         wasFailed = failed;
     }

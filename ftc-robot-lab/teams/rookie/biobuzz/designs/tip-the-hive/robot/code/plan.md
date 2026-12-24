@@ -74,6 +74,7 @@ While Shooter is not IDLE or BLOCKED, trigger and B are ignored and the intake i
 | **Buzzes** (gamepad 1; `buzz` on the screen shows the last) | flywheel READY for the first time after being switched on or its target changed: `1 short`, not after every shot. BLOCKED or FAILED: `1 long`. Park warning: `3 short` |
 | **End of TeleOp** | `TELEOP_S` = 119, because PLAY comes after the field's clock starts. `PARK_WARN_S` = 104 |
 | **TeleOp INIT** | sends the servo nothing: the robot must stay still between AUTO and TELEOP (G403). The first `loop` closes the gate. AUTO INIT still closes it |
+| **AUTO off course** | During a DRIVE step, a heading more than `OFF_COURSE_DEG` = 25 from the step's own ends AUTO: `ABORTED STUCK`. An unplugged encoder makes that side run flat out, and the steering then hides it from the stuck check |
 | **AUTO choice** | During INIT, dpad up `SHOOT + PARK` (default), dpad down `SHOOT ONLY` (ends `DONE` after step 2, which already LEAVEs). Screen key `plan` |
 
 ## 3. Shared names

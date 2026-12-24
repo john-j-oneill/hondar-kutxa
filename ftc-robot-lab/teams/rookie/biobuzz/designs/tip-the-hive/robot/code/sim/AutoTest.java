@@ -195,6 +195,7 @@ public class AutoTest {
         Random random = new Random(1);
         t.r.s.physics.add(() -> { if (random.nextInt(25) == 0) t.r.s.yawDegrees += random.nextInt(180) - 90; });
         t.run(29.3);
+        check(t.r.travelled > 10, "test setup: it should have driven. " + t.r.state());
         t.r.checkAllOff("29.3 s with a jumping IMU");
     }
 
@@ -227,12 +228,12 @@ public class AutoTest {
 
     public void slowFlywheelRecoveryCutsShootingAt12sAndGoesOn() throws Exception {
         Trace t = played(new AutoRed());
-        t.r.fly.lag = 0.9;
+        t.r.fly.lag = 1.1;
         t.run(29);
         double took = t.began(3)[3] - t.began(2)[3];
         check(took <= 12.6, "the shoot step's limit is 12 s, it took " + took);
         check(t.r.openedNotReady == 0, "gate opened with the flywheel slow");
-        check(t.r.opens < 5 ? took > 11.5 : true, "only " + t.r.opens + " steps but left after " + took + " s");
+        check(t.r.opens < 5 && took > 11.5, "test setup: the limit should be what ends shooting here; " + t.r.opens + " steps in " + took + " s");
         check(t.r.word("auto").equals("DONE"), "should still finish the route. " + t.r.state());
         t.r.checkAllOff("end");
     }
@@ -276,5 +277,58 @@ public class AutoTest {
         check(!t.r.still(t.r.left, t.r.right), "should be driving at 0.6 s. " + t.r.state());
         t.r.s.op.stop();
         t.r.checkAllOff("Stop during an AUTO drive");
+    }
+
+    // ---- the INIT choice
+
+    private static void initTap(RobotSim r, RobotSim.Button b) {
+        b.set(true);
+        r.s.initLoop(0.06);
+        b.set(false);
+        r.s.initLoop(0.06);
+    }
+
+    private static void shootOnly(OpMode o, int side) throws Exception {
+        Trace t = new Trace(o);
+        t.r.s.initLoop(0.1);
+        check(t.r.line("plan").contains("SHOOT + PARK"), "plan should default to SHOOT + PARK: " + t.r.s.screen);
+        initTap(t.r, t.r.down());
+        check(t.r.line("plan").contains("SHOOT ONLY"), "dpad down in INIT: SHOOT ONLY: " + t.r.s.screen);
+        t.r.play();
+        t.run(29.5);
+        check(t.r.word("auto").equals("DONE"), "SHOOT ONLY ends DONE. " + t.r.state());
+        check(!t.at.containsKey(3) && !t.at.containsKey(4), "SHOOT ONLY must not go on after step 2, saw steps " + t.at.keySet());
+        near(t.r.travelled, 19, 2, "SHOOT ONLY drives only the 19 in (LEAVE)");
+        near(t.r.x, side * -12.75, 2, "x at the end");
+        near(t.r.y, side * -51, 3, "y at the end");
+        check(t.r.opens == 5 && t.r.thrown == 4, "SHOOT ONLY still shoots: " + t.r.opens + " steps, " + t.r.thrown + " thrown");
+        t.r.checkAllOff("end of SHOOT ONLY");
+    }
+
+    public void shootOnlyRedStaysAfterShooting() throws Exception { shootOnly(new AutoRed(), 1); }
+
+    public void shootOnlyBlueStaysAfterShooting() throws Exception { shootOnly(new AutoBlue(), -1); }
+
+    private static void downThenUp(OpMode o, int side) throws Exception {
+        Trace t = new Trace(o);
+        initTap(t.r, t.r.down());
+        initTap(t.r, t.r.up());
+        check(t.r.line("plan").contains("SHOOT + PARK"), "dpad up in INIT: SHOOT + PARK: " + t.r.s.screen);
+        t.r.play();
+        t.run(29.5);
+        check(t.r.word("auto").equals("DONE"), "route should finish. " + t.r.state());
+        route(t, side);
+    }
+
+    public void dpadUpBringsBackTheParkRed() throws Exception { downThenUp(new AutoRed(), 1); }
+
+    public void dpadUpBringsBackTheParkBlue() throws Exception { downThenUp(new AutoBlue(), -1); }
+
+    public void dpadAfterPlayChangesNothing() throws Exception {
+        Trace t = played(new AutoRed());
+        t.run(0.2);
+        t.r.tap(t.r.down());
+        t.run(29);
+        route(t, 1);
     }
 }

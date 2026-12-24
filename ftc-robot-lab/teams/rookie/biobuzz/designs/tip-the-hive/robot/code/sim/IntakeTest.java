@@ -133,6 +133,7 @@ public class IntakeTest {
         RobotSim r = start();
         r.s.pad1.right_trigger = 1;
         r.loop(0.2);
+        collecting(r, "before X");
         r.s.pad1.x = true;
         r.loop(0.04);
         r.during(1, () -> r.still(r.intake), "X held with trigger: intake off");

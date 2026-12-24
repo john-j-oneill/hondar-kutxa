@@ -52,6 +52,7 @@ public class BenchOpModeTest {
         RobotSim r = at("LEFT");
         r.s.pad1.a = true;
         r.loop(0.3);
+        check(!r.still(r.left), "left should be running first. " + r.state());
         r.tap(r.dRight());
         check(r.still(r.left), "item changed with A held: left should stop. " + r.state());
     }
@@ -109,6 +110,7 @@ public class BenchOpModeTest {
     public void xStopsAFeed() throws Exception {
         RobotSim r = at("FEED");
         r.tap(r.a());
+        check(!r.still(r.intake), "the feed should be running first. " + r.state());
         r.tap(r.xButton());
         check(r.still(r.intake), "X stops. " + r.state());
     }
@@ -130,12 +132,13 @@ public class BenchOpModeTest {
         RobotSim r = at("SPEED");
         r.tap(r.a());
         for (int i = 0; i < 20; i++) r.tap(r.up());
-        check(r.fly.asked() <= 3000 * 28 / 60.0 + 3, "bench must not pass 3000 rpm either. " + r.state());
+        near(r.fly.asked(), 3000 * 28 / 60.0, 3, "bench should stop at 3000 rpm. " + r.state());
     }
 
     public void leavingSpeedStopsTheFlywheel() throws Exception {
         RobotSim r = at("SPEED");
         r.tap(r.a());
+        check(!r.still(r.fly), "flywheel should be running first. " + r.state());
         r.tap(r.dRight());
         check(r.still(r.fly), "item changed: flywheel off. " + r.state());
     }

@@ -1,6 +1,8 @@
 import static ftcsim.Sim.*;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Gamepad;
 import ftcsim.Sim;
 import java.util.*;
 import org.firstinspires.ftc.teamcode.Tuning;
@@ -41,7 +43,7 @@ public class RobotSim {
 
     public final List<Ball> balls = new ArrayList<>();
     public double mmPerCount = MM_PER_COUNT;
-    public int thrown, thrownSlow, pinched, ejected, opens, steps, openedNotReady;
+    public int thrown, thrownSlow, pinched, pinchedFollowers, ejected, opens, steps, openedNotReady;
     public final List<Double> stepCounts = new ArrayList<>();
     public final List<Double> pinchedAt = new ArrayList<>();     // mm each pinched ball was past the finger
     public final List<Double> openTimes = new ArrayList<>();
@@ -57,6 +59,8 @@ public class RobotSim {
         fly = s.motor("flywheel");
         gate = s.servo("gate");
         fly.lag = 0.2;                                        // ASSUMED: a wheel and disc take longer than a drive motor
+        s.physics.add(this::looseEncoders);
+        s.physics.add(this::collectBuzzes);
         s.physics.add(this::drivePhysics);
         s.physics.add(this::gatePhysics);
         s.physics.add(this::ballPhysics);
@@ -86,6 +90,40 @@ public class RobotSim {
     }
 
     private Ball last() { return balls.get(balls.size() - 1); }
+
+    /** A drive motor holding speed with its encoder cable out sees no speed and goes flat out (ASSUMED, driving review). */
+    private void looseEncoders() {
+        for (Sim.Motor m : new Sim.Motor[] {left, right})
+            if (m.encoderUnplugged && !m.dead && m.load < 1 && m.mode == DcMotor.RunMode.RUN_USING_ENCODER && m.asked() != 0)
+                m.speed = Math.signum(m.asked()) * m.top;
+    }
+
+    private final List<String> buzzed = new ArrayList<>();
+
+    /** Reads what was sent to gamepad 1: "count short" or "count long". A pulse of half a second or more is long (ASSUMED). */
+    private void collectBuzzes() {
+        if (s.op == null || s.op.gamepad1 == null) return;
+        Gamepad.RumbleEffect e;
+        while ((e = s.op.gamepad1.rumbleQueue.poll()) != null) {
+            int pulses = 0, longest = 0;
+            boolean on = false;
+            for (Gamepad.RumbleEffect.Step step : e.steps) {
+                boolean now = step.large > 0 || step.small > 0;
+                if (now && !on) pulses++;
+                if (now) longest = Math.max(longest, step.duration);
+                on = now;
+            }
+            if (pulses > 0) buzzed.add(pulses + (longest >= 500 || longest < 0 ? " long" : " short"));
+        }
+    }
+
+    /** Every buzz since the last call. */
+    public List<String> buzzes() {
+        collectBuzzes();
+        List<String> out = new ArrayList<>(buzzed);
+        buzzed.clear();
+        return out;
+    }
 
     private void drivePhysics() {
         double l = -left.speed / COUNTS_PER_IN, r = right.speed / COUNTS_PER_IN;
@@ -127,6 +165,7 @@ public class RobotSim {
             for (Ball b : balls)
                 if (b.at > b.held() + FINGER_PINCH_MM) {
                     pinched++;
+                    if (b != balls.get(0)) pinchedFollowers++;     // not the ball at the front of the queue
                     pinchedAt.add(Math.round((b.at - b.held()) * 10) / 10.0);
                 }
         }
@@ -174,6 +213,7 @@ public class RobotSim {
 
     public interface Button { void set(boolean down); }
 
+    public Button y() { return v -> s.pad1.y = v; }
     public Button a() { return v -> s.pad1.a = v; }
     public Button b() { return v -> s.pad1.b = v; }
     public Button xButton() { return v -> s.pad1.x = v; }

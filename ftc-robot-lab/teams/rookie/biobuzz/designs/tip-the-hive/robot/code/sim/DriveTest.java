@@ -30,7 +30,7 @@ public class DriveTest {
         RobotSim r = start();
         r.s.pad1.right_stick_x = 1;
         r.loop(0.6);
-        drives(r, -1, -1, "turn right");
+        drives(r, -0.5, -0.5, "turn right, at half power");
         check(r.trueYaw < -20, "robot should turn clockwise, yaw is " + r.trueYaw);
     }
 
@@ -38,7 +38,7 @@ public class DriveTest {
         RobotSim r = start();
         r.s.pad1.right_stick_x = -1;
         r.loop(0.6);
-        drives(r, 1, 1, "turn left");
+        drives(r, 0.5, 0.5, "turn left, at half power");
     }
 
     public void halfStickIsHalfPower() throws Exception {
@@ -53,7 +53,7 @@ public class DriveTest {
         r.s.pad1.left_stick_y = -1;
         r.s.pad1.right_stick_x = 1;
         r.loop(1);
-        drives(r, -1, 0, "full forward and full right");
+        drives(r, -1, 0.333, "full forward and full right (1.5 and 0.5, scaled to 1)");
     }
 
     public void fullStickTakesAbout400msToReachFullPower() throws Exception {
@@ -132,5 +132,68 @@ public class DriveTest {
         r.s.pad1.left_stick_y = -1;
         r.loop(2);
         near(RobotSim.share(r.right), 1, 0.03, "right side with left stalled. " + r.state());
+    }
+
+    public void turningStartsAndStopsAtOnce() throws Exception {
+        RobotSim r = start();
+        r.s.pad1.right_stick_x = 1;
+        r.loop(0.04);
+        drives(r, -0.5, -0.5, "one loop after the turn stick");
+        r.s.pad1.right_stick_x = 0;
+        r.loop(0.04);
+        drives(r, 0, 0, "one loop after letting go of the turn stick");
+        r.s.pad1.right_stick_x = -1;
+        r.loop(0.04);
+        drives(r, 0.5, 0.5, "one loop after the other way");
+    }
+
+    public void turningIsImmediateWhileForwardStillRamps() throws Exception {
+        RobotSim r = start();
+        r.s.pad1.left_stick_y = -1;
+        r.s.pad1.right_stick_x = 1;
+        r.loop(0.04);
+        double turn = -(r.left.asked() + r.right.asked()) / 2 / r.left.top;
+        double forward = (r.right.asked() - r.left.asked()) / 2 / r.left.top;
+        // full forward (1) and full turn (0.5) don't both fit, so each is shrunk by 1.5 from the start
+        near(turn, 0.5 / 1.5, 0.03, "turn part after one loop. " + r.state());
+        check(forward < 0.2, "forward part should still be ramping, is " + forward);
+    }
+
+    public void slowTurnIsSlower() throws Exception {
+        RobotSim r = start();
+        r.s.pad1.left_bumper = true;
+        r.s.pad1.right_stick_x = 1;
+        r.loop(0.5);
+        drives(r, -0.175, -0.175, "slow turn: 0.35 of half");
+    }
+
+    public void teleOpDoesNotLetTheHubHoldDriveSpeed() throws Exception {
+        RobotSim r = start();
+        check(r.left.mode == com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_WITHOUT_ENCODER
+                && r.right.mode == com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_WITHOUT_ENCODER,
+                "TeleOp drive should be RUN_WITHOUT_ENCODER, is " + r.left.mode + " / " + r.right.mode);
+    }
+
+    private static void smallStick(boolean leftOut, float forward, float turn) throws Exception {
+        RobotSim r = start();
+        (leftOut ? r.left : r.right).encoderUnplugged = true;
+        r.s.pad1.left_stick_y = -forward;
+        r.s.pad1.right_stick_x = turn;
+        for (int i = 0; i < 100; i++) {
+            r.loop(0.02);
+            check(Math.abs(r.left.speed) <= 0.3 * r.left.top && Math.abs(r.right.speed) <= 0.3 * r.right.top,
+                    "small stick (" + forward + ", " + turn + ") with one encoder out: a side ran at " + r.left.speed + " / " + r.right.speed + " counts/s");
+        }
+        check(r.left.speed != 0 || r.right.speed != 0, "the robot should still move. " + r.state());
+    }
+
+    public void smallStickStaysSmallWithTheLeftEncoderOut() throws Exception {
+        smallStick(true, 0.25f, 0);
+        smallStick(true, 0, 0.25f);
+    }
+
+    public void smallStickStaysSmallWithTheRightEncoderOut() throws Exception {
+        smallStick(false, 0.25f, 0);
+        smallStick(false, 0, -0.25f);
     }
 }

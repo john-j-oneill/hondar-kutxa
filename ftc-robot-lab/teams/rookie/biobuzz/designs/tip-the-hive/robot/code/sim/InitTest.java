@@ -23,6 +23,15 @@ public class InitTest {
         }
     }
 
+    public void teleopInitSendsTheServoNothingAndTheFirstLoopClosesTheGate() throws Exception {
+        RobotSim r = new RobotSim(new TipTeleOp());
+        pressEverything(r);
+        r.s.initLoop(1);
+        check(Double.isNaN(r.gate.position), "TeleOp INIT must not send the servo anything (G403), sent " + r.gate.position);
+        RobotSim still = new RobotSim(new TipTeleOp()).play().loop(0.02);
+        check(still.gateClosed(), "the first loop should close the gate, servo is " + still.gate.position);
+    }
+
     public void teleopInitMovesNothingEvenWithEveryButtonHeld() throws Exception { quietInInit(new TipTeleOp(), "TeleOp"); }
 
     public void autoRedInitMovesNothing() throws Exception { quietInInit(new AutoRed(), "AUTO red"); }

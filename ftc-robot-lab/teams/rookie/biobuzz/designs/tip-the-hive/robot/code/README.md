@@ -102,7 +102,7 @@ Start with the back against your wall, square, 4 POLLEN loaded (red: audience wa
 
 | Buzz | Means |
 |---|---|
-| 1 short | flywheel ready |
+| 1 short | flywheel ready (once after A or a speed change) |
 | 1 long | shot blocked, or flywheel failed: read `note` |
 | 3 short | time to park |
 
@@ -110,7 +110,7 @@ Start with the back against your wall, square, 4 POLLEN loaded (red: audience wa
 - **Backup flywheel:** for a broken speed sensor. It runs at a fixed power, waits 3 s before the first shot, and leaves 0.8 s between shots. Speed will be less exact. A switches it off.
 - **Collecting** stops by itself after 10 s; let go and pull again. Stop at 4 balls: the robot cannot count.
 - **Match timer:** everything switches off 119 s after PLAY. For practice set `TELEOP_S = 0`.
-- The robot remembers a half-finished feed step only until the OpMode stops.
+- The robot remembers a half-finished feed step only until the OpMode stops. **If AUTO was cut off, tap B once before the first shot**, so the queue is seated.
 
 ## Never tried on a real robot
 
