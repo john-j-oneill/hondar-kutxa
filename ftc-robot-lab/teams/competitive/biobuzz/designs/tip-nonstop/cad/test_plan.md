@@ -10,11 +10,11 @@ Print the two fit coupons (11 g, 0.5 h), check every fit and fix the constants. 
 
 | Before | Print | About |
 |---|---|---|
-| Test 1 | finger discs 1-3, 1-4, 2-1, 2-2, 2-5, 2-6, 3-0, 3-3, 3-4, 3-7 (TPU); all 14 roller spacers; ramp stub bracket; chain tensioner shoe | 99 g, 7 h |
-| Test 2 | both hood halves, hood joint strap, 12 sleeves, 2 inertia rings, wheel spacer, 2 flywheel motor plates | 240 g, 10 h |
-| Test 3 | gate flag | 14 g, 0.5 h |
+| Test 1 | finger discs 1-3, 1-4, 2-1, 2-2, 2-5, 2-6, 3-0, 3-3, 3-4, 3-7 (TPU); all 14 roller spacers, 6 roller end spacers, sprocket spacer roller 3; ramp stub bracket; chain tensioner shoe | 104 g, 7.5 h |
+| Test 2 | both hood halves, hood joint strap, 12 sleeves, 2 inertia rings, wheel spacer, 2 flywheel motor plates | 243 g, 10 h |
+| Test 3 | gate flag | 15 g, 0.5 h |
 | Test 4 | feet 0 left and right | 15 g, 0.6 h |
-| Test 5, only after 1 to 4 pass | everything else: side plates, channel halves, lid, sensor arms and clips, feet 1, bench stands | 730 g, 24 h |
+| Test 5, only after 1 to 4 pass | everything else: side plates, channel halves, lid, sensor arms, feet 1, bench stands | 750 g, 25 h |
 
 ## 3. Set-up
 **Plywood rig:** two 6 mm plates, about 330 x 340 mm, inner faces 112 mm apart. Drill them clamped together. Cardboard channel inside, 100 mm wide, walls 65 mm. Measure holes from the point where the channel floor starts, held 73 mm above the table: **back** (toward the flywheel) / **up**, in mm.
@@ -33,7 +33,7 @@ Print the two fit coupons (11 g, 0.5 h), check every fit and fix the constants. 
 
 **Cardboard floor:** straight at 46 degrees. Mark along it from the start: gate sensor 160, gate paddle 222. For test 1 only, after 200 bend it over on a 33 mm radius and tape it under the wheels to stand in for the hood.
 
-**Shafts (mm):** flywheel 142, roller 1 139, rollers 2 and 3 148, motor stubs 31, ramp stub 29. For test 3 cut an 18 mm wide floor slot from 140 to 226 for the flag. The plate screws into wood need M3x25 (not on the CAD screw list).
+**Shafts (mm):** flywheel 156, roller 1 155, rollers 2 and 3 170, motor stubs 35, ramp stub 30. **Bearing holes:** the bearings sit flange inside, barrel only 3 long, and gear, sprocket and collar bosses (9 dia) must not drop into the hole: drill 6.5 through, then 9 mm only 3.2 deep from the inner face (ramp motor boss hole stays 22.4). For test 3 cut an 18 mm wide floor slot from 140 to 226 for the flag. The plate screws into wood need M3x25.
 
 **Power:** Control Hub and the 12 V battery. Ramp motor at half power (the planned limit). Flywheel motors turn opposite ways, on velocity control. Show wheel rpm and ramp motor current on the Driver Station. Test sensors can be taped in place.
 

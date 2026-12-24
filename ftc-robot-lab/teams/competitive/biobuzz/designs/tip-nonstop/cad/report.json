@@ -1,17 +1,11 @@
 {
  "printer": "Bambu H2D, one nozzle",
  "total": {
-  "printed_parts": 66,
-  "grams": 1117,
-  "hours": 42.8
+  "printed_parts": 71,
+  "grams": 1137,
+  "hours": 43.9
  },
- "problems": [
-  "hood half right overlaps keepout camera by up to 1681.1 mm3: hood out, big nectar hood halfway, big nectar leaving",
-  "hood half left overlaps keepout camera by up to 1681.1 mm3: hood out, big nectar hood halfway, big nectar leaving",
-  "keepout intake core overlaps ball small nectar in small nectar entrance by up to 116.0 mm3: small nectar entrance",
-  "keepout intake core overlaps ball big nectar in big nectar entrance by up to 5150.7 mm3: big nectar entrance",
-  "keepout intake core overlaps ball big nectar 3 in three big nectar by up to 14249.1 mm3: three big nectar"
- ],
+ "problems": [],
  "notes": [
   "squeeze: keepout intake fingers overlaps ball small pollen in small pollen entrance by up to 52500.7 mm3: small pollen entrance",
   "squeeze: finger disc 3-3 overlaps ball small pollen in small pollen roller 3 by up to 154.3 mm3: small pollen roller 3",
@@ -33,7 +27,7 @@
   "squeeze: finger disc 1-4 overlaps ball big pollen in big pollen roller 1 by up to 248.4 mm3: big pollen roller 1",
   "squeeze: finger disc 1-3 overlaps ball big pollen in big pollen touching wheel by up to 246.3 mm3: big pollen touching wheel",
   "squeeze: finger disc 1-4 overlaps ball big pollen in big pollen touching wheel by up to 248.4 mm3: big pollen touching wheel",
-  "squeeze: keepout intake fingers overlaps ball small nectar in small nectar entrance by up to 171227.9 mm3: small nectar entrance",
+  "squeeze: keepout intake fingers overlaps ball small nectar in small nectar entrance by up to 171331.7 mm3: small nectar entrance",
   "squeeze: finger disc 3-0 overlaps ball small nectar in small nectar roller 3 by up to 38.6 mm3: small nectar roller 3",
   "squeeze: finger disc 3-3 overlaps ball small nectar in small nectar roller 3 by up to 1280.3 mm3: small nectar roller 3",
   "squeeze: finger disc 3-4 overlaps ball small nectar in small nectar roller 3 by up to 1293.7 mm3: small nectar roller 3",
@@ -58,7 +52,7 @@
   "squeeze: finger disc 1-4 overlaps ball small nectar in small nectar roller 1 by up to 1019.0 mm3: small nectar roller 1",
   "squeeze: finger disc 1-3 overlaps ball small nectar in small nectar touching wheel by up to 1013.6 mm3: small nectar touching wheel",
   "squeeze: finger disc 1-4 overlaps ball small nectar in small nectar touching wheel by up to 1019.0 mm3: small nectar touching wheel",
-  "squeeze: keepout intake fingers overlaps ball big nectar in big nectar entrance by up to 233321.5 mm3: big nectar entrance",
+  "squeeze: keepout intake fingers overlaps ball big nectar in big nectar entrance by up to 238444.2 mm3: big nectar entrance",
   "squeeze: finger disc 2-2 overlaps ball big nectar in big nectar roller 3 by up to 56.3 mm3: big nectar roller 3",
   "squeeze: finger disc 2-5 overlaps ball big nectar in big nectar roller 3 by up to 61.5 mm3: big nectar roller 3",
   "squeeze: finger disc 3-0 overlaps ball big nectar in big nectar roller 3 by up to 200.7 mm3: big nectar roller 3",
@@ -106,6 +100,7 @@
   "squeeze: finger disc 3-4 overlaps ball big pollen 3 in full queue big pollen by up to 26.8 mm3: full queue big pollen",
   "squeeze: keepout intake fingers overlaps ball big pollen 3 in full queue big pollen by up to 14119.5 mm3: full queue big pollen",
   "squeeze: keepout intake fingers overlaps ball big pollen 4 in full queue big pollen by up to 117914.7 mm3: full queue big pollen",
+  "squeeze: keepout intake fingers overlaps ball big nectar in big nectar in funnel by up to 299969.2 mm3: big nectar in funnel",
   "squeeze: finger disc 1-3 overlaps ball big nectar 1 in three big nectar by up to 830.7 mm3: three big nectar",
   "squeeze: finger disc 1-4 overlaps ball big nectar 1 in three big nectar by up to 835.2 mm3: three big nectar",
   "squeeze: finger disc 2-1 overlaps ball big nectar 1 in three big nectar by up to 246.2 mm3: three big nectar",
@@ -120,7 +115,7 @@
   "squeeze: finger disc 3-3 overlaps ball big nectar 2 in three big nectar by up to 2070.0 mm3: three big nectar",
   "squeeze: finger disc 3-4 overlaps ball big nectar 2 in three big nectar by up to 2078.7 mm3: three big nectar",
   "squeeze: finger disc 3-7 overlaps ball big nectar 2 in three big nectar by up to 195.7 mm3: three big nectar",
-  "squeeze: keepout intake fingers overlaps ball big nectar 3 in three big nectar by up to 265306.9 mm3: three big nectar",
+  "squeeze: keepout intake fingers overlaps ball big nectar 3 in three big nectar by up to 279129.9 mm3: three big nectar",
   "squeeze: finger disc 2-2 overlaps ball small pollen next in follower gate closed by up to 12.1 mm3: follower gate closed",
   "squeeze: finger disc 2-5 overlaps ball small pollen next in follower gate closed by up to 15.2 mm3: follower gate closed",
   "squeeze: finger disc 2-2 overlaps ball small pollen next 2 in follower gate half by up to 12.1 mm3: follower gate half",
@@ -135,6 +130,7 @@
   "close: washer guide left 1 to side plate left, 0.3 mm",
   "close: gate flag to side plate right, 0.15 mm",
   "close: servo horn to gate servo, 0.0 mm",
+  "close: hood half left to servo horn, 0.4 mm",
   "close: channel half right to hood half right, 0.07 mm",
   "close: channel half left to hood half left, 0.07 mm"
  ],
@@ -146,12 +142,12 @@
    "size_mm": [
     76.0,
     76.0,
-    10.0
+    19.0
    ],
    "overhang_mm2": 0,
    "file": "inertia-ring-right.stl",
-   "grams": 44.5,
-   "minutes": 92
+   "grams": 45.3,
+   "minutes": 97
   },
   {
    "name": "inertia ring left",
@@ -160,12 +156,12 @@
    "size_mm": [
     76.0,
     76.0,
-    10.0
+    19.0
    ],
    "overhang_mm2": 0,
    "file": "inertia-ring-left.stl",
-   "grams": 44.5,
-   "minutes": 92
+   "grams": 45.3,
+   "minutes": 97
   },
   {
    "name": "wheel spacer",
@@ -192,8 +188,8 @@
    ],
    "overhang_mm2": 92,
    "file": "flywheel-motor-plate-right.stl",
-   "grams": 22.1,
-   "minutes": 62
+   "grams": 20.9,
+   "minutes": 60
   },
   {
    "name": "flywheel motor plate left",
@@ -206,8 +202,8 @@
    ],
    "overhang_mm2": 92,
    "file": "flywheel-motor-plate-left.stl",
-   "grams": 22.1,
-   "minutes": 64
+   "grams": 20.9,
+   "minutes": 61
   },
   {
    "name": "roller spacer 1-0",
@@ -322,6 +318,34 @@
    "minutes": 5
   },
   {
+   "name": "roller end spacer 1 right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.0,
+    9.0,
+    6.0
+   ],
+   "overhang_mm2": 0,
+   "file": "roller-end-spacer-1-right.stl",
+   "grams": 0.3,
+   "minutes": 2
+  },
+  {
+   "name": "roller end spacer 1 left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.0,
+    9.0,
+    6.0
+   ],
+   "overhang_mm2": 0,
+   "file": "roller-end-spacer-1-left.stl",
+   "grams": 0.3,
+   "minutes": 2
+  },
+  {
    "name": "roller spacer 2-0",
    "material": "PETG",
    "qty": 1,
@@ -432,6 +456,34 @@
    "file": "roller-spacer-2-7.stl",
    "grams": 0.6,
    "minutes": 5
+  },
+  {
+   "name": "roller end spacer 2 right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.0,
+    9.0,
+    6.0
+   ],
+   "overhang_mm2": 0,
+   "file": "roller-end-spacer-2-right.stl",
+   "grams": 0.3,
+   "minutes": 2
+  },
+  {
+   "name": "roller end spacer 2 left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.0,
+    9.0,
+    6.0
+   ],
+   "overhang_mm2": 0,
+   "file": "roller-end-spacer-2-left.stl",
+   "grams": 0.3,
+   "minutes": 2
   },
   {
    "name": "finger disc 3-0",
@@ -546,32 +598,74 @@
    "minutes": 33
   },
   {
+   "name": "roller end spacer 3 right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.0,
+    9.0,
+    6.0
+   ],
+   "overhang_mm2": 0,
+   "file": "roller-end-spacer-3-right.stl",
+   "grams": 0.3,
+   "minutes": 2
+  },
+  {
+   "name": "roller end spacer 3 left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.0,
+    9.0,
+    6.0
+   ],
+   "overhang_mm2": 0,
+   "file": "roller-end-spacer-3-left.stl",
+   "grams": 0.3,
+   "minutes": 2
+  },
+  {
+   "name": "sprocket spacer roller 3",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.0,
+    12.0,
+    15.0
+   ],
+   "overhang_mm2": 0,
+   "file": "sprocket-spacer-roller-3.stl",
+   "grams": 1.8,
+   "minutes": 11
+  },
+  {
    "name": "chain tensioner shoe",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
     8.0,
     8.0,
-    10.0
+    11.8
    ],
    "overhang_mm2": 0,
    "file": "chain-tensioner-shoe.stl",
-   "grams": 0.5,
-   "minutes": 4
+   "grams": 0.6,
+   "minutes": 5
   },
   {
    "name": "ramp stub bracket",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    35.9,
-    34.8,
-    21.0
+    36.4,
+    35.3,
+    22.4
    ],
    "overhang_mm2": 46,
    "file": "ramp-stub-bracket.stl",
-   "grams": 5.5,
-   "minutes": 18
+   "grams": 6.0,
+   "minutes": 20
   },
   {
    "name": "channel half right",
@@ -598,8 +692,8 @@
    ],
    "overhang_mm2": 67,
    "file": "channel-half-left.stl",
-   "grams": 70.8,
-   "minutes": 141
+   "grams": 70.1,
+   "minutes": 139
   },
   {
    "name": "hood half right",
@@ -626,8 +720,8 @@
    ],
    "overhang_mm2": 67,
    "file": "hood-half-left.stl",
-   "grams": 47.4,
-   "minutes": 101
+   "grams": 47.0,
+   "minutes": 100
   },
   {
    "name": "hood joint strap",
@@ -816,70 +910,42 @@
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    108.0,
-    102.0,
-    14.5
+    106.2,
+    103.0,
+    15.0
    ],
-   "overhang_mm2": 40,
+   "overhang_mm2": 41,
    "file": "gate-flag.stl",
-   "grams": 14.4,
+   "grams": 14.7,
    "minutes": 30
-  },
-  {
-   "name": "beam sensor clip right",
-   "material": "PETG",
-   "qty": 1,
-   "size_mm": [
-    42.0,
-    10.0,
-    12.0
-   ],
-   "overhang_mm2": 46,
-   "file": "beam-sensor-clip-right.stl",
-   "grams": 2.6,
-   "minutes": 9
-  },
-  {
-   "name": "beam sensor clip left",
-   "material": "PETG",
-   "qty": 1,
-   "size_mm": [
-    42.0,
-    10.0,
-    12.0
-   ],
-   "overhang_mm2": 46,
-   "file": "beam-sensor-clip-left.stl",
-   "grams": 2.6,
-   "minutes": 9
   },
   {
    "name": "full sensor arm right",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    55.6,
+    58.6,
     87.4,
     34.0
    ],
    "overhang_mm2": 89,
    "file": "full-sensor-arm-right.stl",
-   "grams": 17.9,
-   "minutes": 48
+   "grams": 18.8,
+   "minutes": 51
   },
   {
    "name": "full sensor arm left",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    55.6,
+    58.6,
     87.4,
     34.0
    ],
-   "overhang_mm2": 71,
+   "overhang_mm2": 70,
    "file": "full-sensor-arm-left.stl",
-   "grams": 17.9,
-   "minutes": 48
+   "grams": 18.7,
+   "minutes": 51
   },
   {
    "name": "lid",
@@ -890,10 +956,10 @@
     104.0,
     34.0
    ],
-   "overhang_mm2": 64,
+   "overhang_mm2": 51,
    "file": "lid.stl",
-   "grams": 32.0,
-   "minutes": 76
+   "grams": 38.5,
+   "minutes": 104
   },
   {
    "name": "side plate right",
@@ -901,27 +967,27 @@
    "qty": 1,
    "size_mm": [
     282.1,
-    286.8,
+    314.7,
     6.0
    ],
    "overhang_mm2": 0,
    "file": "side-plate-right.stl",
-   "grams": 215.6,
-   "minutes": 388
+   "grams": 223.3,
+   "minutes": 400
   },
   {
    "name": "side plate left",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    282.1,
-    286.8,
-    6.0
+    284.6,
+    314.7,
+    8.0
    ],
-   "overhang_mm2": 0,
+   "overhang_mm2": 8,
    "file": "side-plate-left.stl",
-   "grams": 210.2,
-   "minutes": 378
+   "grams": 217.5,
+   "minutes": 390
   },
   {
    "name": "foot 0 right",
@@ -1073,36 +1139,31 @@
   {
    "name": "collar flywheel right",
    "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "bearing flywheel right",
    "part": "REV-41-1326 through bore bearing short",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "gear 30T right",
    "part": "REV-41-1332 30 tooth gear",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "gear 60T right",
    "part": "REV-41-1335 60 tooth gear",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "bearing motor stub right",
    "part": "REV-41-1326 through bore bearing short",
-   "basis": "assumed"
-  },
-  {
-   "name": "collar motor stub right",
-   "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "motor stub shaft right",
-   "part": "REV-41-1347 5 mm hex, 31 mm piece",
+   "part": "REV-41-1347 5 mm hex, 35 mm piece",
    "basis": "computed"
   },
   {
@@ -1113,36 +1174,31 @@
   {
    "name": "collar flywheel left",
    "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "bearing flywheel left",
    "part": "REV-41-1326 through bore bearing short",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "gear 30T left",
    "part": "REV-41-1332 30 tooth gear",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "gear 60T left",
    "part": "REV-41-1335 60 tooth gear",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "bearing motor stub left",
    "part": "REV-41-1326 through bore bearing short",
-   "basis": "assumed"
-  },
-  {
-   "name": "collar motor stub left",
-   "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "motor stub shaft left",
-   "part": "REV-41-1347 5 mm hex, 31 mm piece",
+   "part": "REV-41-1347 5 mm hex, 35 mm piece",
    "basis": "computed"
   },
   {
@@ -1288,22 +1344,22 @@
   {
    "name": "bearing roller 1 right",
    "part": "REV-41-1326 through bore bearing short",
-   "basis": "assumed"
-  },
-  {
-   "name": "collar roller 1 right",
-   "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "bearing roller 1 left",
    "part": "REV-41-1326 through bore bearing short",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "collar roller 1 left",
    "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
+   "basis": "sourced"
+  },
+  {
+   "name": "collar roller 1 right",
+   "part": "REV-41-1327 shaft collar",
+   "basis": "sourced"
   },
   {
    "name": "shaft roller 2",
@@ -1313,22 +1369,22 @@
   {
    "name": "bearing roller 2 right",
    "part": "REV-41-1326 through bore bearing short",
-   "basis": "assumed"
-  },
-  {
-   "name": "collar roller 2 right",
-   "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "bearing roller 2 left",
    "part": "REV-41-1326 through bore bearing short",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "collar roller 2 left",
    "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
+   "basis": "sourced"
+  },
+  {
+   "name": "collar roller 2 right",
+   "part": "REV-41-1327 shaft collar",
+   "basis": "sourced"
   },
   {
    "name": "shaft roller 3",
@@ -1338,47 +1394,47 @@
   {
    "name": "bearing roller 3 right",
    "part": "REV-41-1326 through bore bearing short",
-   "basis": "assumed"
-  },
-  {
-   "name": "collar roller 3 right",
-   "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "bearing roller 3 left",
    "part": "REV-41-1326 through bore bearing short",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "collar roller 3 left",
    "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
+   "basis": "sourced"
+  },
+  {
+   "name": "collar roller 3 right",
+   "part": "REV-41-1327 shaft collar",
+   "basis": "sourced"
   },
   {
    "name": "sprocket motor",
    "part": "REV-41-1338 10 tooth #25",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "sprocket roller 1",
    "part": "REV-41-1338 10 tooth #25",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "sprocket roller 2 a",
    "part": "REV-41-1338 10 tooth #25",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "sprocket roller 2 b",
    "part": "REV-41-1338 10 tooth #25",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "sprocket roller 3",
    "part": "REV-41-1338 10 tooth #25",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "chain motor to rollers 1 and 2",
@@ -1391,38 +1447,13 @@
    "basis": "computed"
   },
   {
-   "name": "collar outer roller 1",
-   "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
-  },
-  {
-   "name": "collar outer roller 2",
-   "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
-  },
-  {
-   "name": "collar outer roller 3",
-   "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
-  },
-  {
-   "name": "collar spacer roller 3",
-   "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
-  },
-  {
-   "name": "collar motor sprocket",
-   "part": "REV-41-1327 shaft collar",
-   "basis": "assumed"
-  },
-  {
    "name": "washer tensioner",
    "part": "M3 washer 9 mm OD (to choose)",
    "basis": "assumed"
   },
   {
    "name": "screw tensioner",
-   "part": "M3x20 socket head (to choose)",
+   "part": "M3x25 socket head (to choose)",
    "basis": "assumed"
   },
   {
@@ -1437,7 +1468,7 @@
   },
   {
    "name": "ramp stub shaft",
-   "part": "REV-41-1347 5 mm hex, 29 mm piece",
+   "part": "REV-41-1347 5 mm hex, 30 mm piece",
    "basis": "computed"
   },
   {
@@ -1463,11 +1494,11 @@
   {
    "name": "bearing ramp stub",
    "part": "REV-41-1326 through bore bearing short",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "screw stub bracket 0",
-   "part": "M3x20 socket head (to choose)",
+   "part": "M3x25 socket head (to choose)",
    "basis": "assumed"
   },
   {
@@ -1477,7 +1508,7 @@
   },
   {
    "name": "screw stub bracket 1",
-   "part": "M3x20 socket head (to choose)",
+   "part": "M3x25 socket head (to choose)",
    "basis": "assumed"
   },
   {
@@ -1667,12 +1698,12 @@
   },
   {
    "name": "servo horn",
-   "part": "metal servo horn, 25T (to choose)",
-   "basis": "assumed"
+   "part": "REV-41-1828 aluminium servo horn V2",
+   "basis": "sourced"
   },
   {
    "name": "screw horn centre",
-   "part": "screw supplied with the servo (to choose)",
+   "part": "M3x6 socket head (sold with the horn) (to choose)",
    "basis": "assumed"
   },
   {
@@ -1691,6 +1722,11 @@
    "basis": "sourced"
   },
   {
+   "name": "washer servo ear 0",
+   "part": "M3 washer 7 mm OD (to choose)",
+   "basis": "assumed"
+  },
+  {
    "name": "screw servo ear 0",
    "part": "M3x8 socket head (to choose)",
    "basis": "assumed"
@@ -1698,6 +1734,11 @@
   {
    "name": "insert servo ear 0",
    "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "washer servo ear 1",
+   "part": "M3 washer 7 mm OD (to choose)",
    "basis": "assumed"
   },
   {
@@ -1711,28 +1752,43 @@
    "basis": "assumed"
   },
   {
+   "name": "washer servo ear 2",
+   "part": "M3 washer 7 mm OD (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw servo ear 2",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert servo ear 2",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "washer servo ear 3",
+   "part": "M3 washer 7 mm OD (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw servo ear 3",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert servo ear 3",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
    "name": "beam sensor right",
    "part": "Adafruit-2168 break beam (one of the pair)",
    "basis": "assumed"
   },
   {
-   "name": "screw beam clip right 0",
-   "part": "M3x12 socket head (to choose)",
-   "basis": "assumed"
-  },
-  {
-   "name": "insert beam clip right 0",
-   "part": "M3 heat-set insert, 4 long (to choose)",
-   "basis": "assumed"
-  },
-  {
-   "name": "screw beam clip right 1",
-   "part": "M3x12 socket head (to choose)",
-   "basis": "assumed"
-  },
-  {
-   "name": "insert beam clip right 1",
-   "part": "M3 heat-set insert, 4 long (to choose)",
+   "name": "zip tie beam sensor right",
+   "part": "2.5 mm zip tie (to choose)",
    "basis": "assumed"
   },
   {
@@ -1741,48 +1797,28 @@
    "basis": "assumed"
   },
   {
-   "name": "screw beam clip left 0",
-   "part": "M3x12 socket head (to choose)",
-   "basis": "assumed"
-  },
-  {
-   "name": "insert beam clip left 0",
-   "part": "M3 heat-set insert, 4 long (to choose)",
-   "basis": "assumed"
-  },
-  {
-   "name": "screw beam clip left 1",
-   "part": "M3x12 socket head (to choose)",
-   "basis": "assumed"
-  },
-  {
-   "name": "insert beam clip left 1",
-   "part": "M3 heat-set insert, 4 long (to choose)",
+   "name": "zip tie beam sensor left",
+   "part": "2.5 mm zip tie (to choose)",
    "basis": "assumed"
   },
   {
    "name": "colour sensor",
    "part": "REV-31-1557 Color Sensor V3",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
-   "name": "screw colour sensor 0",
+   "name": "screw colour sensor",
    "part": "M3x8 socket head (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "insert colour sensor 0",
+   "name": "insert colour sensor",
    "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "screw colour sensor 1",
-   "part": "M3x8 socket head (to choose)",
-   "basis": "assumed"
-  },
-  {
-   "name": "insert colour sensor 1",
-   "part": "M3 heat-set insert, 4 long (to choose)",
+   "name": "zip tie colour sensor",
+   "part": "2.5 mm zip tie (to choose)",
    "basis": "assumed"
   },
   {
