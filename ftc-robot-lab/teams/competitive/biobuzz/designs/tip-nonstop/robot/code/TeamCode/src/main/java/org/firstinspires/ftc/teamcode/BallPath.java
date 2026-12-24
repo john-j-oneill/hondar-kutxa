@@ -36,6 +36,7 @@ public class BallPath {
     private final List<Character> balls = new ArrayList<>();   // front (next to shoot) first
     private boolean beamFull;               // the full beam said full; kept until a ball leaves
     private boolean lastByBeam;             // the 4th ball was found by the beam, so it may need the intake
+    private boolean unseen;                 // one aboard has never passed the colour sensor
     private boolean releaseCollect;         // after a wrong colour, until RT is let go
     private boolean rampJammed;             // the ramp never turned in a feed, until RB is let go
     private boolean awaitingDip;            // the gate opened and that ball isn't counted yet
@@ -90,6 +91,11 @@ public class BallPath {
     public boolean fullBlocked() { return fullBlocked; }
     public DcMotorEx[] motors() { return new DcMotorEx[] {ramp, intake}; }
 
+    /** From the gate opening until just after it closes, when the flywheel must not be touched. */
+    public boolean holding(double time) {
+        return state == State.OPEN || state == State.BACK_OFF || time - gateClosedAt <= Tuning.LATE_DIP_S;
+    }
+
     public String letters() {
         StringBuilder s = new StringBuilder();
         for (char c : balls) s.append(c);
@@ -111,11 +117,13 @@ public class BallPath {
     public void preload(int pollen) {
         clearBalls();
         for (int i = 0; i < pollen; i++) balls.add(POLLEN);
+        unseen = pollen >= 4;               // the 4th stops short of the colour sensor
+        sensorClear = false;                // the 3rd rests in front of it: that is not a ball going past
     }
 
     public void clearBalls() {
         balls.clear();
-        beamFull = lastByBeam = false;
+        beamFull = lastByBeam = unseen = false;
     }
 
     public void startMissCount() {
@@ -154,11 +162,18 @@ public class BallPath {
         // Only while balls are being brought in: during firing, balls already counted pass the sensor again.
         boolean bringingIn = state == State.COLLECT || state == State.COAST
                 || state == State.FULL_EJECT || state == State.FULL;
-        if (!bringingIn || ignoreSensors) return;
+        boolean counting = bringingIn && !ignoreSensors;
+        if (!counting && !unseen) return;
         NormalizedRGBA c = colour.getNormalizedColors();
         boolean blue = c.blue >= c.red && c.blue >= c.green;
         boolean redBall = !blue && c.red > Tuning.RED_OVER_GREEN * c.green;
-        if (red ? blue : redBall) {
+        boolean goingUp = state != State.SPIT && state != State.UNJAM && state != State.WRONG
+                && state != State.BACK_OFF;
+        if (unseen && goingUp && !blue && !redBall) {
+            unseen = false;                 // the POLLEN we already counted, passing for the first time
+        } else if (!counting) {
+            return;
+        } else if (red ? blue : redBall) {
             wrongBalls++;
             releaseCollect = true;
             wrongUntil = time + Tuning.WARN_S;
@@ -176,9 +191,10 @@ public class BallPath {
             return;
         }
         if (fullBeamSince < 0) fullBeamSince = time;
-        if (time - fullBeamSince <= Tuning.FULL_BEAM_S || full()) return;
+        // a ball still to be seen may be the very one on the beam, and it is in the count already
+        if (time - fullBeamSince <= Tuning.FULL_BEAM_S || full() || unseen) return;
         if (balls.size() < 3) fullWarnUntil = time + Tuning.WARN_S;
-        beamFull = lastByBeam = true;
+        beamFull = lastByBeam = unseen = true;
         while (balls.size() < 4) balls.add(POLLEN);
     }
 
@@ -200,7 +216,7 @@ public class BallPath {
             return;
         }
         // an rpm near zero is a lost encoder or a jam, not a shot
-        if (flywheel.state() != Flywheel.State.SPIN || flywheel.target() != targetAtOpen
+        if (flywheel.state() != Flywheel.State.SPIN
                 || flywheel.rpm() < Tuning.DIP_FAILED_FRACTION * targetAtOpen
                 || rpmAtOpen - flywheel.rpm() < Tuning.DIP_FRACTION * targetAtOpen) return;
         if (countedMiss) misses--;
@@ -275,7 +291,6 @@ public class BallPath {
     /** Letting go of RB doesn't come here: a shot in progress is finished. */
     private void keepFeeding(double time, Flywheel flywheel, boolean feedBlocked) {
         boolean stopNow = wantSpit || wantUnjam || feedBlocked || flywheel.state() != Flywheel.State.SPIN
-                || flywheel.target() != targetAtOpen
                 || flywheel.rpm() < Tuning.DIP_FAILED_FRACTION * targetAtOpen;
         if (stopNow) {
             // the flag would come down on a ball half way through, so roll it back first
@@ -296,7 +311,7 @@ public class BallPath {
         missesInARow = 0;
         beamFull = false;
         if (!balls.isEmpty()) balls.remove(0);
-        if (balls.isEmpty()) lastByBeam = false;
+        if (balls.isEmpty()) lastByBeam = unseen = false;
     }
 
     private void enter(State next, double time) {
@@ -380,6 +395,7 @@ public class BallPath {
         cancel(time);
         enter(State.IDLE, time);
         awaitingDip = false;
+        gateClosedAt = -10;                 // nothing holds the flywheel on
         intake.setPower(0);
         ramp.setPower(0);
         closeGate();

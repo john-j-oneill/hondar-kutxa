@@ -53,7 +53,6 @@ public class Bench extends RobotOp {
         if (gamepad1.x) {
             rpm = 0;
             path.cancel(time);
-            robot.flywheel.off();
         }
         robot.flywheel.benchRpm = rpm;
         robot.flywheel.idleOn = rpm > 0;

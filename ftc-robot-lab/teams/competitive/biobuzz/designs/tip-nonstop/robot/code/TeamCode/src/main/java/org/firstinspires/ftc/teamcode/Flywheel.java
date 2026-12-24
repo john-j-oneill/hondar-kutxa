@@ -72,16 +72,19 @@ public class Flywheel {
     }
 
     /**
-     * ballRpm is what the next ball wants. fire is RB; shooting means a shot is still on its way.
+     * ballRpm is what the next ball wants. fire is RB. While shooting (a ball may be leaving) the wheel
+     * keeps its target and power whatever is pressed, so the dip is still there to count.
      * unjam runs the wheel slowly backward once it has stopped.
      */
     public void update(double time, double dt, double ballRpm, boolean fire, boolean shooting,
             boolean unjam, boolean gateClosed) {
-        target = Double.isNaN(benchRpm)
-                ? Range.clip((wallShot ? Tuning.WALL_RPM : ballRpm) + trim, Tuning.RPM_MIN, Tuning.RPM_MAX)
-                : Range.clip(benchRpm, 0, Tuning.RPM_MAX);
-        boolean wanted = (idleOn || fire || shooting) && !unjam;
-        changeState(wanted, unjam, fire);
+        boolean held = shooting && state == State.SPIN;
+        if (!held) {
+            target = Double.isNaN(benchRpm)
+                    ? Range.clip((wallShot ? Tuning.WALL_RPM : ballRpm) + trim, Tuning.RPM_MIN, Tuning.RPM_MAX)
+                    : Range.clip(benchRpm, 0, Tuning.RPM_MAX);
+            changeState((idleOn || fire) && !unjam, unjam, fire);
+        }
         power = powerFor(dt, gateClosed);
         checkEncoder();
         checkTooSlow(time);

@@ -99,7 +99,6 @@ public abstract class TeleOpBase extends RobotOp {
         skipSpit = gamepad1.left_trigger > 0.5;
         robot.ballPath.cancel(time);
         robot.flywheel.idleOn = false;
-        robot.flywheel.off();
         robot.aim.off();
     }
 

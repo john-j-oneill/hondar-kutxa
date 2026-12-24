@@ -72,7 +72,7 @@ public class Robot {
         aim.update(time, camera.fresh(), drive.heading(), ballPath.wantFire || shooting, camera.ok());
         if (aim.state() != Aim.State.OFF) drive.turn(aim.turnPower());
         boolean unjam = ballPath.wantUnjam && !ballPath.wantSpit;
-        flywheel.update(time, dt, ballPath.nextRpm(), ballPath.wantFire, shooting, unjam,
+        flywheel.update(time, dt, ballPath.nextRpm(), ballPath.wantFire, ballPath.holding(time), unjam,
                 !shooting && ballPath.state() != BallPath.State.BACK_OFF);
         ballPath.update(time, flywheel, aim.feedBlocked(), intakeScale);
         drive.update(dt, driveScale);
