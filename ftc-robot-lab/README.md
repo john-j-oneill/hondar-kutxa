@@ -1,6 +1,30 @@
 # FTC robot lab
 
-A set of Claude Code agents that take an FTC game manual and a team's brief, and work toward a finished robot design and the Java that runs it. It works for any season's game and any team.
+A set of Claude Code agents that take an FTC game manual and a team's brief, and work toward a finished robot design and the Java that runs it. It's meant to work for any season's game and any team.
+
+## See what it made
+
+Both are examples for made-up teams, for the 2026-27 game, BIOBUZZ. Nothing has been built or tested on real hardware.
+
+| Rookie team | Competitive team |
+|---|---|
+| ![Rookie robot](teams/rookie/biobuzz/designs/tip-the-hive/robot/picture.jpg) | ![Competitive robot](teams/competitive/biobuzz/designs/tip-nonstop/robot/picture.jpg) |
+| [How it went (PDF)](teams/rookie/biobuzz/report.pdf) | [How it went (PDF)](teams/competitive/biobuzz/report.pdf) |
+| [The robot's files](teams/rookie/biobuzz/README.md) | [The robot's files](teams/competitive/biobuzz/README.md) |
+
+## The stages
+
+| Stage | What comes out |
+|---|---|
+| 1. Understand the game | Checked facts, a scorecard for this team |
+| 2. Concepts | Four robots with different strategies |
+| 3. Kill round | Reviews, blocky 3D layouts, one winner |
+| 4. Riskiest mechanism | CAD and print files for the part most likely to fail |
+| 5. Full robot | CAD, print files, parts list, build guide |
+| 6. Robot code | Java, tested on a pretend robot |
+| 7. Report and tidying | A 2 to 3 page PDF, and a folder with only the chosen robot |
+
+The coach approves each one before the next starts.
 
 ## Starting a run
 
@@ -55,13 +79,13 @@ The manual is read once per game, and each team adds four more agent runs. Chang
 |---|---|
 | `CLAUDE.md` | Standing rules for every session |
 | `pipeline/` | Which agents run when, and the fact file format |
-| `.claude/agents/` | Eleven stage 1 agents. `strategist`, `rules-inspector`, `drive-coach`, `structures` and `assembly` are drafts for stages 3 and 4. |
+| `.claude/agents/` | One file per agent, each naming its stage |
 | `scripts/` | Splitting the manual, checking agents' work, adding up parts and points |
 | `container/` | The tools at fixed versions, for running this on a server |
 | `scripts/ftcsim/` | The pretend robot that robot code is tested on |
 | `inventory/kits/` | What's in each kit |
 | `games/<GAME>/` | The manual and the facts about the game |
-| `teams/<TEAM>/` | Each team's brief, parts and designs |
+| `teams/<TEAM>/` | Each team's brief and parts, and its robot for each game |
 
 ## Trying it on an older game
 

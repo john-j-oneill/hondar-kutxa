@@ -37,6 +37,6 @@ for(const [k,c] of Object.entries(HUE)){const d=document.createElement('div'),i=
 const ray=new T.Raycaster(),mp=new T.Vector2();r.domElement.addEventListener('pointermove',pick);r.domElement.addEventListener('pointerdown',pick);
 function pick(e){const q=r.domElement.getBoundingClientRect();mp.set((e.clientX-q.left)/q.width*2-1,1-(e.clientY-q.top)/q.height*2);ray.setFromCamera(mp,cam);const h=ray.intersectObject(root,true).find(x=>x.object.userData.name);if(h){const p=h.object.userData;$('info').firstChild.textContent=`${p.name} (${p.group}, size ${p.basis})`}}
 function size(){r.setPixelRatio(devicePixelRatio);r.setSize(main.clientWidth,main.clientHeight);cam.aspect=main.clientWidth/main.clientHeight;cam.updateProjectionMatrix()}
-addEventListener('resize',size);const h=new URLSearchParams(location.hash.slice(1));if(h.has('r'))st.r=+h.get('r');if(h.has('p'))st.p=h.get('p');if(h.has('v'))st.v=h.get('v');$('robot').value=st.r;size();build();look();
+addEventListener('resize',size);const h=new URLSearchParams(location.hash.slice(1));if(h.has('r'))st.r=+h.get('r');if(h.has('p'))st.p=h.get('p');if(h.has('v'))st.v=h.get('v');if(h.has('n')){document.querySelector('header').hidden=true;document.querySelector('header').style.display=$('info').style.display=$('key').style.display='none';st.f=st.b=st.c=false;grid.visible=false}$('robot').value=st.r;size();build();look();
 r.setAnimationLoop(()=>{ctl.update();r.render(scene,cam)});
 </script></body></html>

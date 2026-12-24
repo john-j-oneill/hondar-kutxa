@@ -3,7 +3,8 @@
 
     python3 scripts/layout_view.py games/<GAME> OUT.html teams/<TEAM>/<GAME>/designs/<concept> ...
 
-Run scripts/layout.py on each first. Optional: --shots DIR also saves pictures of every pose (needs node and Playwright).
+Run scripts/layout.py on each first. Optional, both need node and Playwright: --shots DIR saves pictures of
+every pose; --clean DIR saves one plain picture per concept, for the report.
 """
 import json, subprocess, sys
 from pathlib import Path
@@ -14,11 +15,12 @@ const p=await b.newPage({viewport:{width:1100,height:760},deviceScaleFactor:2});
 
 
 def main(args):
-    shots = None
-    if "--shots" in args:
-        i = args.index("--shots")
-        shots = Path(args[i + 1]).resolve()
-        del args[i:i + 2]
+    shots = clean = None
+    for flag in ("--shots", "--clean"):
+        if flag in args:
+            i = args.index(flag)
+            shots, clean = Path(args[i + 1]).resolve(), flag == "--clean"
+            del args[i:i + 2]
     game, out, folders = Path(args[0]), Path(args[1]), [Path(a).resolve() for a in args[2:]]
     facts = {r["id"]: r.get("value") for f in (game / "facts").glob("*.jsonl")
              for r in map(json.loads, filter(str.strip, f.read_text().splitlines())) if "id" in r}
@@ -34,6 +36,8 @@ def main(args):
         shots.mkdir(parents=True, exist_ok=True)
         jobs = [f"{f.parents[2].name}-{f.name}-{p}-{v}|r={i}&p={p}&v={v}" for i, (f, d) in enumerate(zip(folders, data))
                 for p in d["poses"] for v in ("corner", "side")]
+        if clean:
+            jobs = [f"{f.name}|r={i}&p=start&v=corner&n=1" for i, f in enumerate(folders)]
         subprocess.run(["node", "-e", SHOT, "x", str(out.resolve()), str(shots), *jobs], check=True)
 
 

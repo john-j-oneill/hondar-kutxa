@@ -24,6 +24,7 @@ The coach approves each stage before the next one starts. Finish a stage, report
 4. **Riskiest mechanism first.** CAD, print and physically test it alone. Real test data comes from the coach.
 5. **Full robot.** CAD, analysis where it matters, print files, bill of materials, assembly steps.
 6. **Robot code.** Java for the FTC SDK, compiled and tested on a pretend robot. Tuning needs the real one.
+7. **Report and tidying.** A 2 to 3 page PDF of how it went. Then everything but the chosen robot is deleted; Git keeps it.
 
 ## Agents do the work
 
@@ -31,7 +32,8 @@ The coach approves each stage before the next one starts. Finish a stage, report
 - Agents and scripts must work for any game. Anything about one game or team goes in its own folder.
 - Use the cheapest model that passes its checks: Haiku, then Sonnet, then Opus.
 - In OpenCode, those names mean the small, medium and large models, and each agent's model is already set. For figure mode, use `fact-checker-figures`.
-- The stages are described in `pipeline/stage1.md` to `stage6.md`.
+- The stages are described in `pipeline/stage1.md` to `stage7.md`.
+- Start every agent's description with its stage and team, like `S4 rookie: launcher CAD`, or `S1: read the manual` for shared work. `scripts/tokens.py` sorts the token count by it.
 
 ## Running a kill round
 

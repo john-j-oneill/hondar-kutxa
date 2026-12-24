@@ -37,11 +37,13 @@ with tempfile.TemporaryDirectory() as t:
     print("python", sys.version.split()[0], "| build123d", version("build123d"), "| node", run("node", "--version").stdout.strip())
 
     concepts = sorted(p.parent.relative_to(work) for p in work.glob("teams/*/*/designs/*/layout.json"))
-    if not concepts:
-        sys.exit("no saved layouts to compare with")
-    c = concepts[0]
-    saved = json.loads((work / c / "clashes.json").read_text())
-    (work / c / "clashes.json").unlink()
+    robots = sorted(work.glob("teams/*/*/designs/*/cad/report.json"))[-1:]
+    if not concepts and not robots:
+        sys.exit("no saved CAD to compare with")
+    if concepts:
+        c = concepts[0]
+        saved = json.loads((work / c / "clashes.json").read_text())
+        (work / c / "clashes.json").unlink()
 
     def numbers(p):
         r = script("check_concept", p, f"games/{p.parts[2]}")
@@ -63,6 +65,8 @@ with tempfile.TemporaryDirectory() as t:
         report(f"CAD      {folder.parent.name} mechanism gives the saved overlaps", same, "" if same else (r.stdout + r.stderr).strip()[-300:])
         a, b = old["total"]["grams"], new["total"].get("grams", 0)
         report(f"slicer   {folder.parent.name} filament within 2% of the saved {a} g", abs(a - b) <= a * 0.02, f"{b} g")
+        r = script("cad_view", "cad.html", folder.parent.relative_to(work), "--clean", "cadshots")
+        report("viewer   CAD picture drawn", r.returncode == 0 and any((work / "cadshots").glob("*.png")), r.stderr.strip()[-300:])
 
     def strength():
         r = run("ccx", "-v")
@@ -84,8 +88,8 @@ with tempfile.TemporaryDirectory() as t:
         report(f"facts    {g.name} quotes match the manual", r.returncode == 0, r.stdout.strip()[-200:] if r.returncode else "")
 
     with ThreadPoolExecutor(4) as pool:
-        jobs = [pool.submit(cad), pool.submit(pdf), pool.submit(code), pool.submit(strength)]
-        jobs += [pool.submit(mechanism, p.parent) for p in sorted(work.glob("teams/*/*/designs/*/cad/report.json"))[-1:]]
+        jobs = [pool.submit(pdf), pool.submit(code), pool.submit(strength)] + ([pool.submit(cad)] if concepts else [])
+        jobs += [pool.submit(mechanism, p.parent) for p in robots]
         jobs += [pool.submit(numbers, p) for p in concepts]
         jobs += [pool.submit(facts, p) for p in sorted(work.glob("games/*/manual/text"))]
         for j in jobs:

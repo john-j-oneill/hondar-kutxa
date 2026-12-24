@@ -20,7 +20,7 @@ Eye protection to cut, drill, tap, press inserts, and whenever anything turns un
 | Battery lead length and XT30 gender (REV's drawing and page disagree) | 150 | order the right extensions |
 | What is in the motor boxes (power and encoder cables, length) | nothing | changes the cable order |
 
-To change a printed part (`<c>` = `teams/competitive/biobuzz/designs/tip-nonstop`): run `python3 scripts/cad.py <c>/robot/drive/cad` (or `<c>/robot/intake/cad`, or `<c>/cad` for the launcher), then `python3 scripts/robot.py <c>/robot`.
+To change a printed part (`<c>` = `teams/competitive/biobuzz/designs/tip-nonstop`): run `python3 scripts/cad.py <c>/robot/drive` (or `<c>/robot/intake`, or `<c>` for the launcher), then `python3 scripts/robot.py <c>/robot`.
 
 **Team number, before printing the signs:** set `TEAM_NUMBER` on line 14 of `robot/drive/cad/model.py` (now `00000`), then run both commands for `drive`.
 

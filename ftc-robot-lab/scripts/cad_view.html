@@ -31,6 +31,6 @@ const ray=new T.Raycaster(),mp=new T.Vector2();function hit(e){const q=r.domElem
 function pick(e){const p=hit(e);if(p)$('info').firstChild.textContent=`${p.name} (${NAME[p.soft?'soft':p.kind]}${p.note?', '+p.note:''})`}
 r.domElement.addEventListener('pointermove',pick);r.domElement.addEventListener('pointerdown',pick);r.domElement.addEventListener('dblclick',e=>{const p=hit(e);if(p){gone.add(p.name);build()}});
 function size(){r.setPixelRatio(devicePixelRatio);r.setSize(main.clientWidth,main.clientHeight);cam.aspect=main.clientWidth/main.clientHeight;cam.updateProjectionMatrix()}
-addEventListener('resize',size);const h=new URLSearchParams(location.hash.slice(1));if(h.has('r'))st.r=+h.get('r');if(h.has('p'))st.p=h.get('p');if(h.has('v'))st.v=h.get('v');st.s=h.has('s');$('robot').value=st.r;size();build();look();
+addEventListener('resize',size);const h=new URLSearchParams(location.hash.slice(1));if(h.has('r'))st.r=+h.get('r');if(h.has('p'))st.p=h.get('p');if(h.has('v'))st.v=h.get('v');st.s=h.has('s');if(h.has('n')){document.querySelector('header').hidden=true;document.querySelector('header').style.display=$('info').style.display=$('key').style.display='none';st.b=false}$('robot').value=st.r;size();build();look();
 r.setAnimationLoop(()=>{ctl.update();r.render(scene,cam)});
 </script></body></html>
