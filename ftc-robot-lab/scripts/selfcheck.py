@@ -55,6 +55,21 @@ with tempfile.TemporaryDirectory() as t:
         r = script("layout_view", f"games/{c.parts[2]}", "view.html", c, "--shots", "shots")
         report("viewer   pictures drawn", r.returncode == 0 and any((work / "shots").glob("*.png")), r.stderr.strip()[-300:])
 
+    def mechanism(folder):
+        old = json.loads((folder / "report.json").read_text())
+        r = script("cad", folder.parent.relative_to(work))
+        new = json.loads((folder / "report.json").read_text())
+        same = all(old[k] == new[k] for k in ("problems", "notes"))
+        report(f"CAD      {folder.parent.name} mechanism gives the saved overlaps", same, "" if same else (r.stdout + r.stderr).strip()[-300:])
+        a, b = old["total"]["grams"], new["total"].get("grams", 0)
+        report(f"slicer   {folder.parent.name} filament within 2% of the saved {a} g", abs(a - b) <= a * 0.02, f"{b} g")
+
+    def strength():
+        r = run("ccx", "-v")
+        report("FEA      CalculiX runs", "Version" in r.stdout, r.stdout.strip() or r.stderr[-200:])
+        r = run(sys.executable, "-c", "import gmsh; gmsh.initialize(); gmsh.model.occ.addBox(0,0,0,1,1,1); gmsh.model.occ.synchronize(); gmsh.model.mesh.generate(3)")
+        report("FEA      gmsh meshes a box", r.returncode == 0, r.stderr.strip()[-200:])
+
     def pdf():
         r = run("pdftotext", "-v")
         report("PDF      pdftotext runs", r.returncode == 0, r.stderr.splitlines()[0] if r.stderr else "")
@@ -65,7 +80,8 @@ with tempfile.TemporaryDirectory() as t:
         report(f"facts    {g.name} quotes match the manual", r.returncode == 0, r.stdout.strip()[-200:] if r.returncode else "")
 
     with ThreadPoolExecutor(4) as pool:
-        jobs = [pool.submit(cad), pool.submit(pdf)]
+        jobs = [pool.submit(cad), pool.submit(pdf), pool.submit(strength)]
+        jobs += [pool.submit(mechanism, p.parent) for p in sorted(work.glob("teams/*/*/designs/*/cad/report.json"))[-1:]]
         jobs += [pool.submit(numbers, p) for p in concepts]
         jobs += [pool.submit(facts, p) for p in sorted(work.glob("games/*/manual/text"))]
         for j in jobs:

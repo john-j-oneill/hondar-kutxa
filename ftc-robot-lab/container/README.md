@@ -2,7 +2,7 @@
 
 This runs OpenCode in a container with every tool at a fixed version, and you use it from a browser. The steps are for Unraid. Any 64-bit Intel or AMD computer with Docker works the same way with other folders.
 
-The image takes about 5.5 GB, so check that Unraid's Docker storage has room.
+The image takes about 7 GB, so check that Unraid's Docker storage has room.
 
 ## Set up once
 
@@ -36,7 +36,7 @@ LAB_MODEL_LARGE=
 
 4. Copy the game manual to `repo/ftc-robot-lab/games/<GAME>/manual.pdf`. It isn't in the repository.
 
-5. Check the tools. Every line should say `ok`:
+5. Check the tools. Every line should say `ok`. It takes a few minutes:
 
 ```bash
 docker run --rm --user 99:100 -v /mnt/user/appdata/ftc-robot-lab/repo:/work -v /mnt/user/appdata/ftc-robot-lab/config:/config ftc-robot-lab python scripts/selfcheck.py
