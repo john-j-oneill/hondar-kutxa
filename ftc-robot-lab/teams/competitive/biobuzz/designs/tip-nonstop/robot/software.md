@@ -73,6 +73,8 @@ Left stick drive and strafe, relative to the field (away from the driver is alwa
 
 ## AUTO (red; blue is turned 180 degrees). All untested
 
+Blue starts at the far wall, so where red uses its audience CELL, blue uses its far one.
+
 Setup (G304): intake end touching the audience wall near x = -13 in., on your own side, 4 POLLEN loaded and touching the robot, motionless. Heading is the field's: 0 = facing the audience wall, so blue starts at 180.
 
 1. Flywheel to 2370 rpm, gate closed.

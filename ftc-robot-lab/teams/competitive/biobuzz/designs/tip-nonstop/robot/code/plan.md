@@ -69,7 +69,7 @@ Priority: spit (LT) > unjam (B) > feed (RB) > collect (RT). Releasing returns to
 | SPIT | -1.0, -0.5 | held 1.5 s: queue emptied; release -> IDLE |
 | UNJAM | 0, -0.3 (and flywheel BACK) | B up -> IDLE |
 | FEED_WAIT | 0, 0 | flywheel ready, not blocked by Aim, 0.25 s since gate closed -> OPEN |
-| OPEN | ramp 0.5; intake 0.5 only if full beam blocked | rpm falls 5% of target below its value at opening: remove front ball, `shots`+1 -> FEED_WAIT. 1 s: `misses`+1, warn NO DIP -> FEED_WAIT. Block, RB up or flywheel LOST -> close |
+| OPEN | ramp 0.5; intake 0.5 only if full beam blocked | rpm falls 5% of target below its value at opening: remove front ball, `shots`+1 -> FEED_WAIT. 1 s: `misses`+1, warn NO DIP -> FEED_WAIT (if the ramp never turned: RAMP STALL instead, and it stays off until RB is released). A fall below 50% of target is a dead encoder, not a shot: close. Block, RB up or flywheel LOST -> close |
 
 - **Gate opens only from FEED_WAIT with the flywheel ready.** Enforced here, not in the OpModes.
 - **A ball:** colour distance < 60 mm; a new one only after it has read > 70 mm. Colour on that first loop: BLUE if b >= r and b >= g; RED if r > 1.2 g; else POLLEN. Opponent's colour -> WRONG, not counted.
@@ -207,7 +207,7 @@ Target = front ball's rpm (POLLEN if empty) or `WALL_RPM`, plus trim. Flywheel r
 
 ## 5. AUTO
 
-Coordinates: **red frame**, field inches. Blue runs identical numbers: its frame is turned 180, only the heading offset (180) and cluster names differ. Robot 17.5 x 17.7: 8.74 to each side, 9.21 ahead, 8.50 behind, turn radius 12.7 (M). Init: pose (-13, -62.8), queue PPPP, gate closed, intake touching own wall. Heading held 0.
+Coordinates: **red frame**, field inches. Blue runs identical numbers: its frame is turned 180, only the heading offset (180) and cluster names differ. Robot 17.5 x 17.7: 8.74 to each side, 9.21 ahead, 8.50 behind, turn radius 12.7 (M). Init: pose (-13, -62.8), queue PPPP, gate closed, intake touching own wall. Heading held 0. **"Own audience CELL" below is red's name for the CELL the robot starts under.** Blue starts at the far wall, so its CELL is the far one, `BLUE SCORING`.
 
 | Step | Action | Ends | If it fails |
 |---|---|---|---|
@@ -223,7 +223,7 @@ Coordinates: **red frame**, field inches. Blue runs identical numbers: its frame
 | `TO_LAUNCH` | go (-13, -58.8), flywheel on | 3 s | `PARK1` |
 | `AIM2` | aim; needs an up own cluster seen and time <= 19 s | DONE / 2 s | `PARK1` |
 | `FIRE2` | as `FIRE1` | 5 s | |
-| `PARK1` | flywheel off; go (-44, -55) | 3 s | next |
+| `PARK1` | flywheel off; go (-44, -55) | 3 s | stop here if x is not -35.4 or less: `PARK2` would cut through the frame |
 | `PARK2` | go (-44, 36) | 4.5 s | next |
 | `PARK3` | go (-56, 36): 2.7 in inside LOADING ZONE | 2 s | |
 | `DONE` | all off | | |
