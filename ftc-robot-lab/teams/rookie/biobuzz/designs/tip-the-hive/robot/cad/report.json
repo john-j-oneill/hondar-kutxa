@@ -2,8 +2,8 @@
  "printer": "Bambu P2S",
  "total": {
   "printed_parts": 68,
-  "grams": 1936,
-  "hours": 70.7
+  "grams": 2005,
+  "hours": 72.0
  },
  "problems": [],
  "notes": [],
@@ -13,14 +13,14 @@
    "material": "TPU",
    "qty": 1,
    "size_mm": [
-    66.0,
-    66.0,
+    57.6,
+    57.6,
     76.0
    ],
    "overhang_mm2": 0,
    "file": "intake-flap-roller.stl",
-   "grams": 29.7,
-   "minutes": 134
+   "grams": 26.1,
+   "minutes": 121
   },
   {
    "name": "intake: upper roller sleeve",
@@ -56,27 +56,27 @@
    "qty": 1,
    "size_mm": [
     194.1,
-    231.9,
+    237.9,
     10.0
    ],
-   "overhang_mm2": 50,
+   "overhang_mm2": 37,
    "file": "intake-left-channel-wall-front.stl",
-   "grams": 112.9,
-   "minutes": 194
+   "grams": 113.8,
+   "minutes": 193
   },
   {
    "name": "intake: left channel wall rear",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    173.3,
+    158.1,
     117.9,
     10.0
    ],
-   "overhang_mm2": 88,
+   "overhang_mm2": 75,
    "file": "intake-left-channel-wall-rear.stl",
-   "grams": 59.4,
-   "minutes": 112
+   "grams": 55.6,
+   "minutes": 105
   },
   {
    "name": "intake: left wall splice",
@@ -126,12 +126,12 @@
    "qty": 1,
    "size_mm": [
     194.1,
-    231.9,
+    237.9,
     10.0
    ],
-   "overhang_mm2": 50,
+   "overhang_mm2": 37,
    "file": "intake-right-channel-wall-front.stl",
-   "grams": 112.9,
+   "grams": 113.8,
    "minutes": 194
   },
   {
@@ -143,10 +143,10 @@
     169.9,
     10.0
    ],
-   "overhang_mm2": 88,
+   "overhang_mm2": 75,
    "file": "intake-right-channel-wall-rear.stl",
-   "grams": 75.8,
-   "minutes": 139
+   "grams": 75.7,
+   "minutes": 138
   },
   {
    "name": "intake: right wall splice",
@@ -213,10 +213,10 @@
     236.0,
     9.0
    ],
-   "overhang_mm2": 69,
+   "overhang_mm2": 46,
    "file": "intake-belt-bed.stl",
-   "grams": 80.7,
-   "minutes": 131
+   "grams": 80.5,
+   "minutes": 130
   },
   {
    "name": "intake: sprung plate",
@@ -255,9 +255,9 @@
     187.0,
     10.0
    ],
-   "overhang_mm2": 54,
+   "overhang_mm2": 83,
    "file": "intake-left-side-plate-front.stl",
-   "grams": 73.9,
+   "grams": 74.0,
    "minutes": 133
   },
   {
@@ -271,7 +271,7 @@
    ],
    "overhang_mm2": 50,
    "file": "intake-left-side-plate-rear.stl",
-   "grams": 132.3,
+   "grams": 131.4,
    "minutes": 218
   },
   {
@@ -283,7 +283,7 @@
     187.0,
     10.0
    ],
-   "overhang_mm2": 54,
+   "overhang_mm2": 83,
    "file": "intake-right-side-plate-front.stl",
    "grams": 73.8,
    "minutes": 131
@@ -503,14 +503,14 @@
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    23.4,
+    35.4,
     68.0,
     30.0
    ],
    "overhang_mm2": 10,
    "file": "intake-motor-end-guard.stl",
-   "grams": 12.3,
-   "minutes": 31
+   "grams": 15.0,
+   "minutes": 36
   },
   {
    "name": "intake: gate finger",
@@ -519,12 +519,12 @@
    "size_mm": [
     68.0,
     24.0,
-    8.0
+    5.0
    ],
-   "overhang_mm2": 36,
+   "overhang_mm2": 32,
    "file": "intake-gate-finger.stl",
-   "grams": 5.1,
-   "minutes": 13
+   "grams": 4.7,
+   "minutes": 10
   },
   {
    "name": "intake: gate servo bracket",
@@ -535,10 +535,10 @@
     61.9,
     24.5
    ],
-   "overhang_mm2": 21,
+   "overhang_mm2": 25,
    "file": "intake-gate-servo-bracket.stl",
-   "grams": 7.2,
-   "minutes": 23
+   "grams": 7.7,
+   "minutes": 25
   },
   {
    "name": "launcher: left tower",
@@ -546,13 +546,13 @@
    "qty": 1,
    "size_mm": [
     173.7,
-    167.7,
-    6.0
+    168.2,
+    14.0
    ],
-   "overhang_mm2": 97,
+   "overhang_mm2": 88,
    "file": "launcher-left-tower.stl",
-   "grams": 45.5,
-   "minutes": 92
+   "grams": 70.7,
+   "minutes": 137
   },
   {
    "name": "launcher: right tower",
@@ -560,13 +560,13 @@
    "qty": 1,
    "size_mm": [
     173.7,
-    167.7,
-    6.0
+    168.2,
+    10.0
    ],
-   "overhang_mm2": 51,
+   "overhang_mm2": 84,
    "file": "launcher-right-tower.stl",
-   "grams": 48.4,
-   "minutes": 93
+   "grams": 71.2,
+   "minutes": 129
   },
   {
    "name": "launcher: hood",
@@ -588,27 +588,27 @@
    "qty": 1,
    "size_mm": [
     112.6,
-    8.0,
-    6.0
+    10.0,
+    8.0
    ],
    "overhang_mm2": 0,
    "file": "launcher-tie-bar.stl",
-   "grams": 4.7,
-   "minutes": 9
+   "grams": 6.7,
+   "minutes": 13
   },
   {
    "name": "launcher: left spacer",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    10.0,
-    10.0,
-    39.8
+    11.0,
+    11.0,
+    46.6
    ],
    "overhang_mm2": 0,
    "file": "launcher-left-spacer.stl",
-   "grams": 2.9,
-   "minutes": 23
+   "grams": 4.0,
+   "minutes": 24
   },
   {
    "name": "launcher: right spacer",
@@ -633,10 +633,10 @@
     89.0,
     8.0
    ],
-   "overhang_mm2": 28,
+   "overhang_mm2": 22,
    "file": "launcher-flywheel-disc.stl",
-   "grams": 30.2,
-   "minutes": 62
+   "grams": 30.3,
+   "minutes": 61
   },
   {
    "name": "launcher: disc guard",
@@ -658,13 +658,13 @@
    "qty": 1,
    "size_mm": [
     70.0,
-    160.0,
-    17.6
+    152.0,
+    25.4
    ],
-   "overhang_mm2": 64,
+   "overhang_mm2": 93,
    "file": "drive-left-drive-rail.stl",
-   "grams": 37.1,
-   "minutes": 76
+   "grams": 37.9,
+   "minutes": 80
   },
   {
    "name": "drive: left rear collar",
@@ -689,10 +689,10 @@
     78.0,
     24.0
    ],
-   "overhang_mm2": 19,
+   "overhang_mm2": 16,
    "file": "drive-left-drive-hub.stl",
-   "grams": 28.1,
-   "minutes": 62
+   "grams": 33.9,
+   "minutes": 63
   },
   {
    "name": "drive: right drive rail",
@@ -700,13 +700,13 @@
    "qty": 1,
    "size_mm": [
     70.0,
-    160.0,
-    17.6
+    152.0,
+    25.4
    ],
-   "overhang_mm2": 64,
+   "overhang_mm2": 93,
    "file": "drive-right-drive-rail.stl",
-   "grams": 37.1,
-   "minutes": 77
+   "grams": 38.0,
+   "minutes": 80
   },
   {
    "name": "drive: right rear collar",
@@ -731,10 +731,10 @@
     78.0,
     24.0
    ],
-   "overhang_mm2": 19,
+   "overhang_mm2": 17,
    "file": "drive-right-drive-hub.stl",
-   "grams": 28.0,
-   "minutes": 60
+   "grams": 33.8,
+   "minutes": 63
   },
   {
    "name": "drive: left drive wheel",
@@ -745,7 +745,7 @@
     90.0,
     24.0
    ],
-   "overhang_mm2": 13,
+   "overhang_mm2": 15,
    "file": "drive-left-drive-wheel.stl",
    "grams": 27.6,
    "minutes": 105
@@ -759,7 +759,7 @@
     90.0,
     24.0
    ],
-   "overhang_mm2": 13,
+   "overhang_mm2": 15,
    "file": "drive-right-drive-wheel.stl",
    "grams": 27.6,
    "minutes": 105
@@ -776,7 +776,7 @@
    "overhang_mm2": 0,
    "file": "drive-left-front-block.stl",
    "grams": 11.9,
-   "minutes": 28
+   "minutes": 27
   },
   {
    "name": "drive: left front collar",
@@ -807,18 +807,18 @@
    "minutes": 1
   },
   {
-   "name": "drive: left omni end cap",
+   "name": "drive: left omni collar",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    12.0,
-    12.0,
-    6.0
+    13.0,
+    13.0,
+    4.4
    ],
-   "overhang_mm2": 0,
-   "file": "drive-left-omni-end-cap.stl",
-   "grams": 0.8,
-   "minutes": 3
+   "overhang_mm2": 5,
+   "file": "drive-left-omni-collar.stl",
+   "grams": 0.6,
+   "minutes": 2
   },
   {
    "name": "drive: right front block",
@@ -863,18 +863,18 @@
    "minutes": 1
   },
   {
-   "name": "drive: right omni end cap",
+   "name": "drive: right omni collar",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    12.0,
-    12.0,
-    6.0
+    13.0,
+    13.0,
+    4.4
    ],
-   "overhang_mm2": 0,
-   "file": "drive-right-omni-end-cap.stl",
-   "grams": 0.8,
-   "minutes": 3
+   "overhang_mm2": 6,
+   "file": "drive-right-omni-collar.stl",
+   "grams": 0.6,
+   "minutes": 2
   },
   {
    "name": "drive: rear beam",
@@ -883,12 +883,12 @@
    "size_mm": [
     233.9,
     233.9,
-    10.0
+    16.0
    ],
    "overhang_mm2": 0,
    "file": "drive-rear-beam.stl",
-   "grams": 29.4,
-   "minutes": 61
+   "grams": 40.7,
+   "minutes": 79
   },
   {
    "name": "drive: front beam",
@@ -905,32 +905,32 @@
    "minutes": 56
   },
   {
+   "name": "drive: tail bar",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    218.5,
+    218.5,
+    8.0
+   ],
+   "overhang_mm2": 0,
+   "file": "drive-tail-bar.stl",
+   "grams": 9.2,
+   "minutes": 18
+  },
+  {
    "name": "drive: hub tray",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
     131.0,
-    167.0,
+    170.2,
     17.6
    ],
-   "overhang_mm2": 0,
+   "overhang_mm2": 12,
    "file": "drive-hub-tray.stl",
-   "grams": 27.6,
-   "minutes": 60
-  },
-  {
-   "name": "drive: switch bracket",
-   "material": "PETG",
-   "qty": 1,
-   "size_mm": [
-    24.0,
-    71.0,
-    26.4
-   ],
-   "overhang_mm2": 16,
-   "file": "drive-switch-bracket.stl",
-   "grams": 10.5,
-   "minutes": 24
+   "grams": 28.7,
+   "minutes": 66
   },
   {
    "name": "drive: left sign",
@@ -939,12 +939,12 @@
    "size_mm": [
     120.0,
     178.0,
-    4.0
+    2.8
    ],
    "overhang_mm2": 0,
    "file": "drive-left-sign.stl",
-   "grams": 33.5,
-   "minutes": 72
+   "grams": 32.4,
+   "minutes": 66
   },
   {
    "name": "drive: right sign",
@@ -953,12 +953,12 @@
    "size_mm": [
     120.0,
     178.0,
-    4.0
+    2.8
    ],
    "overhang_mm2": 0,
    "file": "drive-right-sign.stl",
-   "grams": 33.5,
-   "minutes": 72
+   "grams": 32.4,
+   "minutes": 66
   }
  ],
  "bought": [
@@ -1029,7 +1029,7 @@
   },
   {
    "name": "intake: motor hex shaft",
-   "part": "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 44",
+   "part": "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 40",
    "basis": "sourced"
   },
   {
@@ -1045,20 +1045,20 @@
   {
    "name": "intake: gate servo",
    "part": "REV-41-3334",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
-   "name": "intake: gate servo horn",
-   "part": "round 25T horn supplied with REV-41-3334 (measure; else to choose)",
-   "basis": "assumed"
+   "name": "intake: gate servo arm",
+   "part": "REV-41-1820 aluminium double servo arm",
+   "basis": "sourced"
   },
   {
-   "name": "intake: screw 01 M3x8 finger to horn",
+   "name": "intake: screw 01 M3x8 finger to arm",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 02 M3x8 finger to horn",
+   "name": "intake: screw 02 M3x8 finger to arm",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
@@ -1098,17 +1098,17 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 07 in right side plate rear",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: screw 08 M3x8 guard",
+   "name": "intake: screw 07 M3x8 guard",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 09 in right side plate rear",
+   "name": "intake: screw 08 M3x8 splice",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "intake: insert 09 in left channel wall front",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -1128,7 +1128,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 13 in left channel wall front",
+   "name": "intake: insert 13 in left channel wall rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -1148,7 +1148,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 17 in left channel wall rear",
+   "name": "intake: insert 17 in right channel wall front",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -1168,7 +1168,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 21 in right channel wall front",
+   "name": "intake: insert 21 in right channel wall rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -1183,17 +1183,17 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 24 M3x8 splice",
-   "part": "ebay-168480201567 M3x8 socket head",
+   "name": "intake: screw 24 M3x12 brace to wall",
+   "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 25 in right channel wall rear",
+   "name": "intake: insert 25 in left nose brace",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 26 M3x12 brace to wall",
+   "name": "intake: screw 26 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1203,7 +1203,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 28 M3x12 plate to brace",
+   "name": "intake: screw 28 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1213,7 +1213,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 30 M3x12 brace to wall",
+   "name": "intake: screw 30 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1223,17 +1223,17 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 32 M3x12 plate to brace",
+   "name": "intake: screw 32 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 33 in left nose brace",
+   "name": "intake: insert 33 in left low brace",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 34 M3x12 brace to wall",
+   "name": "intake: screw 34 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1243,7 +1243,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 36 M3x12 plate to brace",
+   "name": "intake: screw 36 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1253,7 +1253,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 38 M3x12 brace to wall",
+   "name": "intake: screw 38 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1263,17 +1263,17 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 40 M3x12 plate to brace",
+   "name": "intake: screw 40 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 41 in left low brace",
+   "name": "intake: insert 41 in left high brace",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 42 M3x12 brace to wall",
+   "name": "intake: screw 42 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1283,7 +1283,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 44 M3x12 plate to brace",
+   "name": "intake: screw 44 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1293,7 +1293,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 46 M3x12 brace to wall",
+   "name": "intake: screw 46 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1303,17 +1303,17 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 48 M3x12 plate to brace",
+   "name": "intake: screw 48 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 49 in left high brace",
+   "name": "intake: insert 49 in right nose brace",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 50 M3x12 brace to wall",
+   "name": "intake: screw 50 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1323,7 +1323,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 52 M3x12 plate to brace",
+   "name": "intake: screw 52 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1333,7 +1333,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 54 M3x12 brace to wall",
+   "name": "intake: screw 54 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1343,17 +1343,17 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 56 M3x12 plate to brace",
+   "name": "intake: screw 56 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 57 in right nose brace",
+   "name": "intake: insert 57 in right low brace",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 58 M3x12 brace to wall",
+   "name": "intake: screw 58 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1363,7 +1363,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 60 M3x12 plate to brace",
+   "name": "intake: screw 60 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1373,7 +1373,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 62 M3x12 brace to wall",
+   "name": "intake: screw 62 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1383,17 +1383,17 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 64 M3x12 plate to brace",
+   "name": "intake: screw 64 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 65 in right low brace",
+   "name": "intake: insert 65 in right high brace",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 66 M3x12 brace to wall",
+   "name": "intake: screw 66 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1403,7 +1403,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 68 M3x12 plate to brace",
+   "name": "intake: screw 68 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1413,7 +1413,7 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 70 M3x12 brace to wall",
+   "name": "intake: screw 70 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1423,12 +1423,12 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 72 M3x12 plate to brace",
+   "name": "intake: screw 72 M3x12 bed",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 73 in right high brace",
+   "name": "intake: insert 73 in belt bed",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -1463,32 +1463,32 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 80 M3x12 bed",
-   "part": "ebay-168480201567 M3x12 socket head",
+   "name": "intake: screw 80 M3x8 lap",
+   "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 81 in belt bed",
+   "name": "intake: insert 81 in left side plate rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 82 M3x12 bed",
-   "part": "ebay-168480201567 M3x12 socket head",
+   "name": "intake: screw 82 M3x8 lap",
+   "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 83 in belt bed",
+   "name": "intake: insert 83 in left side plate rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 84 M3x12 bed",
-   "part": "ebay-168480201567 M3x12 socket head",
+   "name": "intake: screw 84 M3x8 lap",
+   "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 85 in belt bed",
+   "name": "intake: insert 85 in right side plate rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -1498,188 +1498,138 @@
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 87 in left side plate rear",
+   "name": "intake: insert 87 in right side plate rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 88 M3x8 lap",
+   "name": "intake: insert 89 in left side plate front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "intake: insert 91 in left side plate front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "intake: insert 93 in left side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "intake: insert 95 in left side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "intake: insert 97 in right side plate front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "intake: insert 99 in right side plate front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "intake: insert 101 in right side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "intake: insert 103 in right side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "intake: screw 104 M3x8 motor",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 89 in left side plate rear",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: screw 90 M3x8 lap",
+   "name": "intake: screw 105 M3x8 motor",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 91 in right side plate rear",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: screw 92 M3x8 lap",
-   "part": "ebay-168480201567 M3x8 socket head",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: insert 93 in right side plate rear",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: insert 95 in left side plate front",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: insert 97 in left side plate front",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: insert 99 in left side plate rear",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: insert 101 in left side plate rear",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: insert 103 in right side plate front",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: insert 105 in right side plate front",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: insert 107 in right side plate rear",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: insert 109 in right side plate rear",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: screw 110 M3x8 motor",
-   "part": "ebay-168480201567 M3x8 socket head",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: screw 111 M3x8 motor",
-   "part": "ebay-168480201567 M3x8 socket head",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: screw 112 M3x30 mount",
+   "name": "intake: screw 106 M3x30 mount",
    "part": "M3x30 socket head (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 113 in right channel wall rear",
+   "name": "intake: insert 107 in right channel wall rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 114 M3x30 mount",
+   "name": "intake: screw 108 M3x30 mount",
    "part": "M3x30 socket head (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 115 in right channel wall rear",
+   "name": "intake: insert 109 in right channel wall rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 116 M3x8 servo",
+   "name": "intake: screw 110 M3x8 servo",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 117 in gate servo bracket",
+   "name": "intake: insert 111 in gate servo bracket",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 118 M3x8 servo",
+   "name": "intake: screw 112 M3x8 servo",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 119 in gate servo bracket",
+   "name": "intake: insert 113 in gate servo bracket",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 120 M3x8 bracket",
+   "name": "intake: screw 114 M3x8 bracket",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 121 in left channel wall rear",
+   "name": "intake: insert 115 in left channel wall rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 122 M3x8 bracket",
+   "name": "intake: screw 116 M3x8 bracket",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 123 in left channel wall rear",
+   "name": "intake: insert 117 in left channel wall rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "intake: screw 124 M3x8 band peg",
+   "name": "intake: screw 118 M3x8 band peg",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 125 in left channel wall front",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: screw 126 M3x8 band peg",
+   "name": "intake: screw 119 M3x8 band peg",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 127 in left channel wall front",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: screw 128 M3x8 band peg",
+   "name": "intake: screw 120 M3x8 band peg",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "intake: insert 129 in right channel wall front",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: screw 130 M3x8 band peg",
+   "name": "intake: screw 121 M3x8 band peg",
    "part": "ebay-168480201567 M3x8 socket head",
-   "basis": "assumed"
-  },
-  {
-   "name": "intake: insert 131 in right channel wall front",
-   "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
@@ -1783,16 +1733,6 @@
    "basis": "assumed"
   },
   {
-   "name": "launcher: screw left wall 3",
-   "part": "ebay-168480201567 M3x8 socket head",
-   "basis": "assumed"
-  },
-  {
-   "name": "launcher: insert left wall 3",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
    "name": "launcher: screw left hood 1",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
@@ -1803,12 +1743,22 @@
    "basis": "assumed"
   },
   {
-   "name": "launcher: screw motor rear",
+   "name": "launcher: screw motor 1",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "launcher: screw motor front",
+   "name": "launcher: screw motor 2",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: screw motor 3",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: screw motor 4",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
@@ -1829,16 +1779,6 @@
   },
   {
    "name": "launcher: insert right wall 2",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "launcher: screw right wall 3",
-   "part": "ebay-168480201567 M3x8 socket head",
-   "basis": "assumed"
-  },
-  {
-   "name": "launcher: insert right wall 3",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -1889,7 +1829,7 @@
   },
   {
    "name": "launcher: flywheel shaft",
-   "part": "REV-41-1349 5 mm hex shaft 135 mm",
+   "part": "REV-41-1349 5 mm hex shaft 135 mm, cut to 129",
    "basis": "sourced"
   },
   {
@@ -1905,11 +1845,6 @@
   {
    "name": "launcher: grub screw disc",
    "part": "M3x4 grub screw (to choose)",
-   "basis": "assumed"
-  },
-  {
-   "name": "launcher: insert disc",
-   "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
@@ -1939,7 +1874,7 @@
   },
   {
    "name": "drive: left drive shaft",
-   "part": "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 52",
+   "part": "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 49",
    "basis": "sourced"
   },
   {
@@ -1974,7 +1909,7 @@
   },
   {
    "name": "drive: right drive shaft",
-   "part": "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 52",
+   "part": "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 49",
    "basis": "sourced"
   },
   {
@@ -2028,6 +1963,11 @@
    "basis": "sourced"
   },
   {
+   "name": "drive: grub screw left omni collar",
+   "part": "M3x4 grub screw (to choose)",
+   "basis": "assumed"
+  },
+  {
    "name": "drive: screw 07 M3x12 block",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
@@ -2061,6 +2001,11 @@
    "name": "drive: right omni wheel",
    "part": "REV-41-1190 90 mm omni wheel",
    "basis": "sourced"
+  },
+  {
+   "name": "drive: grub screw right omni collar",
+   "part": "M3x4 grub screw (to choose)",
+   "basis": "assumed"
   },
   {
    "name": "drive: screw 09 M3x12 rail low",
@@ -2180,15 +2125,10 @@
   {
    "name": "drive: main switch",
    "part": "REV-31-1387 switch cable and bracket",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
-   "name": "drive: switch tie",
-   "part": "cable tie 4.8 mm (to choose)",
-   "basis": "assumed"
-  },
-  {
-   "name": "drive: screw 27 M3x8 switch",
+   "name": "drive: screw 27 M3x8 sign",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
@@ -2198,12 +2138,12 @@
    "basis": "assumed"
   },
   {
-   "name": "drive: screw 29 M3x8 switch",
+   "name": "drive: screw 29 M3x8 sign",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "drive: insert 30 in intake: left side plate rear",
+   "name": "drive: insert 30 in intake: left side plate front",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -2213,7 +2153,7 @@
    "basis": "assumed"
   },
   {
-   "name": "drive: insert 32 in intake: left side plate rear",
+   "name": "drive: insert 32 in intake: right side plate rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -2223,28 +2163,58 @@
    "basis": "assumed"
   },
   {
-   "name": "drive: insert 34 in intake: left side plate front",
+   "name": "drive: insert 34 in intake: right side plate front",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "drive: screw 35 M3x8 sign",
-   "part": "ebay-168480201567 M3x8 socket head",
+   "name": "drive: lead tie 1",
+   "part": "cable tie 2.5 mm (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "drive: insert 36 in intake: right side plate rear",
-   "part": "walmart-14560424380 M3 heat-set insert",
+   "name": "drive: lead tie 2",
+   "part": "cable tie 2.5 mm (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "drive: screw 37 M3x8 sign",
-   "part": "ebay-168480201567 M3x8 socket head",
+   "name": "drive: lead tie 3",
+   "part": "cable tie 2.5 mm (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "drive: insert 38 in intake: right side plate front",
-   "part": "walmart-14560424380 M3 heat-set insert",
+   "name": "drive: lead tie 4",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: lead tie 5",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: lead tie 6",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: lead tie 7",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: lead tie 8",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: lead tie 9",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: lead tie 10",
+   "part": "cable tie 2.5 mm (to choose)",
    "basis": "assumed"
   }
  ]

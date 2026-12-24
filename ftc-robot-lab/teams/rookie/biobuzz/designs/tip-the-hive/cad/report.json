@@ -2,30 +2,29 @@
  "printer": "Bambu P2S",
  "total": {
   "printed_parts": 44,
-  "grams": 1398,
-  "hours": 49.6
+  "grams": 1395,
+  "hours": 49.3
  },
  "problems": [],
  "notes": [
-  "squeeze: flap roller overlaps ball 1 (floor pickup S) by up to 378.7 mm3: floor pickup S",
-  "squeeze: flap roller overlaps ball 1 (flower pickup S) by up to 585.1 mm3: flower pickup S",
-  "squeeze: flap roller overlaps ball above (flower pickup S) by up to 1570.3 mm3: flower pickup S",
-  "squeeze: flap roller overlaps ball 1 (on lip S) by up to 1374.2 mm3: on lip S",
+  "squeeze: flap roller overlaps ball 1 (floor pickup S) by up to 63.5 mm3: floor pickup S",
+  "squeeze: flap roller overlaps ball 1 (flower pickup S) by up to 197.0 mm3: flower pickup S",
+  "squeeze: flap roller overlaps ball above (flower pickup S) by up to 1087.7 mm3: flower pickup S",
+  "squeeze: flap roller overlaps ball 1 (on lip S) by up to 961.4 mm3: on lip S",
   "squeeze: floor lip overlaps ball 1 (on lip S) by up to 481.5 mm3: on lip S",
-  "squeeze: flap roller overlaps ball 4 (four held S) by up to 1463.4 mm3: four held S",
-  "squeeze: flap roller overlaps ball 1 (floor pickup L) by up to 894.6 mm3: floor pickup L",
-  "squeeze: flap roller overlaps ball 1 (flower pickup L) by up to 1190.0 mm3: flower pickup L",
-  "squeeze: flap roller overlaps ball above (flower pickup L) by up to 1959.2 mm3: flower pickup L",
-  "squeeze: flap roller overlaps ball 1 (on lip L) by up to 2691.4 mm3: on lip L",
+  "squeeze: flap roller overlaps ball 4 (four held S) by up to 952.2 mm3: four held S",
+  "squeeze: flap roller overlaps ball 1 (floor pickup L) by up to 416.3 mm3: floor pickup L",
+  "squeeze: flap roller overlaps ball 1 (flower pickup L) by up to 656.6 mm3: flower pickup L",
+  "squeeze: flap roller overlaps ball above (flower pickup L) by up to 1352.9 mm3: flower pickup L",
+  "squeeze: flap roller overlaps ball 1 (on lip L) by up to 2126.0 mm3: on lip L",
   "squeeze: floor lip overlaps ball 1 (on lip L) by up to 800.7 mm3: on lip L",
-  "squeeze: flap roller overlaps ball 4 (four held L) by up to 3267.5 mm3: four held L",
-  "squeeze: floor lip overlaps ball 4 (four held L) by up to 1345.7 mm3: four held L",
+  "squeeze: flap roller overlaps ball 4 (four held L) by up to 2582.2 mm3: four held L",
+  "squeeze: floor lip overlaps ball 4 (four held L) by up to 1371.8 mm3: four held L",
   "close: left channel wall front to sprung plate, 0.0 mm",
   "close: left channel wall front to plate entry ramp, 0.4 mm",
   "close: right channel wall front to sprung plate, 0.0 mm",
   "close: right channel wall front to plate entry ramp, 0.4 mm",
-  "close: gate servo to gate servo horn, 0.0 mm",
-  "close: gate finger to gate servo, 0.5 mm"
+  "close: gate servo to gate servo arm, 0.0 mm"
  ],
  "printed": [
   {
@@ -33,14 +32,14 @@
    "material": "TPU",
    "qty": 1,
    "size_mm": [
-    66.0,
-    66.0,
+    57.6,
+    57.6,
     76.0
    ],
    "overhang_mm2": 0,
    "file": "flap-roller.stl",
-   "grams": 29.7,
-   "minutes": 134
+   "grams": 26.1,
+   "minutes": 121
   },
   {
    "name": "upper roller sleeve",
@@ -76,27 +75,27 @@
    "qty": 1,
    "size_mm": [
     194.1,
-    231.9,
+    237.9,
     10.0
    ],
-   "overhang_mm2": 50,
+   "overhang_mm2": 37,
    "file": "left-channel-wall-front.stl",
-   "grams": 112.9,
-   "minutes": 194
+   "grams": 113.8,
+   "minutes": 193
   },
   {
    "name": "left channel wall rear",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    173.3,
+    158.1,
     117.9,
     10.0
    ],
    "overhang_mm2": 50,
    "file": "left-channel-wall-rear.stl",
-   "grams": 58.9,
-   "minutes": 109
+   "grams": 55.3,
+   "minutes": 102
   },
   {
    "name": "left wall splice",
@@ -146,12 +145,12 @@
    "qty": 1,
    "size_mm": [
     194.1,
-    231.9,
+    237.9,
     10.0
    ],
-   "overhang_mm2": 50,
+   "overhang_mm2": 37,
    "file": "right-channel-wall-front.stl",
-   "grams": 112.9,
+   "grams": 113.8,
    "minutes": 194
   },
   {
@@ -233,10 +232,10 @@
     236.0,
     9.0
    ],
-   "overhang_mm2": 69,
+   "overhang_mm2": 46,
    "file": "belt-bed.stl",
-   "grams": 80.7,
-   "minutes": 131
+   "grams": 80.5,
+   "minutes": 130
   },
   {
    "name": "sprung plate",
@@ -319,7 +318,7 @@
    ],
    "overhang_mm2": 25,
    "file": "right-side-plate-rear.stl",
-   "grams": 126.7,
+   "grams": 126.6,
    "minutes": 207
   },
   {
@@ -579,14 +578,14 @@
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    23.4,
+    35.4,
     68.0,
     30.0
    ],
    "overhang_mm2": 10,
    "file": "motor-end-guard.stl",
-   "grams": 12.3,
-   "minutes": 31
+   "grams": 15.0,
+   "minutes": 36
   },
   {
    "name": "gate finger",
@@ -595,12 +594,12 @@
    "size_mm": [
     68.0,
     24.0,
-    8.0
+    5.0
    ],
-   "overhang_mm2": 36,
+   "overhang_mm2": 32,
    "file": "gate-finger.stl",
-   "grams": 5.1,
-   "minutes": 13
+   "grams": 4.7,
+   "minutes": 10
   },
   {
    "name": "gate servo bracket",
@@ -611,10 +610,10 @@
     61.9,
     24.5
    ],
-   "overhang_mm2": 21,
+   "overhang_mm2": 25,
    "file": "gate-servo-bracket.stl",
-   "grams": 7.2,
-   "minutes": 23
+   "grams": 7.7,
+   "minutes": 25
   },
   {
    "name": "fit coupon petg",
@@ -627,8 +626,8 @@
    ],
    "overhang_mm2": 0,
    "file": "fit-coupon-petg.stl",
-   "grams": 25.2,
-   "minutes": 54
+   "grams": 25.3,
+   "minutes": 56
   },
   {
    "name": "fit coupon tpu",
@@ -713,7 +712,7 @@
   },
   {
    "name": "motor hex shaft",
-   "part": "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 44",
+   "part": "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 40",
    "basis": "sourced"
   },
   {
@@ -729,20 +728,20 @@
   {
    "name": "gate servo",
    "part": "REV-41-3334",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
-   "name": "gate servo horn",
-   "part": "round 25T horn supplied with REV-41-3334 (measure; else to choose)",
-   "basis": "assumed"
+   "name": "gate servo arm",
+   "part": "REV-41-1820 aluminium double servo arm",
+   "basis": "sourced"
   },
   {
-   "name": "screw 01 M3x8 finger to horn",
+   "name": "screw 01 M3x8 finger to arm",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "screw 02 M3x8 finger to horn",
+   "name": "screw 02 M3x8 finger to arm",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
@@ -782,17 +781,17 @@
    "basis": "assumed"
   },
   {
-   "name": "insert 07 in right side plate rear",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "screw 08 M3x8 guard",
+   "name": "screw 07 M3x8 guard",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 09 in right side plate rear",
+   "name": "screw 08 M3x8 splice",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 09 in left channel wall front",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -812,7 +811,7 @@
    "basis": "assumed"
   },
   {
-   "name": "insert 13 in left channel wall front",
+   "name": "insert 13 in left channel wall rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -832,7 +831,7 @@
    "basis": "assumed"
   },
   {
-   "name": "insert 17 in left channel wall rear",
+   "name": "insert 17 in right channel wall front",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -852,7 +851,7 @@
    "basis": "assumed"
   },
   {
-   "name": "insert 21 in right channel wall front",
+   "name": "insert 21 in right channel wall rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -867,17 +866,17 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 24 M3x8 splice",
-   "part": "ebay-168480201567 M3x8 socket head",
+   "name": "screw 24 M3x12 brace to wall",
+   "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 25 in right channel wall rear",
+   "name": "insert 25 in left nose brace",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 26 M3x12 brace to wall",
+   "name": "screw 26 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -887,7 +886,7 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 28 M3x12 plate to brace",
+   "name": "screw 28 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -897,7 +896,7 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 30 M3x12 brace to wall",
+   "name": "screw 30 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -907,17 +906,17 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 32 M3x12 plate to brace",
+   "name": "screw 32 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 33 in left nose brace",
+   "name": "insert 33 in left low brace",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 34 M3x12 brace to wall",
+   "name": "screw 34 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -927,7 +926,7 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 36 M3x12 plate to brace",
+   "name": "screw 36 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -937,7 +936,7 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 38 M3x12 brace to wall",
+   "name": "screw 38 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -947,17 +946,17 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 40 M3x12 plate to brace",
+   "name": "screw 40 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 41 in left low brace",
+   "name": "insert 41 in left high brace",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 42 M3x12 brace to wall",
+   "name": "screw 42 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -967,7 +966,7 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 44 M3x12 plate to brace",
+   "name": "screw 44 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -977,7 +976,7 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 46 M3x12 brace to wall",
+   "name": "screw 46 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -987,17 +986,17 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 48 M3x12 plate to brace",
+   "name": "screw 48 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 49 in left high brace",
+   "name": "insert 49 in right nose brace",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 50 M3x12 brace to wall",
+   "name": "screw 50 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1007,7 +1006,7 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 52 M3x12 plate to brace",
+   "name": "screw 52 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1017,7 +1016,7 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 54 M3x12 brace to wall",
+   "name": "screw 54 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1027,17 +1026,17 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 56 M3x12 plate to brace",
+   "name": "screw 56 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 57 in right nose brace",
+   "name": "insert 57 in right low brace",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 58 M3x12 brace to wall",
+   "name": "screw 58 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1047,7 +1046,7 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 60 M3x12 plate to brace",
+   "name": "screw 60 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1057,7 +1056,7 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 62 M3x12 brace to wall",
+   "name": "screw 62 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1067,17 +1066,17 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 64 M3x12 plate to brace",
+   "name": "screw 64 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 65 in right low brace",
+   "name": "insert 65 in right high brace",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 66 M3x12 brace to wall",
+   "name": "screw 66 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1087,7 +1086,7 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 68 M3x12 plate to brace",
+   "name": "screw 68 M3x12 brace to wall",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1097,7 +1096,7 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 70 M3x12 brace to wall",
+   "name": "screw 70 M3x12 plate to brace",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
@@ -1107,12 +1106,12 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 72 M3x12 plate to brace",
+   "name": "screw 72 M3x12 bed",
    "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 73 in right high brace",
+   "name": "insert 73 in belt bed",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -1147,32 +1146,32 @@
    "basis": "assumed"
   },
   {
-   "name": "screw 80 M3x12 bed",
-   "part": "ebay-168480201567 M3x12 socket head",
+   "name": "screw 80 M3x8 lap",
+   "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 81 in belt bed",
+   "name": "insert 81 in left side plate rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 82 M3x12 bed",
-   "part": "ebay-168480201567 M3x12 socket head",
+   "name": "screw 82 M3x8 lap",
+   "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 83 in belt bed",
+   "name": "insert 83 in left side plate rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 84 M3x12 bed",
-   "part": "ebay-168480201567 M3x12 socket head",
+   "name": "screw 84 M3x8 lap",
+   "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 85 in belt bed",
+   "name": "insert 85 in right side plate rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -1182,37 +1181,37 @@
    "basis": "assumed"
   },
   {
-   "name": "insert 87 in left side plate rear",
+   "name": "insert 87 in right side plate rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 88 M3x8 lap",
-   "part": "ebay-168480201567 M3x8 socket head",
+   "name": "screw 88 M3x12 foot",
+   "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 89 in left side plate rear",
+   "name": "insert 89 in left side plate front",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 90 M3x8 lap",
-   "part": "ebay-168480201567 M3x8 socket head",
+   "name": "screw 90 M3x12 foot",
+   "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 91 in right side plate rear",
+   "name": "insert 91 in left side plate front",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 92 M3x8 lap",
-   "part": "ebay-168480201567 M3x8 socket head",
+   "name": "screw 92 M3x12 foot",
+   "part": "ebay-168480201567 M3x12 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 93 in right side plate rear",
+   "name": "insert 93 in left side plate rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -1222,7 +1221,7 @@
    "basis": "assumed"
   },
   {
-   "name": "insert 95 in left side plate front",
+   "name": "insert 95 in left side plate rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -1232,7 +1231,7 @@
    "basis": "assumed"
   },
   {
-   "name": "insert 97 in left side plate front",
+   "name": "insert 97 in right side plate front",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -1242,7 +1241,7 @@
    "basis": "assumed"
   },
   {
-   "name": "insert 99 in left side plate rear",
+   "name": "insert 99 in right side plate front",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -1252,7 +1251,7 @@
    "basis": "assumed"
   },
   {
-   "name": "insert 101 in left side plate rear",
+   "name": "insert 101 in right side plate rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -1262,148 +1261,98 @@
    "basis": "assumed"
   },
   {
-   "name": "insert 103 in right side plate front",
+   "name": "insert 103 in right side plate rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 104 M3x12 foot",
-   "part": "ebay-168480201567 M3x12 socket head",
-   "basis": "assumed"
-  },
-  {
-   "name": "insert 105 in right side plate front",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "screw 106 M3x12 foot",
-   "part": "ebay-168480201567 M3x12 socket head",
-   "basis": "assumed"
-  },
-  {
-   "name": "insert 107 in right side plate rear",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "screw 108 M3x12 foot",
-   "part": "ebay-168480201567 M3x12 socket head",
-   "basis": "assumed"
-  },
-  {
-   "name": "insert 109 in right side plate rear",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "screw 110 M3x8 motor",
+   "name": "screw 104 M3x8 motor",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "screw 111 M3x8 motor",
+   "name": "screw 105 M3x8 motor",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "screw 112 M3x30 mount",
+   "name": "screw 106 M3x30 mount",
    "part": "M3x30 socket head (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "insert 113 in right channel wall rear",
+   "name": "insert 107 in right channel wall rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 114 M3x30 mount",
+   "name": "screw 108 M3x30 mount",
    "part": "M3x30 socket head (to choose)",
    "basis": "assumed"
   },
   {
-   "name": "insert 115 in right channel wall rear",
+   "name": "insert 109 in right channel wall rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 116 M3x8 servo",
+   "name": "screw 110 M3x8 servo",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 117 in gate servo bracket",
+   "name": "insert 111 in gate servo bracket",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 118 M3x8 servo",
+   "name": "screw 112 M3x8 servo",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 119 in gate servo bracket",
+   "name": "insert 113 in gate servo bracket",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 120 M3x8 bracket",
+   "name": "screw 114 M3x8 bracket",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 121 in left channel wall rear",
+   "name": "insert 115 in left channel wall rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 122 M3x8 bracket",
+   "name": "screw 116 M3x8 bracket",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 123 in left channel wall rear",
+   "name": "insert 117 in left channel wall rear",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {
-   "name": "screw 124 M3x8 band peg",
+   "name": "screw 118 M3x8 band peg",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 125 in left channel wall front",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "screw 126 M3x8 band peg",
+   "name": "screw 119 M3x8 band peg",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 127 in left channel wall front",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "screw 128 M3x8 band peg",
+   "name": "screw 120 M3x8 band peg",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "insert 129 in right channel wall front",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "screw 130 M3x8 band peg",
+   "name": "screw 121 M3x8 band peg",
    "part": "ebay-168480201567 M3x8 socket head",
-   "basis": "assumed"
-  },
-  {
-   "name": "insert 131 in right channel wall front",
-   "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {

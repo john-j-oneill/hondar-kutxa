@@ -9,23 +9,28 @@ CB_D = 6.4                      # M3 head counterbore
 INS_D, INS_OD, INS_L = 4.0, 4.6, 4.0   # heat-set insert: hole, outside, length
 INS_DEEP = 6.4                  # insert hole depth: an M3x12 tip ends 6 past the face
 HEX, CL_HEX = 5.0, 0.15         # hex shaft across flats (sourced), added to bores
-PRESS_HEX = 4.95                # hex bore of the omni end cap (pushed on)
 GRUB_PILOT = 2.7                # M3 grub cuts its own thread in PETG
-BRG_BORE, FL_D, FL_T = 9.2, 11.5, 1.2  # REV-41-1326 seat (9 dia sourced; flange assumed)
+BRG_BORE, FL_D, FL_T = 9.2, 13.0, 2.0  # REV-41-1326: 9 seat, flange 13 x 2 (sourced: drawing)
 TYRE_SQZ = 0.25                 # TPU tyre stretched on the rim, per side
 
 # ---- positions (interfaces.md)
 SP_IN, SP_OUT = 157.6, 167.6    # intake side plates
-AX_R = (-165.0, 45.0)           # driven axle (y, z)
+AX_R = (-155.0, 45.0)           # driven axle (y, z); 10 forward of stage 4 to shorten the tail
 AX_F = (95.0, 45.0)             # omni axle
 RAIL_IN = 150.0                 # rail inner face = motor face
 MOT_L = 110.0                   # motor with 4:1 + 5:1 (sourced)
 WHEEL_R = 45.0
 WHEEL_X = (171.0, 195.0)
+BRG_R = 175.4                   # outer face of the rear bearing, inside the wheel to cut the shaft overhang
 OMNI_X = (172.0, 187.0)
 BEAM_Z = (60.0, 70.0)           # cross beams; the battery sits on top
-BEAM_R_Y = (-146.0, -130.0)     # rear beam, 4 wider than interfaces.md for the strap slots
+BEAM_R_Y = (-130.0, -114.0)     # rear beam, forward of the drive motors (widened in the middle for the strap)
 BEAM_F_Y = (-60.0, -48.0)
+BAR_Y, BAR_Z = (-179.0, -176.0), (30.0, 38.0)    # bar behind the motors that keeps balls out from under the tail
+SW_Y, SW_Z = -130.0, 135.0      # switch centre, in the left rear side plate
+SW_W, SW_H = 28.5, 10.6         # its snap-in hole (sourced: bracket STEP; product page says 27.5: try the coupon)
+SW_WALL = 3.0                   # wall it snaps into = the inner 3 of the plate
+MOTOR_HOLES = ((8.0, 13.86), (-8.0, -13.86))    # diagonal pair on the 32 circle (sourced: drawing)
 BATT = (45.25, -158.0, -44.5, 70.0, 93.0)   # half width, y0, y1, z0, z1 (size sourced)
 HUB = (-151.6, -122.0, -46.0, 97.0, 107.0, 210.0)   # x0 x1 y0 y1 z0 z1 (size sourced)
 TEAM_NUMBER = "00000"           # not given yet: change and reprint the signs
@@ -153,47 +158,50 @@ for sx, nm in SIDES:
     X = lambda x: sx * x
     rail = f"{nm} drive rail"
     y, z = AX_R
-    r = prism([(-190, 20), (-30, 20), (-30, 48), (-44, 76), (-90, 76), (-96, 90), (-190, 90)], X(RAIL_IN), X(SP_IN))
-    r = r + xcyl(X(SP_IN - 0.1), X(SP_OUT), AX_R, 12.0)
+    r = prism([(-182, 20), (-30, 20), (-30, 48), (-44, 76), (-90, 76), (-96, 90), (-182, 90)], X(RAIL_IN), X(SP_IN))
+    r = r + xcyl(X(SP_IN - 0.1), X(SP_OUT), AX_R, 12.0) + xcyl(X(SP_OUT - 0.1), X(BRG_R), AX_R, 10.5)
     # motor nose, then a 45 degree cone down to the bearing (no support); the collar turns inside it
     r = r - xcyl(X(RAIL_IN - 1), X(156.2), AX_R, 11.2) - cone_x(X(156.2), X(162.8), AX_R, 11.2, 4.6)
-    r = r - xcyl(X(162.0), X(SP_OUT + 1), AX_R, BRG_BORE / 2) - xcyl(X(SP_OUT - FL_T), X(SP_OUT + 1), AX_R, FL_D / 2 + 0.1)
+    r = r - xcyl(X(162.0), X(BRG_R + 1), AX_R, BRG_BORE / 2) - xcyl(X(BRG_R - FL_T), X(BRG_R + 1), AX_R, FL_D / 2 + 0.1)
     r = r - box(X(156.4), X(160.4), y - 1.8, y + 1.8, 19, z - 3)       # hex key to the collar, from below
-    r = r - box(X(RAIL_IN - 1), X(SP_IN + 1), -122, -68, 32, 62)       # lighter
+    r = r - box(X(RAIL_IN - 1), X(SP_IN + 1), -108, -68, 32, 62)       # lighter
     r = r - xcyl(X(RAIL_IN - 1), X(SP_IN + 1), (-128.0, 80.0), 2.5)    # cable tie, matches the side plate
     for y0, y1 in (BEAM_R_Y, BEAM_F_Y):                                # the beams slide through; the side plates trap them
         r = r - box(X(RAIL_IN - 1), X(SP_IN + 1), y0 - 0.2, y1 + 0.2, BEAM_Z[0] - 0.2, BEAM_Z[1] + 0.2)
+    r = r - box(X(RAIL_IN - 1), X(RAIL_IN + 3.2), BAR_Y[0] - 0.2, BAR_Y[1] + 0.2, BAR_Z[0] - 0.2, BAR_Z[1] + 0.2)
     printed(rail, r, (0, -90 * sx, 0), "PETG", 3, 20)
     label(rail, nm[0].upper(), (X(SP_IN), -60, 30), (sx, 0, 0), (0, sx, 0), 10)
 
     mot = prism([(y + 38 / sqrt(3) * cos(radians(60 * i + 30)), z + 38 / sqrt(3) * sin(radians(60 * i + 30))) for i in range(6)], X(RAIL_IN - MOT_L), X(RAIL_IN))
     mot = mot + xcyl(X(RAIL_IN - 0.1), X(RAIL_IN + 6), AX_R, 11.0)
     mot = mot - hexx(X(143.8), X(RAIL_IN + 7), AX_R, HEX + 0.02)
-    for dy in (-16, 16):          # face holes in the middle of the flats (sourced: drawing)
-        mot = mot - xcyl(X(RAIL_IN - 7), X(RAIL_IN + 1), (y + dy, z), 1.5)
+    for dy, dz in MOTOR_HOLES:          # face holes (sourced: drawing), 7 deep
+        mot = mot - xcyl(X(RAIL_IN - 7), X(RAIL_IN + 1), (y + dy, z + dz), 1.5)
     bought(f"{nm} drive motor", mot, "REV-41-1600 with 4:1 + 5:1 cartridges", "sourced", mass_g=400)
-    for dy in (-16, 16):
-        screw("motor", (X(153.6), y + dy, z), (-sx, 0, 0), 8, [rail], cb=4.0)
+    for dy, dz in MOTOR_HOLES:
+        screw("motor", (X(153.6), y + dy, z + dz), (-sx, 0, 0), 8, [rail], cb=4.0)
+    # the upper motor screw sits at the side plate's lower edge: notch it so the key gets in
+    take(f"intake: {nm} side plate rear", xcyl(X(SP_IN - 1), X(SP_OUT + 1), (y + MOTOR_HOLES[0][0], z + MOTOR_HOLES[0][1]), 3.4))
 
-    bought(f"{nm} drive shaft", hexx(X(144), X(196), AX_R),
-           "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 52", "sourced")
+    bought(f"{nm} drive shaft", hexx(X(146), X(195), AX_R),
+           "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 49", "sourced")
     collar(f"{nm} rear collar", X(156.2), X(160.6), AX_R, sx, -1)
-    bearing(f"{nm} rear bearing", X(162.6), X(SP_OUT), AX_R)
+    bearing(f"{nm} rear bearing", X(BRG_R - 5), X(BRG_R), AX_R)
 
-    # wheel: PETG hub (rim, thin web, boss) and TPU tyre
+    # wheel: PETG hub (web on the outer face, long boss reaching in) and TPU tyre
     x0, x1 = WHEEL_X
     rim = xcyl(X(x0), X(x1), AX_R, 38.0) - xcyl(X(x0 - 1), X(x1 + 1), AX_R, 34.5)
     bead = cone_x(X(181), X(182), AX_R, 38.0, 39.0) + xcyl(X(182), X(184), AX_R, 39.0) + cone_x(X(184), X(185), AX_R, 39.0, 38.0)
     bead = bead - xcyl(X(175), X(190), AX_R, 37.9)
-    web = xcyl(X(x0), X(x0 + 3), AX_R, 35.0)
+    web = xcyl(X(x1 - 3), X(x1), AX_R, 35.0)
     for k in range(5):
         a = radians(72 * k + 18)
-        web = web - xcyl(X(x0 - 1), X(x0 + 4), (y + 22 * cos(a), z + 22 * sin(a)), 9.5)
-    hub = rim + bead + web + xcyl(X(x0), X(185), AX_R, 9.5)
+        web = web - xcyl(X(x1 - 4), X(x1 + 1), (y + 22 * cos(a), z + 22 * sin(a)), 9.5)
+    hub = rim + bead + web + xcyl(X(BRG_R + 1.1), X(x1), AX_R, 9.5)
     hub = hub - hexx(X(x0 - 1), X(x1 + 2), AX_R, HEX + CL_HEX)
-    gx = X(180.0)
+    gx = X(189.0)
     hub = hub - cyl((gx, y, z), (0, 0, 1), GRUB_PILOT / 2, 11) - cyl((gx, y, z + 25), (0, 0, 1), 2.0, 25)
-    printed(f"{nm} drive hub", hub, (0, -90 * sx, 0), "PETG", 3, 15)
+    printed(f"{nm} drive hub", hub, (0, 90 * sx, 0), "PETG", 4, 25)
     tyre = xcyl(X(x0), X(x1), AX_R, WHEEL_R) - xcyl(X(x0 - 1), X(x1 + 1), AX_R, 38.0 - TYRE_SQZ)
     groove = cone_x(X(180.5), X(182), AX_R, 37.5, 39.0) + xcyl(X(182), X(184), AX_R, 39.0) + cone_x(X(184), X(185.5), AX_R, 39.0, 37.5)
     tyre = tyre - groove - cyl((gx, y, z + 25), (0, 0, 1), 2.0, 25)
@@ -225,8 +233,7 @@ for sx, nm in SIDES:
     printed(f"{nm} omni spacer", xcyl(X(167.8), X(171.8), AX_F, 4.5) - hexx(X(166), X(173), AX_F, HEX + CL_HEX), (0, -90 * sx, 0), "PETG", 3, 40)
     om = xcyl(X(OMNI_X[0]), X(OMNI_X[1]), AX_F, WHEEL_R) - hexx(X(171), X(189), AX_F, HEX + 0.02)
     bought(f"{nm} omni wheel", om, "REV-41-1190 90 mm omni wheel", "sourced")
-    cap = xcyl(X(187.2), X(193.2), AX_F, 6.0) - hexx(X(186), X(192.2), AX_F, PRESS_HEX)
-    printed(f"{nm} omni end cap", cap, (0, 90 * sx, 0), "PETG", 3, 40)
+    collar(f"{nm} omni collar", X(187.2), X(191.6), AX_F, sx, -1)
 
 # rails to the side plates: D1 into the foot inserts, D3 through the plate into the rail
 for sx, nm in SIDES:
@@ -239,26 +246,30 @@ for sx, nm in SIDES:
 
 # ======================= 3. cross beams, battery =======================
 L = SP_IN - 0.2
-rb = box(-L, L, *BEAM_R_Y, *BEAM_Z)
-for x in (-46.9, 46.9):     # strap slots
-    rb = rb - box(x - 1.0, x + 1.0, -143.0, -132.0, 55, 75)
+rb = box(-L, L, *BEAM_R_Y, *BEAM_Z) + box(-60, 60, -138.0, -129.9, *BEAM_Z)
+# tongue back to a lip behind the battery: it can't slide out until lifted, and the strap stops that
+rb = rb + box(-28, 28, -161.3, -137.9, *BEAM_Z) + box(-28, 28, -161.3, -158.3, BEAM_Z[1] - 0.1, 76.0)
+for x in (-46.9, 46.9):     # strap slots, 6.5 of beam left each side
+    rb = rb - box(x - 1.0, x + 1.0, -131.5, -120.5, 55, 75)
 for x in (-130, -90, 90):   # cable tie holes
-    rb = rb - cyl((x, -138, 55), (0, 0, 1), 2.0, 20)
+    rb = rb - cyl((x, -122, 55), (0, 0, 1), 2.0, 20)
 printed("rear beam", rb, (0, 0, 45), "PETG", 3, 20)
 fb = box(-L, L, *BEAM_F_Y, *BEAM_Z) + box(-50, 50, -48.1, -41.0, *BEAM_Z) + box(-25, 25, BATT[2], -41.0, 69.9, 80.0)
 for x in (-47.0, 47.0):     # side guides
     fb = fb + box(x - 1.5, x + 1.5, BEAM_F_Y[0], -41.0, 69.9, 76.0)
 printed("front beam", fb, (0, 0, 45), "PETG", 3, 20)
+BL = RAIL_IN + 3.0
+printed("tail bar", box(-BL, BL, *BAR_Y, *BAR_Z), (0, 0, 45), "PETG", 3, 20)
 
 h = BATT
 bought("battery", box(-h[0], h[0], h[1], h[2], h[3], h[4]), "REV-31-1302 12V slim battery", "sourced")
-strap = box(-47.6, 47.6, -142.5, -132.5, 58.8, 94.2) - box(-46.2, 46.2, -150, -125, 60, 93)
+strap = box(-47.6, 47.6, -131.0, -121.0, 58.8, 94.2) - box(-46.2, 46.2, -140, -110, 60, 93)
 bought("battery strap", strap, "hook-and-loop strap 10 mm (to choose)", mass_g=5, soft=True)
 
 # ======================= 4. hub and tray =======================
 TX = (-SP_IN, -151.6)
 Y0, Y1 = HUB[2], HUB[3]
-pieces = [(Y0 - 4, Y1, 101, 113), (Y0, Y1, 200, 212), (Y0, Y0 + 12, 101, 212), (Y1 - 12, Y1, 101, 212),
+pieces = [(Y0 - 4, Y1 + 3.2, 101, 113), (Y0, Y1, 200, 212), (Y0, Y0 + 12, 101, 212), (Y1 - 12, Y1, 101, 212),
           (-70, Y0 + 1, 134, 148), (-47, -33, 81, 102), (63, 77, 83, 102)]
 tray = None
 for y0, y1, z0, z1 in pieces:
@@ -266,35 +277,45 @@ for y0, y1, z0, z1 in pieces:
     tray = q if tray is None else tray + q
 for y0 in (Y0, Y1 - 10):        # the hub rests on two tongues
     tray = tray + box(-151.7, -140, y0, y0 + 10, 103, HUB[4])
+tray = tray + box(-151.7, -140, Y0 - 3.2, Y0 - 0.2, 103, 115) + box(-151.7, -140, Y1 + 0.2, Y1 + 3.2, 103, 115)    # end stops
 
 
 def tie_ring(y, wide, back, inner):
     return box(back, -120.8, y - wide / 2, y + wide / 2, 105.8, 211.2) - box(inner, HUB[1], y - 10, y + 10, HUB[4], HUB[5])
 
 
-for y in (-25.0, 75.0):
+for y in (-25.0, 72.0):
     tray = tray - tie_ring(y, 5.6, -153.2, -151.6)
 for y in (-64, -55):            # motor and intake leads
     tray = tray - box(-160, -150, y - 1.6, y + 1.6, 136, 139)
 printed("hub tray", tray, (0, -90, 0), "PETG", 3, 20)
-bought("control hub", box(HUB[0], HUB[1], Y0, Y1, HUB[4], HUB[5]), "REV-31-1595 Control Hub", "sourced")
-for i, y in enumerate((-25.0, 75.0)):
+ch = box(HUB[0], HUB[1], Y0, Y1, HUB[4], HUB[5])
+for hy in (-38.5, 89.5):        # its four 3.4 holes (sourced: STEP), not used: ties are quicker
+    for hz in (114.5, 202.5):
+        ch = ch - xcyl(HUB[0] - 1, HUB[1] + 1, (hy, hz), 1.7)
+bought("control hub", ch, "REV-31-1595 Control Hub", "sourced")
+for i, y in enumerate((-25.0, 72.0)):
     bought(f"hub tie {i + 1}", tie_ring(y, 4.8, -152.8, -151.6), "cable tie 4.8 mm (to choose)", mass_g=2)
 for sy, sz, plate in ((-62, 140, "rear"), (-40, 88, "rear"), (70, 90, "front")):
     screw("tray", (-151.6, sy, sz), (-1, 0, 0), 12, ["hub tray"])
     insert(f"intake: left side plate {plate}", (-SP_IN, sy, sz), (-1, 0, 0))
 
-# ======================= 5. switch =======================
-br = box(-171.6, -SP_OUT, -212, -143, 122, 140) + box(-194, -SP_OUT, -212, -161, 137, 140)
-br = br + box(-194, -SP_OUT, -214, -212, 122, 146) + box(-194, -SP_OUT, -161, -159, 137, 146)
-br = br - box(-171.7, -167.0, -207.4, -202.2, 135.8, 141) - box(-194.1, -193.0, -207.4, -202.2, 135.8, 141)     # tie notches
-printed("switch bracket", br, (0, 90, 0), "PETG", 3, 20)
-bought("main switch", box(-193.9, -168.9, -212, -161, 140, 165), "REV-31-1387 switch cable and bracket", mass_g=40)
-tie = box(-194.9, -167.8, -207, -202.6, 136, 166) - box(-193.9, -168.9, -210, -200, 137, 165)
-bought("switch tie", tie, "cable tie 4.8 mm (to choose)", mass_g=2)
-for sy in (-168, -150):
-    screw("switch", (-171.6, sy, 128), (1, 0, 0), 8, ["switch bracket"])
-    insert("intake: left side plate rear", (-SP_OUT, sy, 128), (1, 0, 0), 5.5)
+# ======================= 5. switch: snaps into the left rear side plate =======================
+plate = "intake: left side plate rear"
+face = -(SP_IN + SW_WALL)       # bezel seat, recessed so the rocker hardly stands out
+take(plate, box(-SP_OUT - 1, face, SW_Y - 15.6, SW_Y + 15.6, SW_Z - 7.4, SW_Z + 7.4))
+take(plate, box(-SP_IN + 1, face - 0.1, SW_Y - SW_W / 2, SW_Y + SW_W / 2, SW_Z - SW_H / 2, SW_Z + SW_H / 2))
+
+
+def yz(x0, x1, w, hh, dy=0.0):
+    return box(x0, x1, SW_Y + dy - w / 2, SW_Y + dy + w / 2, SW_Z - hh / 2, SW_Z + hh / 2)
+
+
+sw = yz(face - 2.0, face, 30.2, 13.6) + yz(face - 8.5, face - 1.9, 24.8, 8.2) + yz(face - 0.1, face + 19.4, 25.8, 10.3)
+for dy in (-10.95, -0.15):      # blade terminals
+    sw = sw + yz(face + 19.3, face + 29.6, 0.8, 6.3, dy)
+sw = sw + (yz(face + SW_WALL, face + SW_WALL + 2.0, 32.4, 6.0))      # side clips, sprung out behind the wall
+bought("main switch", sw, "REV-31-1387 switch cable and bracket", "sourced", mass_g=40)
 
 # ======================= 6. signs =======================
 DW, DH, DT, GAP = 27.0, 57.0, 8.0, 7.0      # digit width, height (sourced: interfaces), stroke, space
@@ -302,7 +323,7 @@ SEG = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "
 for sx, nm in SIDES:
     s = box(sx * SP_OUT, sx * 169.6, -76, 102, 127, 205)
     for y in (-55, 60):
-        s = s + box(sx * SP_OUT, sx * 171.6, y - 7, y + 7, 93 if y < 0 else 85, 127.2)
+        s = s + box(sx * SP_OUT, sx * 169.6, y - 7, y + 7, 93 if y < 0 else 85, 127.2)
     total = len(TEAM_NUMBER) * DW + (len(TEAM_NUMBER) - 1) * GAP
     for i, ch in enumerate(TEAM_NUMBER):
         u0 = -total / 2 + i * (DW + GAP)
@@ -313,16 +334,29 @@ for sx, nm in SIDES:
             s = s + box(sx * 169.5, sx * 170.4, 13 + sx * (u0 + a0), 13 + sx * (u0 + a1), 142 + b0, 142 + b1)
     name = f"{nm} sign"
     printed(name, s, (0, -90 * sx, 0), "PETG", 2, 15)
-    label(name, "CARRY BY THE WALLS, NOT THE FLAP ROD", (sx * 169.6, 13, 134), (sx, 0, 0), (0, sx, 0), 6.5)
     for sy, sz in ((-55, 100), (60, 92)):
-        screw("sign", (sx * 171.6, sy, sz), (-sx, 0, 0), 8, [name])
-        insert(f"intake: {nm} side plate {'rear' if sy < 0 else 'front'}", (sx * SP_OUT, sy, sz), (-sx, 0, 0), 5.5)
+        screw("sign", (sx * 169.6, sy, sz), (-sx, 0, 0), 8, [name])
+        insert(f"intake: {nm} side plate {'rear' if sy < 0 else 'front'}", (sx * SP_OUT, sy, sz), (-sx, 0, 0))
+
+# ======================= 7. cable ties for the leads, switch fit coupon =======================
+ties = [(x, -122.0, 65.0, "z") for x in (-130, -90, 90)] + [(sx * 153.8, -128.0, 80.0, "x") for sx in (-1, 1)]
+ties += [(-154.6, y, 137.5, "x") for y in (-64, -55)] + [(sx * 162.6, -128.0, 100.0, "x") for sx in (-1, 1)] + [(-95.0, -20.0, 87.0, "z")]
+for i, (x, y, z, axis) in enumerate(ties):
+    t = box(x - 1.2, x + 1.2, y - 0.6, y + 0.6, z - 5, z + 5) if axis == "z" else box(x - (3.0 if abs(x) < 157 else 3.8), x + (3.0 if abs(x) < 157 else 3.8), y - 1.2, y + 1.2, z - 0.6, z + 0.6)
+    bought(f"lead tie {i + 1}", t, "cable tie 2.5 mm (to choose)", mass_g=0.5, soft=True)
+
+cp = box(-330, -250, -20, 30, 0, SW_WALL)
+for y0, w in ((-7.0, 28.5), (13.0, 27.5)):
+    cp = cp - box(-290 - w / 2, -290 + w / 2, y0 - SW_H / 2, y0 + SW_H / 2, -1, SW_WALL + 1)
+printed("fit coupon switch", cp, (0, 0, 0), "PETG", 3, 20)
+parts["fit coupon switch"]["poses"] = ["fit coupon"]
+for text, y0 in (("28.5", -7.0), ("27.5", 13.0)):
+    label("fit coupon switch", text, (-318, y0, SW_WALL), (0, 0, 1), (1, 0, 0), 7)
 
 PARTS = list(parts.values()) + hardware + neighbours(__file__, "intake", "launcher", cuts=CUTS)
-POSES = {"rest": {}}
+POSES = {"rest": {}, "fit coupon": {}}
 OK = [("insert * in *", "*drive rail", "heat-set insert melted into its hole"),
       ("insert * in intake: *", "intake: *", "heat-set insert melted into its hole"),
       ("* drive wheel", "* drive hub", "TPU tyre stretched on the rim"),
-      ("* omni end cap", "* omni shaft", "cap pushed on the hex, 0.05 tight"),
       ("grub screw * collar", "* collar", "grub cuts its thread in the collar"),
       ("grub screw * drive hub", "* drive hub", "grub cuts its thread in the hub")]

@@ -30,7 +30,7 @@ S0 = (A[0] + (R_A + BELT_T) * N[0], A[1] + (R_A + BELT_T) * N[1])   # belt surfa
 S_B = 228.0 / cos(TH)                # along the ramp to the upper roller (computed, from layout)
 B = (S0[0] + S_B * T[0] - (R_B + BELT_T) * N[0], S0[1] + S_B * T[1] - (R_B + BELT_T) * N[1])
 F = (188.0, 82.0)                    # flap roller axis (computed: see cad.md)
-FLAP_R, FLAP_W, HUB_R = 46.0, 76.0, 6.0
+FLAP_R, FLAP_W, HUB_R = 40.0, 76.0, 6.0    # 80 across: less bite on a NECTAR, still meets a POLLEN at y 244
 GAP_MIN, GAP_MAX = 63.5, 76.2        # sprung plate, sourced: concept 2.50 to 3.00 in
 PLATE_T = 3.0
 W_IN, W_T = 42.5, 10.0               # channel half width (85 inside, keeps a 3.6 in NECTAR out), wall
@@ -50,9 +50,12 @@ PUL_X = PUL_X0 + PUL_W / 2
 FP_X0 = 77.0                         # flap pulley: 16 mm outside the FLOWER middle ring (assumed radius)
 FP_X = FP_X0 + PUL_W / 2
 SF = 256.0                           # gate finger place along the ramp (computed)
-HF = 36.5                            # gate finger height from belt
+HF = 40.0                            # middle of the gate finger, from the belt
 QX = -68.0                           # finger pivot X
 TIP_X = -12.0                        # finger tip
+ARM_H = 34.0                         # gate arm REV-41-1820: plate from here to +3.5, boss 3.5 below (measured: STEP)
+PILOT = 2.7                          # M3 cutting its own thread, light loads only (assumed; on the coupon)
+GUARD_X = 200.0                      # inside face of the motor guard: 20 behind the motor for plugs (assumed)
 IDLER_S, IDLER_R = 258.0, 4.0        # tensioner: place along the ramp, bare 8 mm rod radius
 IDLER_D = (4.0, 8.0, 12.0)           # push on the return run, set by two 4 mm shims (computed)
 
@@ -108,8 +111,8 @@ def printed(name, solid, up, material="PETG", walls=4, infill=30, soft=False, mo
         parts[name]["moves"] = moves
 
 
-def bought(name, solid, part, basis="assumed", moves=None, poses=None, soft=False):
-    q = {"name": name, "kind": "bought", "solid": solid, "part": part, "basis": basis}
+def bought(name, solid, part, basis="assumed", moves=None, poses=None, soft=False, **more):
+    q = {"name": name, "kind": "bought", "solid": solid, "part": part, "basis": basis, **more}
     if moves:
         q["moves"] = moves
     if poses:
@@ -242,7 +245,7 @@ I_AX = P(IDLER_S, IH[8.0])
 
 # flap axle: 8 mm rod between 608s in the side plates
 FX = 165.0
-bought("flap axle 8mm rod", flat_rod(-FX, FX, F, [(FP_X0 + PUL_W, FP_X0 + PUL_W + 9)]), "walmart-14691867887 8 mm rod, cut to 330", "sourced")
+bought("flap axle 8mm rod", flat_rod(-FX, FX, F, [(FP_X0 + PUL_W, FP_X0 + PUL_W + 9)]), "walmart-14691867887 8 mm rod, cut to 330", "sourced", uses=0.81)
 for sx, nm in ((-1, "left"), (1, "right")):
     xa, xb = sorted((sx * SP_IN, sx * (SP_IN + 7)))
     bought(f"608 flap axle {nm}", brg608(xa, xb, F), "walmart-15065414976 608", "sourced")
@@ -259,27 +262,27 @@ for k in range(4):
 printed("flap roller", one(fl - xcyl(-50, 50, F, TPU_BORE / 2)), (0, 90, 0), "TPU", 3, 20, soft=True)
 
 # upper (driven) roller: round bore, one grub screw on a filed flat
-bought("upper roller 8mm rod", flat_rod(-49.8, 73.0, B, [(-7, 7), (60, 73)]), "walmart-14691867887 8 mm rod, cut to 123", "sourced")
+bought("upper roller 8mm rod", flat_rod(-49.8, 73.0, B, [(-7, 7), (60, 73)]), "walmart-14691867887 8 mm rod, cut to 123", "sourced", uses=0.30)
 x = W_IN - 0.3
 sl = xcyl(-x + 3, x - 3, B, R_B)
 sl = sl + Solid.make_cone(7.0, R_B, 3.0, Plane(origin=(-x, B[0], B[1]), z_dir=(1, 0, 0)))
 sl = sl + Solid.make_cone(7.0, R_B, 3.0, Plane(origin=(x, B[0], B[1]), z_dir=(-1, 0, 0)))
 printed("upper roller sleeve", one(sl - xcyl(-60, 60, B, BORE / 2)), (0, 90, 0), "PETG", 4, 40)
-bought("lower roller 8mm rod", xcyl(-49.8, 49.8, A, 4.0), "walmart-14691867887 8 mm rod, cut to 99", "sourced")
-bought("tension idler 8mm rod", xcyl(-49.8, 49.8, I_AX, 4.0), "walmart-14691867887 8 mm rod, cut to 99", "sourced")
+bought("lower roller 8mm rod", xcyl(-49.8, 49.8, A, 4.0), "walmart-14691867887 8 mm rod, cut to 99", "sourced", uses=0.24)
+bought("tension idler 8mm rod", xcyl(-49.8, 49.8, I_AX, 4.0), "walmart-14691867887 8 mm rod, cut to 99", "sourced", uses=0.24)
 
 _rolls = lambda t: circles([(A, R_A + 0.03 + t), (B, R_B + 0.03 + t), (I_AX, IDLER_R + 0.03 + t)])
 printed("conveyor belt", one(prism(_rolls(BELT_T - 0.03), -38, 38) - prism(_rolls(0), -40, 40)), (90, -10, 90), "TPU", 4, 20, soft=True)
 
 # ======================= 2. walls, bed, plate, lips, side plates =======================
 def wall_pts(right):
-    pts = [(232, 48), (166, 48), P(60, 86), P(190, 86), P(190, 46)]
+    pts = [(NOSE[1], 48), (166, 48), P(60, 86), P(190, 86), P(190, 46)]
     if right:
         pts += [P(296, 46), (-90, 195), (-95, 190), (-103, 188), (-108, 184), (-118, 180)]
         pts += [(-170, 182), (-170, 112), (-140, 110), (-108, 130)]
     else:                       # longer, for the gate finger slot
         pts += [P(318, 46), (-99, 188), (-108, 184), (-118, 180), (-118, 160)]
-    pts += [(-104, 130), (-76, 126), (-20, 77), (40, 49), (62, 49), (62, 30), (104, 30), (118, 4), (168, 4), (174, 15), (232, 15)]
+    pts += [(-104, 130), (-76, 126), (-20, 77), (40, 49), (62, 49), (62, 30), (104, 30), (118, 4), (168, 4), (174, 15), (NOSE[1], 15)]
     return pts
 
 
@@ -289,7 +292,7 @@ def slot_yz(c1, c2, r):
 
 LIP = [(139.0, 17.6), (141.0, 17.6), (162.0, 5.2), (162.0, 3.6), (160.0, 3.6), (139.0, 16.0)]
 LIP_TAB = (148.0, 158.0)        # only the tabs go into the walls, clear of the lower bearing
-NOSE = (222.0, 232.0, 8.0)      # lead-in: from, to, sideways (computed: catches +/-13 to 17)
+NOSE = (232.0, 238.0, 7.0)      # lead-in ahead of the throat: from, to, sideways (computed: catches +/-12 to 16)
 SPLIT = 0.0
 TABS = (105.0, 185.0)           # plate tab places along the ramp
 for sx, nm, up in ((-1, "left", (0, -90, 0)), (1, "right", (0, 90, 0))):
@@ -316,8 +319,8 @@ for sx, nm, up in ((-1, "left", (0, -90, 0)), (1, "right", (0, 90, 0))):
         w = w - rbox(*sorted((sx * (W_IN - 1), sx * (W_OUT + 1))), s_ - 4.2, s_ + 4.2, GAP_MIN, GAP_MAX + PLATE_T + 0.2)
     if sx > 0:      # outboard support for the motor's hex shaft
         w = w - xcyl(W_IN - 1, W_IN + 7.0, M, BRG_D / 2) - xcyl(W_IN - 1, W_IN + 7.0 + RELIEF_H, M, RELIEF / 2) - xcyl(W_IN, W_OUT + 1, M, 4.2)
-    else:           # gate finger slot
-        w = w - rbox(-W_OUT - 1, -W_IN + 1, SF - 4.5, SF + 58, HF - 4, HF + 4)
+    else:           # gate finger and arm: open to the top, so there is no thin strip to break
+        w = w - rbox(-W_OUT - 1, -W_IN + 1, SF - 8, 420, ARM_H - 1, 90)
     lo = w & box(-60, 60, SPLIT + 0.1, 300, -5, 300)
     hi = w & box(-60, 60, -300, SPLIT - 0.1, -5, 300)
     printed(f"{nm} channel wall front", one(lo), up, "PETG", 4, 25)
@@ -426,9 +429,10 @@ for name, x0, x1, marks in (("flap spacer left", -SP_IN + 0.3, -FLAP_W / 2 - 0.1
 bought("608 motor shaft", brg608(W_IN, W_IN + 7, M), "walmart-15065414976 608", "sourced")
 cup = xcyl(W_IN, W_IN + 7, M, 4.0) + xcyl(W_IN + 7, W_IN + 7.8, M, 5.0)
 printed("motor shaft cup", one(cup - hex_prism(W_IN + 1.0, W_IN + 9, M, HEX + CL_HEX)), (0, -90, 0), "PETG", 4, 60)
-bought("motor hex shaft", hex_prism(W_IN + 1.2, MOT_FACE + 8, M, HEX), "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 44", "sourced")
+bought("motor hex shaft", hex_prism(W_IN + 1.2, MOT_FACE + 4, M, HEX), "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 40", "sourced")
 mot = hex_prism(MOT_FACE, MOT_FACE + MOT_L, M, 38.0, 0) + one(xcyl(MOT_FACE - 6, MOT_FACE, M, 11.0))
-mot = mot - hex_prism(MOT_FACE - 7, MOT_FACE + 8.2, M, HEX + 0.02)
+# socket (measured: REV's STEP): 9 mouth 2 deep in the boss, then hex to 4.2 past the face
+mot = mot - xcyl(MOT_FACE - 7, MOT_FACE - 4, M, 4.5) - hex_prism(MOT_FACE - 4.1, MOT_FACE + 4.2, M, HEX + 0.02)
 for a in (90, 270):      # middle of a flat side (sourced: dimensions.csv, drawing)
     mot = mot - xcyl(MOT_FACE - 1, MOT_FACE + 7, (M[0] + 16 * cos(radians(a)), M[1] + 16 * sin(radians(a))), 1.5)
 bought("intake motor", one(mot), "REV-41-1600 with the 5:1 cartridge (REV-41-1603)", "sourced")
@@ -466,8 +470,8 @@ printed("intake motor mount", one(mp), (0, 90, 0), "PETG", 5, 50)
 # guard over the motor's back end, outside the right side plate; leads leave fore or aft
 gd = box(SP_OUT, SP_OUT + 3, M[0] - 15, M[0] + 15, M[1] - 34, M[1] + 34) - box(SP_OUT - 1, SP_OUT + 4, M[0] - 16, M[0] + 16, M[1] - 20.5, M[1] + 20.5)
 for s_ in (-1, 1):
-    gd = gd + box(SP_OUT, 191, M[0] - 15, M[0] + 15, *sorted((M[1] + s_ * 20.5, M[1] + s_ * 23.5)))
-gd = gd + box(188, 191, M[0] - 15, M[0] + 15, M[1] - 23.5, M[1] + 23.5)
+    gd = gd + box(SP_OUT, GUARD_X + 3, M[0] - 15, M[0] + 15, *sorted((M[1] + s_ * 20.5, M[1] + s_ * 23.5)))
+gd = gd + box(GUARD_X, GUARD_X + 3, M[0] - 15, M[0] + 15, M[1] - 23.5, M[1] + 23.5)
 printed("motor end guard", one(gd), (90, 0, 0), "PETG", 4, 30)
 
 # ======================= 4. gate =======================
@@ -477,31 +481,37 @@ def QP(s, x, h):
 
 ND = (0, N[0], N[1])
 TD = (0, T[0], T[1])
-# servo: body 40.2 along the ramp, 20 across, 38 tall (sourced); ears, shaft offset and horn assumed
-srv = rbox(QX - 10, QX + 10, SF - 30.1, SF + 10.1, -9, 29)
-srv = srv + rbox(QX - 10, QX + 10, SF - 37.3, SF + 17.3, 17, 19.5)
-srv = srv + cyl(QP(SF, QX, 29), ND, 2.9, 5.0)
-srv = srv - cyl(QP(SF, QX, 25), ND, 1.5, 10)
-for s_ in (SF - 34, SF + 14):
-    srv = srv - cyl(QP(s_, QX, 16), ND, 1.7, 5)
-bought("gate servo", one(srv), "REV-41-3334", "assumed")
-horn = cyl(QP(SF, QX, 31), ND, 11.0, 3.0) - cyl(QP(SF, QX, 30), ND, 2.9, 5)
-horn = horn + cyl(QP(SF, QX, 34), ND, 2.75, 3.0)          # its centre screw
-for k in (-7.5, 7.5):
-    horn = horn - cyl(QP(SF + k, QX, 30), ND, 1.5, 5)
-bought("gate servo horn", one(horn), "round 25T horn supplied with REV-41-3334 (measure; else to choose)", "assumed", moves="gate")
-fg = cyl(QP(SF, QX, 34), ND, 12.0, 8.0) + rbox(QX, TIP_X - 3, SF - 3, SF + 3, 34, 39) + cyl(QP(SF, TIP_X - 3, 34), ND, 3.0, 5.0)
-fg = fg - cyl(QP(SF, QX, 33.9), ND, 3.4, 3.8)             # clears the horn's centre screw
+# servo REV-41-3334 (sourced: drawing and STEP). Spline tip at h 34, shaft 10 from one end of the 40 case.
+EARS = (SF - 34.8, SF + 14.7)           # hole places along the case; two holes at x = QX +/-5 at each
+srv = rbox(QX - 10.1, QX + 10.1, SF - 30, SF + 10, -9.6, 28.3)
+srv = srv + rbox(QX - 10.1, QX + 10.1, SF - 37, SF + 17, 16.9, 19.7)
+srv = srv + cyl(QP(SF, QX, 28.3), ND, 5.0, 1.5) + cyl(QP(SF, QX, 29.8), ND, 2.9, 4.2)
+srv = srv - cyl(QP(SF, QX, 28), ND, 1.5, 7)
+for s_, end in zip(EARS, (SF - 37.1, SF + 17.1)):
+    for dx in (-5, 5):
+        srv = srv - cyl(QP(s_, QX + dx, 16), ND, 2.25, 5)
+        srv = srv - rbox(QX + dx - 1.15, QX + dx + 1.15, min(s_, end), max(s_, end), 16, 21)
+bought("gate servo", one(srv), "REV-41-3334", "sourced")
+# metal double arm on the spline: 40 x 13 x 7, M3 threads 8 each side (measured: STEP)
+arm = rbox(QX - 20, QX + 20, SF - 6.5, SF + 6.5, ARM_H, ARM_H + 3.5) + cyl(QP(SF, QX, ARM_H - 3.5), ND, 4.45, 3.5)
+arm = arm - cyl(QP(SF, QX, ARM_H - 4), ND, 3.0, 4.0) - cyl(QP(SF, QX, ARM_H - 1), ND, 1.6, 6) - cyl(QP(SF, QX, ARM_H + 1.25), ND, 4.25, 3)
+for k, rr in ((-16, 1.6), (-8, 1.5), (8, 1.5), (16, 1.6)):
+    arm = arm - cyl(QP(SF, QX + k, ARM_H - 1), ND, rr, 6)
+arm = arm + cyl(QP(SF, QX, ARM_H + 1.25), ND, 2.75, 3.0) + cyl(QP(SF, QX, ARM_H - 3.0), ND, 1.5, 4.4)   # its centre screw
+bought("gate servo arm", one(arm), "REV-41-1820 aluminium double servo arm", "sourced", moves="gate", mass_g=4.4)
+_t = ARM_H + 3.5
+fg = cyl(QP(SF, QX, _t), ND, 12.0, 5.0) + rbox(QX, TIP_X - 5, SF - 5, SF + 5, _t, _t + 5) + cyl(QP(SF, TIP_X - 5, _t), ND, 5.0, 5.0)
+fg = fg - cyl(QP(SF, QX, _t - 0.1), ND, 3.2, 1.6)         # clears the arm's centre screw
 printed("gate finger", one(fg), (36, 0, 0), "PETG", 5, 60, moves="gate")
 br = rbox(-W_OUT - 4, -W_OUT, SF - 41, SF + 21, -3, 17)
 for s0, s1 in ((SF - 41, SF - 30.5), (SF + 10.5, SF + 21)):
-    br = br + rbox(QX - 9, -W_OUT - 3.9, s0, s1, 12, 17)
+    br = br + rbox(QX - 9, -W_OUT - 3.9, s0, s1, 11, 16.9)
 printed("gate servo bracket", one(br), (0, 90, 0), "PETG", 4, 40)
 
 # ======================= 5. fasteners =======================
-# finger onto the servo spline (M3 thread in the spline, assumed)
-for k in (-7.5, 7.5):
-    screw(QP(SF + k, QX, 42), (0, -N[0], -N[1]), 8, ["gate finger"], None, cb=3.2, insert=False, label="finger to horn")
+# finger into the metal arm's two M3 threads, heads on top
+for k in (-8, 8):
+    screw(QP(SF, QX + k, ARM_H + 8.5), (0, -N[0], -N[1]), 8, ["gate finger"], None, cb=0.0, insert=False, label="finger to arm")
     hardware[-1]["moves"] = "gate"
 # grub screws onto the filed flats: upper roller sleeve, its gear, the flap pulley
 for part, x_, p, ro in (("upper roller sleeve", 0.0, B, R_B), ("upper roller gear", GRUB_X, B, 9.5), ("flap pulley", FP_X0 + PUL_W + 4.5, F, 9.5)):
@@ -511,7 +521,8 @@ for part, x_, p, ro in (("upper roller sleeve", 0.0, B, R_B), ("upper roller gea
 # motor end guard to the right side plate
 for s_ in (-1, 1):
     screw((SP_OUT + 3, M[0], M[1] + s_ * 29), (-1, 0, 0), 8, ["motor end guard"], None, cb=0.0, label="guard")
-    insert("right side plate rear", (SP_OUT, M[0], M[1] + s_ * 29), (-1, 0, 0), 6.0)
+    p_ = (SP_OUT + 0.1, M[0], M[1] + s_ * 29)          # pilot only: no insert
+    parts["right side plate rear"]["solid"] = one(parts["right side plate rear"]["solid"] - cyl(p_, (-1, 0, 0), PILOT / 2, 6.1))
 # wall splices: 4 screws each, into the walls
 for sx, nm in ((-1, "left"), (1, "right")):
     for y, half in ((8.0, "front"), (-8.0, "rear")):
@@ -530,7 +541,7 @@ for sx, nm in ((-1, "left"), (1, "right")):
             insert(f"{nm} {bn} brace", (sx * SP_IN, y, z + dz), (-sx, 0, 0), 6.5)
 # belt bed
 for sx, nm in ((-1, "left"), (1, "right")):
-    for s in (90.0, 150.0, 235.0):
+    for s in (90.0, 235.0):
         p = P(s, -6.8)
         half = "front" if p[0] > SPLIT else "rear"
         screw((sx * W_OUT, p[0], p[1]), (-sx, 0, 0), 12, [f"{nm} channel wall {half}"], None, label="bed", cone=True)
@@ -554,10 +565,10 @@ for p in POSTS:
     half = "front" if p[0] > SPLIT else "rear"
     screw((MOT_FACE, p[0], p[1]), (-1, 0, 0), 30, ["intake motor mount"], None, label="mount")
     insert(f"right channel wall {half}", (W_OUT, p[0], p[1]), (-1, 0, 0), 6.5)
-# servo ears to bracket, bracket to left wall
-for s in (SF - 34, SF + 14):
-    screw(QP(s, QX, 22.5), (0, -N[0], -N[1]), 8, [], None, cb=3.0, label="servo")
-    insert("gate servo bracket", QP(s, QX, 17), (0, -N[0], -N[1]), 5.0)
+# servo ears to bracket (one screw an end, on a diagonal), bracket to left wall
+for s, x in zip(EARS, (QX - 5, QX + 5)):
+    screw(QP(s, x, 22.7), (0, -N[0], -N[1]), 8, [], None, cb=3.0, label="servo")
+    insert("gate servo bracket", QP(s, x, 16.9), (0, -N[0], -N[1]), 6.0)
 for s in (SF - 36, SF + 16):
     screw((-W_OUT - 4, *P(s, 4)), (1, 0, 0), 8, ["gate servo bracket"], None, cb=0.0, label="bracket")
     insert("left channel wall rear", (-W_OUT, *P(s, 4)), (1, 0, 0), 5.5)
@@ -567,7 +578,8 @@ for sx, nm in ((-1, "left"), (1, "right")):
         p = P(s, 30)
         half = "front" if p[0] > SPLIT else "rear"
         screw((sx * (W_OUT + 2.0), p[0], p[1]), (-sx, 0, 0), 8, [], None, cb=0.0, label="band peg")
-        insert(f"{nm} channel wall {half}", (sx * W_OUT, p[0], p[1]), (-sx, 0, 0), 6.5)
+        w_ = f"{nm} channel wall {half}"                   # pilot only: no insert
+        parts[w_]["solid"] = one(parts[w_]["solid"] - cyl((sx * (W_OUT + 0.1), p[0], p[1]), (-sx, 0, 0), PILOT / 2, 6.1))
 
 # ======================= poses, balls, field, keep-outs =======================
 def gate_loc(deg):
@@ -587,7 +599,7 @@ OPEN = 75 * GATE_SIGN
 
 
 def lead_s(r):
-    return SF - sqrt((r + 3) ** 2 - TIP_X ** 2 - (r - HF) ** 2)
+    return SF - sqrt((r + 5) ** 2 - (TIP_X - 5) ** 2 - max(0.0, ARM_H + 3.5 - r) ** 2)
 
 
 def on_ramp(s, r):
@@ -659,6 +671,7 @@ cp = cp - cyl((306, -28, -1), (0, 0, 1), INS_D / 2, 11) - cyl((318, -28, -1), (0
 cp = cp - cyl((318, -28, 9 - CB_H), (0, 0, 1), CB_D / 2, 5)                                              # insert, screw, counterbore
 cp = cp - Solid.extrude(Face(Wire.make_polygon([Vector(292 + (HEX + CL_HEX) / sqrt(3) * cos(radians(60 * i)), -8 + (HEX + CL_HEX) / sqrt(3) * sin(radians(60 * i)), -1) for i in range(6)], close=True)), Vector(0, 0, 11))
 cp = cp - cyl((318, -8, -1), (0, 0, 1), 4.2, 11)                                                          # shaft hole in the wall skin
+cp = cp - cyl((306, -8, -1), (0, 0, 1), PILOT / 2, 11)                                                  # self-tapped M3
 cp = cp - box(284, 292.4, 6, 9.2, -1, 10)                                                                # plate tab slot
 printed("fit coupon petg", one(cp), (0, 0, 0), "PETG", 4, 25)
 printed("fit coupon tpu", one(cyl((345, -10, 0), (0, 0, 1), HUB_R, 15) - cyl((345, -10, -1), (0, 0, 1), TPU_BORE / 2, 17)), (0, 0, 0), "TPU", 3, 20)
@@ -754,6 +767,8 @@ OK = [
     ("flap axle 8mm rod", "flap roller", "rod pressed into the soft TPU bore, 0.1 per side"),
     ("rubber band *", "sprung plate", "band loops over the tab"),
     ("rubber band *", "screw * band peg", "band loops round the peg screw"),
+    ("screw * band peg", "*channel wall*", "M3 cuts its own thread in a 2.7 pilot"),
+    ("screw * guard", "right side plate rear", "M3 cuts its own thread in a 2.7 pilot"),
 ]
 OK += [
     (q["name"], q["name"].split(" in ", 1)[1], "heat-set insert melted into a hole 0.3 per side under its size")

@@ -1,45 +1,70 @@
 # tip-the-hive: drive base, power and signs
 
-Two printed rails and two front blocks bolt to the intake's side plates. Rear wheels (printed hub, TPU tyre, 90 mm) are driven by REV-41-1600 4:1 + 5:1 motors (about 19:1); front REV omnis run free. Battery on two cross beams, hub on a tray (left), switch at left rear, one sign a side. 22 printed parts, **0.38 kg, 15 h** (plan 0.85 kg, 30 h). **25 M3 screws (plan 55), 13 new inserts (35), 6 M3x4 grubs, 4 cable ties + the lead ties, 1 strap.** Also uses the intake's 8 bench-foot inserts. `scripts/cad.py`: 313 parts with intake and launcher, 0 problems.
+Two printed rails and two front blocks bolt to the intake's side plates. Rear wheels (printed hub, TPU tyre, 90 mm) are driven by REV-41-1600 4:1 + 5:1 motors (about 19:1); front REV omnis run free. Battery on two cross beams, hub on a tray (left), switch snapped into the left rear side plate, one sign a side.
+
+23 printed parts (one is the switch coupon). Fitted: **0.40 kg** (coupon left out), plus **0.065 kg for the blue signs** = 0.47 kg (plan 0.85). About 15 h. **23 M3 screws (plan 55), 11 new inserts (35), 8 M3x4 grubs, 1 strap, 12 cable ties** (2 hub, 10 leads). Also uses the intake's 8 bench-foot inserts.
+
+**Print from `robot/cad/print/` only**: this module's folder lacks the holes it cuts in the intake's plates.
 
 ## Go together
 
 | Step | Do | Screws |
 |---|---|---|
-| 1 | Inserts: 2 in each rail; 3 (tray), 2 (switch) and 2+2 (signs) in the side plates | |
-| 2 | Each rail: rear collar into the nose hole, motor in, 2 screws from outside. Bearing in from outside, shaft through bearing and collar into the motor. Grub from below, through the slot | 2 M3x8, grub |
-| 3 | Slide both beams through one rail, add the other rail. Screw each rail to its side plate: low pair from inside (foot inserts), high pair from outside. The plates trap the beams | 8 M3x12 |
-| 4 | Front: bearing into block (inner side) and plate (outside). Block to foot inserts. Shaft in from outside through plate and block; push the collar on its inner end, grub it. Spacer, omni, end cap (drop of CA) | 4 M3x12, 2 grubs |
-| 5 | Rear tyre onto hub, hub onto shaft, grub through the hole in the tyre | 2 grubs |
-| 6 | Tie the hub to the tray (2 ties, in the tray's grooves), tray to left plate | 3 M3x12 |
-| 7 | Switch bracket, tie the switch on; signs | 6 M3x8 |
-| 8 | Battery in from the back against the front stop, strap; cables, ties | |
+| 0 | Print `fit coupon switch`; snap the switch into the 28.5 and 27.5 holes. If only 27.5 holds, set `SW_W`. Build the gearboxes and label the motors DL, DR | |
+| 1 | Inserts: 2 in each rail; 3 (tray) and 2 + 2 (signs) in the side plates | |
+| 2 | Each rail: rear collar into the nose hole, motor in, 2 screws from outside (diagonal holes). Bush in from outside, shaft through bush and collar into the motor. Grub from below, through the slot | 2 M3x8, grub |
+| 3 | Slide both beams and the tail bar into one rail, add the other. Screw each rail to its side plate: low pair from inside, high pair from outside. The plates trap the beams | 8 M3x12 |
+| 4 | Front: bush into block (inner side) and plate (outside). Block to foot inserts. Shaft in from outside; inner collar, grub. Spacer, omni, outer collar, grub. No glue | 4 M3x12, 4 grubs |
+| 5 | Hub onto its tray's ledges, between the end stops; 2 ties. Tray to left plate, **before the launcher goes on** | 3 M3x12 |
+| 6 | Snap the switch in from outside. Signs | 4 M3x8 |
+| 7 | Tyre onto hub, hub onto shaft, grub through the hole in the tyre | 2 grubs |
+| 8 | Battery in from the back, lead end rearward and on the left; lower it between the two lips; strap. Leads and ties | |
 
-**Fits:** bearing seat 9.2; flange recess 11.5 x 1.2 (flange size assumed); shaft bores 5.15; end cap 4.95; grub thread cut straight into PETG (2.7); insert 4.0, screw 3.4; tyre 0.25 tight on a ridged rim.
+To take the battery out: open the strap, lift the back end 6 mm, slide out.
 
-**Signs:** number is a placeholder `00000` (`TEAM_NUMBER`). Print face up in red PETG and change to white at 2.0 mm height: digits are white, no glue (the leg tops above 2 mm come out white too). Blue spare set: the same two files in blue then white; not modelled or counted.
+**Fits:** bush seat 9.2, flange recess 13.2 x 2 (drawing); shaft bores 5.15; grub thread cut into PETG (2.7); insert 4.0; screw 3.4; tyre 0.25 tight; switch hole 28.5 x 10.6 in a 3 wall, bezel recessed 7.
 
-**Cables:** 5 mm tie hole in each rail at (Y -128, Z 80) on the side plates' hole; three 4 mm tie holes in the rear beam (X -130, -90, 90); two slots in the tray's rear arm. Routes as `interfaces.md` section 5. Leads are not modelled.
+**Signs:** `TEAM_NUMBER` is the placeholder `00000`. Red PETG, change to white at 2.0 mm: only the digits are above that. Blue spare set: the same two files, blue then white.
 
-## Changed from the concept and interfaces.md
+**Carry the robot by the channel walls, never the flap rod.** (Build instructions; no longer on the signs.)
 
-- No battery deck: the battery sits on the two beams, with stop and side guides on the front one. A 300 x 94 deck would not fit the bed.
-- Beams have no screws. Rear beam is 16 wide (Y -146..-130), for the strap slots.
-- Sign and carrier are one part: 2 screws a side, not 4.
-- Hub on two ties, no screws into it (hole positions unknown).
-- Added 4 shaft collars: without them a shaft can walk out of the motor or the bearings.
-- Rear shafts are the 75 mm ones from the motor boxes. Front shafts are 60 mm (X 132..192), two from one 135.
-- Switch sits 1.3 further out (X -194..-169) to let a tie pass behind it.
-- Switch is on the left (concept: right), as interfaces.md.
+## Numbers
+
+- **Printed wheel hex:** stall torque 0.105 x 19 = 2.0 Nm. Bore 18.5 long, hex side 2.89: peak pressure 2T / (a2 L) = **26 MPa**, against PETG about 50 (assumed). The tyre slips first at about 0.95 Nm (12 MPa). Printed with the hex upright.
+- **Two motor screws:** 0.4 kg at 55 mm = 0.22 Nm, 2.2 Nm at 10 g. The diagonal pair (8, 13.9 off axis) puts one screw 36 mm from the face edge it tips about, up or down: 6 N standing, 61 N at 10 g, 4 MPa under the head. Stall torque is 63 N shear a screw, inside the friction of two tightened M3 (assumed 300 N clamp).
+- **Rear shaft:** bush moved into the wheel; overhang 11 mm (was 18.5), 1.7 times the load before bending.
+- Rearmost point is now the tyre, Y -200 (was -214). Length about 17.0 in of 18. Backward lift about 0.9 g (was 1.0; estimate).
 
 ## Measure before printing
 
-Control Hub (which face has which ports; ties must miss them and the buttons). Switch outline and lever place (assumed 25 x 51 x 25). Bearing flange. Motor socket depth and face holes. Battery lead end; **battery to switch cable, about 190 mm needed**. Intake foot inserts must take an M3x12 to 6 mm past the face.
+Switch in the coupon. Battery-to-switch: about 170 mm routed, lead 150 plus the switch's own lead (length not found). Motor socket depth (4:1 + 5:1). Motor and encoder lead lengths (add extensions if short). Intake foot inserts must take an M3x12 to 6 mm past the face.
 
 ## Worries
 
-- Each 110 mm motor hangs on 2 face screws only.
-- Tyre may creep on the hub under hard braking; a drop of CA if it does.
-- Grubs and the omni end caps hold in plastic only: check them before each match.
-- Rails have 0.2 clearance on the beams; they may tick.
-- Nothing guards the rear wheels (X to 195) or the switch.
+- Grubs hold in plastic: check before each match, pack two spare hubs and spare shafts.
+- Motor screws may creep: retighten after the first practice.
+- Switch bridges and snap clips are untried in PETG. The rocker stands 1.5 proud of the plate, behind the wheels and omnis.
+- Rails have 0.2 clearance on beams and bar; they may tick.
+
+## Review findings
+
+| Finding | Did | Still open |
+|---|---|---|
+| Real sizes: flange, shaft depth, battery lead, switch, hub | Flange 13 x 2; rear shafts \|X\| 146..195 (cut to 49); lead turned rearward; switch drawn to REV's model; hub drawn with its 4 holes | |
+| Switch is the back corner; rear hit, backward tip, lever (driving 4, structures 1, rules 6) | Snapped into the left rear plate at (Y -130, Z 135), recessed. Bracket, tie, 2 screws, 2 inserts gone | Coupon |
+| Battery may not reach switch (mechanism 6, joining) | Switch now about 170 routed from the lead end | Switch lead length |
+| Hub: screws or ties | Ties: its flange is 9.6 thick, so M3x12 would bite only 2.4 and screws need a third size. Added end stops; front tie moved off the sensor ports (Y 72) | Ties can loosen: check |
+| Printed hex bore (mechanism 3) | Kept printed, lengthened 14 to 18.5: numbers above | Wear in use; REV-41-1354 is the fallback |
+| Pull in the rear | Rear axle Y -155 (wheelbase 250); rails end at -182 | |
+| Sign lettering, white legs (rules 1, joining) | Lettering deleted; legs 2 thick, red; insert holes 6.4 deep | |
+| Number, blue set (rules 2) | One constant; blue counted | Coach gives the number |
+| Ball under the tail (driving 3) | Tail bar, underside Z 31, no screws | Test with a ball |
+| Strap slots cut the rear beam (structures 4) | Beam widened to 24 at the slots (13 of section left, was 5); moved to Y -138..-114 | Break test not run |
+| Strap friction only (structures 2) | Lip on a tongue behind the battery | |
+| Motor screws on one line (mechanism 4, structures 6) | Diagonal pair: numbers above. Side plate edge notched for the key | |
+| Wheel shafts bend (structures 3) | Rear bush moved out | Front unchanged: spares |
+| Glued omni cap; wheels on one grub (assembly 4, joining) | Caps replaced by a fourth collar with a grub. Spare hubs listed | Rear hubs still on one grub |
+| Open side bays can hold a ball (rules 5) | Dropped 67 and 75 spheres on the CAD (4 mm grid, approximate): small windows where one can rest, on the right over the front beam (about 30 x 12, 36 deep) and on the left near Y -100. Not covered: a lid costs parts and screws | **Open**, coach decides |
+| Ties for leads; lead lengths (joining, assembly 5) | 10 ties added | Lengths unknown |
+| Two print folders; three gearbox ratios (assembly 3, 6) | Note above; labelling in step 0 | |
+| Tray before launcher (joining) | Step 5 | `interfaces.md` step 3 already says so |

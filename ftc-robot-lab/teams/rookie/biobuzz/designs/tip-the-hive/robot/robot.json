@@ -1,7 +1,7 @@
 {"modules": {
   "intake": {"path": "../cad", "rest": "empty", "drop": ["*bench foot*", "screw * foot", "fit coupon*", "keepout *"]},
   "launcher": {"path": "launcher/cad", "rest": "idle"},
-  "drive": {"path": "drive/cad", "rest": "rest"}},
+  "drive": {"path": "drive/cad", "rest": "rest", "drop": ["fit coupon*"]}},
  "poses": {
   "start": {},
   "plate at top of travel": {"intake": "plate at top of travel"},

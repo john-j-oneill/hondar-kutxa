@@ -2,8 +2,8 @@
  "printer": "Bambu P2S",
  "total": {
   "printed_parts": 8,
-  "grams": 221,
-  "hours": 8.1
+  "grams": 272,
+  "hours": 9.5
  },
  "problems": [],
  "notes": [
@@ -18,13 +18,13 @@
    "qty": 1,
    "size_mm": [
     173.7,
-    167.7,
-    6.0
+    168.2,
+    14.0
    ],
-   "overhang_mm2": 97,
+   "overhang_mm2": 88,
    "file": "left-tower.stl",
-   "grams": 45.5,
-   "minutes": 92
+   "grams": 70.7,
+   "minutes": 137
   },
   {
    "name": "right tower",
@@ -32,13 +32,13 @@
    "qty": 1,
    "size_mm": [
     173.7,
-    167.7,
-    6.0
+    168.2,
+    10.0
    ],
-   "overhang_mm2": 51,
+   "overhang_mm2": 84,
    "file": "right-tower.stl",
-   "grams": 48.4,
-   "minutes": 93
+   "grams": 71.2,
+   "minutes": 129
   },
   {
    "name": "hood",
@@ -60,27 +60,27 @@
    "qty": 1,
    "size_mm": [
     112.6,
-    8.0,
-    6.0
+    10.0,
+    8.0
    ],
    "overhang_mm2": 0,
    "file": "tie-bar.stl",
-   "grams": 4.7,
-   "minutes": 9
+   "grams": 6.7,
+   "minutes": 13
   },
   {
    "name": "left spacer",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    10.0,
-    10.0,
-    39.8
+    11.0,
+    11.0,
+    46.6
    ],
    "overhang_mm2": 0,
    "file": "left-spacer.stl",
-   "grams": 2.9,
-   "minutes": 23
+   "grams": 4.0,
+   "minutes": 24
   },
   {
    "name": "right spacer",
@@ -105,10 +105,10 @@
     89.0,
     8.0
    ],
-   "overhang_mm2": 28,
+   "overhang_mm2": 22,
    "file": "flywheel-disc.stl",
-   "grams": 30.2,
-   "minutes": 62
+   "grams": 30.3,
+   "minutes": 61
   },
   {
    "name": "disc guard",
@@ -147,16 +147,6 @@
    "basis": "assumed"
   },
   {
-   "name": "screw left wall 3",
-   "part": "ebay-168480201567 M3x8 socket head",
-   "basis": "assumed"
-  },
-  {
-   "name": "insert left wall 3",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
    "name": "screw left hood 1",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
@@ -167,12 +157,22 @@
    "basis": "assumed"
   },
   {
-   "name": "screw motor rear",
+   "name": "screw motor 1",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
   {
-   "name": "screw motor front",
+   "name": "screw motor 2",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor 3",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor 4",
    "part": "ebay-168480201567 M3x8 socket head",
    "basis": "assumed"
   },
@@ -193,16 +193,6 @@
   },
   {
    "name": "insert right wall 2",
-   "part": "walmart-14560424380 M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "screw right wall 3",
-   "part": "ebay-168480201567 M3x8 socket head",
-   "basis": "assumed"
-  },
-  {
-   "name": "insert right wall 3",
    "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
@@ -253,7 +243,7 @@
   },
   {
    "name": "flywheel shaft",
-   "part": "REV-41-1349 5 mm hex shaft 135 mm",
+   "part": "REV-41-1349 5 mm hex shaft 135 mm, cut to 129",
    "basis": "sourced"
   },
   {
@@ -269,11 +259,6 @@
   {
    "name": "grub screw disc",
    "part": "M3x4 grub screw (to choose)",
-   "basis": "assumed"
-  },
-  {
-   "name": "insert disc",
-   "part": "walmart-14560424380 M3 heat-set insert",
    "basis": "assumed"
   },
   {

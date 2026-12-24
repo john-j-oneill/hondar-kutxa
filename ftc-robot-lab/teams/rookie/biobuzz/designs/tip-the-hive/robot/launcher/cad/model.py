@@ -24,17 +24,28 @@ HOOD_W = 52.5                   # half width: it sits behind and above the chann
 EARS = (170.0, 215.0)           # hood screw angles (interfaces says 175; 170 keeps the slot inside Y -160)
 EAR_R, SLIDE, SLIDE_DIR = 114.0, 2.5, 195.0   # screw radius, hood travel each way and its direction
 TI, TO = 52.5, 58.5             # tower inner and outer face, |X|
-L1 = ((-12, 150), (-12, 176), (-28, 184))     # tower to rear wall (Y, Z)
-BAR_Y, BAR_Z, BAR_A, BAR_B = 0.0, 236.0, 8.0, 6.0   # tie bar: place, Y and Z size
+L1 = ((-12, 150), (-28, 184))                 # tower to rear wall (Y, Z); interfaces' middle one dropped
+BAR_Y, BAR_Z, BAR_A, BAR_B = 0.0, 236.0, 10.0, 8.0   # tie bar: place, Y and Z size
 BAR_IN = 4.0                    # bar end in each tower
-MOT_X = -58.5                   # motor face
-MOT_L = 90.0                    # REV-41-1600, no cartridge (sourced)
-SOCKET = 8.0                    # shaft past the motor face (assumed)
-SHAFT = (-66.5, 68.5)           # REV-41-1349, 135 long (sourced)
+RECESS = 2.0                    # motor face sunk into the left tower's outer face
+MOT_X = -TO + RECESS            # motor face (interfaces says -58.5)
+MOT_L = 90.0                    # REV-41-1600, no cartridge (sourced: REV files)
+MOT_AF = 38.0                   # across flats (sourced)
+MOUTH_D, MOUTH_L = 9.0, 2.0     # round mouth of the hex socket, from the boss end (sourced: REV STEP)
+HEX_END = 10.2                  # hex ends this far inside the boss end (sourced: REV STEP)
+PAST = 4.0                      # shaft past the motor face (computed in measured.md)
+SHAFT = (MOT_X - PAST, 68.5)    # REV-41-1349 135, cut to this
+MOT_HOLES = [(sy * 8.0, sz * 13.86) for sy in (-1, 1) for sz in (-1, 1)]   # 32 circle, 60 deg off level (sourced)
+BOSS_X = MOT_X + 6.0            # boss end
+# REV-41-1267 (sourced: REV STEP), turned so the boss faces left
+HUB_FACE, BOSS_FACE = -1.5, -3.5   # recessed hub face, end of its 8.5 boss
+RECESS_R = 30.0                 # outer radius of the wheel's side recess (assumed; only its looks)
 BRG_X = (53.5, 60.5)            # 608, 1 lip inside the tower
 DISC_X = (60.5, 68.5)
 DISC_R = 44.5
-GRUB_R = 7.5                    # disc hub radius: the insert's outer end
+GRUB_R = 7.5                    # disc hub radius
+PILOT_D = 2.7                   # grub cuts its own thread
+GRUB_X = 63.8
 GUARD_R, GUARD_X1 = 48.0, 73.0
 GUARD_A = (180.0, 285.0)        # guard screw angles
 GUARD_SR = 52.0                 # guard screw radius
@@ -112,10 +123,14 @@ def insert(name, face, d):
 
 # ======================= towers =======================
 # front, top, rear (round the hood screws), bottom
-OUTLINE = [(-2, 141), (-2, 200), (-9, 228), (7.5, 228), (7.5, 244), (-13, 250), (-14, 262), (-12, 290), (-22, 305),
+OUTLINE = [(-2, 141), (-2, 200), (-9, 228), (8, 228), (8, 244), (-13, 250), (-14, 262), (-12, 290), (-22, 305),
            (-55, 310), pol(122, 162), pol(120.5, 176), pol(120, 190), pol(122, 205), pol(122, 223),
            (-104, 212), (-66, 206), (-36, 178), (-22, 141)]
 LIGHT = [((-108, 281), 19), ((-124, 248), 15), ((-88, 248), 14)]   # holes that only save filament
+# stiffening ribs up the front edge of each outer face, clear of the screw heads
+RIB = [(-2, 141), (-2, 200), (-9, 228), (-15, 228), (-8, 200), (-8, 141)]
+RIB_UP = [(-9, 228), (-14, 262), (-12, 290), (-18, 290), (-20, 262), (-15, 228)]   # left only: the guard is in the way on the right
+RIB_L, RIB_R = 8.0, 4.0         # how far proud; the round belt is 5.7 from the right tower
 WINDOW = [P(240, 28), P(316, 28), P(316, 47), P(240, 47)]          # gate finger
 RELIEF = [P(216, -10), P(270, -10), P(270, 30), P(216, 30)]        # gate servo, 1 deep
 TIES = ((-58, 240), (-68, 240))                                    # motor lead
@@ -125,6 +140,10 @@ for sx, nm in ((-1, "left"), (1, "right")):
     t = prism(OUTLINE, *sorted((xi, xo)))
     for c, r in LIGHT:
         t = t - xcyl(-70, 70, c, r)
+    if sx < 0:
+        t = t + prism(RIB, -TO - RIB_L, -TO) + prism(RIB_UP, -TO - RIB_L, -TO)
+    else:
+        t = t + prism(RIB, TO, TO + RIB_R)
     # tie bar pocket, from the inside face
     t = t - box(*sorted((xi - sx, sx * (TI + BAR_IN))), BAR_Y - (BAR_A + POCKET) / 2, BAR_Y + (BAR_A + POCKET) / 2,
                 BAR_Z - (BAR_B + POCKET) / 2, BAR_Z + (BAR_B + POCKET) / 2)
@@ -143,9 +162,10 @@ for sx, nm in ((-1, "left"), (1, "right")):
         screw(f"{nm} hood {i + 1}", (seat, c[0], c[1]), (-sx, 0, 0), 8)
     if sx < 0:
         t = t - xcyl(-70, -45, (AY, AZ), BOSS_D / 2) - prism(WINDOW, -70, -45) - prism(RELIEF, -TO - 1, -TO + 1)
-        for y in (AY - 16, AY + 16):     # motor face screws, heads sunk in the inside face
-            t = t - xcyl(-70, -45, (y, AZ), CL_SCREW / 2) - xcyl(-TI - CB_H, -TI + 1, (y, AZ), CB_D / 2)
-            screw(f"motor {'rear' if y < AY else 'front'}", (-TI - CB_H, y, AZ), (-1, 0, 0), 8)
+        t = t - hexa(-TO - 1, MOT_X, (AY, AZ), MOT_AF + 0.2, 30)     # the motor sits in this
+        for i, (dy, dz) in enumerate(MOT_HOLES):     # motor face screws, heads on the inside face
+            t = t - xcyl(-70, -45, (AY + dy, AZ + dz), CL_SCREW / 2)
+            screw(f"motor {i + 1}", (-TI, AY + dy, AZ + dz), (-1, 0, 0), 8)
         for c in TIES:
             t = t - xcyl(-70, -45, c, 2.0)
     else:
@@ -154,7 +174,7 @@ for sx, nm in ((-1, "left"), (1, "right")):
             c = pol(GUARD_SR, a)
             t = t - cyl((TO + 0.1, c[0], c[1]), (-1, 0, 0), INS_D / 2, 5.6)
             insert(f"guard {i + 1}", (TO, c[0], c[1]), (-1, 0, 0))
-    printed(f"{nm} tower", t, (0, -90 * sx, 0))
+    printed(f"{nm} tower", t, (0, -90 * sx, 0), 4, 40)
 
 # ======================= hood =======================
 A = [HOOD_A0 + (HOOD_A1 - HOOD_A0) * k / 36 for k in range(37)]
@@ -175,15 +195,16 @@ bx = TI + BAR_IN - 0.2
 printed("tie bar", box(-bx, bx, BAR_Y - BAR_A / 2, BAR_Y + BAR_A / 2, BAR_Z - BAR_B / 2, BAR_Z + BAR_B / 2), (0, 0, 0), 3, 30)
 
 # ======================= shaft line =======================
-mot = hexa(MOT_X - MOT_L, MOT_X, (AY, AZ), 38.0, 30) + xcyl(MOT_X, -TI, (AY, AZ), 11.0)
-mot = mot - hexa(MOT_X - SOCKET - 0.1, -TI + 0.1, (AY, AZ), HEX + 0.02)
-for y in (AY - 16, AY + 16):
-    mot = mot - xcyl(MOT_X - 7, MOT_X + 1, (y, AZ), 1.5)
+mot = hexa(MOT_X - MOT_L, MOT_X, (AY, AZ), MOT_AF, 30) + xcyl(MOT_X, BOSS_X, (AY, AZ), 11.0)
+mot = mot - xcyl(BOSS_X - MOUTH_L, BOSS_X + 0.1, (AY, AZ), MOUTH_D / 2) - hexa(BOSS_X - HEX_END, BOSS_X, (AY, AZ), HEX + 0.02)
+for dy, dz in MOT_HOLES:
+    mot = mot - xcyl(MOT_X - 7, MOT_X + 1, (AY + dy, AZ + dz), 1.5)
 bought("flywheel motor", one(mot), "REV-41-1600 with no cartridge (1:1)", "sourced", mass_g=340)
-bought("flywheel shaft", hexa(*SHAFT, (AY, AZ), HEX), "REV-41-1349 5 mm hex shaft 135 mm", "sourced")
-wh = xcyl(-WHEEL_W / 2, WHEEL_W / 2, (AY, AZ), WHEEL_R) - hexa(-20, 20, (AY, AZ), HEX + 0.02)
+bought("flywheel shaft", hexa(*SHAFT, (AY, AZ), HEX), "REV-41-1349 5 mm hex shaft 135 mm, cut to %.0f" % (SHAFT[1] - SHAFT[0]), "sourced", uses=1)
+wh = xcyl(-WHEEL_W / 2, WHEEL_W / 2, (AY, AZ), WHEEL_R) - (xcyl(-20, HUB_FACE, (AY, AZ), RECESS_R) - xcyl(BOSS_FACE, HUB_FACE + 1, (AY, AZ), 4.25))
+wh = wh - xcyl(WHEEL_W / 2 - 2.5, 20, (AY, AZ), 4.5) - hexa(-20, 20, (AY, AZ), HEX + 0.02)
 bought("flywheel wheel", one(wh), "REV-41-1267 90 mm grip wheel", "sourced", soft=True)
-sp = xcyl(-TI + PLAY, -WHEEL_W / 2, (AY, AZ), 5.0) - hexa(-60, 0, (AY, AZ), HEX_SLIDE)
+sp = xcyl(BOSS_X + PLAY, BOSS_FACE - PLAY, (AY, AZ), 5.5) - hexa(-60, 0, (AY, AZ), HEX_SLIDE)
 printed("left spacer", sp, (0, -90, 0), 4, 40)
 sp = xcyl(WHEEL_W / 2 + PLAY, BRG_X[0], (AY, AZ), 5.5) + xcyl(BRG_X[0] - 0.1, BRG_X[1], (AY, AZ), JOURNAL / 2)
 printed("right spacer", sp - hexa(0, 70, (AY, AZ), HEX_SLIDE), (0, -90, 0), 4, 40)
@@ -195,14 +216,12 @@ d = xcyl(x1 - 3, x1, (AY, AZ), DISC_R)
 d = d + (xcyl(x0 + 1, x1, (AY, AZ), DISC_R) - xcyl(x0, x1 + 1, (AY, AZ), DISC_R - 9))
 d = d + xcyl(x0 + 1, x1, (AY, AZ), GRUB_R) + xcyl(x0, x0 + 1.1, (AY, AZ), 5.5)
 d = d - hexa(x0 - 1, x1 + 1, (AY, AZ), HEX_DISC, 0)       # flats face +Z and -Z
-gx = x0 + 4.5
-d = d - cyl((gx, AY, AZ), (0, 0, 1), INS_D / 2, GRUB_R + 0.5)
-d = d - cyl((gx, AY, AZ + 20), (0, 0, 1), 2.0, 30)        # key hole through the rim
+d = d - cyl((GRUB_X, AY, AZ), (0, 0, 1), PILOT_D / 2, GRUB_R + 0.5)
+d = d - cyl((GRUB_X, AY, AZ + 20), (0, 0, 1), 1.7, 30)    # the grub and its key go in through the rim
 for k in range(6):
     d = d - xcyl(x0, x1 + 1, pol(21.5, 60 * k), 8.0)
 printed("flywheel disc", d, (0, 90, 0), 5, 90)
-bought("grub screw disc", cyl((gx, AY, AZ + HEX / 2), (0, 0, 1), 1.5, 4.0), "M3x4 grub screw (to choose)")
-insert("disc", (gx, AY, AZ + GRUB_R), (0, 0, -1))
+bought("grub screw disc", cyl((GRUB_X, AY, AZ + HEX / 2), (0, 0, 1), 1.5, 4.0), "M3x4 grub screw (to choose)")
 
 # guard: a cup over the disc, two lugs screwed to the right tower
 g = xcyl(TO, GUARD_X1, (AY, AZ), GUARD_R) - xcyl(TO - 1, GUARD_X1 - 2, (AY, AZ), GUARD_R - 2)
@@ -228,7 +247,7 @@ OK = [
     ("insert * wall *", "intake: * channel wall rear", "heat-set insert melted into its hole"),
     ("insert * hood *", "hood", "heat-set insert melted into its hole"),
     ("insert guard *", "right tower", "heat-set insert melted into its hole"),
-    ("insert disc", "flywheel disc", "heat-set insert melted into its hole"),
+    ("grub screw disc", "flywheel disc", "the grub cuts its own thread in a 2.7 pilot"),
     ("608 flywheel", "right tower", "bearing pressed into its pocket, 0.05 each side"),
     ("ball at wheel", "intake: sprung plate", "the plate is sprung and the ball lifts it; the robot pose has it at the top of travel"),
     ("ball at wheel", "intake: gate finger", "the gate is open when a ball reaches the wheel; this stand-in is at rest, closed"),
