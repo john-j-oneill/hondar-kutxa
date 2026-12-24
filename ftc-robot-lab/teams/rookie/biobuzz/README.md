@@ -8,7 +8,7 @@ How it went: [report.pdf](report.pdf)
 |---|---|
 | Build guide | [build_guide.md](designs/tip-the-hive/robot/build_guide.md) |
 | Print files (print robot parts only from here) | [robot/cad/print](designs/tip-the-hive/robot/cad/print/) |
-| Test coupons | [intake](designs/tip-the-hive/cad/print/), [switch](designs/tip-the-hive/robot/drive/cad/print/) |
+| Test pieces to print first | [PETG fits](designs/tip-the-hive/cad/print/fit-coupon-petg.stl), [TPU fits](designs/tip-the-hive/cad/print/fit-coupon-tpu.stl), [power switch](designs/tip-the-hive/robot/drive/cad/print/fit-coupon-switch.stl) |
 | Parts list | [bom.csv](designs/tip-the-hive/robot/bom.csv) |
 | Wiring and software needs | [build guide, section 5](designs/tip-the-hive/robot/build_guide.md), [software.md](designs/tip-the-hive/robot/software.md) |
 | Code, loading and tuning | [code/README.md](designs/tip-the-hive/robot/code/README.md) |

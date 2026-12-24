@@ -47,7 +47,7 @@ body{margin:0;font:9.6pt/1.38 'Liberation Sans',Arial,sans-serif;color:#1d2320}
 h1{font-size:20pt;line-height:1.15;margin:0 0 1mm}h2{font-size:12.5pt;margin:4.5mm 0 1.5mm;padding-top:1.5mm;border-top:.4mm solid #1f5f4a;break-after:avoid}
 h3{font-size:10pt;margin:0 0 .5mm}p{margin:0 0 1.8mm}ul,ol{margin:0 0 2mm;padding-left:5mm}li{margin-bottom:.7mm}.lead{color:#4d5852;font-size:10.5pt}
 table{border-collapse:collapse;width:100%;margin:0 0 2mm;font-size:9pt}th{text-align:left;color:#4d5852;font-weight:600}td,th{padding:.8mm 1.5mm;border-bottom:.2mm solid #cfd5d1;vertical-align:top}
-tr{break-inside:avoid}.num td+td,.num th+th{text-align:right}.sum td{font-weight:700}img{display:block;max-width:100%}
+tr,li{break-inside:avoid}p:has(+ol),p:has(+ul),p:has(+table){break-after:avoid}.num td+td,.num th+th{text-align:right}.sum td{font-weight:700}img{display:block;max-width:100%}
 .top{display:grid;grid-template-columns:1.15fr 1fr;gap:6mm;align-items:center}.cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}.cuts>div{break-inside:avoid}
 .cuts img{width:100%;height:36mm;object-fit:contain;background:#f4f4f2;margin-bottom:1.5mm}.small{font-size:8.3pt;color:#4d5852}"""
 page = src / "page.html"
