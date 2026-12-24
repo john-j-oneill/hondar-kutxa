@@ -1,0 +1,20 @@
+{"modules": {
+  "intake": {"path": "../cad", "rest": "empty", "drop": ["*bench foot*", "screw * foot", "fit coupon*", "keepout *"]},
+  "launcher": {"path": "launcher/cad", "rest": "idle"},
+  "drive": {"path": "drive/cad", "rest": "rest", "drop": ["fit coupon*"]}},
+ "poses": {
+  "start": {},
+  "plate at top of travel": {"intake": "plate at top of travel"},
+  "floor pickup L": {"intake": "floor pickup L"},
+  "flower pickup L": {"intake": "flower pickup L"},
+  "four held S": {"intake": "four held S"},
+  "four held L": {"intake": "four held L"},
+  "gate open L": {"intake": "gate open L"},
+  "ball at wheel": {"intake": "launching", "launcher": "ball at wheel"},
+  "ball mid hood": {"intake": "launching", "launcher": "ball mid hood"},
+  "ball at exit": {"intake": "launching", "launcher": "ball at exit"}},
+ "start": ["start"],
+ "wheels": ["drive: * wheel"],
+ "count": {"motors": "REV-41-(1600|1291)", "servos": "REV-41-3334"},
+ "apart": ["REV-31-"],
+ "ok": []}

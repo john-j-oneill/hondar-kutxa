@@ -1,0 +1,197 @@
+[
+ {
+  "parts": [
+   "left side frame",
+   "left funnel"
+  ],
+  "poses": {
+   "start": 0.03,
+   "launch": 0.03,
+   "gate_half": 0.03,
+   "gate_open_nectar": 0.03,
+   "flap_half": 0.03,
+   "pickup_floor": 0.03,
+   "intake_half": 0.03,
+   "intake_up_nectar": 0.03,
+   "pickup_garden": 0.03,
+   "pickup_flower": 0.03,
+   "nectar_full": 0.03,
+   "flywheel_open_nectar": 0.03
+  }
+ },
+ {
+  "parts": [
+   "left side frame",
+   "left slider"
+  ],
+  "poses": {
+   "start": 0.34,
+   "launch": 0.34,
+   "gate_half": 0.34,
+   "gate_open_nectar": 0.34,
+   "flap_half": 0.34,
+   "pickup_floor": 0.34,
+   "intake_half": 0.34,
+   "intake_up_nectar": 0.34,
+   "pickup_garden": 0.34,
+   "pickup_flower": 0.34,
+   "nectar_full": 0.34,
+   "flywheel_open_nectar": 0.34
+  }
+ },
+ {
+  "parts": [
+   "left side frame",
+   "fins left"
+  ],
+  "poses": {
+   "start": 0.92,
+   "launch": 0.92,
+   "gate_half": 0.92,
+   "gate_open_nectar": 0.92,
+   "flap_half": 0.92,
+   "pickup_floor": 0.92,
+   "intake_half": 0.31,
+   "pickup_garden": 0.92,
+   "pickup_flower": 0.92,
+   "flywheel_open_nectar": 0.92
+  }
+ },
+ {
+  "parts": [
+   "left bumper",
+   "fins left"
+  ],
+  "poses": {
+   "start": 0.31,
+   "launch": 0.31,
+   "gate_half": 0.31,
+   "gate_open_nectar": 0.31,
+   "flap_half": 0.31,
+   "pickup_floor": 0.31,
+   "intake_half": 0.1,
+   "pickup_garden": 0.31,
+   "pickup_flower": 0.31,
+   "flywheel_open_nectar": 0.31
+  }
+ },
+ {
+  "parts": [
+   "flap wheel 3L",
+   "gate shaft"
+  ],
+  "poses": {
+   "start": 0.02,
+   "full": 0.02,
+   "launch": 0.02,
+   "gate_half": 0.02,
+   "gate_open_nectar": 0.02,
+   "lift_half": 0.02,
+   "flap_half": 0.02,
+   "place": 0.02,
+   "pickup_floor": 0.02,
+   "intake_half": 0.02,
+   "intake_up_nectar": 0.02,
+   "pickup_garden": 0.02,
+   "pickup_flower": 0.02,
+   "nectar_full": 0.02,
+   "flywheel_open_nectar": 0.02
+  }
+ },
+ {
+  "parts": [
+   "left rail",
+   "left funnel"
+  ],
+  "poses": {
+   "full": 0.08,
+   "lift_half": 0.08,
+   "place": 0.08
+  }
+ },
+ {
+  "parts": [
+   "right rail",
+   "right funnel"
+  ],
+  "poses": {
+   "full": 0.08,
+   "lift_half": 0.08,
+   "place": 0.08
+  }
+ },
+ {
+  "parts": [
+   "flywheel",
+   "gate finger"
+  ],
+  "poses": {
+   "launch": 0.14,
+   "gate_open_nectar": 0.16,
+   "flywheel_open_nectar": 0.13
+  }
+ },
+ {
+  "parts": [
+   "left side frame",
+   "garden ball"
+  ],
+  "poses": {
+   "pickup_garden": 1.54
+  }
+ },
+ {
+  "parts": [
+   "left bumper",
+   "garden ball"
+  ],
+  "poses": {
+   "pickup_garden": 0.5
+  }
+ },
+ {
+  "parts": [
+   "left funnel",
+   "garden ball"
+  ],
+  "poses": {
+   "pickup_garden": 0.33
+  }
+ },
+ {
+  "parts": [
+   "fins right",
+   "pickup flower middle ring"
+  ],
+  "poses": {
+   "pickup_flower": 0.05
+  }
+ },
+ {
+  "parts": [
+   "fins centre",
+   "pickup flower middle ring"
+  ],
+  "poses": {
+   "pickup_flower": 0.43
+  }
+ },
+ {
+  "parts": [
+   "fins left",
+   "pickup flower middle ring"
+  ],
+  "poses": {
+   "pickup_flower": 0.05
+  }
+ },
+ {
+  "parts": [
+   "shaft 1",
+   "nectar 2"
+  ],
+  "poses": {
+   "nectar_full": 0.03
+  }
+ }
+]

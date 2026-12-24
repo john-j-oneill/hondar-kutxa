@@ -1,0 +1,180 @@
+{
+ "periods": {
+  "auto": 30,
+  "driver": 120
+ },
+ "parameters": {
+  "leave_pts": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-48"
+  },
+  "apark_pts": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-49"
+  },
+  "tpark_pts": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-50"
+  },
+  "p_leave": {
+   "low": 0.9,
+   "mid": 0.95,
+   "high": 1,
+   "status": "assumed",
+   "why": "Rookie autonomous driving off the wall; nearly certain"
+  },
+  "p_apark": {
+   "low": 0.4,
+   "mid": 0.7,
+   "high": 0.9,
+   "status": "assumed",
+   "why": "Rookie autonomous reaching the LOADING ZONE, about 8 ft from the launch spot"
+  },
+  "p_tpark": {
+   "low": 0.6,
+   "mid": 0.8,
+   "high": 0.95,
+   "status": "assumed",
+   "why": "Driver parking before 0:00"
+  },
+  "speed_ips": {
+   "low": 20,
+   "mid": 30,
+   "high": 40,
+   "status": "assumed",
+   "why": "Average speed including turns and acceleration; no drivetrain chosen"
+  },
+  "park_slack_s": {
+   "low": 5,
+   "mid": 3,
+   "high": 2,
+   "status": "assumed",
+   "why": "Turning into the zone and margin before 0:00"
+  },
+  "start_dist_in": {
+   "value": 15,
+   "status": "assumed",
+   "why": "field.md: audience wall to a launch spot about 29 in from the up CELL opening"
+  },
+  "auto_park_dist_in": {
+   "value": 24,
+   "status": "assumed",
+   "why": "claim-the-flowers concept starts on the red wall just outside the LOADING ZONE; about 24 in to end inside it, from field.md positions"
+  },
+  "collect_s": {
+   "low": 10,
+   "mid": 6,
+   "high": 3.5,
+   "status": "assumed",
+   "why": "Gather 4 POLLEN from a FLOWER bottom or the floor; pull-out force and spill unknown (gaps 2, 6)"
+  },
+  "flower_pts": {
+   "value": 2,
+   "status": "sourced",
+   "source": "score-55"
+  },
+  "bonus_pts": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-54"
+  },
+  "place_s": {
+   "low": 8,
+   "mid": 5,
+   "high": 3,
+   "status": "assumed",
+   "why": "Line up on a FLOWER and place up to 4 POLLEN in the top; time behind 'Points per second' in match_model.md (gap 7)"
+  },
+  "p_flower": {
+   "low": 0.3,
+   "mid": 0.6,
+   "high": 0.85,
+   "status": "assumed",
+   "why": "Chance a placement into a FLOWER succeeds; behind 'Points per second' in match_model.md (gap 7)"
+  },
+  "flower_staged_in": {
+   "low": 0,
+   "mid": 2,
+   "high": 3,
+   "status": "assumed",
+   "why": "Staged POLLEN that count in the FLOWER scoring volume; behind 'Points per second' in match_model.md (gaps 6, 7)"
+  },
+  "one1_in": {
+   "value": 108,
+   "status": "assumed",
+   "why": "field.md straight lines: shortest closed route from the red LOADING ZONE to 1 FLOWER(s) and back (far)"
+  },
+  "one2_in": {
+   "value": 217,
+   "status": "assumed",
+   "why": "field.md straight lines: shortest closed route from the red LOADING ZONE to 2 FLOWER(s) and back (far, left)"
+  },
+  "one3_in": {
+   "value": 399,
+   "status": "assumed",
+   "why": "field.md straight lines: shortest closed route from the red LOADING ZONE to 3 FLOWER(s) and back (far, right, audience)"
+  },
+  "one4_in": {
+   "value": 424,
+   "status": "assumed",
+   "why": "field.md straight lines: shortest closed route from the red LOADING ZONE to 4 FLOWER(s) and back (far, right, audience, left)"
+  },
+  "advance_in": {
+   "value": 6,
+   "status": "assumed",
+   "why": "claim-the-flowers concept after review: a human releases one NECTAR at least 6 in ahead of the robot, which then drives onto it; same rule for every concept loading NECTAR into the robot for a FLOWER"
+  },
+  "flower_kept": {
+   "value": 0.5,
+   "status": "assumed",
+   "why": "scorecard D: opponent takes away half of the FLOWER points (share assumed; gaps 3, 4)"
+  }
+ },
+ "plan": [
+  {
+   "period": "auto",
+   "action": "LEAVE",
+   "seconds": "start_dist_in/speed_ips",
+   "points": "p_leave*leave_pts"
+  },
+  {
+   "period": "auto",
+   "action": "drive to LOADING ZONE, park",
+   "seconds": "auto_park_dist_in/speed_ips",
+   "points": "p_apark*apark_pts"
+  },
+  {
+   "period": "driver",
+   "action": "wait for the last 60 s (nothing may go in a FLOWER)",
+   "seconds": "60",
+   "points": "0"
+  },
+  {
+   "period": "driver",
+   "action": "one load of 4 NECTAR, one per FLOWER on one route",
+   "seconds": "collect_s+path_in/speed_ips+n*place_s+4*advance_in/speed_ips",
+   "points": "flower_kept*(n*p_flower*(bonus_pts+(1+flower_staged_in)*flower_pts))",
+   "let": {
+    "t1": "collect_s+one1_in/speed_ips+1*place_s+park_slack_s+4*advance_in/speed_ips",
+    "fit1": "max(0,min(1,1+floor((60-(t1))/60)))",
+    "t2": "collect_s+one2_in/speed_ips+2*place_s+park_slack_s+4*advance_in/speed_ips",
+    "fit2": "max(0,min(1,1+floor((60-(t2))/60)))",
+    "t3": "collect_s+one3_in/speed_ips+3*place_s+park_slack_s+4*advance_in/speed_ips",
+    "fit3": "max(0,min(1,1+floor((60-(t3))/60)))",
+    "t4": "collect_s+one4_in/speed_ips+4*place_s+park_slack_s+4*advance_in/speed_ips",
+    "fit4": "max(0,min(1,1+floor((60-(t4))/60)))",
+    "n": "fit1+fit2+fit3+fit4",
+    "path_in": "fit1*one1_in+fit2*(one2_in-one1_in)+fit3*(one3_in-one2_in)+fit4*(one4_in-one3_in)"
+   }
+  },
+  {
+   "period": "driver",
+   "action": "TELEOP PARK (the route already ends in the LOADING ZONE)",
+   "seconds": "park_slack_s",
+   "points": "p_tpark*tpark_pts"
+  }
+ ]
+}

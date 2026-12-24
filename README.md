@@ -10,6 +10,8 @@ stable or meant to be depended on.
   assistants from a single prompt (plus maybe a few follow-up fixes).
 - [`ftc-swerve/`](ftc-swerve/): a Java port of a Blocks TeleOp for an FTC
   swerve robot, ready to drop into the FTC SDK's TeamCode.
+- [`ftc-robot-lab/`](ftc-robot-lab/): a set of Claude Code agents that take an
+  FTC game manual and work toward a robot design, for any season's game.
 - [`robotics-buttons/`](robotics-buttons/): generates name buttons (SVG and a
   print-ready PDF) for a robotics team from a CSV of names and pronouns.
 - [`swervo-module/`](swervo-module/): Onshape FeatureScripts that generate a

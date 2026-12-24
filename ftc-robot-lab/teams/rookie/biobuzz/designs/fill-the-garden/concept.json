@@ -1,0 +1,178 @@
+{
+ "strategy": "fill-the-garden",
+ "start_in": [
+  15,
+  17.7,
+  10.7
+ ],
+ "max_in": [
+  15,
+  18.3,
+  10.7
+ ],
+ "holds": 4,
+ "motors": [
+  {
+   "job": "tank drive, one per rear wheel",
+   "qty": 2,
+   "part": "REV-41-1600 (HD Hex motor + UltraPlanetary)"
+  }
+ ],
+ "servos": [
+  {
+   "job": "swing the overhead gate flap",
+   "qty": 1,
+   "part": "REV-41-3334 (Smart Robot Servo V2)"
+  }
+ ],
+ "path": [
+  "4 pre-loads: set by hand on the tiles in the GARDEN, inside the pen, against the back bar (setup)",
+  "AUTO: robot reverses straight 6 in with the gate up, balls stay; then drives to the LOADING ZONE",
+  "TELEOP, only if the GARDEN has room: loose ball passes under the raised flap into the pen",
+  "gate lowers; up to 4 balls are carried between cheeks, back bar and flap",
+  "robot drives to the GARDEN, raises gate at least 2 in short of the wall, drives until both cheeks touch",
+  "robot reverses; balls stay, partly inside the 2 in strip"
+ ],
+ "bought": [
+  {
+   "what": "drive motor with gearbox",
+   "part": "REV-41-1600",
+   "qty": 2,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv (price: needs price)"
+  },
+  {
+   "what": "servo",
+   "part": "REV-41-3334",
+   "qty": 1,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv (price: needs price)"
+  },
+  {
+   "what": "90 mm traction wheel, 2-pack",
+   "part": "REV-41-1354-PK2",
+   "qty": 1,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv"
+  },
+  {
+   "what": "90 mm omni wheel, 2-pack",
+   "part": "REV-41-1190-PK2",
+   "qty": 1,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv"
+  },
+  {
+   "what": "5 mm hex shaft 135 mm, 4-pack",
+   "part": "REV-41-1349-PK4",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "608 skateboard bearings",
+   "part": "needs part number",
+   "qty": 8,
+   "source": "needs price"
+  },
+  {
+   "what": "robot controller",
+   "part": "REV-31-1595",
+   "qty": 1,
+   "source": "games/biobuzz/facts/robot.jsonl robot-150 (price: needs price)"
+  },
+  {
+   "what": "12V battery",
+   "part": "REV-31-1302",
+   "qty": 1,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv (price: needs price)"
+  },
+  {
+   "what": "main power switch",
+   "part": "REV-31-1387",
+   "qty": 1,
+   "source": "games/biobuzz/facts/robot.jsonl robot-122 (price: needs price)"
+  },
+  {
+   "what": "driver station device, gamepad, fuse, wires",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "screws, nuts, M5 pivot bolt",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  }
+ ],
+ "printed": [
+  {
+   "what": "deck quarter",
+   "qty": 4,
+   "grams": 110
+  },
+  {
+   "what": "side rail",
+   "qty": 2,
+   "grams": 90
+  },
+  {
+   "what": "motor mount",
+   "qty": 2,
+   "grams": 45
+  },
+  {
+   "what": "bearing block",
+   "qty": 4,
+   "grams": 25
+  },
+  {
+   "what": "hex-to-8mm sleeve",
+   "qty": 8,
+   "grams": 3
+  },
+  {
+   "what": "pen back bar half",
+   "qty": 2,
+   "grams": 60
+  },
+  {
+   "what": "pen cheek (2 spare)",
+   "qty": 4,
+   "grams": 30
+  },
+  {
+   "what": "hinge post / servo mount",
+   "qty": 2,
+   "grams": 20
+  },
+  {
+   "what": "gate arm",
+   "qty": 2,
+   "grams": 20
+  },
+  {
+   "what": "gate flap half",
+   "qty": 2,
+   "grams": 30
+  },
+  {
+   "what": "hub and battery tray",
+   "qty": 1,
+   "grams": 60
+  },
+  {
+   "what": "team sign plate (red pair, blue pair)",
+   "qty": 4,
+   "grams": 40
+  },
+  {
+   "what": "0.1 in start feeler",
+   "qty": 1,
+   "grams": 5
+  }
+ ],
+ "software": [
+  "TELEOP: two-stick tank drive",
+  "gate: one button toggles two servo positions, 55 degrees apart",
+  "gate servo holds raised position from INIT",
+  "slow-drive button for the wall approach",
+  "AUTO: encoder-counted straight reverse, turn, drive to the LOADING ZONE, stop"
+ ]
+}

@@ -1,0 +1,898 @@
+{
+ "printer": "Bambu H2D, one nozzle",
+ "total": {
+  "printed_parts": 36,
+  "grams": 604,
+  "hours": 27.3
+ },
+ "problems": [],
+ "notes": [
+  "squeeze: finger disc 10 overlaps ball small pollen in small pollen roller by up to 246.2 mm3: small pollen roller",
+  "squeeze: finger disc 9 overlaps ball big nectar in big nectar roller by up to 551.8 mm3: big nectar roller",
+  "squeeze: finger disc 10 overlaps ball big nectar in big nectar roller by up to 1096.3 mm3: big nectar roller",
+  "squeeze: finger disc 9 overlaps ball big nectar in big nectar pinch by up to 227.0 mm3: big nectar pinch",
+  "squeeze: finger disc 10 overlaps ball big nectar in big nectar pinch by up to 1161.4 mm3: big nectar pinch",
+  "squeeze: finger disc 13 overlaps ball big nectar in big nectar pinch by up to 1898.7 mm3: big nectar pinch",
+  "squeeze: finger disc 14 overlaps ball big nectar in big nectar pinch by up to 1649.9 mm3: big nectar pinch",
+  "squeeze: finger disc 13 overlaps ball small pollen in small pollen on floor by up to 898.0 mm3: small pollen on floor",
+  "squeeze: finger disc 7 overlaps ball arch left by up to 868.6 mm3: two pollen",
+  "squeeze: finger disc 13 overlaps ball arch right by up to 115.9 mm3: two pollen",
+  "squeeze: finger disc 14 overlaps ball arch right by up to 1079.0 mm3: two pollen",
+  "close: roller shaft to chain guard, 0.4 mm",
+  "close: bearing block right to cheek right, 0.0 mm",
+  "close: bearing block right to screw block right 0, 0.0 mm",
+  "close: bearing block right to insert block right 0, 0.0 mm",
+  "close: bearing block right to screw block right 1, 0.0 mm",
+  "close: bearing block right to insert block right 1, 0.0 mm",
+  "close: bearing block left to cheek left, 0.0 mm",
+  "close: bearing block left to screw block left 0, 0.0 mm",
+  "close: bearing block left to insert block left 0, 0.0 mm",
+  "close: bearing block left to screw block left 1, 0.0 mm",
+  "close: bearing block left to insert block left 1, 0.0 mm",
+  "close: bearing block left to chain guard, 0.3 mm",
+  "close: sprocket roller to chain guard, 0.4 mm"
+ ],
+ "printed": [
+  {
+   "name": "finger disc 0",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    129.4,
+    112.0,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-0.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 1",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    112.0,
+    129.4,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-1.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 2",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    129.4,
+    112.0,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-2.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 3",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    112.0,
+    129.4,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-3.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 4",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    129.4,
+    112.0,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-4.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 5",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    112.0,
+    129.4,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-5.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 6",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    129.4,
+    112.0,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-6.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 7",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    112.0,
+    129.4,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-7.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "roller spacer 8",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    12.3,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "roller-spacer-8.stl",
+   "grams": 0.8,
+   "minutes": 5
+  },
+  {
+   "name": "finger disc 9",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    129.4,
+    112.0,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-9.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 10",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    112.0,
+    129.4,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-10.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "roller spacer 11",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    12.3,
+    13.0,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "roller-spacer-11.stl",
+   "grams": 0.8,
+   "minutes": 5
+  },
+  {
+   "name": "roller spacer 12",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    12.3,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "roller-spacer-12.stl",
+   "grams": 0.8,
+   "minutes": 5
+  },
+  {
+   "name": "finger disc 13",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    129.4,
+    112.0,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-13.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 14",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    112.0,
+    129.4,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-14.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "roller spacer 15",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    12.3,
+    13.0,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "roller-spacer-15.stl",
+   "grams": 0.8,
+   "minutes": 5
+  },
+  {
+   "name": "finger disc 16",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    129.4,
+    112.0,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-16.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 17",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    112.0,
+    129.4,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-17.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 18",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    129.4,
+    112.0,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-18.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 19",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    112.0,
+    129.4,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-19.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 20",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    129.4,
+    112.0,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-20.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 21",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    112.0,
+    129.4,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-21.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 22",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    129.4,
+    112.0,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-22.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "finger disc 23",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    112.0,
+    129.4,
+    11.6
+   ],
+   "overhang_mm2": 0,
+   "file": "finger-disc-23.stl",
+   "grams": 8.7,
+   "minutes": 34
+  },
+  {
+   "name": "roller end hub right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    16.0,
+    16.0,
+    14.5
+   ],
+   "overhang_mm2": 12,
+   "file": "roller-end-hub-right.stl",
+   "grams": 2.9,
+   "minutes": 11
+  },
+  {
+   "name": "roller end hub left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    16.0,
+    16.0,
+    14.5
+   ],
+   "overhang_mm2": 0,
+   "file": "roller-end-hub-left.stl",
+   "grams": 3.0,
+   "minutes": 11
+  },
+  {
+   "name": "bearing block right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    36.0,
+    63.0,
+    9.0
+   ],
+   "overhang_mm2": 0,
+   "file": "bearing-block-right.stl",
+   "grams": 11.2,
+   "minutes": 23
+  },
+  {
+   "name": "bearing block left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    36.0,
+    63.0,
+    9.0
+   ],
+   "overhang_mm2": 45,
+   "file": "bearing-block-left.stl",
+   "grams": 11.2,
+   "minutes": 23
+  },
+  {
+   "name": "cheek right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    186.0,
+    110.0,
+    6.0
+   ],
+   "overhang_mm2": 0,
+   "file": "cheek-right.stl",
+   "grams": 83.6,
+   "minutes": 148
+  },
+  {
+   "name": "cheek left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    186.0,
+    110.0,
+    6.0
+   ],
+   "overhang_mm2": 16,
+   "file": "cheek-left.stl",
+   "grams": 82.9,
+   "minutes": 156
+  },
+  {
+   "name": "roller cover right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    186.0,
+    116.9,
+    15.7
+   ],
+   "overhang_mm2": 63,
+   "file": "roller-cover-right.stl",
+   "grams": 33.9,
+   "minutes": 80
+  },
+  {
+   "name": "roller cover left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    49.5,
+    112.0,
+    136.0
+   ],
+   "overhang_mm2": 16,
+   "file": "roller-cover-left.stl",
+   "grams": 47.8,
+   "minutes": 107
+  },
+  {
+   "name": "chain guard",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    141.2,
+    57.4,
+    17.4
+   ],
+   "overhang_mm2": 46,
+   "file": "chain-guard.stl",
+   "grams": 22.9,
+   "minutes": 50
+  },
+  {
+   "name": "funnel half right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    149.0,
+    120.2,
+    59.3
+   ],
+   "overhang_mm2": 42,
+   "file": "funnel-half-right.stl",
+   "grams": 44.4,
+   "minutes": 95
+  },
+  {
+   "name": "funnel half left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    149.0,
+    120.2,
+    59.3
+   ],
+   "overhang_mm2": 42,
+   "file": "funnel-half-left.stl",
+   "grams": 44.4,
+   "minutes": 95
+  },
+  {
+   "name": "floor lip",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    292.0,
+    42.9,
+    4.4
+   ],
+   "overhang_mm2": 0,
+   "file": "floor-lip.stl",
+   "grams": 38.7,
+   "minutes": 140
+  }
+ ],
+ "bought": [
+  {
+   "name": "roller tube",
+   "part": "square tube 8 x 8 x 1, aluminium 6061-T6, 301 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "roller shaft",
+   "part": "REV-41-1362 5 mm hex, cut to 360",
+   "basis": "computed"
+  },
+  {
+   "name": "insert hub set",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub set",
+   "part": "M3x6 set screw (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "bearing roller left",
+   "part": "REV-41-1326 through bore bearing short",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing roller right",
+   "part": "REV-41-1329 through bore bearing long",
+   "basis": "sourced"
+  },
+  {
+   "name": "collar roller",
+   "part": "REV-41-1327 shaft collar",
+   "basis": "sourced"
+  },
+  {
+   "name": "sprocket roller",
+   "part": "REV-41-1338 10 tooth #25",
+   "basis": "sourced"
+  },
+  {
+   "name": "sprocket motor",
+   "part": "REV-41-1338 10 tooth #25",
+   "basis": "sourced"
+  },
+  {
+   "name": "intake motor",
+   "part": "REV-41-1600 UltraPlanetary HD Hex",
+   "basis": "sourced"
+  },
+  {
+   "name": "motor stub shaft",
+   "part": "REV-41-1347 5 mm hex, 25 mm piece",
+   "basis": "computed"
+  },
+  {
+   "name": "screw motor 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor 2",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "chain",
+   "part": "REV-41-1365 #25 chain, 44 links",
+   "basis": "computed"
+  },
+  {
+   "name": "top brace",
+   "part": "REV-41-1432 15 mm extrusion, cut to 322",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw brace right 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw brace right 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw block right 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert block right 0",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw block right 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert block right 1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate right 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate right 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate right 2",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate right 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate right 4",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate right 5",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw brace left 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw brace left 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw block left 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert block left 0",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw block left 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert block left 1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate left 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate left 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate left 2",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate left 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate left 4",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cheek plate left 5",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut cover right 0",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cover brace right 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut cover right 1",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cover brace right 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cover side right",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cover right",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut cover left 0",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cover brace left 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cover side left",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cover left",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw guard 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert guard 0",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw guard 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert guard 1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw funnel tab right 0",
+   "part": "M3x6 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw funnel tab right 1",
+   "part": "M3x6 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert lip right 0",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw lip right 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert lip right 1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw lip right 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert lip right 2",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw lip right 2",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw funnel tab left 0",
+   "part": "M3x6 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw funnel tab left 1",
+   "part": "M3x6 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert lip left 0",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw lip left 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert lip left 1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw lip left 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert lip left 2",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw lip left 2",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  }
+ ]
+}

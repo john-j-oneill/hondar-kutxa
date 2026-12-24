@@ -1,0 +1,231 @@
+{
+ "size_in": {
+  "start": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "pollen on tiles": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "pollen under roller": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "pollen at entrance": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "pollen at roller 3": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "four pollen": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "pollen leaving": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "nectar on tiles": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "nectar under roller": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "nectar in funnel": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "nectar at entrance": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "three nectar": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "nectar hood halfway": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "nectar leaving": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "gate half": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "gate open": [
+   17.48,
+   17.71,
+   14.97
+  ],
+  "hood out": [
+   17.48,
+   17.71,
+   14.97
+  ]
+ },
+ "limits_in": {
+  "start_in": [
+   18,
+   18,
+   18
+  ],
+  "max_in": [
+   18,
+   24,
+   29
+  ]
+ },
+ "mass_kg": 11.37,
+ "centre_of_mass_mm": [
+  -7.3,
+  -20.4,
+  141.2
+ ],
+ "tips_at_g": {
+  "front": 1.31,
+  "back": 1.04,
+  "right": 1.49,
+  "left": 1.39
+ },
+ "mass_guessed_from_steel": [
+  [
+   162,
+   "launcher: chain motor to rollers 1 and 2"
+  ],
+  [
+   68,
+   "launcher: chain roller 2 to 3"
+  ],
+  [
+   61,
+   "intake: roller shaft"
+  ],
+  [
+   43,
+   "launcher: colour sensor"
+  ],
+  [
+   29,
+   "launcher: shaft roller 3"
+  ],
+  [
+   29,
+   "launcher: shaft roller 2"
+  ],
+  [
+   27,
+   "launcher: shaft flywheel"
+  ],
+  [
+   26,
+   "launcher: shaft roller 1"
+  ],
+  [
+   13,
+   "launcher: sprocket roller 3"
+  ],
+  [
+   13,
+   "launcher: sprocket roller 2 b"
+  ],
+  [
+   13,
+   "launcher: sprocket roller 2 a"
+  ],
+  [
+   13,
+   "launcher: sprocket roller 1"
+  ]
+ ],
+ "count": {
+  "motors": 8,
+  "servos": 1
+ },
+ "parts_usd": 272.34,
+ "outside_budget_usd": 388.0,
+ "unpriced": [
+  "REV-41-1267 90 mm grip wheel",
+  "REV-41-1327 shaft collar",
+  "REV-41-1326 through bore bearing short",
+  "REV-41-1332 30 tooth gear",
+  "REV-41-1335 60 tooth gear",
+  "REV-41-1347 5 mm hex, 35 mm piece",
+  "REV-41-1362 5 mm hex, cut to length",
+  "REV-41-1600 UltraPlanetary HD Hex",
+  "M3x10 socket head (to choose)",
+  "M3x20 socket head (to choose)",
+  "M3 heat-set insert, 4 long (to choose)",
+  "M3x12 socket head (to choose)",
+  "REV-41-1338 10 tooth #25",
+  "REV-41-1365 #25 chain, 72 links",
+  "REV-41-1365 #25 chain, 30 links",
+  "M3 washer 9 mm OD (to choose)",
+  "M3x25 socket head (to choose)",
+  "M3 hex nut (to choose)",
+  "REV-41-1347 5 mm hex, 30 mm piece",
+  "M3x8 socket head (to choose)",
+  "M3x6 socket head (sold with the horn) (to choose)",
+  "REV-41-3334 Smart Robot Servo V2",
+  "M3 washer 7 mm OD (to choose)",
+  "2.5 mm zip tie (to choose)",
+  "M3 extrusion nut (to choose)",
+  "thin rubber band, single loop, about 1 N at rest (to choose)",
+  "square tube 8 x 8 x 1, aluminium 6061-T6, 301 long (to choose)",
+  "REV-41-1362 5 mm hex, cut to 360",
+  "M3x6 set screw (to choose)",
+  "REV-41-1329 through bore bearing long",
+  "REV-41-1347 5 mm hex, 25 mm piece",
+  "REV-41-1365 #25 chain, 44 links",
+  "REV-41-1432 15 mm extrusion, cut to 322",
+  "M3x6 socket head (to choose)",
+  "REV-41-1432 15 mm extrusion, cut to 298",
+  "REV-41-1432 15 mm extrusion, cut to 318",
+  "M4x18 socket head (to choose)",
+  "REV-41-1348 5 mm hex shaft 90 mm, cut to 72",
+  "REV-41-1348 5 mm hex shaft 90 mm, cut to 37",
+  "REV-41-1339 15 tooth #25 sprocket",
+  "REV-41-1365 #25 chain, 56 links",
+  "M3x16 socket head (to choose)",
+  "M3 nyloc nut (to choose)",
+  "REV-31-1302 12V slim battery",
+  "hook-and-loop strap, 15 wide, about 250 long (to choose)"
+ ],
+ "filament": {
+  "PETG": {
+   "grams": 3256,
+   "usd": 55.33
+  },
+  "TPU": {
+   "grams": 303,
+   "usd": 12.73
+  },
+  "PLA": {
+   "grams": 109,
+   "usd": 2.17
+  }
+ },
+ "problems": []
+}

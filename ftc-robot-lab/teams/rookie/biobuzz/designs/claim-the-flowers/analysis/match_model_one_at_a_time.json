@@ -1,0 +1,153 @@
+{
+ "label": "ALTERNATIVE, not the main case: each NECTAR fetched separately",
+ "periods": {
+  "auto": 30,
+  "driver": 120
+ },
+ "parameters": {
+  "leave_pts": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-48"
+  },
+  "apark_pts": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-49"
+  },
+  "tpark_pts": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-50"
+  },
+  "p_leave": {
+   "low": 0.9,
+   "mid": 0.95,
+   "high": 1,
+   "status": "assumed",
+   "why": "Rookie autonomous driving off the wall; nearly certain"
+  },
+  "p_apark": {
+   "low": 0.4,
+   "mid": 0.7,
+   "high": 0.9,
+   "status": "assumed",
+   "why": "Rookie autonomous reaching the LOADING ZONE, about 8 ft from the launch spot"
+  },
+  "p_tpark": {
+   "low": 0.6,
+   "mid": 0.8,
+   "high": 0.95,
+   "status": "assumed",
+   "why": "Driver parking before 0:00"
+  },
+  "speed_ips": {
+   "low": 20,
+   "mid": 30,
+   "high": 40,
+   "status": "assumed",
+   "why": "Average speed including turns and acceleration; no drivetrain chosen"
+  },
+  "park_dist_in": {
+   "low": 97,
+   "mid": 75,
+   "high": 51,
+   "status": "assumed",
+   "why": "field.md: red LOADING ZONE to launch spot, far (51 in) or audience side (97 in)"
+  },
+  "park_slack_s": {
+   "low": 5,
+   "mid": 3,
+   "high": 2,
+   "status": "assumed",
+   "why": "Turning into the zone and margin before 0:00"
+  },
+  "start_dist_in": {
+   "value": 15,
+   "status": "assumed",
+   "why": "field.md: audience wall to a launch spot about 29 in from the up CELL opening"
+  },
+  "auto_park_dist_in": {
+   "value": 24,
+   "status": "assumed",
+   "why": "claim-the-flowers concept starts on the red wall just outside the LOADING ZONE; about 24 in to end inside it, from field.md positions"
+  },
+  "flower_pts": {
+   "value": 2,
+   "status": "sourced",
+   "source": "score-55"
+  },
+  "bonus_pts": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-54"
+  },
+  "flowers": {
+   "value": 4,
+   "status": "sourced",
+   "source": "score-07"
+  },
+  "nectar_area": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-17"
+  },
+  "p_flower": {
+   "low": 0.3,
+   "mid": 0.6,
+   "high": 0.85,
+   "status": "assumed",
+   "why": "Chance a placement into a FLOWER succeeds; behind 'Points per second' in match_model.md (gap 7)"
+  },
+  "nectar_flower_s": {
+   "low": 25,
+   "mid": 15,
+   "high": 9,
+   "status": "assumed",
+   "why": "Get 1 NECTAR, drive to a FLOWER and place it; behind 'Points per second' in match_model.md"
+  },
+  "flower_staged_in": {
+   "low": 0,
+   "mid": 2,
+   "high": 3,
+   "status": "assumed",
+   "why": "Staged POLLEN that count in the FLOWER scoring volume; behind 'Points per second' in match_model.md (gaps 6, 7)"
+  }
+ },
+ "plan": [
+  {
+   "period": "auto",
+   "action": "LEAVE",
+   "seconds": "start_dist_in/speed_ips",
+   "points": "p_leave*leave_pts"
+  },
+  {
+   "period": "auto",
+   "action": "drive to LOADING ZONE, park",
+   "seconds": "auto_park_dist_in/speed_ips",
+   "points": "p_apark*apark_pts"
+  },
+  {
+   "period": "driver",
+   "action": "wait for the last 60 s",
+   "seconds": "60",
+   "points": "0"
+  },
+  {
+   "period": "driver",
+   "action": "NECTAR fetched one at a time (shared flower_nectar action)",
+   "seconds": "n*nectar_flower_s",
+   "points": "n*p_flower*(bonus_pts+(1+flower_staged_in)*flower_pts)",
+   "let": {
+    "park_time": "park_dist_in/speed_ips+park_slack_s",
+    "n": "min(flowers,nectar_area,floor((60-park_time)/nectar_flower_s))"
+   }
+  },
+  {
+   "period": "driver",
+   "action": "TELEOP PARK",
+   "seconds": "park_time",
+   "points": "p_tpark*tpark_pts"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+item,what,cad_value,unit,pass_if,result,notes
+M1,Smallest POLLEN size,67.3,mm,,,
+M2,Largest POLLEN size,74.9,mm,,,
+M3,POLLEN weight,,g,,,CAD gives none
+M4,POLLEN squash under 500 g,,mm,,,CAD gives none
+M5,Smallest NECTAR size,over 87,mm,over 87,,
+M6,FLOWER lower ring hole,70.9,mm,,,
+M7,FLOWER lower ring thickness,10.9,mm,,,
+M8,FLOWER height under middle ring,90.2,mm,,,
+M9,FLOWER lower ring outer radius,61,mm,,,assumed in CAD
+M10,FLOWER pipe size and place,,mm,nose fits,,not modelled
+M11,8 mm rod diameter,8,mm,,,
+M12,608 bearing outside and width,22 x 7,mm,,,
+M13,Insert outside and length,4.6 x 4.0,mm,,,
+M14,Servo horn size and hole spacing,22 x 3; holes 15 apart,mm,matches,,assumed in CAD
+M15,Servo ears and shaft place,see model.py,mm,matches,,assumed in CAD
+M16,Motor hex socket depth and connector length,,mm,,,CAD gives none for connector
+A1,Fit coupons: 608 / rod / TPU grip / hex / insert / screw / head / slot,22.1 / 8.15 / 7.8 / 5.15 / 4.0 / 3.4 / 6.4 / slot,mm,all fit,,
+T1a,Grab small POLLEN centred,10,tries,9 or more,,
+T1b,Grab large POLLEN centred,10,tries,9 or more,,
+T1c,Grab small POLLEN 17 off centre,10,tries,9 or more,,
+T1d,Grab large POLLEN 13 off centre,10,tries,9 or more,,
+T1e,Grab small POLLEN at mock FLOWER,20,tries,18 or more,,
+T1f,Grab large POLLEN at mock FLOWER,20,tries,18 or more,,
+T1g,NECTAR pushed at mouth,10,tries,never in or stuck,,
+T2a,Three minute empty run: warmth at rollers,3,min,finger can rest on it,,
+T2b,Small POLLEN reaches top,20,balls,19 or more,,
+T2c,Large POLLEN reaches top,20,balls,19 or more,,
+T2d,Runs of 4 small POLLEN,20,runs,18 or more,,
+T2e,Runs of 4 large POLLEN,20,runs,18 or more,,
+T2f,Shim setting and band used,middle / #32,,,,
+T3a,Pull on finger tip,30,N,nothing loose or cracked,,write force where servo gives
+T3b,4 small POLLEN held with belt running,10,tries,none past or wedged,,
+T3c,4 large POLLEN held with belt running,10,tries,none past or wedged,,
+T3d,Small POLLEN released one per opening,20,openings,18 or more,,
+T3e,Large POLLEN released one per opening,20,openings,18 or more,,
+T3f,Small ball pushed to right wall at finger,,,does not wedge,,
+T4a,Three minute empty run on motor,3,min,no jump; nothing hot,,
+T4b,Small POLLEN from floor on motor,10,tries,with T4c 18 of 20 or more,,
+T4c,Large POLLEN from floor on motor,10,tries,with T4b 18 of 20 or more,,
+T4d,Small POLLEN from mock FLOWER on motor,10,tries,with T4e 18 of 20 or more,,
+T4e,Large POLLEN from mock FLOWER on motor,10,tries,with T4d 18 of 20 or more,,
+T4f,Round belt jumps off,0,times,0,,
+T4g,Motor keeps running with 4 small then 4 large held,10,s,no stall,,
+T4h,NECTAR pushed at mouth on motor,10,tries,never in,,
+T5a,Nose at FLOWER 10 left and 10 right (power off),10,mm,nothing touches,,
+T5b,Middle ring 5 higher and 5 lower (power off),5,mm,note what touches,,
+T5c,Small POLLEN grabbed with FLOWER 10 left,10,tries,8 or more,,
+T5d,Small POLLEN grabbed with FLOWER 10 right,10,tries,8 or more,,

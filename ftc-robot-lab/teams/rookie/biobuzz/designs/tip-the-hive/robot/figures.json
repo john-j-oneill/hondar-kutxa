@@ -1,0 +1,155 @@
+{
+ "size_in": {
+  "start": [
+   15.67,
+   17.24,
+   12.8
+  ],
+  "plate at top of travel": [
+   15.67,
+   17.24,
+   12.8
+  ],
+  "floor pickup L": [
+   15.67,
+   17.24,
+   12.8
+  ],
+  "flower pickup L": [
+   15.67,
+   17.24,
+   12.8
+  ],
+  "four held S": [
+   15.67,
+   17.24,
+   12.8
+  ],
+  "four held L": [
+   15.67,
+   17.24,
+   12.8
+  ],
+  "gate open L": [
+   15.67,
+   17.24,
+   12.8
+  ],
+  "ball at wheel": [
+   15.67,
+   17.24,
+   12.8
+  ],
+  "ball mid hood": [
+   15.67,
+   17.24,
+   12.8
+  ],
+  "ball at exit": [
+   15.67,
+   17.24,
+   12.8
+  ]
+ },
+ "limits_in": {
+  "start_in": [
+   18,
+   18,
+   18
+  ],
+  "max_in": [
+   18,
+   24,
+   29
+  ]
+ },
+ "mass_kg": 5.51,
+ "centre_of_mass_mm": [
+  0.5,
+  -45.9,
+  117.0
+ ],
+ "tips_at_g": {
+  "front": 1.2,
+  "back": 0.93,
+  "right": 1.56,
+  "left": 1.57
+ },
+ "mass_guessed_from_steel": [
+  [
+   152,
+   "intake: round belt"
+  ],
+  [
+   130,
+   "intake: flap axle 8mm rod"
+  ],
+  [
+   48,
+   "intake: upper roller 8mm rod"
+  ],
+  [
+   39,
+   "intake: tension idler 8mm rod"
+  ],
+  [
+   39,
+   "intake: lower roller 8mm rod"
+  ],
+  [
+   22,
+   "launcher: flywheel shaft"
+  ],
+  [
+   18,
+   "launcher: 608 flywheel"
+  ],
+  [
+   18,
+   "intake: 608 upper roller right"
+  ],
+  [
+   18,
+   "intake: 608 upper roller left"
+  ],
+  [
+   18,
+   "intake: 608 tension idler right"
+  ],
+  [
+   18,
+   "intake: 608 tension idler left"
+  ],
+  [
+   18,
+   "intake: 608 motor shaft"
+  ]
+ ],
+ "count": {
+  "motors": 4,
+  "servos": 1
+ },
+ "parts_usd": 395.77,
+ "outside_budget_usd": 448.0,
+ "unpriced": [
+  "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 40",
+  "M3x4 grub screw (to choose)",
+  "M3x30 socket head (to choose)",
+  "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+  "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 49",
+  "hook-and-loop strap 10 mm (to choose)",
+  "cable tie 4.8 mm (to choose)",
+  "cable tie 2.5 mm (to choose)"
+ ],
+ "filament": {
+  "TPU": {
+   "grams": 198,
+   "usd": 8.32
+  },
+  "PETG": {
+   "grams": 1808,
+   "usd": 34.33
+  }
+ },
+ "problems": []
+}

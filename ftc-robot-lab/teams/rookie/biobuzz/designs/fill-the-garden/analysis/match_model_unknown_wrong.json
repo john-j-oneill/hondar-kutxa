@@ -1,0 +1,153 @@
+{
+ "periods": {
+  "auto": 30,
+  "driver": 120
+ },
+ "parameters": {
+  "leave_pts": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-48"
+  },
+  "apark_pts": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-49"
+  },
+  "tpark_pts": {
+   "value": 5,
+   "status": "sourced",
+   "source": "score-50"
+  },
+  "p_leave": {
+   "low": 0.9,
+   "mid": 0.95,
+   "high": 1,
+   "status": "assumed",
+   "why": "Rookie autonomous driving off the wall; nearly certain"
+  },
+  "p_apark": {
+   "low": 0.4,
+   "mid": 0.7,
+   "high": 0.9,
+   "status": "assumed",
+   "why": "Rookie autonomous reaching the LOADING ZONE, about 8 ft from the launch spot"
+  },
+  "p_tpark": {
+   "low": 0.6,
+   "mid": 0.8,
+   "high": 0.95,
+   "status": "assumed",
+   "why": "Driver parking before 0:00"
+  },
+  "speed_ips": {
+   "low": 20,
+   "mid": 30,
+   "high": 40,
+   "status": "assumed",
+   "why": "Average speed including turns and acceleration; no drivetrain chosen"
+  },
+  "park_dist_in": {
+   "value": 100,
+   "status": "assumed",
+   "why": "fill-the-garden concept: GARDEN to red LOADING ZONE is roughly 100 in (field.md positions)"
+  },
+  "park_slack_s": {
+   "low": 5,
+   "mid": 3,
+   "high": 2,
+   "status": "assumed",
+   "why": "Turning into the zone and margin before 0:00"
+  },
+  "preload": {
+   "value": 4,
+   "status": "sourced",
+   "source": "score-10"
+  },
+  "hold": {
+   "value": 4,
+   "status": "sourced",
+   "source": "match-51"
+  },
+  "start_dist_in": {
+   "value": 15,
+   "status": "assumed",
+   "why": "field.md: audience wall to a launch spot about 29 in from the up CELL opening"
+  },
+  "auto_park_dist_in": {
+   "value": 100,
+   "status": "assumed",
+   "why": "fill-the-garden concept: GARDEN to red LOADING ZONE is roughly 100 in (field.md positions)"
+  },
+  "collect_s": {
+   "low": 10,
+   "mid": 6,
+   "high": 3.5,
+   "status": "assumed",
+   "why": "Gather 4 POLLEN from a FLOWER bottom or the floor; pull-out force and spill unknown (gaps 2, 6)"
+  },
+  "dist_in": {
+   "value": 100,
+   "status": "assumed",
+   "why": "fill-the-garden concept: GARDEN to red LOADING ZONE is roughly 100 in (field.md positions)"
+  },
+  "garden_pts": {
+   "value": 1,
+   "status": "sourced",
+   "source": "score-56"
+  },
+  "p_garden": {
+   "low": 0.4,
+   "mid": 0.7,
+   "high": 0.9,
+   "status": "assumed",
+   "why": "Share of balls pushed to own GARDEN that end up scoring; shared range in gaps.md"
+  },
+  "garden_kept": {
+   "value": 0.5,
+   "status": "assumed",
+   "why": "scorecard D: opponent removes half the balls from the GARDEN (share assumed; score-45)"
+  }
+ },
+ "plan": [
+  {
+   "period": "auto",
+   "action": "LEAVE",
+   "seconds": "start_dist_in/speed_ips",
+   "points": "p_leave*leave_pts"
+  },
+  {
+   "period": "auto",
+   "action": "setup: 4 pre-loads left in own GARDEN (scored at match end)",
+   "seconds": "0",
+   "points": "garden_kept*(p_garden*preload*garden_pts)"
+  },
+  {
+   "period": "auto",
+   "action": "drive to LOADING ZONE, park",
+   "seconds": "auto_park_dist_in/speed_ips",
+   "points": "p_apark*apark_pts"
+  },
+  {
+   "period": "driver",
+   "action": "stay clear of the GARDEN",
+   "seconds": "60",
+   "points": "0"
+  },
+  {
+   "period": "driver",
+   "action": "no TELEOP delivery: the strip has no room unless balls are removed",
+   "seconds": "0",
+   "points": "0"
+  },
+  {
+   "period": "driver",
+   "action": "TELEOP PARK",
+   "seconds": "park_time",
+   "points": "p_tpark*tpark_pts",
+   "let": {
+    "park_time": "park_dist_in/speed_ips+park_slack_s"
+   }
+  }
+ ]
+}

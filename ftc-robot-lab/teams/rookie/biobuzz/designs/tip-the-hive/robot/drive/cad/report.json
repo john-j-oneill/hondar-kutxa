@@ -1,0 +1,696 @@
+{
+ "printer": "Bambu P2S",
+ "total": {
+  "printed_parts": 23,
+  "grams": 409,
+  "hours": 15.6
+ },
+ "problems": [],
+ "notes": [],
+ "printed": [
+  {
+   "name": "left drive rail",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    70.0,
+    152.0,
+    25.4
+   ],
+   "overhang_mm2": 93,
+   "file": "left-drive-rail.stl",
+   "grams": 37.9,
+   "minutes": 80
+  },
+  {
+   "name": "left rear collar",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    4.4
+   ],
+   "overhang_mm2": 5,
+   "file": "left-rear-collar.stl",
+   "grams": 0.6,
+   "minutes": 2
+  },
+  {
+   "name": "left drive hub",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    78.0,
+    78.0,
+    24.0
+   ],
+   "overhang_mm2": 16,
+   "file": "left-drive-hub.stl",
+   "grams": 33.9,
+   "minutes": 63
+  },
+  {
+   "name": "right drive rail",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    70.0,
+    152.0,
+    25.4
+   ],
+   "overhang_mm2": 93,
+   "file": "right-drive-rail.stl",
+   "grams": 38.0,
+   "minutes": 80
+  },
+  {
+   "name": "right rear collar",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    4.4
+   ],
+   "overhang_mm2": 6,
+   "file": "right-rear-collar.stl",
+   "grams": 0.6,
+   "minutes": 2
+  },
+  {
+   "name": "right drive hub",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    78.0,
+    78.0,
+    24.0
+   ],
+   "overhang_mm2": 17,
+   "file": "right-drive-hub.stl",
+   "grams": 33.8,
+   "minutes": 63
+  },
+  {
+   "name": "left drive wheel",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    90.0,
+    90.0,
+    24.0
+   ],
+   "overhang_mm2": 15,
+   "file": "left-drive-wheel.stl",
+   "grams": 27.6,
+   "minutes": 105
+  },
+  {
+   "name": "right drive wheel",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    90.0,
+    90.0,
+    24.0
+   ],
+   "overhang_mm2": 15,
+   "file": "right-drive-wheel.stl",
+   "grams": 27.6,
+   "minutes": 105
+  },
+  {
+   "name": "left front block",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    42.0,
+    49.0,
+    20.6
+   ],
+   "overhang_mm2": 0,
+   "file": "left-front-block.stl",
+   "grams": 11.9,
+   "minutes": 27
+  },
+  {
+   "name": "left front collar",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    4.4
+   ],
+   "overhang_mm2": 5,
+   "file": "left-front-collar.stl",
+   "grams": 0.6,
+   "minutes": 2
+  },
+  {
+   "name": "left omni spacer",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.0,
+    9.0,
+    4.0
+   ],
+   "overhang_mm2": 0,
+   "file": "left-omni-spacer.stl",
+   "grams": 0.2,
+   "minutes": 1
+  },
+  {
+   "name": "left omni collar",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    4.4
+   ],
+   "overhang_mm2": 5,
+   "file": "left-omni-collar.stl",
+   "grams": 0.6,
+   "minutes": 2
+  },
+  {
+   "name": "right front block",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    42.0,
+    49.0,
+    20.6
+   ],
+   "overhang_mm2": 0,
+   "file": "right-front-block.stl",
+   "grams": 11.9,
+   "minutes": 28
+  },
+  {
+   "name": "right front collar",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    4.4
+   ],
+   "overhang_mm2": 6,
+   "file": "right-front-collar.stl",
+   "grams": 0.6,
+   "minutes": 2
+  },
+  {
+   "name": "right omni spacer",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.0,
+    9.0,
+    4.0
+   ],
+   "overhang_mm2": 0,
+   "file": "right-omni-spacer.stl",
+   "grams": 0.2,
+   "minutes": 1
+  },
+  {
+   "name": "right omni collar",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    4.4
+   ],
+   "overhang_mm2": 6,
+   "file": "right-omni-collar.stl",
+   "grams": 0.6,
+   "minutes": 2
+  },
+  {
+   "name": "rear beam",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    233.9,
+    233.9,
+    16.0
+   ],
+   "overhang_mm2": 0,
+   "file": "rear-beam.stl",
+   "grams": 40.7,
+   "minutes": 79
+  },
+  {
+   "name": "front beam",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    231.1,
+    231.1,
+    20.0
+   ],
+   "overhang_mm2": 0,
+   "file": "front-beam.stl",
+   "grams": 30.4,
+   "minutes": 56
+  },
+  {
+   "name": "tail bar",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    218.5,
+    218.5,
+    8.0
+   ],
+   "overhang_mm2": 0,
+   "file": "tail-bar.stl",
+   "grams": 9.2,
+   "minutes": 18
+  },
+  {
+   "name": "hub tray",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    131.0,
+    170.2,
+    17.6
+   ],
+   "overhang_mm2": 12,
+   "file": "hub-tray.stl",
+   "grams": 28.7,
+   "minutes": 66
+  },
+  {
+   "name": "left sign",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    120.0,
+    178.0,
+    2.8
+   ],
+   "overhang_mm2": 0,
+   "file": "left-sign.stl",
+   "grams": 32.4,
+   "minutes": 66
+  },
+  {
+   "name": "right sign",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    120.0,
+    178.0,
+    2.8
+   ],
+   "overhang_mm2": 0,
+   "file": "right-sign.stl",
+   "grams": 32.4,
+   "minutes": 66
+  },
+  {
+   "name": "fit coupon switch",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    80.0,
+    50.0,
+    3.0
+   ],
+   "overhang_mm2": 0,
+   "file": "fit-coupon-switch.stl",
+   "grams": 8.7,
+   "minutes": 18
+  }
+ ],
+ "bought": [
+  {
+   "name": "left drive motor",
+   "part": "REV-41-1600 with 4:1 + 5:1 cartridges",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw 01 M3x8 motor",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 02 M3x8 motor",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "left drive shaft",
+   "part": "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 49",
+   "basis": "sourced"
+  },
+  {
+   "name": "grub screw left rear collar",
+   "part": "M3x4 grub screw (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "left rear bearing",
+   "part": "REV-41-1326 5 mm hex through bore bearing, short",
+   "basis": "sourced"
+  },
+  {
+   "name": "grub screw left drive hub",
+   "part": "M3x4 grub screw (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "right drive motor",
+   "part": "REV-41-1600 with 4:1 + 5:1 cartridges",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw 03 M3x8 motor",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 04 M3x8 motor",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "right drive shaft",
+   "part": "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 49",
+   "basis": "sourced"
+  },
+  {
+   "name": "grub screw right rear collar",
+   "part": "M3x4 grub screw (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "right rear bearing",
+   "part": "REV-41-1326 5 mm hex through bore bearing, short",
+   "basis": "sourced"
+  },
+  {
+   "name": "grub screw right drive hub",
+   "part": "M3x4 grub screw (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 05 M3x12 block",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 06 M3x12 block",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "left front inner bearing",
+   "part": "REV-41-1326 5 mm hex through bore bearing, short",
+   "basis": "sourced"
+  },
+  {
+   "name": "left front outer bearing",
+   "part": "REV-41-1326 5 mm hex through bore bearing, short",
+   "basis": "sourced"
+  },
+  {
+   "name": "left omni shaft",
+   "part": "REV-41-1349 5 mm hex shaft 135 mm, cut to 60",
+   "basis": "sourced"
+  },
+  {
+   "name": "grub screw left front collar",
+   "part": "M3x4 grub screw (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "left omni wheel",
+   "part": "REV-41-1190 90 mm omni wheel",
+   "basis": "sourced"
+  },
+  {
+   "name": "grub screw left omni collar",
+   "part": "M3x4 grub screw (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 07 M3x12 block",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 08 M3x12 block",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "right front inner bearing",
+   "part": "REV-41-1326 5 mm hex through bore bearing, short",
+   "basis": "sourced"
+  },
+  {
+   "name": "right front outer bearing",
+   "part": "REV-41-1326 5 mm hex through bore bearing, short",
+   "basis": "sourced"
+  },
+  {
+   "name": "right omni shaft",
+   "part": "REV-41-1349 5 mm hex shaft 135 mm, cut to 60",
+   "basis": "sourced"
+  },
+  {
+   "name": "grub screw right front collar",
+   "part": "M3x4 grub screw (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "right omni wheel",
+   "part": "REV-41-1190 90 mm omni wheel",
+   "basis": "sourced"
+  },
+  {
+   "name": "grub screw right omni collar",
+   "part": "M3x4 grub screw (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 09 M3x12 rail low",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 10 M3x12 rail low",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 11 M3x12 rail high",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 12 in left drive rail",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 13 M3x12 rail high",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 14 in left drive rail",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 15 M3x12 rail low",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 16 M3x12 rail low",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 17 M3x12 rail high",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 18 in right drive rail",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 19 M3x12 rail high",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 20 in right drive rail",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "battery",
+   "part": "REV-31-1302 12V slim battery",
+   "basis": "sourced"
+  },
+  {
+   "name": "battery strap",
+   "part": "hook-and-loop strap 10 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "control hub",
+   "part": "REV-31-1595 Control Hub",
+   "basis": "sourced"
+  },
+  {
+   "name": "hub tie 1",
+   "part": "cable tie 4.8 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "hub tie 2",
+   "part": "cable tie 4.8 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 21 M3x12 tray",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 22 in intake: left side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 23 M3x12 tray",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 24 in intake: left side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 25 M3x12 tray",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 26 in intake: left side plate front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "main switch",
+   "part": "REV-31-1387 switch cable and bracket",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw 27 M3x8 sign",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 28 in intake: left side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 29 M3x8 sign",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 30 in intake: left side plate front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 31 M3x8 sign",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 32 in intake: right side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 33 M3x8 sign",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 34 in intake: right side plate front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "lead tie 1",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "lead tie 2",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "lead tie 3",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "lead tie 4",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "lead tie 5",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "lead tie 6",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "lead tie 7",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "lead tie 8",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "lead tie 9",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "lead tie 10",
+   "part": "cable tie 2.5 mm (to choose)",
+   "basis": "assumed"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+[
+ {
+  "parts": [
+   "right side plate 2",
+   "intake motor"
+  ],
+  "poses": {
+   "start": 0.96,
+   "full": 0.96,
+   "floor pickup approach": 0.96,
+   "floor pickup halfway": 0.96,
+   "nectar at bar": 0.96,
+   "flower halfway": 0.96,
+   "flower pickup": 0.96,
+   "gate open step halfway": 0.96,
+   "ball at wheel": 0.96,
+   "ball mid hood": 0.96,
+   "launch": 0.96,
+   "shot clearing robot": 0.96,
+   "shot halfway": 0.96,
+   "shot at cell": 0.96
+  }
+ },
+ {
+  "parts": [
+   "clear plate",
+   "flaps"
+  ],
+  "poses": {
+   "start": 0.28,
+   "full": 0.28,
+   "floor pickup approach": 0.28,
+   "floor pickup halfway": 0.28,
+   "nectar at bar": 0.28,
+   "flower halfway": 0.28,
+   "flower pickup": 0.28,
+   "gate open step halfway": 0.28,
+   "ball at wheel": 0.28,
+   "ball mid hood": 0.28,
+   "launch": 0.28,
+   "shot clearing robot": 0.28,
+   "shot halfway": 0.28,
+   "shot at cell": 0.28
+  }
+ },
+ {
+  "parts": [
+   "plate lip",
+   "flaps"
+  ],
+  "poses": {
+   "start": 0.1,
+   "full": 0.1,
+   "floor pickup approach": 0.1,
+   "floor pickup halfway": 0.1,
+   "nectar at bar": 0.1,
+   "flower halfway": 0.1,
+   "flower pickup": 0.1,
+   "gate open step halfway": 0.1,
+   "ball at wheel": 0.1,
+   "ball mid hood": 0.1,
+   "launch": 0.1,
+   "shot clearing robot": 0.1,
+   "shot halfway": 0.1,
+   "shot at cell": 0.1
+  }
+ },
+ {
+  "parts": [
+   "NECTAR bar",
+   "flower ball above"
+  ],
+  "poses": {
+   "flower pickup": 0.01
+  }
+ },
+ {
+  "parts": [
+   "flaps",
+   "flower ball above"
+  ],
+  "poses": {
+   "flower pickup": 3.12
+  }
+ },
+ {
+  "parts": [
+   "flaps",
+   "flower middle ring"
+  ],
+  "poses": {
+   "flower pickup": 0.42
+  }
+ }
+]

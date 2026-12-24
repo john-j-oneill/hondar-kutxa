@@ -1,0 +1,67 @@
+{"id": "field-13", "what": "labelled dimension of the ALLIANCE AREA between the outer edges of its two end tape lines, along the wall", "unit": "in", "page": 66, "ref": "Figure 9-6"}
+{"id": "field-14", "what": "labelled dimension from the outer edge of the ALLIANCE AREA far tape line to the field perimeter", "unit": "in", "page": 66, "ref": "Figure 9-6"}
+{"id": "field-17", "what": "labelled LOADING ZONE dimension from outer edge to outer edge of its two side tapes, set by tile seams", "unit": "in", "page": 64, "ref": "Figure 9-3"}
+{"id": "field-18", "what": "labelled LOADING ZONE dimension from the field wall to the outer edge of the tape parallel to it", "unit": "in", "page": 64, "ref": "Figure 9-3"}
+{"id": "field-21", "what": "labelled GARDEN dimension along the wall, set by tile seams", "unit": "in", "page": 64, "ref": "Figure 9-3"}
+{"id": "field-22", "what": "number of side-by-side tape strips forming a GARDEN", "unit": "pieces", "page": 64, "ref": "Figure 9-3"}
+{"id": "field-23", "what": "width of each tape strip forming a GARDEN", "unit": "in", "page": 64, "ref": "Figure 9-3"}
+{"id": "field-30", "what": "labelled Frame Width at the base of the HIVE frame", "unit": "in", "page": 68, "ref": "Figure 9-8"}
+{"id": "field-31", "what": "labelled Frame Depth at the base of the HIVE frame", "unit": "in", "page": 68, "ref": "Figure 9-8"}
+{"id": "field-32", "what": "labelled Pivot Height above TILES", "unit": "in", "page": 68, "ref": "Figure 9-8"}
+{"id": "field-34", "what": "labelled gap between the facing inner ends of the two CELLS of one HIVE, drawn level", "unit": "in", "page": 69, "ref": "Figure 9-9"}
+{"id": "field-35", "what": "labelled front-to-back depth of one CELL along the HIVE arm", "unit": "in", "page": 69, "ref": "Figure 9-9"}
+{"id": "field-36", "what": "labelled overall length of a HIVE from the outer end of one CELL to the outer end of the other", "unit": "in", "page": 69, "ref": "Figure 9-9"}
+{"id": "field-37", "what": "labelled tilt of the HIVE's CELLS from horizontal in a stable position", "unit": "deg", "page": 69, "ref": "Figure 9-10"}
+{"id": "field-38", "what": "height above TILES of the lowest point of the downward-tilted CELL", "unit": "in", "page": 69, "ref": "Figure 9-10"}
+{"id": "field-39", "what": "height above TILES of the lower edge of the opening of the upward-tilted CELL", "unit": "in", "page": 69, "ref": "Figure 9-10"}
+{"id": "field-40", "what": "height above TILES of the highest point of the opening of the upward-tilted CELL", "unit": "in", "page": 69, "ref": "Figure 9-10"}
+{"id": "field-41", "what": "distance between the centerlines of the red HIVE and the blue HIVE", "unit": "in", "page": 69, "ref": "Figure 9-10"}
+{"id": "field-45", "what": "labelled inside width of the CELL opening, side wall to side wall", "unit": "in", "page": 70, "ref": "Figure 9-11"}
+{"id": "field-46", "what": "labelled height from the inside floor of the CELL opening to the inside of its peak", "unit": "in", "page": 70, "ref": "Figure 9-11"}
+{"id": "field-47", "what": "labelled height from the inside floor of the CELL opening to the line where the sloped roof starts", "unit": "in", "page": 70, "ref": "Figure 9-11"}
+{"id": "field-59", "what": "labelled Top Ring Opening diameter of a FLOWER", "unit": "in", "page": 71, "ref": "Figure 9-12"}
+{"id": "field-60", "what": "labelled Bottom Ring inside diameter of a FLOWER", "unit": "in", "page": 71, "ref": "Figure 9-12"}
+{"id": "field-61", "what": "labelled height from TILES to the top face of the FLOWER top ring", "unit": "in", "page": 71, "ref": "Figure 9-12"}
+{"id": "field-62", "what": "labelled height from the top face of the FLOWER top ring to the top of the backstop", "unit": "in", "page": 71, "ref": "Figure 9-12"}
+{"id": "field-63", "what": "labelled Retrieval Opening height, from TILES to the underside of the middle ring", "unit": "in", "page": 71, "ref": "Figure 9-12"}
+{"id": "field-64", "what": "labelled horizontal distance from the open edge of the bottom ring to the square extrusion", "unit": "in", "page": 71, "ref": "Figure 9-12"}
+{"id": "field-65", "what": "labelled Thickness of Bottom Ring of a FLOWER", "unit": "in", "page": 71, "ref": "Figure 9-12"}
+{"id": "field-66", "what": "labelled horizontal distance from the FLOWER opening center to the outer edge of the top ring on the side away from the backstop", "unit": "in", "page": 71, "ref": "Figure 9-12"}
+{"id": "field-67", "what": "labelled horizontal distance from the FLOWER opening center to the inner face of the backstop's middle segment", "unit": "in", "page": 71, "ref": "Figure 9-12"}
+{"id": "field-68", "what": "labelled perpendicular distance from a diagonal line through the FLOWER opening center to the parallel line at the backstop's angled segment", "unit": "in", "page": 71, "ref": "Figure 9-12"}
+{"id": "field-79", "what": "NECTAR staged in each upward-tilted CELL at the start", "unit": "balls", "page": 81, "ref": "Figure 10-2"}
+{"id": "field-80", "what": "NECTAR staged in each ALLIANCE AREA at the start", "unit": "balls", "page": 81, "ref": "Figure 10-2"}
+{"id": "field-89", "what": "order, left to right in the overhead view, of the tag IDs on the red far-side CELL", "unit": "", "page": 75, "ref": "Figure 9-17"}
+{"id": "field-90", "what": "order, left to right in the overhead view, of the tag IDs on the red audience-side CELL", "unit": "", "page": 75, "ref": "Figure 9-17"}
+{"id": "field-91", "what": "order, left to right in the overhead view, of the tag IDs on the blue audience-side CELL", "unit": "", "page": 75, "ref": "Figure 9-17"}
+{"id": "field-92", "what": "order, left to right in the overhead view, of the tag IDs on the blue far-side CELL", "unit": "", "page": 75, "ref": "Figure 9-17"}
+{"id": "field-93", "what": "labelled side length of an AprilTag square in the cluster drawing", "unit": "in", "page": 73, "ref": "Figure 9-15"}
+{"id": "field-94", "what": "labelled distance along the cluster from its center to the centerline of each inner tag", "unit": "in", "page": 73, "ref": "Figure 9-15"}
+{"id": "field-95", "what": "labelled distance along the cluster from its center to the centerline of each outer tag", "unit": "in", "page": 73, "ref": "Figure 9-15"}
+{"id": "field-96", "what": "labelled distance along the cluster from its center to the center of a Reference Hole", "unit": "in", "page": 73, "ref": "Figure 9-15"}
+{"id": "field-97", "what": "labelled distance from the cluster's horizontal centerline down to the line of the Reference Hole centers", "unit": "in", "page": 73, "ref": "Figure 9-15"}
+{"id": "field-98", "what": "labelled diameter of a cluster Reference Hole", "unit": "in", "page": 73, "ref": "Figure 9-15"}
+{"id": "field-99", "what": "labelled distance from the Front of Cell to the Centerline of Reference Holes on the cell bottom", "unit": "in", "page": 73, "ref": "Figure 9-15"}
+{"id": "score-40", "what": "BOTTOM labels per FLOWER when both colors are present, as drawn", "unit": "label", "page": 87, "ref": "Figure 10-5"}
+{"id": "score-41", "what": "whether one NECTAR alone in a FLOWER can be both top and bottom", "unit": "", "page": 87, "ref": "Figure 10-5"}
+{"id": "score-42", "what": "whether a NECTAR resting on top of a ball fully above the top ring counts", "unit": "", "page": 87, "ref": "Figure 10-5"}
+{"id": "score-48", "what": "LEAVE points in AUTO", "unit": "points", "page": 89, "ref": "Table 10-2"}
+{"id": "score-49", "what": "PARK points in AUTO", "unit": "points", "page": 89, "ref": "Table 10-2"}
+{"id": "score-50", "what": "PARK points in TELEOP", "unit": "points", "page": 89, "ref": "Table 10-2"}
+{"id": "score-51", "what": "points per HIVE TIP in AUTO", "unit": "points", "page": 89, "ref": "Table 10-2"}
+{"id": "score-52", "what": "points per HIVE TIP in TELEOP", "unit": "points", "page": 89, "ref": "Table 10-2"}
+{"id": "score-53", "what": "points per element remaining in the CELL", "unit": "points", "page": 89, "ref": "Table 10-2"}
+{"id": "score-54", "what": "points for the Bottom NECTAR Bonus", "unit": "points", "page": 89, "ref": "Table 10-2"}
+{"id": "score-55", "what": "points per element in an owned FLOWER", "unit": "points", "page": 89, "ref": "Table 10-2"}
+{"id": "score-56", "what": "points per element in the GARDEN", "unit": "points", "page": 89, "ref": "Table 10-2"}
+{"id": "score-57", "what": "ranking points for the SWARM RP", "unit": "RP", "page": 89, "ref": "Table 10-2"}
+{"id": "score-58", "what": "ranking points for the lower-threshold POLLINATOR RP", "unit": "RP", "page": 89, "ref": "Table 10-2"}
+{"id": "score-59", "what": "ranking points for the POLLINATOR 2 RP", "unit": "RP", "page": 89, "ref": "Table 10-2"}
+{"id": "score-60", "what": "ranking points for a win", "unit": "RP", "page": 89, "ref": "Table 10-2"}
+{"id": "score-61", "what": "ranking points for a tie", "unit": "RP", "page": 89, "ref": "Table 10-2"}
+{"id": "score-62", "what": "SWARM RP threshold at Regional Championships", "unit": "points", "page": 89, "ref": "Table 10-3"}
+{"id": "score-63", "what": "POLLINATOR 1 RP threshold at Regional Championships", "unit": "TIPS", "page": 89, "ref": "Table 10-3"}
+{"id": "score-64", "what": "POLLINATOR 2 RP threshold at Regional Championships", "unit": "TIPS", "page": 89, "ref": "Table 10-3"}
+{"id": "score-65", "what": "SWARM RP threshold at events other than championships", "unit": "points", "page": 89, "ref": "Table 10-3"}
+{"id": "score-66", "what": "POLLINATOR 1 RP threshold at events other than championships", "unit": "TIPS", "page": 89, "ref": "Table 10-3"}
+{"id": "score-67", "what": "POLLINATOR 2 RP threshold at events other than championships", "unit": "TIPS", "page": 89, "ref": "Table 10-3"}

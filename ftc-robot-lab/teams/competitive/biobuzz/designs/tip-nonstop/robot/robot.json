@@ -1,0 +1,32 @@
+{
+ "modules": {
+  "launcher": {"path": "../cad", "rest": "empty",
+   "drop": ["cross rail *", "bench stand *", "screw stand *", "nut stand *", "fit coupon *", "keepout *"]},
+  "intake": {"path": "intake/cad", "rest": "empty", "drop": ["keepout *", "fit coupon*"]},
+  "drive": {"path": "drive/cad", "rest": "empty", "drop": ["keepout *", "fit coupon*"]}
+ },
+ "poses": {
+  "start": {},
+  "pollen on tiles": {"intake": "small pollen floor"},
+  "pollen under roller": {"intake": "small pollen roller"},
+  "pollen at entrance": {"launcher": "small pollen entrance"},
+  "pollen at roller 3": {"launcher": "small pollen roller 3"},
+  "four pollen": {"launcher": "full queue big pollen"},
+  "pollen leaving": {"launcher": "small pollen leaving"},
+  "nectar on tiles": {"intake": "big nectar floor"},
+  "nectar under roller": {"intake": "big nectar roller"},
+  "nectar in funnel": {"launcher": "big nectar in funnel"},
+  "nectar at entrance": {"launcher": "big nectar entrance"},
+  "three nectar": {"launcher": "three big nectar"},
+  "nectar hood halfway": {"launcher": "big nectar hood halfway"},
+  "nectar leaving": {"launcher": "big nectar leaving"},
+  "gate half": {"launcher": "gate half"},
+  "gate open": {"launcher": "gate open"},
+  "hood out": {"launcher": "hood out"}
+ },
+ "start": ["start"],
+ "wheels": ["drive: * wheel"],
+ "count": {"motors": "REV-41-(1600|1291)", "servos": "REV-41-3334"},
+ "apart": ["REV-31-1595", "REV-31-1387"],
+ "ok": []
+}

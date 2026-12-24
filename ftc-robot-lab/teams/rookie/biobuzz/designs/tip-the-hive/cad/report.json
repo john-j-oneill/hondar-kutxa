@@ -1,0 +1,1439 @@
+{
+ "printer": "Bambu P2S",
+ "total": {
+  "printed_parts": 44,
+  "grams": 1396,
+  "hours": 49.3
+ },
+ "problems": [],
+ "notes": [
+  "squeeze: flap roller overlaps ball 1 (floor pickup S) by up to 63.5 mm3: floor pickup S",
+  "squeeze: flap roller overlaps ball 1 (flower pickup S) by up to 197.0 mm3: flower pickup S",
+  "squeeze: flap roller overlaps ball above (flower pickup S) by up to 1087.7 mm3: flower pickup S",
+  "squeeze: flap roller overlaps ball 1 (on lip S) by up to 961.4 mm3: on lip S",
+  "squeeze: floor lip overlaps ball 1 (on lip S) by up to 481.5 mm3: on lip S",
+  "squeeze: flap roller overlaps ball 4 (four held S) by up to 952.2 mm3: four held S",
+  "squeeze: flap roller overlaps ball 1 (floor pickup L) by up to 416.3 mm3: floor pickup L",
+  "squeeze: flap roller overlaps ball 1 (flower pickup L) by up to 656.6 mm3: flower pickup L",
+  "squeeze: flap roller overlaps ball above (flower pickup L) by up to 1352.9 mm3: flower pickup L",
+  "squeeze: flap roller overlaps ball 1 (on lip L) by up to 2126.0 mm3: on lip L",
+  "squeeze: floor lip overlaps ball 1 (on lip L) by up to 800.7 mm3: on lip L",
+  "squeeze: flap roller overlaps ball 4 (four held L) by up to 2582.2 mm3: four held L",
+  "squeeze: floor lip overlaps ball 4 (four held L) by up to 1371.8 mm3: four held L",
+  "close: left channel wall front to sprung plate, 0.0 mm",
+  "close: left channel wall front to plate entry ramp, 0.4 mm",
+  "close: right channel wall front to sprung plate, 0.0 mm",
+  "close: right channel wall front to plate entry ramp, 0.4 mm",
+  "close: gate servo to gate servo arm, 0.0 mm"
+ ],
+ "printed": [
+  {
+   "name": "flap roller",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    57.6,
+    57.6,
+    76.0
+   ],
+   "overhang_mm2": 0,
+   "file": "flap-roller.stl",
+   "grams": 26.1,
+   "minutes": 121
+  },
+  {
+   "name": "upper roller sleeve",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    20.0,
+    20.0,
+    84.4
+   ],
+   "overhang_mm2": 13,
+   "file": "upper-roller-sleeve.stl",
+   "grams": 21.5,
+   "minutes": 66
+  },
+  {
+   "name": "conveyor belt",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    218.1,
+    216.6,
+    76.0
+   ],
+   "overhang_mm2": 0,
+   "file": "conveyor-belt.stl",
+   "grams": 110.3,
+   "minutes": 378
+  },
+  {
+   "name": "left channel wall front",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    194.1,
+    237.9,
+    10.0
+   ],
+   "overhang_mm2": 37,
+   "file": "left-channel-wall-front.stl",
+   "grams": 113.9,
+   "minutes": 193
+  },
+  {
+   "name": "left channel wall rear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    158.1,
+    117.9,
+    10.0
+   ],
+   "overhang_mm2": 50,
+   "file": "left-channel-wall-rear.stl",
+   "grams": 55.3,
+   "minutes": 102
+  },
+  {
+   "name": "left wall splice",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    28.0,
+    32.0,
+    4.0
+   ],
+   "overhang_mm2": 92,
+   "file": "left-wall-splice.stl",
+   "grams": 3.4,
+   "minutes": 9
+  },
+  {
+   "name": "left tension shim upper",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    15.3,
+    17.8,
+    7.0
+   ],
+   "overhang_mm2": 0,
+   "file": "left-tension-shim-upper.stl",
+   "grams": 0.7,
+   "minutes": 3
+  },
+  {
+   "name": "left tension shim lower",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    15.3,
+    17.8,
+    7.0
+   ],
+   "overhang_mm2": 0,
+   "file": "left-tension-shim-lower.stl",
+   "grams": 0.7,
+   "minutes": 3
+  },
+  {
+   "name": "right channel wall front",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    194.1,
+    237.9,
+    10.0
+   ],
+   "overhang_mm2": 37,
+   "file": "right-channel-wall-front.stl",
+   "grams": 113.9,
+   "minutes": 194
+  },
+  {
+   "name": "right channel wall rear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    160.3,
+    169.9,
+    10.0
+   ],
+   "overhang_mm2": 50,
+   "file": "right-channel-wall-rear.stl",
+   "grams": 75.4,
+   "minutes": 136
+  },
+  {
+   "name": "right wall splice",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    28.0,
+    32.0,
+    4.0
+   ],
+   "overhang_mm2": 92,
+   "file": "right-wall-splice.stl",
+   "grams": 3.4,
+   "minutes": 10
+  },
+  {
+   "name": "right tension shim upper",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    15.3,
+    17.8,
+    7.0
+   ],
+   "overhang_mm2": 0,
+   "file": "right-tension-shim-upper.stl",
+   "grams": 0.7,
+   "minutes": 3
+  },
+  {
+   "name": "right tension shim lower",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    15.3,
+    17.8,
+    7.0
+   ],
+   "overhang_mm2": 0,
+   "file": "right-tension-shim-lower.stl",
+   "grams": 0.7,
+   "minutes": 3
+  },
+  {
+   "name": "floor lip",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    14.0,
+    23.0,
+    90.6
+   ],
+   "overhang_mm2": 34,
+   "file": "floor-lip.stl",
+   "grams": 6.5,
+   "minutes": 39
+  },
+  {
+   "name": "belt bed",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    84.8,
+    236.0,
+    9.0
+   ],
+   "overhang_mm2": 46,
+   "file": "belt-bed.stl",
+   "grams": 80.5,
+   "minutes": 130
+  },
+  {
+   "name": "sprung plate",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    113.0,
+    207.0,
+    6.0
+   ],
+   "overhang_mm2": 0,
+   "file": "sprung-plate.stl",
+   "grams": 39.0,
+   "minutes": 71
+  },
+  {
+   "name": "plate entry ramp",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    24.1,
+    51.6,
+    84.2
+   ],
+   "overhang_mm2": 0,
+   "file": "plate-entry-ramp.stl",
+   "grams": 17.0,
+   "minutes": 47
+  },
+  {
+   "name": "left side plate front",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    85.0,
+    187.0,
+    10.0
+   ],
+   "overhang_mm2": 0,
+   "file": "left-side-plate-front.stl",
+   "grams": 73.5,
+   "minutes": 127
+  },
+  {
+   "name": "left side plate rear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    170.0,
+    215.0,
+    10.0
+   ],
+   "overhang_mm2": 25,
+   "file": "left-side-plate-rear.stl",
+   "grams": 131.2,
+   "minutes": 207
+  },
+  {
+   "name": "right side plate front",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    85.0,
+    187.0,
+    10.0
+   ],
+   "overhang_mm2": 0,
+   "file": "right-side-plate-front.stl",
+   "grams": 73.5,
+   "minutes": 127
+  },
+  {
+   "name": "right side plate rear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    170.0,
+    215.0,
+    10.0
+   ],
+   "overhang_mm2": 25,
+   "file": "right-side-plate-rear.stl",
+   "grams": 126.7,
+   "minutes": 207
+  },
+  {
+   "name": "left nose brace",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    105.1,
+    14.0,
+    24.0
+   ],
+   "overhang_mm2": 50,
+   "file": "left-nose-brace.stl",
+   "grams": 24.0,
+   "minutes": 42
+  },
+  {
+   "name": "left low brace",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    105.1,
+    14.0,
+    24.0
+   ],
+   "overhang_mm2": 50,
+   "file": "left-low-brace.stl",
+   "grams": 24.0,
+   "minutes": 42
+  },
+  {
+   "name": "left high brace",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    105.1,
+    14.0,
+    24.0
+   ],
+   "overhang_mm2": 50,
+   "file": "left-high-brace.stl",
+   "grams": 25.2,
+   "minutes": 54
+  },
+  {
+   "name": "right nose brace",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    105.1,
+    14.0,
+    24.0
+   ],
+   "overhang_mm2": 50,
+   "file": "right-nose-brace.stl",
+   "grams": 24.0,
+   "minutes": 42
+  },
+  {
+   "name": "right low brace",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    105.1,
+    14.0,
+    24.0
+   ],
+   "overhang_mm2": 50,
+   "file": "right-low-brace.stl",
+   "grams": 24.0,
+   "minutes": 42
+  },
+  {
+   "name": "right high brace",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    105.1,
+    14.0,
+    24.0
+   ],
+   "overhang_mm2": 50,
+   "file": "right-high-brace.stl",
+   "grams": 25.2,
+   "minutes": 53
+  },
+  {
+   "name": "left front bench foot",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    28.0,
+    44.0,
+    28.0
+   ],
+   "overhang_mm2": 53,
+   "file": "left-front-bench-foot.stl",
+   "grams": 9.6,
+   "minutes": 24
+  },
+  {
+   "name": "left rear bench foot",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    28.0,
+    44.0,
+    28.0
+   ],
+   "overhang_mm2": 53,
+   "file": "left-rear-bench-foot.stl",
+   "grams": 9.6,
+   "minutes": 24
+  },
+  {
+   "name": "right front bench foot",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    28.0,
+    44.0,
+    28.0
+   ],
+   "overhang_mm2": 54,
+   "file": "right-front-bench-foot.stl",
+   "grams": 9.6,
+   "minutes": 24
+  },
+  {
+   "name": "right rear bench foot",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    28.0,
+    44.0,
+    28.0
+   ],
+   "overhang_mm2": 54,
+   "file": "right-rear-bench-foot.stl",
+   "grams": 9.6,
+   "minutes": 24
+  },
+  {
+   "name": "motor gear pulley",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    32.9,
+    32.9,
+    20.4
+   ],
+   "overhang_mm2": 0,
+   "file": "motor-gear-pulley.stl",
+   "grams": 7.8,
+   "minutes": 25
+  },
+  {
+   "name": "upper roller gear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    63.0,
+    63.0,
+    21.5
+   ],
+   "overhang_mm2": 12,
+   "file": "upper-roller-gear.stl",
+   "grams": 22.2,
+   "minutes": 48
+  },
+  {
+   "name": "flap pulley",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    57.0,
+    57.0,
+    21.4
+   ],
+   "overhang_mm2": 12,
+   "file": "flap-pulley.stl",
+   "grams": 20.5,
+   "minutes": 60
+  },
+  {
+   "name": "flap spacer left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.0,
+    12.0,
+    119.2
+   ],
+   "overhang_mm2": 21,
+   "file": "flap-spacer-left.stl",
+   "grams": 9.1,
+   "minutes": 54
+  },
+  {
+   "name": "flap spacer middle",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.0,
+    12.0,
+    38.8
+   ],
+   "overhang_mm2": 43,
+   "file": "flap-spacer-middle.stl",
+   "grams": 2.9,
+   "minutes": 17
+  },
+  {
+   "name": "flap spacer right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.0,
+    12.0,
+    58.8
+   ],
+   "overhang_mm2": 64,
+   "file": "flap-spacer-right.stl",
+   "grams": 4.4,
+   "minutes": 26
+  },
+  {
+   "name": "motor shaft cup",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    10.0,
+    10.0,
+    7.8
+   ],
+   "overhang_mm2": 28,
+   "file": "motor-shaft-cup.stl",
+   "grams": 0.3,
+   "minutes": 3
+  },
+  {
+   "name": "intake motor mount",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    66.4,
+    76.4,
+    27.5
+   ],
+   "overhang_mm2": 46,
+   "file": "intake-motor-mount.stl",
+   "grams": 15.8,
+   "minutes": 47
+  },
+  {
+   "name": "motor end guard",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    35.4,
+    68.0,
+    30.0
+   ],
+   "overhang_mm2": 10,
+   "file": "motor-end-guard.stl",
+   "grams": 15.0,
+   "minutes": 36
+  },
+  {
+   "name": "gate finger",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    68.0,
+    24.0,
+    5.0
+   ],
+   "overhang_mm2": 32,
+   "file": "gate-finger.stl",
+   "grams": 4.7,
+   "minutes": 10
+  },
+  {
+   "name": "gate servo bracket",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    52.6,
+    61.9,
+    24.5
+   ],
+   "overhang_mm2": 25,
+   "file": "gate-servo-bracket.stl",
+   "grams": 7.7,
+   "minutes": 25
+  },
+  {
+   "name": "fit coupon petg",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    80.0,
+    60.0,
+    9.0
+   ],
+   "overhang_mm2": 0,
+   "file": "fit-coupon-petg.stl",
+   "grams": 25.3,
+   "minutes": 56
+  },
+  {
+   "name": "fit coupon tpu",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    12.0,
+    12.0,
+    15.0
+   ],
+   "overhang_mm2": 0,
+   "file": "fit-coupon-tpu.stl",
+   "grams": 1.2,
+   "minutes": 6
+  }
+ ],
+ "bought": [
+  {
+   "name": "flap axle 8mm rod",
+   "part": "walmart-14691867887 8 mm rod, cut to 330",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 flap axle left",
+   "part": "walmart-15065414976 608",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 upper roller left",
+   "part": "walmart-15065414976 608",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 lower roller left",
+   "part": "walmart-15065414976 608",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 tension idler left",
+   "part": "walmart-15065414976 608",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 flap axle right",
+   "part": "walmart-15065414976 608",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 upper roller right",
+   "part": "walmart-15065414976 608",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 lower roller right",
+   "part": "walmart-15065414976 608",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 tension idler right",
+   "part": "walmart-15065414976 608",
+   "basis": "sourced"
+  },
+  {
+   "name": "upper roller 8mm rod",
+   "part": "walmart-14691867887 8 mm rod, cut to 123",
+   "basis": "sourced"
+  },
+  {
+   "name": "lower roller 8mm rod",
+   "part": "walmart-14691867887 8 mm rod, cut to 99",
+   "basis": "sourced"
+  },
+  {
+   "name": "tension idler 8mm rod",
+   "part": "walmart-14691867887 8 mm rod, cut to 99",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 motor shaft",
+   "part": "walmart-15065414976 608",
+   "basis": "sourced"
+  },
+  {
+   "name": "motor hex shaft",
+   "part": "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 40",
+   "basis": "sourced"
+  },
+  {
+   "name": "intake motor",
+   "part": "REV-41-1600 with the 5:1 cartridge (REV-41-1603)",
+   "basis": "sourced"
+  },
+  {
+   "name": "round belt",
+   "part": "walmart-6740950971 5 mm PU round belt, welded",
+   "basis": "assumed"
+  },
+  {
+   "name": "gate servo",
+   "part": "REV-41-3334",
+   "basis": "sourced"
+  },
+  {
+   "name": "gate servo arm",
+   "part": "REV-41-1820 aluminium double servo arm",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw 01 M3x8 finger to arm",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 02 M3x8 finger to arm",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 03 in upper roller sleeve",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "grub screw upper roller sleeve",
+   "part": "M3x4 grub screw (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 04 in upper roller gear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "grub screw upper roller gear",
+   "part": "M3x4 grub screw (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 05 in flap pulley",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "grub screw flap pulley",
+   "part": "M3x4 grub screw (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 06 M3x8 guard",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 07 M3x8 guard",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 08 M3x8 splice",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 09 in left channel wall front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 10 M3x8 splice",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 11 in left channel wall front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 12 M3x8 splice",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 13 in left channel wall rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 14 M3x8 splice",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 15 in left channel wall rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 16 M3x8 splice",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 17 in right channel wall front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 18 M3x8 splice",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 19 in right channel wall front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 20 M3x8 splice",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 21 in right channel wall rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 22 M3x8 splice",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 23 in right channel wall rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 24 M3x12 brace to wall",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 25 in left nose brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 26 M3x12 plate to brace",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 27 in left nose brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 28 M3x12 brace to wall",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 29 in left nose brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 30 M3x12 plate to brace",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 31 in left nose brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 32 M3x12 brace to wall",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 33 in left low brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 34 M3x12 plate to brace",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 35 in left low brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 36 M3x12 brace to wall",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 37 in left low brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 38 M3x12 plate to brace",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 39 in left low brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 40 M3x12 brace to wall",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 41 in left high brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 42 M3x12 plate to brace",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 43 in left high brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 44 M3x12 brace to wall",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 45 in left high brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 46 M3x12 plate to brace",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 47 in left high brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 48 M3x12 brace to wall",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 49 in right nose brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 50 M3x12 plate to brace",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 51 in right nose brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 52 M3x12 brace to wall",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 53 in right nose brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 54 M3x12 plate to brace",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 55 in right nose brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 56 M3x12 brace to wall",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 57 in right low brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 58 M3x12 plate to brace",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 59 in right low brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 60 M3x12 brace to wall",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 61 in right low brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 62 M3x12 plate to brace",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 63 in right low brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 64 M3x12 brace to wall",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 65 in right high brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 66 M3x12 plate to brace",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 67 in right high brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 68 M3x12 brace to wall",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 69 in right high brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 70 M3x12 plate to brace",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 71 in right high brace",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 72 M3x12 bed",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 73 in belt bed",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 74 M3x12 bed",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 75 in belt bed",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 76 M3x12 bed",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 77 in belt bed",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 78 M3x12 bed",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 79 in belt bed",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 80 M3x8 lap",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 81 in left side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 82 M3x8 lap",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 83 in left side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 84 M3x8 lap",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 85 in right side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 86 M3x8 lap",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 87 in right side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 88 M3x12 foot",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 89 in left side plate front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 90 M3x12 foot",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 91 in left side plate front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 92 M3x12 foot",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 93 in left side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 94 M3x12 foot",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 95 in left side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 96 M3x12 foot",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 97 in right side plate front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 98 M3x12 foot",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 99 in right side plate front",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 100 M3x12 foot",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 101 in right side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 102 M3x12 foot",
+   "part": "ebay-168480201567 M3x12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 103 in right side plate rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 104 M3x8 motor",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 105 M3x8 motor",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 106 M3x30 mount",
+   "part": "M3x30 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 107 in right channel wall rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 108 M3x30 mount",
+   "part": "M3x30 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 109 in right channel wall rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 110 M3x8 servo",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 111 in gate servo bracket",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 112 M3x8 servo",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 113 in gate servo bracket",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 114 M3x8 bracket",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 115 in left channel wall rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 116 M3x8 bracket",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert 117 in left channel wall rear",
+   "part": "walmart-14560424380 M3 heat-set insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 118 M3x8 band peg",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 119 M3x8 band peg",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 120 M3x8 band peg",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw 121 M3x8 band peg",
+   "part": "ebay-168480201567 M3x8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band left 105 gap 63.5",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band left 185 gap 63.5",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band right 105 gap 63.5",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band right 185 gap 63.5",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band left 105 gap 67.3",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band left 185 gap 67.3",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band right 105 gap 67.3",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band right 185 gap 67.3",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band left 105 gap 74.9",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band left 185 gap 74.9",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band right 105 gap 74.9",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band right 185 gap 74.9",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band left 105 gap 76.2",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band left 185 gap 76.2",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band right 105 gap 76.2",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "rubber band right 185 gap 76.2",
+   "part": "#32 rubber band, about 0.3 N pull as fitted (to choose)",
+   "basis": "assumed"
+  }
+ ]
+}

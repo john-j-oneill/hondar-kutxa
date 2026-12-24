@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mechanism CAD</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f5f3;--panel:#fff;--ink:#1d2320;--soft:#5c6761;--line:#cfd5d1;--on:#1f5f4a;--onink:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#171b19;--panel:#212724;--ink:#e8ece9;--soft:#a3aea8;--line:#3a433e;--on:#7fc7a9;--onink:#10201a}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif}
+header{padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+select,button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-height:36px}select{background:var(--panel)}
+button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}button:focus-visible,select:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+.set{display:flex;gap:6px;flex-wrap:wrap}main{flex:1;position:relative;min-height:0}canvas{position:absolute;inset:0;display:block;touch-action:none}
+#info{position:absolute;left:14px;bottom:12px;color:var(--soft);pointer-events:none;max-width:calc(100% - 28px);background:color-mix(in srgb,var(--panel) 88%,transparent);padding:6px 10px;border-radius:6px}#key{position:absolute;right:14px;top:12px;font-size:13px;color:var(--soft);pointer-events:none;background:color-mix(in srgb,var(--panel) 88%,transparent);padding:6px 10px;border-radius:6px}#key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}@media(max-width:600px){#key{display:none}}#info b{color:var(--ink)}
+</style></head><body><header><select id="robot" aria-label="Mechanism"></select><select id="pose" aria-label="Position"></select><div class="set" id="views"></div><button id="see" aria-pressed="false">See through printed parts</button><button id="ball" aria-pressed="true">Game pieces</button><button id="back" hidden>Show hidden parts</button></header>
+<main><div id="info"></div><div id="key"></div></main><script>/*BUNDLE*/</script><script>
+const DATA=/*DATA*/,$=i=>document.getElementById(i),main=document.querySelector('main');
+const HUE={printed:'#7f9fb8',soft:'#1f9aa0',bought:'#d9822b',ball:'#f0c419',field:'#8d7bb5'},NAME={printed:'printed',soft:'flexible',bought:'bought',ball:'game piece',field:'field'};
+const Geo=Object.getPrototypeOf(T.BoxGeometry),Attr=Object.getPrototypeOf(Object.getPrototypeOf(new T.BoxGeometry().attributes.position)).constructor;
+const raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,5,8000),r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});main.prepend(r.domElement);
+cam.up.set(0,0,1);const ctl=new T.OrbitControls(cam,r.domElement);scene.add(new T.HemisphereLight(0xffffff,0x7a8078,2));const sun=new T.DirectionalLight(0xffffff,1.8);sun.position.set(300,500,800);scene.add(sun);const sun2=new T.DirectionalLight(0xffffff,.7);sun2.position.set(-500,-300,200);scene.add(sun2);
+let root=new T.Group(),box=new T.Box3(),gone=new Set();const st={r:0,p:'',v:'corner',s:false,b:true};
+for(const d of DATA)for(const p of d.parts){let g=new Geo();g.setAttribute('position',new Attr(new Float32Array(raw(p.v)),3));g.setIndex(new Attr(new Uint32Array(raw(p.i)),1));g=g.toNonIndexed();g.computeVertexNormals();p.g=g;p.e=new T.EdgesGeometry(g,28)}
+function build(){const D=DATA[st.r];if(!(st.p in D.poses))st.p=Object.keys(D.poses)[0];const pose=D.poses[st.p],hits=D.hits.filter(h=>h.poses.includes(st.p)),red=new Set(hits.flatMap(h=>h.parts));scene.remove(root);root=new T.Group();scene.add(root);box=new T.Box3();
+ for(const p of D.parts){if(p.poses&&!p.poses.includes(st.p)||gone.has(p.name)||!st.b&&(p.kind=='ball'||p.kind=='field'))continue;const k=p.soft?'soft':p.kind,see=k=='field'||st.s&&k=='printed';
+  const m=new T.Mesh(p.g,new T.MeshLambertMaterial({color:red.has(p.name)?'#f0141e':HUE[k],transparent:see,opacity:see?.25:1,depthWrite:!see}));m.add(new T.LineSegments(p.e,new T.LineBasicMaterial({color:0x20262a,transparent:true,opacity:see?.35:.55})));m.userData=p;
+  const x=p.moves&&pose[p.moves];if(x){m.matrixAutoUpdate=false;m.matrix.set(...x,0,0,0,1)}root.add(m);m.updateMatrixWorld(true);if(k!='field')box.union(new T.Box3().setFromObject(m,true))}
+ const s=box.getSize(new T.Vector3());$('info').innerHTML='';for(const t of [`${[s.x,s.y,s.z].map(v=>v.toFixed(0)).join(' x ')} mm. Hover or tap a part for its name. Double-click to hide it.`,hits.length?'Overlapping here: '+hits.map(h=>h.parts.join(' + ')).join('; '):'']){const e=document.createElement('div');e.textContent=t;$('info').append(e)}$('back').hidden=!gone.size;ui()}
+function look(){const c=box.getCenter(new T.Vector3()),d={corner:[1,1,.7],back:[-1,-1,.7],side:[1,0,.05],cut:[1,0,.05],front:[0,1,.05],top:[.001,-.01,1]}[st.v],k=Math.max(1,1.1*main.clientHeight/main.clientWidth);cam.position.copy(c).addScaledVector(new T.Vector3(...d).normalize(),box.getSize(new T.Vector3()).length()*1.75*k);ctl.target.copy(c);ctl.update();ui()}
+function ui(){$('pose').replaceChildren(...Object.keys(DATA[st.r].poses).map(n=>new Option('Position: '+n.replace(/[_-]/g,' '),n)));$('pose').value=st.p;$('views').replaceChildren(...['corner','back','side','front','top'].map(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',st.v==n);b.onclick=()=>{st.v=n;look()};return b}));$('see').setAttribute('aria-pressed',st.s);$('ball').setAttribute('aria-pressed',st.b)}
+for(const [k,c] of Object.entries(HUE)){const d=document.createElement('div'),i=document.createElement('i');i.style.background=c;d.append(i,NAME[k]);$('key').append(d)}
+DATA.forEach((d,i)=>$('robot').add(new Option(d.label,i)));$('robot').onchange=e=>{st.r=+e.target.value;st.p='';gone.clear();build();look()};$('pose').onchange=e=>{st.p=e.target.value;build()};$('see').onclick=()=>{st.s=!st.s;build()};$('ball').onclick=()=>{st.b=!st.b;build()};$('back').onclick=()=>{gone.clear();build()};
+const ray=new T.Raycaster(),mp=new T.Vector2();function hit(e){const q=r.domElement.getBoundingClientRect();mp.set((e.clientX-q.left)/q.width*2-1,1-(e.clientY-q.top)/q.height*2);ray.setFromCamera(mp,cam);return ray.intersectObject(root,true).find(x=>x.object.userData.name)?.object.userData}
+function pick(e){const p=hit(e);if(p)$('info').firstChild.textContent=`${p.name} (${NAME[p.soft?'soft':p.kind]}${p.note?', '+p.note:''})`}
+r.domElement.addEventListener('pointermove',pick);r.domElement.addEventListener('pointerdown',pick);r.domElement.addEventListener('dblclick',e=>{const p=hit(e);if(p){gone.add(p.name);build()}});
+function size(){r.setPixelRatio(devicePixelRatio);r.setSize(main.clientWidth,main.clientHeight);cam.aspect=main.clientWidth/main.clientHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',size);const h=new URLSearchParams(location.hash.slice(1));if(h.has('r'))st.r=+h.get('r');if(h.has('p'))st.p=h.get('p');if(h.has('v'))st.v=h.get('v');st.s=h.has('s');$('robot').value=st.r;size();build();look();
+r.setAnimationLoop(()=>{ctl.update();r.render(scene,cam)});
+</script></body></html>

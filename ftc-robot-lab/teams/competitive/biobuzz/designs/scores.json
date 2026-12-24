@@ -1,0 +1,83 @@
+{
+ "weights": {
+  "C1": 15,
+  "C2": 30,
+  "C3": 15,
+  "C4": 10,
+  "C5": 15,
+  "C6": 5,
+  "C7": 10
+ },
+ "round": 1,
+ "shared": [
+  "C5",
+  "C6",
+  "C7"
+ ],
+ "share": {
+  "tip-nonstop": 1,
+  "tip-then-flowers": 1,
+  "one-tip-flowers": 0.809,
+  "flower-keeper": 0.43
+ },
+ "scores": {
+  "tip-nonstop": {
+   "C1": 0,
+   "C2": 4,
+   "C3": 2.9,
+   "C4": 3,
+   "C5": 2,
+   "C6": 5,
+   "C7": 0
+  },
+  "tip-then-flowers": {
+   "C1": 1.9,
+   "C2": 3.5,
+   "C3": 2.9,
+   "C4": 3,
+   "C5": 3,
+   "C6": 2,
+   "C7": 0
+  },
+  "one-tip-flowers": {
+   "C1": 1.2,
+   "C2": 1.5,
+   "C3": 2.5,
+   "C4": 3,
+   "C5": 1,
+   "C6": 2,
+   "C7": 0
+  },
+  "flower-keeper": {
+   "C1": 1.9,
+   "C2": 1,
+   "C3": 0.5,
+   "C4": 0,
+   "C5": 3,
+   "C6": 3,
+   "C7": 0
+  }
+ },
+ "what_if": {
+  "one-tip-flowers' gate not counted, as its reviewer did": {
+   "one-tip-flowers": {
+    "C5": 2
+   }
+  },
+  "flower-keeper's reliability as its reviewer scored it": {
+   "flower-keeper": {
+    "C5": 2
+   }
+  },
+  "tip-then-flowers makes 6 TIPS, not 7, in the high case": {
+   "tip-then-flowers": {
+    "C2": 2.5
+   }
+  },
+  "tip-then-flowers' NECTAR pickup counted as unguided": {
+   "tip-then-flowers": {
+    "C6": 1
+   }
+  }
+ }
+}
