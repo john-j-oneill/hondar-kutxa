@@ -36,3 +36,7 @@ Don't read `notes.md`, other reviews or any scorecard. Write `reviews/rules.md` 
 ## Robot mode
 
 In stage 5 you inspect the finished design. Read the concept's `robot/` folder: `interfaces.md`, `figures.json`, `bom.csv` and `cad/report.json`, and each module's `cad.md`, and write `robot/reviews/rules.md`. Go through the manual's inspection rules one by one, using `figures.json` for size, and the CAD's part list for what is really there. A rule about something nobody has drawn yet, such as signs or wiring, is "can't tell", with what's missing.
+
+## Code mode
+
+In stage 6 you check what the program makes the robot do. Read `robot/software.md`, `robot/code/plan.md` and `robot/code/TeamCode/`, and write `robot/code/reviews/rules.md`. Go through the game's rules on starting, AUTO, the change to driver control, the end of the match, what may be held, launched or touched, and where the robot may go. For each, give the code that keeps to it (file and line), or say that only the driver can.

@@ -4,7 +4,7 @@ ARG BASE=mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03f
 FROM ${BASE}
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends git poppler-utils python3-pip libgl1 libglu1-mesa \
+ && apt-get install -y --no-install-recommends git poppler-utils python3-pip openjdk-21-jdk-headless libgl1 libglu1-mesa \
       prusa-slicer=2.7.2+dfsg-1build2 calculix-ccx=2.21-1 \
  && rm -rf /var/lib/apt/lists/* \
  && pip3 install --break-system-packages --no-cache-dir uv==0.11.32

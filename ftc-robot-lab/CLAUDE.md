@@ -1,6 +1,6 @@
 # FTC robot lab
 
-**End goal:** a complete FTC robot that suits one game and one team's brief: full CAD, print files, bill of materials and assembly steps.
+**End goal:** a complete FTC robot that suits one game and one team's brief: full CAD, print files, bill of materials, assembly steps and the Java that runs it.
 
 **Where things go**
 
@@ -23,6 +23,7 @@ The coach approves each stage before the next one starts. Finish a stage, report
 3. **Kill round.** Reviewers attack every concept. The coach picks one.
 4. **Riskiest mechanism first.** CAD, print and physically test it alone. Real test data comes from the coach.
 5. **Full robot.** CAD, analysis where it matters, print files, bill of materials, assembly steps.
+6. **Robot code.** Java for the FTC SDK, compiled and tested on a pretend robot. Tuning needs the real one.
 
 ## Agents do the work
 
@@ -30,7 +31,7 @@ The coach approves each stage before the next one starts. Finish a stage, report
 - Agents and scripts must work for any game. Anything about one game or team goes in its own folder.
 - Use the cheapest model that passes its checks: Haiku, then Sonnet, then Opus.
 - In OpenCode, those names mean the small, medium and large models, and each agent's model is already set. For figure mode, use `fact-checker-figures`.
-- The stages are described in `pipeline/stage1.md` to `stage5.md`.
+- The stages are described in `pipeline/stage1.md` to `stage6.md`.
 
 ## Running a kill round
 
@@ -58,3 +59,4 @@ The coach approves each stage before the next one starts. Finish a stage, report
 - Unless the brief says otherwise: print the structure, brackets, hoods and intakes, and buy the motors, shafts, bearings, wheels and fasteners.
 - Printed parts should print without supports: overhangs at least 30 degrees from horizontal.
 - Printers, machines and materials come from the brief.
+- Robot code follows `pipeline/code-format.md`, and `scripts/code.py` checks it.

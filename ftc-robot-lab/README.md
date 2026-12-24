@@ -1,6 +1,6 @@
 # FTC robot lab
 
-A set of Claude Code agents that take an FTC game manual and a team's brief, and work toward a finished robot design. It works for any season's game and any team.
+A set of Claude Code agents that take an FTC game manual and a team's brief, and work toward a finished robot design and the Java that runs it. It works for any season's game and any team.
 
 ## Starting a run
 
@@ -58,6 +58,7 @@ The manual is read once per game, and each team adds four more agent runs. Chang
 | `.claude/agents/` | Eleven stage 1 agents. `strategist`, `rules-inspector`, `drive-coach`, `structures` and `assembly` are drafts for stages 3 and 4. |
 | `scripts/` | Splitting the manual, checking agents' work, adding up parts and points |
 | `container/` | The tools at fixed versions, for running this on a server |
+| `scripts/ftcsim/` | The pretend robot that robot code is tested on |
 | `inventory/kits/` | What's in each kit |
 | `games/<GAME>/` | The manual and the facts about the game |
 | `teams/<TEAM>/` | Each team's brief, parts and designs |

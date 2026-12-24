@@ -38,3 +38,7 @@ Write `reviews/driving.md` in the concept's folder, at most one page plus the co
 ## Robot mode
 
 In stage 5 you judge the finished design, not the idea. Read the brief, the concept's `robot/` folder: `interfaces.md`, `figures.json`, `bom.csv` and `cad/report.json`, and each module's `cad.md`, and the pictures you're given. Write `robot/reviews/driving.md`. No scorecard.
+
+## Code mode
+
+In stage 6 you judge what the program is like to drive. Read the brief, `robot/software.md`, `robot/code/plan.md` and the OpModes in `robot/code/TeamCode/`, and write `robot/code/reviews/driving.md`. Think about which thumb is where, what the driver can tell without looking down, what happens on a wrong button, what still works when something breaks, and whether AUTO is worth its risk. No scorecard.

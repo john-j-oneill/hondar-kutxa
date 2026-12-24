@@ -16,3 +16,6 @@ teams/**/cad/view.json
 
 # vendors own these; scripts/library.py downloads them
 inventory/library/
+
+# scripts/code.py downloads the FTC SDK here
+inventory/sdk/
