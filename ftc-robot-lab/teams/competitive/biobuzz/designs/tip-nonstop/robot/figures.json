@@ -1,0 +1,230 @@
+{
+ "size_in": {
+  "start": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "pollen on tiles": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "pollen under roller": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "pollen at entrance": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "pollen at roller 3": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "four pollen": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "pollen leaving": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "nectar on tiles": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "nectar under roller": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "nectar in funnel": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "nectar at entrance": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "three nectar": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "nectar hood halfway": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "nectar leaving": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "gate half": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "gate open": [
+   17.48,
+   17.72,
+   14.97
+  ],
+  "hood out": [
+   17.48,
+   17.72,
+   14.97
+  ]
+ },
+ "limits_in": {
+  "start_in": [
+   18,
+   18,
+   18
+  ],
+  "max_in": [
+   18,
+   24,
+   29
+  ]
+ },
+ "mass_kg": 11.16,
+ "centre_of_mass_mm": [
+  -8.6,
+  -15.5,
+  146.3
+ ],
+ "tips_at_g": {
+  "front": 1.23,
+  "back": 1.04,
+  "right": 1.45,
+  "left": 1.33
+ },
+ "mass_guessed_from_steel": [
+  [
+   365,
+   "intake: top brace"
+  ],
+  [
+   162,
+   "launcher: chain motor to rollers 1 and 2"
+  ],
+  [
+   146,
+   "launcher: gear 60T right"
+  ],
+  [
+   146,
+   "launcher: gear 60T left"
+  ],
+  [
+   100,
+   "intake: chain"
+  ],
+  [
+   68,
+   "launcher: chain roller 2 to 3"
+  ],
+  [
+   61,
+   "intake: roller shaft"
+  ],
+  [
+   43,
+   "launcher: colour sensor"
+  ],
+  [
+   38,
+   "launcher: gear 30T right"
+  ],
+  [
+   38,
+   "launcher: gear 30T left"
+  ],
+  [
+   30,
+   "launcher: servo horn"
+  ],
+  [
+   29,
+   "launcher: shaft roller 3"
+  ]
+ ],
+ "count": {
+  "motors": 8,
+  "servos": 1
+ },
+ "parts_usd": 559.24,
+ "outside_budget_usd": 388.0,
+ "unpriced": [
+  "REV-41-1267 90 mm grip wheel",
+  "REV-41-1327 shaft collar",
+  "REV-41-1326 through bore bearing short",
+  "REV-41-1332 30 tooth gear",
+  "REV-41-1335 60 tooth gear",
+  "REV-41-1347 5 mm hex, 35 mm piece",
+  "REV-41-1362 5 mm hex, cut to length",
+  "REV-41-1600 UltraPlanetary HD Hex",
+  "M3x8 socket head (to choose)",
+  "M3x20 socket head (to choose)",
+  "M3 heat-set insert, 4 long (to choose)",
+  "REV-41-1338 10 tooth #25",
+  "REV-41-1365 #25 chain, 72 links",
+  "REV-41-1365 #25 chain, 30 links",
+  "M3 washer 9 mm OD (to choose)",
+  "M3x25 socket head (to choose)",
+  "M3 hex nut (to choose)",
+  "REV-41-1347 5 mm hex, 30 mm piece",
+  "M3x12 socket head (to choose)",
+  "M3x6 socket head (sold with the horn) (to choose)",
+  "REV-41-3334 Smart Robot Servo V2",
+  "M3 washer 7 mm OD (to choose)",
+  "2.5 mm zip tie (to choose)",
+  "M3 extrusion nut (to choose)",
+  "thin rubber band, single loop, about 1 N at rest (to choose)",
+  "square tube 8 x 8 x 1, aluminium 6061-T6, 301 long (to choose)",
+  "REV-41-1362 5 mm hex, cut to 360",
+  "M3x6 set screw (to choose)",
+  "REV-41-1329 through bore bearing long",
+  "REV-41-1347 5 mm hex, 25 mm piece",
+  "M3x10 socket head (to choose)",
+  "REV-41-1365 #25 chain, 44 links",
+  "REV-41-1432 15 mm extrusion, cut to 322",
+  "M3x6 socket head (to choose)",
+  "REV-41-1432 15 mm extrusion, cut to 298",
+  "REV-41-1432 15 mm extrusion, cut to 300",
+  "M4x18 socket head (to choose)",
+  "REV-41-1348 5 mm hex shaft 90 mm, cut to 50",
+  "REV-41-1348 5 mm hex shaft 90 mm, cut to 54",
+  "REV-41-1348 5 mm hex shaft 90 mm, cut to 37",
+  "REV-41-1339 15 tooth #25 sprocket",
+  "REV-41-1365 #25 chain, 56 links",
+  "M3x16 socket head (to choose)",
+  "REV-31-1302 12V slim battery"
+ ],
+ "filament": {
+  "PETG": {
+   "grams": 2431,
+   "usd": 41.31
+  },
+  "TPU": {
+   "grams": 301,
+   "usd": 12.63
+  },
+  "PLA": {
+   "grams": 109,
+   "usd": 2.18
+  }
+ },
+ "problems": []
+}

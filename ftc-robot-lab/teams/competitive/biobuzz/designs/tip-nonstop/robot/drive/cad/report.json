@@ -1,0 +1,1757 @@
+{
+ "printer": "Bambu H2D, one nozzle",
+ "total": {
+  "printed_parts": 34,
+  "grams": 1289,
+  "hours": 44.5
+ },
+ "problems": [],
+ "notes": [
+  "supports: front inner plate right has 619 mm2 of flat underside in the air",
+  "supports: rear inner plate right has 516 mm2 of flat underside in the air",
+  "supports: front inner plate left has 627 mm2 of flat underside in the air",
+  "supports: rear inner plate left has 491 mm2 of flat underside in the air",
+  "supports: front outer plate right has 240 mm2 of flat underside in the air",
+  "supports: rear outer plate right has 103 mm2 of flat underside in the air",
+  "supports: front outer plate left has 240 mm2 of flat underside in the air",
+  "supports: rear outer plate left has 103 mm2 of flat underside in the air",
+  "supports: camera cradle has 194 mm2 of flat underside in the air"
+ ],
+ "printed": [
+  {
+   "name": "chain shoe right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    13.8,
+    28.0,
+    13.0
+   ],
+   "overhang_mm2": 0,
+   "file": "chain-shoe-right.stl",
+   "grams": 4.2,
+   "minutes": 15
+  },
+  {
+   "name": "chain shoe left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    13.8,
+    28.0,
+    13.0
+   ],
+   "overhang_mm2": 0,
+   "file": "chain-shoe-left.stl",
+   "grams": 4.2,
+   "minutes": 15
+  },
+  {
+   "name": "front inner plate right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    84.0,
+    230.0,
+    28.0
+   ],
+   "overhang_mm2": 619,
+   "file": "front-inner-plate-right.stl",
+   "grams": 159.8,
+   "minutes": 303
+  },
+  {
+   "name": "rear inner plate right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    185.0,
+    220.0,
+    12.0
+   ],
+   "overhang_mm2": 516,
+   "file": "rear-inner-plate-right.stl",
+   "grams": 169.7,
+   "minutes": 324
+  },
+  {
+   "name": "front inner plate left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    84.0,
+    230.0,
+    28.0
+   ],
+   "overhang_mm2": 627,
+   "file": "front-inner-plate-left.stl",
+   "grams": 159.9,
+   "minutes": 303
+  },
+  {
+   "name": "rear inner plate left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    185.0,
+    220.0,
+    12.0
+   ],
+   "overhang_mm2": 491,
+   "file": "rear-inner-plate-left.stl",
+   "grams": 155.2,
+   "minutes": 304
+  },
+  {
+   "name": "front outer plate right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    40.0,
+    195.0,
+    12.0
+   ],
+   "overhang_mm2": 240,
+   "file": "front-outer-plate-right.stl",
+   "grams": 35.4,
+   "minutes": 74
+  },
+  {
+   "name": "rear outer plate right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    59.0,
+    75.0,
+    12.0
+   ],
+   "overhang_mm2": 103,
+   "file": "rear-outer-plate-right.stl",
+   "grams": 23.1,
+   "minutes": 56
+  },
+  {
+   "name": "rear spacer block right 0",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    36.0,
+    12.0,
+    16.0
+   ],
+   "overhang_mm2": 0,
+   "file": "rear-spacer-block-right-0.stl",
+   "grams": 7.1,
+   "minutes": 20
+  },
+  {
+   "name": "rear spacer block right 1",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    36.0,
+    12.0,
+    16.0
+   ],
+   "overhang_mm2": 0,
+   "file": "rear-spacer-block-right-1.stl",
+   "grams": 7.1,
+   "minutes": 20
+  },
+  {
+   "name": "rear spacer top right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.0,
+    12.0,
+    16.0
+   ],
+   "overhang_mm2": 0,
+   "file": "rear-spacer-top-right.stl",
+   "grams": 2.1,
+   "minutes": 9
+  },
+  {
+   "name": "front outer plate left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    40.0,
+    195.0,
+    12.0
+   ],
+   "overhang_mm2": 240,
+   "file": "front-outer-plate-left.stl",
+   "grams": 35.4,
+   "minutes": 73
+  },
+  {
+   "name": "rear outer plate left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    59.0,
+    75.0,
+    12.0
+   ],
+   "overhang_mm2": 103,
+   "file": "rear-outer-plate-left.stl",
+   "grams": 23.1,
+   "minutes": 56
+  },
+  {
+   "name": "rear spacer block left 0",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    36.0,
+    12.0,
+    16.0
+   ],
+   "overhang_mm2": 0,
+   "file": "rear-spacer-block-left-0.stl",
+   "grams": 7.1,
+   "minutes": 20
+  },
+  {
+   "name": "rear spacer block left 1",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    36.0,
+    12.0,
+    16.0
+   ],
+   "overhang_mm2": 0,
+   "file": "rear-spacer-block-left-1.stl",
+   "grams": 7.1,
+   "minutes": 20
+  },
+  {
+   "name": "rear spacer top left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.0,
+    12.0,
+    16.0
+   ],
+   "overhang_mm2": 0,
+   "file": "rear-spacer-top-left.stl",
+   "grams": 2.1,
+   "minutes": 9
+  },
+  {
+   "name": "battery tray",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    68.7,
+    107.0,
+    117.8
+   ],
+   "overhang_mm2": 30,
+   "file": "battery-tray.stl",
+   "grams": 106.9,
+   "minutes": 260
+  },
+  {
+   "name": "battery latch",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    31.5,
+    13.0,
+    6.0
+   ],
+   "overhang_mm2": 5,
+   "file": "battery-latch.stl",
+   "grams": 2.9,
+   "minutes": 6
+  },
+  {
+   "name": "switch box",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    50.0,
+    42.0,
+    11.0
+   ],
+   "overhang_mm2": 46,
+   "file": "switch-box.stl",
+   "grams": 13.3,
+   "minutes": 29
+  },
+  {
+   "name": "fit coupon switch",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    50.0,
+    100.0,
+    3.0
+   ],
+   "overhang_mm2": 0,
+   "file": "fit-coupon-switch.stl",
+   "grams": 12.7,
+   "minutes": 24
+  },
+  {
+   "name": "camera post",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    42.0,
+    15.0,
+    82.8
+   ],
+   "overhang_mm2": 39,
+   "file": "camera-post.stl",
+   "grams": 18.9,
+   "minutes": 50
+  },
+  {
+   "name": "camera cradle",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    90.0,
+    33.2,
+    36.0
+   ],
+   "overhang_mm2": 194,
+   "file": "camera-cradle.stl",
+   "grams": 22.7,
+   "minutes": 51
+  },
+  {
+   "name": "sign holder right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    72.0,
+    176.0,
+    6.5
+   ],
+   "overhang_mm2": 0,
+   "file": "sign-holder-right.stl",
+   "grams": 32.3,
+   "minutes": 60
+  },
+  {
+   "name": "sign panel right",
+   "material": "PLA",
+   "qty": 2,
+   "size_mm": [
+    69.9,
+    171.8,
+    2.8
+   ],
+   "overhang_mm2": 38,
+   "file": "sign-panel-right.stl",
+   "grams": 27.3,
+   "minutes": 54
+  },
+  {
+   "name": "sign leg right 0",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    35.0,
+    57.0,
+    24.0
+   ],
+   "overhang_mm2": 24,
+   "file": "sign-leg-right-0.stl",
+   "grams": 11.9,
+   "minutes": 23
+  },
+  {
+   "name": "sign leg right 1",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    35.0,
+    57.0,
+    24.0
+   ],
+   "overhang_mm2": 24,
+   "file": "sign-leg-right-1.stl",
+   "grams": 11.9,
+   "minutes": 23
+  },
+  {
+   "name": "sign holder left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    72.0,
+    176.0,
+    6.5
+   ],
+   "overhang_mm2": 0,
+   "file": "sign-holder-left.stl",
+   "grams": 32.3,
+   "minutes": 60
+  },
+  {
+   "name": "sign panel left",
+   "material": "PLA",
+   "qty": 2,
+   "size_mm": [
+    69.9,
+    171.8,
+    2.8
+   ],
+   "overhang_mm2": 38,
+   "file": "sign-panel-left.stl",
+   "grams": 27.3,
+   "minutes": 54
+  },
+  {
+   "name": "sign leg left 0",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    35.0,
+    57.0,
+    24.0
+   ],
+   "overhang_mm2": 24,
+   "file": "sign-leg-left-0.stl",
+   "grams": 11.9,
+   "minutes": 23
+  },
+  {
+   "name": "sign leg left 1",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    35.0,
+    57.0,
+    24.0
+   ],
+   "overhang_mm2": 24,
+   "file": "sign-leg-left-1.stl",
+   "grams": 11.9,
+   "minutes": 23
+  },
+  {
+   "name": "bay roof right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    56.0,
+    317.4,
+    43.9
+   ],
+   "overhang_mm2": 16,
+   "file": "bay-roof-right.stl",
+   "grams": 43.6,
+   "minutes": 99
+  },
+  {
+   "name": "bay roof left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    56.0,
+    317.4,
+    43.9
+   ],
+   "overhang_mm2": 17,
+   "file": "bay-roof-left.stl",
+   "grams": 43.6,
+   "minutes": 99
+  }
+ ],
+ "bought": [
+  {
+   "name": "cross rail rear",
+   "part": "REV-41-1432 15 mm extrusion, cut to 298",
+   "basis": "sourced"
+  },
+  {
+   "name": "cross rail flywheel",
+   "part": "REV-41-1432 15 mm extrusion, cut to 298",
+   "basis": "sourced"
+  },
+  {
+   "name": "cross rail middle",
+   "part": "REV-41-1432 15 mm extrusion, cut to 298",
+   "basis": "sourced"
+  },
+  {
+   "name": "side rail right",
+   "part": "REV-41-1432 15 mm extrusion, cut to 300",
+   "basis": "sourced"
+  },
+  {
+   "name": "side rail left",
+   "part": "REV-41-1432 15 mm extrusion, cut to 300",
+   "basis": "sourced"
+  },
+  {
+   "name": "front right wheel",
+   "part": "3213-3606-0002 mecanum wheel, file 3606-0100",
+   "basis": "sourced"
+  },
+  {
+   "name": "front right wheel hub",
+   "part": "1309-0016-2005 goBILDA Sonic Hub 5 hex",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw front right wheel M4 0",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw front right wheel M4 1",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw front right wheel M4 2",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw front right wheel M4 3",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "bearing front right axle inner",
+   "part": "REV-41-1326 through bore bearing short",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing front right axle outer",
+   "part": "REV-41-1329 through bore bearing long",
+   "basis": "sourced"
+  },
+  {
+   "name": "shaft front right axle",
+   "part": "REV-41-1348 5 mm hex shaft 90 mm, cut to 50",
+   "basis": "computed"
+  },
+  {
+   "name": "collar front right axle",
+   "part": "REV-41-1327 shaft collar",
+   "basis": "sourced"
+  },
+  {
+   "name": "front left wheel",
+   "part": "3213-3606-0002 mecanum wheel, file 3606-0000",
+   "basis": "sourced"
+  },
+  {
+   "name": "front left wheel hub",
+   "part": "1309-0016-2005 goBILDA Sonic Hub 5 hex",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw front left wheel M4 0",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw front left wheel M4 1",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw front left wheel M4 2",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw front left wheel M4 3",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "bearing front left axle inner",
+   "part": "REV-41-1326 through bore bearing short",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing front left axle outer",
+   "part": "REV-41-1329 through bore bearing long",
+   "basis": "sourced"
+  },
+  {
+   "name": "shaft front left axle",
+   "part": "REV-41-1348 5 mm hex shaft 90 mm, cut to 50",
+   "basis": "computed"
+  },
+  {
+   "name": "collar front left axle",
+   "part": "REV-41-1327 shaft collar",
+   "basis": "sourced"
+  },
+  {
+   "name": "rear right wheel",
+   "part": "3213-3606-0002 mecanum wheel, file 3606-0000",
+   "basis": "sourced"
+  },
+  {
+   "name": "rear right wheel hub",
+   "part": "1309-0016-2005 goBILDA Sonic Hub 5 hex",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw rear right wheel M4 0",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear right wheel M4 1",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear right wheel M4 2",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear right wheel M4 3",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "bearing rear right axle inner",
+   "part": "REV-41-1326 through bore bearing short",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing rear right axle outer",
+   "part": "REV-41-1329 through bore bearing long",
+   "basis": "sourced"
+  },
+  {
+   "name": "shaft rear right axle",
+   "part": "REV-41-1348 5 mm hex shaft 90 mm, cut to 54",
+   "basis": "computed"
+  },
+  {
+   "name": "collar rear right axle",
+   "part": "REV-41-1327 shaft collar",
+   "basis": "sourced"
+  },
+  {
+   "name": "rear left wheel",
+   "part": "3213-3606-0002 mecanum wheel, file 3606-0100",
+   "basis": "sourced"
+  },
+  {
+   "name": "rear left wheel hub",
+   "part": "1309-0016-2005 goBILDA Sonic Hub 5 hex",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw rear left wheel M4 0",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear left wheel M4 1",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear left wheel M4 2",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear left wheel M4 3",
+   "part": "M4x18 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "bearing rear left axle inner",
+   "part": "REV-41-1326 through bore bearing short",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing rear left axle outer",
+   "part": "REV-41-1329 through bore bearing long",
+   "basis": "sourced"
+  },
+  {
+   "name": "shaft rear left axle",
+   "part": "REV-41-1348 5 mm hex shaft 90 mm, cut to 54",
+   "basis": "computed"
+  },
+  {
+   "name": "collar rear left axle",
+   "part": "REV-41-1327 shaft collar",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive motor front right",
+   "part": "REV-41-1600 UltraPlanetary HD Hex",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw motor front right 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor front right 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor front right 2",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor front right 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive motor rear right",
+   "part": "REV-41-1600 UltraPlanetary HD Hex",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw motor rear right 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor rear right 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor rear right 2",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor rear right 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "shaft front motor right",
+   "part": "REV-41-1348 5 mm hex shaft 90 mm, cut to 37",
+   "basis": "computed"
+  },
+  {
+   "name": "bearing front motor right inner",
+   "part": "REV-41-1326 through bore bearing short",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing front motor right outer",
+   "part": "REV-41-1326 through bore bearing short",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive motor front left",
+   "part": "REV-41-1600 UltraPlanetary HD Hex",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw motor front left 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor front left 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor front left 2",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor front left 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive motor rear left",
+   "part": "REV-41-1600 UltraPlanetary HD Hex",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw motor rear left 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor rear left 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor rear left 2",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor rear left 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "shaft front motor left",
+   "part": "REV-41-1348 5 mm hex shaft 90 mm, cut to 37",
+   "basis": "computed"
+  },
+  {
+   "name": "bearing front motor left inner",
+   "part": "REV-41-1326 through bore bearing short",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing front motor left outer",
+   "part": "REV-41-1326 through bore bearing short",
+   "basis": "sourced"
+  },
+  {
+   "name": "sprocket right motor",
+   "part": "REV-41-1339 15 tooth #25 sprocket",
+   "basis": "sourced"
+  },
+  {
+   "name": "sprocket right axle",
+   "part": "REV-41-1339 15 tooth #25 sprocket",
+   "basis": "sourced"
+  },
+  {
+   "name": "chain right",
+   "part": "REV-41-1365 #25 chain, 56 links",
+   "basis": "computed"
+  },
+  {
+   "name": "screw chain shoe right",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "sprocket left motor",
+   "part": "REV-41-1339 15 tooth #25 sprocket",
+   "basis": "sourced"
+  },
+  {
+   "name": "sprocket left axle",
+   "part": "REV-41-1339 15 tooth #25 sprocket",
+   "basis": "sourced"
+  },
+  {
+   "name": "chain left",
+   "part": "REV-41-1365 #25 chain, 56 links",
+   "basis": "computed"
+  },
+  {
+   "name": "screw chain shoe left",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cheek 115 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cheek 150 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cheek 190 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert funnel 30 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert funnel 60 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert front outer 0 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert front outer 1 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert front outer 2 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert front outer 3 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert lap 60 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert lap 38 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert chain shoe R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert rear outer 0 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert rear outer 1 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert rear outer 2 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert rear outer 3 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert rear outer 4 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert hub 0 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert hub 1 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert hub 2 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert hub 3 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert switch box 0",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert switch box 1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw lap right 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw lap right 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end right 0",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end right 1",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end right 2",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end right 3",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end right 4",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end right 5",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw side rail right 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut side rail right 0",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw side rail right 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut side rail right 1",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw side rail right 2",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut side rail right 2",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw side rail right 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut side rail right 3",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw side rail right 4",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut side rail right 4",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cheek 115 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cheek 150 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert cheek 190 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert funnel 30 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert funnel 60 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert front outer 0 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert front outer 1 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert front outer 2 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert front outer 3 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert lap 60 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert lap 38 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert chain shoe L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert rear outer 0 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert rear outer 1 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert rear outer 2 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert rear outer 3 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert rear outer 4 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert hub 0 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert hub 1 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert hub 2 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert hub 3 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw lap left 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw lap left 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end left 0",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end left 1",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end left 2",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end left 3",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end left 4",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rail end left 5",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw side rail left 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut side rail left 0",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw side rail left 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut side rail left 1",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw side rail left 2",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut side rail left 2",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw side rail left 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut side rail left 3",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw side rail left 4",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut side rail left 4",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw front outer right 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw front outer right 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw front outer right 2",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw front outer right 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear outer right 0",
+   "part": "M3x25 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear outer right 1",
+   "part": "M3x25 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear outer right 2",
+   "part": "M3x25 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear outer right 3",
+   "part": "M3x25 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear outer right 4",
+   "part": "M3x25 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw front outer left 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw front outer left 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw front outer left 2",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw front outer left 3",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear outer left 0",
+   "part": "M3x25 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear outer left 1",
+   "part": "M3x25 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear outer left 2",
+   "part": "M3x25 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear outer left 3",
+   "part": "M3x25 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw rear outer left 4",
+   "part": "M3x25 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "control hub",
+   "part": "REV-31-1595 REV Control Hub",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw hub right 0",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub right 1",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub right 2",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub right 3",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "expansion hub",
+   "part": "REV-31-1153 REV Expansion Hub",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw hub left 0",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub left 1",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub left 2",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub left 3",
+   "part": "M3x16 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "battery",
+   "part": "REV-31-1302 12V slim battery",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert latch",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw tray 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut tray 0",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw tray 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut tray 1",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw tray 2",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut tray 2",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw tray 3",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut tray 3",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw latch",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw switch box 0",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw switch box 1",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "switch",
+   "part": "REV-31-1387 switch cable",
+   "basis": "sourced"
+  },
+  {
+   "name": "camera",
+   "part": "960-000694 Logitech C270, clip removed",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert camera 0 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert camera 1 R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert camera 0 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert camera 1 L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw camera post 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut camera post 0",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw camera post 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut camera post 1",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw camera 0 R",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw camera 1 R",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw camera 0 L",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw camera 1 L",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie camera 0",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie camera 1",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign right -185 129",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign right -185 143",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign right -60 129",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign right -60 143",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign leg right 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut sign leg right 0",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign frame right 0 129",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign frame right 0 143",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign leg right 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut sign leg right 1",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign frame right 1 129",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign frame right 1 143",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign left -185 129",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign left -185 143",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign left -60 129",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign left -60 143",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign leg left 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut sign leg left 0",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign frame left 0 129",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign frame left 0 143",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign leg left 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut sign leg left 1",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign frame left 1 129",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign frame left 1 143",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert roof R",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw bay roof right",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert roof L",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw bay roof left",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie rail 0",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie rail 1",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie rail 2",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie rail 3",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie rail 4",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie rail 5",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie rail 6",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie plate right 0",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie plate right 1",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie plate right 2",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie plate left 0",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie plate left 1",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie plate left 2",
+   "part": "2.5 mm zip tie (to choose)",
+   "basis": "assumed"
+  }
+ ]
+}
