@@ -2,7 +2,7 @@
  "printer": "Bambu P2S",
  "total": {
   "printed_parts": 44,
-  "grams": 1395,
+  "grams": 1396,
   "hours": 49.3
  },
  "problems": [],
@@ -80,7 +80,7 @@
    ],
    "overhang_mm2": 37,
    "file": "left-channel-wall-front.stl",
-   "grams": 113.8,
+   "grams": 113.9,
    "minutes": 193
   },
   {
@@ -150,7 +150,7 @@
    ],
    "overhang_mm2": 37,
    "file": "right-channel-wall-front.stl",
-   "grams": 113.8,
+   "grams": 113.9,
    "minutes": 194
   },
   {
@@ -318,7 +318,7 @@
    ],
    "overhang_mm2": 25,
    "file": "right-side-plate-rear.stl",
-   "grams": 126.6,
+   "grams": 126.7,
    "minutes": 207
   },
   {

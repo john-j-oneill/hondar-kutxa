@@ -2,7 +2,7 @@
  "printer": "Bambu P2S",
  "total": {
   "printed_parts": 68,
-  "grams": 2005,
+  "grams": 2006,
   "hours": 72.0
  },
  "problems": [],
@@ -61,7 +61,7 @@
    ],
    "overhang_mm2": 37,
    "file": "intake-left-channel-wall-front.stl",
-   "grams": 113.8,
+   "grams": 113.9,
    "minutes": 193
   },
   {
@@ -131,7 +131,7 @@
    ],
    "overhang_mm2": 37,
    "file": "intake-right-channel-wall-front.stl",
-   "grams": 113.8,
+   "grams": 113.9,
    "minutes": 194
   },
   {
@@ -146,7 +146,7 @@
    "overhang_mm2": 75,
    "file": "intake-right-channel-wall-rear.stl",
    "grams": 75.7,
-   "minutes": 138
+   "minutes": 139
   },
   {
    "name": "intake: right wall splice",
@@ -565,8 +565,8 @@
    ],
    "overhang_mm2": 84,
    "file": "launcher-right-tower.stl",
-   "grams": 71.2,
-   "minutes": 129
+   "grams": 71.6,
+   "minutes": 130
   },
   {
    "name": "launcher: hood",

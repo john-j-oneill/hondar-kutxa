@@ -2,7 +2,7 @@
  "printer": "Bambu P2S",
  "total": {
   "printed_parts": 8,
-  "grams": 272,
+  "grams": 273,
   "hours": 9.5
  },
  "problems": [],
@@ -37,8 +37,8 @@
    ],
    "overhang_mm2": 84,
    "file": "right-tower.stl",
-   "grams": 71.2,
-   "minutes": 129
+   "grams": 71.6,
+   "minutes": 130
   },
   {
    "name": "hood",

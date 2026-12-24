@@ -24,6 +24,7 @@ Design it so that:
 - every shaft has two supports and can't slide out. Every bearing, screw and nut can be put in, and a tool reaches it.
 - every gear, belt, chain or coupler that carries power is really there, with its ratio and centre distance worked out.
 - printed parts sit flat on the bed and need no supports. Split a part instead of adding supports. Use one or two screw sizes.
+- name every heat-set insert `insert ...`: `scripts/cad.py` then checks that it has plastic round it.
 - holes allow for printing: state the clearance you used for shafts, screws, bearings and inserts, as constants at the top.
 - both the smallest and the largest game piece pass, with the squeeze you chose.
 - you use as few different parts as you can. The brief's limits on motors, servos, budget and printing apply.

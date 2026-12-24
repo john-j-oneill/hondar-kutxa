@@ -172,6 +172,7 @@ for sx, nm in ((-1, "left"), (1, "right")):
         t = t - xcyl(TI - 1, BRG_X[0], (AY, AZ), 7.0) - xcyl(BRG_X[0], TO + 1, (AY, AZ), BRG_D / 2)
         for i, a in enumerate(GUARD_A):
             c = pol(GUARD_SR, a)
+            t = t + xcyl(TI, TO, c, 5.0)     # the upper one falls in a lightening hole
             t = t - cyl((TO + 0.1, c[0], c[1]), (-1, 0, 0), INS_D / 2, 5.6)
             insert(f"guard {i + 1}", (TO, c[0], c[1]), (-1, 0, 0))
     printed(f"{nm} tower", t, (0, -90 * sx, 0), 4, 40)

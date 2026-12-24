@@ -66,6 +66,7 @@ Shaft depth in the no-cartridge motor (push by hand; REV's model has no pinion),
 
 | Finding | Did | Still open |
 |---|---|---|
+| Joining: upper guard insert sat in a lightening hole | 10 mm boss added there on the right tower | |
 | Assembly 1: disc insert cannot go in | Insert deleted; grub cuts a 2.7 pilot, hub hole moved so the 3.4 access hole misses the web | |
 | Measured: grip wheel hub, 9 of play | Boss turned left, spacer lengthened to it | |
 | Measured: hex socket depth | Shaft cut to 129, 4 past the face | Check by hand |
@@ -76,6 +77,6 @@ Shaft depth in the no-cartridge motor (push by hand; REV's model has no pinion),
 | Assembly 8: tool access | Order above; screws go in before what would cover them | |
 | Assembly 7: time | 3 inserts fewer; motor labelled in step 1 | |
 | Joining: flywheel motor over the hub | Hub first, launcher after | |
-| Mechanism 1: gate closes on the next small ball | No CAD change: fixed 60 mm step, `software.md` | |
+| Mechanism 1: gate closes on the next small ball | No CAD change: a fixed step that moves the ball 60 mm (about 120 mm of belt), `software.md` | |
 | Rules G409: hood mouth can hold a dropped POLLEN | Not covered: it is the shot path | Drivers stay out from under a tipping HIVE |
 | Pose "ball at wheel" | `robot.json` now opens the gate. The `OK` for ball and finger is for this module's own check | |

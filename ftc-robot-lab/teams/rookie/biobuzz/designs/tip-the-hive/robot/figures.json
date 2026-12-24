@@ -129,18 +129,14 @@
   "motors": 4,
   "servos": 1
  },
- "parts_usd": 342.27,
+ "parts_usd": 395.77,
  "outside_budget_usd": 448.0,
  "unpriced": [
   "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 40",
   "M3x4 grub screw (to choose)",
   "M3x30 socket head (to choose)",
   "#32 rubber band, about 0.3 N pull as fitted (to choose)",
-  "REV-41-1349 5 mm hex shaft 135 mm, cut to 129",
   "REV-41-1347 5 mm hex shaft 75 mm (in the REV-41-1600 box), cut to 49",
-  "REV-41-1326 5 mm hex through bore bearing, short",
-  "REV-41-1349 5 mm hex shaft 135 mm, cut to 60",
-  "REV-41-1190 90 mm omni wheel",
   "hook-and-loop strap 10 mm (to choose)",
   "cable tie 4.8 mm (to choose)",
   "cable tie 2.5 mm (to choose)"
@@ -151,8 +147,8 @@
    "usd": 8.32
   },
   "PETG": {
-   "grams": 1807,
-   "usd": 34.32
+   "grams": 1808,
+   "usd": 34.33
   }
  },
  "problems": []

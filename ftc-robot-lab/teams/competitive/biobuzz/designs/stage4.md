@@ -43,6 +43,7 @@ The designer also found a fault of its own that no reviewer caught: the funnel's
 - **The hood slides** and could tilt or stick.
 - **Software has to** stop the ramp for each shot and hold the ramp motor to about half power.
 - **The smallest POLLEN** has about 8 mm with no finger on it.
+- **Two lid inserts (`insert lid a`, left and right) have no plastic round them.** A check added in stage 5 found it. Fix it before printing the lid.
 - **Side plate stiffness** around the new motor opening is untested.
 
 ## Buy

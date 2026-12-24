@@ -15,7 +15,7 @@ from itertools import combinations
 from pathlib import Path
 
 import trimesh
-from build123d import Color, Compound, Location, Rotation, Solid, export_step, export_stl
+from build123d import Color, Compound, GeomType, Location, Rotation, Solid, Vector, export_step, export_stl
 
 SLIVER = 0.5   # mm3 of overlap to ignore
 CLOSE = 0.5    # mm; report gaps smaller than this between parts that move against each other
@@ -39,6 +39,29 @@ def place(p, pose):
 
 def apart(a, b, gap=0.0):
     return any(getattr(a.max, i) + gap <= getattr(b.min, i) or getattr(b.max, i) + gap <= getattr(a.min, i) for i in "XYZ")
+
+
+def loose_inserts(parts):
+    """Bought parts named "insert ..." with plastic round less than 60% of their side: 36 points, 0.3 mm outside it."""
+    own = lambda p: p["name"].split(": ")[-1]
+    solid = [(p["solid"], p["solid"].bounding_box()) for p in parts if p["kind"] in ("printed", "field")]
+    bad = []
+    for p in parts:
+        if p["kind"] != "bought" or not own(p).startswith("insert "):
+            continue
+        side = max(p["solid"].faces().filter_by(GeomType.CYLINDER), key=lambda f: f.radius)
+        ax, b = side.axis_of_rotation, p["solid"].bounding_box()
+        near = [s for s, c in solid if not apart(b, c, -1)]
+        mid, d = b.center(), ax.direction
+        mid = ax.position + d * (mid - ax.position).dot(d)
+        u = d.cross(Vector(1, 0, 0) if abs(d.X) < 0.9 else Vector(0, 1, 0)).normalized()
+        w, long = d.cross(u), side.area / (2 * math.pi * side.radius)
+        pts = [mid + d * (h * long) + (u * math.cos(a) + w * math.sin(a)) * (side.radius + 0.3)
+               for h in (-0.3, 0, 0.3) for a in (k * math.pi / 6 for k in range(12))]
+        got = sum(any(s.is_inside(q) for s in near) for q in pts) / len(pts)
+        if got < 0.6:
+            bad.append(f"{p['name']}: plastic round only {got:.0%} of it")
+    return bad
 
 
 def matrix(loc):
@@ -165,6 +188,7 @@ def main(folder, fast=False, only=None, steps=False, m=None):
                 kids.append(s)
         export_step(Compound(label=f"{folder.name} {name}", children=kids), str(cad / "step" / f"{slug(name)}.step"))
 
+    bad += loose_inserts(parts)
     report, jobs = [], []
     for p in (p for p in parts if p["kind"] == "printed"):
         s = Rotation(*p.get("up", (0, 0, 0))) * p["solid"]

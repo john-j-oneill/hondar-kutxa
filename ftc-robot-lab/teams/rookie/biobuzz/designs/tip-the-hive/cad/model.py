@@ -528,7 +528,7 @@ for sx, nm in ((-1, "left"), (1, "right")):
     for y, half in ((8.0, "front"), (-8.0, "rear")):
         for z in (115.0, 129.0):
             screw((sx * (W_OUT + 4), y, z), (-sx, 0, 0), 8, [f"{nm} wall splice"], None, cb=2.0, label="splice")
-            insert(f"{nm} channel wall {half}", (sx * W_OUT, y, z), (-sx, 0, 0), 6.0)
+            insert(f"{nm} channel wall {half}", (sx * W_OUT, y, z), (-sx, 0, 0), 6.4)
 # braces
 for sx, nm in ((-1, "left"), (1, "right")):
     for bn, (y, z) in BRACES.items():
@@ -556,7 +556,7 @@ for sx, nm in ((-1, "left"), (1, "right")):
     for fn, y in FEET.items():
         for dy in (-7, 7):
             screw((sx * (SP_IN - 6), y + dy, 33), (sx, 0, 0), 12, [f"{nm} {fn} bench foot"], None, cb=0.0, label="foot")
-            insert(f"{nm} side plate {'front' if y > 0 else 'rear'}", (sx * SP_IN, y + dy, 33), (sx, 0, 0), 6.0)
+            insert(f"{nm} side plate {'front' if y > 0 else 'rear'}", (sx * SP_IN, y + dy, 33), (sx, 0, 0), 6.4)
 # intake motor to mount (into the gearbox face), mount to right wall
 for a in (90, 270):
     p = (M[0] + 16 * cos(radians(a)), M[1] + 16 * sin(radians(a)))
@@ -579,7 +579,7 @@ for sx, nm in ((-1, "left"), (1, "right")):
         half = "front" if p[0] > SPLIT else "rear"
         screw((sx * (W_OUT + 2.0), p[0], p[1]), (-sx, 0, 0), 8, [], None, cb=0.0, label="band peg")
         w_ = f"{nm} channel wall {half}"                   # pilot only: no insert
-        parts[w_]["solid"] = one(parts[w_]["solid"] - cyl((sx * (W_OUT + 0.1), p[0], p[1]), (-sx, 0, 0), PILOT / 2, 6.1))
+        parts[w_]["solid"] = one(parts[w_]["solid"] - cyl((sx * (W_OUT + 0.1), p[0], p[1]), (-sx, 0, 0), PILOT / 2, 6.6))
 
 # ======================= poses, balls, field, keep-outs =======================
 def gate_loc(deg):

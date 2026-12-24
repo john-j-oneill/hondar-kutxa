@@ -10,10 +10,10 @@ The rest of the chosen robot in CAD, joined, checked and reviewed as one machine
 | R4 | `scripts/robot.py`, then `integrator` in join mode | Sonnet | `cad/`, `figures.json`, `bom.csv`; `joining.md` says who fixes each clash |
 | R5 | `structures`, `assembly`, `mechanism-skeptic`, `rules-inspector`, `drive-coach`, all in robot mode | Sonnet | `reviews/` |
 | R6 | the module's `cad-modeler`, one round each | Sonnet | fixed CAD for R4's and R5's findings together |
-| R7 | `build-writer` | Sonnet | `build_guide.md`, `software.md` |
+| R7 | `integrator` in join mode again, then `build-writer` | Sonnet | `joining.md` and `interfaces.md` as fixed; then `build_guide.md`, `software.md` |
 | R8 | main session | | `designs/stage5.md`, one viewer page |
 
-With two new modules that is 14 agent runs per robot. R3's runs go together, and so do R5's and R6's.
+With two new modules that is 15 agent runs per robot. R3's runs go together, and so do R5's and R6's.
 
 ## Rules for the main session
 
