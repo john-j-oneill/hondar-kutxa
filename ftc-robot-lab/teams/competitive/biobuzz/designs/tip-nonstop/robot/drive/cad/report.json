@@ -5,16 +5,7 @@
   "grams": 1626,
   "hours": 54.6
  },
- "problems": [
-  "rear inner plate right overlaps launcher: screw head tie right drive 0 by up to 28.3 mm3: empty",
-  "rear inner plate right overlaps launcher: insert head tie right drive 0 by up to 22.0 mm3: empty",
-  "rear inner plate right overlaps launcher: screw head tie right drive 1 by up to 28.3 mm3: empty",
-  "rear inner plate right overlaps launcher: insert head tie right drive 1 by up to 22.0 mm3: empty",
-  "rear inner plate left overlaps launcher: screw head tie left drive 0 by up to 28.3 mm3: empty",
-  "rear inner plate left overlaps launcher: insert head tie left drive 0 by up to 22.0 mm3: empty",
-  "rear inner plate left overlaps launcher: screw head tie left drive 1 by up to 28.3 mm3: empty",
-  "rear inner plate left overlaps launcher: insert head tie left drive 1 by up to 22.0 mm3: empty"
- ],
+ "problems": [],
  "notes": [
   "supports: front inner plate right has 721 mm2 of flat underside in the air",
   "supports: rear inner plate right has 554 mm2 of flat underside in the air",

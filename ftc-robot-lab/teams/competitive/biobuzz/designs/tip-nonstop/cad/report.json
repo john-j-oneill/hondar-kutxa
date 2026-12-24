@@ -2,7 +2,7 @@
  "printer": "Bambu H2D, one nozzle",
  "total": {
   "printed_parts": 79,
-  "grams": 1547,
+  "grams": 1545,
   "hours": 57.9
  },
  "problems": [],
@@ -1146,28 +1146,28 @@
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    315.2,
+    314.0,
     323.6,
     18.0
    ],
    "overhang_mm2": 12,
    "file": "side-plate-right.stl",
-   "grams": 262.5,
-   "minutes": 471
+   "grams": 261.7,
+   "minutes": 470
   },
   {
    "name": "side plate left",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    315.2,
+    314.0,
     323.6,
     18.0
    ],
    "overhang_mm2": 21,
    "file": "side-plate-left.stl",
-   "grams": 256.8,
-   "minutes": 463
+   "grams": 256.0,
+   "minutes": 462
   },
   {
    "name": "foot 0 right",

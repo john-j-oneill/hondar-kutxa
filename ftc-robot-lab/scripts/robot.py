@@ -14,6 +14,7 @@ LAB = Path(__file__).resolve().parent.parent
 MM = 25.4
 STEEL = 7.85     # g/cm3, for bought parts with no known mass
 depth = 0
+CUT_HERE = []     # what other modules cut from or add to the module now being checked, by its own part names
 
 
 def read(folder, name, spec):
@@ -59,6 +60,8 @@ def neighbours(file, *names, cuts=(), adds=()):
             m = read(folder, n, spec["modules"][n])
             if not m:
                 continue
+            mine = next((k for k, s in spec["modules"].items() if (folder / s["path"]).resolve() == Path(file).resolve().parent), None)
+            CUT_HERE.extend((how, part.split(": ", 1)[1], tool, why) for how, part, tool, why in edits_of(m) if part.startswith(f"{mine}: "))
             rest = m.POSES[spec["modules"][n]["rest"]]
             for p in m.PARTS:
                 if p["kind"] in ("ball", "field") or dropped(p, spec["modules"][n]) or spec["modules"][n]["rest"] not in p.get("poses", m.POSES):

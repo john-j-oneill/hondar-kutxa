@@ -746,7 +746,7 @@ def side_plate(side):
     circles = [(A, 14), (MG, 14), (MOTOR, 24), (R1, 10), (R2, 10), (R3, 10), (G, 12), (COLOUR, 11), (TRAY_SCREWS["low"], 7)]
     circles += [(c, 7) for c in BRACE_SCREWS]
     circles += [(CS_TIE, 6)] + [(c, 7) for c in [(BEAM[0], BEAM[1] - BEAM_TIE_Z), (BEAM[0], BEAM[1] + BEAM_TIE_Z)]]
-    circles += [((y + o, RAIL_TOP + 8), 8) for y in FEET_Y for o in (-4, 16)]
+    circles += [((y + o, RAIL_TOP + 8), 8) for y in FEET_Y for o in (0.5 if y == REAR_RAIL_Y else -4, 16)]   # rear: not behind Y -215, the 18 in limit
     circles += [(foot_screw_pt(y), 7) for y in FEET_Y] + [(c, 7) for c in ARM_SCREWS + SPARE_ANCHORS + ZIPS] + [(IDLER, 8), (LEAD, 6)]
     circles += [(c, 7) for c in STANDOFFS + LID_SCREWS + ANCHORS + BR + EAR_HOLES]
     circles += [(CS_EAR, 6.4)]

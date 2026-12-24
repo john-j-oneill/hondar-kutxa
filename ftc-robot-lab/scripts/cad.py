@@ -137,8 +137,11 @@ def main(folder, fast=False, only=None, steps=False, m=None):
 
     boxes = {}   # (part, its place) -> bounding box
     hits, near, seen = {}, {}, {}   # seen: pair -> {both parts' positions: overlap already found there}
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import robot                    # other modules' holes count here, though this module's print files leave them out
+    cut = [p if p.get("stand_in") else p | {"solid": robot.change(p["solid"], p["name"], robot.CUT_HERE)[0]} for p in parts]
     for name, pose in poses.items():
-        shown = [(p, place(p, pose)) for p in parts if name in p.get("poses", poses)]
+        shown = [(p, place(p, pose)) for p in cut if name in p.get("poses", poses)]
         box = {}
         for p, s in shown:
             k = (p["name"], tuple(matrix(pose[p["moves"]])) if p.get("moves") in pose else None)
