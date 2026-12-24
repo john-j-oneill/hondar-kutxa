@@ -84,11 +84,11 @@ def slice_one(job):
     return {"grams": round(grams, 1), "minutes": d * 1440 + h * 60 + m}
 
 
-def main(folder, fast, only, steps):
+def main(folder, fast=False, only=None, steps=False, m=None):
     cad = folder / "cad"
-    m = load(cad / "model.py")
+    m = m or load(cad / "model.py")
     parts, poses, oks = m.PARTS, m.POSES, getattr(m, "OK", [])
-    bed = json.loads((folder.parents[2] / "printer.json").read_text())
+    bed = json.loads(next(d / "printer.json" for d in folder.parents if (d / "printer.json").exists()).read_text())
     bad, notes, names = [], [], [p["name"] for p in parts]
     bad += [f"two parts named {n}" for n in sorted({n for n in names if names.count(n) > 1})]
     groups = {p["moves"] for p in parts if p.get("moves")}
@@ -112,11 +112,17 @@ def main(folder, fast, only, steps):
                 used.add(i)
                 return True
 
+    boxes = {}   # (part, its place) -> bounding box
     hits, near, seen = {}, {}, {}   # seen: pair -> {both parts' positions: overlap already found there}
     for name, pose in poses.items():
         shown = [(p, place(p, pose)) for p in parts if name in p.get("poses", poses)]
-        box = {p["name"]: s.bounding_box() for p, s in shown}
+        box = {}
+        for p, s in shown:
+            k = (p["name"], tuple(matrix(pose[p["moves"]])) if p.get("moves") in pose else None)
+            box[p["name"]] = boxes[k] = boxes.get(k) or s.bounding_box()
         for (p, a), (q, b) in combinations(shown, 2):
+            if p.get("module") and p.get("module") == q.get("module") and not p.get("changed") and not q.get("changed"):
+                continue   # checked in the module's own run
             pair = (p["name"], q["name"])
             if only and not any(only in n for n in pair) or p["kind"] == q["kind"] == "field":
                 continue
@@ -143,7 +149,8 @@ def main(folder, fast, only, steps):
     if only:
         print("\n".join(bad + notes) or "0 problems")
         return bool(bad)
-    notes += [f"OK entry never used: {o[0]} / {o[1]}" for i, o in enumerate(oks) if i not in used]
+    if not getattr(m, "ROBOT", False):
+        notes += [f"OK entry never used: {o[0]} / {o[1]}" for i, o in enumerate(oks) if i not in used]
 
     for d in ("step", "print"):
         shutil.rmtree(cad / d, ignore_errors=True)

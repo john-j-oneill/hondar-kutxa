@@ -1,6 +1,6 @@
 ---
 name: cad-modeler
-description: Stage 4. Turns one mechanism of the chosen concept into real, printable CAD that a script checks. One run per mechanism.
+description: Stage 4. Turns one mechanism of the chosen concept into real, printable CAD that a script checks. One run per mechanism. In stage 5, one per module.
 tools: Bash, Read, Grep, Glob, Write, Edit
 model: sonnet
 ---
@@ -42,3 +42,12 @@ Rules:
 `cad.md`, at most one page: what it is, how it goes together in order, the key fits and ratios, what you changed from the concept and why, sizes to measure before printing, and what still worries you. Report the same, short, with the script's last lines.
 
 In a fix run, you also get the reviews in `cad/reviews/`. Fix what they show to be wrong, list each finding and what you did at the end of `cad.md`, and say so if you disagree, with numbers.
+
+## Robot mode
+
+In stage 5 you draw one module of the whole robot. Also read `pipeline/robot-format.md`, and `robot/interfaces.md`, `robot/robot.json` and the `cad.md` of every finished module. Write in `robot/<module>/cad/`.
+
+- `interfaces.md` settles what you own, the space you have and where you bolt on. Keep to its positions. If one can't work, choose the nearest that does and say so at the top of your report: the module on the other side has to follow.
+- Use `neighbours()` so you check against real parts, and `CUTS` and `ADDS` for holes and small bosses in them.
+- Draw the holes and ties for your cables.
+- `cad.md` may be a page and a half.

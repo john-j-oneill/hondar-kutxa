@@ -33,3 +33,7 @@ End with:
 - **Weakest part:** name, load case and safety factor
 - **How sure:** and which input matters most
 - **Break test:** one print-and-break test that would check the prediction
+
+## Robot mode
+
+In stage 5 you review the whole robot. Read the concept's `robot/` folder: `interfaces.md`, `figures.json`, `bom.csv` and `cad/report.json`, and each module's `cad.md` and `model.py`, and write `robot/reviews/structures.md`. Follow each load from where it lands to the wheels, and look hardest at the joints between modules: a collision at each corner, a fall off a table edge, a lift by any handle-shaped part, and full drive torque against a wall. `figures.json` guesses some masses; say if one matters.

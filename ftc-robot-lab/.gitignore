@@ -10,6 +10,6 @@ teams/*/*/designs/*/layout/
 .opencode/
 opencode.json
 
-# rebuilt by scripts/cad.py
-teams/*/*/designs/*/cad/step/
-teams/*/*/designs/*/cad/view.json
+# rebuilt by scripts/cad.py and robot.py
+teams/**/cad/step/
+teams/**/cad/view.json

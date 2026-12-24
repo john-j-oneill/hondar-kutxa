@@ -34,3 +34,7 @@ Write `reviews/driving.md` in the concept's folder, at most one page plus the co
 - **Verdict:** keep, fix or kill
 - **What dies first:** one sentence
 - **What I'd steal from this:** the best idea in it, even if you'd kill the rest
+
+## Robot mode
+
+In stage 5 you judge the finished design, not the idea. Read the brief, the concept's `robot/` folder: `interfaces.md`, `figures.json`, `bom.csv` and `cad/report.json`, and each module's `cad.md`, and the pictures you're given. Write `robot/reviews/driving.md`. No scorecard.

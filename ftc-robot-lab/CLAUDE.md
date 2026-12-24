@@ -29,7 +29,7 @@ The coach approves each stage before the next one starts. Finish a stage, report
 - Agents and scripts must work for any game. Anything about one game or team goes in its own folder.
 - Use the cheapest model that passes its checks: Haiku, then Sonnet, then Opus.
 - In OpenCode, those names mean the small, medium and large models, and each agent's model is already set. For figure mode, use `fact-checker-figures`.
-- Stages 1 to 4 are described in `pipeline/stage1.md` to `stage4.md`. Stage 5 gets its own file when we reach it.
+- The stages are described in `pipeline/stage1.md` to `stage5.md`.
 
 ## Running a kill round
 

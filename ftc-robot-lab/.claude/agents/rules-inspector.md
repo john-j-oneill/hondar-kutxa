@@ -32,3 +32,7 @@ Don't read `notes.md`, other reviews or any scorecard. Write `reviews/rules.md` 
 - **Verdict:** legal, fixable or illegal
 - **Most likely inspection failure or penalty:** one sentence and its rule number
 - **Missing information:** a short list
+
+## Robot mode
+
+In stage 5 you inspect the finished design. Read the concept's `robot/` folder: `interfaces.md`, `figures.json`, `bom.csv` and `cad/report.json`, and each module's `cad.md`, and write `robot/reviews/rules.md`. Go through the manual's inspection rules one by one, using `figures.json` for size, and the CAD's part list for what is really there. A rule about something nobody has drawn yet, such as signs or wiring, is "can't tell", with what's missing.

@@ -33,3 +33,7 @@ Write `reviews/mechanism.md` in the concept's folder, at most one page. End it, 
 ## CAD mode
 
 When you're told to review CAD, read `cad/model.py`, `cad/cad.md`, `cad/report.json` and `pipeline/cad-format.md` as well, and measure from the CAD itself. Do the same checks on the real parts: follow the smallest and the largest game piece through every step, and look for where it stalls, wedges or has nothing pushing it. Check each gear, belt and shaft: does the power really reach the part that has to move, in the right direction and at the right speed? Look for poses the CAD left out. Write `cad/reviews/mechanism.md` instead. The coach may have said to assume the strategy works; then judge only whether the machine does its job.
+
+## Robot mode
+
+In stage 5 you review how the whole robot works. Read the concept's `robot/` folder: `interfaces.md`, `figures.json`, `bom.csv` and `cad/report.json`, and each module's `cad.md` and `model.py`, and write `robot/reviews/mechanism.md`. Judge the modules that are new since stage 4, and every hand-over from one module to the next: position, speed and timing, for the smallest and largest game piece. Check driving too: gearing, speed, wheel grip, and whether it tips.

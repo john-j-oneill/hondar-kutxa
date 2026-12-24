@@ -31,3 +31,7 @@ End with:
 - **Worst step:** the one that will cause tears
 - **Shopping list:** what's missing from the inventory
 - **Print time:** only if a slicer produced it. Otherwise write "not sliced".
+
+## Robot mode
+
+In stage 5 you review building the whole robot. Read the concept's `robot/` folder: `interfaces.md`, `figures.json`, `bom.csv` and `cad/report.json`, and each module's `cad.md` and `model.py`, and write `robot/reviews/assembly.md`. Write the sequence from an empty table to a robot ready for inspection. Then estimate the hours, step by step, for the people in the brief, and compare them with the time it allows. Look hardest at joining modules, wiring, and swapping the battery, a drive motor and a wheel between matches.
