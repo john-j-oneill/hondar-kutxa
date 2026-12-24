@@ -1,6 +1,10 @@
 {
  "printer": "Bambu H2D, one nozzle",
- "total": {},
+ "total": {
+  "printed_parts": 36,
+  "grams": 604,
+  "hours": 27.3
+ },
  "problems": [],
  "notes": [
   "squeeze: finger disc 10 overlaps ball small pollen in small pollen roller by up to 246.2 mm3: small pollen roller",
@@ -39,7 +43,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-0.stl"
+   "file": "finger-disc-0.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 1",
@@ -51,7 +57,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-1.stl"
+   "file": "finger-disc-1.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 2",
@@ -63,7 +71,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-2.stl"
+   "file": "finger-disc-2.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 3",
@@ -75,7 +85,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-3.stl"
+   "file": "finger-disc-3.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 4",
@@ -87,7 +99,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-4.stl"
+   "file": "finger-disc-4.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 5",
@@ -99,7 +113,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-5.stl"
+   "file": "finger-disc-5.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 6",
@@ -111,7 +127,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-6.stl"
+   "file": "finger-disc-6.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 7",
@@ -123,7 +141,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-7.stl"
+   "file": "finger-disc-7.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "roller spacer 8",
@@ -135,7 +155,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "roller-spacer-8.stl"
+   "file": "roller-spacer-8.stl",
+   "grams": 0.8,
+   "minutes": 5
   },
   {
    "name": "finger disc 9",
@@ -147,7 +169,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-9.stl"
+   "file": "finger-disc-9.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 10",
@@ -159,7 +183,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-10.stl"
+   "file": "finger-disc-10.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "roller spacer 11",
@@ -171,7 +197,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "roller-spacer-11.stl"
+   "file": "roller-spacer-11.stl",
+   "grams": 0.8,
+   "minutes": 5
   },
   {
    "name": "roller spacer 12",
@@ -183,7 +211,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "roller-spacer-12.stl"
+   "file": "roller-spacer-12.stl",
+   "grams": 0.8,
+   "minutes": 5
   },
   {
    "name": "finger disc 13",
@@ -195,7 +225,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-13.stl"
+   "file": "finger-disc-13.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 14",
@@ -207,7 +239,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-14.stl"
+   "file": "finger-disc-14.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "roller spacer 15",
@@ -219,7 +253,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "roller-spacer-15.stl"
+   "file": "roller-spacer-15.stl",
+   "grams": 0.8,
+   "minutes": 5
   },
   {
    "name": "finger disc 16",
@@ -231,7 +267,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-16.stl"
+   "file": "finger-disc-16.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 17",
@@ -243,7 +281,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-17.stl"
+   "file": "finger-disc-17.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 18",
@@ -255,7 +295,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-18.stl"
+   "file": "finger-disc-18.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 19",
@@ -267,7 +309,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-19.stl"
+   "file": "finger-disc-19.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 20",
@@ -279,7 +323,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-20.stl"
+   "file": "finger-disc-20.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 21",
@@ -291,7 +337,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-21.stl"
+   "file": "finger-disc-21.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 22",
@@ -303,7 +351,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-22.stl"
+   "file": "finger-disc-22.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "finger disc 23",
@@ -315,7 +365,9 @@
     11.6
    ],
    "overhang_mm2": 0,
-   "file": "finger-disc-23.stl"
+   "file": "finger-disc-23.stl",
+   "grams": 8.7,
+   "minutes": 34
   },
   {
    "name": "roller end hub right",
@@ -327,7 +379,9 @@
     14.5
    ],
    "overhang_mm2": 12,
-   "file": "roller-end-hub-right.stl"
+   "file": "roller-end-hub-right.stl",
+   "grams": 2.9,
+   "minutes": 11
   },
   {
    "name": "roller end hub left",
@@ -339,7 +393,9 @@
     14.5
    ],
    "overhang_mm2": 0,
-   "file": "roller-end-hub-left.stl"
+   "file": "roller-end-hub-left.stl",
+   "grams": 3.0,
+   "minutes": 11
   },
   {
    "name": "bearing block right",
@@ -351,7 +407,9 @@
     9.0
    ],
    "overhang_mm2": 0,
-   "file": "bearing-block-right.stl"
+   "file": "bearing-block-right.stl",
+   "grams": 11.2,
+   "minutes": 23
   },
   {
    "name": "bearing block left",
@@ -363,7 +421,9 @@
     9.0
    ],
    "overhang_mm2": 45,
-   "file": "bearing-block-left.stl"
+   "file": "bearing-block-left.stl",
+   "grams": 11.2,
+   "minutes": 23
   },
   {
    "name": "cheek right",
@@ -375,7 +435,9 @@
     6.0
    ],
    "overhang_mm2": 0,
-   "file": "cheek-right.stl"
+   "file": "cheek-right.stl",
+   "grams": 83.6,
+   "minutes": 148
   },
   {
    "name": "cheek left",
@@ -387,7 +449,9 @@
     6.0
    ],
    "overhang_mm2": 16,
-   "file": "cheek-left.stl"
+   "file": "cheek-left.stl",
+   "grams": 82.9,
+   "minutes": 156
   },
   {
    "name": "roller cover right",
@@ -399,7 +463,9 @@
     15.7
    ],
    "overhang_mm2": 63,
-   "file": "roller-cover-right.stl"
+   "file": "roller-cover-right.stl",
+   "grams": 33.9,
+   "minutes": 80
   },
   {
    "name": "roller cover left",
@@ -411,7 +477,9 @@
     136.0
    ],
    "overhang_mm2": 16,
-   "file": "roller-cover-left.stl"
+   "file": "roller-cover-left.stl",
+   "grams": 47.8,
+   "minutes": 107
   },
   {
    "name": "chain guard",
@@ -423,7 +491,9 @@
     17.4
    ],
    "overhang_mm2": 46,
-   "file": "chain-guard.stl"
+   "file": "chain-guard.stl",
+   "grams": 22.9,
+   "minutes": 50
   },
   {
    "name": "funnel half right",
@@ -435,7 +505,9 @@
     59.3
    ],
    "overhang_mm2": 42,
-   "file": "funnel-half-right.stl"
+   "file": "funnel-half-right.stl",
+   "grams": 44.4,
+   "minutes": 95
   },
   {
    "name": "funnel half left",
@@ -447,7 +519,9 @@
     59.3
    ],
    "overhang_mm2": 42,
-   "file": "funnel-half-left.stl"
+   "file": "funnel-half-left.stl",
+   "grams": 44.4,
+   "minutes": 95
   },
   {
    "name": "floor lip",
@@ -459,7 +533,9 @@
     4.4
    ],
    "overhang_mm2": 0,
-   "file": "floor-lip.stl"
+   "file": "floor-lip.stl",
+   "grams": 38.7,
+   "minutes": 140
   }
  ],
  "bought": [

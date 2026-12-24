@@ -3,7 +3,7 @@
 Mechanism: from where a ball enters the single-file channel to where it leaves the hood.
 """
 from math import sin, cos, tan, radians, degrees, hypot, atan2, pi, asin, acos
-from build123d import Solid, Face, Wire, Vector, Plane, Location, Rotation
+from build123d import Solid, Face, Wire, Vector, Plane, Location, Rotation, Compound
 
 # ---------------------------------------------------------------- clearances (assumed, for an H2D)
 BEARING_SEAT = 9.10     # press seat for the hex-bore bearing
@@ -167,6 +167,7 @@ def cut(s, *tools):
     return max(sols, key=lambda q: q.volume)
 
 PARTS, OK = [], []
+CUTS = []          # holes this module needs in another module's parts (robot.py applies them)
 def printed(name, solid, up, material="PETG", walls=3, infill=25, **kw):
     PARTS.append({"name": name, "kind": "printed", "solid": solid, "material": material, "up": up,
                   "walls": walls, "infill": infill, "qty": 1, **kw})
@@ -727,7 +728,14 @@ tools.append(xcyl(52.5, 60, 116.8, 254.0, 23.0))   # clear of the intake motor
 printed("lid", cut(lid, SWEEP_, *tools), (226, 0, 0), infill=20)
 
 # ================================================================ side plates
-FEET_Y = [RAIL_Y[0], RAIL_Y[1]]
+REAR_RAIL_Y = -207.5          # robot's rear cross rail (../robot/interfaces.md): a third foot, to brace the flywheel head
+FEET_Y = [RAIL_Y[0], RAIL_Y[1], REAR_RAIL_Y]
+# a tie from each side plate, high up, to the drive's rear inner plate (|X| 155..161): without it the head shook
+TIE_Y = (-81.0, -63.0)        # between the middle foot and the ramp stub bracket, so the launcher still lifts straight up
+TIE_X1 = 155.0                # the drive plate's inboard face
+TIE_Z = (188.0, 220.0, 162.0)     # underside; top at the launcher; bottom of the flange on the drive's plate
+TIE_UP_X, TIE_Y_MID = 68.0, sum(TIE_Y) / 2
+TIE_DRIVE_PTS = [(TIE_Y_MID - 4.0, 170.0), (TIE_Y_MID + 4.0, 170.0)]
 FOOT_OFF = (-5.0, 17.0)      # upright from the rail centre line, toward +Y: clear of chain A
 def foot_screw_pt(y):
     return (y + 6.0, RAIL_TOP + 25.0)
@@ -743,7 +751,10 @@ def side_plate(side):
     circles += [(c, 7) for c in STANDOFFS + LID_SCREWS + ANCHORS + BR + EAR_HOLES]
     circles += [(CS_EAR, 6.4)]
     circles += [(c, 8) for c in PINS] + [(add(c, U, TRAVEL), 8) for c in PINS]
+    circles += [((-206.0, 97.2), 6), ((-205.0, 180.0), 7), ((-180.0, 254.0), 7)]     # the leg back to the rear rail
     p = prism(hull(circles), *sp(PLATE_IN, PLATE_OUT))
+    # the tab the tie's screw goes down through: stands on the outer face, prints upward
+    p = fuse(p, box(*sp(PLATE_OUT - 0.1, TIE_UP_X + 6), *TIE_Y, TIE_Z[1], TIE_Z[1] + 7))
     if side < 0:
         p = fuse(p, *[prism(nt(n0, n1, -t, t), -CS_PAD, -PLATE_OUT + 0.1) for n0, n1, t in ((-20.75, 20.75, 8.0),)])   # colour sensor's seat
     tools = [SWEEP, mouth_cut(side), xcyl(-200, 200, 116.8, 254.0, 25.0)]   # intake sweep and intake motor (layout)
@@ -802,9 +813,10 @@ def side_plate(side):
             tie_hole(c, T)
         tools.append(v_groove(side, T, -9.6, 9.6, CS_TIE))
     tools += letter("R" if side > 0 else "L", side * PLATE_OUT, side, -84.0 - side * 3.5, 170.0)
+    tools.append(Solid.make_cylinder(SCREW_CLEAR / 2, 12, Plane((side * TIE_UP_X, TIE_Y_MID, TIE_Z[1] - 1))))
     return cut(p, *tools)
 for side, lab in ((1, "right"), (-1, "left")):
-    printed(f"side plate {lab}", side_plate(side), (0, -90 * side, 0), walls=4, infill=30)
+    printed(f"side plate {lab}", side_plate(side), (90, -74 * side, 90 * side), walls=4, infill=30)
 
 # tray and lid screws
 for side, lab in ((1, "right"), (-1, "left")):
@@ -827,8 +839,9 @@ def zscrew(x, y, seat, up, length):
     head = Solid.make_cylinder(2.75, 3.0, Plane(origin=(x, y, seat), z_dir=(0, 0, -up)))
     shank = Solid.make_cylinder(1.5, length, Plane(origin=(x, y, seat), z_dir=(0, 0, up)))
     return fuse(head, shank)
-for j, y in enumerate(RAIL_Y):
-    bought(f"cross rail {j}", rail(y), "REV-41-1431 15 mm extrusion 225 mm (robot: frame cross rail)", "sourced")
+for j, y in enumerate(FEET_Y):
+    if j < 2:
+        bought(f"cross rail {j}", rail(y), "REV-41-1431 15 mm extrusion 225 mm (robot: frame cross rail)", "sourced")
     for side, lab in ((1, "right"), (-1, "left")):
         sp = lambda a, b: sorted((side * a, side * b))
         z0 = RAIL_TOP
@@ -846,6 +859,8 @@ for j, y in enumerate(RAIL_Y):
         insert(f"foot {j} {lab}", *sp(PLATE_OUT - INSERT_L, PLATE_OUT), *fc)
         bought(f"screw foot {j} {lab} down", zscrew(fx, y, z0 + 8, -1, 12), "M3x12 socket head")
         bought(f"nut foot {j} {lab}", nut(fx, y, z0 - 3.6), "M3 extrusion nut")
+        if j == 2:
+            continue
         # bench stand
         sx = side * 95.0
         zr = RAIL_TOP - RAIL
@@ -856,6 +871,31 @@ for j, y in enumerate(RAIL_Y):
         printed(f"bench stand {j} {lab}", st, (0, 0, 0), walls=4, infill=15)
         bought(f"screw stand {j} {lab}", zscrew(sx, y, zr - 5, 1, 8), "M3x8 socket head")
         bought(f"nut stand {j} {lab}", nut(sx, y, zr + 1.2), "M3 extrusion nut")
+
+# ---------------------------------------------------------------- head ties, to the drive's rear inner plate
+for side, lab in ((1, "right"), (-1, "left")):
+    sp = lambda a, b: sorted((side * a, side * b))
+    z0, z1, zf = TIE_Z
+    tie = yprism([(side * x, z) for x, z in ((PLATE_OUT, z0), (TIE_X1 - 4, z0), (TIE_X1 - 4, zf), (TIE_X1, zf), (TIE_X1, 208.0),
+                                             (TIE_X1 - 4, 208.0), (TIE_UP_X + 8, z1), (PLATE_OUT, z1))], *TIE_Y)
+    top = (side * TIE_UP_X, TIE_Y_MID)
+    tools = [Solid.make_cylinder(INSERT_HOLE / 2, 6.0, Plane((*top, z1 - 6.0))),
+             xcyl(*sp(TIE_X1 - 4.5, TIE_X1 + 1), -69.5, 203.0, 6.8)]      # round the boss of the drive's hub screw
+    for c in TIE_DRIVE_PTS:
+        tools.append(xcyl(*sp(TIE_X1 - 5, TIE_X1 + 1), *c, SCREW_CLEAR / 2))
+    printed(f"head tie {lab}", cut(tie, *tools), (90, 0, 0), walls=5, infill=40)
+    bought(f"insert head tie {lab}", cut(Solid.make_cylinder(INSERT_HOLE / 2, INSERT_L, Plane((*top, z1 - INSERT_L))),
+                                         Solid.make_cylinder(1.5, INSERT_L, Plane((*top, z1 - INSERT_L)))), "M3 heat-set insert, 4 long")
+    bought(f"screw head tie {lab} top", zscrew(*top, z1 + 7, -1, 10), "M3x10 socket head")
+    holes = []
+    for i, c in enumerate(TIE_DRIVE_PTS):
+        holes.append(xcyl(*sp(TIE_X1, TIE_X1 + INSERT_L), *c, INSERT_HOLE / 2))
+        screw(f"head tie {lab} drive {i}", side * (TIE_X1 - 4), *c, -side, 8)
+        insert(f"head tie {lab} drive {i}", *sp(TIE_X1, TIE_X1 + INSERT_L), *c)
+    CUTS.append((f"drive: rear inner plate {lab}", fuse(*holes) if len(holes) == 1 else Compound(holes), "inserts for the head tie"))
+    # the drive's plate where the tie sits, for this module's own checks (left out of the robot)
+    PARTS.append({"name": f"stand in drive rear plate {lab}", "kind": "field", "stand_in": True,
+                  "solid": cut(box(*sp(TIE_X1, TIE_X1 + 6), TIE_Y_MID - 15, TIE_Y_MID + 15, 152.0, 212.0), *holes)})
 
 # ================================================================ fit coupon (print first)
 cp = box(250, 320, 0, 30, 0, 8)
@@ -922,10 +962,7 @@ for side, lab in ((1, "right"), (-1, "left")):
 keep("keepout nectar way in", fuse(prism(hull([((230.0, R_BIG), R_BIG - NIP), ((Y_ON, R_BIG), R_BIG - NIP)], 72), -50.0, 50.0),
                                    prism(hull([((Y_ON, R_BIG), R_BIG - NIP), (floor(0, R_BIG), R_BIG - NIP)], 72), -50.0, 50.0)))
 keep("keepout intake motor", xcyl(53.3, 163.8, 116.8, 254.0, 22.0))
-for side, lab in ((1, "right"), (-1, "left")):
-    keep(f"keepout hub {lab}", box(*sorted((side * 134.3, side * 163.8)), -212.0, -69.0, 114.3, 217.4))
-    keep(f"keepout drive motor front {lab}", xcyl(*sorted((side * 53.3, side * 163.8)), 30.5, 50.8, 22.2))
-    keep(f"keepout drive motor rear {lab}", xcyl(*sorted((side * 53.3, side * 163.8)), -167.6, 50.8, 22.2))
+# the hubs and switch are the drive module's (../robot); layout.json's old boxes for them are gone
 keep("keepout battery", box(-45.2, 45.2, -139.7, -26.2, 15.1, 38.2))
 # Room the camera must leave: the hood all the way out plus CAM_GAP, and the biggest NECTAR's way out of it
 HOOD_ROOM = hull([(add(hood_pt(p, RH + SHELL_T + CAM_GAP), U, d), 0.01) for p in range(42, 66, 1) for d in (0.0, TRAVEL)])
@@ -936,7 +973,6 @@ _w = R_BIG + CAM_GAP
 _f = lambda along, side_: add(add(_c, _e, along), (-_e[1], _e[0]), side_ * _w)
 keep("keepout nectar flight", prism([_f(70.0, -1), _f(130.0, -1), _f(130.0, 1), _f(70.0, 1)], -_w - 2.4, _w + 2.4))
 keep("keepout camera post", box(-6.35, 6.35, -214.6, -207.0, 90.2, 230.0))
-keep("keepout switch", box(-76.2, -50.8, -221.0, -195.6, 193.0, 218.4))
 
 POSES = {}
 BALL_AT = {}

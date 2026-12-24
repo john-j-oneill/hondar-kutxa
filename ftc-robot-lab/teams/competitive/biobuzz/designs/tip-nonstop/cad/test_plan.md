@@ -14,7 +14,7 @@ Print the two fit coupons (11 g, 0.5 h), check every fit and fix the constants. 
 | Test 2 | both hood halves, hood joint strap, 12 sleeves, 2 inertia rings, wheel spacer, 2 flywheel motor plates | 243 g, 10 h |
 | Test 3 | gate flag | 15 g, 0.5 h |
 | Test 4 | feet 0 left and right | 15 g, 0.6 h |
-| Test 5, only after 1 to 4 pass | everything else: side plates, channel halves, lid, sensor arms, feet 1, bench stands | 750 g, 25 h |
+| Test 5, only after 1 to 4 pass | everything else: side plates, channel halves, lid, sensor arms, feet 1 and 2, head ties, bench stands | 750 g, 25 h |
 
 ## 3. Set-up
 **Plywood rig:** two 6 mm plates, about 330 x 340 mm, inner faces 112 mm apart. Drill them clamped together. Cardboard channel inside, 100 mm wide, walls 65 mm. Measure holes from the point where the channel floor starts, held 73 mm above the table: **back** (toward the flywheel) / **up**, in mm.

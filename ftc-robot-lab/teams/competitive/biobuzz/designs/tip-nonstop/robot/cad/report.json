@@ -1,9 +1,9 @@
 {
  "printer": "Bambu H2D, one nozzle",
  "total": {
-  "printed_parts": 149,
-  "grams": 3510,
-  "hours": 130.8
+  "printed_parts": 153,
+  "grams": 3671,
+  "hours": 135.5
  },
  "problems": [],
  "notes": [
@@ -931,28 +931,28 @@
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    282.1,
-    314.7,
-    6.0
+    315.2,
+    323.3,
+    18.0
    ],
-   "overhang_mm2": 0,
+   "overhang_mm2": 12,
    "file": "launcher-side-plate-right.stl",
-   "grams": 221.1,
-   "minutes": 400
+   "grams": 259.9,
+   "minutes": 467
   },
   {
    "name": "launcher: side plate left",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    284.6,
-    314.7,
-    8.0
+    315.2,
+    323.3,
+    18.0
    ],
-   "overhang_mm2": 8,
+   "overhang_mm2": 21,
    "file": "launcher-side-plate-left.stl",
-   "grams": 215.3,
-   "minutes": 391
+   "grams": 254.2,
+   "minutes": 459
   },
   {
    "name": "launcher: foot 0 right",
@@ -1009,6 +1009,62 @@
    "file": "launcher-foot-1-left.stl",
    "grams": 7.1,
    "minutes": 17
+  },
+  {
+   "name": "launcher: foot 2 right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    24.0,
+    32.0,
+    22.0
+   ],
+   "overhang_mm2": 34,
+   "file": "launcher-foot-2-right.stl",
+   "grams": 7.5,
+   "minutes": 17
+  },
+  {
+   "name": "launcher: foot 2 left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    24.0,
+    32.0,
+    22.0
+   ],
+   "overhang_mm2": 30,
+   "file": "launcher-foot-2-left.stl",
+   "grams": 7.5,
+   "minutes": 17
+  },
+  {
+   "name": "launcher: head tie right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    93.0,
+    58.0,
+    18.0
+   ],
+   "overhang_mm2": 38,
+   "file": "launcher-head-tie-right.stl",
+   "grams": 34.0,
+   "minutes": 56
+  },
+  {
+   "name": "launcher: head tie left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    93.0,
+    58.0,
+    18.0
+   ],
+   "overhang_mm2": 38,
+   "file": "launcher-head-tie-left.stl",
+   "grams": 34.0,
+   "minutes": 56
   },
   {
    "name": "intake: finger disc 0",
@@ -1679,8 +1735,8 @@
    ],
    "overhang_mm2": 554,
    "file": "drive-rear-inner-plate-right.stl",
-   "grams": 162.4,
-   "minutes": 320
+   "grams": 162.7,
+   "minutes": 322
   },
   {
    "name": "drive: front inner plate left",
@@ -1707,8 +1763,8 @@
    ],
    "overhang_mm2": 529,
    "file": "drive-rear-inner-plate-left.stl",
-   "grams": 149.6,
-   "minutes": 307
+   "grams": 149.8,
+   "minutes": 309
   },
   {
    "name": "drive: front outer plate right",
@@ -3142,6 +3198,106 @@
   {
    "name": "launcher: nut foot 1 left",
    "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: screw foot 2 right side",
+   "part": "M3x12 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: insert foot 2 right",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: screw foot 2 right down",
+   "part": "M3x12 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: nut foot 2 right",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: screw foot 2 left side",
+   "part": "M3x12 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: insert foot 2 left",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: screw foot 2 left down",
+   "part": "M3x12 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: nut foot 2 left",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: insert head tie right",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: screw head tie right top",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: screw head tie right drive 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: insert head tie right drive 0",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: screw head tie right drive 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: insert head tie right drive 1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: insert head tie left",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: screw head tie left top",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: screw head tie left drive 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: insert head tie left drive 0",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: screw head tie left drive 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher: insert head tie left drive 1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
   {

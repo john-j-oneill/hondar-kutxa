@@ -1,9 +1,9 @@
 {
  "printer": "Bambu H2D, one nozzle",
  "total": {
-  "printed_parts": 75,
-  "grams": 1386,
-  "hours": 53.2
+  "printed_parts": 79,
+  "grams": 1547,
+  "hours": 57.9
  },
  "problems": [],
  "notes": [
@@ -1139,35 +1139,35 @@
    "overhang_mm2": 51,
    "file": "lid.stl",
    "grams": 38.5,
-   "minutes": 103
+   "minutes": 104
   },
   {
    "name": "side plate right",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    282.1,
-    314.7,
-    6.0
+    315.2,
+    323.6,
+    18.0
    ],
-   "overhang_mm2": 0,
+   "overhang_mm2": 12,
    "file": "side-plate-right.stl",
-   "grams": 223.7,
-   "minutes": 405
+   "grams": 262.5,
+   "minutes": 471
   },
   {
    "name": "side plate left",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    284.6,
-    314.7,
-    8.0
+    315.2,
+    323.6,
+    18.0
    ],
-   "overhang_mm2": 8,
+   "overhang_mm2": 21,
    "file": "side-plate-left.stl",
-   "grams": 217.9,
-   "minutes": 395
+   "grams": 256.8,
+   "minutes": 463
   },
   {
    "name": "foot 0 right",
@@ -1280,6 +1280,62 @@
    "file": "bench-stand-1-left.stl",
    "grams": 19.3,
    "minutes": 50
+  },
+  {
+   "name": "foot 2 right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    24.0,
+    32.0,
+    22.0
+   ],
+   "overhang_mm2": 34,
+   "file": "foot-2-right.stl",
+   "grams": 7.5,
+   "minutes": 17
+  },
+  {
+   "name": "foot 2 left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    24.0,
+    32.0,
+    22.0
+   ],
+   "overhang_mm2": 30,
+   "file": "foot-2-left.stl",
+   "grams": 7.5,
+   "minutes": 17
+  },
+  {
+   "name": "head tie right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    93.0,
+    58.0,
+    18.0
+   ],
+   "overhang_mm2": 38,
+   "file": "head-tie-right.stl",
+   "grams": 34.0,
+   "minutes": 56
+  },
+  {
+   "name": "head tie left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    93.0,
+    58.0,
+    18.0
+   ],
+   "overhang_mm2": 38,
+   "file": "head-tie-left.stl",
+   "grams": 34.0,
+   "minutes": 56
   },
   {
    "name": "fit coupon PETG",
@@ -2399,6 +2455,106 @@
   {
    "name": "nut stand 1 left",
    "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw foot 2 right side",
+   "part": "M3x12 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert foot 2 right",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw foot 2 right down",
+   "part": "M3x12 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut foot 2 right",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw foot 2 left side",
+   "part": "M3x12 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert foot 2 left",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw foot 2 left down",
+   "part": "M3x12 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut foot 2 left",
+   "part": "M3 extrusion nut (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert head tie right",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw head tie right top",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw head tie right drive 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert head tie right drive 0",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw head tie right drive 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert head tie right drive 1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert head tie left",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw head tie left top",
+   "part": "M3x10 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw head tie left drive 0",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert head tie left drive 0",
+   "part": "M3 heat-set insert, 4 long (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw head tie left drive 1",
+   "part": "M3x8 socket head (to choose)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert head tie left drive 1",
+   "part": "M3 heat-set insert, 4 long (to choose)",
    "basis": "assumed"
   },
   {

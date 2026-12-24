@@ -1,7 +1,20 @@
 {
  "printer": "Bambu H2D, one nozzle",
- "total": {},
- "problems": [],
+ "total": {
+  "printed_parts": 45,
+  "grams": 1626,
+  "hours": 54.6
+ },
+ "problems": [
+  "rear inner plate right overlaps launcher: screw head tie right drive 0 by up to 28.3 mm3: empty",
+  "rear inner plate right overlaps launcher: insert head tie right drive 0 by up to 22.0 mm3: empty",
+  "rear inner plate right overlaps launcher: screw head tie right drive 1 by up to 28.3 mm3: empty",
+  "rear inner plate right overlaps launcher: insert head tie right drive 1 by up to 22.0 mm3: empty",
+  "rear inner plate left overlaps launcher: screw head tie left drive 0 by up to 28.3 mm3: empty",
+  "rear inner plate left overlaps launcher: insert head tie left drive 0 by up to 22.0 mm3: empty",
+  "rear inner plate left overlaps launcher: screw head tie left drive 1 by up to 28.3 mm3: empty",
+  "rear inner plate left overlaps launcher: insert head tie left drive 1 by up to 22.0 mm3: empty"
+ ],
  "notes": [
   "supports: front inner plate right has 721 mm2 of flat underside in the air",
   "supports: rear inner plate right has 554 mm2 of flat underside in the air",
@@ -24,7 +37,9 @@
     11.2
    ],
    "overhang_mm2": 0,
-   "file": "axle-spacer-wheel-front-right.stl"
+   "file": "axle-spacer-wheel-front-right.stl",
+   "grams": 1.3,
+   "minutes": 5
   },
   {
    "name": "axle spacer bore front right",
@@ -36,7 +51,9 @@
     7.8
    ],
    "overhang_mm2": 0,
-   "file": "axle-spacer-bore-front-right.stl"
+   "file": "axle-spacer-bore-front-right.stl",
+   "grams": 0.9,
+   "minutes": 3
   },
   {
    "name": "axle spacer wheel front left",
@@ -48,7 +65,9 @@
     11.2
    ],
    "overhang_mm2": 0,
-   "file": "axle-spacer-wheel-front-left.stl"
+   "file": "axle-spacer-wheel-front-left.stl",
+   "grams": 1.3,
+   "minutes": 5
   },
   {
    "name": "axle spacer bore front left",
@@ -60,7 +79,9 @@
     7.8
    ],
    "overhang_mm2": 0,
-   "file": "axle-spacer-bore-front-left.stl"
+   "file": "axle-spacer-bore-front-left.stl",
+   "grams": 0.9,
+   "minutes": 3
   },
   {
    "name": "axle spacer wheel rear right",
@@ -72,7 +93,9 @@
     11.2
    ],
    "overhang_mm2": 0,
-   "file": "axle-spacer-wheel-rear-right.stl"
+   "file": "axle-spacer-wheel-rear-right.stl",
+   "grams": 1.3,
+   "minutes": 5
   },
   {
    "name": "axle spacer bore rear right",
@@ -84,7 +107,9 @@
     7.8
    ],
    "overhang_mm2": 0,
-   "file": "axle-spacer-bore-rear-right.stl"
+   "file": "axle-spacer-bore-rear-right.stl",
+   "grams": 0.9,
+   "minutes": 3
   },
   {
    "name": "axle spacer wheel rear left",
@@ -96,7 +121,9 @@
     11.2
    ],
    "overhang_mm2": 0,
-   "file": "axle-spacer-wheel-rear-left.stl"
+   "file": "axle-spacer-wheel-rear-left.stl",
+   "grams": 1.3,
+   "minutes": 5
   },
   {
    "name": "axle spacer bore rear left",
@@ -108,7 +135,9 @@
     7.8
    ],
    "overhang_mm2": 0,
-   "file": "axle-spacer-bore-rear-left.stl"
+   "file": "axle-spacer-bore-rear-left.stl",
+   "grams": 0.9,
+   "minutes": 3
   },
   {
    "name": "chain shoe right",
@@ -120,7 +149,9 @@
     13.0
    ],
    "overhang_mm2": 0,
-   "file": "chain-shoe-right.stl"
+   "file": "chain-shoe-right.stl",
+   "grams": 4.2,
+   "minutes": 15
   },
   {
    "name": "chain shoe left",
@@ -132,7 +163,9 @@
     13.0
    ],
    "overhang_mm2": 0,
-   "file": "chain-shoe-left.stl"
+   "file": "chain-shoe-left.stl",
+   "grams": 4.2,
+   "minutes": 15
   },
   {
    "name": "front inner plate right",
@@ -144,7 +177,9 @@
     28.0
    ],
    "overhang_mm2": 721,
-   "file": "front-inner-plate-right.stl"
+   "file": "front-inner-plate-right.stl",
+   "grams": 285.4,
+   "minutes": 494
   },
   {
    "name": "rear inner plate right",
@@ -156,7 +191,9 @@
     12.0
    ],
    "overhang_mm2": 554,
-   "file": "rear-inner-plate-right.stl"
+   "file": "rear-inner-plate-right.stl",
+   "grams": 162.4,
+   "minutes": 320
   },
   {
    "name": "front inner plate left",
@@ -168,7 +205,9 @@
     28.0
    ],
    "overhang_mm2": 729,
-   "file": "front-inner-plate-left.stl"
+   "file": "front-inner-plate-left.stl",
+   "grams": 282.6,
+   "minutes": 490
   },
   {
    "name": "rear inner plate left",
@@ -180,7 +219,9 @@
     12.0
    ],
    "overhang_mm2": 529,
-   "file": "rear-inner-plate-left.stl"
+   "file": "rear-inner-plate-left.stl",
+   "grams": 149.6,
+   "minutes": 307
   },
   {
    "name": "front outer plate right",
@@ -192,7 +233,9 @@
     19.0
    ],
    "overhang_mm2": 208,
-   "file": "front-outer-plate-right.stl"
+   "file": "front-outer-plate-right.stl",
+   "grams": 37.9,
+   "minutes": 79
   },
   {
    "name": "rear outer plate right",
@@ -204,7 +247,9 @@
     19.0
    ],
    "overhang_mm2": 72,
-   "file": "rear-outer-plate-right.stl"
+   "file": "rear-outer-plate-right.stl",
+   "grams": 25.0,
+   "minutes": 60
   },
   {
    "name": "rear spacer block right 0",
@@ -216,7 +261,9 @@
     16.0
    ],
    "overhang_mm2": 0,
-   "file": "rear-spacer-block-right-0.stl"
+   "file": "rear-spacer-block-right-0.stl",
+   "grams": 7.1,
+   "minutes": 20
   },
   {
    "name": "rear spacer block right 1",
@@ -228,7 +275,9 @@
     16.0
    ],
    "overhang_mm2": 0,
-   "file": "rear-spacer-block-right-1.stl"
+   "file": "rear-spacer-block-right-1.stl",
+   "grams": 7.1,
+   "minutes": 20
   },
   {
    "name": "rear spacer top right",
@@ -240,7 +289,9 @@
     16.0
    ],
    "overhang_mm2": 0,
-   "file": "rear-spacer-top-right.stl"
+   "file": "rear-spacer-top-right.stl",
+   "grams": 2.1,
+   "minutes": 9
   },
   {
    "name": "front outer plate left",
@@ -252,7 +303,9 @@
     19.0
    ],
    "overhang_mm2": 208,
-   "file": "front-outer-plate-left.stl"
+   "file": "front-outer-plate-left.stl",
+   "grams": 37.9,
+   "minutes": 79
   },
   {
    "name": "rear outer plate left",
@@ -264,7 +317,9 @@
     19.0
    ],
    "overhang_mm2": 72,
-   "file": "rear-outer-plate-left.stl"
+   "file": "rear-outer-plate-left.stl",
+   "grams": 25.0,
+   "minutes": 60
   },
   {
    "name": "rear spacer block left 0",
@@ -276,7 +331,9 @@
     16.0
    ],
    "overhang_mm2": 0,
-   "file": "rear-spacer-block-left-0.stl"
+   "file": "rear-spacer-block-left-0.stl",
+   "grams": 7.1,
+   "minutes": 20
   },
   {
    "name": "rear spacer block left 1",
@@ -288,7 +345,9 @@
     16.0
    ],
    "overhang_mm2": 0,
-   "file": "rear-spacer-block-left-1.stl"
+   "file": "rear-spacer-block-left-1.stl",
+   "grams": 7.1,
+   "minutes": 20
   },
   {
    "name": "rear spacer top left",
@@ -300,7 +359,9 @@
     16.0
    ],
    "overhang_mm2": 0,
-   "file": "rear-spacer-top-left.stl"
+   "file": "rear-spacer-top-left.stl",
+   "grams": 2.1,
+   "minutes": 9
   },
   {
    "name": "hub cap right",
@@ -312,7 +373,9 @@
     9.7
    ],
    "overhang_mm2": 14,
-   "file": "hub-cap-right.stl"
+   "file": "hub-cap-right.stl",
+   "grams": 20.5,
+   "minutes": 35
   },
   {
    "name": "hub cap left",
@@ -324,7 +387,9 @@
     9.7
    ],
    "overhang_mm2": 14,
-   "file": "hub-cap-left.stl"
+   "file": "hub-cap-left.stl",
+   "grams": 20.5,
+   "minutes": 35
   },
   {
    "name": "rear rail strip",
@@ -336,7 +401,9 @@
     21.2
    ],
    "overhang_mm2": 0,
-   "file": "rear-rail-strip.stl"
+   "file": "rear-rail-strip.stl",
+   "grams": 9.4,
+   "minutes": 18
   },
   {
    "name": "battery tray",
@@ -348,7 +415,9 @@
     117.8
    ],
    "overhang_mm2": 186,
-   "file": "battery-tray.stl"
+   "file": "battery-tray.stl",
+   "grams": 112.3,
+   "minutes": 295
   },
   {
    "name": "battery latch",
@@ -360,7 +429,9 @@
     6.0
    ],
    "overhang_mm2": 5,
-   "file": "battery-latch.stl"
+   "file": "battery-latch.stl",
+   "grams": 2.9,
+   "minutes": 6
   },
   {
    "name": "switch box",
@@ -372,7 +443,9 @@
     23.0
    ],
    "overhang_mm2": 689,
-   "file": "switch-box.stl"
+   "file": "switch-box.stl",
+   "grams": 22.4,
+   "minutes": 49
   },
   {
    "name": "fit coupon switch",
@@ -384,7 +457,9 @@
     3.0
    ],
    "overhang_mm2": 0,
-   "file": "fit-coupon-switch.stl"
+   "file": "fit-coupon-switch.stl",
+   "grams": 12.7,
+   "minutes": 24
   },
   {
    "name": "camera post",
@@ -396,7 +471,9 @@
     23.0
    ],
    "overhang_mm2": 57,
-   "file": "camera-post.stl"
+   "file": "camera-post.stl",
+   "grams": 24.4,
+   "minutes": 44
   },
   {
    "name": "camera cradle",
@@ -408,7 +485,9 @@
     36.0
    ],
    "overhang_mm2": 194,
-   "file": "camera-cradle.stl"
+   "file": "camera-cradle.stl",
+   "grams": 22.7,
+   "minutes": 51
   },
   {
    "name": "sign holder right",
@@ -420,7 +499,9 @@
     5.8
    ],
    "overhang_mm2": 0,
-   "file": "sign-holder-right.stl"
+   "file": "sign-holder-right.stl",
+   "grams": 31.4,
+   "minutes": 59
   },
   {
    "name": "sign panel right",
@@ -432,7 +513,9 @@
     2.5
    ],
    "overhang_mm2": 38,
-   "file": "sign-panel-right.stl"
+   "file": "sign-panel-right.stl",
+   "grams": 27.2,
+   "minutes": 55
   },
   {
    "name": "sign leg right 0",
@@ -444,7 +527,9 @@
     24.0
    ],
    "overhang_mm2": 38,
-   "file": "sign-leg-right-0.stl"
+   "file": "sign-leg-right-0.stl",
+   "grams": 16.0,
+   "minutes": 34
   },
   {
    "name": "sign leg right 1",
@@ -456,7 +541,9 @@
     24.0
    ],
    "overhang_mm2": 38,
-   "file": "sign-leg-right-1.stl"
+   "file": "sign-leg-right-1.stl",
+   "grams": 16.0,
+   "minutes": 34
   },
   {
    "name": "sign holder left",
@@ -468,7 +555,9 @@
     5.8
    ],
    "overhang_mm2": 0,
-   "file": "sign-holder-left.stl"
+   "file": "sign-holder-left.stl",
+   "grams": 31.4,
+   "minutes": 59
   },
   {
    "name": "sign panel left",
@@ -480,7 +569,9 @@
     2.5
    ],
    "overhang_mm2": 38,
-   "file": "sign-panel-left.stl"
+   "file": "sign-panel-left.stl",
+   "grams": 27.2,
+   "minutes": 55
   },
   {
    "name": "sign leg left 0",
@@ -492,7 +583,9 @@
     24.0
    ],
    "overhang_mm2": 38,
-   "file": "sign-leg-left-0.stl"
+   "file": "sign-leg-left-0.stl",
+   "grams": 16.0,
+   "minutes": 33
   },
   {
    "name": "sign leg left 1",
@@ -504,7 +597,9 @@
     24.0
    ],
    "overhang_mm2": 38,
-   "file": "sign-leg-left-1.stl"
+   "file": "sign-leg-left-1.stl",
+   "grams": 16.0,
+   "minutes": 33
   },
   {
    "name": "bay roof right",
@@ -516,7 +611,9 @@
     43.9
    ],
    "overhang_mm2": 16,
-   "file": "bay-roof-right.stl"
+   "file": "bay-roof-right.stl",
+   "grams": 43.6,
+   "minutes": 99
   },
   {
    "name": "bay roof left",
@@ -528,7 +625,9 @@
     43.9
    ],
    "overhang_mm2": 17,
-   "file": "bay-roof-left.stl"
+   "file": "bay-roof-left.stl",
+   "grams": 43.6,
+   "minutes": 99
   }
  ],
  "bought": [
