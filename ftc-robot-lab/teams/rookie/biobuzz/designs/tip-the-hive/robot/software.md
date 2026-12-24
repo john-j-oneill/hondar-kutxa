@@ -22,7 +22,7 @@ Sensors: four motor encoders, hub heading sensor (USB side up). **No ball sensor
 
 **Shoot (while held):** flywheel up to speed, **then** open gate, wait about 0.2 s, run one feed step, close gate, wait for speed again, repeat. Release: finish the step, close the gate. Never open the gate with the flywheel slow or off.
 
-**Feed step: every ball moves about 60 mm** (55 to 67 works), whatever its size, because the program cannot tell sizes. A large-ball step (75) closes the gate onto the next small ball; 60 gets the lead ball to the wheel and keeps ball 2 behind the gate. **The belt has to run about twice that: start at 120 mm of belt,** about 3.5 turns of the intake output shaft (computed). A ball rolling between a moving belt and a still plate goes half as far as the belt. It goes further if it slides, and past the end of the plate. So set the step on the bench: mark a ball's place, run one step, measure, and adjust until it moves 60 mm. Do it with small and large balls.
+**Feed step: every ball moves about 60 mm** (55 to 67 works), whatever its size, because the program cannot tell sizes. A large-ball step (75) closes the gate onto the next small ball; 60 gets the lead ball to the wheel and keeps ball 2 behind the gate. Balls sit 67 to 75 mm apart, so each later one starts 7 to 15 mm further back, and the 4th stops 8 to 18 mm short of the wheel (computed). **Four balls therefore take up to six steps:** AUTO runs six, and the driver keeps holding shoot. **The belt has to run about twice that: start at 120 mm of belt,** about 3.5 turns of the intake output shaft (computed). A ball rolling between a moving belt and a still plate goes half as far as the belt. It goes further if it slides, and past the end of the plate. So set the step on the bench: mark a ball's place, run one step, measure, and adjust until it moves 60 mm. Do it with small and large balls.
 
 **Jam:** reverse only in pulses of about 0.2 s; one motor drives flaps and belt, so a long reverse empties the robot.
 
@@ -33,7 +33,7 @@ Sensors: four motor encoders, hub heading sensor (USB side up). **No ball sensor
 | Item | Start | Basis / limit |
 |---|---|---|
 | Flywheel speed (velocity control) | 2200 rpm, adjustable | computed range 2200 to 2700; "at speed" within 4%. Cap 3000: shaking not checked above |
-| Intake power | 0.5 | full is about 0.8 m/s belt (assumed motor speed) |
+| Intake power | 0.5 | full is about 0.7 m/s belt (computed) |
 | Intake into closed gate | only while the trigger is held; cut out after 10 s | **never run the belt into a closed gate for long** (assumed limit) |
 | Stalled intake (commanded, encoder still) | stop after 1 s | protects finger, belts, motor (assumed; 2 s at most) |
 | Drive acceleration | 0 to full in 0.4 s | front lifts at about 1.2 g, rear at 0.9 g (computed) |
@@ -47,11 +47,11 @@ Start: rear against the audience wall at X -12.75 in, facing +Y, 4 POLLEN pre-lo
 
 1. Start the flywheel.
 2. Drive forward about 19 in (this also LEAVEs).
-3. Stop. Shoot 4 with the shoot routine.
+3. Stop. Shoot with six feed steps.
 4. Stop the flywheel.
-5. Drive on encoders and heading by way of (x -40, y -26) and (-40, +26) to the red LOADING ZONE; stop partly inside. About 109 in.
+5. Drive on encoders and heading by way of (x -40, y -26) and (-40, +26) to the red LOADING ZONE; stop partly inside. About 100 in. (119 in. with step 2).
 6. Stop all motors.
 
-Points are field inches from the concept, untested: go slowly and check HIVE frame clearance. Blue's path is not planned yet. Calibrate counts per distance by driving 1 m (ratio about 19:1, wheel 90 mm).
+Points are field inches from the concept, untested: go slowly and check HIVE frame clearance. Blue is red turned 180 degrees: `code/plan.md` has the steps, measured at the middle of the rear axle. Calibrate counts per distance by driving 1 m (ratio about 19:1, wheel 90 mm).
 
 **End of match:** with about 15 s left, the driver parks in the LOADING ZONE.
