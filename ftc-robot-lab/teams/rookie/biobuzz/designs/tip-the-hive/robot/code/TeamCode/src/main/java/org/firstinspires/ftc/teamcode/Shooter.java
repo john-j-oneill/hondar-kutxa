@@ -19,6 +19,7 @@ public class Shooter {
     private boolean held;
     private boolean fed;                // a feed step ran on this trip round
     private boolean jammed;             // that feed step stalled
+    private double shotAt = -100;       // when the last feed step ended
     private int feeds;
     private String note = "";
 
@@ -38,18 +39,22 @@ public class Shooter {
             case IDLE:
                 if (held) {
                     note = "";
-                    enter(State.WAIT, time);
+                    startShooting(time);
                 }
                 break;
             case WAIT:
                 if (!held) {
                     enter(State.IDLE, time);
-                } else if (flywheel.ready()) {
+                } else if (!flywheel.running()) {
+                    // Say so at once: waiting would only waste the driver's time.
+                    note = flywheel.failed() ? "flywheel failed: check cable, Y for backup" : "press A";
+                    enter(State.BLOCKED, time);
+                } else if (flywheel.ready() && !tooSoon(time)) {
                     fed = false;
                     jammed = false;
                     enter(State.OPENING, time);
                 } else if (time - since >= Tuning.WAIT_LIMIT_S) {
-                    note = "flywheel not ready: press A first";
+                    note = "flywheel not ready";
                     enter(State.BLOCKED, time);
                 }
                 break;
@@ -67,16 +72,16 @@ public class Shooter {
                 // Letting go of shoot does not cut a step short: half a step leaves a ball in the gate.
                 if (!flywheel.running()) {
                     intake.stop(time);
-                    enter(State.CLOSING, time);
+                    endFeed(time);
                 } else if (intake.stalled()) {
                     jammed = true;
                     note = "intake stalled while feeding";
-                    enter(State.CLOSING, time);
+                    endFeed(time);
                 } else if (!intake.feeding()) {
                     if (intake.feedTimedOut()) {
                         note = "feed step hit its time limit";
                     }
-                    enter(State.CLOSING, time);
+                    endFeed(time);
                 }
                 break;
             case CLOSING:
@@ -103,6 +108,27 @@ public class Shooter {
                 break;
         }
         moveGate();
+    }
+
+    /** After a reverse or a cut-short seat the balls sit too low, so push them up to the gate first. */
+    private void startShooting(double time) {
+        // Not if a ball is half way through a step: seating would push it on without counting.
+        if (flywheel.running() && intake.unseated() && !intake.stepUnfinished()) {
+            intake.startSeat(time);
+            enter(State.SEATING, time);
+        } else {
+            enter(State.WAIT, time);
+        }
+    }
+
+    /** With no speed sensor we can't see the wheel recover, so leave a fixed gap between shots. */
+    private boolean tooSoon(double time) {
+        return flywheel.inBackup() && time - shotAt < Tuning.BACKUP_GAP_S;
+    }
+
+    private void endFeed(double time) {
+        shotAt = time;
+        enter(State.CLOSING, time);
     }
 
     private void finishClosing(double time) {

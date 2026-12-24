@@ -31,6 +31,9 @@ public final class Tuning {
     /** Seconds to go from stopped to full power, so the robot doesn't tip. COMPUTED. */
     public static final double ACCEL_S = 0.4;
 
+    /** The turn stick is multiplied by this, because full power turns are too fast to aim. */
+    public static final double TURN_SCALE = 0.5;
+
     // ---- intake ----
     /** Motor power for collecting and feeding. ASSUMED. */
     public static final double INTAKE_POWER = 0.5;
@@ -73,6 +76,11 @@ public final class Tuning {
     public static final double DEAD_S = 0.5;
     public static final double DEAD_RPM = 200;
 
+    // Backup mode (Y), for when the flywheel's speed sensor has failed: a fixed power and no speed check.
+    public static final double BACKUP_FULL_RPM = 6000;  // power = target / this. SOURCE: motor's free speed
+    public static final double BACKUP_S = 3;            // seconds to spin up before the first shot, ASSUMED
+    public static final double BACKUP_GAP_S = 0.8;      // seconds between shots, ASSUMED
+
     // ---- gate and shooting ----
     // Servo positions, 0 to 1. ASSUMED: find them on the bench before shooting. Open may be the other way.
     public static final double GATE_CLOSED = 0.50;
@@ -97,8 +105,11 @@ public final class Tuning {
     public static final double AUTO_STOP_S = 29;        // everything off, SOURCE: AUTO is 30 s
 
     // ---- match timer ----
-    /** TeleOp switches everything off after this many seconds (SOURCE: game rules). 0 = off, for practice. */
-    public static final double TELEOP_S = 120;
+    /**
+     * TeleOp switches everything off this many seconds after PLAY. 0 = never, for practice.
+     * The rules give 120; one less because PLAY is pressed after the field's clock starts.
+     */
+    public static final double TELEOP_S = 119;
     /** When the screen starts saying PARK NOW. ASSUMED. */
-    public static final double PARK_WARN_S = 105;
+    public static final double PARK_WARN_S = 104;
 }

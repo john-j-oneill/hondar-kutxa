@@ -17,8 +17,10 @@ public class Intake {
     private boolean reverseAsked;
     private double power = Tuning.INTAKE_POWER;
     private int counts;
-    private int moveStart;              // position when a feed or seat step began
-    private int moveCounts;             // how far that step should go
+    private int feedGoal;               // where the belt should be when the current feed step ends
+    private int seatGoal;               // the same for a seat step
+    private boolean stepUnfinished;     // a feed step was cut short, so a ball is half way
+    private boolean unseated;           // the waiting balls are not resting against the gate
     private int stallCounts;            // position the last time the motor was seen moving
     private double stallSince;
     private boolean feedTimedOut;
@@ -42,24 +44,46 @@ public class Intake {
         reverseAsked = true;
     }
 
-    /** Starts one feed step. Only the Shooter and the bench test call this. Refused while stalled. */
+    /**
+     * Starts one feed step. Only the Shooter and the bench test call this. Refused while stalled.
+     * If the last step was cut short, this only finishes it: a whole step would push the ball too far.
+     */
     public void startFeed(double time, int stepCounts) {
         if (state == State.STALLED) {
             return;
         }
+        if (!stepUnfinished()) {
+            feedGoal = counts + stepCounts;
+        }
+        stepUnfinished = true;          // until the belt gets there
+        unseated = true;                // until a seat step has run
         power = Tuning.INTAKE_POWER;
-        moveStart = counts;
-        moveCounts = stepCounts;
         feedTimedOut = false;
         enter(State.FEED, time);
     }
 
     /** Pushes the waiting balls back against the closed gate. Only the Shooter calls this. */
     public void startSeat(double time) {
+        if (state == State.STALLED) {
+            return;
+        }
         power = Tuning.INTAKE_POWER;
-        moveStart = counts;
-        moveCounts = Tuning.SEAT_COUNTS;
+        seatGoal = counts + Tuning.SEAT_COUNTS;
         enter(State.SEAT, time);
+    }
+
+    /** True if a feed step was cut short with a real distance still to go. */
+    public boolean stepUnfinished() {
+        return stepUnfinished && feedGoal - counts >= Tuning.STALL_COUNTS;
+    }
+
+    public boolean unseated() {
+        return unseated;
+    }
+
+    /** Makes the next feed step a whole one. */
+    public void forgetStep() {
+        stepUnfinished = false;
     }
 
     public void update(double time, boolean shooterBusy) {
@@ -104,7 +128,8 @@ public class Intake {
                 break;
             case FEED:
                 // Check for a stall before the time limit, so a jam is reported as a jam.
-                if (Math.abs(counts - moveStart) >= moveCounts) {
+                if (counts >= feedGoal) {
+                    stepUnfinished = false;
                     enter(State.OFF, time);
                 } else if (stuck(time)) {
                     enter(State.STALLED, time);
@@ -115,7 +140,8 @@ public class Intake {
                 break;
             case SEAT:
                 // No stall check: the balls stopping against the gate is what we want here.
-                if (Math.abs(counts - moveStart) >= moveCounts || time - since >= Tuning.SEAT_LIMIT_S) {
+                if (counts >= seatGoal || time - since >= Tuning.SEAT_LIMIT_S) {
+                    unseated = false;
                     enter(State.OFF, time);
                 }
                 break;
@@ -157,6 +183,13 @@ public class Intake {
         since = time;
         stallCounts = counts;
         stallSince = time;
+        // Collecting or reversing moves the balls, so what was left of a step means nothing now.
+        if (next == State.COLLECT || next == State.REVERSE) {
+            stepUnfinished = false;
+        }
+        if (next == State.REVERSE) {
+            unseated = true;
+        }
     }
 
     /** True if the motor has been asked to move for STALL_S seconds and hasn't. */

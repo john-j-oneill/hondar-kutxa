@@ -6,9 +6,12 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.Range;
 import java.util.Locale;
 
-/** The launching wheel. The hub holds its speed; this class watches that it really gets there. */
+/**
+ * The launching wheel. The hub holds its speed; this class watches that it really gets there.
+ * BACKUP is for a failed speed sensor: a fixed power, and we just give it time.
+ */
 public class Flywheel {
-    public enum State { OFF, SPIN_UP, READY, FAILED }
+    public enum State { OFF, SPIN_UP, READY, FAILED, BACKUP }
 
     private final DcMotorEx motor;
     private State state = State.OFF;
@@ -16,6 +19,7 @@ public class Flywheel {
     private double target = Tuning.RPM_START;
     private double rpm;
     private double inBandSince = -1;    // -1 while not near the target speed
+    private boolean backupReady;
 
     public Flywheel(HardwareMap hardwareMap) {
         motor = hardwareMap.get(DcMotorEx.class, "flywheel");
@@ -48,6 +52,13 @@ public class Flywheel {
         drive();
     }
 
+    /** The Y button. Only after a failure, so nobody skips the speed check by habit. */
+    public void backup(double time) {
+        if (state == State.FAILED) {
+            enter(State.BACKUP, time);
+        }
+    }
+
     public void setTarget(double newRpm, double time) {
         double clipped = Range.clip(newRpm, Tuning.RPM_MIN, Tuning.RPM_MAX);
         if (clipped != target && state == State.READY) {
@@ -75,6 +86,8 @@ public class Flywheel {
             }
         } else if (state == State.READY && !inBand) {
             enter(State.SPIN_UP, time);
+        } else if (state == State.BACKUP) {
+            backupReady = time - since >= Tuning.BACKUP_S;
         }
         drive();
     }
@@ -83,12 +96,16 @@ public class Flywheel {
         state = next;
         since = time;
         inBandSince = -1;
+        backupReady = false;
     }
 
     private void drive() {
         if (state == State.SPIN_UP || state == State.READY) {
             setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             motor.setVelocity(target * Tuning.FLY_COUNTS_PER_REV / 60);
+        } else if (state == State.BACKUP) {
+            setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            motor.setPower(Range.clip(target / Tuning.BACKUP_FULL_RPM, 0, 1));
         } else {
             // Plain zero power. In encoder mode the hub would fight to hold the wheel still.
             setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -103,12 +120,16 @@ public class Flywheel {
     }
 
     public boolean ready() {
-        return state == State.READY;
+        return state == State.READY || (state == State.BACKUP && backupReady);
     }
 
     /** True while the motor is meant to be turning, at speed or not. */
     public boolean running() {
-        return state == State.SPIN_UP || state == State.READY;
+        return state == State.SPIN_UP || state == State.READY || state == State.BACKUP;
+    }
+
+    public boolean inBackup() {
+        return state == State.BACKUP;
     }
 
     public boolean failed() {

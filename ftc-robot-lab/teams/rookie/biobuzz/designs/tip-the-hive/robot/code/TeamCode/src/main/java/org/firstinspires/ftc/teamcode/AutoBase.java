@@ -10,6 +10,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
  * Blue is red turned half way round the field, and headings are measured from where the robot starts,
  * so both alliances run exactly the same list. Only the name on the screen differs.
  *
+ * During INIT, dpad down picks SHOOT ONLY (stop after shooting); dpad up picks SHOOT + PARK.
+ *
  * Start: back of the robot against your wall (red: X -12.75, blue: X +12.75), 4 balls loaded, gate closed.
  */
 public abstract class AutoBase extends OpMode {
@@ -42,6 +44,7 @@ public abstract class AutoBase extends OpMode {
     };
 
     private Robot robot;
+    private boolean shootOnly;
     private double startTime;
     private int step;
     private double stepStart;
@@ -63,7 +66,18 @@ public abstract class AutoBase extends OpMode {
     @Override
     public void init() {
         robot = new Robot(hardwareMap);
+        robot.drive.useSpeedControl();
         robot.stopAll(time);            // motors off, gate closed to hold the loaded balls
+        showScreen();
+    }
+
+    @Override
+    public void init_loop() {
+        if (gamepad1.dpad_up) {
+            shootOnly = false;
+        } else if (gamepad1.dpad_down) {
+            shootOnly = true;
+        }
         showScreen();
     }
 
@@ -134,7 +148,11 @@ public abstract class AutoBase extends OpMode {
             if (!robot.flywheel.failed()) {
                 robot.flywheel.off(time);
             }
-            begin(step + 1);
+            if (shootOnly) {
+                finish("DONE");         // we left the wall on the way here, so just stay
+            } else {
+                begin(step + 1);
+            }
         } else {
             robot.shooter.setHeld(!enough);
         }
@@ -200,6 +218,7 @@ public abstract class AutoBase extends OpMode {
 
     private void showScreen() {
         telemetry.addData("alliance", alliance());
+        telemetry.addData("plan", shootOnly ? "SHOOT ONLY" : "SHOOT + PARK");
         String doing = (step + 1) + "/" + STEPS.length + " " + STEPS[step].kind;
         telemetry.addData("auto", finished ? result : doing);
         robot.showScreen(telemetry);

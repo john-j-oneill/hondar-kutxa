@@ -8,11 +8,17 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 public class TipTeleOp extends OpMode {
     private Robot robot;
     private double startTime;
+    private String buzz = "";           // the last buzz, also shown on the screen
+    private boolean wasReady;
+    private boolean wasBlocked;
+    private boolean wasFailed;
+    private boolean parkBuzzed;
 
     @Override
     public void init() {
         robot = new Robot(hardwareMap);
-        robot.stopAll(time);            // motors off, gate closed
+        // Nothing is sent to the servo here: the robot must be still between AUTO and TeleOp.
+        // The first loop() closes the gate.
         telemetry.addData("match", "ready: press PLAY");
         telemetry.update();
     }
@@ -37,6 +43,9 @@ public class TipTeleOp extends OpMode {
             readDriver();
         }
         robot.update(time);
+        if (Tuning.TELEOP_S <= 0 || elapsed < Tuning.TELEOP_S) {
+            buzzDriver(elapsed);
+        }
         showScreen(elapsed);
     }
 
@@ -46,6 +55,9 @@ public class TipTeleOp extends OpMode {
 
         if (gamepad1.aWasPressed()) {
             robot.flywheel.toggle(time);
+        }
+        if (gamepad1.yWasPressed()) {
+            robot.flywheel.backup(time);
         }
         if (gamepad1.dpadUpWasPressed()) {
             robot.flywheel.setTarget(robot.flywheel.target() + Tuning.RPM_STEP, time);
@@ -64,13 +76,40 @@ public class TipTeleOp extends OpMode {
     private void forgetPresses() {
         gamepad1.aWasPressed();
         gamepad1.bWasPressed();
+        gamepad1.yWasPressed();
         gamepad1.dpadUpWasPressed();
         gamepad1.dpadDownWasPressed();
+    }
+
+    /** The driver watches the field, not the screen, so tell them through the gamepad. */
+    private void buzzDriver(double elapsed) {
+        boolean ready = robot.flywheel.ready();
+        boolean blocked = robot.shooter.blocked();
+        boolean failed = robot.flywheel.failed();
+        if (ready && !wasReady) {
+            gamepad1.rumbleBlips(1);
+            buzz = "1 short";
+        }
+        if ((blocked && !wasBlocked) || (failed && !wasFailed)) {
+            gamepad1.rumble(800);
+            buzz = "1 long";
+        }
+        if (Tuning.TELEOP_S > 0 && elapsed >= Tuning.PARK_WARN_S && !parkBuzzed) {
+            parkBuzzed = true;
+            gamepad1.rumbleBlips(3);
+            buzz = "3 short";
+        }
+        wasReady = ready;
+        wasBlocked = blocked;
+        wasFailed = failed;
     }
 
     private void showScreen(double elapsed) {
         telemetry.addData("match", matchText(elapsed));
         robot.showScreen(telemetry);
+        if (!buzz.isEmpty()) {
+            telemetry.addData("buzz", buzz);
+        }
         if (!robot.shooter.note().isEmpty()) {
             telemetry.addData("note", robot.shooter.note());
         }

@@ -114,6 +114,7 @@ public class BenchTest extends OpMode {
         if (item == Item.FEED && !robot.intake.feeding()) {
             robot.shooter.benchGate(gateClosed);
             gateMoved = true;
+            robot.intake.forgetStep();      // the bench always runs a whole step
             robot.intake.startFeed(time, feedCounts);
         } else if (item == Item.SPEED) {
             robot.flywheel.setTarget(rpm, time);
