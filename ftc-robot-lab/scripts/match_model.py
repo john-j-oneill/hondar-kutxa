@@ -20,6 +20,7 @@ played that way, not a score one match could have.
 "points" may use parameter names, + - * / // %, min, max, floor and ceil.
 A step may give "let": {"name": "expression"} to name a result for later steps.
 Prints each case, then how far each uncertain parameter moves the middle case.
+Exits 1 if a case runs over time, or a parameter never reaches the seconds or points.
 """
 import ast, json, math, operator as op, sys
 
@@ -63,6 +64,22 @@ def run(model, values):
     return rows, used, sum(r[3] for r in rows)
 
 
+def unused(model):
+    """Parameters that reach no step's seconds or points, even through a let."""
+    names = lambda e: {n.id for n in ast.walk(ast.parse(str(e), mode="eval")) if isinstance(n, ast.Name)}
+    lets, live = {}, set()
+    for step in model["plan"]:
+        live |= names(step["seconds"]) | names(step["points"])
+        for k, e in step.get("let", {}).items():
+            lets.setdefault(k, set()).update(names(e))
+    todo = list(live)
+    while todo:
+        new = lets.get(todo.pop(), set()) - live
+        live |= new
+        todo += new
+    return [k for k in model["parameters"] if k not in live]
+
+
 def main(path):
     with open(path) as f:
         model = json.load(f)
@@ -96,7 +113,11 @@ def main(path):
           "\n| Parameter | At low | At high | Swing | Status |\n|---|---|---|---|---|")
     for sw, k, a, b, st in sorted(swings, reverse=True):
         print(f"| {k} | {a:.1f} | {b:.1f} | {sw:.1f} | {st} |")
-    return over
+    idle = unused(model)
+    if idle:
+        print(f"\n**NOT USED:** {', '.join(idle)}. The plan ignores these, so the totals do too. Put each one "
+              "in the plan. Remove one only if it can't change the time or points.")
+    return over or bool(idle)
 
 
 if __name__ == "__main__":

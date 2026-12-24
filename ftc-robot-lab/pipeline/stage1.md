@@ -32,7 +32,9 @@ B1 can run alongside part A. The rest need part A finished. B1 files go in `team
 | | **Check:** `check_facts.py brief`, then `build_parts.py` again if a kit was added | script | |
 | B2 | `inventory-clerk` | Haiku | `inventory_check.md` |
 | B2 | `match-modeler` | Sonnet | `match_model.json`, `match_model_simple.json`, `match_model.md` |
-| B3 | `scorecard-writer` | Sonnet | `scorecard.md` |
+| | **Check:** `match_model.py` on both models | script | |
+| B3 | `scorecard-writer` | Sonnet | `scorecard.md`, `weights.json` |
+| | **Check:** `score.py` on `weights.json`, and the same weights in `scorecard.md` | script, main session | |
 | B4 | main session | | `stage1.md` |
 
 ## The brief
@@ -58,6 +60,7 @@ Part A agents never see a brief, because the facts are the same whoever is askin
 - `memory-witness` gets only the game's name, its season and the file to write. No other agent is given `memory.md`.
 - When a check fails, send the failed lines back to the agent that wrote them. Ask it to look through its other facts for the same kind of mistake: the checker finds some, not all. Then have the checker recheck every corrected fact, so its report isn't out of date. If it fails twice on the same thing, run it once on the next model up, and tell the coach.
 - When two readers disagree about a figure, get a third reading. Don't pick one yourself.
+- Run the checks in the tables yourself, even if the agent says it ran them. If the coach changes a weight, change it in `scorecard.md` and `weights.json`, then check again.
 - Don't start A4 or B2 until the checks pass or the remaining problems are listed for the coach.
 
 ## Finishing

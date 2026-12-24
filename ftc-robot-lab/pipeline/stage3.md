@@ -24,7 +24,7 @@ K1's runs can all go together.
 - The scorecard is frozen. If it turns out to be wrong or unclear, tell the coach; don't adjust it to fit a result.
 - Check a "fail" or "kill" against the page or the numbers before acting on it. A fixable fault goes back to the concept's designer once, then the reviewer who found it rechecks.
 - A missing price or detail is reported as missing. Score the rest and show how far the total could move.
-- Put the scores in `designs/scores.json` and add them with `scripts/score.py`. Show each criterion's score, and use its `what_if` list for the close calls.
+- Put the scores in `designs/scores.json` and add them with `scripts/score.py`. It stops if the weights differ from `weights.json`. Show each criterion's score, and use its `what_if` list for the close calls.
 
 ## Finishing
 

@@ -18,6 +18,8 @@ Write `scorecard.md`:
 5. **Baseline.** The simplest robot, scored as an example. A concept that doesn't beat it is out.
 6. **Close calls.** The gap that counts as a tie, and what breaks it.
 
+Also write `weights.json`: each criterion's short name and its weight, the same as in `scorecard.md`, such as `{"C1": 25, "C2": 20}`. Add the weights up one at a time before you save. A script checks that they come to exactly 100.
+
 Rules:
 
 - Don't count the same strength twice.
