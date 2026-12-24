@@ -718,7 +718,7 @@ ring = lambda z0, z1, ri: one(cyl((0, FLOWER_Y, z0), (0, 0, 1), RING_R, z1 - z0)
 field("flower lower ring", ring(0, RING_T, RING_HOLE / 2), flower)
 field("flower middle ring", ring(MID_Z, MID_Z + 10, MID_ID / 2), flower)
 
-# keep-outs: where layout.json puts things this mechanism does not include (inches -> mm, X = -layout y)
+# keep-outs: where the early layout puts things this mechanism does not include (inches -> mm, X = -layout y)
 I = 25.4
 
 

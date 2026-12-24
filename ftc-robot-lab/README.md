@@ -12,6 +12,8 @@ Both are examples for made-up teams, for the 2026-27 game, BIOBUZZ. Nothing has 
 | [How it went (PDF)](teams/rookie/biobuzz/report.pdf) | [How it went (PDF)](teams/competitive/biobuzz/report.pdf) |
 | [The robot's files](teams/rookie/biobuzz/README.md) | [The robot's files](teams/competitive/biobuzz/README.md) |
 
+Everything made along the way, such as the other six designs and all the reviews, is in Git at commit `9b82490`.
+
 ## The stages
 
 | Stage | What comes out |

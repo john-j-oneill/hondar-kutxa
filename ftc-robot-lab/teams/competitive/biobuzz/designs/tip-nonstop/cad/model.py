@@ -45,7 +45,7 @@ SPR_W, SPR_PLATE, SPR_OD, SPR_BOSS_D = 15.0, 2.8, 23.36, 9.0    # sourced REV-41
 CHAIN_W, CHAIN_H = 7.8, 5.8               # assumed
 SHAFT_HOLE = 6.5        # plain hole beyond a bearing seat (5.77 across the shaft's corners); hubs thrust on its face
 
-# ---------------------------------------------------------------- frame of the robot (layout.json, inches to mm)
+# ---------------------------------------------------------------- frame of the robot (the early layout, inches to mm)
 RAIL = 15.0
 RAIL_TOP = 91.2         # computed from layout cross rails
 RAIL_Y = (-99.2, -12.8) # computed: layout flywheel and middle cross rails
@@ -111,14 +111,14 @@ MOTOR = (MY, _lo)
 CHAIN_A_LINKS, CHAIN_B_LINKS = _n, 30
 
 # gate
-S_GATE = 226.0          # paddle axis, mm up the ramp: in the sprung part, so a held POLLEN sits where layout.json has it
+S_GATE = 226.0          # paddle axis, mm up the ramp: in the sprung part, so a held POLLEN sits where the early layout has it
 G_DEPTH = 61.5          # below the 46 degree line: under the hood at full travel
 G = floor(S_GATE, -G_DEPTH)
 FLAG_UP = 30.0          # paddle above the floor
 GATE_OPEN = -95.0       # computed: the paddle tips UP the ramp, away from the held ball; 95 clears the hood when it is out
 PADDLE_HALF, SLOT_HALF = 7.0, 8.5   # narrow paddle so a POLLEN barely sags into the hood's slot (1.1)
 
-# intake parts that belong to another mechanism (layout.json)
+# intake parts that belong to another mechanism (the early layout)
 INTAKE = (160.0, 116.8)
 INTAKE_R, INTAKE_CORE_R = 63.5, 6.5     # fingers (layout); core: the most that fits, was 17.8 in the layout
 
@@ -470,7 +470,7 @@ def arc(c, r, a0, a1, n=16):
 
 SWEEP = xcyl(-200, 200, *INTAKE, INTAKE_R + 0.8)
 def mouth_cut(side):
-    "Everything of ours in front of the funnel's rear wall (layout.json), outside the channel: balls go there."
+    "Everything of ours in front of the funnel's rear wall (the early layout), outside the channel: balls go there."
     pts = [(x * side, 90.2 + (x - 78.2) / 1.413 - 2.8) for x in (50.0, 80.0)] + [(80.0 * side, 200.0), (50.0 * side, 200.0)]
     return Solid.extrude(Face(Wire.make_polygon([Vector(x, y, 0) for x, y in pts], close=True)), Vector(0, 0, 140.5))   # the wall's top, 5.5 in
 WALL_PTS = [floor(0, -FLOOR_T), floor(0, WALL_H), floor(S_LIP - 30, WALL_H), floor(S_LIP, 36), floor(S_LIP, -FLOOR_T)]
@@ -953,7 +953,7 @@ Y_ON = 160.0        # computed: where a NECTAR on the TILES meets the 46 degree 
 def keep(name, solid, **kw):
     PARTS.append({"name": name, "kind": "field", "solid": solid, **kw})
 keep("keepout intake fingers", cut(xcyl(-163, 163, *INTAKE, INTAKE_R), xcyl(-163, 163, *INTAKE, INTAKE_CORE_R)), soft=True)
-def funnel_wall(x, y, z, length, height, yaw):     # layout.json numbers, inches, x forward, y left
+def funnel_wall(x, y, z, length, height, yaw):     # the early layout numbers, inches, x forward, y left
     return Location((-y * 25.4, x * 25.4, z * 25.4)) * (Rotation(0, 0, yaw) * box(-1.9, 1.9, -length * 12.7, length * 12.7, -height * 12.7, height * 12.7))
 for side, lab in ((1, "right"), (-1, "left")):
     keep(f"keepout funnel wall rear {lab}", funnel_wall(3.55, -3.08 * side, 3.0, 2.597, 5.0, -54.72 * side))
@@ -963,7 +963,7 @@ for side, lab in ((1, "right"), (-1, "left")):
 keep("keepout nectar way in", fuse(prism(hull([((230.0, R_BIG), R_BIG - NIP), ((Y_ON, R_BIG), R_BIG - NIP)], 72), -50.0, 50.0),
                                    prism(hull([((Y_ON, R_BIG), R_BIG - NIP), (floor(0, R_BIG), R_BIG - NIP)], 72), -50.0, 50.0)))
 keep("keepout intake motor", xcyl(53.3, 163.8, 116.8, 254.0, 22.0))
-# the hubs and switch are the drive module's (../robot); layout.json's old boxes for them are gone
+# the hubs and switch are the drive module's (../robot); the early layout's old boxes for them are gone
 keep("keepout battery", box(-45.2, 45.2, -139.7, -26.2, 15.1, 38.2))
 # Room the camera must leave: the hood all the way out plus CAM_GAP, and the biggest NECTAR's way out of it
 HOOD_ROOM = hull([(add(hood_pt(p, RH + SHELL_T + CAM_GAP), U, d), 0.01) for p in range(42, 66, 1) for d in (0.0, TRAVEL)])

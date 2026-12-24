@@ -16,7 +16,7 @@ public class RobotSim {
     static final double COUNTS_PER_IN = 47.5;        // computed
     static final double TRACK_IN = 14.4;             // computed from CAD
 
-    // balls: CAD review (robot/reviews/mechanism.md, computed) and software.md
+    // balls: CAD review (mechanism review, computed) and software.md
     static final double SMALL = 67.3, LARGE = 74.9;  // POLLEN diameter, assumed (gaps.md)
     static final double STEP_COUNTS = 530;            // ASSUMED: what one 508-count step really moves, with the coast
     // Ball, not belt. ASSUMED: the bench has tuned a step to move a ball software.md's 60 mm, coast included.

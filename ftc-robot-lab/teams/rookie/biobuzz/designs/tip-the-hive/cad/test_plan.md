@@ -37,7 +37,7 @@ Stop at any stage that fails. Grams are from `report.json`; all 44 parts are abo
 
 **1. Does the mouth grab a ball? (stage B)** Slide the rig at a ball at a slow walking pace. 10 tries each for small and large POLLEN, centred; 10 each off-centre by 17 (small) and 13 (large); 20 each at the mock FLOWER; 10 pushes of the NECTAR, some hard and at a corner.
 Write: grabbed (ends up the cardboard ramp), stuck, pushed away; roller slipping on the rod.
-Pass: at least 9/10 centred and off-centre, 18/20 at the FLOWER, NECTAR never gets in or sticks. Adjust: 7 or 8 in 10 (14 to 17 in 20). Stop: below that. Numbers are ours; 20 tries is from `concept.md`; 17 and 13 are the catch widths in `cad.md`.
+Pass: at least 9/10 centred and off-centre, 18/20 at the FLOWER, NECTAR never gets in or sticks. Adjust: 7 or 8 in 10 (14 to 17 in 20). Stop: below that. Numbers are ours; 20 tries is from the concept; 17 and 13 are the catch widths in `cad.md`.
 
 **2. Does the belt carry balls under the plate? (stage C)** Shims in the middle. Run 3 minutes empty; feel both walls at all three rollers. Then feed one ball at a time at the lip by hand (use a stick), 20 small and 20 large; then 20 runs of 4 in a row, holding the top with a cardboard stop for 5 seconds each run.
 Write: reaches the top or where it stops; belt slips, rides off or breaks; plate lifts freely; walls warm or soft; shim setting.

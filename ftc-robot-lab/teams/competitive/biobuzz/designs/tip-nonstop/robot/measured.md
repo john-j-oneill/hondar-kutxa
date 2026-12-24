@@ -43,11 +43,11 @@ Motor REV-41-1600 (38 AF, 100 and 110 long, boss 22 x 6, 32 circle M3 x 7 deep, 
 ## Parts for the mechanisms not drawn yet
 
 **Mecanum wheel 3213-3606-0002** (model; 207 g from the page)
-- 96 dia, **37.2 wide** overall. `layout.json` has 101.6 x 40.6.
+- 96 dia, **37.2 wide** overall. the early layout has 101.6 x 40.6.
 - **Axle height is 48, not 50.8.** If the frame hangs from the axles as laid out, every Z in the CAD (RAIL_TOP 91.2 and up) is 2.8 high against the TILES. Settle this before the drive base: it moves intake, FLOWER reach and launch height.
 - Centre: 14 dia bore through a 12 thick web; eight 4.0 holes at radius 11.31 (includes the 16 x 16 pattern) and four at (+/-16, +/-16). Side plates open to 37.2 dia, so the hub sits inside the wheel.
 - Slant (top roller seen from above): file `..._3606-0000` runs along y = -x: **front left and rear right**. File `..._3606-0100` runs along y = x: **front right and rear left**. Together an X. This is the usual mecanum layout, taken from me, not from a goBILDA instruction.
-- With the wheel centres of `layout.json` (+/-201.9) the outer faces are 441 apart (17.36 in).
+- With the wheel centres of the early layout (+/-201.9) the outer faces are 441 apart (17.36 in).
 
 **Hub 1309-0016-2005** (model; page: aluminium, 14 g, "dual clamping", tapped 16 mm M4 pattern)
 - Matches the wheel: four M4 at (+/-8, +/-8), and its 14 x 2 boss registers in the wheel's bore.
@@ -55,9 +55,9 @@ Motor REV-41-1600 (38 AF, 100 and 110 long, boss 22 x 6, 32 circle M3 x 7 deep, 
 - Screws: M4 from the far side of the web. 12 web + up to 8 hub: M4x16 gives 4 of thread, M4x18 gives 6, no longer than 20.
 - Clamp: two M4 pinch screws, at 45 degrees to the hole square, 6.4 off the axis, 4 from the back face, heads at opposite ends. Whether a hex key reaches them with the hub inside the wheel was **not settled**.
 
-**Drive chain, sprocket REV-41-1339** (model): 15T, pitch dia 30.54, 15 long, six 3.4 holes on a 16 circle. `layout.json` has the two 127 apart, which needs **55 links, an odd number**. Use 123.8 (54 links) or 130.2 (56), or a half link.
+**Drive chain, sprocket REV-41-1339** (model): 15T, pitch dia 30.54, 15 long, six 3.4 holes on a 16 circle. the early layout has the two 127 apart, which needs **55 links, an odd number**. Use 123.8 (54 links) or 130.2 (56), or a half link.
 
-**Rear direct drive:** by `layout.json` the motor face is 38 from the wheel's mid plane and its boss ends 32 from it, while the hub is at 4 to 14. The shaft overhangs about 18 past the boss: put a bearing in an outer plate. The motor's socket takes 10 of shaft at most.
+**Rear direct drive:** by the early layout the motor face is 38 from the wheel's mid plane and its boss ends 32 from it, while the hub is at 4 to 14. The shaft overhangs about 18 past the boss: put a bearing in an outer plate. The motor's socket takes 10 of shaft at most.
 
 **Other parts** (sizes in `dimensions.csv`)
 - Gear REV-41-1331: 15T, 12.75 outer, 15 long (model).
@@ -73,7 +73,7 @@ Motor REV-41-1600 (38 AF, 100 and 110 long, boss 22 x 6, 32 circle M3 x 7 deep, 
 
 | Part | Why | What the CAD or layout assumes |
 |---|---|---|
-| Logitech C270 webcam | `www.logitech.com` is refused by this session's network. `dimensions.csv` records only 960-001063 (66.6 x 31.9 x 72.9 with clip, a search result); `prices.csv` records 960-000694 as the US store number of the same model | `layout.json` and the keep-out: 63.5 wide x 25.4 x 35.6. Check against the real one, with its clip, before the camera mount |
+| Logitech C270 webcam | `www.logitech.com` is refused by this session's network. `dimensions.csv` records only 960-001063 (66.6 x 31.9 x 72.9 with clip, a search result); `prices.csv` records 960-000694 as the US store number of the same model | the early layout and the keep-out: 63.5 wide x 25.4 x 35.6. Check against the real one, with its clip, before the camera mount |
 | Adafruit 2168 break beam | `www.adafruit.com` is refused | 10 x 20 x 8 blocks on two clips and two arms, and their holes. Measure the pair, or allow the site |
 
 ## The files could not settle

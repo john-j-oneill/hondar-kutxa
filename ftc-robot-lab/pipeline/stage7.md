@@ -29,7 +29,7 @@ The sources are deleted afterwards, so mistakes in the report last. In T4, give 
 - **What stays:** `README.md`, `report.pdf`, `prices.csv` (the parts list's prices come from it), and the chosen design's `cad/` and `robot/`: CAD, print files, parts list, guides, code and its tests.
 - **What goes:** the other concepts, all reviews, the designers' notes, the scorecard and match models, the stage reports.
 - The team's brief, parts and printer, and the game's facts, are used again and stay.
-- It refuses until everything is committed and pushed. Put the commit it prints in the final message, so the coach can get anything back.
+- It refuses until everything is committed and pushed. Put the commit it prints in the final message and the lab's `README.md`, so anyone can get the rest back.
 - It then lists files that mention something that's gone. Fix those by hand.
 - Run `scripts/robot.py` and `scripts/code.py` once more. The numbers must be the same as before.
 - Once every team here has finished the game, delete pages that show several teams, such as `teams/<GAME>_3d.html`.
