@@ -25,7 +25,8 @@ Scales: lift 4.41 counts/mm, arm 3.2 counts/deg, drive 2.24 counts/mm (REV figur
 | B, WALL | arm -46.6, wrist B, lift 170 |
 | X, CHAMBER | arm -46.6, wrist B, lift 595. Driver is backed off |
 | Y, BASKET | arm +55, wrist A, lift 688. Raise first, then drive in |
-| Right bumper, CLAW | toggle. Closing at FLOOR: lift 85. At WALL: lift 271, back 6 in |
+| D-pad left, RE-ZERO | see Limits. Not while hanging |
+| Right bumper, CLAW | toggle. Opening at FLOOR: lift 8 first, because open jaws hit the decks at 50 to 90. Closing at FLOOR: lift 85. At WALL: lift 271, back 6 in |
 | Right trigger, SCORE | CHAMBER 1st: lift 506, stop, driver looks. 2nd: open, lift 595, back 6 in. BASKET: open, back 8 in, FLOOR. FLOOR: open |
 | D-pad up/down | lift +/-25 |
 | Left bumper, HANG UP | arm +90, lift 381 |
@@ -36,10 +37,10 @@ Sticks drive and turn. After any back-off, start the lift before the arm swings.
 
 ## Limits
 
-- Lift: never past 690 (no top sensor). Slow within 50 of each end (assumed). Cut power within 0.25 s of a stall. No power cap.
+- Lift: never past 690 (no top sensor). Slow within 50 of each end (assumed), except during HANG: at low power the lift would stall under the hanging robot. Cut power within 0.25 s of a stall. No power cap.
 - Arm: 60% at most, except holding at CHAMBER. If it stalls there, stop and lift. Jaws closed while lift passes 50 to 90. Never arm -46.6 with lift near 0 (claw hits the floor).
 - **Lift above 150: speed changes 0.2 g at most (1.96 m/s², 4400 counts/s²)** in driving, braking, strafing, stick release and CANCEL. It tips backward near 0.3 g at BASKET.
-- Start of match: assume the start pose (lift 30, arm -41); nothing moves before PLAY. TeleOp after AUTO keeps the encoder zeros. To re-zero, raise the lift, then run the arm and then the lift to their sensors.
+- Start of match: assume the start pose (lift 30, arm -41); nothing moves before PLAY. TeleOp after AUTO keeps the encoder zeros. To re-zero (D-pad left): lift to 150, arm to its sensor, arm up to -20, lift down to its sensor, then FLOOR. The arm must not stay at -46.6: that puts the claw into the TILES.
 - AUTO stops itself by 30 s. No powered movement until TeleOp starts.
 
 ## AUTO
@@ -49,7 +50,7 @@ Sticks drive and turn. After any back-off, start the lift before the arm swings.
 1. From the start pose (side wall, below the NET ZONE tape), drive to BASKET while raising. Stubs on both corner walls. Open. Back 8 in.
 2. Lower to FLOOR while driving on to the mid-field SPIKE MARK (Y 48). Drive straight in (0.65 in from the next SAMPLE). Close, lift 85.
 3. Drive back, raising. Stubs on walls, open, back 8 in. Repeat for the middle mark (Y 58).
-4. Drive to the +Y LOW RUNG, lowering. Touch it and stop. **The touch pose is not designed.** Try arm level, claw over the rung, lift about 260, then lower until it rests.
+4. Drive to the +Y LOW RUNG, lowering. Touch it and stop. Arm 0, wrist B, claw closed, lift 340. Drive in until the stubs stop on the barrier, then **cut the lift's power and let it settle** on the rung, at lift about 277 (computed). Never drive it down hard: that lifts the front wheels. If friction holds it up, use a small limited push. TeleOp raises the lift 40 at PLAY, before anyone drives, or the claw catches the rung.
 
 Before each trip: if less than 10.5 s is left (use your own timings), go to step 4.
 
@@ -60,7 +61,7 @@ Before each trip: if less than 10.5 s is left (use your own timings), go to step
 | Drive and raise | 2.53 | 1.99 |
 | Back off, lower and drive out | 2.53 | 1.82 |
 | 1+3, as modelled, with rung | 32.4 | 26.7 |
-| **1+2** | 24.6 | 20.2 |
+| **1+2** (turning not counted) | 24.6 | 20.2 |
 
 `match_model_built.json` gives 29.5 s for 1+3 standing still, but its 0.82 s legs break the 0.2 g limit. Turning is in neither. Slow case (20 in/s), 1+2 overlapped: 26.6 s. The arm needs about 100 deg/s to finish inside these legs: time it.
 
