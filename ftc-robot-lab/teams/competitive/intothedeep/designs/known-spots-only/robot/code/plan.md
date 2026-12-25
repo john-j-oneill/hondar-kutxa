@@ -97,9 +97,9 @@ Package `org.firstinspires.ftc.teamcode`. Each mechanism has `update(time)`.
 5. Arm power at most 0.6; 1.0 only in pose CHAMBER. In CHAMBER, arm more than `ARM_CHAMBER_ERR_DEG` from target for `ARM_STALL_S`: stop drive, lift to 595, screen `ARM STALL`.
 6. Lift above 150 (position or target): no wheel's commanded speed changes faster than 4400 counts/s^2. Scale all four changes by the same factor. Applies to sticks, release, back-offs, AUTO and CANCEL.
 7. Stall: |power| 0.25 or more and speed under `STALL_SPEED` for `STALL_S` -> power 0. Not while holding the hung robot.
-8. Latch IN only at lift sensor pressed.
+8. Latch IN only with the lift sensor pressed **and** the lift reading 15 mm or less, so a sensor stuck pressed can't latch it early.
 
-**Kinematics** (x right, y forward, w CCW; counts/s): fl = y+x-w, fr = y-x+w, rl = y-x-w, rr = y+x+w. `setVelocity` in RUN_USING_ENCODER. Odometry from the four encoders (strafe divided by `STRAFE_SCALE`) turned by IMU yaw.
+**Kinematics** (x right, y forward, w CCW; counts/s): fl = y+x-w, fr = y-x+w, rl = y-x-w, rr = y+x+w. `setVelocity` in RUN_USING_ENCODER. Mecanum wheels slip sideways: the robot travels `STRAFE_SCALE` (0.9) of what the wheels roll. So odometry **multiplies** the wheels' sideways travel by it, and a sideways speed command is **divided** by it. Odometry is turned by IMU yaw.
 
 **Zeros.** Position = counts / scale + offset. AUTO init: STOP_AND_RESET_ENCODER, offsets 30.5 and -41, stored in `blackboard` key `"zeros"` as `double[]{liftMm, armDeg}`. TeleOp init: if the key exists, don't reset and use it; else as AUTO. Homing and HANG update it. Touch end: key `"onRung"` = Boolean TRUE; TeleOp removes it at PLAY.
 
@@ -218,7 +218,7 @@ PLAY: odometry = S, claw closed on the preload.
 | BACK | to K | arrived | 2.0 | STUCK |
 | RAISE, IN, DROP, OUT | as above | | | |
 | LOWER_END | arm 0, wrist B, lift 340, claw closed; drive to W1 | arrived and lift within tol of 340 | 4.0 | STUCK |
-| CROSS | to W2 | arrived | 3.0 | STUCK |
+| CROSS | to W2 | arrived | 4.0 | STUCK |
 | APPROACH | creep to T | arrived, or limit (normal) | 2.5 | continue |
 | TOUCH | drive 0; lift FLOATING for `TOUCH_SETTLE_S`. If lift still above 310: power -0.15 until lift <= 265, or stall, or 1 s; then FLOATING | time | 2.5 | - |
 | DONE | `onRung` = TRUE, all drive 0 | | | |
