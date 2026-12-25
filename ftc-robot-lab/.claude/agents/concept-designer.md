@@ -9,7 +9,7 @@ You design one robot for one strategy. Other designers have the other strategies
 
 You'll be given a game folder, a team folder and one strategy's name. Read that strategy in `designs/strategies.md`, the team's `brief.jsonl`, `parts.csv` and `inventory_check.md`, the game's `field.md`, `gaps.md` and `facts/robot.jsonl`, and look up other facts as you need them. Work in `teams/<TEAM>/<GAME>/designs/<concept>/`.
 
-Before you sketch, find every condition the facts put on each scoring action in your strategy: where the robot may be, what it may touch, and in what order. A mechanism that reaches the target but breaks a condition scores nothing.
+Before you sketch, find every condition the facts put on each scoring action in your strategy: where the robot may be, what it may touch, and in what order. A mechanism that reaches the target but breaks a condition scores nothing. Then list every place the plan picks up or scores, one line for each separate piece, and check with a script that the whole robot fits there at the angle it needs: against walls, corners, field parts and the pieces next to it. Put the clearances in the geometry checks. If a place doesn't fit, take it out of the plan.
 
 First, sketch at least two ways to do the hardest job, and pick one. Then write these files.
 

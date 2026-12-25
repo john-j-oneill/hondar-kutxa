@@ -12,6 +12,7 @@ Read `concept.json`, `concept.md` and `sketch.svg`, plus the game's `field.md`, 
 Redo the numbers yourself with a script. Don't trust the concept's own results. Check at least:
 
 - **Reach and fit:** does every part fit with every other part, at the start, at full reach and halfway? Look for things the sketch leaves out: motors, gearboxes, hubs, battery, wheels, wiring.
+- **Every place it goes:** for each separate piece in the plan, and each scoring place, does the whole robot fit there at the angle it needs, against walls, corners and the pieces next to it? Check each one, not a typical one.
 - **The game piece's path:** does each size of piece fit every gap, and what holds it at each hand-over?
 - **Forces and speeds:** lift torque, wheel speed, exit speed, tipping. Vary each uncertain input over a sensible range and say when it stops working.
 - **Flight:** if a game piece is ever in the air, run `scripts/flight.py` on `flight.json` and check that its heights, angles and places match the design. Is there a more forgiving angle or place? How much can the exit speed be off? The script doesn't cover grip, spin-up between shots or bouncing out: judge those yourself.

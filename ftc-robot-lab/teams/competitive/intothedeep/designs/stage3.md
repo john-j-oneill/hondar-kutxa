@@ -2,6 +2,8 @@
 
 **Pick: [known-spots-only](known-spots-only/concept.md), by the scorecard's tie rule.** baskets-then-specimens has the higher total, but by less than the 6 points the frozen scorecard calls a tie. It is a narrow result, and one modeling choice can reverse it: see "How firm is it?"
 
+> **Found later, in stage 5: this pick would have gone the other way.** known-spots-only can't pick up the SPIKE MARK SAMPLE nearest the end wall: it is about 4 in from the wall, and the claw is 8.4 in from the robot's side. No designer or reviewer caught it, and neither did the main session. With that sample left out of AUTO, the frozen scorecard gives known-spots-only about 71.0 (AUTO points 22.5, so C4 falls from 5 to 3; average 119.1; low 73.6) against 79.8. That is no tie, and baskets-then-specimens wins. Its pickup reaches out past the front and turns, but it has never been through real CAD, which may cost it points too. See [stage5.md](stage5.md).
+
 ## Gates
 
 | | Rules | Mechanism | Layout |

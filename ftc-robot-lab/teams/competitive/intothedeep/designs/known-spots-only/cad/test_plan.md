@@ -14,7 +14,7 @@ Always: eye protection (CLIPS and printed parts can snap or fly). Nobody's hand 
 | Wall height and top rail; BASKET lips and opening, if you can | 12.25 and 1 in (A); 43 and 45 in (far lip A), 5.5 x 8.85 |
 | Horn and carriage holes, thread depth, chain width, servo case, sensor travel | `model.py`; chain 8 mm (A) |
 
-**F decides:** 25 N or less, carry on. 25 to 46 N, do test 1 but plan the arm on a spare HD Hex. Over 46 N, **stop**: the Core Hex stalls (M).
+**F decides:** 20 N or less, carry on. 20 to 30 N: the finished robot's front wheels lift at about 21 N, so it needs its front ballast (about 31 N with it, M). Over 25 N, also plan the arm on a spare HD Hex. Over 30 N, **stop**: the robot tips before the CLIP seats (M).
 
 ## 2. Print first
 

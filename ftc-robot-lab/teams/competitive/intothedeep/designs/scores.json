@@ -103,6 +103,11 @@
    "known-spots-only": {
     "C7": 2
    }
+  },
+  "found in stage 5: known-spots-only cannot reach the third SPIKE MARK in AUTO (share 0.99 not applied)": {
+   "known-spots-only": {
+    "C4": 3
+   }
   }
  }
 }
