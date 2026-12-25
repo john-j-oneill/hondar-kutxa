@@ -40,9 +40,9 @@ WY, WZ = PIVOT_Y + ARM, PIVOT_Z         # wrist axis, reference
 CY, CZ = WY + WRIST_TO_GRIP, PIVOT_Z    # claw centre, reference
 TH = 46.58                              # concept: working angle for WALL and CHAMBER
 FLOOR_TH = -41.0                        # computed: claw on the TILES with lift near 0
-BASKET_TH = 50.0                        # computed (concept: set on the field)
+BASKET_TH = 55.0                        # computed (concept: set on the field)
 WRIST = 46.58                           # the two wrist end stops, relative to the arm
-JAW_OPEN = 17.3                         # computed: 2.5 in between the pads (concept)
+JAW_OPEN = 18.6                         # computed: 2.5 in between the pads (concept)
 
 # ---------- drive ----------
 P25 = 6.35                              # sourced: #25 pitch
@@ -58,11 +58,12 @@ LC0, LC1 = -20.0, -14.0                 # left cheek
 
 # ---------- claw (claw frame: origin claw centre, y nose, z up when level) ----------
 SAMPLE_W, SAMPLE_L = 1.5 * IN, 3.5 * IN  # sourced: manual 9.7.1
-GRIP = 18.6                             # pad inner face: 0.45 squeeze each side
+GRIP = 17.5                             # pad inner face at the commanded close: 1.55 past each face, to load the pads through the gear play
 JPX, JPY = 12.0, -45.0                  # jaw pivots; gears m1.5 x 16 teeth, centres 24
 GEAR_Z0, GEAR_Z1 = -24.0, -17.0
 PAD_Z = 17.0
-LIP_Z = 45.5                            # lip underside: 1.05 over a SAMPLE standing in the claw
+LIP_Z = 45.5                            # lip underside: 13 over a SAMPLE picked AIM low
+AIM = 12.0                              # the claw is aimed this far toward the lip end: +/-13 along the SAMPLE
 LIP_X = 13.2                            # lip tip: the CLIP is 25.4 wide (manual 9.7.2)
 CLAW_TIP = -27.0                        # claw servo spline tip height
 BASE_Z0, BASE_Z1 = CLAW_TIP - 14.3, -35.0
@@ -284,11 +285,18 @@ def right_cheek():
     for x, z in CHEEK_SCREWS[:2]:
         s = fuse(s, box(20, RC0 + 0.01, FACE_Y, FR, z - 9, z + 9))
     s = bearing_seat(s, RC1, -1, PIVOT_Y, PIVOT_Z)
-    s = cut(s, cylx(RC0 - 1, RC1 + 1, DRIVE_Y, DRIVE_Z, 6.0))      # drive shaft and motor bore
+    # tensioner guides: two ridges, so one screw is enough
+    tt = (-TN[1], TN[0])
+    for a0, a1 in ((9.15, 10.65), (-10.65, -9.15)):
+        s = fuse(s, prism_x([(TY + tt[0] * a + TN[0] * b, TZ + tt[1] * a + TN[1] * b)
+                             for a, b in ((a0, -4.6), (a1, -4.6), (a1, 4), (a0, 4))], RC0 - 1.5, RC0 + 0.01))
+    s = cut(s, cylx(RC0 - 2, RC1 + 1, DRIVE_Y, DRIVE_Z, BEARING_SEAT / 2),   # drive bearing, flange sunk under the motor
+            cylx(RC1 - 2.0, RC1 + 1, DRIVE_Y, DRIVE_Z, 6.6),
+            Solid.make_cone(BEARING_SEAT / 2, 6.6, 6.6 - BEARING_SEAT / 2, Plane(origin=(RC1 - 2.0 - (6.6 - BEARING_SEAT / 2), DRIVE_Y, DRIVE_Z), z_dir=(1, 0, 0))))  # 45 degree roof
     for dy in (-8, 8):
         s = cut(s, cylx(RC0 - 1, RC1 + 1, DRIVE_Y + dy, DRIVE_Z, M3_CLEAR / 2))
     for x, z in CHEEK_SCREWS[:2]:
-        s = cut(s, ihole((x, FACE_Y, z), (0, 1, 0), 3.5))
+        s = cut(s, cyly(FACE_Y - 1, FR + 1, x, z, M3_CLEAR / 2))
     # slot for the chain tensioner
     s = cut(s, fuse(*(cylx(RC0 - 1, RC1 + 1, TY + TN[0] * t, TZ + TN[1] * t, M3_CLEAR / 2) for t in (-2.5, -1.25, 0, 1.25, 2.5))))
     return s
@@ -298,14 +306,19 @@ def left_cheek():
     s = prism_x(cheek_outline(243), LC0, LC1)
     # shelf for the arm home sensor, with a web up to the wall
     web = prism_x(hull([arm_pt(17, SW_BACK), arm_pt(62, SW_BACK), arm_pt(62, SW_BACK + 7), arm_pt(17, SW_BACK + 7),
-                        (FACE_Y + 25, 250), (PIVOT_Y - 10, 250)]), LC0, LC1)
-    s = fuse(s, web, arm_prism(17, 61.5, SW_BACK + 0.2, SW_BACK + 6.8, LC1 - 3, 8))
+                        (FACE_Y + 25, 250), (PIVOT_Y - 10, 250), arm_pt(42.4, HUB_H + 2.5), arm_pt(46.6, HUB_H + 2.5)]), LC0, LC1)
+    s = fuse(s, web, arm_prism(17, 61.5, SW_BACK + 0.2, SW_BACK + 6.8, LC1 - 3, 8),
+             arm_prism(42, 47, HUB_H + 1.8, SW_BACK + 3.0, LC1 - 1.5, -8))     # hard stop: catches the hub 1.4 of button travel on
     for x, z in CHEEK_SCREWS[2:]:
         s = fuse(s, box(LC1 - 0.01, -5.5, FACE_Y, FR, z - 9, z + 9))
     s = bearing_seat(s, LC0, 1, PIVOT_Y, PIVOT_Z)
     s = bearing_seat(s, LC0, 1, DRIVE_Y, DRIVE_Z)
     for x, z in CHEEK_SCREWS[2:]:
-        s = cut(s, ihole((x, FACE_Y, z), (0, 1, 0), 3.5))
+        s = cut(s, cyly(FACE_Y - 1, FR + 1, x, z, M3_CLEAR / 2))
+    for dy in (-8, 8):                                                  # 2.5 mm key to the motor screws
+        s = cut(s, cylx(LC0 - 1, LC1 + 1, DRIVE_Y + dy, DRIVE_Z, 1.75))
+    for z in (296, 306):
+        s = cut(s, cylx(LC0 - 1, LC1 + 1, PIVOT_Y - 13, z, 1.75))       # tie for the leads at the pivot
     for dr in (-16, 16):
         y, z = arm_pt(SW_R + dr, SW_BACK)
         s = cut(s, ihole((0, y, z), (0, an[0], an[1]), 2.5))
@@ -329,8 +342,8 @@ TZ = (_a[1] + _b[1]) / 2 + TN[1] * (CHAIN_OUT + 4.6)
 printed("right cheek", right_cheek(), "lift", up=(0, 90, 0), infill=40)
 printed("left cheek", left_cheek(), "lift", up=(0, -90, 0), infill=40)
 for i, (x, z) in enumerate(CHEEK_SCREWS):
-    insert(f"cheek {i}", (x, FACE_Y, z), (0, 1, 0), "lift")
-    screw(f"cheek {i}", (x, PLATE_REAR, z), (0, 1, 0), 8, "lift")
+    nut(f"cheek {i}", (x, FR, z), (0, 1, 0), "lift")
+    screw(f"cheek {i}", (x, PLATE_REAR, z), (0, 1, 0), 14, "lift")
 
 
 def tensioner():
@@ -350,6 +363,7 @@ bought("pivot shaft", hexx(-30, 45, PIVOT_Y, PIVOT_Z, HEX_AF), "REV-41-1347", "a
 rev_bearing("pivot right", RC1, -1, PIVOT_Y, PIVOT_Z, "arm")
 rev_bearing("pivot left", LC0, 1, PIVOT_Y, PIVOT_Z, "arm")
 rev_bearing("drive left", LC0, 1, DRIVE_Y, DRIVE_Z, "lift")
+rev_bearing("drive right", RC1 - 2.0, -1, DRIVE_Y, DRIVE_Z, "lift")
 
 
 def collar(name, x0, y, z, moves):
@@ -370,7 +384,7 @@ def spacer(name, x0, x1, y, z, moves):
 
 
 spacer("spacer drive long", LC1 + 8, SPR_X - 7.5, DRIVE_Y, DRIVE_Z, "lift")
-spacer("spacer drive short", SPR_X + 7.5, RC0 - 0.3, DRIVE_Y, DRIVE_Z, "lift")
+spacer("spacer drive short", SPR_X + 7.5, RC1 - 5.3, DRIVE_Y, DRIVE_Z, "lift")
 spacer("spacer pivot", SPR_X + 7.5, RC0 - 0.3, PIVOT_Y, PIVOT_Z, "arm")
 
 
@@ -437,24 +451,35 @@ EXT_R0 = 14.0
 EXT_R1 = ARM - 40.0
 HUB_X0, HUB_X1 = -13.5, SPR_X - 5.5
 NUT_R = (25.0, 40.0)
+HUB_R = 20.5           # 2.5 of plastic outside the sprocket inserts
 
 
 def hub():
-    s = fuse(cylx(HUB_X0, HUB_X1, PIVOT_Y, PIVOT_Z, 19),
+    r = HUB_R
+    k = r * tan(radians(22.5))
+    octagon = [(PIVOT_Y + a, PIVOT_Z + b) for a, b in ((r, k), (k, r), (-k, r), (-r, k), (-r, -k), (-k, -r), (k, -r), (r, -k))]
+    s = fuse(prism_x(octagon, HUB_X0, HUB_X1),
              box(HUB_X0, HUB_X1, PIVOT_Y, PIVOT_Y + 48, PIVOT_Z - HUB_H, PIVOT_Z + HUB_H))
-    s = cut(s, box(-7.65, HUB_X1 + 1, PIVOT_Y + EXT_R0, PIVOT_Y + 60, PIVOT_Z - 7.65, PIVOT_Z + 7.65))
-    s = cut(s, hexx(HUB_X0 - 1, HUB_X1 + 1, PIVOT_Y, PIVOT_Z, HEX_BORE))
+    s = cut(s, box(-7.65, 7.65, PIVOT_Y + EXT_R0, PIVOT_Y + 60, PIVOT_Z - 7.65, PIVOT_Z + 7.65))
+    r6 = HEX_BORE / sqrt(3)
+    s = cut(s, hexx(HUB_X0 - 1, HUB_X1 + 1, PIVOT_Y, PIVOT_Z, HEX_BORE),
+            prism_x([(PIVOT_Y + r6 / 2, PIVOT_Z - r6 * 0.866), (PIVOT_Y + r6 * (0.5 + 0.866 * tan(radians(36))), PIVOT_Z),
+                     (PIVOT_Y + r6 / 2, PIVOT_Z + r6 * 0.866)], HUB_X0 - 1, HUB_X1 + 1))   # roof relief for printing
     s = cut(s, cylx(SPR_X - 7.8, HUB_X1 + 1, PIVOT_Y, PIVOT_Z, 4.8))     # sprocket boss
     for a, b in SPR_HOLES:
         s = cut(s, ihole((HUB_X1, PIVOT_Y + a, PIVOT_Z + b), (-1, 0, 0), 2))
     for r in NUT_R:
         s = cut(s, cylz(PIVOT_Z + 7, PIVOT_Z + 21, 0, PIVOT_Y + r, M3_CLEAR / 2))
         s = cut(s, cylx(HUB_X0 - 1, -7, PIVOT_Y + r, PIVOT_Z, M3_CLEAR / 2),
-                cylx(HUB_X0 - 1, HUB_X0 + 3.0, PIVOT_Y + r, PIVOT_Z, 3.1))
+                cylx(HUB_X0 - 1, HUB_X0 + 3.0, PIVOT_Y + r, PIVOT_Z, 3.1),
+                prism_x([(PIVOT_Y + r + 3.1 * 0.707, PIVOT_Z - 3.1 * 0.707), (PIVOT_Y + r + 3.1 * 1.414, PIVOT_Z),
+                         (PIVOT_Y + r + 3.1 * 0.707, PIVOT_Z + 3.1 * 0.707)], HUB_X0 - 1, HUB_X0 + 3.0))
+    for y in (30.5, 35.5):       # diamond holes, so nothing to support: a tie for the leads
+        s = cut(s, prism_z([(-10.7 + a, PIVOT_Y + y + b) for a, b in ((2, 0), (0, 2), (-2, 0), (0, -2))], PIVOT_Z - HUB_H - 1, PIVOT_Z + HUB_H + 1))
     return s
 
 
-printed("arm hub", hub(), "arm", up=(0, -90, 0), walls=5, infill=60)
+printed("arm hub", hub(), "arm", up=(90, 0, 0), walls=5, infill=60)
 for i, (a, b) in enumerate(SPR_HOLES):
     insert(f"hub sprocket {i}", (HUB_X1, PIVOT_Y + a, PIVOT_Z + b), (-1, 0, 0), "arm")
     screw(f"sprocket {i}", (SPR_X + 5.5, PIVOT_Y + a, PIVOT_Z + b), (-1, 0, 0), 16, "arm")
@@ -523,33 +548,38 @@ def wrist_horn():
 bought("wrist horn", wrist_horn(), "REV-41-1828", "wrist")
 screw("wrist horn centre", (WTIP + 0.2, WY, WZ), (-1, 0, 0), 6, "wrist", 3.0, 5.5, 2.0)
 
-STOP_R = 14.0
+STOP_R = 28.0
+PLATE_R = 34.0      # bracket's left plate, outside the stop slot
+M4_INSERT_D, M4_INSERT_L = 5.6, 8.0     # assumed: hole and length of the M4 heat-set insert
 LP0, LP1 = -25.6, -19.6     # bracket's left plate
 
 
-BH = 14.0      # half height of the bracket's socket
+BH = 15.5      # half height of the bracket's socket: 2 of plastic outside the frame inserts
 FX0, FX1 = 9.7, 14.7    # servo frame: under the ears, toward the horn
-FRAME_SCREWS = [(y, z) for y in (-48, -62) for z in (-10.9, 10.9)]
+FRAME_SCREWS = [(y, z) for y in (-48, -62) for z in (-11.5, 11.5)]
 BRACKET_SCREWS = [(-50, 1), (-64, 1), (-57, -1)]     # into nuts in the extrusion's slots
 
 
 def wrist_bracket():
     # socket: a square tube round the extrusion, open at both ends
     s = box(LP0, FX0, WY - 72, WY - 40, WZ - BH, WZ + BH)
-    plate = fuse(cylx(LP0, LP1, WY, WZ, 18), box(LP0, LP1, WY - 72, WY, WZ - HUB_H, WZ + HUB_H))
+    outline = circle(WY, WZ, 18, 48) + circle(WY, WZ, PLATE_R, 24, 30, 150)
+    outline += [(WY - 72, WZ - HUB_H), (WY - 72, WZ + HUB_H), (WY, WZ - HUB_H)]
+    plate = prism_x(hull(outline), LP0, LP1)
     s = fuse(s, plate)
     s = cut(s, box(-7.65, 7.65, WY - 73, WY - 39, WZ - 7.65, WZ + 7.65))
     for y, z in FRAME_SCREWS:
         s = cut(s, ihole((FX0, WY + y, WZ + z), (-1, 0, 0)))
     s = cut(s, ihole((LP0, WY, WZ), (1, 0, 0), 2.5))                          # wrist pivot
     # arc slot: the two end stops
-    half = WRIST + degrees(atan2(1.5, STOP_R))
-    arc = [(STOP_R + 1.6) , (STOP_R - 1.6)]
+    half = WRIST + degrees(atan2(2.0, STOP_R))
+    arc = [STOP_R + 2.1, STOP_R - 2.1]
     pts = [(WY + arc[0] * cos(radians(90 - half + 2 * half * i / 40)), WZ + arc[0] * sin(radians(90 - half + 2 * half * i / 40))) for i in range(41)]
     pts += [(WY + arc[1] * cos(radians(90 + half - 2 * half * i / 40)), WZ + arc[1] * sin(radians(90 + half - 2 * half * i / 40))) for i in range(41)]
     s = cut(s, prism_x(pts, LP0 - 1, LP1 + 1))
     for y, sz in BRACKET_SCREWS:
-        s = cut(s, cylz(*sorted((WZ + sz * 7, WZ + sz * 20)), 0, WY + y, M3_CLEAR / 2))
+        s = cut(s, cylz(*sorted((WZ + sz * 7, WZ + sz * 20)), 0, WY + y, M3_CLEAR / 2),
+                cylz(*sorted((WZ + sz * 14, WZ + sz * 20)), 0, WY + y, 3.1))
     return s
 
 
@@ -577,7 +607,7 @@ for y, z in FRAME_SCREWS:
 insert("wrist pivot", (LP0, WY, WZ), (1, 0, 0), "arm")
 for y, sz in BRACKET_SCREWS:
         side = "top" if sz > 0 else "bottom"
-        screw(f"bracket {side} {-y}", (0, WY + y, WZ + sz * BH), (0, 0, -sz), 10, "arm")
+        screw(f"bracket {side} {-y}", (0, WY + y, WZ + sz * 14.0), (0, 0, -sz), 10, "arm")
         nut(f"bracket {side} {-y}", (0, WY + y, WZ + sz * 3.9), (0, 0, sz), "arm")
 
 
@@ -591,8 +621,9 @@ def cbox(x0, x1, y0, y1, z0, z1):
     return box(x0, x1, CY + y0, CY + y1, CZ + z0, CZ + z1)
 
 
-EAR = {1: (HORN_X1, 31.0), -1: (-31.0, LP0 - 0.4)}
+EAR = {1: (HORN_X1, 31.0), -1: (-34.0, LP0 - 0.4)}
 SY = (JPY - 34.8, JPY + 14.7)   # claw servo ear holes, along y
+BACK_STOP = -22.0             # claw y of the prongs' faces: 3 behind a SAMPLE's face
 STOP = (0.0, STOP_R)           # from the wrist axis: straight above it
 
 
@@ -600,8 +631,19 @@ def claw_base():
     s = cbox(-31, 31, -84, -25, BASE_Z0, BASE_Z1)
     for sx in (1, -1):
         pts = circle(WY, WZ, 19, 48) + [(CY - 84, CZ + BASE_Z0), (CY - 40, CZ + BASE_Z0), (CY - 40, CZ + BASE_Z1)]
+        if sx < 0:
+            pts += circle(WY, WZ + STOP_R, 6.5, 32)
         s = fuse(s, prism_x(hull(pts), *EAR[sx]))
     s = fuse(s, cylz(CZ + BASE_Z1 - 0.01, CZ + GEAR_Z0 - 0.3, -JPX, CY + JPY, 4.5))   # idle jaw's boss
+    # back stop: two prongs behind the SAMPLE, either side of the CLIP's rear leg, on a web clear of the CLIP's path.
+    # They take the SPECIMEN's nose-up moment into the claw base instead of the jaws.
+    stop = cbox(-18, 18, -31, -24.5, BASE_Z1 - 0.01, 10)
+    for sx in (-1, 1):
+        a, c = sorted((sx * 13.5, sx * 17.5))
+        stop = fuse(stop, cbox(a, c, -31, BACK_STOP, -23.5, 45))
+    # 45 degree notch over the claw horn, so nothing needs support
+    stop = cut(stop, prism([at(x, -32, z) for x, z in ((4, -36), (4, -23.5), (19, -8.5), (19, -36))], (0, 14, 0)))
+    s = fuse(s, cbox(-18, 4, -26, -24.5, BASE_Z0, BASE_Z1), stop)
     w = 10.07 + SERVO_WINDOW
     s = cut(s, cbox(JPX - w, JPX + w, JPY - 30 - SERVO_WINDOW, JPY + 10 + SERVO_WINDOW, BASE_Z0 - 1, BASE_Z1 + 1))
     s = cut(s, ihole(at(-JPX, JPY, GEAR_Z0 - 0.3), (0, 0, -1), 4))
@@ -611,12 +653,13 @@ def claw_base():
     for x, y in ((-10, -70), (-18, -70), (-10, -58), (-18, -58)):
         s = cut(s, cylz(CZ + BASE_Z0 - 1, CZ + BASE_Z1 + 1, x, CY + y, 1.75))     # cable ties
     # right ear: horn screws and the centre screw's way in
-    s = cut(s, cylx(HORN_X1 - 1, 40, WY, WZ, 4.5))
+    s = cut(s, cylx(HORN_X1 - 1, 40, WY, WZ, 4.5),
+            prism_x([(WY - 3.18, WZ + 3.18), (WY, WZ + 6.36), (WY + 3.18, WZ + 3.18)], HORN_X1 - 1, 40))     # pointed top: prints unsupported
     for a, b in WHORN:
         s = cut(s, cylx(HORN_X1 - 1, 40, WY + a, WZ + b, M3_CLEAR / 2))
     # left ear: pivot and the end-stop screw
-    s = cut(s, cylx(-40, LP0, WY, WZ, PIVOT_CLEAR / 2))
-    s = cut(s, ihole((-31.0, WY + STOP[0], WZ + STOP[1]), (1, 0, 0), 2))
+    s = cut(s, cylx(-40, LP0, WY, WZ, PIVOT_CLEAR / 2), cylx(-40, -31.0, WY, WZ, 3.1))
+    s = cut(s, cylx(-35, EAR[-1][1] + 0.01, WY + STOP[0], WZ + STOP[1], M4_INSERT_D / 2))
     return s
 
 
@@ -624,8 +667,9 @@ printed("claw base", claw_base(), "wrist", walls=5, infill=40)
 for a, b in WHORN:
     screw(f"wrist horn {a:g} {b:g}", (31.0, WY + a, WZ + b), (-1, 0, 0), 8, "wrist", 3.0, 5.5, 3.0)
 screw("wrist pivot", (-31.0, WY, WZ), (1, 0, 0), 10, "wrist")
-insert("wrist stop", (-31.0, WY, WZ + STOP[1]), (1, 0, 0), "wrist")
-screw("wrist stop", (-31.0, WY, WZ + STOP[1]), (1, 0, 0), 10, "wrist")
+bought("insert wrist stop", cut(cylx(-34.0, -34.0 + M4_INSERT_L, WY, WZ + STOP[1], M4_INSERT_D / 2),
+                                cylx(-35, -20, WY, WZ + STOP[1], 2.0)), "M4 heat-set insert, 8 long", "wrist", "assumed")
+screw("wrist stop", (-34.0, WY, WZ + STOP[1]), (1, 0, 0), 12, "wrist", 4.0, 7.0, 4.0)
 for y in SY:
     for x in (JPX - 5, JPX + 5):
         insert(f"claw servo {y:g} {x:g}", at(x, y, BASE_Z0), (0, 0, 1), "wrist")
@@ -650,7 +694,7 @@ bought("claw horn", claw_horn(), "REV-41-1820", "jawR")
 screw("claw horn centre", at(JPX, JPY, CLAW_TIP + 0.2), (0, 0, -1), 6, "jawR", 3.0, 5.5, 2.0)
 
 
-def gear(cx, cy, phase, z0, z1, m=1.5, n=16, pa=25.0, back=0.3):
+def gear(cx, cy, phase, z0, z1, m=1.5, n=16, pa=25.0, back=0.075):
     rp = m * n / 2
     rb, ra, rf = rp * cos(radians(pa)), rp + m * 0.85, rp - m * 1.15
     inv = lambda r: sqrt(max(r * r / rb / rb - 1, 0)) - atan2(sqrt(max(r * r / rb / rb - 1, 0)), 1)
@@ -688,14 +732,20 @@ def jaw(sx):
 
 
 def cap(sx):
-    a, c = sorted((sx * LIP_X, sx * 28))
-    s = cbox(a, c, -14, 6, LIP_Z, LIP_Z + 4)
+    """Lip over the SAMPLE's end, reaching forward to the SAMPLE's front face, with a ridge against the post."""
+    def b(x0, x1, y0, y1, z0, z1):
+        a, c = sorted((sx * x0, sx * x1))
+        return cbox(a, c, y0, y1, z0, z1)
+    s = b(LIP_X, 28, -14, 17, LIP_Z, LIP_Z + 4)
+    s = fuse(s, b(27.99, 29.4, -14, 4, LIP_Z - 2, LIP_Z + 4))
+    s = cut(s, b(27.0, 28.15, -14.1, 4.1, LIP_Z - 3, LIP_Z),
+            prism([at(sx * x, -15, z) for x, z in ((LIP_X - 1, LIP_Z - 1), (LIP_X + 1.5, LIP_Z - 1), (LIP_X - 1, LIP_Z + 1.5))], (0, 42, 0)))
     return cut(s, cylz(CZ + LIP_Z - 1, CZ + LIP_Z + 5, sx * 24, CY - 5, M3_CLEAR / 2))
 
 
 for sx, side, grp in ((1, "right", "jawR"), (-1, "left", "jawL")):
     printed(f"{side} jaw", jaw(sx), grp, walls=5, infill=40)
-    printed(f"{side} jaw lip", cap(sx), grp, walls=5, infill=60)
+    printed(f"{side} jaw lip", cap(sx), grp, up=(180, 0, 0), walls=5, infill=60)
     insert(f"lip {side}", at(sx * 24, -5, LIP_Z), (0, 0, -1), grp)
     screw(f"lip {side}", at(sx * 24, -5, LIP_Z + 4), (0, 0, -1), 8, grp)
 for dy in (-8, 8):
@@ -761,7 +811,7 @@ PIPE_U, PIPE_V = 1.39 * IN, 2.93 * IN   # pipe axis ahead of and above a held SP
 CHAMBER_Z = 25.475 * IN                 # sourced: field.md
 WALL_AXIS_Z = 11.75 * IN                # assumed: wall top 12.25, rounded rail 1 in thick
 # lifts (in)
-E_START, E_FLOOR, E_BASKET = 1.2, 0.3, 27.1
+E_START, E_FLOOR, E_BASKET = 1.2, 0.33, 27.1
 # CHAMBER is taken with the arm DOWN: the pipe then pushes the claw INTO its end stop, not away from it
 E_SNAP = (CHAMBER_Z - PIPE_V - (PIVOT_Z - ARM * sin(radians(TH)))) / IN
 E_CHAMBER = E_SNAP + 3.0
@@ -797,12 +847,14 @@ def piece(name, s, poses, moves=None):
 
 
 held = ["start", "floor_grab", "floor_lifted", "zone_set_down", "swing_halfway", "basket_drive_in", "basket", "basket_release"]
-piece("held SAMPLE", sample_at(CY, CZ), held, "wrist")
+piece("held SAMPLE", sample_at(CY, CZ - AIM), held, "wrist")
 y, z = claw_at(E_FLOOR, FLOOR_TH, -WRIST)
-piece("floor SAMPLE", sample_at(y, SAMPLE_W / 2, -90), ["floor_open"])
-spec = ["wall_grab", "wall_lifted", "chamber_drive_in", "chamber_before", "chamber_snapping", "chamber_snapped"]
-piece("held SPECIMEN sample", sample_at(CY, CZ), spec, "wrist")
-piece("held SPECIMEN CLIP", clip_at(CY, CZ), spec, "wrist")
+piece("floor SAMPLE", sample_at(y - AIM, SAMPLE_W / 2, -90), ["floor_open"])
+# carried AIM low in the claw; the pipe slides it up to the lips as the lift comes down
+for tag, dz, poses in (("", AIM, ["wall_grab", "wall_lifted", "chamber_drive_in", "chamber_before"]),
+                       (" at the lips", 0.0, ["chamber_snapping", "chamber_snapped"])):
+    piece(f"held SPECIMEN{tag} sample", sample_at(CY, CZ - dz), poses, "wrist")
+    piece(f"held SPECIMEN{tag} CLIP", clip_at(CY, CZ - dz), poses, "wrist")
 wy, wz = claw_at(E_WALL, -TH, WRIST)
 piece("SPECIMEN on the wall sample", sample_at(wy + 80, wz), ["wall_approach"])
 piece("SPECIMEN on the wall CLIP", clip_at(wy + 80, wz), ["wall_approach"])
@@ -828,7 +880,7 @@ for off, tag, poses in ((0, "", ["chamber_before", "chamber_snapping", "chamber_
         field(nm + tag, cylx(-336, 336, pipe_y + off, zz, 0.525 * IN), poses=poses)
 # basket: lips as layout.json
 for off, tag, poses in ((0, "", ["basket", "basket_release"]), (80, ", 80 short", ["basket_drive_in"])):
-    for nm, yy, zz in (("basket near lip", 4.785 * IN, 43 * IN), ("basket far lip", 10.285 * IN, 45 * IN)):
+    for nm, yy, zz in (("basket near lip", 4.035 * IN, 43 * IN), ("basket far lip", 9.535 * IN, 45 * IN)):    # driven 0.75 in closer than layout.json
         field(nm + tag, box(-4.4 * IN, 4.4 * IN, yy + off - 2.5, yy + off + 2.5, zz - 5, zz), poses=poses)
 
 
@@ -855,9 +907,9 @@ MOVES = {
     "zone_set_down": (E_FLOOR, FLOOR_TH, -WRIST, 0),
     "home": (6, -TH, -WRIST, JAW_OPEN),
     "swing_halfway": (6, 0, 0, 0),
-    "wall_approach": (E_WALL, -TH, WRIST, JAW_OPEN),
-    "wall_grab": (E_WALL, -TH, WRIST, 0),
-    "wall_lifted": (E_WALL + 4, -TH, WRIST, 0),
+    "wall_approach": (E_WALL + AIM / IN, -TH, WRIST, JAW_OPEN),
+    "wall_grab": (E_WALL + AIM / IN, -TH, WRIST, 0),
+    "wall_lifted": (E_WALL + AIM / IN + 4, -TH, WRIST, 0),
     "chamber_drive_in": (E_CHAMBER, -TH, WRIST, 0),
     "chamber_before": (E_CHAMBER, -TH, WRIST, 0),
     "chamber_snapping": (E_SNAP + 1.5, -TH, WRIST, 0),
@@ -873,8 +925,8 @@ MOVES = {
 POSES = {k: pose(*v) for k, v in MOVES.items()}
 
 OK = [
-    ("*jaw", "*SAMPLE*", "pads squeeze the SAMPLE 0.45 each side"),
-    ("*jaw", "*SPECIMEN*sample", "pads squeeze the SAMPLE 0.45 each side"),
+    ("*jaw", "*SAMPLE*", "pads stop on the SAMPLE before the commanded close"),
+    ("*jaw", "*SPECIMEN*sample", "pads stop on the SAMPLE before the commanded close"),
     ("screw wrist horn *", "wrist horn", "screw in the horn's tapped hole"),
     ("screw jaw horn *", "claw horn", "screw in the horn's tapped hole"),
     ("screw wrist horn centre", "wrist servo", "screw in the spline"),
@@ -882,3 +934,19 @@ OK = [
     ("screw motor *", "Core Hex arm motor", "screw in the motor's tapped hole"),
     ("chain", "sprocket *", "chain seated on the teeth"),
 ]
+
+
+# =====================================================================================
+if __name__ == "__main__":      # python3 model.py: the plate's 1:1 DXF and a fit coupon, beside this file
+    from pathlib import Path
+    from build123d import ExportDXF, Unit, export_stl
+    here = Path(__file__).resolve().parent
+    flat = Location((0, 0, 0), (-90, 0, 0)) * cross_plate()          # seen from behind the robot, mm
+    face = max(flat.faces(), key=lambda f: (round(f.area), f.center().Z))
+    dxf = ExportDXF(unit=Unit.MM)
+    dxf.add_shape(Location((0, 0, -face.center().Z)) * face)
+    dxf.write(str(here / "cross-plate.dxf"))
+    coupon = box(0, 60, 0, 14, 0, 9)
+    coupon = cut(coupon, prism_z(hexpts(7, 7, HEX_BORE), -1, 10), cylz(-1, 10, 20, 7, BEARING_SEAT / 2),
+                 cylz(9 - INSERT_L, 10, 32, 7, INSERT_D / 2), cylz(-1, 10, 41, 7, M3_CLEAR / 2), cylz(9 - M4_INSERT_L, 10, 51, 7, M4_INSERT_D / 2))
+    export_stl(coupon, str(here / "fit-coupon.stl"))
