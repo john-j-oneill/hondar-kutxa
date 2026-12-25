@@ -1,0 +1,2 @@
+{"motors": "robot-66", "servos": "robot-67", "holds": "match-51",
+ "start_in": ["robot-16", "robot-17", "robot-18"], "max_in": ["robot-24", "robot-25", 999]}
