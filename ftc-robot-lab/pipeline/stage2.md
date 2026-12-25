@@ -5,19 +5,20 @@ Four robots per team that differ in strategy. Words, a sketch and numbers. No CA
 | Step | Agent | Model | Writes |
 |---|---|---|---|
 | C1 | `strategy-scout`, one per team | Sonnet | `designs/strategies.md` |
-| C1 | `match-modeler` in shared-values mode, one per team | Sonnet | `action_values.json`, `action_values.md` |
-| C2 | `concept-designer`, one per strategy | Sonnet | `designs/<concept>/`: `concept.json`, `concept.md`, `sketch.svg`, `notes.md` |
-| | **Check:** `check_concept.py`, and look at each sketch | script | |
+| C1 | `match-modeler` in shared-values mode, one per team | Sonnet | `action_values.json`, `action_values.md`; `flight_shared.json` if a piece could fly |
+| C2 | `concept-designer`, one per strategy | Sonnet | `designs/<concept>/`: `concept.json`, `concept.md`, `sketch.svg`, `notes.md`; `flight.json` if a piece flies |
+| | **Check:** `check_concept.py`, `flight.py` where there's a `flight.json`, and look at each sketch | script | |
 | C3 | `match-modeler` in concepts mode, one per team | Sonnet | `designs/<concept>/analysis/`, `designs/points.md` |
 | C4 | main session | | `designs/stage2.md` |
 
-About 7 runs per team. C1's two runs can go together. `check_concept.py` needs stage 1's `games/<GAME>/limits.json`.
+About 7 runs per team. C1's two runs can go together, but C2 needs both. `check_concept.py` needs stage 1's `games/<GAME>/limits.json`.
 
 ## Rules for the main session
 
 - The rules in `stage1.md` still apply.
 - Designers don't see the scorecard, other concepts or each other's notes.
 - Give every concept the same shared values. A designer's own speed or accuracy claims don't count.
+- `flight.py` works out where a flying piece goes with gravity and a spread of drag. A planned shot that misses goes back to its designer. It can't show grip, jams or bouncing out: those need a bench.
 - If a concept fails its check twice, run it once on the next model up and tell the coach.
 - Two concepts that turn out to be the same play: send one back to the scout.
 

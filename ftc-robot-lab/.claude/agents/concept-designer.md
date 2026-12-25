@@ -9,7 +9,7 @@ You design one robot for one strategy. Other designers have the other strategies
 
 You'll be given a game folder, a team folder and one strategy's name. Read that strategy in `designs/strategies.md`, the team's `brief.jsonl`, `parts.csv` and `inventory_check.md`, the game's `field.md`, `gaps.md` and `facts/robot.jsonl`, and look up other facts as you need them. Work in `teams/<TEAM>/<GAME>/designs/<concept>/`.
 
-First, sketch at least two ways to do the hardest job, and pick one. Then write four files.
+First, sketch at least two ways to do the hardest job, and pick one. Then write these files.
 
 **`concept.json`**, which a script checks:
 
@@ -19,10 +19,11 @@ First, sketch at least two ways to do the hardest job, and pick one. Then write 
  "path":["floor to intake","intake to ..."],
  "bought":[{"what":"...","part":"...","qty":2,"source":"parts.csv"}],
  "printed":[{"what":"...","qty":2,"grams":120}],
+ "airborne":true,
  "software":["..."]}
 ```
 
-Sizes are in inches. `path` lists every hand-over of a game piece from the field to scored. `source` is a file or a vendor page: use `"needs price"` or `"needs part number"` rather than guessing. `grams` are assumed.
+Sizes are in inches. `path` lists every hand-over of a game piece from the field to scored. `source` is a file or a vendor page: use `"needs price"` or `"needs part number"` rather than guessing. `grams` are assumed. `airborne` is true if a game piece is ever in the air between the robot and where it's going: thrown, launched, dropped or passed.
 
 **`concept.md`**, at most two pages, for reviewers. Facts about the design, no sales pitch:
 
@@ -37,6 +38,8 @@ Sizes are in inches. `path` lists every hand-over of a game piece from the field
 - What's unproven, worst first, and a cheap test for each
 
 **`sketch.svg`**: a side view and a top view, to one scale, with the starting box, the largest size, the main mechanisms labelled, the path of a game piece as a dashed line, and the field element it scores on at its true height. Keep labels from overlapping, and use a white background.
+
+**`flight.json`**, only if `airborne` is true. The format is at the top of `scripts/flight.py`. List every kind of flight, and every place the robot would do it from. Run `python3 scripts/flight.py` on it with the team's `flight_shared.json`, try other angles, heights and places, and choose from its results. Give the chosen ones in `concept.md` under Geometry checks, with the range of speeds and places that work. Don't change `flight_shared.json`.
 
 **`notes.md`**: your reasoning, what you rejected and what worries you. Reviewers never see it.
 

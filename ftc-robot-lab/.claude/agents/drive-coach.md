@@ -14,6 +14,8 @@ Ask:
 - What jams, and how does the driver clear it without touching the robot?
 - What happens when the driver is 2 inches off, or 5 degrees off?
 - What does it do when a game piece arrives in an awkward spot, or two arrive at once?
+- Could it line up by pushing against something fixed, instead of by eye or camera? If the concept avoids that, is its reason good?
+- Where it scores, what may an opponent do to it, and which rules make that costly? Look the rules up.
 - What breaks in a collision, and can students fix it in a few minutes between matches?
 - How many things must work in a row to score once?
 - What would the students spend three weeks fixing?

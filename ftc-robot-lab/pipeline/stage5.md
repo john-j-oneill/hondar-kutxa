@@ -23,6 +23,7 @@ With two new modules that is 16 agent runs per robot. R3's runs go together, and
 - **Two or three new modules.** Each has to be buildable and testable on a bench. The stage 4 mechanism is a module as it stands.
 - Read `interfaces.md` before R3. Two modules must never own the same part, bolt pattern or space.
 - After R3 and R6, run `scripts/cad.py` on every module and then `scripts/robot.py`. Look at the pictures. A check that passes means the parts fit, not that the robot works.
+- If a piece flies, update `flight.json` with the joined robot's exit height and how far it reaches each way, and run `scripts/flight.py`. `software.md` takes its speeds and places from the result.
 - Read every `OK` entry, and every `ok` in `robot.json`.
 - If R4 finds a clash that stops the reviewers judging the robot, have it fixed before R5. Otherwise it waits for R6.
 - Check a serious finding against the CAD or the numbers before sending it back.

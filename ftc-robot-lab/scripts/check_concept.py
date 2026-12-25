@@ -12,7 +12,7 @@ import json, sys
 from pathlib import Path
 
 FILES = ("concept.md", "sketch.svg", "notes.md")
-KEYS = ("strategy", "start_in", "max_in", "holds", "motors", "servos", "path", "bought", "printed", "software")
+KEYS = ("strategy", "start_in", "max_in", "holds", "motors", "servos", "path", "bought", "printed", "airborne", "software")
 
 
 def lines(p):
@@ -48,6 +48,8 @@ def main(folder, game):
             bad.append(f"{k}: {size} doesn't fit in {cap}")
     if any(a > b for a, b in zip(c["start_in"], c["max_in"])):
         bad.append("max_in is smaller than start_in")
+    if c["airborne"] and not (folder / "flight.json").exists():
+        bad.append("a game piece flies, so flight.json is needed: see scripts/flight.py")
     for x in c["bought"]:
         if not x.get("source"):
             bad.append(f"bought part with no source: {x.get('what')}")

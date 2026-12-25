@@ -14,6 +14,7 @@ Redo the numbers yourself with a script. Don't trust the concept's own results. 
 - **Reach and fit:** does every part fit with every other part, at the start, at full reach and halfway? Look for things the sketch leaves out: motors, gearboxes, hubs, battery, wheels, wiring.
 - **The game piece's path:** does each size of piece fit every gap, and what holds it at each hand-over?
 - **Forces and speeds:** lift torque, wheel speed, exit speed, tipping. Vary each uncertain input over a sensible range and say when it stops working.
+- **Flight:** if a game piece is ever in the air, run `scripts/flight.py` on `flight.json` and check that its heights, angles and places match the design. Is there a more forgiving angle or place? How much can the exit speed be off? The script doesn't cover grip, spin-up between shots or bouncing out: judge those yourself.
 - **Tolerance:** add up printed-part play, frame flex and field tolerance, and compare with the clearance.
 - **Build:** can it be printed on the team's printer and put together in the order given?
 
@@ -32,7 +33,7 @@ Write `reviews/mechanism.md` in the concept's folder, at most one page. End it, 
 
 ## CAD mode
 
-When you're told to review CAD, read `cad/model.py`, `cad/cad.md`, `cad/report.json` and `pipeline/cad-format.md` as well, and measure from the CAD itself. Do the same checks on the real parts: follow the smallest and the largest game piece through every step, and look for where it stalls, wedges or has nothing pushing it. Check each gear, belt and shaft: does the power really reach the part that has to move, in the right direction and at the right speed? Look for poses the CAD left out. Write `cad/reviews/mechanism.md` instead. The coach may have said to assume the strategy works; then judge only whether the machine does its job.
+When you're told to review CAD, read `cad/model.py`, `cad/cad.md`, `cad/report.json` and `pipeline/cad-format.md` as well, and measure from the CAD itself. Do the same checks on the real parts: follow the smallest and the largest game piece through every step, and look for where it stalls, wedges or has nothing pushing it. Check each gear, belt and shaft: does the power really reach the part that has to move, in the right direction and at the right speed? If a piece leaves the mechanism through the air, put the CAD's real exit height and angle in a scratch copy of `flight.json` and run `scripts/flight.py` again. Look for poses the CAD left out. Write `cad/reviews/mechanism.md` instead. The coach may have said to assume the strategy works; then judge only whether the machine does its job.
 
 ## Robot mode
 
