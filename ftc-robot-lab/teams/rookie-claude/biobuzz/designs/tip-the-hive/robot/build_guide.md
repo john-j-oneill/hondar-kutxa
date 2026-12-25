@@ -55,7 +55,7 @@ Finished size about 15.7 x 17.2 x 12.8 in (limit 18), about 5.5 kg.
 | Servo arm hub against the servo's round boss | clears (0.7 mm) | tell the coach |
 | Motor, encoder and switch lead lengths | see section 5 | order extensions |
 
-**Team number (coach):** before printing the signs, set `TEAM_NUMBER` on line 36 of `drive/cad/model.py` (now `00000`). Then run `python3 scripts/cad.py <design>/robot/drive` and `python3 scripts/robot.py <design>/robot`, where `<design>` is `teams/rookie/biobuzz/designs/tip-the-hive`.
+**Team number (coach):** before printing the signs, set `TEAM_NUMBER` on line 36 of `drive/cad/model.py` (now `00000`). Then run `python3 scripts/cad.py <design>/robot/drive` and `python3 scripts/robot.py <design>/robot`, where `<design>` is `teams/rookie-claude/biobuzz/designs/tip-the-hive`.
 
 ## 2. Printing (coach, between practices)
 

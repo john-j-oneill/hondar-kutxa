@@ -52,10 +52,10 @@ Open `http://<server>:4096`, log in as `opencode` with your password, and open t
 
 ## Start a run
 
-`../README.md` has the prompts. Use a new OpenCode session for each stage. To run one of the example teams again, delete its `teams/<TEAM>/<GAME>/` folder first, or the agents can read the last answer:
+`../README.md` has the prompts. Use a new OpenCode session for each stage. To run an example team again, copy its brief to a new team named after the model, and use that name as `TEAM`. The earlier results stay, and nothing is overwritten:
 
 ```bash
-rm -r /mnt/user/appdata/ftc-robot-lab/repo/ftc-robot-lab/teams/rookie/biobuzz
+cd /mnt/user/appdata/ftc-robot-lab/repo/ftc-robot-lab/teams && mkdir rookie-mymodel && cp rookie/* rookie-mymodel/
 ```
 
 Stage 6 downloads the FTC SDK and stage 4 the vendors' part files, so the container needs the internet.
@@ -69,7 +69,7 @@ docker stop ftc-robot-lab
 ```
 
 ```bash
-docker run -d --init --name ftc-unattended --user 99:100 --env-file /mnt/user/appdata/ftc-robot-lab/lab.env -v /mnt/user/appdata/ftc-robot-lab/repo:/work -v /mnt/user/appdata/ftc-robot-lab/config:/config ftc-robot-lab python scripts/unattended.py rookie biobuzz
+docker run -d --init --name ftc-unattended --user 99:100 --env-file /mnt/user/appdata/ftc-robot-lab/lab.env -v /mnt/user/appdata/ftc-robot-lab/repo:/work -v /mnt/user/appdata/ftc-robot-lab/config:/config ftc-robot-lab python scripts/unattended.py rookie-mymodel biobuzz
 ```
 
 `docker logs -f ftc-unattended` shows progress. If it stops, `docker start ftc-unattended` carries on from the stage it was in. Copies of the team's folder after each stage are in `config/unattended/`. When it's done, `docker start ftc-robot-lab` lets you read the sessions in the browser. It never commits or tidies up.
@@ -90,7 +90,7 @@ Change the model lines in `lab.env`, remove the container with `docker rm -f ftc
 - **Small, medium and large** are the agents marked haiku, sonnet and opus.
 - Main and many of the medium agents look at pictures, so both need a model that can read images.
 
-To compare models fairly, use a separate copy of the project for each one. Otherwise a model can read the last one's answers.
+To compare models, give each its own team, such as `rookie-mymodel`. The agents are told not to open other teams' folders, but nothing stops them. For a strict comparison, use a separate copy of the project with the other results removed.
 
 ## Good to know
 

@@ -8,9 +8,9 @@ These are examples for made-up teams. Nothing has been built or tested on real h
 
 | Rookie, BIOBUZZ (2026-27) | Competitive, BIOBUZZ (2026-27) | Competitive, INTO THE DEEP (2024-25) |
 |---|---|---|
-| ![Rookie robot](teams/rookie/biobuzz/designs/tip-the-hive/robot/picture.jpg) | ![Competitive robot](teams/competitive/biobuzz/designs/tip-nonstop/robot/picture.jpg) | ![Competitive robot, INTO THE DEEP](teams/competitive/intothedeep/designs/known-spots-only/robot/picture.jpg) |
-| [How it went (PDF)](teams/rookie/biobuzz/report.pdf) | [How it went (PDF)](teams/competitive/biobuzz/report.pdf) | [How it went (PDF)](teams/competitive/intothedeep/report.pdf) |
-| [The robot's files](teams/rookie/biobuzz/README.md) | [The robot's files](teams/competitive/biobuzz/README.md) | [The robot's files](teams/competitive/intothedeep/README.md) |
+| ![Rookie robot](teams/rookie-claude/biobuzz/designs/tip-the-hive/robot/picture.jpg) | ![Competitive robot](teams/competitive/biobuzz/designs/tip-nonstop/robot/picture.jpg) | ![Competitive robot, INTO THE DEEP](teams/competitive/intothedeep/designs/known-spots-only/robot/picture.jpg) |
+| [How it went (PDF)](teams/rookie-claude/biobuzz/report.pdf) | [How it went (PDF)](teams/competitive/biobuzz/report.pdf) | [How it went (PDF)](teams/competitive/intothedeep/report.pdf) |
+| [The robot's files](teams/rookie-claude/biobuzz/README.md) | [The robot's files](teams/competitive/biobuzz/README.md) | [The robot's files](teams/competitive/intothedeep/README.md) |
 
 Everything made along the way, such as the designs that weren't chosen and all the reviews, is in Git: commit `9b82490` for BIOBUZZ, `92b02eb` for INTO THE DEEP.
 
@@ -60,7 +60,7 @@ Read CLAUDE.md, then run stage 2 by following pipeline/stage2.md.
 When it's done, report and stop.
 ```
 
-**To run a finished team again,** work in a fresh copy and delete `teams/<TEAM>/<GAME>/` there first, or the agents can read the last answer. Delete `games/<GAME>/` too, except `manual.pdf`, to have the manual read again.
+**To run a finished team again,** copy its brief to a new team, such as `teams/rookie-mymodel/`, so both results stay. The agents are told not to open other teams' folders, but nothing stops them: for a strict comparison, work in a copy without the old results. Delete `games/<GAME>/` too, except `manual.pdf`, to have the manual read again.
 
 ## Running it in OpenCode
 
@@ -85,7 +85,8 @@ The manual is read once per game, and each team adds four more agent runs. Chang
 
 | Team | What it's for |
 |---|---|
-| `rookie` | Example: a first-year team with tight limits |
+| `rookie` | Example brief: a first-year team with tight limits. Copy it to run it |
+| `rookie-claude` | The finished BIOBUZZ run of that brief, with Claude |
 | `competitive` | Example: a team aiming for state playoffs |
 | `home` | The coach's own shop |
 

@@ -17,7 +17,7 @@ How it went: [report.pdf](report.pdf)
 **Changing the CAD:** edit the `model.py` for that module, run `scripts/cad.py` on the folder above its `cad/`, then `scripts/robot.py` on the whole robot. From the `ftc-robot-lab` folder:
 
 ```
-R=teams/rookie/biobuzz/designs/tip-the-hive
+R=teams/rookie-claude/biobuzz/designs/tip-the-hive
 python3 scripts/cad.py $R                  # intake and ramp
 python3 scripts/cad.py $R/robot/drive
 python3 scripts/cad.py $R/robot/launcher
