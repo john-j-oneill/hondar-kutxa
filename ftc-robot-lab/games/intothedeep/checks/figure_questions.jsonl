@@ -1,0 +1,26 @@
+{"id": "field-10", "what": "gap from the outside of the FIELD wall to the near edge of the ALLIANCE AREA tape", "unit": "in", "page": 48, "ref": "Figure 9-5"}
+{"id": "field-22", "what": "SUBMERSIBLE frame outside dimension in the direction the CHAMBER pipes run, without outriggers", "unit": "in", "page": 49, "ref": "Figure 9-6"}
+{"id": "field-23", "what": "SUBMERSIBLE footprint to the outrigger feet, in the direction the RUNGS run", "unit": "in", "page": 49, "ref": "Figure 9-6"}
+{"id": "field-24", "what": "SUBMERSIBLE footprint to the outrigger feet, in the direction the CHAMBER pipes run", "unit": "in", "page": 49, "ref": "Figure 9-6"}
+{"id": "field-25", "what": "height of the metal member across the top of a CHAMBER face", "unit": "in", "page": 50, "ref": "Figure 9-8"}
+{"id": "field-36", "what": "height from the floor to the top edge of the barrier on a RUNG face", "unit": "in", "page": 51, "ref": "Figure 9-9"}
+{"id": "field-37", "what": "height from the floor to the underside of the barrier on a RUNG face", "unit": "in", "page": 51, "ref": "Figure 9-9"}
+{"id": "field-42", "what": "BASKET top opening width, outside", "unit": "in", "page": 52, "ref": "Figure 9-11"}
+{"id": "field-43", "what": "BASKET top opening depth, outside", "unit": "in", "page": 52, "ref": "Figure 9-11"}
+{"id": "field-44", "what": "BASKET sloped front face length, rim to bottom", "unit": "in", "page": 52, "ref": "Figure 9-11"}
+{"id": "field-45", "what": "BASKET bottom depth", "unit": "in", "page": 52, "ref": "Figure 9-11"}
+{"id": "field-46", "what": "BASKET bottom width", "unit": "in", "page": 52, "ref": "Figure 9-11"}
+{"id": "field-60", "what": "compass side of the FIELD wall carrying the AprilTag with ID 11, on a map whose top edge is farthest from the spectators", "unit": "", "page": 55, "ref": "Figure 9-16"}
+{"id": "field-61", "what": "compass side of the FIELD wall carrying the AprilTag with ID 12, on a map whose top edge is farthest from the spectators", "unit": "", "page": 55, "ref": "Figure 9-16"}
+{"id": "field-62", "what": "compass side of the FIELD wall carrying the AprilTag with ID 13, on a map whose top edge is farthest from the spectators", "unit": "", "page": 55, "ref": "Figure 9-16"}
+{"id": "field-63", "what": "compass side of the FIELD wall carrying the AprilTag with ID 14, on a map whose top edge is farthest from the spectators", "unit": "", "page": 55, "ref": "Figure 9-16"}
+{"id": "field-64", "what": "compass side of the FIELD wall carrying the AprilTag with ID 15, on a map whose top edge is farthest from the spectators", "unit": "", "page": 55, "ref": "Figure 9-16"}
+{"id": "field-65", "what": "compass side of the FIELD wall carrying the AprilTag with ID 16, on a map whose top edge is farthest from the spectators", "unit": "", "page": 55, "ref": "Figure 9-16"}
+{"id": "field-66", "what": "height above the TILE floor of the horizontal line on the AprilTag sheet", "unit": "in", "page": 56, "ref": "Figure 9-17"}
+{"id": "field-67", "what": "distance from the bottom of the AprilTag sheet up to its horizontal line", "unit": "in", "page": 56, "ref": "Figure 9-17"}
+{"id": "field-68", "what": "distance from the bottom of the AprilTag sheet up to the dashed outline of the core tag geometry", "unit": "in", "page": 56, "ref": "Figure 9-17"}
+{"id": "field-69", "what": "white margin between the black tag square and the dashed outline", "unit": "in", "page": 56, "ref": "Figure 9-17"}
+{"id": "field-70", "what": "TILE seam letter that the AprilTag with ID eleven is centred on", "unit": "", "page": 56, "ref": "Figure 9-17"}
+{"id": "field-77", "what": "spacing between the SPIKE MARK nearest mid-field and the middle SPIKE MARK on a TILE", "unit": "in", "page": 62, "ref": "Figure 10-3"}
+{"id": "field-78", "what": "spacing between the middle SPIKE MARK and the SPIKE MARK nearest the end wall on a TILE", "unit": "in", "page": 62, "ref": "Figure 10-3"}
+{"id": "robot-30", "what": "whether a rotating, pivoting or sliding mechanism may leave the boundary set at inspection", "unit": "", "page": 96, "ref": "Figure 12-2"}

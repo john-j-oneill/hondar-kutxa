@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 # Normally at the margin; further in only if marked with a *
-RULE = re.compile(r"^(?:\s{0,4}|\s{0,10}(?=\S+\s+\*))<?([A-Z]{1,3}\d{2,3})>?\s+\*?\s*([A-Z].*)")
+RULE = re.compile(r"^(?:\s{0,4}|\s{0,10}(?=\S+\s+\*))<?([A-Z]{1,3}\d{2,3})>?\s+\*?\s*([A-Z0-9].*)")
 CAPTION = re.compile(r"\b((?:Figure|Table|CAD Reference)\s+\d+(?:[-.]\d+)*)\b(:?)\s*(.*?)(?=\s{3,}(?:Figure|Table)\s+\d|$)")
 PRINTED = re.compile(r"\b(\d+) of (\d+)\s*$", re.M)
 
