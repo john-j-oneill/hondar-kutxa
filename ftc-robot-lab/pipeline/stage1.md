@@ -21,7 +21,7 @@ Skip this if it's already done for this game. Files go in `games/<GAME>/`.
 | A4 | `gap-finder` | Sonnet | `gaps.md`, `limits.json` |
 | | **Check:** `check_facts.py limits` | script | |
 
-## Part B: the team (4 runs, once per team)
+## Part B: the team (5 runs, once per team)
 
 B1 can run alongside part A. The rest need part A finished. B1 files go in `teams/<TEAM>/`, the others in `teams/<TEAM>/<GAME>/`.
 
@@ -33,6 +33,7 @@ B1 can run alongside part A. The rest need part A finished. B1 files go in `team
 | B2 | `inventory-clerk` | Haiku | `inventory_check.md` |
 | B2 | `match-modeler` | Sonnet | `match_model.json`, `match_model_simple.json`, `match_model.md` |
 | | **Check:** `match_model.py` on both models | script | |
+| B2 | `model-checker` | Sonnet | `match_model_check.md` |
 | B3 | `scorecard-writer` | Sonnet | `scorecard.md`, `weights.json` |
 | | **Check:** `score.py` on `weights.json`, and the same weights in `scorecard.md` | script, main session | |
 | B4 | main session | | `stage1.md` |
@@ -55,12 +56,13 @@ Part A agents never see a brief, because the facts are the same whoever is askin
 ## Rules for the main session
 
 - Give each agent its folders, its topic or mode, and nothing else. No hints, opinions or other agents' replies.
-- Don't show one team's work to another team's agents.
+- Don't show one team's work to another team's agents. Don't open other teams' results or earlier runs yourself, in folders or in git history.
 - Agents running at the same time share one scratch folder. Give each its own subfolder in its prompt.
 - `memory-witness` gets only the game's name, its season and the file to write. No other agent is given `memory.md`.
 - When a check fails, send the failed lines back to the agent that wrote them. Ask it to look through its other facts for the same kind of mistake: the checker finds some, not all. Then have the checker recheck every corrected fact, so its report isn't out of date. If it fails twice on the same thing, run it once on the next model up, and tell the coach.
 - When two readers disagree about a figure, get a third reading. Don't pick one yourself.
 - Run the checks in the tables yourself, even if the agent says it ran them. If the coach changes a weight, change it in `scorecard.md` and `weights.json`, then check again.
+- Send `model-checker`'s problems back to `match-modeler`, then have `model-checker` look again. Start B3 only when it finds nothing, or the rest is listed for the coach.
 - Don't start A4 or B2 until the checks pass or the remaining problems are listed for the coach.
 
 ## Finishing

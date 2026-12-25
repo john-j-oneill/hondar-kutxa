@@ -22,6 +22,7 @@ Check that the plan respects:
 - when each action is allowed, and when it's counted
 - what happens to pieces after scoring
 - how many times each action can be done before it fills up, runs out or triggers something else. Don't call one action better than another by points per second alone if it can only be done once
+- pieces that didn't earn the main payout. If they're worth points where they end up, count them in every case
 - points the alliance gets for doing nothing. List these separately, and don't credit them to the robot.
 
 Assume the partner does nothing, then say which results need a partner.
@@ -31,6 +32,7 @@ Write `match_model.md`:
 - The script's tables, pasted unchanged, for both models
 - **What a strong match looks like**, as a timeline
 - **Points per second**, best action first, and whether the order changes across the range of any unknown
+- **Left out**: every scoring fact the plan doesn't count, with its id and the reason
 - **Ranking points**: what one robot can and can't earn alone
 - **What matters most**: the two or three assumptions that move the answer most, and a cheap test for each
 
