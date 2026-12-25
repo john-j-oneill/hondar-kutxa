@@ -1,0 +1,155 @@
+{
+ "pieces": {
+  "sample": {
+   "diameter_in": {
+    "low": 1.5,
+    "mid": 2.5,
+    "high": 3.5,
+    "status": "assumed",
+    "why": "3.5 x 1.5 x 1.5 in block (field-47 to 49) treated as a ball; only the middle is used for the radius, between end-on and long-ways, as its orientation is not controlled"
+   },
+   "mass_g": {
+    "low": 15,
+    "mid": 35,
+    "high": 80,
+    "status": "assumed",
+    "why": "manual gives no mass (gaps 5); hollow X-section piece, wide range"
+   },
+   "drag": {
+    "low": 0.7,
+    "mid": 1.05,
+    "high": 1.5,
+    "status": "assumed",
+    "why": "manual gives no drag; blunt tumbling block, wide range"
+   }
+  }
+ },
+ "targets": {
+  "high_basket": {
+   "opening": [
+    [
+     -2.56,
+     43.0
+    ],
+    [
+     2.56,
+     45.0
+    ]
+   ],
+   "width_in": [
+    [
+     0,
+     8.85
+    ],
+    [
+     1,
+     8.85
+    ]
+   ],
+   "nearest_x": 9.2,
+   "basis": "field-38, field-39 (8.85 wide, 5.5 front to back); field-41 (lowest, field-side lip) 43.0 in; post-side lip 2 in higher (assumed, gaps 8: 1 to 3); seen along the corner diagonal; nearest_x is the corner, 6.5 in from each wall (field.md, picture-read)"
+  },
+  "low_basket": {
+   "opening": [
+    [
+     -2.56,
+     25.75
+    ],
+    [
+     2.56,
+     27.75
+    ]
+   ],
+   "width_in": [
+    [
+     0,
+     8.85
+    ],
+    [
+     1,
+     8.85
+    ]
+   ],
+   "nearest_x": 9.2,
+   "basis": "field-38, field-39 (8.85 wide, 5.5 front to back); field-40 (lowest, field-side lip) 25.75 in; post-side lip 2 in higher (assumed, gaps 8: 1 to 3); seen along the corner diagonal; nearest_x is the corner, 6.5 in from each wall (field.md, picture-read)"
+  },
+  "net_zone": {
+   "opening": [
+    [
+     -8.0,
+     0.05
+    ],
+    [
+     8.0,
+     0.05
+    ]
+   ],
+   "width_in": [
+    [
+     0,
+     32.2
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "nearest_x": 8.0,
+   "basis": "floor triangle, 22.75 in along each wall (score-83), seen along the corner diagonal: 16 in from tape to corner, 32.2 in of tape; whole piece inside is stricter than the rule (partly inside scores, score-31); the BASKET post is not modelled"
+  },
+  "observation_zone": {
+   "opening": [
+    [
+     -6.55,
+     0.05
+    ],
+    [
+     6.55,
+     0.05
+    ]
+   ],
+   "width_in": [
+    [
+     0,
+     23.5
+    ],
+    [
+     1,
+     36.6
+    ]
+   ],
+   "nearest_x": 6.55,
+   "basis": "delivery target, no points: 13.1 in from the wall, 36.6 in along it (score-84, 85); inner-edge width 23.5 assumes a 45 degree end tape (field.md); x grows toward the blue side wall"
+  }
+ },
+ "errors": {
+  "speed_pct": {
+   "low": 8,
+   "mid": 5,
+   "high": 3,
+   "status": "assumed",
+   "why": "short expulsion or release by a competitive team's mechanism; no effect on a straight drop"
+  },
+  "angle_deg": {
+   "low": 6,
+   "mid": 4,
+   "high": 2,
+   "status": "assumed",
+   "why": "wrist or chute release angle; little effect on a straight drop"
+  },
+  "heading_deg": {
+   "low": 5,
+   "mid": 3,
+   "high": 1.5,
+   "status": "assumed",
+   "why": "driver or camera aim at a fixed corner; flight.py applies it over the distance travelled toward the target"
+  },
+  "distance_in": {
+   "low": 2.0,
+   "mid": 1.0,
+   "high": 0.5,
+   "status": "assumed",
+   "why": "where a competitive driver stops and holds the release point; vision or a mechanical reference gives the high case"
+  }
+ }
+}

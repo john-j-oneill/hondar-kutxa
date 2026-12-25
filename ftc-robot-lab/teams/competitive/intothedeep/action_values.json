@@ -1,0 +1,1075 @@
+{
+ "periods": {
+  "auto": 30,
+  "driver": 120
+ },
+ "parameters": {
+  "pts_high_basket": {
+   "value": 8,
+   "status": "sourced",
+   "source": "score-10, score-17"
+  },
+  "pts_low_basket": {
+   "value": 4,
+   "status": "sourced",
+   "source": "score-09, score-16"
+  },
+  "pts_high_chamber": {
+   "value": 10,
+   "status": "sourced",
+   "source": "score-12, score-19"
+  },
+  "pts_low_chamber": {
+   "value": 6,
+   "status": "sourced",
+   "source": "score-11, score-18"
+  },
+  "pts_asc1": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-13, score-20"
+  },
+  "pts_asc2": {
+   "value": 15,
+   "status": "sourced",
+   "source": "score-21"
+  },
+  "pts_asc3": {
+   "value": 30,
+   "status": "sourced",
+   "source": "score-22"
+  },
+  "auto_s_total": {
+   "value": 30,
+   "status": "sourced",
+   "source": "score-01"
+  },
+  "teleop_s_total": {
+   "value": 120,
+   "status": "sourced",
+   "source": "score-03"
+  },
+  "spike_yellow": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-59 (one per mark, gaps 13); our half is the blue side, score-103"
+  },
+  "spike_own": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-57 (one per mark, gaps 13)"
+  },
+  "outside_own": {
+   "value": 2,
+   "status": "sourced",
+   "source": "score-61"
+  },
+  "clips": {
+   "value": 20,
+   "status": "sourced",
+   "source": "score-62"
+  },
+  "auto_counts": {
+   "low": 1,
+   "mid": 2,
+   "high": 2,
+   "status": "assumed",
+   "why": "gaps.md range, used exactly: times an AUTO element left in place is counted (gap 1)"
+  },
+  "hp_s": {
+   "low": 10,
+   "mid": 6,
+   "high": 3,
+   "status": "assumed",
+   "why": "gaps.md range, used exactly: HUMAN PLAYER, zone clear to SPECIMEN staged (gap 2)"
+  },
+  "early_clip": {
+   "low": 0,
+   "mid": 2,
+   "high": 2,
+   "status": "assumed",
+   "why": "gaps.md range, used exactly: off-field SAMPLES clipped before a zone visit (gap 2)"
+  },
+  "chamber_cap": {
+   "low": 7,
+   "mid": 10,
+   "high": 15,
+   "status": "assumed",
+   "why": "gaps.md range, used exactly: SPECIMENS per CHAMBER"
+  },
+  "basket_cap": {
+   "low": 8,
+   "mid": 14,
+   "high": 20,
+   "status": "assumed",
+   "why": "gaps.md range, used exactly: SAMPLES per BASKET"
+  },
+  "asc_slots": {
+   "low": 1,
+   "mid": 2,
+   "high": 2,
+   "status": "assumed",
+   "why": "gaps.md range, used exactly: alliance robots that can ASCEND L2/L3 (gap 3); partner does nothing, so ours takes one"
+  },
+  "powered_hold": {
+   "low": 0,
+   "mid": 0,
+   "high": 1,
+   "status": "assumed",
+   "why": "gaps.md range, used exactly: powered holding counts (gap 4); if not, the hang needs a latch step"
+  },
+  "neutral_share": {
+   "low": 10,
+   "mid": 15,
+   "high": 20,
+   "status": "assumed",
+   "why": "gaps.md range, used exactly: share of the 30 SUBMERSIBLE neutrals"
+  },
+  "d_start_basket": {
+   "value": 23,
+   "status": "assumed",
+   "why": "inches; start touching -X wall below NET ZONE tape (match-36, match-35) near (-63,36) to scoring pose (-59,59) by BASKET at (-65.5,65.5), field.md"
+  },
+  "d_basket_spike": {
+   "value": 23,
+   "status": "assumed",
+   "why": "inches; basket pose (-59,59) to pickup pose (-36,58) beside the B6 SPIKE MARKS (field.md, picture-read)"
+  },
+  "d_basket_sub": {
+   "value": 60,
+   "status": "assumed",
+   "why": "inches; basket pose to pickup pose (-8,27) at the +Y barrier of the SUBMERSIBLE (field.md)"
+  },
+  "d_obs_spike": {
+   "value": 19,
+   "status": "assumed",
+   "why": "inches; OBSERVATION ZONE pose (-55,-55) to pickup pose (-36,-58) at B1 SPIKE MARKS (field.md)"
+  },
+  "d_obs_ch": {
+   "value": 55,
+   "status": "assumed",
+   "why": "inches; OBSERVATION ZONE pose to hanging pose (-33,-5) facing the blue CHAMBERS at X=-23.4 (field.md)"
+  },
+  "d_basket_obs": {
+   "value": 114,
+   "status": "assumed",
+   "why": "inches; basket pose to OBSERVATION ZONE pose, the length of the blue side (field.md)"
+  },
+  "d_basket_rung": {
+   "value": 60,
+   "status": "assumed",
+   "why": "inches; basket pose to (-8,28) outside the SUBMERSIBLE ZONE by the blue-banded +Y RUNGS (field.md); longest approach, so used for the endgame"
+  },
+  "spd": {
+   "low": 25,
+   "mid": 35,
+   "high": 45,
+   "status": "assumed",
+   "why": "average in/s on short TELEOP hops including accelerating and stopping; competitive team with mecanum wheels (brief-02, brief-10) on a 12 ft field"
+  },
+  "auto_spd": {
+   "low": 20,
+   "mid": 28,
+   "high": 38,
+   "status": "assumed",
+   "why": "autonomous paths run slower than driven ones to stay accurate"
+  },
+  "collect_floor_s": {
+   "low": 2.5,
+   "mid": 1.5,
+   "high": 1.0,
+   "status": "assumed",
+   "why": "one loose SAMPLE at a known SPIKE MARK, 3.5 x 1.5 x 1.5 in"
+  },
+  "collect_sub_s": {
+   "low": 6,
+   "mid": 4,
+   "high": 2.5,
+   "status": "assumed",
+   "why": "pick an allowed colour out of 60 randomly placed pieces over a barrier (score-63 to 65, gaps 9)"
+  },
+  "collect_wall_s": {
+   "low": 2.5,
+   "mid": 1.5,
+   "high": 1.0,
+   "status": "assumed",
+   "why": "SPECIMEN staged by the HUMAN PLAYER in a chosen orientation (score-88)"
+  },
+  "drop_s": {
+   "low": 1.5,
+   "mid": 1.0,
+   "high": 0.5,
+   "status": "assumed",
+   "why": "set a SAMPLE down anywhere in the 36.6 x 13.1 in OBSERVATION ZONE"
+  },
+  "line_basket_s": {
+   "low": 1.5,
+   "mid": 1.0,
+   "high": 0.5,
+   "status": "assumed",
+   "why": "8.85 x 5.5 in opening (score-78, 79) in a fixed corner"
+  },
+  "lift_s": {
+   "low": 3.0,
+   "mid": 2.0,
+   "high": 1.3,
+   "status": "assumed",
+   "why": "raise to above the 43 in high lip, release, lower (field.md)"
+  },
+  "line_ch_s": {
+   "low": 1.5,
+   "mid": 1.0,
+   "high": 0.5,
+   "status": "assumed",
+   "why": "26.5 in of pipe to aim at, square to the frame"
+  },
+  "hang_s": {
+   "low": 3.0,
+   "mid": 2.0,
+   "high": 1.2,
+   "status": "assumed",
+   "why": "push a CLIP onto the 1.05 in pipe at 26 in; force unknown (gaps 6)"
+  },
+  "auto_ok": {
+   "low": 0.65,
+   "mid": 0.8,
+   "high": 0.9,
+   "status": "assumed",
+   "why": "chance each AUTO BASKET piece scores; practised routine by a competitive team, fixed positions"
+  },
+  "basket_ok": {
+   "low": 0.8,
+   "mid": 0.88,
+   "high": 0.95,
+   "status": "assumed",
+   "why": "chance a TELEOP BASKET attempt scores, driven, fixed target"
+  },
+  "ch_ok": {
+   "low": 0.7,
+   "mid": 0.85,
+   "high": 0.93,
+   "status": "assumed",
+   "why": "chance a SPECIMEN ends fully supported (score-37); CLIP forces unknown (gaps 6)"
+  },
+  "touch_s": {
+   "low": 2.0,
+   "mid": 1.5,
+   "high": 1.0,
+   "status": "assumed",
+   "why": "reach to contact the LOW RUNG at 20 in in AUTO"
+  },
+  "asc1_ok": {
+   "low": 0.8,
+   "mid": 0.9,
+   "high": 0.98,
+   "status": "assumed",
+   "why": "contact only (score-40)"
+  },
+  "pts_net": {
+   "value": 2,
+   "status": "sourced",
+   "source": "score-08, score-15"
+  },
+  "miss_net": {
+   "low": 0,
+   "mid": 0.5,
+   "high": 0.8,
+   "status": "assumed",
+   "why": "share of missed yellow SAMPLES that stay at least partly in the NET ZONE (score-31): the BASKET stands about 6 to 7 in from the walls, well inside the 22.75 in zone (field.md), but bounce is unknown (gaps 5)"
+  },
+  "outside_neutral": {
+   "value": 2,
+   "status": "sourced",
+   "source": "score-60"
+  },
+  "auto_sub_ok": {
+   "low": 0.4,
+   "mid": 0.6,
+   "high": 0.75,
+   "status": "assumed",
+   "why": "chance an AUTO piece picked from the SUBMERSIBLE scores: colour and position are random (score-63 to 65, gaps 9), unlike a SPIKE MARK"
+  },
+  "d_rung_obs": {
+   "value": 95,
+   "status": "assumed",
+   "why": "inches; AUTO ends at the +Y RUNG pose (-8,28); to the OBSERVATION ZONE pose (-55,-55) (field.md)"
+  },
+  "d_ch_suby": {
+   "value": 41,
+   "status": "assumed",
+   "why": "inches; CHAMBER pose (-33,-5) to the +Y barrier pickup pose (-8,27) (field.md)"
+  },
+  "asc3_s": {
+   "low": 20,
+   "mid": 14,
+   "high": 9,
+   "status": "assumed",
+   "why": "two-stage climb from the floor to above the LOW RUNG (score-42, 47, 48); the longest and least practised action"
+  },
+  "asc3_ok": {
+   "low": 0.3,
+   "mid": 0.55,
+   "high": 0.8,
+   "status": "assumed",
+   "why": "hardest task in the game; load rating and sway of the SUBMERSIBLE unknown (gaps 3)"
+  },
+  "latch_s": {
+   "low": 2.5,
+   "mid": 1.5,
+   "high": 1.0,
+   "status": "assumed",
+   "why": "extra time to set a hold that works unpowered"
+  },
+  "asc2_fallback": {
+   "low": 0.5,
+   "mid": 0.7,
+   "high": 0.85,
+   "status": "assumed",
+   "why": "chance a failed LEVEL 3 still ends supported at LEVEL 2 (score-51)"
+  },
+  "pts_park": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-07, score-14"
+  },
+  "d_start_net": {
+   "value": 23,
+   "status": "assumed",
+   "why": "inches; start pose to just inside the NET ZONE pushing the preload (field.md)"
+  },
+  "d_spike_net": {
+   "value": 22,
+   "status": "assumed",
+   "why": "inches; yellow SPIKE MARKS to the NET ZONE corner (field.md)"
+  },
+  "d_own_net": {
+   "value": 118,
+   "status": "assumed",
+   "why": "inches; own SPIKE MARKS on B1 to the NET ZONE (field.md)"
+  },
+  "d_obs_net": {
+   "value": 113,
+   "status": "assumed",
+   "why": "inches; OBSERVATION ZONE to NET ZONE (field.md)"
+  },
+  "push_gather_s": {
+   "low": 3.0,
+   "mid": 2.0,
+   "high": 1.0,
+   "status": "assumed",
+   "why": "get behind one loose SAMPLE and square up, with a flat bumper and no mechanism"
+  },
+  "push_ok": {
+   "low": 0.65,
+   "mid": 0.8,
+   "high": 0.9,
+   "status": "assumed",
+   "why": "a pushed SAMPLE ends at least partly in the NET ZONE (score-31); long pushes can lose it"
+  },
+  "park_ok": {
+   "low": 0.9,
+   "mid": 0.95,
+   "high": 1.0,
+   "status": "assumed",
+   "why": "partly inside the zone is enough (score-39)"
+  },
+  "sub_own": {
+   "value": 15,
+   "status": "sourced",
+   "source": "score-64 (blue, our side); Championship extras (score-68) not counted"
+  },
+  "preload": {
+   "value": 1,
+   "status": "sourced",
+   "source": "score-66"
+  },
+  "asc2_s": {
+   "low": 10,
+   "mid": 7,
+   "high": 5,
+   "status": "assumed",
+   "why": "one climb from the floor onto the LOW RUNG (20 in) until fully supported (score-41): about half the LEVEL 3 time, no transfer to the HIGH RUNG. Same values behind the LEVEL 2 figures in match_model.md"
+  },
+  "asc2_ok": {
+   "low": 0.65,
+   "mid": 0.82,
+   "high": 0.93,
+   "status": "assumed",
+   "why": "chance a LEVEL 2 attempt ends fully supported: one stage, more often than LEVEL 3 (0.55 mid), less often than a touch (0.9); sway and load rating unknown (gaps 3). Same values behind the LEVEL 2 figures in match_model.md"
+  },
+  "lift_low_s": {
+   "low": 2.0,
+   "mid": 1.3,
+   "high": 0.8,
+   "status": "assumed",
+   "why": "raise to above the 25.75 in LOW BASKET lip, release, lower: about two thirds of the high lift time"
+  },
+  "auto_ch_ok": {
+   "low": 0.55,
+   "mid": 0.75,
+   "high": 0.88,
+   "status": "assumed",
+   "why": "chance an AUTO SPECIMEN ends fully supported: below the driven ch_ok because alignment has no driver; CLIP force unknown (gaps 6)"
+  },
+  "auto_sub_ch_ok": {
+   "low": 0.3,
+   "mid": 0.5,
+   "high": 0.68,
+   "status": "assumed",
+   "why": "chance an AUTO SPECIMEN made from a SUBMERSIBLE piece ends supported: random position and colour (as auto_sub_ok) and no driver to hang it (as auto_ch_ok)"
+  },
+  "net_ok": {
+   "low": 0.9,
+   "mid": 0.96,
+   "high": 0.99,
+   "status": "assumed",
+   "why": "chance a carried SAMPLE set down in the NET ZONE ends at least partly inside (score-31); 22.75 in triangle"
+  },
+  "clip_get_s": {
+   "low": 2.0,
+   "mid": 1.0,
+   "high": 0.5,
+   "status": "assumed",
+   "why": "per SPECIMEN share of time collecting loose CLIPS that the HUMAN PLAYER has put in the OBSERVATION ZONE (CLIPS are unlimited, score-110)"
+  },
+  "clip_self_s": {
+   "low": 6,
+   "mid": 4,
+   "high": 2.5,
+   "status": "assumed",
+   "why": "robot attaches a CLIP to the SAMPLE it holds (manual p54 allows it); force and fit unknown (gaps 6)"
+  },
+  "clip_self_ok": {
+   "low": 0.6,
+   "mid": 0.8,
+   "high": 0.92,
+   "status": "assumed",
+   "why": "chance the self-attached CLIP makes a SPECIMEN that can be hung; no force data (gaps 6)"
+  },
+  "d_start_ch": {
+   "value": 30,
+   "status": "assumed",
+   "why": "inches; start touching -X wall near (-63,-10) to CHAMBER pose (-33,-5) (field.md)"
+  },
+  "d_own_basket": {
+   "value": 119,
+   "status": "assumed",
+   "why": "inches; own SPIKE MARK pickup pose (-36,-58) to basket pose (-59,59), passing outside the CHAMBER face (field.md)"
+  },
+  "d_ch_subn": {
+   "value": 37,
+   "status": "assumed",
+   "why": "inches; CHAMBER pose (-33,-5) to the -Y barrier pickup pose (-8,-27), a little over the straight 33 in to clear the frame corner (field.md)"
+  },
+  "d_sub_obs": {
+   "value": 55,
+   "status": "assumed",
+   "why": "inches; -Y barrier pickup pose (-8,-27) to OBSERVATION ZONE pose (-55,-55) (field.md)"
+  }
+ },
+ "actions": [
+  {
+   "id": "a-pre-hb",
+   "period": "auto",
+   "action": "Preload SAMPLE (from start) to HIGH BASKET",
+   "seconds": "d_start_basket/auto_spd + line_basket_s + lift_s",
+   "points": "(auto_ok*pts_high_basket + (1 - auto_ok)*miss_net*pts_net)*auto_counts",
+   "limit": "min(preload, basket_cap)",
+   "why": "Drive d_start_basket once. High lift lift_s."
+  },
+  {
+   "id": "a-pre-lb",
+   "period": "auto",
+   "action": "Preload SAMPLE (from start) to LOW BASKET",
+   "seconds": "d_start_basket/auto_spd + line_basket_s + lift_low_s",
+   "points": "(auto_ok*pts_low_basket + (1 - auto_ok)*miss_net*pts_net)*auto_counts",
+   "limit": "min(preload, basket_cap)",
+   "why": "Drive d_start_basket once. Low lift lift_low_s; same opening, so same success."
+  },
+  {
+   "id": "a-spike-hb",
+   "period": "auto",
+   "action": "Yellow SPIKE MARK SAMPLE (basket and back) to HIGH BASKET",
+   "seconds": "2*d_basket_spike/auto_spd + collect_floor_s + line_basket_s + lift_s",
+   "points": "(auto_ok*pts_high_basket + (1 - auto_ok)*miss_net*pts_net)*auto_counts",
+   "limit": "min(spike_yellow, basket_cap)",
+   "why": "Known position. High lift lift_s."
+  },
+  {
+   "id": "a-spike-lb",
+   "period": "auto",
+   "action": "Yellow SPIKE MARK SAMPLE (basket and back) to LOW BASKET",
+   "seconds": "2*d_basket_spike/auto_spd + collect_floor_s + line_basket_s + lift_low_s",
+   "points": "(auto_ok*pts_low_basket + (1 - auto_ok)*miss_net*pts_net)*auto_counts",
+   "limit": "min(spike_yellow, basket_cap)",
+   "why": "Known position. Low lift lift_low_s; same opening, so same success."
+  },
+  {
+   "id": "a-sub-hb",
+   "period": "auto",
+   "action": "SUBMERSIBLE SAMPLE (basket and back) to HIGH BASKET",
+   "seconds": "2*d_basket_sub/auto_spd + collect_sub_s + line_basket_s + lift_s",
+   "points": "(auto_sub_ok*pts_high_basket + (1 - auto_sub_ok)*miss_net*pts_net)*auto_counts",
+   "limit": "min(neutral_share, basket_cap)",
+   "why": "Random pile, no driver: auto_sub_ok. High lift lift_s."
+  },
+  {
+   "id": "a-sub-lb",
+   "period": "auto",
+   "action": "SUBMERSIBLE SAMPLE (basket and back) to LOW BASKET",
+   "seconds": "2*d_basket_sub/auto_spd + collect_sub_s + line_basket_s + lift_low_s",
+   "points": "(auto_sub_ok*pts_low_basket + (1 - auto_sub_ok)*miss_net*pts_net)*auto_counts",
+   "limit": "min(neutral_share, basket_cap)",
+   "why": "Random pile, no driver: auto_sub_ok. Low lift lift_low_s; same opening, so same success."
+  },
+  {
+   "id": "a-own-hb",
+   "period": "auto",
+   "action": "Own-colour SPIKE MARK SAMPLE (basket to mark to basket) to HIGH BASKET",
+   "seconds": "2*d_own_basket/auto_spd + collect_floor_s + line_basket_s + lift_s",
+   "points": "(auto_ok*pts_high_basket + (1 - auto_ok)*miss_net*pts_net)*auto_counts",
+   "limit": "min(spike_own, basket_cap)",
+   "why": "Long crossing of the blue side. High lift lift_s."
+  },
+  {
+   "id": "a-own-lb",
+   "period": "auto",
+   "action": "Own-colour SPIKE MARK SAMPLE (basket to mark to basket) to LOW BASKET",
+   "seconds": "2*d_own_basket/auto_spd + collect_floor_s + line_basket_s + lift_low_s",
+   "points": "(auto_ok*pts_low_basket + (1 - auto_ok)*miss_net*pts_net)*auto_counts",
+   "limit": "min(spike_own, basket_cap)",
+   "why": "Long crossing of the blue side. Low lift lift_low_s; same opening, so same success."
+  },
+  {
+   "id": "a-prespec-hc",
+   "period": "auto",
+   "action": "Preload SPECIMEN (from start) to HIGH CHAMBER",
+   "seconds": "d_start_ch/auto_spd + line_ch_s + hang_s",
+   "points": "auto_ch_ok*pts_high_chamber*auto_counts",
+   "limit": "min(preload, chamber_cap, clips)",
+   "why": "Drive d_start_ch once."
+  },
+  {
+   "id": "a-prespec-lc",
+   "period": "auto",
+   "action": "Preload SPECIMEN (from start) to LOW CHAMBER",
+   "seconds": "d_start_ch/auto_spd + line_ch_s + hang_s",
+   "points": "auto_ch_ok*pts_low_chamber*auto_counts",
+   "limit": "min(preload, chamber_cap, clips)",
+   "why": "Drive d_start_ch once. Same aim and clip stroke as high, so same time and success."
+  },
+  {
+   "id": "a-stock-hc",
+   "period": "auto",
+   "action": "Off-field SPECIMEN clipped before the visit (chamber, zone, chamber) to HIGH CHAMBER",
+   "seconds": "2*d_obs_ch/auto_spd + collect_wall_s + line_ch_s + hang_s",
+   "points": "auto_ch_ok*pts_high_chamber*auto_counts",
+   "limit": "min(early_clip, chamber_cap, clips)",
+   "why": "No wait for the HUMAN PLAYER."
+  },
+  {
+   "id": "a-stock-lc",
+   "period": "auto",
+   "action": "Off-field SPECIMEN clipped before the visit (chamber, zone, chamber) to LOW CHAMBER",
+   "seconds": "2*d_obs_ch/auto_spd + collect_wall_s + line_ch_s + hang_s",
+   "points": "auto_ch_ok*pts_low_chamber*auto_counts",
+   "limit": "min(early_clip, chamber_cap, clips)",
+   "why": "No wait for the HUMAN PLAYER. Same aim and clip stroke as high, so same time and success."
+  },
+  {
+   "id": "a-stockw-hc",
+   "period": "auto",
+   "action": "Off-field SPECIMEN clipped during the visit to HIGH CHAMBER",
+   "seconds": "2*d_obs_ch/auto_spd + collect_wall_s + max(0, hp_s - (2*d_obs_ch/auto_spd + line_ch_s + hang_s)) + line_ch_s + hang_s",
+   "points": "auto_ch_ok*pts_high_chamber*auto_counts",
+   "limit": "min(outside_own, chamber_cap, clips)",
+   "why": "Waits if the HUMAN PLAYER is not finished (hp_s)."
+  },
+  {
+   "id": "a-stockw-lc",
+   "period": "auto",
+   "action": "Off-field SPECIMEN clipped during the visit to LOW CHAMBER",
+   "seconds": "2*d_obs_ch/auto_spd + collect_wall_s + max(0, hp_s - (2*d_obs_ch/auto_spd + line_ch_s + hang_s)) + line_ch_s + hang_s",
+   "points": "auto_ch_ok*pts_low_chamber*auto_counts",
+   "limit": "min(outside_own, chamber_cap, clips)",
+   "why": "Waits if the HUMAN PLAYER is not finished (hp_s). Same aim and clip stroke as high, so same time and success."
+  },
+  {
+   "id": "a-ownspec-hc",
+   "period": "auto",
+   "action": "Own SPIKE MARK SAMPLE delivered, clipped, hung to HIGH CHAMBER",
+   "seconds": "2*d_obs_spike/auto_spd + collect_floor_s + drop_s + 2*d_obs_ch/auto_spd + collect_wall_s + max(0, hp_s - (2*d_obs_ch/auto_spd + line_ch_s + hang_s)) + line_ch_s + hang_s",
+   "points": "auto_ch_ok*pts_high_chamber*auto_counts",
+   "limit": "min(spike_own, chamber_cap, clips)",
+   "why": "Deliver, then collect the clipped SPECIMEN from the wall."
+  },
+  {
+   "id": "a-ownspec-lc",
+   "period": "auto",
+   "action": "Own SPIKE MARK SAMPLE delivered, clipped, hung to LOW CHAMBER",
+   "seconds": "2*d_obs_spike/auto_spd + collect_floor_s + drop_s + 2*d_obs_ch/auto_spd + collect_wall_s + max(0, hp_s - (2*d_obs_ch/auto_spd + line_ch_s + hang_s)) + line_ch_s + hang_s",
+   "points": "auto_ch_ok*pts_low_chamber*auto_counts",
+   "limit": "min(spike_own, chamber_cap, clips)",
+   "why": "Deliver, then collect the clipped SPECIMEN from the wall. Same aim and clip stroke as high, so same time and success."
+  },
+  {
+   "id": "a-pre-net",
+   "period": "auto",
+   "action": "Preload SAMPLE into NET ZONE (from start)",
+   "seconds": "d_start_net/auto_spd + drop_s",
+   "points": "push_ok*pts_net*auto_counts",
+   "limit": "preload",
+   "why": "Push or carry; push success used."
+  },
+  {
+   "id": "a-push-yellow",
+   "period": "auto",
+   "action": "Push yellow SPIKE MARK SAMPLE into NET ZONE",
+   "seconds": "2*d_spike_net/auto_spd + push_gather_s",
+   "points": "push_ok*pts_net*auto_counts",
+   "limit": "spike_yellow",
+   "why": "No mechanism needed."
+  },
+  {
+   "id": "a-push-own",
+   "period": "auto",
+   "action": "Push own SPIKE MARK SAMPLE into NET ZONE",
+   "seconds": "2*d_own_net/auto_spd + push_gather_s",
+   "points": "push_ok*pts_net*auto_counts",
+   "limit": "spike_own",
+   "why": "Length of the field."
+  },
+  {
+   "id": "a-l1",
+   "period": "auto",
+   "action": "Touch LOW RUNG (from basket)",
+   "seconds": "d_basket_rung/auto_spd + touch_s",
+   "points": "asc1_ok*pts_asc1",
+   "limit": "1",
+   "why": "Contact only."
+  },
+  {
+   "id": "a-park",
+   "period": "auto",
+   "action": "PARK (from basket end)",
+   "seconds": "d_basket_obs/auto_spd",
+   "points": "park_ok*pts_park",
+   "limit": "1",
+   "why": "Partly inside is enough."
+  },
+  {
+   "id": "a-subown-hb",
+   "period": "auto",
+   "action": "SUBMERSIBLE own-colour SAMPLE (basket and back) to HIGH BASKET",
+   "seconds": "2*d_basket_sub/auto_spd + collect_sub_s + line_basket_s + lift_s",
+   "points": "(auto_sub_ok*pts_high_basket + (1 - auto_sub_ok)*miss_net*pts_net)*auto_counts",
+   "limit": "min(sub_own, basket_cap)",
+   "why": "Random pile, no driver: auto_sub_ok. High lift lift_s."
+  },
+  {
+   "id": "a-subown-lb",
+   "period": "auto",
+   "action": "SUBMERSIBLE own-colour SAMPLE (basket and back) to LOW BASKET",
+   "seconds": "2*d_basket_sub/auto_spd + collect_sub_s + line_basket_s + lift_low_s",
+   "points": "(auto_sub_ok*pts_low_basket + (1 - auto_sub_ok)*miss_net*pts_net)*auto_counts",
+   "limit": "min(sub_own, basket_cap)",
+   "why": "Random pile, no driver: auto_sub_ok. Low lift lift_low_s; same opening, so same success."
+  },
+  {
+   "id": "a-hand-hb",
+   "period": "auto",
+   "action": "Off-field neutral or own SAMPLE handed in (ONE WAY, zone to basket) to HIGH BASKET",
+   "seconds": "d_basket_obs/auto_spd + collect_wall_s + line_basket_s + lift_s",
+   "points": "(auto_ok*pts_high_basket + (1 - auto_ok)*miss_net*pts_net)*auto_counts",
+   "limit": "min(outside_neutral + outside_own - preload, basket_cap)",
+   "why": "HUMAN PLAYER may add pieces in AUTO (score-140). High lift lift_s."
+  },
+  {
+   "id": "a-hand-lb",
+   "period": "auto",
+   "action": "Off-field neutral or own SAMPLE handed in (ONE WAY, zone to basket) to LOW BASKET",
+   "seconds": "d_basket_obs/auto_spd + collect_wall_s + line_basket_s + lift_low_s",
+   "points": "(auto_ok*pts_low_basket + (1 - auto_ok)*miss_net*pts_net)*auto_counts",
+   "limit": "min(outside_neutral + outside_own - preload, basket_cap)",
+   "why": "HUMAN PLAYER may add pieces in AUTO (score-140). Low lift lift_low_s; same opening, so same success."
+  },
+  {
+   "id": "a-subspec-hc",
+   "period": "auto",
+   "action": "SUBMERSIBLE own-colour SAMPLE delivered, clipped, hung (chamber, sub, zone, chamber) to HIGH CHAMBER",
+   "seconds": "(d_ch_subn + d_sub_obs + d_obs_ch)/auto_spd + collect_sub_s + drop_s + collect_wall_s + max(0, hp_s - (2*d_obs_ch/auto_spd + line_ch_s + hang_s)) + line_ch_s + hang_s",
+   "points": "auto_sub_ch_ok*pts_high_chamber*auto_counts",
+   "limit": "min(sub_own, chamber_cap, clips)",
+   "why": "Random pile: auto_sub_ch_ok."
+  },
+  {
+   "id": "a-subspec-lc",
+   "period": "auto",
+   "action": "SUBMERSIBLE own-colour SAMPLE delivered, clipped, hung (chamber, sub, zone, chamber) to LOW CHAMBER",
+   "seconds": "(d_ch_subn + d_sub_obs + d_obs_ch)/auto_spd + collect_sub_s + drop_s + collect_wall_s + max(0, hp_s - (2*d_obs_ch/auto_spd + line_ch_s + hang_s)) + line_ch_s + hang_s",
+   "points": "auto_sub_ch_ok*pts_low_chamber*auto_counts",
+   "limit": "min(sub_own, chamber_cap, clips)",
+   "why": "Random pile: auto_sub_ch_ok. Same aim and clip stroke as high, so same time and success."
+  },
+  {
+   "id": "a-selfown-hc",
+   "period": "auto",
+   "action": "Own SPIKE MARK SAMPLE, robot clips it (chamber, mark, chamber) to HIGH CHAMBER",
+   "seconds": "(d_obs_spike + d_obs_spike + 2*d_obs_ch)/auto_spd + collect_floor_s + clip_get_s + clip_self_s + line_ch_s + hang_s",
+   "points": "clip_self_ok*auto_ch_ok*pts_high_chamber*auto_counts",
+   "limit": "min(spike_own, chamber_cap, clips)",
+   "why": "Self-clip success times AUTO hang success."
+  },
+  {
+   "id": "a-selfown-lc",
+   "period": "auto",
+   "action": "Own SPIKE MARK SAMPLE, robot clips it (chamber, mark, chamber) to LOW CHAMBER",
+   "seconds": "(d_obs_spike + d_obs_spike + 2*d_obs_ch)/auto_spd + collect_floor_s + clip_get_s + clip_self_s + line_ch_s + hang_s",
+   "points": "clip_self_ok*auto_ch_ok*pts_low_chamber*auto_counts",
+   "limit": "min(spike_own, chamber_cap, clips)",
+   "why": "Self-clip success times AUTO hang success. Same aim and clip stroke as high, so same time and success."
+  },
+  {
+   "id": "a-selfsub-hc",
+   "period": "auto",
+   "action": "SUBMERSIBLE own-colour SAMPLE, robot clips it (chamber and back) to HIGH CHAMBER",
+   "seconds": "2*d_ch_subn/auto_spd + collect_sub_s + clip_get_s + clip_self_s + line_ch_s + hang_s",
+   "points": "clip_self_ok*auto_sub_ch_ok*pts_high_chamber*auto_counts",
+   "limit": "min(sub_own, chamber_cap, clips)",
+   "why": "Self-clip and random pile."
+  },
+  {
+   "id": "a-selfsub-lc",
+   "period": "auto",
+   "action": "SUBMERSIBLE own-colour SAMPLE, robot clips it (chamber and back) to LOW CHAMBER",
+   "seconds": "2*d_ch_subn/auto_spd + collect_sub_s + clip_get_s + clip_self_s + line_ch_s + hang_s",
+   "points": "clip_self_ok*auto_sub_ch_ok*pts_low_chamber*auto_counts",
+   "limit": "min(sub_own, chamber_cap, clips)",
+   "why": "Self-clip and random pile. Same aim and clip stroke as high, so same time and success."
+  },
+  {
+   "id": "a-net-spike",
+   "period": "auto",
+   "action": "Carry a SPIKE MARK yellow SAMPLE into NET ZONE",
+   "seconds": "2*d_basket_spike/auto_spd + collect_floor_s + drop_s",
+   "points": "net_ok*pts_net*auto_counts",
+   "limit": "spike_yellow",
+   "why": "Carried."
+  },
+  {
+   "id": "a-net-sub",
+   "period": "auto",
+   "action": "Carry a SUBMERSIBLE SAMPLE into NET ZONE",
+   "seconds": "2*d_basket_sub/auto_spd + collect_sub_s + drop_s",
+   "points": "auto_sub_ok*pts_net*auto_counts",
+   "limit": "neutral_share + sub_own",
+   "why": "Random pile: success is the pick (auto_sub_ok)."
+  },
+  {
+   "id": "t-pre-none",
+   "period": "driver",
+   "action": "Drive from AUTO RUNG pose to OBSERVATION ZONE (move only)",
+   "seconds": "d_rung_obs/spd",
+   "points": "0",
+   "limit": "1",
+   "why": "Transition, no points."
+  },
+  {
+   "id": "t-ch-sub",
+   "period": "driver",
+   "action": "Drive from CHAMBER to +Y SUBMERSIBLE pickup (move only)",
+   "seconds": "d_ch_suby/spd",
+   "points": "0",
+   "limit": "1",
+   "why": "Transition, no points."
+  },
+  {
+   "id": "t-spike-hb",
+   "period": "driver",
+   "action": "Leftover yellow SPIKE MARK SAMPLE (basket and back) to HIGH BASKET",
+   "seconds": "2*d_basket_spike/spd + collect_floor_s + line_basket_s + lift_s",
+   "points": "basket_ok*pts_high_basket + (1 - basket_ok)*miss_net*pts_net",
+   "limit": "min(spike_yellow, basket_cap)",
+   "why": "Shares the 3 marks with AUTO. High lift lift_s."
+  },
+  {
+   "id": "t-spike-lb",
+   "period": "driver",
+   "action": "Leftover yellow SPIKE MARK SAMPLE (basket and back) to LOW BASKET",
+   "seconds": "2*d_basket_spike/spd + collect_floor_s + line_basket_s + lift_low_s",
+   "points": "basket_ok*pts_low_basket + (1 - basket_ok)*miss_net*pts_net",
+   "limit": "min(spike_yellow, basket_cap)",
+   "why": "Shares the 3 marks with AUTO. Low lift lift_low_s; same opening, so same success."
+  },
+  {
+   "id": "t-sub-hb",
+   "period": "driver",
+   "action": "SUBMERSIBLE yellow SAMPLE (basket and back) to HIGH BASKET",
+   "seconds": "2*d_basket_sub/spd + collect_sub_s + line_basket_s + lift_s",
+   "points": "basket_ok*pts_high_basket + (1 - basket_ok)*miss_net*pts_net",
+   "limit": "min(neutral_share, basket_cap)",
+   "why": "Shares neutral_share with AUTO. High lift lift_s."
+  },
+  {
+   "id": "t-sub-lb",
+   "period": "driver",
+   "action": "SUBMERSIBLE yellow SAMPLE (basket and back) to LOW BASKET",
+   "seconds": "2*d_basket_sub/spd + collect_sub_s + line_basket_s + lift_low_s",
+   "points": "basket_ok*pts_low_basket + (1 - basket_ok)*miss_net*pts_net",
+   "limit": "min(neutral_share, basket_cap)",
+   "why": "Shares neutral_share with AUTO. Low lift lift_low_s; same opening, so same success."
+  },
+  {
+   "id": "t-subown-hb",
+   "period": "driver",
+   "action": "SUBMERSIBLE own-colour SAMPLE (basket and back) to HIGH BASKET",
+   "seconds": "2*d_basket_sub/spd + collect_sub_s + line_basket_s + lift_s",
+   "points": "basket_ok*pts_high_basket + (1 - basket_ok)*miss_net*pts_net",
+   "limit": "min(sub_own, basket_cap)",
+   "why": "Same pick as yellow; own colour can also become a SPECIMEN. High lift lift_s."
+  },
+  {
+   "id": "t-subown-lb",
+   "period": "driver",
+   "action": "SUBMERSIBLE own-colour SAMPLE (basket and back) to LOW BASKET",
+   "seconds": "2*d_basket_sub/spd + collect_sub_s + line_basket_s + lift_low_s",
+   "points": "basket_ok*pts_low_basket + (1 - basket_ok)*miss_net*pts_net",
+   "limit": "min(sub_own, basket_cap)",
+   "why": "Same pick as yellow; own colour can also become a SPECIMEN. Low lift lift_low_s; same opening, so same success."
+  },
+  {
+   "id": "t-own-hb",
+   "period": "driver",
+   "action": "Own-colour SPIKE MARK SAMPLE (basket to mark to basket) to HIGH BASKET",
+   "seconds": "2*d_own_basket/spd + collect_floor_s + line_basket_s + lift_s",
+   "points": "basket_ok*pts_high_basket + (1 - basket_ok)*miss_net*pts_net",
+   "limit": "min(spike_own, basket_cap)",
+   "why": "Long crossing. High lift lift_s."
+  },
+  {
+   "id": "t-own-lb",
+   "period": "driver",
+   "action": "Own-colour SPIKE MARK SAMPLE (basket to mark to basket) to LOW BASKET",
+   "seconds": "2*d_own_basket/spd + collect_floor_s + line_basket_s + lift_low_s",
+   "points": "basket_ok*pts_low_basket + (1 - basket_ok)*miss_net*pts_net",
+   "limit": "min(spike_own, basket_cap)",
+   "why": "Long crossing. Low lift lift_low_s; same opening, so same success."
+  },
+  {
+   "id": "t-hand-hb",
+   "period": "driver",
+   "action": "Off-field neutral or own SAMPLE handed in (ONE WAY, zone to basket) to HIGH BASKET",
+   "seconds": "d_basket_obs/spd + collect_wall_s + line_basket_s + lift_s",
+   "points": "basket_ok*pts_high_basket + (1 - basket_ok)*miss_net*pts_net",
+   "limit": "min(outside_neutral + outside_own - preload, basket_cap)",
+   "why": "Robot is already at the OBSERVATION ZONE; HUMAN PLAYER time to hand over not added. Each piece is used once across all actions. High lift lift_s."
+  },
+  {
+   "id": "t-hand-lb",
+   "period": "driver",
+   "action": "Off-field neutral or own SAMPLE handed in (ONE WAY, zone to basket) to LOW BASKET",
+   "seconds": "d_basket_obs/spd + collect_wall_s + line_basket_s + lift_low_s",
+   "points": "basket_ok*pts_low_basket + (1 - basket_ok)*miss_net*pts_net",
+   "limit": "min(outside_neutral + outside_own - preload, basket_cap)",
+   "why": "Robot is already at the OBSERVATION ZONE; HUMAN PLAYER time to hand over not added. Each piece is used once across all actions. Low lift lift_low_s; same opening, so same success."
+  },
+  {
+   "id": "t-stock-hc",
+   "period": "driver",
+   "action": "Off-field SPECIMEN clipped before the visit (chamber, zone, chamber) to HIGH CHAMBER",
+   "seconds": "2*d_obs_ch/spd + collect_wall_s + line_ch_s + hang_s",
+   "points": "ch_ok*pts_high_chamber",
+   "limit": "min(early_clip, chamber_cap, clips)",
+   "why": "No wait."
+  },
+  {
+   "id": "t-stock-lc",
+   "period": "driver",
+   "action": "Off-field SPECIMEN clipped before the visit (chamber, zone, chamber) to LOW CHAMBER",
+   "seconds": "2*d_obs_ch/spd + collect_wall_s + line_ch_s + hang_s",
+   "points": "ch_ok*pts_low_chamber",
+   "limit": "min(early_clip, chamber_cap, clips)",
+   "why": "No wait. Same aim and clip stroke as high, so same time and success."
+  },
+  {
+   "id": "t-stockw-hc",
+   "period": "driver",
+   "action": "Off-field SPECIMEN clipped during the visit to HIGH CHAMBER",
+   "seconds": "2*d_obs_ch/spd + collect_wall_s + max(0, hp_s - (2*d_obs_ch/spd + line_ch_s + hang_s)) + line_ch_s + hang_s",
+   "points": "ch_ok*pts_high_chamber",
+   "limit": "min(outside_own, chamber_cap, clips)",
+   "why": "Waits for the HUMAN PLAYER (hp_s)."
+  },
+  {
+   "id": "t-stockw-lc",
+   "period": "driver",
+   "action": "Off-field SPECIMEN clipped during the visit to LOW CHAMBER",
+   "seconds": "2*d_obs_ch/spd + collect_wall_s + max(0, hp_s - (2*d_obs_ch/spd + line_ch_s + hang_s)) + line_ch_s + hang_s",
+   "points": "ch_ok*pts_low_chamber",
+   "limit": "min(outside_own, chamber_cap, clips)",
+   "why": "Waits for the HUMAN PLAYER (hp_s). Same aim and clip stroke as high, so same time and success."
+  },
+  {
+   "id": "t-ownspec-hc",
+   "period": "driver",
+   "action": "Own SPIKE MARK SAMPLE delivered, clipped, hung to HIGH CHAMBER",
+   "seconds": "2*d_obs_spike/spd + collect_floor_s + drop_s + 2*d_obs_ch/spd + collect_wall_s + max(0, hp_s - (2*d_obs_ch/spd + line_ch_s + hang_s)) + line_ch_s + hang_s",
+   "points": "ch_ok*pts_high_chamber",
+   "limit": "min(spike_own, chamber_cap, clips)",
+   "why": "As in match_model.json."
+  },
+  {
+   "id": "t-ownspec-lc",
+   "period": "driver",
+   "action": "Own SPIKE MARK SAMPLE delivered, clipped, hung to LOW CHAMBER",
+   "seconds": "2*d_obs_spike/spd + collect_floor_s + drop_s + 2*d_obs_ch/spd + collect_wall_s + max(0, hp_s - (2*d_obs_ch/spd + line_ch_s + hang_s)) + line_ch_s + hang_s",
+   "points": "ch_ok*pts_low_chamber",
+   "limit": "min(spike_own, chamber_cap, clips)",
+   "why": "As in match_model.json. Same aim and clip stroke as high, so same time and success."
+  },
+  {
+   "id": "t-subspec-hc",
+   "period": "driver",
+   "action": "SUBMERSIBLE own-colour SAMPLE delivered, clipped, hung (chamber, sub, zone, chamber) to HIGH CHAMBER",
+   "seconds": "(d_ch_subn + d_sub_obs + d_obs_ch)/spd + collect_sub_s + drop_s + collect_wall_s + max(0, hp_s - (2*d_obs_ch/spd + line_ch_s + hang_s)) + line_ch_s + hang_s",
+   "points": "ch_ok*pts_high_chamber",
+   "limit": "min(sub_own, chamber_cap, clips)",
+   "why": "HUMAN PLAYER clips; wait is counted as for the other SPECIMEN cycles."
+  },
+  {
+   "id": "t-subspec-lc",
+   "period": "driver",
+   "action": "SUBMERSIBLE own-colour SAMPLE delivered, clipped, hung (chamber, sub, zone, chamber) to LOW CHAMBER",
+   "seconds": "(d_ch_subn + d_sub_obs + d_obs_ch)/spd + collect_sub_s + drop_s + collect_wall_s + max(0, hp_s - (2*d_obs_ch/spd + line_ch_s + hang_s)) + line_ch_s + hang_s",
+   "points": "ch_ok*pts_low_chamber",
+   "limit": "min(sub_own, chamber_cap, clips)",
+   "why": "HUMAN PLAYER clips; wait is counted as for the other SPECIMEN cycles. Same aim and clip stroke as high, so same time and success."
+  },
+  {
+   "id": "t-selfown-hc",
+   "period": "driver",
+   "action": "Own SPIKE MARK SAMPLE, robot clips it (chamber, mark, chamber) to HIGH CHAMBER",
+   "seconds": "(d_obs_spike + d_obs_spike + 2*d_obs_ch)/spd + collect_floor_s + clip_get_s + clip_self_s + line_ch_s + hang_s",
+   "points": "clip_self_ok*ch_ok*pts_high_chamber",
+   "limit": "min(spike_own, chamber_cap, clips)",
+   "why": "Route by way of the OBSERVATION ZONE end; CLIPS collected there."
+  },
+  {
+   "id": "t-selfown-lc",
+   "period": "driver",
+   "action": "Own SPIKE MARK SAMPLE, robot clips it (chamber, mark, chamber) to LOW CHAMBER",
+   "seconds": "(d_obs_spike + d_obs_spike + 2*d_obs_ch)/spd + collect_floor_s + clip_get_s + clip_self_s + line_ch_s + hang_s",
+   "points": "clip_self_ok*ch_ok*pts_low_chamber",
+   "limit": "min(spike_own, chamber_cap, clips)",
+   "why": "Route by way of the OBSERVATION ZONE end; CLIPS collected there. Same aim and clip stroke as high, so same time and success."
+  },
+  {
+   "id": "t-selfsub-hc",
+   "period": "driver",
+   "action": "SUBMERSIBLE own-colour SAMPLE, robot clips it (chamber and back) to HIGH CHAMBER",
+   "seconds": "2*d_ch_subn/spd + collect_sub_s + clip_get_s + clip_self_s + line_ch_s + hang_s",
+   "points": "clip_self_ok*ch_ok*pts_high_chamber",
+   "limit": "min(sub_own, chamber_cap, clips)",
+   "why": "Assumes CLIPS already on board (clip_get_s is the average share of loading them)."
+  },
+  {
+   "id": "t-selfsub-lc",
+   "period": "driver",
+   "action": "SUBMERSIBLE own-colour SAMPLE, robot clips it (chamber and back) to LOW CHAMBER",
+   "seconds": "2*d_ch_subn/spd + collect_sub_s + clip_get_s + clip_self_s + line_ch_s + hang_s",
+   "points": "clip_self_ok*ch_ok*pts_low_chamber",
+   "limit": "min(sub_own, chamber_cap, clips)",
+   "why": "Assumes CLIPS already on board (clip_get_s is the average share of loading them). Same aim and clip stroke as high, so same time and success."
+  },
+  {
+   "id": "t-net-spike",
+   "period": "driver",
+   "action": "Carry a SPIKE MARK yellow SAMPLE into NET ZONE",
+   "seconds": "2*d_basket_spike/spd + collect_floor_s + drop_s",
+   "points": "net_ok*pts_net",
+   "limit": "spike_yellow",
+   "why": "Carried."
+  },
+  {
+   "id": "t-net-sub",
+   "period": "driver",
+   "action": "Carry a SUBMERSIBLE SAMPLE into NET ZONE",
+   "seconds": "2*d_basket_sub/spd + collect_sub_s + drop_s",
+   "points": "net_ok*pts_net",
+   "limit": "neutral_share + sub_own",
+   "why": "Carried."
+  },
+  {
+   "id": "t-push-yellow",
+   "period": "driver",
+   "action": "Push yellow SPIKE MARK SAMPLE into NET ZONE",
+   "seconds": "2*d_spike_net/spd + push_gather_s",
+   "points": "push_ok*pts_net",
+   "limit": "spike_yellow",
+   "why": "No mechanism."
+  },
+  {
+   "id": "t-push-hand",
+   "period": "driver",
+   "action": "Push handed-in SAMPLE from zone to NET ZONE and return",
+   "seconds": "2*d_obs_net/spd + push_gather_s",
+   "points": "push_ok*pts_net",
+   "limit": "outside_neutral + outside_own - preload",
+   "why": "No mechanism; also the second push of a miss."
+  },
+  {
+   "id": "t-push-own",
+   "period": "driver",
+   "action": "Push own SPIKE MARK SAMPLE into NET ZONE and return",
+   "seconds": "2*d_own_net/spd + push_gather_s",
+   "points": "push_ok*pts_net",
+   "limit": "spike_own",
+   "why": "No mechanism."
+  },
+  {
+   "id": "t-l3",
+   "period": "driver",
+   "action": "LEVEL 3 ASCENT (from basket)",
+   "seconds": "d_basket_rung/spd + asc3_s + latch_s*(1 - powered_hold)",
+   "points": "min(1,asc_slots)*(asc3_ok*pts_asc3 + (1 - asc3_ok)*(asc2_fallback*pts_asc2 + (1 - asc2_fallback)*asc1_ok*pts_asc1))",
+   "limit": "1",
+   "why": "Own time and success; failed climb falls back to LEVEL 2 or 1. Only the highest ASCENT or PARK counts (score-49)."
+  },
+  {
+   "id": "t-l2",
+   "period": "driver",
+   "action": "LEVEL 2 ASCENT (from basket)",
+   "seconds": "d_basket_rung/spd + asc2_s + latch_s*(1 - powered_hold)",
+   "points": "min(1,asc_slots)*(asc2_ok*pts_asc2 + (1 - asc2_ok)*asc1_ok*pts_asc1)",
+   "limit": "1",
+   "why": "Own time and success (asc2_s, asc2_ok); failed climb falls back to a touch."
+  },
+  {
+   "id": "t-l1",
+   "period": "driver",
+   "action": "LEVEL 1 ASCENT touch (from basket)",
+   "seconds": "d_basket_rung/spd + touch_s",
+   "points": "asc1_ok*pts_asc1",
+   "limit": "1",
+   "why": "Contact only."
+  },
+  {
+   "id": "t-park",
+   "period": "driver",
+   "action": "PARK (from basket end)",
+   "seconds": "d_basket_obs/spd",
+   "points": "park_ok*pts_park",
+   "limit": "1",
+   "why": "Longest way to the zone."
+  },
+  {
+   "id": "t-park-ch",
+   "period": "driver",
+   "action": "PARK (from CHAMBER)",
+   "seconds": "d_obs_ch/spd",
+   "points": "park_ok*pts_park",
+   "limit": "1",
+   "why": "Short drive."
+  }
+ ]
+}
