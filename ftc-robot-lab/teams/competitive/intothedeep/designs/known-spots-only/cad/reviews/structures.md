@@ -39,6 +39,37 @@ FEM does not cover fatigue, creep, loosening screws or a poor print. Findings 1 
 
 **FEM setup (hub only).** CalculiX, 10-node tetrahedra, E = 2000 MPa, nu 0.38. Fixed at the three sprocket insert holes. 536 N up on the top flange (r 31 to 48) and 499 N down on the bottom (r 14 to 31), triangular. Local mesh 2 and 1 mm: face stresses moved under 5%. The sharp root corner is left out. The extrusion contact and screw clamping are not modelled.
 
-- **Weakest part:** wrist stop screw and insert, CHAMBER snap, SF about 0.5 to 0.7 at 43 N.
-- **How sure:** fairly sure of the loads' geometry, much less of the failure values. CLIP force matters most (at 15 N the stop passes), then insert strength in PETG.
-- **Break test:** print the claw base and wrist bracket, assemble with the M3 stop screw, clamp the bracket, and pull up with a spring scale 107 mm ahead of the wrist axis. Prediction: the screw starts to lean or takes a set between 25 and 40 N. If it holds 60 N with no set, finding 1 is wrong.
+## Recheck (after the fix run)
+
+The findings above describe the earlier design. CHAMBER stall is now taken as **46 N** (43 before): gravity helps the motor, as the modeler says. Strengths are assumed, as above.
+
+| Finding | Status | Now | SF |
+|---|---|---|---|
+| 1 Stop screw and insert | **Fixed** (but see B below) | M4 at 28 mm, 8 mm insert: 115 N at 30 N CLIP, 176 at 46 N. Screw 230 MPa (A2, worst lever), insert about 18 MPa | about 2.0 (was 0.5 to 0.7) |
+| 2 Cheek screws, side load | **Partly fixed** | Screws into nuts, so nothing pulls out. Nut face sinks at about 850 N and the flange root (across layers) reaches about 24 MPa there, so it holds about 85 to 105 N on the claw | 1.2 to 2.3 against a 45 to 70 N push (was below 1); about 0.2 against a 450 N hit |
+| 3 Hub socket | **Fixed** | Closed socket, now printed along the arm (layers across the arm axis). FEM across layers: at most 15 MPa at motor stall. At 90 N sideways, 16 MPa broadly and 25 at the side-screw counterbores | 1.8 at stall (was 0.9); 1.1 to 1.7 at 90 N sideways |
+| 4 Drive shaft | **Partly fixed** | Right bearing added: 3.05 Nm, 235 MPa bending, 136 torsion, 333 combined. At the 60% cap, 200. CHAMBER with a 30 N CLIP (63%), about 210 | 0.7 to 1.25 at full stall; 1.2 to 2.1 capped (was 0.65 to 1.1) |
+| 5 Sensor as end stop | **Partly fixed** | The rib (10 MPa) touches at 2.19 degrees of over-travel, the sensor body at 2.27: **0.07 mm apart**, inside print tolerance | rib about 5; the sensor may still take the load |
+
+For 2, the modeler's reason against my outboard tab is fair. A side hit still needs a guard. For 5: once the switch point is measured, raise the rib face 0.6 mm (`HUB_H + 1.2`).
+
+**A. The claw's back stop does not hold the SPECIMEN (new, most serious).** The pipe pushes up 35 mm ahead of the SAMPLE's centre; the lips end at 17. So the SAMPLE turns nose up about the front edge of the lips: 0.83 Nm at 46 N, 0.54 at 30. Its lower part then swings **forward, away from the prongs**. A forward push from a prong below the lips would add to the turn, not oppose it. Only pad friction resists, about 0.16 Nm (12 N a side, mu 0.5, assumed), so it starts to hinge at **about 9 N** (5 to 20). The prongs are strong enough for a rearward shove, but cannot do this job. A front stop is ruled out by the TILES, as the modeler says, and I have no small geometry fix that I can show. Test with a real CLIP first. If it hinges, try TPU pad faces (perhaps twice the holding, still short of 30 N), then a front finger that folds away at FLOOR.
+
+**B. Wrist pivot screw and its insert (I missed this the first time).** The stop's reaction leaves the claw through the left M3 pivot: about 160 N at 46 N CLIP force (it was about 300 before, unreported by me). Screw about 350 MPa (SF 1.3 in A2). The 4 mm insert in the bracket plate sees 30 to 65 MPa, depending on where the ear bears: **SF 0.8 to 1.6**. Fix: an M4 pivot in a 6 mm insert filling the plate (ear hole 4.3, M4 x 12, head sunk so the tip ends flush at x = -19.6, against the servo). This gives insert about 28 MPa (SF 1.8), screw 155 (SF 2.9).
+
+**Other new or changed parts**
+
+| Part | Result |
+|---|---|
+| Longer lips, loaded at their front edge | 8 MPa. Passes |
+| Idle jaw pivot under those lips (only if pads or pipe load them that far) | 1.4 Nm of tilt, about 320 N on its M3 insert: SF about 1.25. The driven side puts the same tilt on the servo spline, strength unknown |
+| Pads squeezing 1.55 a side | The claw servo sits at stall: heat and gear wear, not checked by FEM |
+| Stop slot end in the 34 mm bracket plate | About 5 MPa. Passes |
+| Right drive bearing seat | The 45 degree roof leaves about 1 mm of round seat; the flange in its counterbore carries the rest. About 230 N, under 10 MPa. Passes |
+| Sensor rib's root; tensioner ridges; hub tie holes | Pass. The diamond holes split the hub's -X wall, inside the stresses above |
+
+**Hub FEM.** Same method and material as before, with two cases: 536 and 499 N on the top and bottom flanges; 1306 and 1216 N on the side walls (90 N on the claw). Local mesh 2 and 1.4 mm: broad stresses moved under 5%. Sharp corners of the diamond holes read higher and keep rising (43 MPa); they are not counted.
+
+- **Weakest part:** for function, the claw's hold on the SPECIMEN (A), about 0.3 of what a 30 N CLIP needs. For breakage, the wrist pivot insert (B), SF 0.8 to 1.6 at 46 N. The drive shaft is as low at full stall if its steel is soft.
+- **How sure:** fairly sure of the direction of the turn in A, since it is geometry and statics; less of the 9 N. CLIP force matters most for both A and B.
+- **Break test:** clamp the printed wrist bracket with the claw, servos and stop fitted, grip a 38 x 38 x 89 block, and pull up with a spring scale 35 mm ahead of its centre (107 mm from the wrist) through a stiff tab on its top end. Predictions: the block tips nose up at 5 to 20 N without bearing on the prongs. Then pull the claw base itself at 107 mm: the pivot side takes a set between 35 and 70 N, the stop screw stays straight.
