@@ -60,6 +60,20 @@ rm -r /mnt/user/appdata/ftc-robot-lab/repo/ftc-robot-lab/teams/rookie/biobuzz
 
 Stage 6 downloads the FTC SDK and stage 4 the vendors' part files, so the container needs the internet.
 
+## Run every stage without stopping
+
+This approves everything for you, including web searches, and goes through all seven stages. Finish part A of stage 1 first. Stop the normal container, so only one copy of OpenCode uses the saved sessions, then:
+
+```bash
+docker stop ftc-robot-lab
+```
+
+```bash
+docker run -d --init --name ftc-unattended --user 99:100 --env-file /mnt/user/appdata/ftc-robot-lab/lab.env -v /mnt/user/appdata/ftc-robot-lab/repo:/work -v /mnt/user/appdata/ftc-robot-lab/config:/config ftc-robot-lab python scripts/unattended.py rookie biobuzz
+```
+
+`docker logs -f ftc-unattended` shows progress. If it stops, `docker start ftc-unattended` carries on from the stage it was in. Copies of the team's folder after each stage are in `config/unattended/`. When it's done, `docker start ftc-robot-lab` lets you read the sessions in the browser. It never commits or tidies up.
+
 ## Update to a newer version
 
 ```bash
