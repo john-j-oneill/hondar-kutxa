@@ -11,10 +11,10 @@ Read `pipeline/code-format.md`, `robot/code/plan.md`, `robot/software.md`, `robo
 
 Write in `robot/code/sim/`:
 
-- **This robot's physics,** in one class: what each motor moves, where the game pieces are, when each sensor sees one, and what happens when one is thrown or stuck. Also how the robot drives, for AUTO. Take the sizes and ratios from `interfaces.md` and the CAD. Mark assumed numbers.
+- **This robot's physics,** in one class: what each motor moves, where the game pieces are, when each sensor sees one, and what happens when one is thrown or stuck. Also how the robot drives, for AUTO. Give each arm and lift its weight, and let the field push back where the robot presses on it: a mechanism that only works unloaded passes every test otherwise. Take the sizes and ratios from `interfaces.md` and the CAD. Mark assumed numbers.
 - **Tests,** one for each line of the plan's list, with names that say what should happen. Add the ones the plan forgot.
 
-Always include: each motor turns the right way for the job; every button, held, tapped and let go halfway; two buttons at once; each sensor stuck on, stuck off and unplugged; a stalled motor; a dead encoder; no camera; a camera that jumps or goes quiet; every AUTO on both sides, and one where a step fails; Stop at a bad moment; nothing moving before PLAY or after AUTO's time runs out.
+Always include: each motor turns the right way for the job; every button, held, tapped and let go halfway; two buttons at once; each sensor stuck on, stuck off and unplugged; a stalled motor; a dead encoder; a button pressed before each joint it needs has arrived; every sequence stopped partway, then finished or undone; a mechanism not quite at its start position at INIT; a drive move that's blocked; no camera; a camera that jumps or goes quiet; every AUTO on both sides, and one where a step fails; Stop at a bad moment; nothing moving before PLAY or after AUTO's time runs out.
 
 Check outcomes with sensible margins. A failing message has to say what the robot did and what it should have done.
 

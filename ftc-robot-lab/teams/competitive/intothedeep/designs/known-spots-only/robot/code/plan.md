@@ -262,7 +262,7 @@ Not testable here (real robot): every time, distance, servo position, gain, dire
 
 ## 7. Decisions after the reviews
 
-These beat sections 1 to 6. Findings are numbered as in `reviews/code.md` (C), `driving.md` (D) and `rules.md` (R).
+These beat sections 1 to 6. The letters say which review: C code, D driving, R rules. The reviews are in Git at commit `92b02eb`.
 
 | # | From | Decision |
 |---|---|---|

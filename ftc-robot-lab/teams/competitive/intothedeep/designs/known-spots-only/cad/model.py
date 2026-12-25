@@ -1,6 +1,6 @@
 """Arm, wrist and claw of known-spots-only, from the slide carriages' cross plate to the jaws.
 
-mm. X right, Y forward, Z up, Z = 0 on the TILES. Y = 0 is layout.json's x = 0 (chassis rear face at Y = -197.5).
+mm. X right, Y forward, Z up, Z = 0 on the TILES. Y = 0 is the concept layout's x = 0 (chassis rear face at Y = -197.5).
 All parts are built in one reference state: lift 0, arm level (pointing forward), wrist straight, jaws closed.
 Poses then move them.
 """
@@ -24,7 +24,7 @@ SERVO_WINDOW = 0.2   # assumed: each side of the servo case
 # ---------- the robot round the mechanism ----------
 AXIS_Y = 3.5 * IN - 7.775 * IN          # computed: lift pulley axis, u = 3.5 (concept)
 AXIS_Z = 6.0 * IN                       # assumed: pulley axis height (concept: slides based 6 up)
-SLIDE_X = 6.0 * IN                      # assumed: rail-stack centre line, as layout.json
+SLIDE_X = 6.0 * IN                      # assumed: rail-stack centre line, as the concept layout
 FACE_Y = AXIS_Y - 24.0                  # sourced: carriage top plate is 24 behind the pulley axis (3210-0004-0004)
 PLATE_T = 3.175                         # sourced: 1/8 in 6061 (SpeedyMetals-2406)
 PLATE_REAR = FACE_Y - PLATE_T
@@ -796,7 +796,7 @@ for sx in (-1, 1):
         field(f"carriage bracket {side} {k}", br, "lift")
     a, c = sorted((sx * 9.5, sx * (9.5 + 110)))
     field(f"lift motor {side}", cylx(a, c, AXIS_Y, AXIS_Z, 21.8))
-    # chassis, from layout.json
+    # chassis, from the concept layout
     mirror_box("side rail", sx, 149.9, 164.9, -197.5, 132.7, 61, 76)
     mirror_box("side plate", sx, 165, 168, -197.5, 132.7, 20.3, 76)
     for yy, end in ((-6.295 * IN, "rear"), (3.745 * IN, "front")):
@@ -897,9 +897,9 @@ for off, tag, poses in ((0, "", ["chamber_before", "chamber_snapping", "chamber_
                         (80, ", 80 short", ["chamber_drive_in"])):
     for nm, zz in (("high chamber pipe", CHAMBER_Z), ("low chamber pipe", 12.475 * IN)):
         field(nm + tag, cylx(-336, 336, pipe_y + off, zz, 0.525 * IN), poses=poses)
-# basket: lips as layout.json
+# basket: lips as the concept layout
 for off, tag, poses in ((0, "", ["basket", "basket_release"]), (80, ", 80 short", ["basket_drive_in"])):
-    for nm, yy, zz in (("basket near lip", 4.035 * IN, 43 * IN), ("basket far lip", 9.535 * IN, 45 * IN)):    # driven 0.75 in closer than layout.json
+    for nm, yy, zz in (("basket near lip", 4.035 * IN, 43 * IN), ("basket far lip", 9.535 * IN, 45 * IN)):    # driven 0.75 in closer than the concept layout
         field(nm + tag, box(-4.4 * IN, 4.4 * IN, yy + off - 2.5, yy + off + 2.5, zz - 5, zz), poses=poses)
 
 

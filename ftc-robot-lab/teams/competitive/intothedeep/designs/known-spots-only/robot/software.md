@@ -64,7 +64,7 @@ Before each trip: if less than 10.5 s is left (use your own timings), go to step
 | 1+3, as modelled, with rung | 32.4 | 26.7 |
 | **1+2** (turning not counted) | 24.6 | 20.2 |
 
-`match_model_built.json` gives 29.5 s for 1+3 standing still, but its 0.82 s legs break the 0.2 g limit. Turning is in neither. Slow case (20 in/s), 1+2 overlapped: 26.6 s. The arm needs about 100 deg/s to finish inside these legs: time it.
+The points model gives 29.5 s for 1+3 standing still, but its 0.82 s legs break the 0.2 g limit. Turning is in neither. Slow case (20 in/s), 1+2 overlapped: 26.6 s. The arm needs about 100 deg/s to finish inside these legs: time it.
 
 ## Drivers' rule for G410 (no skirt is fitted)
 

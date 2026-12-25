@@ -20,7 +20,7 @@ Only use the web for the SDK and its documentation. Don't look for other teams' 
 Write `robot/code/plan.md`:
 
 1. **Changes to `software.md`:** mistakes, contradictions, and anything the SDK now does better. Check its motor directions, gear ratios and counts per turn against the CAD, and show the sums.
-2. **Classes:** each one's job, its states, and what moves it from one to the next, as tables.
+2. **Classes:** each one's job, its states, and what moves it from one to the next, as tables. For every sequence, say how the driver finishes or undoes it after it stops partway. For every motor that pushes on the field, compare that force with its stall limit and with how far the control lets it give.
 3. **Shared names:** every OpMode's name and class, `Tuning`'s constants with units and basis, the camera interface in full, and each line on the driver's screen that a test reads.
 4. **Controls:** every button. A button does one thing.
 5. **AUTO:** steps with positions, time limits and what happens if one fails. Red and blue.

@@ -1,4 +1,0 @@
-{"shots": [
- {"name": "drop into HIGH BASKET (AUTO x4, TELEOP x1)", "piece": "sample", "target": "high_basket", "height_in": 46.4, "angle_deg": -90, "speed_in_s": 0, "ahead_in": 0.9, "behind_in": 16.3, "stands": [{"name": "both stubs on the corner walls, as in the CAD", "x": -0.45, "distance_in": 0.5}, {"name": "stubs set 0.45 in shorter", "x": 0, "distance_in": 0.5}, {"name": "claw over centre by eye", "x": 0}, {"name": "1 in short of the CAD's place", "x": -1.45}, {"name": "1 in past the CAD's place", "x": 0.55}]},
- {"name": "put down in OBSERVATION ZONE", "piece": "sample", "target": "observation_zone", "height_in": 1.5, "angle_deg": -90, "speed_in_s": 0, "ahead_in": 0.9, "behind_in": 16.3, "stands": [{"name": "by eye, at the zone centre", "x": 0}, {"name": "4 in toward the wall", "x": 4}]}
-]}

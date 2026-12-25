@@ -4,15 +4,15 @@ A set of Claude Code agents that take an FTC game manual and a team's brief, and
 
 ## See what it made
 
-Both are examples for made-up teams, for the 2026-27 game, BIOBUZZ. Nothing has been built or tested on real hardware.
+These are examples for made-up teams. Nothing has been built or tested on real hardware.
 
-| Rookie team | Competitive team |
-|---|---|
-| ![Rookie robot](teams/rookie/biobuzz/designs/tip-the-hive/robot/picture.jpg) | ![Competitive robot](teams/competitive/biobuzz/designs/tip-nonstop/robot/picture.jpg) |
-| [How it went (PDF)](teams/rookie/biobuzz/report.pdf) | [How it went (PDF)](teams/competitive/biobuzz/report.pdf) |
-| [The robot's files](teams/rookie/biobuzz/README.md) | [The robot's files](teams/competitive/biobuzz/README.md) |
+| Rookie, BIOBUZZ (2026-27) | Competitive, BIOBUZZ (2026-27) | Competitive, INTO THE DEEP (2024-25) |
+|---|---|---|
+| ![Rookie robot](teams/rookie/biobuzz/designs/tip-the-hive/robot/picture.jpg) | ![Competitive robot](teams/competitive/biobuzz/designs/tip-nonstop/robot/picture.jpg) | ![Competitive robot, INTO THE DEEP](teams/competitive/intothedeep/designs/known-spots-only/robot/picture.jpg) |
+| [How it went (PDF)](teams/rookie/biobuzz/report.pdf) | [How it went (PDF)](teams/competitive/biobuzz/report.pdf) | [How it went (PDF)](teams/competitive/intothedeep/report.pdf) |
+| [The robot's files](teams/rookie/biobuzz/README.md) | [The robot's files](teams/competitive/biobuzz/README.md) | [The robot's files](teams/competitive/intothedeep/README.md) |
 
-Everything made along the way, such as the other six designs and all the reviews, is in Git at commit `9b82490`.
+Everything made along the way, such as the designs that weren't chosen and all the reviews, is in Git: commit `9b82490` for BIOBUZZ, `92b02eb` for INTO THE DEEP.
 
 ## The stages
 

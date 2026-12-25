@@ -21,7 +21,7 @@ That is 8 agent runs per robot, plus any that J3 sends back.
 - **The tester doesn't see the code, and the writer doesn't see the tests.** Otherwise both make the same mistake and everything passes.
 - When a test fails, decide from `software.md` which side is wrong. Don't let anyone change a test just to make it pass.
 - Give the reviewers the code, not the writer's explanations.
-- Break the code on purpose in two or three places, such as a wrong motor direction or a missing time limit. If no test fails, the tests need work.
+- Break the code on purpose in two or three places, such as a wrong motor direction or a missing time limit. If no test fails, the tests need work. Do it again after J5, in the fixes.
 
 ## Finishing
 
