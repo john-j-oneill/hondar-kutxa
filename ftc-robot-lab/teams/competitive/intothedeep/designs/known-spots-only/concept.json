@@ -1,0 +1,223 @@
+{
+ "strategy": "known-spots-only",
+ "start_in": [
+  16.5,
+  17.8,
+  17.9
+ ],
+ "max_in": [
+  16.5,
+  36.5,
+  49
+ ],
+ "holds": 1,
+ "motors": [
+  {
+   "job": "drive, mecanum, 18.9:1",
+   "qty": 4,
+   "part": "REV-41-1600"
+  },
+  {
+   "job": "lift and climb, both on one shaft, 27.4:1",
+   "qty": 2,
+   "part": "REV-41-1600"
+  },
+  {
+   "job": "tower tilt, 10T to 40T chain",
+   "qty": 1,
+   "part": "REV-41-1300"
+  },
+  {
+   "job": "arm, 10T to 40T chain",
+   "qty": 1,
+   "part": "REV-41-1300"
+  }
+ ],
+ "servos": [
+  {
+   "job": "claw",
+   "qty": 1,
+   "part": "REV-41-3334"
+  },
+  {
+   "job": "wrist pitch",
+   "qty": 1,
+   "part": "REV-41-3334"
+  },
+  {
+   "job": "lift ratchet pawl",
+   "qty": 1,
+   "part": "REV-41-3334"
+  }
+ ],
+ "path": [
+  "SAMPLE: preload or SPIKE MARK floor to claw",
+  "claw to HIGH BASKET, dropped from 1 to 4 in above the rim",
+  "alliance SAMPLE: SPIKE MARK floor to claw",
+  "claw to OBSERVATION ZONE floor, dropped",
+  "HUMAN PLAYER clips it and stages the SPECIMEN on the wall",
+  "SPECIMEN: wall to claw",
+  "claw to HIGH CHAMBER, snapped down by the lift, claw opens",
+  "second neutral SAMPLE: OBSERVATION ZONE floor to claw to HIGH BASKET"
+ ],
+ "bought": [
+  {
+   "what": "4-stage belt Viper-Slide kit, 240 mm, $219.99 each",
+   "part": "goBILDA 3210-0004-0004",
+   "qty": 2,
+   "source": "https://www.gobilda.com/4-stage-viper-slide-kit-belt-driven-240mm-slides/"
+  },
+  {
+   "what": "75 mm mecanum wheel set of 4, $160",
+   "part": "REV-45-1655",
+   "qty": 1,
+   "source": "https://www.revrobotics.com/rev-45-1655/"
+  },
+  {
+   "what": "HD Hex UltraPlanetary motor bundle (owned)",
+   "part": "REV-41-1600",
+   "qty": 6,
+   "source": "parts.csv"
+  },
+  {
+   "what": "Core Hex motor (owned)",
+   "part": "REV-41-1300",
+   "qty": 2,
+   "source": "parts.csv"
+  },
+  {
+   "what": "servo (owned; legality needs datasheet)",
+   "part": "REV-41-3334",
+   "qty": 3,
+   "source": "parts.csv"
+  },
+  {
+   "what": "15 mm extrusion 420 mm (owned)",
+   "part": "REV-41-1432-PK4",
+   "qty": 8,
+   "source": "parts.csv"
+  },
+  {
+   "what": "10T sprocket (owned)",
+   "part": "REV-41-1338-PK4",
+   "qty": 2,
+   "source": "parts.csv"
+  },
+  {
+   "what": "40T sprocket (owned)",
+   "part": "REV-41-1343-PK2",
+   "qty": 2,
+   "source": "parts.csv"
+  },
+  {
+   "what": "#25 chain (owned)",
+   "part": "REV-41-1365",
+   "qty": 1,
+   "source": "parts.csv"
+  },
+  {
+   "what": "Expansion Hub (owned)",
+   "part": "REV-31-1153",
+   "qty": 1,
+   "source": "parts.csv"
+  },
+  {
+   "what": "battery (assumed in kit)",
+   "part": "REV-31-1302",
+   "qty": 1,
+   "source": "parts.csv"
+  },
+  {
+   "what": "Control Hub (team assumed to get one)",
+   "part": "REV-31-1595",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "main power switch",
+   "part": "REV-31-1387",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "20 A in-line ATM fuse, wire, two robot signs",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "ratchet wheel and pawl for the lift shaft",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs part number"
+  },
+  {
+   "what": "shaft adapters, 5 mm hex to the slide pulleys",
+   "part": "needs part number",
+   "qty": 2,
+   "source": "needs part number"
+  },
+  {
+   "what": "3 mm aluminium plate for 4 hooks",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs part number"
+  }
+ ],
+ "printed": [
+  {
+   "what": "claw jaws with top lips",
+   "qty": 2,
+   "grams": 20
+  },
+  {
+   "what": "wrist bracket with hard stop",
+   "qty": 1,
+   "grams": 40
+  },
+  {
+   "what": "arm carriage plate",
+   "qty": 1,
+   "grams": 90
+  },
+  {
+   "what": "slide base and tilt pivot blocks",
+   "qty": 2,
+   "grams": 80
+  },
+  {
+   "what": "hook spring gates",
+   "qty": 4,
+   "grams": 10
+  },
+  {
+   "what": "rear and underside skids",
+   "qty": 2,
+   "grams": 45
+  },
+  {
+   "what": "motor, hub and battery mounts",
+   "qty": 1,
+   "grams": 250
+  },
+  {
+   "what": "wall stub tips (TPU)",
+   "qty": 2,
+   "grams": 10
+  },
+  {
+   "what": "REV to goBILDA hole-pattern adapters",
+   "qty": 4,
+   "grams": 25
+  }
+ ],
+ "airborne": true,
+ "software": [
+  "field-relative mecanum drive with IMU heading",
+  "arm, wrist, lift and tilt presets: floor, drop zone, wall, chamber, high basket, low basket",
+  "lift counts corrected for tilt angle (lift pulley shares the tilt axis)",
+  "software length limit and home routine for lift, tilt and arm",
+  "AUTO: preload and three neutral SPIKE MARKS to HIGH BASKET, wall-stub seating by encoder, then LOW RUNG touch",
+  "climb sequence, one button per step, driver confirms each"
+ ]
+}

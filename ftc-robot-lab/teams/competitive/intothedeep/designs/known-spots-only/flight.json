@@ -1,0 +1,74 @@
+{
+ "shots": [
+  {
+   "name": "drop into HIGH BASKET (AUTO x4, TELEOP x1)",
+   "piece": "sample",
+   "target": "high_basket",
+   "height_in": 46.7,
+   "angle_deg": -90,
+   "speed_in_s": 0,
+   "ahead_in": 0,
+   "behind_in": 16.9,
+   "stands": [
+    {
+     "name": "both front stubs on the corner walls",
+     "x": 0,
+     "distance_in": 0.5
+    },
+    {
+     "name": "claw over centre",
+     "x": 0
+    },
+    {
+     "name": "1 in short",
+     "x": -1
+    },
+    {
+     "name": "1 in past",
+     "x": 1
+    }
+   ]
+  },
+  {
+   "name": "drop into LOW BASKET (fallback)",
+   "piece": "sample",
+   "target": "low_basket",
+   "height_in": 29.0,
+   "angle_deg": -90,
+   "speed_in_s": 0,
+   "ahead_in": 0,
+   "behind_in": 16.9,
+   "stands": [
+    {
+     "name": "both front stubs on the corner walls",
+     "x": 0,
+     "distance_in": 0.5
+    },
+    {
+     "name": "claw over centre",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "name": "drop in OBSERVATION ZONE for the HUMAN PLAYER",
+   "piece": "sample",
+   "target": "observation_zone",
+   "height_in": 3.5,
+   "angle_deg": -90,
+   "speed_in_s": 0,
+   "ahead_in": 0,
+   "behind_in": 19,
+   "stands": [
+    {
+     "name": "arm reaching to the wall",
+     "x": 0
+    },
+    {
+     "name": "4 in toward the wall",
+     "x": 4
+    }
+   ]
+  }
+ ]
+}
