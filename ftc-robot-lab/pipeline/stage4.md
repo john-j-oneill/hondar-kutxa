@@ -23,6 +23,7 @@ That is six agent runs per mechanism, and one per team to measure parts. M3's th
 - If the mechanism throws or drops a piece, put the CAD's real exit height and angle in the concept's `flight.json` and run `scripts/flight.py`. After the tests, put the measured mass, speed and angle in, marked **measured**.
 - Read every `OK` entry in `model.py`. Each must be a real joint.
 - Check a serious finding against the CAD or the numbers before sending it back.
+- If two reviewers contradict each other, work out the case yourself before the modeler changes anything. Both can be right, at different moments.
 - There's one fix round. Anything still open goes in the report, not into a second round.
 - Bought parts marked `assumed` go on the list to measure before printing.
 

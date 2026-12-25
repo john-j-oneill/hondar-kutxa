@@ -2,8 +2,8 @@
  "printer": "Bambu H2D, one nozzle",
  "total": {
   "printed_parts": 14,
-  "grams": 289,
-  "hours": 11.2
+  "grams": 287,
+  "hours": 11.1
  },
  "problems": [],
  "notes": [
@@ -13,11 +13,11 @@
   "close: left cheek to bearing pivot left, 0.0 mm",
   "close: left cheek to arm hub, 0.5 mm",
   "close: wrist servo to wrist horn, 0.0 mm",
-  "close: wrist bracket to claw base, 0.0 mm",
-  "close: wrist bracket to screw wrist pivot, 0.2 mm",
+  "close: wrist servo to screw wrist pivot, 0.0 mm",
+  "close: wrist bracket to claw base, 0.35 mm",
   "close: wrist bracket to insert wrist stop, 0.4 mm",
   "close: wrist bracket to screw wrist stop, 0.0 mm",
-  "close: wrist servo frame to claw base, 0.0 mm",
+  "close: wrist servo frame to claw base, 0.26 mm",
   "close: insert wrist pivot to claw base, 0.4 mm",
   "close: insert wrist pivot to screw wrist pivot, 0.0 mm",
   "close: claw base to left jaw, 0.0 mm",
@@ -52,13 +52,13 @@
    "qty": 1,
    "size_mm": [
     172.7,
-    84.1,
+    84.5,
     28.0
    ],
    "overhang_mm2": 60,
    "file": "left-cheek.stl",
-   "grams": 44.9,
-   "minutes": 95
+   "grams": 45.1,
+   "minutes": 96
   },
   {
    "name": "chain tensioner",
@@ -139,7 +139,7 @@
     52.0,
     101.4
    ],
-   "overhang_mm2": 89,
+   "overhang_mm2": 95,
    "file": "wrist-bracket.stl",
    "grams": 44.9,
    "minutes": 105
@@ -164,13 +164,13 @@
    "qty": 1,
    "size_mm": [
     65.0,
-    69.0,
+    71.0,
     86.3
    ],
-   "overhang_mm2": 91,
+   "overhang_mm2": 96,
    "file": "claw-base.stl",
-   "grams": 59.3,
-   "minutes": 154
+   "grams": 59.1,
+   "minutes": 152
   },
   {
    "name": "right jaw",
@@ -181,10 +181,10 @@
     74.1,
     69.5
    ],
-   "overhang_mm2": 98,
+   "overhang_mm2": 60,
    "file": "right-jaw.stl",
-   "grams": 21.3,
-   "minutes": 56
+   "grams": 20.5,
+   "minutes": 53
   },
   {
    "name": "right jaw lip",
@@ -209,10 +209,10 @@
     74.3,
     69.5
    ],
-   "overhang_mm2": 40,
+   "overhang_mm2": 3,
    "file": "left-jaw.stl",
-   "grams": 21.2,
-   "minutes": 54
+   "grams": 20.5,
+   "minutes": 51
   },
   {
    "name": "left jaw lip",
@@ -602,7 +602,7 @@
   },
   {
    "name": "insert wrist pivot",
-   "part": "M3 heat-set insert, short",
+   "part": "M4 heat-set insert, 6 long",
    "basis": "assumed"
   },
   {
@@ -657,7 +657,7 @@
   },
   {
    "name": "screw wrist pivot",
-   "part": "M3 x 10 socket head",
+   "part": "M4 x 12 socket head",
    "basis": "assumed"
   },
   {
@@ -731,6 +731,11 @@
    "basis": "assumed"
   },
   {
+   "name": "right pad face",
+   "part": "1 mm rubber sheet, 30 x 34, glued",
+   "basis": "assumed"
+  },
+  {
    "name": "insert lip right",
    "part": "M3 heat-set insert, short",
    "basis": "assumed"
@@ -738,6 +743,11 @@
   {
    "name": "screw lip right",
    "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "left pad face",
+   "part": "1 mm rubber sheet, 30 x 34, glued",
    "basis": "assumed"
   },
   {
