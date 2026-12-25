@@ -185,6 +185,15 @@
   },
   {
    "period": "driver",
+   "action": "Push again the SAMPLES that missed",
+   "seconds": "n_r*c3",
+   "points": "n_r*push_ok*pts_net",
+   "let": {
+    "n_r": "max(0, min((1 - push_ok)*(1 + n_a + n_b + n1 + n2 + n3), floor((T - n1*c1 - n2*c2 - n3*c3)/c3)))"
+   }
+  },
+  {
+   "period": "driver",
    "action": "Park in OBSERVATION ZONE",
    "seconds": "end_s",
    "points": "park_ok*pts_park"
