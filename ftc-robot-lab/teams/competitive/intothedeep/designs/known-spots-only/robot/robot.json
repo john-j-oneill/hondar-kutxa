@@ -1,0 +1,126 @@
+{
+ "modules": {
+  "arm": {
+   "path": "../cad",
+   "rest": "start",
+   "drop": [
+    "slide *",
+    "carriage bracket *",
+    "lift motor *",
+    "side *",
+    "front *",
+    "rear *",
+    "hub *",
+    "stub bracket *",
+    "wall stub *",
+    "hang hook *",
+    "latch room"
+   ]
+  },
+  "lift": {
+   "path": "lift/cad",
+   "rest": "start"
+  },
+  "drive": {
+   "path": "drive/cad",
+   "rest": "drive"
+  }
+ },
+ "poses": {
+  "start": {
+   "arm": "start",
+   "lift": "start"
+  },
+  "floor_open": {
+   "arm": "floor_open",
+   "lift": "floor_open"
+  },
+  "floor_grab": {
+   "arm": "floor_grab",
+   "lift": "floor_grab"
+  },
+  "floor_lifted": {
+   "arm": "floor_lifted",
+   "lift": "floor_lifted"
+  },
+  "zone_set_down": {
+   "arm": "zone_set_down",
+   "lift": "zone_set_down"
+  },
+  "home": {
+   "arm": "home",
+   "lift": "home"
+  },
+  "swing_halfway": {
+   "arm": "swing_halfway",
+   "lift": "swing_halfway"
+  },
+  "wall_approach": {
+   "arm": "wall_approach",
+   "lift": "wall_approach"
+  },
+  "wall_grab": {
+   "arm": "wall_grab",
+   "lift": "wall_grab"
+  },
+  "wall_lifted": {
+   "arm": "wall_lifted",
+   "lift": "wall_lifted"
+  },
+  "chamber_drive_in": {
+   "arm": "chamber_drive_in",
+   "lift": "chamber_drive_in"
+  },
+  "chamber_before": {
+   "arm": "chamber_before",
+   "lift": "chamber_before"
+  },
+  "chamber_snapping": {
+   "arm": "chamber_snapping",
+   "lift": "chamber_snapping"
+  },
+  "chamber_snapped": {
+   "arm": "chamber_snapped",
+   "lift": "chamber_snapped"
+  },
+  "chamber_open": {
+   "arm": "chamber_open",
+   "lift": "chamber_open"
+  },
+  "chamber_released": {
+   "arm": "chamber_released",
+   "lift": "chamber_released"
+  },
+  "basket_drive_in": {
+   "arm": "basket_drive_in",
+   "lift": "basket_drive_in"
+  },
+  "basket": {
+   "arm": "basket",
+   "lift": "basket"
+  },
+  "basket_release": {
+   "arm": "basket_release",
+   "lift": "basket_release"
+  },
+  "hang_up": {
+   "arm": "hang_up",
+   "lift": "hang_up"
+  },
+  "hang_end": {
+   "arm": "hang_end",
+   "lift": "hang_end"
+  }
+ },
+ "start": [
+  "start"
+ ],
+ "wheels": [
+  "drive: * wheel"
+ ],
+ "count": {
+  "motors": "REV-41-(1600|1300)",
+  "servos": "REV-41-3334"
+ },
+ "ok": []
+}
