@@ -1,28 +1,23 @@
-# Mechanism review: specimen-chamber-first
+# Mechanism review (second pass): specimen-chamber-first
 
-Robot frame as in concept (x back from front face, z up, in). Numbers computed by my script. Sourced: field heights, barrier size, rung 1 in. Assumed: concept sizes, 12 kg, rung centre 14.4 from field centre (picture, +/-1), link 0.3 thick.
+Concept x (back from chassis front) and z up, inches. My scripts reran `geometry.py` and solved the climb again from the `layout.json` outlines. CLIP shape is read off Figure 9-13 (about +/-0.2). Masses, friction, servo torque (1.3 to 2 Nm), wall height (10 to 14) and rung offset (+/-1) are assumed.
 
-**1. HIGH RUNG cannot be hooked with the straight link drawn.** Hanging from the LOW RUNG tongues, the HIGH RUNG centre is at (7.5, 29.7). With the carriage pivot at (5, 24.5), that is 5.8 from the pivot and 64 degrees up, inside the 7.6 link. The servo swing hits the rung from below after about 58 degrees and never reaches 71. No pivot height in the lift range fixes it: a high pivot blocks the swing, and a low one leaves the hook under the rung. LEVEL 3 fails. *Smallest change:* a J-shaped link whose shank drops about 3 below the pivot-to-seat line, with a riser behind the seat. A trial outline clears the swept rung (1.0 to the centreline; 0.75 needed). Its other clearances (at rest, LOW RUNG, tongues, column) are unchecked.
+**Earlier findings.** HIGH hook (1) and link stop (5): gone with LEVEL 3 and the links. LOW hook and barrier load (2): **fixed**. My solve finds a pose at every step for nominal, -1 and +1 rung offset, barrier never penetrated, ending 2.1 or more off the floor and 1.3 or more from the barrier, still clear at +/-15 degrees of swing (static only). Packaging (4): **fixed**; 7 motors, hubs and battery fit, CG 6.5. Claw tipping (3): **open**, below.
 
-**2. LOW RUNG pull: hook is short, and the barrier blocks the motion.** With the rear wheels (rear edge 12.68) on the barrier, the rung is at x = 13.0, 8.0 behind the pivot. The link is 7.6, so the hook stops 0.4 short of the rung centre. Where it does catch, the robot cannot roll back, so the link lifts it at a shallow angle. Horizontal load into barrier and carriages (W/tan a):
+**1. The jaws cannot hold the SPECIMEN while the CLIP seats.** The pipe sits in the CLIP's arch about 1.34 to one side of the SAMPLE. Pulling down with 38 N puts 1.3 Nm on the grip about the jaws' own axis, where V faces give only friction: about 0.2 to 0.5 Nm, and 15 to 40 N straight up. The SPECIMEN rolls or slides out. *Change:* a fixed bar from the claw that bears on top of the CLIP, so the load skips the jaws and the CLIP joint. **Ordinary detail design: yes.**
 
-| Pivot to rung | Link angle | Load |
-|---|---|---|
-| 8.0 or more | none | hook short |
-| 7.5 | 9 deg | 720 N |
-| 7.0 | 23 deg | 280 N |
-| 6.5 | 31 deg | 195 N |
+**2. The claw cannot get low enough at the wall.** A CLIP seated from above needs its arch on top. The layout draws it under the SAMPLE. With the arch on the wall top, the grip is 3.45 below it (SAMPLE upright) or 2.45 (lying): 7.55 or 8.55 for an 11 wall, against a 9.1 minimum. Upright fails for walls under about 12.5. *Change:* drop the jaws about 2.5 below the arm roots; pitch the intake down at the wall to make room. **Yes.**
 
-The rung position alone spans 7 to 9. Once the wheels clear the barrier, the robot also swings about 5 in inward, on a SUBMERSIBLE not known to be fixed. *Smallest change:* move the link pivot back to x = 6.5 on a bracket (d = 6.5, stop near 82 degrees, hole row for +/-1). The resting tip is then at 14.1, so the start length is 18.1 with the claw at -4: shorten the claw arm by 0.2 or more. About 195 N side load remains; rate the slides for it.
+**3. "Pull to 25" and the standoff are wrong; the layout's collision follows from this.** With the CLIP the right way up, the pipe must be about 1.34 ahead of the grip, not under it, and the arch seats at grip 22.6 (upright) or 23.6 (lying). The pipe then passes beside the SAMPLE (only 0.06 clear when upright, so set the standoff slightly long). *Change:* shorten the arms 1.34 or lengthen the prongs as much; new height preset. **Yes.**
 
-**3. The claw can push down only about 30 N (7 lbf).** The claw is at x = -4 and the rear axle at 11.2. With CG at 7.5 and 12 kg, the front wheels lift at 29 N (24 to 47 N for 10 to 14 kg and CG 6 to 7.5). Past that, "pull down to 25" tips the robot instead of seating the CLIP. The CLIP force is unknown. *Smallest change:* measure it before fixing the stroke. If over about 20 N, seat the CLIP by driving forward with it turned to push horizontally (needs a different claw angle and CLIP orientation).
+**4. CLIP force against tipping is still unsettled.** The front wheels lift at about 36 to 40 N at CG 6.5 (30 to 48 over CG 7.5 to 5.5). The force needed is unknown. The mouth-up fallback is doubtful: the SPECIMEN would then hang by the CLIP's snap, not its arch. **Below about 35 N: nothing to change. Well above 40 N: not shown that detail design can fix it.** Measure first.
 
-**4. Packaging and CG are not shown.** A 13 in chassis with the rear cut away must take 7 motors, 2 hubs, battery, lift drives and an 11.3 slide through the middle. The sketch draws almost none of these. The listed mass gives CG x = 7.1 against 7.5 wanted. An error of 1.65 pitches the hanging robot 13 degrees, past the stated 12. *Change:* a scaled top view with every motor, before CAD; put the battery as far back as the ramp allows.
+**5. The tongue has 0.15 of margin.** Hanging 36 to 50 degrees nose down, the hook tip holds the rung centre at x 13.1; the tongue ends at 13.25. A 0.25 hole row (+/-0.125) plus slide play under about 40 N per side can use that up; the rung then leaves the tongue and, power off, the lift can backdrive. *Change:* move the hinge back 0.3 (tip 13.55). The rung still passes below top 9.8; the lift reaches 9.6. **Yes.**
 
-**5. The elastic link stop needs a very large travel.** As the robot is raised off the LOW RUNG tongues (step 3), the rung stays under the link until the pivot reaches about 20.9. The link is then pushed to about -71 degrees before it clears and springs back. *Change:* design the stop and servo string for 70 degrees or more of downward yield (redo for the J link), or pull the links up and rearward clear by another means.
+**6. Layout items to carry into CAD.** Intake jaws need 5.3 from pitch axis to tips, not 2.8 (the unpowered claw sags downward, which shortens the start length). Intake must be level for the climb. Lift and intake motors need chain: owned #25 chain serves, but sprockets to fit the slide shafts are not listed. All **yes**. Slide moment (up to 9.1 Nm per side) has no rating: hang 1.5 times robot weight first; a stiffer slide or brace would not change the concept.
 
-**Checked, no problem found:** start box as drawn (17 long); SAMPLE in the 4.2 mouth, even diagonally (3.8); lift travel 18.3 of 19.2; LEVEL 3 height (bottom 21.8); ramp slide-off of about 6 in (needs only about 40 N extra lift, friction ignored). Not checked: belt and carriage ratings, gearbox cartridge load, CLIP and claw grip, intake in a pile.
+**No problem found:** start length 17.5 of 18; LEVEL 2 pull about 150 N of 331 stall; held SAMPLE over the barrier. Not checked: belts, cartridge load, intake in a pile, climb impact.
 
-- **Verdict:** fix
-- **Most likely failure:** the climb: as drawn the links cannot get over the HIGH RUNG, and the LOW RUNG catch against the barrier jams or misses.
-- **Cheapest test that would settle it:** a full-size cardboard or plywood side view with two pinned rungs (20 and 36), a 2 in barrier block, and the link on a pin; slide the pivot and chassis through steps 1 to 4 by hand. Separately, spring-scale a real CLIP onto a 1.05 pipe.
+- **Verdict:** fix (all detail design, except finding 4 if the CLIP is stiff)
+- **Most likely failure:** the SPECIMEN does not seat: it shifts in the jaws, or the robot's front lifts first.
+- **Cheapest test that would settle it:** spring-scale a real CLIP and SAMPLE onto a 1.05 pipe (gives the force, offset and grip heights), then repeat holding the SAMPLE in printed jaws on the real servo, with and without a bar on the CLIP.

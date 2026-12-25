@@ -1,63 +1,69 @@
-# Rules inspection: specimen-chamber-first (INTO THE DEEP)
+# Rules inspection, second pass: specimen-chamber-first (INTO THE DEEP)
 
-Checked `concept.md`, `concept.json` and `sketch.svg` against the manual. Nothing fails outright. Most passes rest on assumed, undrawn dimensions.
+Checked the revised `concept.md` and `concept.json` with `layout.md`, `layout.json`, `clashes.json`, `geometry.py`, the sketch labels and `prices.csv`. Layout sizes are mostly the modeler's assumptions. A layout result is evidence, not a measurement.
+
+## What the changes fixed
+
+| Earlier finding | Now |
+|---|---|
+| Two SAMPLES side by side in the roller (G410) | **Fixed.** Jaws open 2.4; two need 3.0. The layout's 0.8-tall jaws would not take a stacked pair either |
+| Start length with no margin (R101) | **Partly.** Jaws and hook tip are now counted (17.1; layout 17.5), but the new intake claw raises a bigger problem, below |
+| Removal from the RUNG (R204) | **Fixed on paper.** No HIGH RUNG; lift about 2 and draw away, past a 1.2 hook tip. Not posed in the layout |
+| Climb start (G420) | **Fixed on paper.** The barrier stops the rear wheels, leaving the CHASSIS about 1 outside (barrier width is derived, not measured) |
+| Roller running while used as a feeler (G410) | **Fixed.** Servo prongs replace it |
+| Signs, switch, webcam, hubs, TeleOp INIT, power wire | **Placed or stated.** See the sign width below |
+| Servo (R502) | **Settled** as legal (`inventory_check.md`); bring REV's specification page |
 
 ## Fix before building
 
-1. **Second SAMPLE in the intake (G410, p80).** The mouth is 4.2 wide and a SAMPLE is 1.5 wide, so two lying lengthwise fit side by side. Momentary excess is excused only while collecting in the SUBMERSIBLE. Add a physical one-piece stop or a way to detect and eject the second.
-2. **Starting length (R101, p93).** The table says 17 (13 chassis + 4 claw). The sketch draws the claw 5 ahead of the front face, 18.0 in all. That is the limit with no margin. Draw the true length and keep spare.
-3. **Getting it off the RUNG unpowered (R204, p98).** The tongues cannot rotate up. Show how two people lift the hanging robot off the HIGH RUNG, past tongues and hooks, with power off.
-4. **Climb start (G420, p83).** "Rear wheels touching the barrier" must leave the whole CHASSIS outside the SUBMERSIBLE ZONE while the hooks still reach the RUNG. Both depend on unmeasured positions.
+1. **Start box, intake claw (R101, p93).** To reach the floor, the layout needs 5.3 from pitch axis to jaw tips (the sketch's 2.8 stops 2.6 high). Level, that makes the robot **19.0 long**, over the limit. Tipped at least 36 degrees down it fits (17.5 at 60). The concept states no start angle and commands no servo at INIT. State the angle and hold it by a rest stop, or command it at AUTO INIT (R102 B allows this). This rests on the modeler's pivot height (5.4) and slide placement.
+2. **Intake slide travel (R104 p94, G418 p83).** The chosen slide travels 696 mm, 27.4 (`prices.csv`); software stops it at 20. Extended length is 39.0 in the layout, not 36.1, so full travel would be about 46, over 42. A software limit is allowed, but this slide has no switch to re-zero on. Add a physical stop at 20.
+3. **Sign width (R401 B, p100).** The layout draws the signs 6.0 x 2.5; the minimum is 6.5 x 2.5. The concept gives no width. The 12.5 side plate has room.
+4. **Pull-down into the CHAMBER (G416, p82; G409, p80).** At "pull to 25" the layout drives the SAMPLE (1.3 cu in) and both jaws into the HIGH pipe; it stops near 27.75. A powered claw forced onto HIPS pipe risks damage or a claw caught on it. This rests on an unknown CLIP shape and the assumed upright SAMPLE. Test with a real CLIP before fixing the preset.
 
-## Findings
+## Findings on the concept as it is now
 
 | Rule, page | Requirement | Concept | Result |
 |---|---|---|---|
-| R101, p93 | Start inside 18 x 18 x 18; preload may stick out | 16 x 17 x 16.5 stated; sketch gives 18.0 long | risk |
-| R102, p93 | Self-supported, by mechanics or an initialized OpMode | Holding of lift, arm, intake and links at start not stated; powered holding is allowed | pass |
-| R103, p94 | No weight limit | 11 to 12 kg | pass |
-| R104 p94, G418 p83 | 20 x 42 horizontal limit, also while tilted | 29.7 x 16; intake limited by slide travel plus soft limit | pass |
-| R201-R203, p97 | No floor damage, sharp edges or entanglement | Mecanum; hooks, tongues, strings and cut plates not detailed | can't tell |
-| R204, p98 | Pieces and FIELD removable unpowered | Pieces pull free (assumed); removal from RUNG not described | risk |
-| R206 p98, G409 p80 | No damage to SCORING ELEMENTS | Flap roller, TPU pads, claw | pass |
-| R207, p98 | No pneumatics | None | pass |
-| R304, p99 | No SCORING ELEMENTS or replicas as parts | None | pass |
-| R306, R307, p99 | No COTS task mechanisms; COTS is single DoF | Slide kits (a listed example), mecanum set; claw and climber team-built | pass |
-| R401-R403, pp100-102 | Two signs, 6.5 x 2.5, 90 degrees or more apart, visible | "Sign faces" on side plates; size, position and blocking by slides not shown | can't tell |
-| R501, p104 | Listed motors | HD Hex (REV-41-1600 kit; the manual lists the motor as REV-41-1291) | pass |
-| R502, p104 | Servo at most 8 W and 4 A at 6 V | REV-41-3334 is not among the examples; 2.5 W, 2.1 A from the concept; keep the datasheet | pass |
-| R503, p105 | 8 motors, 12 servos | 7 and 5 | pass |
-| R504 C, p106 | Manufacturer's servo programming allowed | Continuous mode by programmer | pass |
-| R505 p106, R701 p113 | Approved regulators; one controller, at most one added Expansion Hub | Control Hub and Expansion Hub. The p105 note gives 2 A per servo port pair: put the two hook servos on separate pairs | pass |
-| R601 p107, R609 p108 | One approved battery, 20 A fuse, approved switch, labelled and reachable | REV-31-1302 is owned (parts.csv); switch part and location not given | can't tell |
-| R608, p108 | Stored energy only from gravity or deformation | Elastic link stops, sprung tongues | pass |
-| R612 p110, R711 p115 | Electronics and controller viewable | "Under the rear ramp line"; access not shown | can't tell |
-| R615, R616, p111 | Wire size and colour | Not drawn | can't tell |
-| R715, p117 | UVC webcam or allowed vision device | "USB webcam", no part | can't tell |
-| G303, p77 | Legal start: on the wall, outside NET and OBSERVATION ZONES, one preload | Preload SPECIMEN in claw; start spot not given | pass |
-| G403 p78, G405 p79 | AUTO OpMode ends; no powered motion in transition | Not stated; watch servos twitching at TeleOp INIT | can't tell |
-| G404, p78 | No interference on the opponent half in AUTO | Hang own preload, park | pass |
-| G406, p79 | Drivers stop at the end | Rests on tongues without power | pass |
-| G410, p80 | One SAMPLE or SPECIMEN | 4.2 mouth; claw interlock relies on one sensor; intake is also used as a feeler while the claw holds a SPECIMEN, so the roller must be off | risk |
-| G411, p81 | Opponent pieces only momentarily (under about 3 s, p67) | Colour check and auto-eject | pass |
-| G412, p81 | No de-scoring opponent pieces | Works from own CHAMBER side; intake reaches 16.7 | pass |
-| G413 A, p81 | Robot and held pieces touch nothing outside the FIELD | Wall pickup: a hung CLIP may lie over the wall's outer side; wall and claw path not measured | risk |
-| G416, p82 | No grabbing or attaching except SCORING ELEMENTS and own RUNGS; hanging SPECIMENS is allowed | Hooks on RUNGS; contact only with barrier. Claw or arm must not catch the CHAMBER on pull-down | pass |
-| G417 p82, G408 p79 | No launching or ejecting from the FIELD | Sets pieces down; short reverse eject | pass |
-| G419 p83, G432 p89 | Robot and HUMAN PLAYER not in the zone together | Plans work between visits; depends on drive team timing, AUTO park included | risk |
-| G420, p83 | Start ASCENT with CHASSIS outside the ZONE (later swinging in is allowed, p66) | Stated outside; clearance not shown | risk |
-| G427, p86 | No contact with opponents in their ASCENT ZONE, last 30 s | Climbs on own face, intake retracted | pass |
-| 10.5.3 C, p65 (credit, not a foul) | For LEVEL 3, no HIGH RUNG contact while on the TILES | Hooks reach the HIGH RUNG only after leaving the floor | pass |
-| G431, p88; p59 | HUMAN PLAYER handles pieces in the zone; robots return SAMPLES there | Robot delivers to the floor; HUMAN PLAYER clips and hangs | pass |
+| R101, p93 | Start inside 18 cube; preload may stick out | 16 x 17.5 x 16.3 only with the intake claw tipped down | risk (fails if level) |
+| R102, p93 | Self-supported, mechanically or by an initialized OpMode | Holding of intake pitch and leaning prongs not stated | risk |
+| R103, p94 | No weight limit | 12.2 kg | pass |
+| R104 p94, G418 p83 | 20 x 42 horizontal, also while tilted | 39.0 x 16 with software limit; see fix 2 | risk |
+| R201-R203, p97 | No floor damage, sharp edges, entanglement | Hook edges filed; prongs project 3.5; prong gears and lift chain runs exposed or undrawn | can't tell |
+| R204, p98 | Pieces and FIELD removable unpowered | Claws pull open (assumed); hooks lift off | pass |
+| R206, p98 | No damage to SCORING ELEMENTS | V faces, TPU pads; see fix 4 | pass |
+| R207 p98, R304 p99 | No pneumatics; no SCORING ELEMENTS as parts | None | pass |
+| R306, R307, p99 | No COTS task mechanisms; COTS single DoF | Slide kits, mecanum; claws and hooks team-built | pass |
+| R401-R403, pp100-102 | Two signs, 6.5 x 2.5 minimum, visible, correct colour and number | Opposite side plates above the wheels; width not stated (layout 6.0); colour swap not stated | risk |
+| R501-R503, pp104-105 | Listed motors and servos; 8 and 12 | 7 HD Hex (kit REV-41-1600; manual lists motor REV-41-1291), 5 servos | pass |
+| R505 p106, R701 p113 | Approved regulators and controller | Control and Expansion Hub. p105 note: 2 A per servo port pair, so put the two jaw servos (which may stall on a piece) on separate pairs | pass |
+| R601 p107, R608 p108 | One approved battery with 20 A fuse; legal stored energy | REV-31-1302; sprung tongues | pass |
+| R609, p108-109 | Approved switch, reachable, labelled, clear of moving parts | REV-31-1387; layout puts it about 1 above a rear wheel; label not mentioned | risk |
+| R612 p110, R711 p115 | Electronics viewable | Hubs upright, visible from above | pass |
+| R615, R616, p111 | Wire size and colour | 18 AWG; signal leads come with parts (assumed); colours not stated | pass |
+| R715, p117 | UVC webcam | Logitech C270 (`prices.csv`), named in the rule | pass |
+| G303, p77 | Legal start, one preload | On the wall, outside both zones, preload in lift claw | pass |
+| G403 p78, G405 p79 | AUTO ends; no powered motion in transition | No actuator commanded at TeleOp INIT | pass |
+| G404, p78 | No interference on opponent half in AUTO | Own preload, then park | pass |
+| G406, p79 | No driving after the end | Pull runs only while held; tongues hold unpowered | pass |
+| G410, p80 | One SAMPLE or SPECIMEN | One-piece jaws. Software blocks the lift claw while the intake is closed, **not the reverse**: block the intake grab while a SPECIMEN is held | risk (small) |
+| G411, p81 | Opponent pieces only momentarily | Wrong colour: jaws reopen | pass |
+| G412, p81 | No de-scoring opponent pieces | Works from own CHAMBER side; opponent CHAMBERS out of reach | pass |
+| G413 A, p81 | Nothing touches outside the FIELD | Prongs set the distance and the claw stops inside the wall (improved); a hung CLIP may still lie outside until raised. Wall 11 high is assumed | risk |
+| G416, p82 | No grabbing or attaching except own RUNGS and SCORING ELEMENTS | Hooks on RUNG; wheels roll on the barrier (leaning not addressed by the rule); CHAMBER, see fix 4 | risk |
+| G417 p82, G408 p79 | No launching or ejecting | Set down, jaws open | pass |
+| G419 p83, G432 p89 | Robot and HUMAN PLAYER not in the zone together | Player works only between visits and stays out for the AUTO park; relies on the drive team | risk |
+| G420, p83 | CHASSIS wholly outside the ZONE at ASCENT start | Barrier sets the position | pass |
+| G427, p86 (protection, not a foul by us) | An opponent reaching more than about 7 into the ZONE is not penalised for contact | Hanging, the robot reaches about 4 to 8 past the zone edge (`geometry.py`, assumed layout), so may lose protection unless both have LEVEL 2 or 3 | note |
+| 10.5.3, pp65-66 (credit) | LEVEL 2: fully supported by RUNGS | 2.5 or more off the floor, 1.8 from barrier; a tall SAMPLE pile could touch | pass |
 
-**Verdict:** fixable. No rule is failed as described, but the intake and starting length need design margin and several items are undrawn.
+**Verdict:** fixable. The first pass's main faults are dealt with. The new intake claw breaks the 18 limit unless its start angle is set and held.
 
-**Most likely inspection failure or penalty:** the roller intake carries two SAMPLES out of the SUBMERSIBLE and draws a MINOR FOUL (G410).
+**Most likely inspection failure or penalty:** the robot fails sizing because the intake claw sits level or droops to the wrong angle at the start (R101, p93).
 
 **Missing information:**
-- Dimensioned starting configuration, including claw and arm
-- Intake tray width and depth, and what stops a second SAMPLE
-- How the hanging robot is removed unpowered
-- Measured RUNG, barrier and wall positions against hooks and claw
-- ROBOT SIGN placement
-- Switch, fuse, wiring, hub access and webcam part
+- Intake claw length, pitch angle at start and what holds it
+- Physical end stop and re-zero method for the intake slide
+- Sign width, switch label and clearance
+- CLIP shape and how far the lift can pull down
+- Wall height, RUNG and barrier positions

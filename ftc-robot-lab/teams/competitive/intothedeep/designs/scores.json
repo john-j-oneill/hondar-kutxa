@@ -1,0 +1,108 @@
+{
+ "weights": {
+  "C1": 30,
+  "C2": 15,
+  "C3": 10,
+  "C4": 8,
+  "C5": 17,
+  "C6": 8,
+  "C7": 12
+ },
+ "shared": [
+  "C5",
+  "C6"
+ ],
+ "share": {
+  "baskets-then-specimens": 1.0,
+  "yellow-basket-runner": 1.0,
+  "specimen-chamber-first": 0.89,
+  "known-spots-only": 1.0
+ },
+ "scores": {
+  "baskets-then-specimens": {
+   "C1": 5,
+   "C2": 5,
+   "C3": 5,
+   "C4": 5,
+   "C5": 4,
+   "C6": 2,
+   "C7": 0
+  },
+  "yellow-basket-runner": {
+   "C1": 4,
+   "C2": 4,
+   "C3": 4,
+   "C4": 5,
+   "C5": 4,
+   "C6": 4,
+   "C7": 0
+  },
+  "specimen-chamber-first": {
+   "C1": 3,
+   "C2": 3,
+   "C3": 3,
+   "C4": 0,
+   "C5": 4,
+   "C6": 0,
+   "C7": 1
+  },
+  "known-spots-only": {
+   "C1": 4,
+   "C2": 5,
+   "C3": 4,
+   "C4": 5,
+   "C5": 5,
+   "C6": 0,
+   "C7": 1
+  }
+ },
+ "what_if": {
+  "known-spots-only gets no retries, like the others (share 0.98 not applied)": {
+   "known-spots-only": {
+    "C3": 3
+   }
+  },
+  "baskets: the tied chamber cycle counts for driving": {
+   "baskets-then-specimens": {
+    "C6": 3
+   }
+  },
+  "known-spots-only: aiming sideways at the wall isn't a lineup": {
+   "known-spots-only": {
+    "C6": 1
+   }
+  },
+  "yellow: C1 and C3 one band up (0.1 and 1.5 points short)": {
+   "yellow-basket-runner": {
+    "C1": 5,
+    "C3": 5
+   }
+  },
+  "C4 one band down for the three basket robots (1.1 above the edge)": {
+   "baskets-then-specimens": {
+    "C4": 4
+   },
+   "yellow-basket-runner": {
+    "C4": 4
+   },
+   "known-spots-only": {
+    "C4": 4
+   }
+  },
+  "yellow: latch snag also a stuck point": {
+   "yellow-basket-runner": {
+    "C5": 3
+   }
+  },
+  "specimen: prongs a second change": {
+   "specimen-chamber-first": {
+    "C5": 3
+   }
+  },
+  "known-spots-only: printed mounts don't carry weight": {
+   "known-spots-only": {
+    "C7": 2
+   }
+  }
+ }
+}

@@ -1,18 +1,31 @@
-# Mechanism review: known-spots-only
+# Mechanism review: known-spots-only (fixed tower, LEVEL 2)
 
-Marks: S sourced, C computed, A assumed. `geometry.py` and `scripts/flight.py` rerun: the listed poses and drop rates reproduce. They check end poses, not the moves between them.
+Marks: S sourced, C computed, A assumed. `geometry.py` and `flight.py` rerun and agree with `concept.md`. Hang barrier contact and hook angle checked separately.
 
-1. **LEVEL 3 step 4 drives the slide hook up into the HIGH RUNG.** At tilt +46, extending on the chassis hooks, the hook rises almost vertically and passes 0.45 in from the rung centre (C; rung radius 0.5, S). A mouth-down hook hits it from below. Fix (path only): extend at tilt +43 to e=21 (hook 3 to 4 in to the robot side of the rung, about 2.5 above), tilt to +46, then retract onto it.
-2. **Step 2 pulls the rung down through the top of the chassis hook.** At tilt +32 the rung's line, in the robot's frame, passes 0.05 in from the chassis hook seat (C), coming from above, where the hook is closed. Fix: retract at tilt +44 or more (rung passes 1.6 in behind the seat), tilt to +32 fully retracted (1.55 in clear), extend 1.6. The hook must stick out rearward from its post so its mouth is open below; the sketch and `geometry.py` disagree on where the post is.
-3. **Step 5 is a contact move that was never calculated.** The free-hang poses put the LOW RUNG inside the robot (u +6, z +6 at tilt +10). In fact the rung pushes the robot out: up to 27 degrees of swing and about 49 N on the rear face (C, mass A). The rung must slide past the post hooks, rear wheels (as far back as the rear face) and bottom corner without catching. The push can add about 4 Nm at the tilt pivot (C, rough) to the quoted 5.7, plus 1.8 from the lift shaft, against 12.8 stall. Fix: smooth skids from hook to underside, proud of the wheels.
-4. **The hanging load path is unproven.** 94 N (A) on hooks 3.5 in behind the slides is about 8 Nm on two 4-stage slides, with belts holding it until the ratchet engages (no rating found). The tilt pivot is also the lift shaft, so the same load goes through a 5 mm hex shaft and printed blocks. Fix if the test sags: a separate dead axle for the pivot.
-5. **Start height has 0.15 in spare** (17.85 of 18) with no slide datasheet dimension for how far the slide, pulleys or screws extend past the pivot. Fix: lower the pivot from 6.5 to 6.0 and recheck.
-6. **Stubs alone cover only part of the basket range.** With the claw at u 15.86, the 18 in box allows a basket centre 4.5 to 6.7 in from the walls; `gaps.md` says 4 to 9. Fix: add arm angle presets (about 22 to 67 degrees covers it, lift re-set to match). Separately, the stubs reach 0.9 in past the CHAMBER pipe at 1.5 in high; check them against the submersible's feet and barrier.
+## Earlier findings
 
-**Fine on the numbers:** lift at 31% of stall (C); arm holds 57 N; upright tower does not tip on a chamber push; drops into the basket 0.98 with stubs, but 0.60 at 1 in off, so the stubs matter. Chain slack of 2 degrees would be 1.5 in at the basket (A), though gravity takes it up one way. Battery, hubs and motors look packable (not laid out).
+| Finding | Now |
+|---|---|
+| 1-3: LEVEL 3 hook paths and rung drag | Gone with LEVEL 3 |
+| 4: hang load through pivot and lift shaft | Fixed: no pivot, metal path. Slide rating still unknown (6) |
+| 5: start height | Height fixed (17.6); start pose now fails another way (4) |
+| 6: basket range, stubs | Fixed for 5 to 9 in; under 5 does not fit. Submersible feet unchecked |
+
+## Findings now
+
+All six can be fixed in detailed design without changing the concept.
+
+1. **The hang hook holds by friction, and may miss the rung.** A hanging robot turns about the rung's axis (z 6.5), not the seat (z 7). With the centre of mass at z 6.8 (C, masses A) it ends at 93 degrees, past level with the lip: it needs friction 0.06, or 0.44 if the mass is 2 in higher. There is no gate. The mouth is also 1.06 for a 1.0 rung, set by a picture-read barrier-to-rung offset. Fix: redraw the J plate with the seat at about 9 (end pitch about 70), flared lips, and reach set after measuring the field; recheck the barrier contact.
+2. **Lift motors do not fit end to end:** 0.66 short for plugs, and the slides cannot move out (wheels). Fix: set one motor fore or aft with a 1:1 gear or chain, or drive one cross shaft, which also keeps the slides level.
+3. **The tower may sway sideways.** Each slide base hangs on a flat 0.12 in plate, weak in that direction. At 0.3 g sideways I get about 2 degrees, over 1 in at the claw (C, bracket and load A), against about 1 in of BASKET margin. Fix: flanged or gusseted brackets tied to the deck.
+4. **Start pose:** claw and preload are 0.42 below the floor. Raising the lift gives 18.01 high; raising the arm adds about 0.4 to 17.89 long (layout, C). Fix: an arm about 0.3 shorter, or the slide base 0.3 lower, then retune.
+5. **Claw and wrist are not designed yet:** no place for the claw servo, lips cut a floor SAMPLE, and SAMPLE orientation changes some heights. A wrist 2 in behind the grip moves only the FLOOR preset, since the other three are all level, so it does not spoil the stub offset. Fix: taller jaws, servo beside or behind through a link, new FLOOR numbers. WALL pickup stays unproven (wall height, how the SPECIMEN hangs).
+6. **Unproven: slides carrying the robot**, about 46 N each on hooks 4 in behind them (C, mass A), about 9 Nm in all at the carriages early in the lift. Test before buying much else.
+
+**Fine on the numbers:** lift at 30% of stall; arm holds about 49 N; rear wheels keep 70% on a chamber push. The hang motion does not jam: the rear wheels meet the barrier only from about lift 12.5 to 11.5 (up to 0.84 in, C) with a push of roughly 25 N, and can roll up and over; chamfer the side plates' rear corners. The stubs' later 0.84 overlap is a light swing contact. The latch is nearly unloaded at the end. Drops score 0.98 on the stubs, 0.60 at 1 in off.
 
 **Verdict:** fix
 
-**Most likely failure:** LEVEL 3 jams or stalls in one of the hook handovers or while the LOW RUNG drags along the back of the robot.
+**Most likely failure:** the LEVEL 2 hang fails because the straight, ungated hook misses the rung on the way down or slips off it at the steep end angle.
 
-**Cheapest test that would settle it:** plywood side plates with the two slides, both hook pairs and skids, ballasted to 9.6 kg, run by hand-held power through steps 1 to 5 (with the changed tilts) on braced 1 in bars at 20 and 36 in.
+**Cheapest test that would settle it:** a flat J plate pair on a plywood chassis ballasted to 9.3 kg, with its centre of mass raised and lowered 2 in, hung by hand winch on a 1 in bar at 20 in with a 2 in board below it, 20 approaches.

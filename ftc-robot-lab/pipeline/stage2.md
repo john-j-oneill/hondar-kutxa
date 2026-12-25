@@ -18,7 +18,8 @@ About 7 runs per team. C1's two runs can go together, but C2 needs both. `check_
 - The rules in `stage1.md` still apply.
 - Designers don't see the scorecard, other concepts or each other's notes.
 - Give every concept the same shared values. A designer's own speed or accuracy claims don't count.
-- `flight.py` works out where a flying piece goes with gravity and a spread of drag. A planned shot that misses goes back to its designer. It can't show grip, jams or bouncing out: those need a bench.
+- `flight.py` works out where a flying piece goes with gravity and a spread of drag. A planned shot that misses goes back to its designer. It can't show grip, jams or bouncing out: those need a bench. Its hit rate starts when the piece leaves the robot, so it doesn't show that the piece gets out.
+- `check_concept.py` checks the sizes a designer wrote down. Only the 3D layout in stage 3 shows whether the robot really starts inside the limit.
 - If a concept fails its check twice, run it once on the next model up and tell the coach.
 - Two concepts that turn out to be the same play: send one back to the scout.
 

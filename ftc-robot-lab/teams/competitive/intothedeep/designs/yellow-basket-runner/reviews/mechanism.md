@@ -1,25 +1,29 @@
-# Mechanism review: yellow-basket-runner
+# Mechanism review: yellow-basket-runner (after the changes)
 
-Own side-view statics. **S** sourced, **C** computed, **A** assumed. A: 11.7 kg, centre of mass (CoM) 5.5 in ahead of the rear face and 4.9 up (the concept's), moving lift 2 kg, wheels roll freely, gearing 80 % efficient, hook saddle taken as the concept's hook point.
+**S** sourced, **C** computed, **A** assumed. Positions from `layout.json`.
 
-**Checks out:** `flight.py` reproduces the hit rates (0.50 / 0.82 / 0.99 by odometry, 0.99 on a tag; 0 problems; bounce-out not modelled). Start size and hook positions reproduce. 120 mm of travel per turn agrees with retail figures for the kit (976 mm, about 8.1 turns), so lift force and speed stand. Braking tip limit 0.34 g (C; concept 0.36).
+**Earlier findings.** Tilt torque and teeth: **fixed**, tilt removed (lift 45 % of stall; new 45T pair about 37 MPa, C). HIGH RUNG hooks: **gone**. Latches: outer wall, metal pivot and clearance **fixed** (hang 2.8 in up, reproduced), but the wall now needs a support (3). Claw: **fixed** in form (vertical drop, 2.6 in jaws, camera); picking from a pile is still unproven. `flight.py`: 0.99 docked, 0.80 to 0.87 with the basket 1 in off, 0 problems; it does not model the bucket.
 
-## Findings, worst first
+## Findings, worst first. None needs a change of concept.
 
-1. **The tilt motor is near stall at the start of the climb.** Step 2: the front wheels are on the floor and the hooks are 12.5 in behind the pivot. The hooks carry 57 N and the tilt needs **15.4 Nm** (C), not "at most about 5". Stall is about 19 Nm (C from 0.105 Nm S, 228:1, 80 % A), so this is 80 % of stall; with the CoM 1 in farther back it is 17.6 Nm, 92 %. The final hang presses the stop with about 9 Nm. Fix: add a third cartridge stage (for example 3:1, leaving about 27 % of stall; check the parts and the UltraPlanetary output limit), or redo the step 2 path with a shorter lever.
+1. **The bucket cannot pour (missed in my first review).** It has 1.85 in walls all round and tips 55 deg, rear wall downhill. That wall still rises 35 deg outward: the SAMPLE slides into the corner and stays, its centre of mass 1.3 in short of going over (C; the sketch is the same). No basket scores as drawn. *Ordinary detail:* a gravity flap for the rear wall, or a lip under 0.2 in, checked for holding the piece through the swing; or tip well past 90 deg and redo `flight.json`.
 
-2. **The tilt gear teeth are overloaded.** REV 15T and 125T are module 0.75, 11 mm face (S, `inventory/dimensions.csv`). At 15.4 Nm the tooth force is 330 N and the Lewis bending stress on the pinion about **140 MPa** (C, form factor 0.29 A). That is about twice what an acetal-class plastic takes (about 65 MPa, A; REV's material and rating are needed). One gear driving both slides also puts half the torque, about 8 Nm, through a 5 mm hex shaft. Fix: a 15:125 pair at **each** tower (both 125T gears are owned), bolted to the slide, not driving it through the hex: about 70 MPa, still to be tested. If it fails, use chain or a wider, larger sector.
+2. **The level/tip linkage has a dead point.** One pushrod (`left tip link`, 6.7 in) keeps the bucket level while the arm swings 188 to 252 deg. A single parallel-crank link turns collinear every 180 deg; there the bucket can flip. *Ordinary detail:* a second link phased 90 deg, or a 1:1 chain to the bucket axle (10T sprockets are owned).
 
-3. **The hooks arrive level with the HIGH RUNG, not above it.** Step 3 at 19.6 in gives a saddle height of 35.4 to 36.3 in (C, CoM varied 1 in) against a rung top of 36 (S). A hook lip hanging below the saddle hits the rung. With the CoM 1 in higher, 45 deg also leaves the hook 0.9 in short of crossing it. Fix: extend about 2 in more plus the lip depth (travel is available, 38.4 in S) and allow a few degrees more tilt; set both on the built robot.
+3. **The latch outer walls, carrying 103 N, hang on nothing** (layout 2). The rung sweeps the channel from top to bottom. A fixed floor would trap it, because the hook bars stop it leaving upward. *Ordinary detail:* a quick-release pin tying the walls just below the seated rung, with room to overtravel so the gate (0.05 in above the rung, C) can shut; pull it after the match.
 
-4. **The latches need more than a gate.** Hanging tilted about 50 deg, the rung's force on the robot points about 77 % rearward and 64 % up in robot axes (C). A top gate on an open-bottomed plate does not hold that: there must be a wall on the outboard side of the rung. Gate and wall carry the whole robot (115 N, plus swing), on printed parts. Clearance to the tiles is **0.7 to 1.1 in** (C; concept 1.4), and latch play, flex and rung sag come out of it. Fix: draw a hooked channel open downward, pivot the gate on a metal shaft, and move the latches up 1 in if the trial scrapes (then recheck step 2).
+4. **The bottom of the lift does not fit.** (a) Slides overlap the rear drive motors (layout 1). Moving the rear axle 0.65 in rearward clears it (C: wheel still inside the rear face), leaves the hang alone and helps tipping; raising the slides would leave 0.1 in of start height. (b) Not flagged by the layout: the coaxial lift motors have 0.44 in between faces, but their two 6 mm bosses and a 15 mm gear need 1.06 in (S). Spread that far, the motor ends come 0.12 in from the slides, with power and encoder plugs pointing into them. *Ordinary detail:* mount both motors pointing the same way, side by side on the one shaft gear. The slide stack's cross-section is **not sourced** (1.0 x 1.5 A): get it first, as a thicker stack reopens this area.
 
-5. **Picking from the pile is unproven.** The claw has no vertical axis: it reaches the floor only by pitching from about 5 to 6 in up, so it swings in an arc among neighbouring pieces. Jaws opening 2.2 in on a 1.5 in piece (S) leave 0.35 in a side. The claw length from the pitch axis is not given. Fix if the trial fails: a short powered drop, or a roller.
+5. **The SAMPLE barely fits the bucket.** Turned crosswise, 3.5 in in a 3.76 in bucket leaves 0.13 in a side, while the camera grab allows 0.5 in error, which nothing corrects along the piece. It also clears the front wall by 0.008 in on the way in (layout). Expect it to land on a wall. *Ordinary detail:* walls 0.3 in lower and a flared mouth up to about 5.5 in, notched around the fork legs.
 
-The hooks and slides carrying the robot 4 in off the slide line also remain unproven (no rating), as the concept says.
+6. **Extension overlap is 1.5 in at 19 in of travel**, pulled by one cord off-centre: droop (about 0.2 to 0.35 in for 0.25 to 0.5 mm play, A) and racking are likely. Its tubing must also hold about 7 N (A) with power off at 71 deg nose-down: if it runs out, the camera reaches the floor and the hang is lost. *Ordinary detail:* longer front stage or less travel (reach is then less than 10 in), tubing preload twice that load, and a pull test.
+
+**Layout 3 (CHAMBER face):** camera and rack hit the low pipe. Picking only from RUNG faces avoids it; reaching from a CHAMBER face means reworking the camera mast and rack, still within the concept.
+
+Still unproven: the belt slides side-loaded about 7 Nm each during the pull (no rating).
 
 **Verdict:** fix
 
-**Most likely failure:** The tilt stage stalls or strips its teeth as the hooks first take load on the LOW RUNG, so the climb fails at LEVEL 2 and LEVEL 3.
+**Most likely failure:** As drawn, the SAMPLE stays in the bucket; once that is fixed, the weak step is getting a grabbed piece cleanly into the bucket.
 
-**Cheapest test that would settle it:** Bolt one motor, its cartridges and the 15:125 pair to a braced frame with a lever on the big gear, and lift 8 kg at 20 cm (about 16 Nm) through 10 degrees, 20 times, with one pair and then two; watch for stall, skipping, tooth marks and motor heat.
+**Cheapest test that would settle it:** A cardboard bucket with the flap: drop a 3.5 x 1.5 x 1.5 block in 30 times with up to 0.5 in offset, carry it through the swing and tip it 55 deg. An hour's work.

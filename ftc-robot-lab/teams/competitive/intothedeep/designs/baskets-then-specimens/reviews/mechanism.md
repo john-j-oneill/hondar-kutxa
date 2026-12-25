@@ -1,42 +1,50 @@
-# Mechanism review: baskets-then-specimens
+# Mechanism review: baskets-then-specimens (after changes)
 
-S = sourced, C = computed, A = assumed. u = inches forward of the rear face.
+S = sourced, C = computed (my runs, on scratch copies), A = assumed. u = inches forward of the rear face.
 
-**Holds up (C):** the drop from a well-placed robot (hit rate 0.98); the LEVEL 2 sweep (6.4 in up, no jam, with slide half-depth 0.75 to 2.4 in and the low rung moved 1 in); lift motors at 51% of stall (A: 12.5 kg, 0.8 efficiency, no friction). 120 mm of carriage travel per motor turn checks out (S: goBILDA page).
+## The earlier findings
 
-## Findings, worst first
+| Earlier finding | Now |
+|---|---|
+| 1. Claws in one spot | **Fixed** by the tray. New tilt problem, 3 below |
+| 2. Lift drive does not fit | **Fixed.** 72T gears at the right centre distance (54 mm, S) and no overlaps (C) |
+| 3. Little basket margin | **Partly.** SAMPLE upright clears the lip by 1.9 in. 1 in short is still 0.60, bad case 0.40 (C) |
+| 4. CLIP push loads the lift | **Fixed.** The lift presses down; about 6 Nm, braced bases. New: 2 below |
+| 5. Slide depth; intake travel | Lift and travel **fixed**. The intake slide's height is **not**: 1 below |
+| 6. Wiring, electronics | **Mostly.** Hubs and battery placed. Arm motor and sensor cables still unchosen |
 
-**1. The hand-over as dimensioned cannot happen.**
-- Arm grip is at u 17.0, z 10.5; intake grip at u 17.0, z 10.25 (C). The claws occupy one spot but must hold opposite ends of a SAMPLE, about 2.5 in apart.
-- Pitching 180 degrees swaps the piece's ends, so gripping "near the far end" at pickup puts the intake where the arm wants to be.
-- A SPECIMEN has a CLIP on the far end, leaving the intake only the middle (A: CLIP covers about 1 in).
-- Fix: hand over with the slide at about u 19.5; set which end is gripped (or yaw 180 degrees); redraw with jaw widths and CLIP.
+## Findings now, worst first
 
-**2. The lift drive does not fit as listed** (motor, coupler and pulley each side, joined by one cross shaft).
-- Each motor is 116 mm with its boss (S). Outboard of the pulleys, the robot is about 23.5 in wide (C). Inboard, about 1.5 in is left between the motor backs and no shaft can get through (C).
-- Fix: motors beside a through shaft, driving it by 1:1 gears (owned). The kit pulley takes goBILDA's Sonic Hub, so use the 5 mm hex one instead of couplers. The shaft carries 2.35 Nm, so give the ratchet wheel a bought hub or gear core, not a printed hex bore.
+**1. The chosen intake slide does not fit its gap.**
+- The layout allows 1.5 in between the lift shaft and arm crossbar, with 0.005 to 0.015 in clearance (C).
+- goBILDA's STEP of 3210-0004-0004 is at least 59 x 65 mm (2.3 x 2.6 in) along its length as supplied (S). The bare rails are smaller, so only home-made rigging might fit 1.5.
+- **Ordinary design fixes it.** Mount the arm pivot 1.5 in higher on the carriage, slides unchanged. With a 2.32 in slide, four intake poses then show only three slivers at the stowed intake wrist (C). Lowest wall grip rises from 9 to 10.5 in (wall height A).
+- The lift slides are also 48 mm wide, not the 38 modelled: they would foul the wheels by 0.17 in and the lift motors by 0.13 (C). Shift motors and slides a few mm.
 
-**3. Little margin at the BASKET.**
-- 1 in short of the walls, the hit rate is 0.60, or 0.40 in the bad case (C).
-- 0.5 to 1.5 degrees of play in the slide stages moves the claw 0.3 to 1.0 in (A play).
-- A piece hanging below the claw reaches down to about z 43.8, barely over the 43 in lip while backing in (C; hang length A).
-- Fix: carriage to 43 instead of 41 (travel allows it); calibrate the stop with the lift raised.
+**2. Nothing but friction stops the piece turning in the arm jaws.**
+- The jaws pinch from the sides. The CHAMBER pipe pushes up on the CLIP 1.5 in behind that pinch.
+- With one servo (about 1.1 Nm) I estimate the CLIP can take only 5 to 20 N before the SAMPLE rotates (A: jaw lever, friction). The CLIP force is unknown.
+- **Ordinary design:** jaws with lips or ridges in the SAMPLE's side grooves, once the CLIP and SAMPLE are in hand.
 
-**4. Pushing the CLIP by driving may load the lift far more than hanging.**
-- At carriage z 25.5, a 20 to 100 N push is 12 to 60 Nm on the slide bases (C; force unknown), against about 9 Nm for the hang. Only a printed bracket at each base is described.
-- Fix: brace each base channel with extrusion at two points well apart; measure the CLIP force first.
+**3. A floor-picked SAMPLE reaches the tray tilted 30 degrees.**
+- It is picked up flat with the claw at 90 degrees and released at 60. The layout draws the held piece at a fixed 60 degrees to the jaws, which only suits High collect.
+- Its low end would be about 0.75 in below the tray floor (C), so it touches early.
+- **Ordinary design:** incline the tray floor and take it with the wrist angled to match, or let it tip flat and test that.
 
-**5. The slides are not what the drawing assumes.**
-- With the pulley axis across the robot, the four lift stages stack fore and aft, about 60 mm deep (scaled from goBILDA's assembly PDF, figure 13-B), not 1.5 in. The hang still works, but crossbar, hooks and base brackets need redrawing.
-- 16 in of intake travel from 13 in retracted is more than an ordinary 3-section drawer slide gives (A). It needs another stage; with 13 in of travel, reach past the barrier falls from 13.5 to about 10.5 in.
+**4. The start pose as built is 20.09 in long; the limit is 18.**
+- It leaves the intake slide run out 2.8 in. With the slide retracted and nothing else changed, start is 17.45 in with no overlaps (C). **A pose correction only.**
+- Full reach is 38.9 in, not 36.3 (limit 42). The slide's nose runs 7.9 in past the claw, into the pile (C). Watch it at High collect.
 
-**6. Wiring and electronics have no place yet.**
-- Five servos ride about 33 in of lift travel on 300 mm leads (S) and three ride the intake: extensions and a guided cable path are needed, clear of hooks and RUNG.
-- Two hubs (29.5 mm thick, S) and the battery are not drawn. Outside each lift there is only about 33 mm to the side face (C).
-- Fix: a block layout before committing to 17 in width.
+**5. The basket still depends on stopping within about half an inch.** The wall touch and a calibrated stop are the fix; slide play (0.3 to 1 in, A) must be measured. **Ordinary design and tuning.**
+
+**6. "No hits" in `geometry.py` is for a different layout.** Its shaft, front motors, hubs and intake slide are not where `layout.json` has them. I swept nine moves through the layout (four steps each, no field parts) and found two small intake-to-arm overlaps, avoidable by sequencing (C). Redo the checks after finding 1.
+
+**Still unproven:** the hooks now sit 5.75 in behind the slide line, putting about 10 Nm into each slide, which has no rating. The hang sweep itself is robust.
 
 ## Conclusion
 
+No fault found needs the concept changed.
+
 - **Verdict:** fix
-- **Most likely failure:** the claw-to-claw hand-over jams, because two grips and a CLIP compete for a 3.5 in piece.
-- **Cheapest test that would settle it:** two cardboard or printed claws with real servo bodies on a bench jig, grips 2.5 in apart; 50 hand-overs each with a SAMPLE block and with a mock CLIP.
+- **Most likely failure:** the SPECIMEN rotates in the arm jaws on the downward stroke and the CLIP does not seat.
+- **Cheapest test that would settle it:** a real CLIP, SAMPLE and pipe, printed jaws on one servo, pressed down on a kitchen scale until the CLIP seats or the piece turns.
