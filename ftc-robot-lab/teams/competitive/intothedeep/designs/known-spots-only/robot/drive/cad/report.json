@@ -1,0 +1,1339 @@
+{
+ "printer": "Bambu H2D, one nozzle",
+ "total": {
+  "printed_parts": 20,
+  "grams": 386,
+  "hours": 13.0
+ },
+ "problems": [],
+ "notes": [
+  "close: right stub extrusion to right stub carrier, 0.0 mm",
+  "close: right stub carrier to screw carrier right 0, 0.0 mm",
+  "close: right stub carrier to screw carrier right 1, 0.0 mm",
+  "close: left stub extrusion to left stub carrier, 0.0 mm",
+  "close: left stub carrier to screw carrier left 0, 0.0 mm",
+  "close: left stub carrier to screw carrier left 1, 0.0 mm",
+  "close: right stub nose to basket corner wall right, 0.0 mm",
+  "close: left stub nose to basket corner wall left, 0.0 mm",
+  "OK entry never used: lift space * / lift: *"
+ ],
+ "printed": [
+  {
+   "name": "right motor plate rear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    61.0,
+    172.5,
+    5.4
+   ],
+   "overhang_mm2": 20,
+   "file": "right-motor-plate-rear.stl",
+   "grams": 47.1,
+   "minutes": 86
+  },
+  {
+   "name": "right motor plate front",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    61.0,
+    172.7,
+    25.4
+   ],
+   "overhang_mm2": 35,
+   "file": "right-motor-plate-front.stl",
+   "grams": 50.1,
+   "minutes": 95
+  },
+  {
+   "name": "left motor plate rear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    61.0,
+    172.5,
+    5.4
+   ],
+   "overhang_mm2": 20,
+   "file": "left-motor-plate-rear.stl",
+   "grams": 47.1,
+   "minutes": 86
+  },
+  {
+   "name": "left motor plate front",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    61.0,
+    172.7,
+    25.4
+   ],
+   "overhang_mm2": 35,
+   "file": "left-motor-plate-front.stl",
+   "grams": 50.1,
+   "minutes": 95
+  },
+  {
+   "name": "front right wheel spacer",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.5,
+    9.5,
+    14.6
+   ],
+   "overhang_mm2": 0,
+   "file": "front-right-wheel-spacer.stl",
+   "grams": 0.8,
+   "minutes": 6
+  },
+  {
+   "name": "rear right wheel spacer",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.5,
+    9.5,
+    14.6
+   ],
+   "overhang_mm2": 0,
+   "file": "rear-right-wheel-spacer.stl",
+   "grams": 0.8,
+   "minutes": 6
+  },
+  {
+   "name": "front left wheel spacer",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.5,
+    9.5,
+    14.6
+   ],
+   "overhang_mm2": 0,
+   "file": "front-left-wheel-spacer.stl",
+   "grams": 0.8,
+   "minutes": 6
+  },
+  {
+   "name": "rear left wheel spacer",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.5,
+    9.5,
+    14.6
+   ],
+   "overhang_mm2": 0,
+   "file": "rear-left-wheel-spacer.stl",
+   "grams": 0.8,
+   "minutes": 6
+  },
+  {
+   "name": "right deck",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    111.0,
+    203.9,
+    2.5
+   ],
+   "overhang_mm2": 0,
+   "file": "right-deck.stl",
+   "grams": 44.7,
+   "minutes": 86
+  },
+  {
+   "name": "left deck",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    111.0,
+    203.9,
+    2.5
+   ],
+   "overhang_mm2": 0,
+   "file": "left-deck.stl",
+   "grams": 44.7,
+   "minutes": 86
+  },
+  {
+   "name": "battery tray",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    138.0,
+    109.0,
+    25.0
+   ],
+   "overhang_mm2": 14,
+   "file": "battery-tray.stl",
+   "grams": 39.0,
+   "minutes": 76
+  },
+  {
+   "name": "switch wall",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    56.0,
+    15.0,
+    36.0
+   ],
+   "overhang_mm2": 82,
+   "file": "switch-wall.stl",
+   "grams": 5.5,
+   "minutes": 21
+  },
+  {
+   "name": "right stub carrier",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    43.0,
+    61.0,
+    20.5
+   ],
+   "overhang_mm2": 13,
+   "file": "right-stub-carrier.stl",
+   "grams": 15.3,
+   "minutes": 29
+  },
+  {
+   "name": "right stub nose",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    24.3
+   ],
+   "overhang_mm2": 0,
+   "file": "right-stub-nose.stl",
+   "grams": 2.9,
+   "minutes": 14
+  },
+  {
+   "name": "left stub carrier",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    43.0,
+    61.0,
+    20.5
+   ],
+   "overhang_mm2": 13,
+   "file": "left-stub-carrier.stl",
+   "grams": 15.3,
+   "minutes": 29
+  },
+  {
+   "name": "left stub nose",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    24.3
+   ],
+   "overhang_mm2": 0,
+   "file": "left-stub-nose.stl",
+   "grams": 2.9,
+   "minutes": 14
+  },
+  {
+   "name": "right sign post 0",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    8.9,
+    78.5,
+    10.0
+   ],
+   "overhang_mm2": 27,
+   "file": "right-sign-post-0.stl",
+   "grams": 4.4,
+   "minutes": 10
+  },
+  {
+   "name": "right sign post 1",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    8.9,
+    78.5,
+    10.0
+   ],
+   "overhang_mm2": 27,
+   "file": "right-sign-post-1.stl",
+   "grams": 4.4,
+   "minutes": 10
+  },
+  {
+   "name": "left sign post 0",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    8.9,
+    78.5,
+    10.0
+   ],
+   "overhang_mm2": 27,
+   "file": "left-sign-post-0.stl",
+   "grams": 4.4,
+   "minutes": 10
+  },
+  {
+   "name": "left sign post 1",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    8.9,
+    78.5,
+    10.0
+   ],
+   "overhang_mm2": 27,
+   "file": "left-sign-post-1.stl",
+   "grams": 4.4,
+   "minutes": 10
+  }
+ ],
+ "bought": [
+  {
+   "name": "right rail",
+   "part": "REV-41-1432, cut to 330",
+   "basis": "sourced"
+  },
+  {
+   "name": "left rail",
+   "part": "REV-41-1432, cut to 330",
+   "basis": "sourced"
+  },
+  {
+   "name": "rear cross member",
+   "part": "REV-41-1432, cut to 296",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw cross rear right 0",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cross rear right 1",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cross rear left 0",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cross rear left 1",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "mid cross member",
+   "part": "REV-41-1432, cut to 296",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw cross mid right 0",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cross mid right 1",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cross mid left 0",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cross mid left 1",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "front cross member",
+   "part": "REV-41-1432, cut to 296",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw cross front right 0",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cross front right 1",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cross front left 0",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw cross front left 1",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor right rear 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor right rear 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor right rear 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor right rear 3",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw plate right rear 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut plate right rear 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw plate right rear 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut plate right rear 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw plate right rear 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut plate right rear 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor right front 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor right front 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor right front 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor right front 3",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw plate right front 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut plate right front 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw plate right front 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut plate right front 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw plate right front 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut plate right front 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw plate right front 3",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut plate right front 3",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor left rear 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor left rear 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor left rear 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor left rear 3",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw plate left rear 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut plate left rear 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw plate left rear 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut plate left rear 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw plate left rear 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut plate left rear 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor left front 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor left front 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor left front 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor left front 3",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw plate left front 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut plate left front 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw plate left front 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut plate left front 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw plate left front 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut plate left front 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw plate left front 3",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut plate left front 3",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "front right drive motor",
+   "part": "REV-41-1600, 4:1 and 5:1 cartridges (18.9:1)",
+   "basis": "sourced"
+  },
+  {
+   "name": "front right hex stub",
+   "part": "REV-41-1347, cut to 36 and end tapped M3",
+   "basis": "sourced"
+  },
+  {
+   "name": "front right set screw",
+   "part": "M3 x 6 set screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "front right wheel",
+   "part": "REV-45-1655 (REV-41-1656 wheel)",
+   "basis": "sourced"
+  },
+  {
+   "name": "front right hex adapter",
+   "part": "REV-41-1833 (in the REV-45-1655 box)",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw wheel front right 0",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel front right 1",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel front right 2",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel front right 3",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "front right washer",
+   "part": "M3 washer, 9 mm outside",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel end front right",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "rear right drive motor",
+   "part": "REV-41-1600, 4:1 and 5:1 cartridges (18.9:1)",
+   "basis": "sourced"
+  },
+  {
+   "name": "rear right hex stub",
+   "part": "REV-41-1347, cut to 36 and end tapped M3",
+   "basis": "sourced"
+  },
+  {
+   "name": "rear right set screw",
+   "part": "M3 x 6 set screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "rear right wheel",
+   "part": "REV-45-1655 (REV-41-1657 wheel)",
+   "basis": "sourced"
+  },
+  {
+   "name": "rear right hex adapter",
+   "part": "REV-41-1833 (in the REV-45-1655 box)",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw wheel rear right 0",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel rear right 1",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel rear right 2",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel rear right 3",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "rear right washer",
+   "part": "M3 washer, 9 mm outside",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel end rear right",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "front left drive motor",
+   "part": "REV-41-1600, 4:1 and 5:1 cartridges (18.9:1)",
+   "basis": "sourced"
+  },
+  {
+   "name": "front left hex stub",
+   "part": "REV-41-1347, cut to 36 and end tapped M3",
+   "basis": "sourced"
+  },
+  {
+   "name": "front left set screw",
+   "part": "M3 x 6 set screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "front left wheel",
+   "part": "REV-45-1655 (REV-41-1657 wheel)",
+   "basis": "sourced"
+  },
+  {
+   "name": "front left hex adapter",
+   "part": "REV-41-1833 (in the REV-45-1655 box)",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw wheel front left 0",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel front left 1",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel front left 2",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel front left 3",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "front left washer",
+   "part": "M3 washer, 9 mm outside",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel end front left",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "rear left drive motor",
+   "part": "REV-41-1600, 4:1 and 5:1 cartridges (18.9:1)",
+   "basis": "sourced"
+  },
+  {
+   "name": "rear left hex stub",
+   "part": "REV-41-1347, cut to 36 and end tapped M3",
+   "basis": "sourced"
+  },
+  {
+   "name": "rear left set screw",
+   "part": "M3 x 6 set screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "rear left wheel",
+   "part": "REV-45-1655 (REV-41-1656 wheel)",
+   "basis": "sourced"
+  },
+  {
+   "name": "rear left hex adapter",
+   "part": "REV-41-1833 (in the REV-45-1655 box)",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw wheel rear left 0",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel rear left 1",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel rear left 2",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel rear left 3",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "rear left washer",
+   "part": "M3 washer, 9 mm outside",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw wheel end rear left",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "Control Hub",
+   "part": "REV-31-1595",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw hub right 0",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut hub right 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub right 1",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut hub right 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub right 2",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub right 3",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw deck right 0",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut deck right 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw deck right 1",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut deck right 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw deck right 2",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut deck right 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw deck cross right",
+   "part": "M3 x 8 flat head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut deck cross right",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie right 0",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie right 1",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie right 2",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie right 3",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "Expansion Hub",
+   "part": "REV-31-1153",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw hub left 0",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub left 1",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub left 2",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut hub left 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw hub left 3",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut hub left 3",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw deck left 0",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut deck left 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw deck left 1",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut deck left 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw deck left 2",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut deck left 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw deck cross left",
+   "part": "M3 x 8 flat head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut deck cross left",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie left 0",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie left 1",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie left 2",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "zip tie left 3",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "battery",
+   "part": "REV-31-1302",
+   "basis": "sourced"
+  },
+  {
+   "name": "battery strap",
+   "part": "hook and loop strap, 20 x 300",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw tray 0",
+   "part": "M3 x 6 flat head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut tray 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw tray 1",
+   "part": "M3 x 6 flat head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut tray 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw tray 2",
+   "part": "M3 x 6 flat head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut tray 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw tray 3",
+   "part": "M3 x 6 flat head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut tray 3",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "main switch",
+   "part": "REV-31-1387",
+   "basis": "sourced"
+  },
+  {
+   "name": "switch label POWER ON-OFF",
+   "part": "printed sticker",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw switch wall 0",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut switch wall 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw switch wall 1",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut switch wall 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "right stub extrusion",
+   "part": "REV-41-1431, cut to 65",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw bumper right 0",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut bumper right 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw bumper right 1",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut bumper right 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert stub right",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw stub nose right",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw carrier right 0",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut carrier right 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw carrier right 1",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut carrier right 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "left stub extrusion",
+   "part": "REV-41-1431, cut to 65",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw bumper left 0",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut bumper left 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw bumper left 1",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut bumper left 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert stub left",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw stub nose left",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw carrier left 0",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut carrier left 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw carrier left 1",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut carrier left 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "right sign",
+   "part": "56EC59 (6.5 x 2.5 in, with number)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw post right 0",
+   "part": "M3 x 12 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut post right 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign right 0 90",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign right 0 90",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign right 0 132",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign right 0 132",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw post right 1",
+   "part": "M3 x 12 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut post right 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign right 1 90",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign right 1 90",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign right 1 132",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign right 1 132",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "left sign",
+   "part": "56EC59 (6.5 x 2.5 in, with number)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw post left 0",
+   "part": "M3 x 12 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut post left 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign left 0 90",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign left 0 90",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign left 0 132",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign left 0 132",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw post left 1",
+   "part": "M3 x 12 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut post left 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign left 1 90",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign left 1 90",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sign left 1 132",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sign left 1 132",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  }
+ ]
+}
