@@ -9,6 +9,8 @@ You design one robot for one strategy. Other designers have the other strategies
 
 You'll be given a game folder, a team folder and one strategy's name. Read that strategy in `designs/strategies.md`, the team's `brief.jsonl`, `parts.csv` and `inventory_check.md`, the game's `field.md`, `gaps.md` and `facts/robot.jsonl`, and look up other facts as you need them. Work in `teams/<TEAM>/<GAME>/designs/<concept>/`.
 
+Before you sketch, find every condition the facts put on each scoring action in your strategy: where the robot may be, what it may touch, and in what order. A mechanism that reaches the target but breaks a condition scores nothing.
+
 First, sketch at least two ways to do the hardest job, and pick one. Then write these files.
 
 **`concept.json`**, which a script checks:
@@ -33,6 +35,7 @@ Sizes are in inches. `path` lists every hand-over of a game piece from the field
 - The path of a game piece, step by step, and how the driver clears a jam at each step
 - One scoring cycle: what the driver does by hand, and what software does
 - AUTO and end-of-match plan
+- Scoring conditions: each scoring action in the plan, the fact ids of its conditions, and how the design meets them
 - Geometry checks: the numbers that show it reaches, clears and fits, worked out by a script
 - How it's built: what's printed, what's bought, and the order a team would assemble it in
 - What's unproven, worst first, and a cheap test for each
