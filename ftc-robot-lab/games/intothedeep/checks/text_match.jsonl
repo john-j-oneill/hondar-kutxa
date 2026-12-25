@@ -3,10 +3,10 @@
 {"id": "match-03", "verdict": "ok"}
 {"id": "match-04", "verdict": "ok"}
 {"id": "match-05", "verdict": "ok"}
-{"id": "match-06", "verdict": "incomplete", "why": "says drops the limit on the re-inspection exceptions: they apply unless the change significantly alters the ROBOT's size, legality or safety.", "page_says": "Exceptions are listed below (unless they result in a significant change to the ROBOT'S size, legality, or safety)."}
+{"id": "match-06", "verdict": "ok"}
 {"id": "match-07", "verdict": "ok"}
 {"id": "match-08", "verdict": "ok"}
-{"id": "match-09", "verdict": "incomplete", "why": "says drops the location: spectator jamming of ROBOT or FIELD sensing is a violation only in open-access spectator seating areas.", "page_says": "C. jamming or interfering with the remote sensing capabilities of a ROBOT or the FIELD while in open-access spectator seating areas."}
+{"id": "match-09", "verdict": "wrong", "why": "The imagery and jamming clauses are correctly attributed to the E102 orange box. But the claim that E rule violations get a verbal warning and that egregious or repeated ones may disqualify is not in the manual. E102 has no Violation line, and the box only says contemptible behaviour may result in ejection from the event.", "page_says": "Examples of particularly contemptible behavior that may result in ejection from the event include ... (E102, no Violation line)."}
 {"id": "match-10", "verdict": "ok"}
 {"id": "match-11", "verdict": "ok"}
 {"id": "match-12", "verdict": "ok"}
@@ -46,7 +46,7 @@
 {"id": "match-46", "verdict": "ok"}
 {"id": "match-47", "verdict": "ok"}
 {"id": "match-48", "verdict": "ok"}
-{"id": "match-49", "verdict": "incomplete", "why": "The 'yes' comes from an orange box, which carries no rule weight. G431E is the rule and allows reintroduction only of elements that left the FIELD because a ROBOT attempted to collect them from the OBSERVATION ZONE or its wall. says should state that limit.", "page_says": "G408 box: 'The DRIVE TEAM may retrieve SCORING ELEMENTS outside of the FIELD and place them back into play via the HUMAN PLAYER as long as no other rules are violated.' G431E: '...elements that have left the FIELD as a result of a ROBOT attempting to collect it from the OBSERVATION ZONE or FIELD wall within the OBSERVATION ZONE...'"}
+{"id": "match-49", "verdict": "ok"}
 {"id": "match-50", "verdict": "ok"}
 {"id": "match-51", "verdict": "ok"}
 {"id": "match-52", "verdict": "ok"}
@@ -54,7 +54,7 @@
 {"id": "match-54", "verdict": "ok"}
 {"id": "match-55", "verdict": "ok"}
 {"id": "match-56", "verdict": "ok"}
-{"id": "match-57", "verdict": "ok"}
+{"id": "match-57", "verdict": "incomplete", "why": "The box gives the excessive examples, but it also says REPEATED excessive violations do not result in additional YELLOW CARDS unless egregious under G201. The fact's '(YELLOW CARD)' omits that.", "page_says": "REPEATED excessive violations of this rule do not result in additional YELLOW CARDS unless the violation reaches the level of egregious to trigger a G201 violation."}
 {"id": "match-58", "verdict": "ok"}
 {"id": "match-59", "verdict": "ok"}
 {"id": "match-60", "verdict": "ok"}
@@ -66,14 +66,14 @@
 {"id": "match-66", "verdict": "ok"}
 {"id": "match-67", "verdict": "ok"}
 {"id": "match-68", "verdict": "ok"}
-{"id": "match-69", "verdict": "ok"}
+{"id": "match-69", "verdict": "incomplete", "why": "The swing-in permission is in orange boxes (p66, p83), which carry no rule weight. The G420 rule text, and the p83 box itself, say the CHASSIS 'remains completely outside' during ASCENT. The fact presents the swing-in as usable without saying it conflicts with the rule text.", "page_says": "G420 rule: ROBOTS must start their ASCENT with their CHASSIS completely outside the SUBMERSIBLE ZONE. p83 box: ... as long as the ROBOT CHASSIS remains completely outside the SUBMERSIBLE ZONE. p66 box: ... parts of the CHASSIS may swing into the SUBMERSIBLE ZONE, which is not a violation of this rule."}
 {"id": "match-70", "verdict": "ok"}
 {"id": "match-71", "verdict": "ok"}
 {"id": "match-72", "verdict": "ok"}
 {"id": "match-73", "verdict": "ok"}
 {"id": "match-74", "verdict": "ok"}
 {"id": "match-75", "verdict": "ok"}
-{"id": "match-76", "verdict": "incomplete", "why": "says lists three examples; G424 covers any major element of MATCH play, and its examples also include BASKETS, NET ZONE, CHAMBERS and the OBSERVATION ZONE.", "page_says": "G424: A ROBOT or ROBOTS may not ... isolate or close off any major element of MATCH play for a greater-than-MOMENTARY duration. Examples A-E include blocking all access to the opponent's BASKETS, NET ZONE, CHAMBERS, or OBSERVATION ZONE."}
+{"id": "match-76", "verdict": "ok"}
 {"id": "match-77", "verdict": "ok"}
 {"id": "match-78", "verdict": "ok"}
 {"id": "match-79", "verdict": "ok"}
@@ -91,10 +91,10 @@
 {"id": "match-91", "verdict": "ok"}
 {"id": "match-92", "verdict": "ok"}
 {"id": "match-93", "verdict": "ok"}
-{"id": "match-94", "verdict": "ok"}
+{"id": "match-94", "verdict": "incomplete", "why": "The orange box says accommodations and exceptions for disability or extenuating circumstances will be made at the discretion of the Head REFEREE and/or Event Director. The fact says 'allows exceptions' and drops that discretion.", "page_says": "Accommodations and/or exceptions for HUMAN PLAYERS with a disability and/or an extenuating circumstance will be made at the discretion of the head REFEREE and/or Event Director."}
 {"id": "match-95", "verdict": "ok"}
 {"id": "match-96", "verdict": "ok"}
-{"id": "match-97", "verdict": "incomplete", "why": "says omits that during optional FIELD measurement and calibration time ROBOTS may not practice on the FIELD at all; the OpMode allowance applies only to open-arena time.", "page_says": "During optional FIELD measurement and calibration time(s) ROBOTS may not practice on the FIELD. During any period when the ARENA is open for measurement, ROBOTS may run OpModes but cannot interact with ... SCORING ELEMENTS, or other FIELD elements."}
+{"id": "match-97", "verdict": "ok"}
 {"id": "match-98", "verdict": "ok"}
 {"id": "match-99", "verdict": "ok"}
 {"id": "match-100", "verdict": "ok"}

@@ -4,7 +4,7 @@
 {"id": "robot-04", "verdict": "ok"}
 {"id": "robot-05", "verdict": "ok"}
 {"id": "robot-06", "verdict": "ok"}
-{"id": "robot-07", "verdict": "incomplete", "why": "Says a changed robot must be re-inspected unless the change is on the I304 exception list. The page adds that exception-list changes still need re-inspection if they significantly change the robot's size, legality or safety.", "page_says": "I304: 'Exceptions are listed below (unless they result in a significant change to the ROBOT'S size, legality, or safety).' Violation: 'ROBOT must be inspected before participating in a MATCH or the team will receive a RED CARD.'"}
+{"id": "robot-07", "verdict": "ok"}
 {"id": "robot-08", "verdict": "ok"}
 {"id": "robot-09", "verdict": "ok"}
 {"id": "robot-10", "verdict": "ok"}
@@ -56,6 +56,8 @@
 {"id": "robot-57", "verdict": "ok"}
 {"id": "robot-58", "verdict": "ok"}
 {"id": "robot-59", "verdict": "ok"}
+{"id": "robot-135", "verdict": "ok"}
+{"id": "robot-136", "verdict": "ok"}
 {"id": "robot-60", "verdict": "ok"}
 {"id": "robot-61", "verdict": "ok"}
 {"id": "robot-62", "verdict": "ok"}
@@ -125,9 +127,9 @@
 {"id": "robot-126", "verdict": "ok"}
 {"id": "robot-127", "verdict": "ok"}
 {"id": "robot-128", "verdict": "ok"}
-{"id": "robot-129", "verdict": "unclear", "why": "Reads the console limit as separate 3 ft wide, 1 ft deep, 2 ft tall caps. The rule caps the console's volume at a 3 x 1 x 2 ft box, excluding items held or worn by drivers.", "page_says": "R905 C: 'exceed a volume of 3ft wide, 1ft deep and 2 ft tall (91.4cm by 30.5cm by 61.0 cm) excluding any items that are held or worn by the DRIVERS during the MATCH'"}
-{"id": "robot-130", "verdict": "unclear", "why": "Same issue as robot-129: the 1 ft depth is one dimension of a volume limit, not a standalone depth cap.", "page_says": "R905 C: 'exceed a volume of 3ft wide, 1ft deep and 2 ft tall ... excluding any items that are held or worn by the DRIVERS'"}
-{"id": "robot-131", "verdict": "unclear", "why": "Same issue as robot-129: the 2 ft height is one dimension of a volume limit, not a standalone height cap.", "page_says": "R905 C: 'exceed a volume of 3ft wide, 1ft deep and 2 ft tall ... excluding any items that are held or worn by the DRIVERS'"}
+{"id": "robot-129", "verdict": "unclear", "why": "Fact frames 3 ft as a standalone maximum width. The rule only caps the console's volume at a 3 x 1 x 2 ft box, excluding items held or worn by drivers, so no single-dimension width limit exists.", "page_says": "R905 C: 'exceed a volume of 3ft wide, 1ft deep and 2 ft tall (91.4cm by 30.5cm by 61.0 cm) excluding any items that are held or worn by the DRIVERS during the MATCH'"}
+{"id": "robot-130", "verdict": "unclear", "why": "Fact frames 1 ft as a standalone maximum depth. The rule caps only the combined volume; the says text is accurate, but the what/value fields read it as a separate cap.", "page_says": "R905 C: 'exceed a volume of 3ft wide, 1ft deep and 2 ft tall ... excluding any items that are held or worn by the DRIVERS'"}
+{"id": "robot-131", "verdict": "unclear", "why": "Fact frames 2 ft as a standalone maximum height. The rule caps only the combined volume; the says text is accurate, but the what/value fields read it as a separate cap.", "page_says": "R905 C: 'exceed a volume of 3ft wide, 1ft deep and 2 ft tall ... excluding any items that are held or worn by the DRIVERS'"}
 {"id": "robot-132", "verdict": "ok"}
 {"id": "robot-133", "verdict": "ok"}
 {"id": "robot-134", "verdict": "ok"}
