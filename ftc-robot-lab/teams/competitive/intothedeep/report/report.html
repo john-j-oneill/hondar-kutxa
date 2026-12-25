@@ -1,0 +1,72 @@
+<h1>Competitive team, INTO THE DEEP</h1>
+<p class="lead">The run produced a complete robot design with code, none of it built or tested; a finding made after the concept was picked means the scorecard would now pick a different one, and nobody knows whether it can push a CLIP on.</p>
+<p><b>Read first.</b></p>
+<ul>
+<li><b>The choice turned around.</b> The robot cannot pick up one of the three yellow SPIKE MARK SAMPLES (pieces pre-placed on the floor) in AUTO, the 30-second driverless period: the piece nearest the end wall is about 4 in from it, and the claw is 8.4 in from the robot's side. No designer or reviewer had caught it when the concept was picked. With it counted, this design scores about 71.0 on the scorecard against 79.8 for a rival, instead of 74.4. The run carried on with it anyway, to test the whole process.</li>
+<li><b>The force to seat a CLIP is unknown.</b> A CLIP turns a SAMPLE (a game piece) into a SPECIMEN, which is pushed onto a CHAMBER (a horizontal pipe). This robot's front wheels lift at about 21 N of that push. <b>Measure it before printing or buying.</b></li>
+</ul>
+<p>The coach asked for this run to test the process and approved every stage in advance, so nobody outside reviewed the steps.</p>
+
+<h2>The robot</h2>
+<div class="top">
+<div><img src="known-spots-only-robot.jpg" alt="CAD of the finished robot: two vertical slides, an arm with a claw, a mecanum base"></div>
+<div>
+<table>
+<tr><td>Scores<td>Yellow SAMPLES in the HIGH BASKET, SPECIMENS on the HIGH CHAMBER, LEVEL 2 hang (off the floor on the lower bar, or RUNG)
+<tr><td>Size<td>16.8 x 17.8 x 17.6 in at start (limit 18), 9.8 kg, from CAD
+<tr><td>Motors, servos<td>7 motors, 3 servos; needs a Control Hub (to buy) and an Expansion Hub (owned)
+<tr><td>Cost<td>About $1,390 in parts plus $24 filament; some prices are from search results. Another $327 if there is no Driver Hub or gamepads
+<tr><td>Printing<td>47 parts, 1.02 kg, 38 h (slicer estimate, not the team's printer software)
+<tr><td>Build time<td>About 45 person-hours, assumed: 6 sessions of 3 h with three people
+<tr><td>Programs<td>TeleOp and three AUTOs (preload plus 0, 1 or 2 floor pieces)
+</table>
+</div>
+</div>
+<p>In the longest AUTO it puts its preloaded SAMPLE and two more in the HIGH BASKET, then touches the lower RUNG. In TeleOp, the driver-controlled period, the plan is to push the third SAMPLE off the wall and score it, then carry pieces to the OBSERVATION ZONE, where a team member (the HUMAN PLAYER) adds CLIPS, and hang the SPECIMENS. It ends hanging from the RUNG. It never reaches into the SUBMERSIBLE, the central structure where loose pieces are piled.</p>
+
+<h2 style="break-before:page">How it was chosen</h2>
+<p>Points are averages over many matches for one robot with a partner that does nothing, using assumed times and success rates. The scorecard is out of 100 and was fixed before any concept existed.</p>
+<table>
+<tr><th>Stage<th>What was done<th>What came out
+<tr><td>1. Game<td>Rules turned into facts, a points model and the scorecard<td>Strong match about 155 points; a robot that only pushes and parks, 33
+<tr><td>2. Concepts<td>Four robots with different strategies<td>Middle estimates of 107 to 147 points
+<tr><td>3. Kill round<td>Rules, mechanism and driving reviews of each<td>All fixable. This one picked on a tie rule. All three LEVEL 3 (higher) climbs failed review
+<tr><td>4. Riskiest part<td>Arm, wrist and claw in CAD, three reviews<td>Ready for a bench test. It was never printed or tested
+<tr><td>5. Full robot<td>CAD, print files, parts list, build guide, reviews<td>Fits the limits; 0 problems in the CAD check over 21 poses. Both big findings above
+<tr><td>6. Code<td>Java, tested on a simulated robot, three reviews<td>146 tests pass. Never run on a real robot
+</table>
+
+<h2>Designs that were cut</h2>
+<div class="cuts">
+<div><img src="baskets-then-specimens.jpg" alt="Rough CAD of baskets-then-specimens"><h3>Baskets then specimens</h3><p>A forward slide claw hands pieces to a second claw on a lift, including pieces from the SUBMERSIBLE.</p><p><b>Why cut:</b> it had the top total, 79.8, but within the 6 points that count as a tie, and lost on the bad-day points (76.2 to 77.7). With the later finding it would win.</p></div>
+<div><img src="yellow-basket-runner.jpg" alt="Rough CAD of yellow-basket-runner"><h3>Yellow basket runner</h3><p>A camera-aimed claw takes yellow SAMPLES from the SUBMERSIBLE and a tipping bucket puts them in the basket.</p><p><b>Why cut:</b> 72.0, outside the tie. Its bucket could not pour as drawn.</p></div>
+<div><img src="specimen-chamber-first.jpg" alt="Rough CAD of specimen-chamber-first"><h3>Specimen chamber first</h3><p>Two claws, built to hang SPECIMENS and little else.</p><p><b>Why cut:</b> 47.6. Weak AUTO, and it may not push hard enough if a CLIP needs well over 40 N.</p></div>
+</div>
+<p><b>Why this one won, and how close it was.</b> The scorecard total favoured baskets then specimens; the tie rule gave the pick to this design for its 1.5-point better bad day. That lead came only from its plan saying it would retry a missed piece in spare time. If neither robot retries, the other wins outright. It gave up 21.8 points in an average match (124.8 to 146.6) for fewer servos, one claw and no hand-over. After the finding, its 71.0 is also just under the yellow runner's 72.0. The 79.8 rival was never taken through real CAD, which might cost it points too.</p>
+<p>As built, this robot's estimate is 75.1 / 119.1 / 126.5 points (low / middle / high), down from 77.7 / 124.8 / 133.5 before CAD.</p>
+
+<h2>Problems found on the way</h2>
+<table>
+<tr><th>Problem<th>Found by<th>What changed
+<tr><td>Third floor SAMPLE out of reach in AUTO<td>Full-robot design, after the pick<td>AUTO takes two, not three. Pick not revisited
+<tr><td>Front wheels lift at about 21 N on the CHAMBER<td>Full-robot review<td><b>Not fixed.</b> Optional steel weight at the front raises it to about 31 N
+<tr><td>LEVEL 3 climbs did not work<td>Kill-round reviews<td>Every concept dropped to LEVEL 2
+<tr><td>Wrist stop screw and arm hub too weak<td>Part reviews, by calculation<td>Both redesigned; estimated safety factors about 2.0 and 1.8
+<tr><td>The two lift motors did not fit end to end<td>Reviews<td>Both gear one shaft, with a faster ratio
+<tr><td>At the CHAMBER the arm gave way at about 12 N and took it for a jam, so most SPECIMENS would have failed<td>Code review, after 105 tests had passed<td>Holds 30 N in simulation
+</table>
+
+<h2>Not proven yet</h2>
+<p>Nothing has been printed, built or run. Friction, grip, plastic strength, every time and success rate, and the positions of the BASKETS, RUNGS and barrier (read from pictures) are assumed. The slides have no load rating. It can tip backward at about 0.3 g with the lift up; software limits it to 0.2 g. The longest AUTO takes about 28.2 s in simulation, leaving 1.3 s. Loose SAMPLES can run under the front, a penalty risk the drivers must watch. Whether AUTO pieces count again at the end of the match is also open.</p>
+<p><b>Test first, in this order:</b></p>
+<ol>
+<li><b>CLIP force</b>, on a 1.05 in pipe with a spring scale, 10 CLIPS, keep the highest. 20 N or less: carry on. 20 to 30 N: add the front weight (over 25 N, also plan a stronger arm motor). Over 30 N: <b>stop</b>; the robot tips instead of scoring SPECIMENS.</li>
+<li>The distance from the barrier's face to the lower RUNG, before cutting the hooks.</li>
+<li>Print the claw and wrist only; grip a SAMPLE and snap a real CLIP onto a pipe.</li>
+<li>Hang 20 kg on the hooks before the robot hangs itself.</li>
+<li>Wheels off the floor: motor directions, servo positions, touch sensors. Then arm sag, braking with the lift up, a low climb over padding, and real AUTO time.</li>
+</ol>
+
+<h2>Tokens</h2>
+<p>Tokens are the units of text the run's computer work is billed in. Rereading is most of it, 91% of the total, and is billed far lower than new text.</p>
+<!--TOKENS-->
