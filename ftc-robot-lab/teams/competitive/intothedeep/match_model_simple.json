@@ -1,0 +1,193 @@
+{
+ "periods": {
+  "auto": 30,
+  "driver": 120
+ },
+ "parameters": {
+  "auto_counts": {
+   "low": 1,
+   "mid": 2,
+   "high": 2,
+   "status": "assumed",
+   "why": "gaps.md range, used exactly: times an AUTO element left in place is counted (gap 1)"
+  },
+  "auto_s_total": {
+   "value": 30,
+   "status": "sourced",
+   "source": "score-01"
+  },
+  "teleop_s_total": {
+   "value": 120,
+   "status": "sourced",
+   "source": "score-03"
+  },
+  "spike_yellow": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-59 (one per mark, gaps 13); our half is the blue side, score-103"
+  },
+  "spike_own": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-57 (one per mark, gaps 13)"
+  },
+  "outside_own": {
+   "value": 2,
+   "status": "sourced",
+   "source": "score-61"
+  },
+  "spd": {
+   "low": 25,
+   "mid": 35,
+   "high": 45,
+   "status": "assumed",
+   "why": "average in/s on short TELEOP hops including accelerating and stopping; competitive team with mecanum wheels (brief-02, brief-10) on a 12 ft field"
+  },
+  "auto_spd": {
+   "low": 20,
+   "mid": 28,
+   "high": 38,
+   "status": "assumed",
+   "why": "autonomous paths run slower than driven ones to stay accurate"
+  },
+  "drop_s": {
+   "low": 1.5,
+   "mid": 1.0,
+   "high": 0.5,
+   "status": "assumed",
+   "why": "set a SAMPLE down anywhere in the 36.6 x 13.1 in OBSERVATION ZONE"
+  },
+  "pts_net": {
+   "value": 2,
+   "status": "sourced",
+   "source": "score-08, score-15"
+  },
+  "pts_park": {
+   "value": 3,
+   "status": "sourced",
+   "source": "score-07, score-14"
+  },
+  "outside_neutral": {
+   "value": 2,
+   "status": "sourced",
+   "source": "score-60"
+  },
+  "d_start_net": {
+   "value": 23,
+   "status": "assumed",
+   "why": "inches; start pose to just inside the NET ZONE pushing the preload (field.md)"
+  },
+  "d_spike_net": {
+   "value": 22,
+   "status": "assumed",
+   "why": "inches; yellow SPIKE MARKS to the NET ZONE corner (field.md)"
+  },
+  "d_own_net": {
+   "value": 118,
+   "status": "assumed",
+   "why": "inches; own SPIKE MARKS on B1 to the NET ZONE (field.md)"
+  },
+  "d_obs_net": {
+   "value": 113,
+   "status": "assumed",
+   "why": "inches; OBSERVATION ZONE to NET ZONE (field.md)"
+  },
+  "push_gather_s": {
+   "low": 3.0,
+   "mid": 2.0,
+   "high": 1.0,
+   "status": "assumed",
+   "why": "get behind one loose SAMPLE and square up, with a flat bumper and no mechanism"
+  },
+  "push_ok": {
+   "low": 0.65,
+   "mid": 0.8,
+   "high": 0.9,
+   "status": "assumed",
+   "why": "a pushed SAMPLE ends at least partly in the NET ZONE (score-31); long pushes can lose it"
+  },
+  "park_ok": {
+   "low": 0.9,
+   "mid": 0.95,
+   "high": 1.0,
+   "status": "assumed",
+   "why": "partly inside the zone is enough (score-39)"
+  }
+ },
+ "plan": [
+  {
+   "period": "auto",
+   "action": "Push preload into NET ZONE",
+   "seconds": "pre_s",
+   "points": "push_ok*pts_net*auto_counts",
+   "let": {
+    "pre_s": "d_start_net/auto_spd + drop_s"
+   }
+  },
+  {
+   "period": "auto",
+   "action": "Push yellow SPIKE MARK SAMPLES into NET ZONE",
+   "seconds": "n_a*acyc",
+   "points": "n_a*push_ok*pts_net*auto_counts",
+   "let": {
+    "acyc": "2*d_spike_net/auto_spd + push_gather_s",
+    "park_s": "d_obs_net/auto_spd",
+    "n_a": "max(0, min(spike_yellow, floor((auto_s_total - pre_s - park_s)/acyc)))"
+   }
+  },
+  {
+   "period": "auto",
+   "action": "Push own SPIKE MARK SAMPLES the length of the field",
+   "seconds": "n_b*bc",
+   "points": "n_b*push_ok*pts_net*auto_counts",
+   "let": {
+    "bc": "2*d_own_net/auto_spd + push_gather_s",
+    "n_b": "max(0, min(spike_own, floor((auto_s_total - pre_s - n_a*acyc - park_s)/bc)))"
+   }
+  },
+  {
+   "period": "auto",
+   "action": "Park in OBSERVATION ZONE",
+   "seconds": "park_s",
+   "points": "park_ok*pts_park"
+  },
+  {
+   "period": "driver",
+   "action": "Push leftover yellow SPIKE MARK SAMPLES",
+   "seconds": "n1*c1",
+   "points": "n1*push_ok*pts_net",
+   "let": {
+    "end_s": "d_obs_net/spd",
+    "T": "teleop_s_total - end_s",
+    "c1": "2*d_spike_net/spd + push_gather_s",
+    "n1": "max(0, min(spike_yellow - n_a, floor(T/c1)))"
+   }
+  },
+  {
+   "period": "driver",
+   "action": "Push off-field SAMPLES (handed in at the OBSERVATION ZONE)",
+   "seconds": "n2*c2",
+   "points": "n2*push_ok*pts_net",
+   "let": {
+    "c2": "2*d_obs_net/spd + push_gather_s",
+    "n2": "max(0, min(outside_own + outside_neutral - 1, floor((T - n1*c1)/c2)))"
+   }
+  },
+  {
+   "period": "driver",
+   "action": "Push own SPIKE MARK SAMPLES the length of the field",
+   "seconds": "n3*c3",
+   "points": "n3*push_ok*pts_net",
+   "let": {
+    "c3": "2*d_own_net/spd + push_gather_s",
+    "n3": "max(0, min(spike_own - n_b, floor((T - n1*c1 - n2*c2)/c3)))"
+   }
+  },
+  {
+   "period": "driver",
+   "action": "Park in OBSERVATION ZONE",
+   "seconds": "end_s",
+   "points": "park_ok*pts_park"
+  }
+ ]
+}
