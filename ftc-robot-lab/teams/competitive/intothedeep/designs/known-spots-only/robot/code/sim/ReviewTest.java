@@ -304,6 +304,43 @@ public class ReviewTest {
         snapsAgainThenOpens(r, "a D-pad move");
     }
 
+    /** From one pose to another with a slow arm, SCORE pressed once the lift is there and the arm is not. */
+    private static Rig scoreWithTheArmStillMoving(String from, String to, double lift, double arm) throws Exception {
+        Rig r = at(from);
+        r.s.motor("arm").top = from.equals("HANG_UP") ? 320 : 300;     // slow, but inside its time limit
+        ButtonTest.press(r, to);
+        r.check(r.until(() -> Math.abs(r.lift - lift) <= 4, 3), "row 7: the lift never reached " + lift);
+        r.run(0.1);
+        r.check(Math.abs(r.arm - arm) > 8 && r.warn().isEmpty(), "row 7: set-up: the arm should still be on its way to " + arm);
+        double travelled = r.fwdMm;
+        r.score();
+        r.check(r.until(() -> Math.abs(r.arm - arm) <= 2, 3), "row 7: the arm never reached " + arm);
+        r.run(1.5);
+        r.check(r.clawClosed() && Math.abs(r.lift - lift) <= 6 && Math.abs(r.fwdMm - travelled) < 5 && r.warn().isEmpty(),
+                "row 7: SCORE at " + to + " before the arm arrived should do nothing, then or later");
+        return r;
+    }
+
+    public void scoreAtBasketWaitsForTheArm() throws Exception {
+        Rig r = scoreWithTheArmStillMoving("FLOOR", "BASKET", 688, 55);
+        r.score();
+        r.check(r.until(r::clawOpen, 1), "row 7: a new press once the arm is there should open at BASKET");
+    }
+
+    public void scoreAtChamberWaitsForTheArm() throws Exception {
+        Rig r = scoreWithTheArmStillMoving("BASKET", "CHAMBER", 595, -46.6);
+        r.score();
+        r.run(2);
+        r.check(Math.abs(r.lift - 506) <= 10 && r.clawClosed(), "row 7: a new press once the arm is there should snap at CHAMBER");
+    }
+
+    public void scoreAtFloorWaitsForTheArm() throws Exception {
+        Rig r = scoreWithTheArmStillMoving("HANG_UP", "FLOOR", 8, -41);   // arm has 131 deg to go
+        r.score();
+        r.run(1);
+        r.check(r.clawOpen(), "row 7: a new press once the arm is there should open at FLOOR");
+    }
+
     // ---- row 8: slower with the lift up ----
     public void withTheLiftUpTheSticksReachAThirdOfDriveMax() throws Exception {
         for (String p : new String[] {"CHAMBER", "BASKET", "HANG_UP", "WALL"}) {

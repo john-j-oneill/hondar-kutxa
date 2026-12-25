@@ -34,7 +34,7 @@ The rules review found nothing illegal. The likeliest penalty is G410: carrying 
 
 ## The tests, and what they can't show
 
-I planted 22 bugs in copies, one at a time. 21 made tests fail. The one that didn't was SCORE no longer waiting for the arm; tests were added for it.
+I planted 22 bugs in copies, one at a time. 21 made tests fail. The one that didn't was SCORE no longer waiting for the arm; three tests were added, and they catch it. There are 146 tests now.
 
 The first plan left out the arm's weight and the pipe's push, so the first tests did too. Planting bugs checks the tests against the plan. Only the reviewers found what the plan itself had missed.
 
