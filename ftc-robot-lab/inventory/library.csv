@@ -1,12 +1,18 @@
 part_number,file,url,inside_zip,sha256
 1309-0016-2005,1309-0016-2005.STEP,https://www.gobilda.com/content/step_files/1309-0016-2005.zip,1309-0016-2005 assembly.STEP,775232fdce214f09d62fd1a905d9821aec5a8cc5e9de08d591d9ca134197e4d4
+2106-4008-3360,2106-4008-3360.STEP,https://www.gobilda.com/content/step_files/2106-4008-3360.zip,2106-4008-3360.step,60e4cb624f4b29526a02fd320d5495bea0f41d0dca8eb3c7700b0738d0702f21
+3210-0004-0004,3210-0004-0004_3210-0004-0004-(Extended).STEP,https://www.gobilda.com/content/step_files/3210-0004-0004.zip,3210-0004-0004 (Extended).step,3d32edf36fc322ed64fa60d3bc374fab0f85092aa54bb9e1f2d6a76ae2146075
+3210-0004-0004,3210-0004-0004_3210-0004-0004-(Retracted).STEP,https://www.gobilda.com/content/step_files/3210-0004-0004.zip,3210-0004-0004 (Retracted).step,99ad989fc245470947652a24f84362e3038d029a443b99738bd87fa7a3434b9e
 3213-3606-0002,3213-3606-0002_3606-0000-0096.STEP,https://www.gobilda.com/content/step_files/3213-3606-0002.zip,3213-3606-0002/3606-0000-0096 assembly.STEP,c4fc0969f6db67ca760b07eed74a4fe315e38ebf34bd1e2cbda32d8ec6b04bef
 3213-3606-0002,3213-3606-0002_3606-0100-0096.STEP,https://www.gobilda.com/content/step_files/3213-3606-0002.zip,3213-3606-0002/3606-0100-0096 assembly.STEP,604a7505d6c8156b4f847d56cb4b983a3c7475ff89df2355dffbbcc0fc488535
+4007-2005-4008,4007-2005-4008.STEP,https://www.gobilda.com/content/step_files/4007-2005-4008.zip,4007-2005-4008.step,3f8da16c2dd1dded0a773c861cf935ce75d85fce525f6705e8def15a83cb2086
 REV-31-1153,REV-31-1153.STEP,https://www.revrobotics.com/content/cad/REV-31-1153.STEP,,f279f9daa954b9fc9aea96b64ced51bc4d37f09599725e37138f1cb06c5ac85e
 REV-31-1153,REV-31-1153.pdf,https://www.revrobotics.com/content/docs/REV-31-1153-DR.pdf,,b201307bff4a56fb807e65c75b4e8059f83cc733f151cf70721b0f132729c1b8
 REV-31-1302,REV-31-1302.STEP,https://www.revrobotics.com/content/cad/REV-31-1302.STEP,,561422cad03c45d1d0de698b027d9dbb5b896be6011388a708e5954204263bde
 REV-31-1302,REV-31-1302.pdf,https://www.revrobotics.com/content/docs/REV-31-1302-DR.pdf,,14baa111f2561f929072da520f455ed885e189dd0f336802cafa70bd035d5f11
 REV-31-1387,REV-31-1387.STEP,https://www.revrobotics.com/content/cad/REV-31-1387.STEP,,594e201a3b264ae205a91fd6bf4934941d79d22eb8c25c9c6d1b806afa5b2cc4
+REV-31-1425,REV-31-1425.STEP,https://www.revrobotics.com/content/cad/REV-31-1425.STEP,,7791adf5807288e7274d4f3633adb187838fc00ed15459d9a430afa4eb69d4b2
+REV-31-1425,REV-31-1425.pdf,https://www.revrobotics.com/content/docs/REV-31-1425-DR.pdf,,c4057787a2b4eb3495b3e057afc8070651da071b70853e602d4a53283749d4ea
 REV-31-1557,REV-31-1557.STEP,https://www.revrobotics.com/content/cad/REV-31-1557.STEP,,d618efeb64ecddcb4cb09ac8e00946dead395f359a339daeab5a12ec73e4f80a
 REV-31-1557,REV-31-1557.pdf,https://www.revrobotics.com/content/docs/REV-31-1557-DR.pdf,,5c3cf6fda15704f4ba86a07153b9aea7ea3e7eb445946d89d546e547ee3a4463
 REV-31-1595,REV-31-1595.STEP,https://www.revrobotics.com/content/cad/REV-31-1595.STEP,,49f7e6052dfff89e0b7b984c111cdce2ff378133d1442694fc2b6398e9be72b8
@@ -33,6 +39,7 @@ REV-41-1335,REV-41-1335.STEP,https://www.revrobotics.com/content/cad/REV-41-1335
 REV-41-1338,REV-41-1338.STEP,https://www.revrobotics.com/content/cad/REV-41-1338.STEP,,e5c18114dcc16d9dd2804e39078488802cd3c5e0ed12093357a43bc2b2e65335
 REV-41-1339,REV-41-1339.STEP,https://www.revrobotics.com/content/cad/REV-41-1339.STEP,,37fd7406e61a34e01a6031479e0c4615d15f9fcd4f150301187825e7f6da51df
 REV-41-1340,REV-41-1340.STEP,https://www.revrobotics.com/content/cad/REV-41-1340.STEP,,084f92ebbd17252256351e28e24f0e3793d0370068c30251a17bcb8102b9e2a9
+REV-41-1343,REV-41-1343.STEP,https://www.revrobotics.com/content/cad/REV-41-1343.STEP,,fd8cdc2e261a92bc6023333d2bf037393233d702df33849d1800cb91745859c0
 REV-41-1347,REV-41-1347.STEP,https://www.revrobotics.com/content/cad/REV-41-1347.STEP,,13010a8bb86ae6438ba44a326f168cb55fea710e13854c36ce66e6b30d09807a
 REV-41-1348,REV-41-1348.STEP,https://www.revrobotics.com/content/cad/REV-41-1348.STEP,,0eea20068b587c8716309dbe91bb91aac2ed2fdf398670202eb18d5034ee0239
 REV-41-1349,REV-41-1349.STEP,https://www.revrobotics.com/content/cad/REV-41-1349.STEP,,e52f87302ca3809718ae19064a79a7258dbbe282bcbbf58e14209deb39bb9378
@@ -46,9 +53,15 @@ REV-41-1600,REV-41-1600.pdf,https://www.revrobotics.com/content/docs/REV-41-1600
 REV-41-1603,REV-41-1603.STEP,https://www.revrobotics.com/content/cad/REV-41-1600-ALL-PARTS.zip,REV-41-1600-ALL-PARTS/REV-41-1603.STEP,1c350b3e3988759cdc5658ed434325c67863e70102ee36d9f8dde7ef0648e893
 REV-41-1604,REV-41-1604.STEP,https://www.revrobotics.com/content/cad/REV-41-1600-ALL-PARTS.zip,REV-41-1600-ALL-PARTS/REV-41-1604.STEP,cd737b615787ed7b8d3c20631712aabdccb619c9eedf9409444fec4243b35068
 REV-41-1607,REV-41-1607.STEP,https://www.revrobotics.com/content/cad/REV-41-1600-ALL-PARTS.zip,REV-41-1600-ALL-PARTS/REV-41-1607.STEP,2f2e2bdd811c36e295569f0606c4f5ab0e148179555918a18a7fec7b2b04fa58
+REV-41-1656,REV-41-1656.STEP,https://www.revrobotics.com/content/cad/REV-41-1656.STEP,,aa108605ef55b8e8aec4eedfc491316a551644390b72eef856e50955e72fc42f
+REV-41-1656,REV-41-1656.pdf,https://www.revrobotics.com/content/docs/REV-41-1656-DR.pdf,,d8f59707563b874bdede1d0f245952b6246e04096d1b3bd7746067527db84b8c
+REV-41-1657,REV-41-1657.STEP,https://www.revrobotics.com/content/cad/REV-41-1657.STEP,,4e6f4fc1ca72d1dbb975e5f480bc81b1882c3b7b2c3298a7c350a8fe7b69b2bd
+REV-41-1657,REV-41-1657.pdf,https://www.revrobotics.com/content/docs/REV-41-1657-DR.pdf,,da822fce623b06538b64c3f670452c8175489cb56b4eec62250773c8e3717409
 REV-41-1820,REV-41-1820.STEP,https://www.revrobotics.com/content/cad/REV-41-1820.STEP,,deec0ed5b4aec0eb7fc49ec4eb7c99d535ae6831622ca0f3da3222f146451f08
 REV-41-1820,REV-41-1820.pdf,https://www.revrobotics.com/content/docs/REV-41-1820-DR.pdf,,712cd947f25d7d15ae9455c313597bc2d963ae9921c67de8ad8aa0e8756926cc
 REV-41-1828,REV-41-1828.STEP,https://www.revrobotics.com/content/cad/REV-41-1828.STEP,,63dce40b36e4b0a0861457d4cfe6fdfe29c89a34d4b5d2edbc04ecb47e1d3254
 REV-41-1828,REV-41-1828.pdf,https://www.revrobotics.com/content/docs/REV-41-1828-DR.pdf,,7d9630779bbf3d05c24ae585b9ddbc9801cb652f01f39d7f39c4b4b50ff40c3b
+REV-41-1833,REV-41-1833.STEP,https://www.revrobotics.com/content/cad/REV-41-1833.STEP,,0cedb56155aa3262a8fb68bceaaa4367255de8f215b3b427fb868441d3e823d4
+REV-41-1833,REV-41-1833.pdf,https://www.revrobotics.com/content/docs/REV-41-1833-DR.pdf,,ff17f2846d333137295a102ad177e126f6be3cedcf2d5be4842a056f66a29641
 REV-41-3334,REV-41-3334.STEP,https://www.revrobotics.com/content/cad/REV-41-3334.STEP,,382358c9ee2b4724baf9108be4b85bcb5909fb84ac7a668f8a4abeab1c25f07e
 REV-41-3334,REV-41-3334.pdf,https://www.revrobotics.com/content/docs/REV-41-3334-3336-DR.PDF,,bc73e266fb0f0e73bf1fcc2ce3e0f39fa6dabcd2d67940308490232a422f980c
