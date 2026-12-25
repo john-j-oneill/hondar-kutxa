@@ -54,39 +54,70 @@ def clash(h, a):
 corners = [(0,0),(LEN,0),(LEN,TOP),(4,TOP),(0,7)]   # nothing is built above the line (0,7)-(4,17)
 MASS = 12.5*9.81
 def low_point(h, a): return 36 + min(world(c,h,a)[1] for c in corners)
+def closest(p, a0, a1):
+    t = max(0, min(1, ((p[0]-a0[0])*(a1[0]-a0[0])+(p[1]-a0[1])*(a1[1]-a0[1]))/((a1[0]-a0[0])**2+(a1[1]-a0[1])**2)))
+    return (a0[0]+t*(a1[0]-a0[0]), a0[1]+t*(a1[1]-a0[1]))
+def loads(h, a, uc, zc_):
+    """Low rung push R (N) and bending at the slide base (Nm, both slides). No friction, no swing."""
+    q = local(RUNG, h, a)
+    parts = [(closest(q,p0,p1), RR) for p0,p1 in zip(corners, corners[1:]+corners[:1])]
+    parts.append((closest(q,(line(BASE),BASE),(line(h[1]),h[1])), RR+0.75))
+    c, r = min(parts, key=lambda x: math.dist(q,x[0])-x[1])
+    R, F = 0.0, (0.0, -MASS)
+    if math.dist(q,c)-r < 0.15:
+        w0, w1 = world(q,h,a), world(c,h,a); d = math.dist(w0,w1); n = ((w1[0]-w0[0])/d, (w1[1]-w0[1])/d)
+        xc = world((uc,zc_),h,a)[0]
+        if abs(n[0]) > 0.1 and xc*n[0] > 0:
+            R = MASS*xc/(16.5*n[0]); F = (R*n[0], R*n[1]-MASS)   # force the hook puts on the slides
+    b = world((line(BASE),BASE),h,a)
+    return R, abs((-b[0])*F[1] - (-b[1])*F[0])*0.0254
 STEP = math.radians(0.25)
-for uc, zc_ in ((8,6),(7,5),(10,7)):
-    print("\nclimb, centre of mass u %.0f z %.0f (carriage lowered in 0.05 in steps, pose followed continuously)" % (uc, zc_))
-    print(" zc  hook_u  pitch  free  lowest_z  slide_moment_Nm  jumped")
-    a, z, worst, jumps, marks = 0.0, 37.5, 0, 0, [37.5,35,32,29,26,23,20,17,14,11,9]
-    while z >= 8.99:
-        h = (line(z)-S, z); a0 = math.atan2(uc-h[0], z-zc_); jumped = ""
-        if clash(h,a):                  # the rung pushes the chassis: smallest turn that clears it
+ZSTOP = 29.0                            # carriage height where the climb stops
+def climb(uc, zc_, show=False, rung=(0.0,-16.5)):
+    global RUNG
+    RUNG = rung
+    a, z, peak, R_max, off = 0.0, 37.5, 0, 0, None
+    while z >= ZSTOP-1e-9:
+        h = (line(z)-S, z); a0 = math.atan2(uc-h[0], z-zc_)
+        if clash(h,a):
             d = next(k*s*STEP for k in range(1,720) for s in (-1,1) if not clash(h,a+k*s*STEP))
+            assert abs(d) < math.radians(6), "jam at zc %.1f" % z
             a += d
-            if abs(d) > math.radians(5): jumps += 1; jumped = "JAM %.0f deg" % math.degrees(d)
-        while abs(a0-a) > STEP:         # swing toward hanging free until the rung or floor stops it
+        while abs(a0-a) > STEP:
             n = a + math.copysign(STEP, a0-a)
             if clash(h,n) or (low_point(h,n) < 0 and low_point(h,n) < low_point(h,a)): break
             a = n
         low = low_point(h,a)
-        M = MASS*abs(math.sin(a-math.radians(13)))*(z-BASE)*0.0254
-        if low > 0: worst = max(worst, M)
-        if (marks and z <= marks[0]+1e-9) or jumped:
-            if marks and z <= marks[0]+1e-9: marks.pop(0)
-            print("%5.1f %6.1f %6.0f %5.0f %8.1f %8.0f   %s" % (z, h[0], math.degrees(a), math.degrees(a0), low, M, jumped))
+        R, M = loads(h,a,uc,zc_)
+        if low > 0.2: peak = max(peak,M); R_max = max(R_max,R)
+        if show and min(abs(z-v) for v in (37.5,35,33,31,29)) < 0.02:
+            print("%5.1f %6.1f %5.0f %9.1f " % (z, h[0], math.degrees(a), low) + ("%10.0f %12.0f" % (R, M) if low > 0.2 else "  (still on the tiles)"))
         z = round(z-0.05, 2)
-    print("final lowest point %.1f (needs > 20); worst slide-base moment off floor %.0f Nm for the pair; jams %d" % (low, worst, jumps))
-h = (line(9)-S, 9)
-print("\nfarthest point of the chassis box below or beside the final hook: %.1f -> lowest possible %.1f at any pitch"
-      % (max(math.dist(h,c) for c in corners[:2]), 36-max(math.dist(h,c) for c in corners[:2])))
-print("slide line at low-rung height (z 19.5): u %.1f, rung at u %.1f" % (line(19.5), line(37.5)-S))
+    return low, math.degrees(a), peak, R_max
 
-# lift force. HD Hex 0.105 Nm, 6000 rpm, 8.5 A stall (sourced); ratio (68/13)^2; efficiency 0.8 assumed
+print("\nLEVEL 2 on the HIGH RUNG (robot may touch it from the tiles: score-47 limits LEVEL 3 only)")
+print(" zc  hook_u pitch  lowest_z  rung_push_N  slide_moment_Nm")
+climb(8,6,True)
+for uc,zc_ in ((7,5),(8,6),(10,7)):
+    low,a,M,R = climb(uc,zc_)
+    print("centre of mass u %2.0f z %.0f: ends %.1f in off the tiles, pitch %.0f, peak rung push %.0f N, peak slide bending %.0f Nm (pair)" % (uc,zc_,low,a,R,M))
+h_end = (line(ZSTOP)-S, ZSTOP)
+print("rear face from field centre line: y %.1f (rung 14.4 + 1.0); SUBMERSIBLE ZONE edge 13.75, barrier outer 14.75" % (14.4 - (line(37.5)-S)))
+print("pull: %.1f in of carriage travel" % (37.5-ZSTOP))
+
+# motor. HD Hex 0.105 Nm, 6000 rpm, 8.5 A stall (sourced); ratio (68/13)^2; efficiency 0.8 assumed
 ratio = (68/13)**2; stall = 0.105*ratio*0.8; r = 0.120/(2*math.pi)
-need = MASS/2*r
-print("\nclimb: %.0f N, %.2f Nm per motor of %.2f Nm (%.0f%%), about %.1f A each; drive %.2f m/s -> 28.5 in in %.1f s"
-      % (MASS, need, stall, 100*need/stall, 0.4+8.1*need/stall, (6000/ratio)*(1-need/stall)*0.12/60, 28.5*0.0254/((6000/ratio)*(1-need/stall)*0.12/60)))
+need = MASS/2*r; v = (6000/ratio)*(1-need/stall)*0.12/60
+print("climb: %.0f N, %.2f Nm per motor of %.2f Nm (%.0f%%), about %.1f A each, friction not included; %.1f s"
+      % (MASS, need, stall, 100*need/stall, 0.4+8.1*need/stall, (37.5-ZSTOP)*0.0254/v))
 print("ratchet tooth force at 30 mm radius: %.0f N" % (MASS*r/0.030))
+
+# AUTO LEVEL 1: front first, chassis against the barrier, arm level forward, claw resting on the LOW RUNG
+zc = 20.5; tip = line(zc)+D+L; jaw = tip+0.5
+print("\nAUTO touch: claw z %.1f, reaches u %.2f (%.2f past the front face)" % (zc, jaw, jaw-LEN))
+for y in (13.4, 14.4, 15.4):
+    centre = LEN + (14.75 - y)          # rung centre, front face on the barrier
+    print("  rung at y %.1f: rung spans u %.2f to %.2f -> %s; chassis inner face y 14.75 (outside the zone)" % (y, centre-0.5, centre+0.5, "touches" if jaw >= centre-0.5 else "MISSES"))
+
 # arm. servo 13.5 kg-cm at 6 V (sourced), about 5/6 of that at the hub's 5 V (assumed)
 M = 9.81*(0.22*0.16+0.08*0.09); print("arm moment %.2f Nm of %.2f Nm from two servos" % (M, 2*13.5*0.0981*5/6))

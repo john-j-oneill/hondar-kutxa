@@ -233,12 +233,13 @@
  "airborne": true,
  "software": [
   "field-centric mecanum drive",
-  "lift presets: hand-over, low basket, high basket, chamber, climb; soft limits",
+  "lift presets: hand-over, low basket, high basket, chamber, AUTO touch, climb; soft limits",
   "arm and wrist presets tied to lift height",
-  "one-button hand-over with colour check",
+  "one-button hand-over",
+  "colour check rejects opponent SAMPLES; intake locked while the arm holds a piece",
   "intake reach and yaw from the gamepad",
   "AprilTag pose (webcam) for AUTO and basket approach",
-  "climb sequence: raise, wait for driver, retract, engage ratchet, motors off",
-  "AUTO: four yellow to HIGH BASKET then LOW RUNG touch"
+  "end: raise carriage to 37.5, driver backs until pads touch the HIGH RUNG, retract to 29 (ratchet clicks), motors off (LEVEL 2)",
+  "AUTO: four yellow to HIGH BASKET, then claw rests on the LOW RUNG (LEVEL 1); OpMode ends inside 30 s"
  ]
 }
