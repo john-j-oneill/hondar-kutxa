@@ -1,143 +1,163 @@
 #!/usr/bin/env python3
-"""Side-view geometry and statics. u: inches forward from the chassis rear face; z: up. All inputs assumed unless noted."""
-from math import sin, cos, radians as r, degrees, atan2, hypot, asin
-P = (6.0, 6.5)                 # tower tilt axis
-S_H, B = 6.0, 3.5              # slide-hook: distance up the tower at e=0, offset behind the tower axis
-S_A, F = 4.5, 1.5              # arm pivot: up the tower at e=0, offset in front
-L = 13.0                       # arm pivot to claw centre
-C = (-1.0, 11.0)               # chassis hook seat
-LEN = 14.0                     # chassis length
-WR = 1.48                      # sourced: 75 mm wheel radius
-TRAVEL = 27.4                  # sourced: 696 mm, 3210-0004-0004
-RET = 11.34                    # sourced: 288 mm retracted
-LOW, HIGH = 20.0, 36.0         # rung tops (field-34, 35)
+"""Side-view geometry, the whole of each move, and statics. u: inches forward of the chassis rear face; z: up.
+Fixed vertical tower, arm, claw, LEVEL 2 hang. Inputs are assumed unless marked sourced."""
+from math import sin, cos, tan, acos, atan2, radians as r, degrees, hypot, pi
 
-def axis(b): return (-sin(r(b)), cos(r(b))), (-cos(r(b)), -sin(r(b)))
-def tower(b, s, off):          # point s up the tower, off behind it
-    a, n = axis(b); return (P[0]+s*a[0]+off*n[0], P[1]+s*a[1]+off*n[1])
-def H(b, e): return tower(b, S_H+e, B)
-def A(b, e): return tower(b, S_A+e, -F)
-def claw(b, e, th): a = A(b, e); return (a[0]+L*cos(r(th)), a[1]+L*sin(r(th)))
+LEN, W_HALF, WR = 13.0, 8.25, 1.48          # chassis length, half width; sourced wheel radius (75 mm)
+TU = 3.5                                    # tower axis
+PZ = 6.0                                    # slide pulley axis height (bottom of slides)
+RET, TRAVEL = 11.34, 27.4                   # sourced: 288 mm retracted, 696 mm travel
+AU, AZ, L = 5.0, 10.5, 15.0                 # arm pivot at lift 0, arm pivot to claw centre
+HU, HZ = -0.5, 7.0                         # hang hook seat at lift 0
+STUB_U, STUB_Z = 16.25, 1.75                 # wall stub tips
+HOOK_REAR = -1.0
+D = 0.94                                    # stub tips this far past the claw centre (from the BASKET corner)
+TH = degrees(acos((STUB_U-D-AU)/L))         # the arm's two working angles are +TH and -TH
+START, START_E = -44.0, 0.25                # arm angle and lift at the start
 
-def cg(b, e, th):
-    a = A(b, e); arm = (a[0]+0.55*L*cos(r(th)), a[1]+0.55*L*sin(r(th)))
-    parts = [(3.8, (7.0, 2.8)), (1.0, (2.0, 4.0)),           # chassis+drive; battery+hubs
-             (0.9, (3.0, 4.5)), (0.5, (1.0, 8.0)),           # lift motors+spool; hook posts+tilt motor
-             (2.5, tower(b, 5.6+0.45*e, 0)),                 # two slides (1.22 kg each, sourced)
-             (0.45, a), (0.45, arm)]                         # carriage+arm motor; arm+claw
-    m = sum(x for x, _ in parts)
-    return m, (sum(x*p[0] for x, p in parts)/m, sum(x*p[1] for x, p in parts)/m)
+def claw(e, th): return (AU + L*cos(r(th)), AZ + e + L*sin(r(th)))
+def pivot(e): return (AU, AZ + e)
+def seg(p, a, b):
+    dx, dz = b[0]-a[0], b[1]-a[1]
+    t = max(0, min(1, ((p[0]-a[0])*dx + (p[1]-a[1])*dz)/((dx*dx+dz*dz) or 1)))
+    return hypot(p[0]-a[0]-t*dx, p[1]-a[1]-t*dz)
+def steps(a, b, n=60): return [a + (b-a)*i/n for i in range(n+1)]
 
-def rot(v, t):                 # pitch nose-down by t
-    return (v[0]*cos(t)+v[1]*sin(t), -v[0]*sin(t)+v[1]*cos(t))
-def hang(sup, g): return atan2(g[0]-sup[0], -(g[1]-sup[1]))
-def world(p, sup, t, rung): v = rot((p[0]-sup[0], p[1]-sup[1]), t); return (v[0], rung+v[1])
-def body(b, e, th):            # outline points that could be lowest
-    pts = [(0,0.6),(LEN,1.0),(LEN,4),(0,4),(C[0],C[1]),tower(b,0,1),tower(b,0,-1)]
-    c = claw(b,e,th); pts += [(c[0],c[1]-1), (c[0]+0.8,c[1])]
-    pts += [tower(b, RET+e, 0.6), tower(b, RET+e, -0.6)]
+PRESET = {n: (round(z - AZ - L*sin(r(sg*TH)), 1), sg*TH) for n, z, sg in
+          (("FLOOR", 0.7, -1), ("WALL", 12.0, -1), ("CHAMBER", 31.0, 1), ("SNAPPED", 27.0, 1), ("BASKET", 47.5, 1))}
+CU = claw(0, TH)[0]                         # claw distance, the same in every preset
+ARM_HALF = 0.6
+
+def presets():
+    print("== presets (claw u is the same in all of them)")
+    for n, (e, th) in PRESET.items():
+        c = claw(e, th); print(f"  {n:8s} lift {e:4.1f}  arm {th:+5.1f}  claw u={c[0]:.2f} z={c[1]:.2f}")
+    c = claw(START_E, START); tip = max(c[0]+0.75, STUB_U)
+    print(f"start (lift {START_E}, arm {START}): claw u={c[0]:.1f} z={c[1]:.1f}; length {tip-HOOK_REAR:.2f}; width {2*W_HALF}; height {PZ+RET+START_E:.2f} (18 max)")
+    print(f"furthest reach, arm level: claw tip u={AU+L+0.75:.1f}, length {AU+L+0.75-HOOK_REAR:.1f} (42 max): the arm cannot reach farther, no software limit needed")
+    print(f"stub tips {STUB_U-CU:.2f} past the claw; travel margin at BASKET {TRAVEL-PRESET['BASKET'][0]:.1f}")
+
+def moves():
+    print("== whole moves: least clearance over each move, in (negative = hits)")
+    e, th = PRESET["CHAMBER"]; c = claw(e, th)
+    arm = min(seg((CU+x, top-0.525), pivot(e), c) - 0.525 - ARM_HALF for x in steps(10, 0, 200) for top in (26.0, 13.0) if x > 1.5 or top < 20)
+    print(f"  CHAMBER drive in from 10 short: arm to pipes {arm:.2f}; clip bottom above HIGH pipe {c[1]-0.75-2.5-26:.2f}")
+    print(f"  snap: claw {c[1]:.1f} down to {claw(*PRESET['SNAPPED'])[1]:.1f} (lift can go on down); arm to LOW pipe then {seg((CU,12.48), pivot(PRESET['SNAPPED'][0]), claw(*PRESET['SNAPPED']))-0.525-ARM_HALF:.2f}")
+    near = CU - 2.75; e, th = PRESET["BASKET"]; c = claw(e, th)
+    rim = min(seg((near+x, 43.0), pivot(e), c) - ARM_HALF for x in steps(10, 0, 400) if near+x < c[0]-0.3)
+    print(f"  BASKET drive in raised: arm over near rim {rim:.2f}; sample bottom over far lip (45) {c[1]-0.75-45:.2f}")
+    hit = [x for x in steps(0, e, 300) if claw(x, TH)[0] > near and 37 < claw(x, TH)[1] < 45]
+    print(f"  raising while already seated puts the claw through the basket (lift {hit[0]:.0f} to {hit[-1]:.0f}): so raise first, then drive in")
+    e, th = PRESET["WALL"]
+    print(f"  WALL drive in: jaw tip to wall face at the stop {STUB_U-(claw(e,th)[0]+0.75):.2f}; grab; raise 4 (claw z {claw(e+4,th)[1]:.1f}); back off 6")
+    print(f"  arm swing between -TH and +TH passes level: claw tip {AU+L+0.75-STUB_U:.1f} past the stubs, so back off 6 in first (software)")
+    # leaving a target: after the automatic back-off, lift moves first, then the arm swings
+    def swing(lift, pts):
+        return min(seg(p, pivot(lift), claw(lift, t)) - rr - ARM_HALF for t in steps(-TH, TH, 200) for p, rr in pts)
+    pipes = [((CU+6, 25.48), 0.525), ((CU+6, 12.48), 0.525)]
+    rims = [((CU-2.75+8, 43.0), 0), ((CU+2.75+8, 45.0), 0)]
+    print(f"  swing after CHAMBER back-off 6: at FLOOR lift {swing(PRESET['FLOOR'][0], pipes):.2f}, at WALL lift {swing(PRESET['WALL'][0], pipes):.2f} from the pipes")
+    drop = min(seg(p, pivot(x), claw(x, TH)) - ARM_HALF for x in steps(PRESET['FLOOR'][0], PRESET['BASKET'][0], 300) for p, _ in rims)
+    print(f"  lowering after BASKET back-off 8: {drop:.2f} from the rim")
+
+def arm_and_lift():
+    print("== arm, lift")
+    tq = 3.2*4; g = (0.30 + 0.15/2)*9.81*L*0.0254
+    arm_m = L*cos(r(TH))*0.0254
+    print(f"  Core Hex x 40/10: stall {tq:.1f} Nm; gravity load level {g:.2f} Nm = {100*g/tq:.0f}%; push held at CHAMBER {tq/arm_m:.0f} N")
+    per = 0.105*5.23*5.23; rp = 0.120/(2*pi)        # sourced stall, ratio; 120 mm per pulley turn
+    W = cg(0, 90)[0]*9.81
+    print(f"  lift: mass {W/9.81:.1f} kg, weight {W:.0f} N; two motors stall {2*per/rp:.0f} N = {100*W/(2*per/rp):.0f}% of stall")
+
+def cg(e, th):
+    a = pivot(e)
+    parts = [(3.8, (6.75, 2.8)), (1.0, (2.0, 4.0)),            # chassis+drive; battery+hubs
+             (0.9, (3.5, 6.0)), (0.3, (2.0, 7.0)),             # lift motors on the pulley axis; latch, brackets
+             (2.44, (TU, PZ + 5.6 + 0.45*e)),                  # two slides (1.22 kg each, sourced)
+             (0.45, a), (0.45, (a[0]+0.55*L*cos(r(th)), a[1]+0.55*L*sin(r(th))))]
+    m = sum(p for p, _ in parts)
+    return m, (sum(p*q[0] for p, q in parts)/m, sum(p*q[1] for p, q in parts)/m)
+
+# ---------- LEVEL 2: hook on LOW RUNG (top 20), arm straight up
+RUNG = 20.0
+def pose(e, shift=(0, 0)):
+    """Free hang from the hook: returns a function robot point -> world (x forward of the rung, z), and pitch."""
+    m, g = cg(e, 90); g = (g[0]+shift[0], g[1]+shift[1]); sup = (HU, HZ+e)
+    t = atan2(g[0]-sup[0], sup[1]-g[1])
+    def w(p):
+        du, dz = p[0]-sup[0], p[1]-sup[1]
+        return (du*cos(t)+dz*sin(t), RUNG - du*sin(t) + dz*cos(t))
+    return w, t
+def outline(e):
+    c = claw(e, 90)
+    pts = [(0, 0.6), (LEN, 1.0), (LEN, 5), (0, 5), (HOOK_REAR, HZ+e-1.2), (c[0], c[1]+0.75), (c[0]+1, c[1]),
+           (TU-0.6, PZ+RET+e), (TU+0.6, PZ+RET+e), (STUB_U, STUB_Z-0.25), (LEN, STUB_Z-0.25)]
     return pts
-def lowest(b,e,th,sup,t,rung):
-    low = min(world(p,sup,t,rung)[1] for p in body(b,e,th))
-    wheels = min(world(w,sup,t,rung)[1]-WR for w in ((WR,WR),(LEN-WR,WR)))
-    return min(low, wheels)
-def to_robot(w, sup, t, rung): # world point -> robot frame
-    v = rot((w[0], w[1]-rung), -t); return (sup[0]+v[0], sup[1]+v[1])
+def low_point(w, e):
+    low = min(w(p)[1] for p in outline(e))
+    return min(low, min(w((u, WR))[1]-WR for u in (WR, LEN-WR)))
+def climb():
+    print("== LEVEL 2 move: arm up, lift 15, back until the rear rail meets the barrier, retract")
+    e_up = 15.0
+    print(f"  hook seat {HZ+e_up:.1f} (lip bottom {HZ+e_up-1.2:.1f}, rung top {RUNG}); rear face to barrier at seat over rung: {(HU+0.35)*-1:.2f} clear")
+    off = None; bar = rung = 99; touch = []
+    for e in steps(e_up, 0, 520):
+        w, t = pose(e); low = low_point(w, e)
+        if low > 0 and off is None: off = e
+        if low <= 0:                      # front still down: pitch where the lowest point just touches the tiles
+            lo, hi = 0.0, t
+            for _ in range(30):
+                mid = (lo+hi)/2; sup = (HU, HZ+e)
+                w = lambda p, m=mid, s=sup: ((p[0]-s[0])*cos(m)+(p[1]-s[1])*sin(m), RUNG-(p[0]-s[0])*sin(m)+(p[1]-s[1])*cos(m))
+                if low_point(w, e) > 0: lo = mid
+                else: hi = mid
+        under = [(i*0.25, 0.6) for i in range(0, 4*13+1)] + [(0, z*0.25) for z in range(3, 21)]
+        deep = 0
+        for p in under + [(WR+WR*cos(a/8), WR+WR*sin(a/8)) for a in range(51)]:
+            x, z = w(p)
+            if -0.65 <= x <= 0.35 and z < 2.0:                  # SUBMERSIBLE barrier, 2 in high, face 0.35 out from the rung
+                deep = max(deep, 0.35-x)
+        if deep > 0: touch.append((e, deep))
+        for p in under:
+            x, z = w(p); rung = min(rung, hypot(x, z-(RUNG-0.5)) - 0.5)
+    for e in (15, 11, 8, 6, 4, 2, 0):
+        w, t = pose(e); low = low_point(w, e)
+        hr = seg((0, 16.0), (w(pivot(e))[0], w(pivot(e))[1]-RUNG), (w(claw(e, 90))[0], w(claw(e, 90))[1]-RUNG)) - 0.5 - ARM_HALF
+        print(f"  lift {e:4.1f}: free-hang pitch {degrees(t):4.1f}, lowest {low:5.1f}{' (front still resting on the tiles)' if low <= 0 else ''}; arm to HIGH RUNG {hr:.1f}")
+    print(f"  whole retraction: the LOW RUNG at least {rung:.1f}")
+    if touch: print(f"  rear wheels and rail press the barrier face from lift {max(t[0] for t in touch):.1f} to {min(t[0] for t in touch):.1f}, wanting to swing up to {max(t[1] for t in touch):.1f} in past it: they ride up it")
+    w, t = pose(0)
+    low = [w(p) for p in outline(0)+[(i*0.25,0.6) for i in range(53)]+[(0,z*0.25) for z in range(3,21)]]
+    near = [x-0.35 for x, z in low if z < 2.0]
+    print(f"  end: everything below barrier height is at least {min(near):.1f} in out from the barrier face" if near else "  end: nothing is below barrier height")
+    print(f"  clear of the tiles from lift {off:.1f} down")
+    w, t = pose(0)
+    print(f"  end: pitch {degrees(t):.0f}, lowest {low_point(w,0):.1f}; stub underside {w((STUB_U,STUB_Z-0.25))[1]:.1f}, front wheel {w((LEN-WR,WR))[1]-WR:.1f}")
+    for du, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        w, t = pose(0, (du, dz)); print(f"  CG off by u{du:+d} z{dz:+d}: lowest {low_point(w,0):.1f}, pitch {degrees(t):.0f}")
 
-print("== start box and reach (tower upright unless said)")
-for name,b,e,th in [("start, arm on floor",0,0,-50),("floor pickup",0,0,-50),("obs-zone drop",0,0,-35),
-                    ("wall pickup",0,0,10),("chamber above",0,10,50),("chamber snapped",0,6,50),("high basket",0,26.5,50),("low basket",0,8,50)]:
-    c = claw(b,e,th); print(f"{name:18s} e={e:4.1f} arm={th:+4d}  claw u={c[0]:5.2f} z={c[1]:5.2f}")
-a = tower(0,RET,0); h = H(0,0)
-print(f"start: length {C[0]:.1f}..{claw(0,0,-50)[0]+0.5:.1f} = {claw(0,0,-50)[0]+0.5-C[0]:.1f} in; height {max(a[1],C[1]+1):.1f} in; slide hook u={h[0]:.1f} z={h[1]:.1f}")
-print(f"travel margin at high basket: {TRAVEL-26.5:.1f} in")
-th=50; c=claw(0,26.5,th); a=A(0,26.5); near_u=c[0]-2.75
-print(f"high basket: arm height at near rim (u={near_u:.1f}) = {a[1]+(near_u-a[0])*sin(r(th))/cos(r(th)):.1f} in, lip 43.0, arm half depth 0.6")
+def basket_range():
+    print("== BASKET distance from each wall 4 to 9 in (unmeasured): arm angle and lift that fit, stubs on both walls")
+    for wall in (4, 4.5, 5, 6, 6.5, 7, 8, 9):
+        diag = wall*2**0.5; found = None
+        for half in (W_HALF, 7.5, 7.0, 9.0):
+            u = STUB_U + half - diag
+            if not -1 <= (u-AU)/L <= 1: continue
+            th = degrees(acos((u-AU)/L)); z = max(47.5, 44.0+2.75*tan(r(th))); e = z - AZ - L*sin(r(th))
+            if 0 <= e <= TRAVEL and th <= 65: found = (half, th, e); break
+        print(f"  {wall:>4} in: " + (f"stub half-spacing {found[0]}, arm {found[1]:.0f} deg, lift {found[2]:.1f}" if found else "no fit"))
 
-print("== arm torque and snap force")
-tq = 3.2*4                     # Nm: Core Hex stall (sourced) x 40/10 sprockets
-g = 0.30*9.81*L*0.0254 + 0.15*9.81*L*0.0254/2
-print(f"arm stall at pivot {tq:.1f} Nm; gravity load level {g:.2f} Nm = {100*g/tq:.0f}%")
-print(f"downward force the arm can hold at 50 deg: {(tq-g*cos(r(50)))/(L*cos(r(50))*0.0254):.0f} N")
+def tipping():
+    print(f"== tipping (wheel contact at u={WR} and {LEN-WR:.2f})")
+    for name, e, th in (("BASKET", 26.1, TH), ("floor, arm level", 1.0, 0)):
+        m, (u, z) = cg(e, th)
+        print(f"  {name}: CG u={u:.1f} z={z:.1f}; tips at {(u-WR)/z:.2f} g accelerating, {((LEN-WR)-u)/z:.2f} g braking")
+    m, (u, z) = cg(10, TH)
+    print(f"  CHAMBER push of 47 N: {47*(CU-(LEN-WR))*0.0254:.1f} Nm against {m*9.81*((LEN-WR)-u)*0.0254:.0f} Nm of weight about the front axle... lift of rear: {47*(CU-(LEN-WR))/(((LEN-WR)-u)*m*9.81)*100:.0f}%")
 
-m,_ = cg(0,0,0); W = m*9.81
-print(f"== lift: robot mass {m:.1f} kg (assumed), weight {W:.0f} N")
-per = 0.105*5.23*5.23; rp = 0.120/(2*3.14159265)   # sourced: stall, ratio, 120 mm per pulley turn
-print(f"two HD Hex at 27.4:1: stall pull {2*per/rp:.0f} N; static weight is {100*W/(2*per/rp):.0f}% of stall")
-
-def pose(label, sup_name, b, e, th, rung):
-    m, g = cg(b,e,th); sup = H(b,e) if sup_name=="slide" else C
-    t = hang(sup,g)
-    low = lowest(b,e,th,sup,t,rung)
-    cw = world(C,sup,t,rung); hw = world(H(b,e),sup,t,rung)
-    print(f"{label:34s} on {sup_name:7s} b={b:+3.0f} e={e:4.1f} pitch={degrees(t):4.1f}  lowest={low:5.1f}  C=({cw[0]:+.1f},{cw[1]-rung:+.1f})  H=({hw[0]:+.1f},{hw[1]-rung:+.1f})")
-    return sup, t, low
-
-ARM = 95                       # arm folded up and back for the climb
-# find tilt and extension where slide hook passes the chassis hook
-best = min(((hypot(H(b/10,e/20)[0]-C[0], H(b/10,e/20)[1]-C[1]), b/10, e/20) for b in range(0,400,2) for e in range(0,200)))
-bx, ex = best[1], best[2]
-print(f"== climb. slide hook meets chassis hook at tilt {bx:.1f}, e={ex:.1f} (gap {best[0]:.2f})")
-e1 = 13.0
-h1 = H(bx,e1)
-print(f"1a on tiles, hooks raised: hook z={h1[1]:.1f} (low rung top {LOW}), rear face {-h1[0]:.1f} in out from the rung")
-pose("1b lifted on low rung", "slide", bx, 0, ARM, LOW)
-pose("1c lowered until chassis hooks seat", "slide", bx, ex, ARM, LOW)
-sup, t2, _ = pose("2a hanging on chassis hooks", "chassis", bx, ex, ARM, LOW)
-# steer tower so the hook arrives at the high rung
-for target_dz in (HIGH-LOW+1.5, HIGH-LOW):
-    sols=[]
-    for b in [x/2 for x in range(-20,141)]:
-        for e in [x/10 for x in range(0,275)]:
-            _,g = cg(b,e,ARM); t = hang(C,g); w = world(H(b,e),C,t,LOW)
-            sols.append((hypot(w[0], w[1]-LOW-target_dz), b, e))
-    _, b2, e2 = min(sols)
-    _,g = cg(b2,e2,ARM); t = hang(C,g)
-    # clearance from low rung (robot frame) to tower axis
-    lr = to_robot((0,LOW), C, t, LOW); a,n = axis(b2); clear = abs((lr[0]-P[0])*n[0]+(lr[1]-P[1])*n[1])
-    pose(f"2b hook {target_dz:.1f} above low rung", "chassis", b2, e2, ARM, LOW)
-    print(f"    low rung to tower centre line {clear:.2f} in (needs 1.1)")
-print("== final lift on high rung: tilt, extension, pitch, lowest point, low rung in robot frame")
-for e,b in [(e2,b2),(9,10),(6,0),(3,-10),(1,-15),(0,-20)]:
-    sup,t,low = pose(f"3 retract", "slide", b, e, ARM, HIGH)
-    lr = to_robot((0,LOW), sup, t, HIGH); print(f"    low rung at u={lr[0]:+.1f} z={lr[1]:+.1f}")
-print("== end state options")
-for b in (-20,-10,0):
-    pose(f"end, tilt held at {b}", "slide", b, 0, ARM, HIGH)
-m,g = cg(-20,0,ARM); sup=H(-20,0); t=hang(sup,g)
-ch = (6.0*3.8+2.0*1.0+3.0*0.9+1.0*0.5)/6.2, (3.0*3.8+4.0+4.5*0.9+8*0.5)/6.2
-tw = world(P,sup,t,HIGH); cw = world(ch,sup,t,HIGH)
-print(f"tilt motor load at end: {6.2*9.81*abs(cw[0]-tw[0])*0.0254:.1f} Nm of {tq:.1f} stall")
-
-print("== sensitivity: chassis-hook hang height off the tiles and end height if the CG is off")
-base = cg
-for du,dz in ((0,0),(1,0),(-1,0),(0,1),(0,-1)):
-    def shifted(b,e,th,du=du,dz=dz):
-        m,g = base(b,e,th); return m,(g[0]+du,g[1]+dz)
-    cg = shifted
-    m,g = cg(bx,ex,ARM); t=hang(C,g); a = lowest(bx,ex,ARM,C,t,LOW)
-    m,g = cg(-20,0,ARM); sup=H(-20,0); t=hang(sup,g); z = lowest(-20,0,ARM,sup,t,HIGH)
-    print(f"CG shift u{du:+d} z{dz:+d}: on chassis hooks {a:.1f} in off tiles (must be >0); end lowest {z:.1f} in (must be >20)")
-
-cg = base
-print("== tilt-motor torque over the climb (chassis masses when hanging on the tower hooks, tower masses otherwise)")
-def tilt(b,e,th,sup_pt,rung,t):
-    a=A(b,e)
-    tw=[(2.5,tower(b,5.6+0.45*e,0)),(0.45,a),(0.45,(a[0]+0.55*L*cos(r(th)),a[1]+0.55*L*sin(r(th))))]
-    ch=[(3.8,(7,2.8)),(1.0,(2,4)),(0.9,(3,4.5)),(0.5,(1,8))]
-    use = ch if sup_pt=="slide" else tw
-    return abs(sum(m*9.81*(world(p,(0,0),t,0)[0]-world(P,(0,0),t,0)[0])*0.0254 for m,p in use))
-worst=[]
-for name,sup,b,e in [("1a","floor",bx,13),("1b","slide",bx,0),("1c","slide",bx,ex),("2a","chassis",bx,ex),("2b","chassis",b2,e2),("3 start","slide",b2,e2),("3 mid","slide",10,9),("end","slide",-20,0)]:
-    th = ARM
-    m,g=cg(b,e,th); t = 0 if sup=="floor" else hang(H(b,e) if sup=="slide" else C,g)
-    v=tilt(b,e,th,sup,0,t); worst.append(v); print(f"  {name:8s} {v:4.1f} Nm")
-print(f"worst {max(worst):.1f} of {tq:.1f} Nm stall = {100*max(worst)/tq:.0f}%")
-
-print("== end state if the tilt drive back-drives freely (chassis mass settles under the tilt axis)")
-chg=(5.1,3.7)
-def err(b):
-    m,g=cg(b,0,ARM); sup=H(b,0); t=hang(sup,g); return abs(world(chg,sup,t,HIGH)[0]-world(P,sup,t,HIGH)[0])
-bf=min((x/2 for x in range(-120,121)),key=err)
-m,g=cg(bf,0,ARM); sup=H(bf,0); t=hang(sup,g)
-print(f"free tilt settles at b={bf:+.0f}, pitch {degrees(t):.0f}, lowest {lowest(bf,0,ARM,sup,t,HIGH):.1f} in")
+if __name__ == "__main__":
+    presets(); moves(); arm_and_lift(); climb(); basket_range(); tipping()
+    print("== hang load")
+    w, t = pose(0); W = cg(0, 90)[0]*9.81
+    print(f"  at the end the pull along the slides is {W*cos(t):.0f} N (pitch {degrees(t):.0f}); moment at the slide base {W*sin(t)*(HZ-PZ)*0.0254:.1f} Nm")
+    print(f"  worst moment at the slide base during the lift {max(W*sin(pose(e)[1])*(HZ+e-PZ)*0.0254 for e in steps(0, 6, 60)):.1f} Nm once clear of the tiles")

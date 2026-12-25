@@ -23,3 +23,17 @@ Lift as two side slides with a motor each is also partly habit; a single centre 
 - Control Hub port counts and the belt 120 mm/turn figure for the 2-stage kit are assumptions (the latter was quoted for the 4-stage kit).
 - Slide kit length 384 mm = 15.1 in; base at z 1.2 gives 16.3.
 - Viper price currency taken as USD.
+
+---
+# After review (supersedes the climb, intake and feeler notes above)
+- Checked: HIGH RUNG collision claim and hook-short claim are consistent with my own numbers (rung at 5.8 from pivot, link 7.6). Dropped L3 rather than redesign with a J link: too many unchecked clearances for this team.
+- Checked tipping: reviewer's 29 N at CG 7.5 reproduced (30 N).
+- Ways weighed for climb: (a) drop climb, park only: gives up 12+ points; (b) rigid hooks on lift (chosen); (c) separate climb motor: eighth motor and more packaging.
+- Ways for intake: keep roller with narrow funnel (rejects crosswise pieces); claw (chosen).
+- Hook seats at the TIP side when the robot pitches, not at a notch at the shank; XN in geometry.py is that position. The first model's notch assumption was wrong.
+- Pose model: minimum CG height over pitch with rung fixed, floor and a solid 1 x 2 barrier. No friction, no dynamics. A jump from pitch 3 to 23 degrees between crowns 18.4 and 16.8 is the swing when the rear wheel clears the barrier.
+- Tongue release by pull-down has 0.5 margin only; raise tongue if the built lift bottom is higher than 9.6.
+- Prongs were the lowest point when down during the climb, hence the servo to stow them.
+- Claw arms are 10.5 long: droop and twist not analysed.
+- Lift-claw jaws and intake claw share no sensor; the "one piece" interlock uses jaw command state.
+- Start box: claw jaws front-most at -3.0, hook outer at 14.1.

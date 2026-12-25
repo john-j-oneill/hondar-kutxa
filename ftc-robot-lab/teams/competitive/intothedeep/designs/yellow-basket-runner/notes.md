@@ -1,36 +1,32 @@
 # Notes (not for reviewers)
 
-## Hardest job
-I treated the LEVEL 3 climb as the hardest to design and the pile pick as the hardest to perform.
+## Round after review
+Choice: drop LEVEL 3. The tilt stage was near stall (checked: 57 N at about 12.5 in is about 16 Nm), its teeth overloaded, the hooks level with the rung and the whole thing sensitive to 1 in of CoM. LEVEL 2 costs 15 points against LEVEL 3 and matters for ascent tie-breaks, but the team gets a climb it can finish. The drive review quoted 141.5 vs 139.9 from a model; I did not open or check that.
+Removed: tilt motor, 228:1 gears, ratchet, AprilTags, high-rung step.
+Added: bucket tip/level servo (old design inverted the bucket mid-swing; no reviewer caught it), hook hinge and release servo, bumpers with switches, camera on the claw carriage, rack drop.
 
-Pick, two ways:
-- A: extension + top-down claw with yaw, camera chooses. Chosen: the plan needs exactly one yellow, never a second or an opponent colour.
-- B: roller intake with colour reject on the same extension. Faster to acquire, but sweeps in neighbours and needs a motor or CR servo (motors are all used). Kept as the fallback to compare in the box test. The choice of a claw is partly judgment, not evidence.
+## Options weighed
+- Keep tilt, add 3:1 stage: fixes stall only; fragility stays.
+- Hooks fixed (no hinge): they would hit the HIGH BASKET while the lift rises with the robot docked.
+- Latch heights 6.5 to 13 in: lower gives more floor and barrier clearance, more tilt. Chose 7.
+- Rear axle moved from 2 to 3 in: less barrier contact during the pull.
+- Hook load on a vertical hinge so no servo or catch carries it.
+- Roller intake: still the fallback if the claw fails the box test.
+- Fixed camera on a mast: parallax of about 1.8 in on stacked pieces, so it rides on the claw carriage.
 
-Climb, ways tried (side-view script):
-- latch high on the rear face: front corner drags on the tiles, or the final hang dips below the LOW RUNG.
-- latch over the middle of the robot: level hang, but the LOW RUNG can't get out past the chassis.
-- fixed vertical lift: the hooks can't get around to the HIGH RUNG. Hence the tilt motor.
-- chosen: rear latch at 10 in, pivot 8.5 in forward, 4 in hook reach. Found by a grid search; only a small region works, which is a warning.
-Scripts were in scratch space (geom.py, climb.py, grid.py, sens.py); they are side-view statics only: no friction, swing, belt stretch or 3D.
-
-One-arm telescoping pivot (no hand-over) was considered briefly and not modelled: large pivot torque and 43 in height from REV stock.
-
-## Model assumptions
-Masses (kg, forward, up): base 4.6 (7.5, 2.5); battery 1.1 (2, 4); lift motors 1.5 (2, 3.5); intake 1.4 (8.5, 6); misc 1.0 (5, 7); slides 1.6 along lift; carriage 0.5 at top. The motors are drawn low and rear; with a shaft at 8.5 in they need chain to reach it. Not detailed.
+## Scripts (scratch, side view only)
+geom2.py (masses, body outline, hang pose), climb3.py (pull path), basket.py (bucket move), svg.py (sketch). No friction, swing, flex, belt stretch or 3D.
+Masses (kg; u forward, v up): frame+drive 4.6 (7, 2.2); battery 0.6 (9, 3); hubs etc 0.9 (7, 5); lift motors 1.0 (4, 2); slides 1.6 (4, 8.8); carriage etc 0.6 (5.5, 8); extension+claw 1.4 (9.5, 7.5); latches, bumpers 0.4 (-0.5, 7).
 
 ## Worries
-- Start height 17.6 and length 16.8: little room. Width with two slides, latches and mecanum inside 16 is untested; extension must fit between towers (about 9 in clear).
-- concept.json max_in is [width, length, height] in use: 54 is bucket top with the lift near full travel (approx).
-- The rung crosses the whole robot width behind the rear face; nothing may stick out behind between 0 and 20 in except latches.
-- Stage 2 has 1.4 in clearance between LOW RUNG and lift axis at 45 deg against 1.25 needed.
-- Printed load-bearing hooks: may need aluminium plate.
-- Eight motors leaves none spare; Expansion Hub ding accepted. Dropping the tilt motor would save one motor but not the hub.
-- Drop-through of 2 belt slides as a climber is chosen partly from habit (slides are the usual FTC lift).
-- Powered holding (gap 4): handled with ratchet and tilt stop.
-- Battery sag while climbing on two motors at 48 % stall: check current.
-- goBILDA kit price only seen as third-party listings that disagree; left as needs price.
-- If the team runs short of time: stop at step 4 of the build order (LEVEL 2, 15 points) and remove nothing.
+- Width: wheels to 16, latches at +/-7.5 behind rear wheels, slides at +/-5, rails +/-3.2, fork +/-2.5 (0.4 in inside the rails), bucket 4.2. Tight; no 3D check.
+- Lift motors behind the cross shaft at about u 2.7: space under the bucket not drawn.
+- Six REV servos at 2.1 A stall on a hub budget of 5 A: split between hubs, avoid stall.
+- Arm servo range 252 deg for the AUTO rung rest; check the servo's 270 deg.
+- Belt-kit retraction under 55 N per side assumed to work (continuous belt).
+- Bumper calibration: basket position is picture-read.
+- The bucket-on-rung LEVEL 1 rest is untested; dropping it loses 3 points only.
+- concept.md is over two pages with the changes table.
 
 ## Web used
-Slide kit specs (goBILDA/ServoCity/RobotShop listing), REV HD Hex motor spec (docs.revrobotics.com), Control Hub page. Part specs only.
+Part specs only (first round). Prices in this round from prices.csv.
