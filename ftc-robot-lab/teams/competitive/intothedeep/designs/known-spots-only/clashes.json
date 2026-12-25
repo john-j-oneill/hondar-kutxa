@@ -1,0 +1,267 @@
+[
+ {
+  "parts": [
+   "right lift motor",
+   "left lift motor plug space"
+  ],
+  "poses": {
+   "start": 0.28,
+   "start_to_basket_halfway": 0.28,
+   "floor_open": 0.28,
+   "floor_grab": 0.28,
+   "zone_drop": 0.28,
+   "wall_approach": 0.28,
+   "wall": 0.28,
+   "wall_lifted": 0.28,
+   "swing_halfway": 0.28,
+   "chamber_drive_in_halfway": 0.28,
+   "chamber": 0.28,
+   "chamber_snapped": 0.28,
+   "basket_halfway": 0.28,
+   "basket_drive_in": 0.28,
+   "full": 0.28,
+   "hang_up_halfway": 0.28,
+   "hang_up": 0.28,
+   "hang_contact": 0.28,
+   "hang_retract_12": 0.28,
+   "hang_retract_11": 0.28,
+   "hang_retract_9": 0.28,
+   "hang_retract_7": 0.28,
+   "hang_leaving_floor": 0.28,
+   "hang_retract_3": 0.28,
+   "hang_retract_2_5": 0.28,
+   "hang_end": 0.28
+  }
+ },
+ {
+  "parts": [
+   "right lift motor plug space",
+   "left lift motor"
+  ],
+  "poses": {
+   "start": 0.28,
+   "start_to_basket_halfway": 0.28,
+   "floor_open": 0.28,
+   "floor_grab": 0.28,
+   "zone_drop": 0.28,
+   "wall_approach": 0.28,
+   "wall": 0.28,
+   "wall_lifted": 0.28,
+   "swing_halfway": 0.28,
+   "chamber_drive_in_halfway": 0.28,
+   "chamber": 0.28,
+   "chamber_snapped": 0.28,
+   "basket_halfway": 0.28,
+   "basket_drive_in": 0.28,
+   "full": 0.28,
+   "hang_up_halfway": 0.28,
+   "hang_up": 0.28,
+   "hang_contact": 0.28,
+   "hang_retract_12": 0.28,
+   "hang_retract_11": 0.28,
+   "hang_retract_9": 0.28,
+   "hang_retract_7": 0.28,
+   "hang_leaving_floor": 0.28,
+   "hang_retract_3": 0.28,
+   "hang_retract_2_5": 0.28,
+   "hang_end": 0.28
+  }
+ },
+ {
+  "parts": [
+   "right lift motor plug space",
+   "left lift motor plug space"
+  ],
+  "poses": {
+   "start": 0.6,
+   "start_to_basket_halfway": 0.6,
+   "floor_open": 0.6,
+   "floor_grab": 0.6,
+   "zone_drop": 0.6,
+   "wall_approach": 0.6,
+   "wall": 0.6,
+   "wall_lifted": 0.6,
+   "swing_halfway": 0.6,
+   "chamber_drive_in_halfway": 0.6,
+   "chamber": 0.6,
+   "chamber_snapped": 0.6,
+   "basket_halfway": 0.6,
+   "basket_drive_in": 0.6,
+   "full": 0.6,
+   "hang_up_halfway": 0.6,
+   "hang_up": 0.6,
+   "hang_contact": 0.6,
+   "hang_retract_12": 0.6,
+   "hang_retract_11": 0.6,
+   "hang_retract_9": 0.6,
+   "hang_retract_7": 0.6,
+   "hang_leaving_floor": 0.6,
+   "hang_retract_3": 0.6,
+   "hang_retract_2_5": 0.6,
+   "hang_end": 0.6
+  }
+ },
+ {
+  "parts": [
+   "right jaw lip",
+   "held SAMPLE"
+  ],
+  "poses": {
+   "start_to_basket_halfway": 0.07,
+   "zone_drop": 0.07,
+   "basket_halfway": 0.07,
+   "basket_drive_in": 0.07,
+   "full": 0.07
+  }
+ },
+ {
+  "parts": [
+   "left jaw lip",
+   "held SAMPLE"
+  ],
+  "poses": {
+   "start_to_basket_halfway": 0.07,
+   "zone_drop": 0.07,
+   "basket_halfway": 0.07,
+   "basket_drive_in": 0.07,
+   "full": 0.07
+  }
+ },
+ {
+  "parts": [
+   "right jaw lip",
+   "floor SAMPLE"
+  ],
+  "poses": {
+   "floor_grab": 0.07
+  }
+ },
+ {
+  "parts": [
+   "left jaw lip",
+   "floor SAMPLE"
+  ],
+  "poses": {
+   "floor_grab": 0.07
+  }
+ },
+ {
+  "parts": [
+   "held SPECIMEN sample",
+   "field wall"
+  ],
+  "poses": {
+   "wall": 1.21
+  }
+ },
+ {
+  "parts": [
+   "arm",
+   "claw servo"
+  ],
+  "poses": {
+   "hang_up_halfway": 0.08
+  }
+ },
+ {
+  "parts": [
+   "wrist yoke cross",
+   "claw servo"
+  ],
+  "poses": {
+   "hang_up_halfway": 0.25
+  }
+ },
+ {
+  "parts": [
+   "right side plate",
+   "rung side barrier"
+  ],
+  "poses": {
+   "hang_retract_12": 0.03
+  }
+ },
+ {
+  "parts": [
+   "rear right wheel",
+   "rung side barrier"
+  ],
+  "poses": {
+   "hang_retract_12": 1.5
+  }
+ },
+ {
+  "parts": [
+   "rear right drive motor",
+   "rung side barrier"
+  ],
+  "poses": {
+   "hang_retract_12": 0.95
+  }
+ },
+ {
+  "parts": [
+   "rear right motor plug space",
+   "rung side barrier"
+  ],
+  "poses": {
+   "hang_retract_12": 0.07
+  }
+ },
+ {
+  "parts": [
+   "left side plate",
+   "rung side barrier"
+  ],
+  "poses": {
+   "hang_retract_12": 0.03
+  }
+ },
+ {
+  "parts": [
+   "rear left wheel",
+   "rung side barrier"
+  ],
+  "poses": {
+   "hang_retract_12": 1.5
+  }
+ },
+ {
+  "parts": [
+   "rear left drive motor",
+   "rung side barrier"
+  ],
+  "poses": {
+   "hang_retract_12": 0.95
+  }
+ },
+ {
+  "parts": [
+   "rear left motor plug space",
+   "rung side barrier"
+  ],
+  "poses": {
+   "hang_retract_12": 0.07
+  }
+ },
+ {
+  "parts": [
+   "right wall stub",
+   "rung side barrier"
+  ],
+  "poses": {
+   "hang_retract_3": 0.24,
+   "hang_retract_2_5": 0.15
+  }
+ },
+ {
+  "parts": [
+   "left wall stub",
+   "rung side barrier"
+  ],
+  "poses": {
+   "hang_retract_3": 0.24,
+   "hang_retract_2_5": 0.15
+  }
+ }
+]

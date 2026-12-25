@@ -1,0 +1,6233 @@
+{
+ "concept": "yellow-basket-runner",
+ "parts": [
+  {
+   "name": "left side plate",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    2.1,
+    6.4,
+    5.25
+   ],
+   "basis": "assumed",
+   "size": [
+    11,
+    0.12,
+    8.5
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left side plate rear": "one plate",
+    "left side plate front": "one plate"
+   }
+  },
+  {
+   "name": "left side plate rear",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -4.9,
+    6.4,
+    6.0
+   ],
+   "basis": "assumed",
+   "size": [
+    3,
+    0.12,
+    7.0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "left side plate front",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    8.1,
+    6.4,
+    6.0
+   ],
+   "basis": "assumed",
+   "size": [
+    1,
+    0.12,
+    7.0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "rear left wheel",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -3.4,
+    7.268,
+    1.89
+   ],
+   "basis": "sourced",
+   "d": 3.78,
+   "len": 1.465,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "rear left drive motor": "output shaft into hub",
+    "rear left hub": "hub sits recessed against the wheel web"
+   },
+   "color": "#333333"
+  },
+  {
+   "name": "rear left hub",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -3.4,
+    6.83,
+    1.89
+   ],
+   "basis": "sourced",
+   "d": 1.0,
+   "len": 0.39,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "rear left drive motor": "on the output shaft"
+   }
+  },
+  {
+   "name": "rear left drive motor",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    -3.4,
+    4.165,
+    1.89
+   ],
+   "basis": "sourced",
+   "d": 1.75,
+   "len": 4.35,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left side plate": "face bolted to plate"
+   },
+   "color": "#8844aa"
+  },
+  {
+   "name": "front left wheel",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.6,
+    7.268,
+    1.89
+   ],
+   "basis": "sourced",
+   "d": 3.78,
+   "len": 1.465,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "front left drive motor": "output shaft into hub",
+    "front left hub": "hub sits recessed against the wheel web"
+   },
+   "color": "#333333"
+  },
+  {
+   "name": "front left hub",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.6,
+    6.83,
+    1.89
+   ],
+   "basis": "sourced",
+   "d": 1.0,
+   "len": 0.39,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "front left drive motor": "on the output shaft"
+   }
+  },
+  {
+   "name": "front left drive motor",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    6.6,
+    4.165,
+    1.89
+   ],
+   "basis": "sourced",
+   "d": 1.75,
+   "len": 4.35,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left side plate": "face bolted to plate"
+   },
+   "color": "#8844aa"
+  },
+  {
+   "name": "right side plate",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    2.1,
+    -6.4,
+    5.25
+   ],
+   "basis": "assumed",
+   "size": [
+    11,
+    0.12,
+    8.5
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right side plate rear": "one plate",
+    "right side plate front": "one plate"
+   }
+  },
+  {
+   "name": "right side plate rear",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -4.9,
+    -6.4,
+    6.0
+   ],
+   "basis": "assumed",
+   "size": [
+    3,
+    0.12,
+    7.0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "right side plate front",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    8.1,
+    -6.4,
+    6.0
+   ],
+   "basis": "assumed",
+   "size": [
+    1,
+    0.12,
+    7.0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "rear right wheel",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -3.4,
+    -7.268,
+    1.89
+   ],
+   "basis": "sourced",
+   "d": 3.78,
+   "len": 1.465,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "rear right drive motor": "output shaft into hub",
+    "rear right hub": "hub sits recessed against the wheel web"
+   },
+   "color": "#333333"
+  },
+  {
+   "name": "rear right hub",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -3.4,
+    -6.83,
+    1.89
+   ],
+   "basis": "sourced",
+   "d": 1.0,
+   "len": 0.39,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "rear right drive motor": "on the output shaft"
+   }
+  },
+  {
+   "name": "rear right drive motor",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    -3.4,
+    -4.165,
+    1.89
+   ],
+   "basis": "sourced",
+   "d": 1.75,
+   "len": 4.35,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right side plate": "face bolted to plate"
+   },
+   "color": "#8844aa"
+  },
+  {
+   "name": "front right wheel",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.6,
+    -7.268,
+    1.89
+   ],
+   "basis": "sourced",
+   "d": 3.78,
+   "len": 1.465,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "front right drive motor": "output shaft into hub",
+    "front right hub": "hub sits recessed against the wheel web"
+   },
+   "color": "#333333"
+  },
+  {
+   "name": "front right hub",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.6,
+    -6.83,
+    1.89
+   ],
+   "basis": "sourced",
+   "d": 1.0,
+   "len": 0.39,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "front right drive motor": "on the output shaft"
+   }
+  },
+  {
+   "name": "front right drive motor",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    6.6,
+    -4.165,
+    1.89
+   ],
+   "basis": "sourced",
+   "d": 1.75,
+   "len": 4.35,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right side plate": "face bolted to plate"
+   },
+   "color": "#8844aa"
+  },
+  {
+   "name": "rear crossmember",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -6.105,
+    0.0,
+    3.895
+   ],
+   "basis": "assumed",
+   "size": [
+    0.59,
+    12.68,
+    0.59
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "front crossmember",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    7.8,
+    0.0,
+    2.05
+   ],
+   "basis": "assumed",
+   "size": [
+    0.4,
+    12.68,
+    0.6
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "rear left rail bracket",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    2.9,
+    4.62,
+    8.015
+   ],
+   "basis": "assumed",
+   "size": [
+    0.6,
+    3.44,
+    0.33
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left side plate": "bolted",
+    "left rail": "rail sits on it"
+   }
+  },
+  {
+   "name": "front left rail bracket",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    8.1,
+    4.62,
+    8.015
+   ],
+   "basis": "assumed",
+   "size": [
+    0.6,
+    3.44,
+    0.33
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left side plate": "bolted",
+    "left rail": "rail sits on it"
+   }
+  },
+  {
+   "name": "rear right rail bracket",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    2.9,
+    -4.62,
+    8.015
+   ],
+   "basis": "assumed",
+   "size": [
+    0.6,
+    3.44,
+    0.33
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right side plate": "bolted",
+    "right rail": "rail sits on it"
+   }
+  },
+  {
+   "name": "front right rail bracket",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    8.1,
+    -4.62,
+    8.015
+   ],
+   "basis": "assumed",
+   "size": [
+    0.6,
+    3.44,
+    0.33
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right side plate": "bolted",
+    "right rail": "rail sits on it"
+   }
+  },
+  {
+   "name": "control hub",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    1.915,
+    5.76,
+    5.23
+   ],
+   "basis": "sourced",
+   "size": [
+    5.63,
+    1.16,
+    4.06
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left side plate": "mounted"
+   },
+   "color": "#ee8800"
+  },
+  {
+   "name": "expansion hub",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    1.915,
+    -5.76,
+    5.23
+   ],
+   "basis": "sourced",
+   "size": [
+    5.63,
+    1.16,
+    4.06
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right side plate": "mounted"
+   },
+   "color": "#ee8800"
+  },
+  {
+   "name": "battery box",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    1.6,
+    7.01,
+    3.4
+   ],
+   "basis": "computed",
+   "size": [
+    4.7,
+    1.1,
+    3.8
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left side plate": "strapped on"
+   },
+   "color": "#228822"
+  },
+  {
+   "name": "main switch",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    6.1,
+    -6.4,
+    5.0
+   ],
+   "basis": "assumed",
+   "size": [
+    2.0,
+    1.0,
+    1.0
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right side plate": "snaps through plate"
+   },
+   "color": "#cc0000"
+  },
+  {
+   "name": "left robot sign",
+   "group": "sign",
+   "shape": "box",
+   "at": [
+    1.6,
+    6.495,
+    7.15
+   ],
+   "basis": "sourced",
+   "size": [
+    6.5,
+    0.07,
+    2.5
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left side plate": "on plate"
+   },
+   "color": "#0044cc"
+  },
+  {
+   "name": "right robot sign",
+   "group": "sign",
+   "shape": "box",
+   "at": [
+    1.6,
+    -6.495,
+    7.15
+   ],
+   "basis": "sourced",
+   "size": [
+    6.5,
+    0.07,
+    2.5
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right side plate": "on plate"
+   },
+   "color": "#0044cc"
+  },
+  {
+   "name": "left bumper",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -7.5,
+    7.17,
+    3.0
+   ],
+   "basis": "computed",
+   "size": [
+    2.2,
+    1.66,
+    1.4
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left side plate rear": "bolted",
+    "left bumper switch": "switch inside"
+   },
+   "color": "#999999"
+  },
+  {
+   "name": "left bumper switch",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    -7.65,
+    6.95,
+    2.95
+   ],
+   "basis": "assumed",
+   "size": [
+    1.3,
+    0.7,
+    0.6
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left bumper": "embedded"
+   },
+   "color": "#ffee00"
+  },
+  {
+   "name": "left latch bracket",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -6.275,
+    7.17,
+    6.8
+   ],
+   "basis": "assumed",
+   "size": [
+    0.25,
+    1.66,
+    2.4
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left side plate rear": "bolted"
+   }
+  },
+  {
+   "name": "left latch inner wall",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -6.525,
+    7.5,
+    6.8
+   ],
+   "basis": "computed",
+   "size": [
+    0.25,
+    1.0,
+    2.4
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left latch bracket": "bolted"
+   },
+   "color": "#dd66aa"
+  },
+  {
+   "name": "left latch outer wall",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -8.025,
+    7.5,
+    6.8
+   ],
+   "basis": "computed",
+   "size": [
+    0.25,
+    1.0,
+    2.4
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left latch gate": "gate pivot"
+   },
+   "color": "#dd66aa"
+  },
+  {
+   "name": "left latch gate",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -7.275,
+    7.5,
+    7.675
+   ],
+   "basis": "assumed",
+   "size": [
+    1.25,
+    1.0,
+    0.25
+   ],
+   "moves": [
+    "gate",
+    "body"
+   ],
+   "ok_with": {
+    "left latch inner wall": "closes against it"
+   },
+   "color": "#aa3377"
+  },
+  {
+   "name": "right bumper",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -7.5,
+    -7.17,
+    3.0
+   ],
+   "basis": "computed",
+   "size": [
+    2.2,
+    1.66,
+    1.4
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right side plate rear": "bolted",
+    "right bumper switch": "switch inside"
+   },
+   "color": "#999999"
+  },
+  {
+   "name": "right bumper switch",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    -7.65,
+    -6.95,
+    2.95
+   ],
+   "basis": "assumed",
+   "size": [
+    1.3,
+    0.7,
+    0.6
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right bumper": "embedded"
+   },
+   "color": "#ffee00"
+  },
+  {
+   "name": "right latch bracket",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -6.275,
+    -7.17,
+    6.8
+   ],
+   "basis": "assumed",
+   "size": [
+    0.25,
+    1.66,
+    2.4
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right side plate rear": "bolted"
+   }
+  },
+  {
+   "name": "right latch inner wall",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -6.525,
+    -7.5,
+    6.8
+   ],
+   "basis": "computed",
+   "size": [
+    0.25,
+    1.0,
+    2.4
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right latch bracket": "bolted"
+   },
+   "color": "#dd66aa"
+  },
+  {
+   "name": "right latch outer wall",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -8.025,
+    -7.5,
+    6.8
+   ],
+   "basis": "computed",
+   "size": [
+    0.25,
+    1.0,
+    2.4
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right latch gate": "gate pivot"
+   },
+   "color": "#dd66aa"
+  },
+  {
+   "name": "right latch gate",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -7.275,
+    -7.5,
+    7.675
+   ],
+   "basis": "assumed",
+   "size": [
+    1.25,
+    1.0,
+    0.25
+   ],
+   "moves": [
+    "gate",
+    "body"
+   ],
+   "ok_with": {
+    "right latch inner wall": "closes against it"
+   },
+   "color": "#aa3377"
+  },
+  {
+   "name": "left slide stage 0",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -2.4,
+    5.5,
+    9.04
+   ],
+   "basis": "sourced",
+   "size": [
+    1.5,
+    1.0,
+    15.12
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left slide stage 1": "nested slide stages",
+    "left slide stage 2": "nested slide stages",
+    "left slide stage 3": "nested slide stages",
+    "left slide stage 4": "nested slide stages",
+    "lift cross shaft": "slide pulley on the shaft",
+    "left slide mount": "bolted"
+   },
+   "color": "#bbbbbb"
+  },
+  {
+   "name": "left slide stage 1",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -2.4,
+    5.5,
+    9.04
+   ],
+   "basis": "sourced",
+   "size": [
+    1.5,
+    1.0,
+    15.12
+   ],
+   "moves": [
+    "stage1",
+    "body"
+   ],
+   "ok_with": {
+    "left slide stage 0": "nested slide stages",
+    "left slide stage 2": "nested slide stages",
+    "left slide stage 3": "nested slide stages",
+    "left slide stage 4": "nested slide stages",
+    "lift cross shaft": "slide pulley on the shaft",
+    "left slide mount": "bolted"
+   },
+   "color": "#bbbbbb"
+  },
+  {
+   "name": "left slide stage 2",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -2.4,
+    5.5,
+    9.04
+   ],
+   "basis": "sourced",
+   "size": [
+    1.5,
+    1.0,
+    15.12
+   ],
+   "moves": [
+    "stage2",
+    "body"
+   ],
+   "ok_with": {
+    "left slide stage 0": "nested slide stages",
+    "left slide stage 1": "nested slide stages",
+    "left slide stage 3": "nested slide stages",
+    "left slide stage 4": "nested slide stages",
+    "lift cross shaft": "slide pulley on the shaft",
+    "left slide mount": "bolted"
+   },
+   "color": "#bbbbbb"
+  },
+  {
+   "name": "left slide stage 3",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -2.4,
+    5.5,
+    9.04
+   ],
+   "basis": "sourced",
+   "size": [
+    1.5,
+    1.0,
+    15.12
+   ],
+   "moves": [
+    "stage3",
+    "body"
+   ],
+   "ok_with": {
+    "left slide stage 0": "nested slide stages",
+    "left slide stage 1": "nested slide stages",
+    "left slide stage 2": "nested slide stages",
+    "left slide stage 4": "nested slide stages",
+    "lift cross shaft": "slide pulley on the shaft",
+    "left slide mount": "bolted"
+   },
+   "color": "#bbbbbb"
+  },
+  {
+   "name": "left slide stage 4",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -2.4,
+    5.5,
+    9.04
+   ],
+   "basis": "sourced",
+   "size": [
+    1.5,
+    1.0,
+    15.12
+   ],
+   "moves": [
+    "stage4",
+    "body"
+   ],
+   "ok_with": {
+    "left slide stage 0": "nested slide stages",
+    "left slide stage 1": "nested slide stages",
+    "left slide stage 2": "nested slide stages",
+    "left slide stage 3": "nested slide stages",
+    "lift cross shaft": "slide pulley on the shaft",
+    "left slide mount": "bolted"
+   },
+   "color": "#bbbbbb"
+  },
+  {
+   "name": "left slide mount",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -2.4,
+    6.17,
+    7.5
+   ],
+   "basis": "assumed",
+   "size": [
+    1.5,
+    0.34,
+    3.0
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left side plate": "bolted"
+   }
+  },
+  {
+   "name": "left lift motor",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    -3.73,
+    2.395,
+    4.2
+   ],
+   "basis": "sourced",
+   "d": 1.75,
+   "len": 4.35,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "lift motor gear": "on the output shafts",
+    "lift motor bracket left": "mounted"
+   },
+   "color": "#8844aa"
+  },
+  {
+   "name": "lift motor bracket left",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -5.005,
+    0.425,
+    3.65
+   ],
+   "basis": "assumed",
+   "size": [
+    1.61,
+    0.25,
+    0.7
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left lift motor": "face mount"
+   }
+  },
+  {
+   "name": "right slide stage 0",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -2.4,
+    -5.5,
+    9.04
+   ],
+   "basis": "sourced",
+   "size": [
+    1.5,
+    1.0,
+    15.12
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right slide stage 1": "nested slide stages",
+    "right slide stage 2": "nested slide stages",
+    "right slide stage 3": "nested slide stages",
+    "right slide stage 4": "nested slide stages",
+    "lift cross shaft": "slide pulley on the shaft",
+    "right slide mount": "bolted"
+   },
+   "color": "#bbbbbb"
+  },
+  {
+   "name": "right slide stage 1",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -2.4,
+    -5.5,
+    9.04
+   ],
+   "basis": "sourced",
+   "size": [
+    1.5,
+    1.0,
+    15.12
+   ],
+   "moves": [
+    "stage1",
+    "body"
+   ],
+   "ok_with": {
+    "right slide stage 0": "nested slide stages",
+    "right slide stage 2": "nested slide stages",
+    "right slide stage 3": "nested slide stages",
+    "right slide stage 4": "nested slide stages",
+    "lift cross shaft": "slide pulley on the shaft",
+    "right slide mount": "bolted"
+   },
+   "color": "#bbbbbb"
+  },
+  {
+   "name": "right slide stage 2",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -2.4,
+    -5.5,
+    9.04
+   ],
+   "basis": "sourced",
+   "size": [
+    1.5,
+    1.0,
+    15.12
+   ],
+   "moves": [
+    "stage2",
+    "body"
+   ],
+   "ok_with": {
+    "right slide stage 0": "nested slide stages",
+    "right slide stage 1": "nested slide stages",
+    "right slide stage 3": "nested slide stages",
+    "right slide stage 4": "nested slide stages",
+    "lift cross shaft": "slide pulley on the shaft",
+    "right slide mount": "bolted"
+   },
+   "color": "#bbbbbb"
+  },
+  {
+   "name": "right slide stage 3",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -2.4,
+    -5.5,
+    9.04
+   ],
+   "basis": "sourced",
+   "size": [
+    1.5,
+    1.0,
+    15.12
+   ],
+   "moves": [
+    "stage3",
+    "body"
+   ],
+   "ok_with": {
+    "right slide stage 0": "nested slide stages",
+    "right slide stage 1": "nested slide stages",
+    "right slide stage 2": "nested slide stages",
+    "right slide stage 4": "nested slide stages",
+    "lift cross shaft": "slide pulley on the shaft",
+    "right slide mount": "bolted"
+   },
+   "color": "#bbbbbb"
+  },
+  {
+   "name": "right slide stage 4",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -2.4,
+    -5.5,
+    9.04
+   ],
+   "basis": "sourced",
+   "size": [
+    1.5,
+    1.0,
+    15.12
+   ],
+   "moves": [
+    "stage4",
+    "body"
+   ],
+   "ok_with": {
+    "right slide stage 0": "nested slide stages",
+    "right slide stage 1": "nested slide stages",
+    "right slide stage 2": "nested slide stages",
+    "right slide stage 3": "nested slide stages",
+    "lift cross shaft": "slide pulley on the shaft",
+    "right slide mount": "bolted"
+   },
+   "color": "#bbbbbb"
+  },
+  {
+   "name": "right slide mount",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -2.4,
+    -6.17,
+    7.5
+   ],
+   "basis": "assumed",
+   "size": [
+    1.5,
+    0.34,
+    3.0
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right side plate": "bolted"
+   }
+  },
+  {
+   "name": "right lift motor",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    -3.73,
+    -2.395,
+    4.2
+   ],
+   "basis": "sourced",
+   "d": 1.75,
+   "len": 4.35,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "lift motor gear": "on the output shafts",
+    "lift motor bracket right": "mounted"
+   },
+   "color": "#8844aa"
+  },
+  {
+   "name": "lift motor bracket right",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -5.005,
+    -0.425,
+    3.65
+   ],
+   "basis": "assumed",
+   "size": [
+    1.61,
+    0.25,
+    0.7
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "right lift motor": "face mount"
+   }
+  },
+  {
+   "name": "lift motor gear",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    -3.73,
+    0,
+    4.2
+   ],
+   "basis": "computed",
+   "d": 1.39,
+   "len": 0.42,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "lift shaft gear": "mesh"
+   }
+  },
+  {
+   "name": "lift shaft gear",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    -2.4,
+    0,
+    4.2
+   ],
+   "basis": "computed",
+   "d": 1.39,
+   "len": 0.42,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "lift cross shaft": "on shaft"
+   }
+  },
+  {
+   "name": "lift cross shaft",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    -2.4,
+    0,
+    4.2
+   ],
+   "basis": "computed",
+   "d": 0.32,
+   "len": 11.6,
+   "axis": "y",
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "left carriage plate",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -2.7,
+    4.875,
+    8.6
+   ],
+   "basis": "assumed",
+   "size": [
+    1.6,
+    0.25,
+    5.2
+   ],
+   "moves": [
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "left slide stage 4": "bolted",
+    "carriage crossbar": "joined",
+    "bucket pivot axle": "axle in plate",
+    "hook release servo": "mounted",
+    "bucket arm servo": "mounted",
+    "left hook hinge": "yoke"
+   }
+  },
+  {
+   "name": "left hook hinge",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -3.375,
+    4.685,
+    8.3
+   ],
+   "basis": "assumed",
+   "size": [
+    0.45,
+    0.13,
+    3.4
+   ],
+   "moves": [
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "left hook": "hinge",
+    "left carriage plate": "yoke"
+   }
+  },
+  {
+   "name": "right carriage plate",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -2.7,
+    -4.875,
+    8.6
+   ],
+   "basis": "assumed",
+   "size": [
+    1.6,
+    0.25,
+    5.2
+   ],
+   "moves": [
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "right slide stage 4": "bolted",
+    "carriage crossbar": "joined",
+    "bucket pivot axle": "axle in plate",
+    "hook release servo": "mounted",
+    "bucket arm servo": "mounted",
+    "right hook hinge": "yoke"
+   }
+  },
+  {
+   "name": "right hook hinge",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -3.625,
+    -4.685,
+    8.3
+   ],
+   "basis": "assumed",
+   "size": [
+    0.55,
+    0.13,
+    3.4
+   ],
+   "moves": [
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "right hook": "hinge",
+    "right carriage plate": "yoke"
+   }
+  },
+  {
+   "name": "carriage crossbar",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -2.9,
+    0.0,
+    9.15
+   ],
+   "basis": "assumed",
+   "size": [
+    0.5,
+    9.5,
+    0.5
+   ],
+   "moves": [
+    "lift",
+    "body"
+   ]
+  },
+  {
+   "name": "bucket pivot axle",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    -2.4,
+    0,
+    9.9
+   ],
+   "basis": "assumed",
+   "d": 0.25,
+   "len": 9.6,
+   "axis": "y",
+   "moves": [
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "left fork leg": "arm pivot",
+    "right fork leg": "arm pivot",
+    "bucket arm servo": "servo drives it"
+   }
+  },
+  {
+   "name": "bucket arm servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    -2.395,
+    3.89,
+    10.29
+   ],
+   "basis": "sourced",
+   "size": [
+    0.79,
+    1.72,
+    1.58
+   ],
+   "moves": [
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "left carriage plate": "mounted"
+   },
+   "color": "#2255ff"
+  },
+  {
+   "name": "hook release servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    -2.705,
+    -3.89,
+    10.89
+   ],
+   "basis": "sourced",
+   "size": [
+    0.79,
+    1.72,
+    1.58
+   ],
+   "moves": [
+    "lift",
+    "body"
+   ],
+   "color": "#2255ff"
+  },
+  {
+   "name": "left hook bar",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -3.47,
+    2.175,
+    8.05
+   ],
+   "basis": "assumed",
+   "size": [
+    0.25,
+    4.65,
+    1.1
+   ],
+   "moves": [
+    "hookL",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "left hook hinge": "hinge",
+    "rung at latches": "hook rides on the rung",
+    "left hook lip": "one plate",
+    "left hook root": "one plate",
+    "hang rung": "hook rides on the rung"
+   },
+   "color": "#cc0000"
+  },
+  {
+   "name": "left hook lip",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -3.47,
+    -0.05,
+    7.0
+   ],
+   "basis": "computed",
+   "size": [
+    0.25,
+    0.2,
+    1.0
+   ],
+   "moves": [
+    "hookL",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "left hook bar": "one plate",
+    "hang rung": "hook rides on the rung"
+   },
+   "color": "#cc0000"
+  },
+  {
+   "name": "left hook root",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -3.47,
+    4.31,
+    9.25
+   ],
+   "basis": "assumed",
+   "size": [
+    0.25,
+    0.62,
+    1.3
+   ],
+   "moves": [
+    "hookL",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "left hook hinge": "hinge",
+    "rung at latches": "hook rides on the rung",
+    "left hook bar": "one plate"
+   },
+   "color": "#cc0000"
+  },
+  {
+   "name": "right hook bar",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -3.77,
+    -2.175,
+    8.05
+   ],
+   "basis": "assumed",
+   "size": [
+    0.25,
+    4.65,
+    1.1
+   ],
+   "moves": [
+    "hookR",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "right hook hinge": "hinge",
+    "rung at latches": "hook rides on the rung",
+    "right hook lip": "one plate",
+    "right hook root": "one plate",
+    "hang rung": "hook rides on the rung"
+   },
+   "color": "#cc0000"
+  },
+  {
+   "name": "right hook lip",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -3.77,
+    0.05,
+    7.0
+   ],
+   "basis": "computed",
+   "size": [
+    0.25,
+    0.2,
+    1.0
+   ],
+   "moves": [
+    "hookR",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "right hook bar": "one plate",
+    "hang rung": "hook rides on the rung"
+   },
+   "color": "#cc0000"
+  },
+  {
+   "name": "right hook root",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -3.77,
+    -4.31,
+    9.25
+   ],
+   "basis": "assumed",
+   "size": [
+    0.25,
+    0.62,
+    1.3
+   ],
+   "moves": [
+    "hookR",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "right hook hinge": "hinge",
+    "rung at latches": "hook rides on the rung",
+    "right hook bar": "one plate"
+   },
+   "color": "#cc0000"
+  },
+  {
+   "name": "left fork leg",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -1.1639,
+    2.3,
+    6.0958
+   ],
+   "basis": "computed",
+   "size": [
+    8,
+    0.4,
+    0.25
+   ],
+   "moves": [
+    "arm",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "bucket pivot axle": "pivot",
+    "tip servo": "servo mounted on the leg",
+    "bucket": "bucket pivots between the legs",
+    "left tip link": "link beside leg"
+   },
+   "color": "#116611",
+   "rot": [
+    0,
+    72,
+    0
+   ]
+  },
+  {
+   "name": "right fork leg",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -1.1639,
+    -2.3,
+    6.0958
+   ],
+   "basis": "computed",
+   "size": [
+    8,
+    0.4,
+    0.25
+   ],
+   "moves": [
+    "arm",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "bucket pivot axle": "pivot",
+    "tip servo": "servo mounted on the leg",
+    "bucket": "bucket pivots between the legs",
+    "right tip link": "link beside leg"
+   },
+   "color": "#116611",
+   "rot": [
+    0,
+    72,
+    0
+   ]
+  },
+  {
+   "name": "tip servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    -1.9983,
+    1.14,
+    8.6636
+   ],
+   "basis": "sourced",
+   "size": [
+    1.58,
+    1.72,
+    0.79
+   ],
+   "moves": [
+    "arm",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "left fork leg": "mounted on leg",
+    "left tip link": "servo horn drives the link"
+   },
+   "color": "#2255ff",
+   "rot": [
+    0,
+    72,
+    0
+   ]
+  },
+  {
+   "name": "left tip link",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -0.9631,
+    2.05,
+    5.4776
+   ],
+   "basis": "assumed",
+   "size": [
+    6.7,
+    0.08,
+    0.1
+   ],
+   "moves": [
+    "arm",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "tip servo": "horn",
+    "left fork leg": "beside",
+    "bucket": "link pin on the bucket"
+   },
+   "color": "#444444",
+   "rot": [
+    0,
+    72,
+    0
+   ]
+  },
+  {
+   "name": "bucket",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    0.0721,
+    0.0,
+    1.3665
+   ],
+   "basis": "assumed",
+   "size": [
+    2.5,
+    4,
+    0.15
+   ],
+   "moves": [
+    "tip",
+    "arm",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "bucket": "one printed part",
+    "left fork leg": "pivot",
+    "right fork leg": "pivot",
+    "left tip link": "link pin",
+    "bucket colour sensor": "mounted",
+    "bucket rear wall": "one printed part",
+    "bucket front wall": "one printed part",
+    "bucket left wall": "one printed part",
+    "bucket right wall": "one printed part"
+   },
+   "color": "#22aa22"
+  },
+  {
+   "name": "bucket rear wall",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -1.1179,
+    0.0,
+    2.3665
+   ],
+   "basis": "assumed",
+   "size": [
+    0.12,
+    4,
+    1.85
+   ],
+   "moves": [
+    "tip",
+    "arm",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "bucket": "one printed part",
+    "left fork leg": "pivot",
+    "right fork leg": "pivot",
+    "left tip link": "link pin",
+    "bucket colour sensor": "mounted",
+    "bucket rear wall": "one printed part",
+    "bucket front wall": "one printed part",
+    "bucket left wall": "one printed part",
+    "bucket right wall": "one printed part"
+   },
+   "color": "#22aa22"
+  },
+  {
+   "name": "bucket front wall",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    1.2621,
+    0.0,
+    2.3665
+   ],
+   "basis": "assumed",
+   "size": [
+    0.12,
+    4,
+    1.85
+   ],
+   "moves": [
+    "tip",
+    "arm",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "bucket": "one printed part",
+    "left fork leg": "pivot",
+    "right fork leg": "pivot",
+    "left tip link": "link pin",
+    "bucket colour sensor": "mounted",
+    "bucket rear wall": "one printed part",
+    "bucket front wall": "one printed part",
+    "bucket left wall": "one printed part",
+    "bucket right wall": "one printed part"
+   },
+   "color": "#22aa22"
+  },
+  {
+   "name": "bucket left wall",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    0.0721,
+    1.94,
+    2.3665
+   ],
+   "basis": "assumed",
+   "size": [
+    2.26,
+    0.12,
+    1.85
+   ],
+   "moves": [
+    "tip",
+    "arm",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "bucket": "one printed part",
+    "left fork leg": "pivot",
+    "right fork leg": "pivot",
+    "left tip link": "link pin",
+    "bucket colour sensor": "mounted",
+    "bucket rear wall": "one printed part",
+    "bucket front wall": "one printed part",
+    "bucket left wall": "one printed part",
+    "bucket right wall": "one printed part"
+   },
+   "color": "#22aa22"
+  },
+  {
+   "name": "bucket right wall",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    0.0721,
+    -1.94,
+    2.3665
+   ],
+   "basis": "assumed",
+   "size": [
+    2.26,
+    0.12,
+    1.85
+   ],
+   "moves": [
+    "tip",
+    "arm",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "bucket": "one printed part",
+    "left fork leg": "pivot",
+    "right fork leg": "pivot",
+    "left tip link": "link pin",
+    "bucket colour sensor": "mounted",
+    "bucket rear wall": "one printed part",
+    "bucket front wall": "one printed part",
+    "bucket left wall": "one printed part",
+    "bucket right wall": "one printed part"
+   },
+   "color": "#22aa22"
+  },
+  {
+   "name": "bucket colour sensor",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    1.6521,
+    0.0,
+    2.2865
+   ],
+   "basis": "sourced",
+   "size": [
+    0.66,
+    1.64,
+    0.59
+   ],
+   "moves": [
+    "tip",
+    "arm",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "bucket front wall": "mounted"
+   },
+   "color": "#ffee00"
+  },
+  {
+   "name": "piece in bucket",
+   "group": "ball",
+   "shape": "box",
+   "at": [
+    0.0721,
+    0.0,
+    2.1915
+   ],
+   "basis": "sourced",
+   "size": [
+    1.5,
+    3.5,
+    1.5
+   ],
+   "moves": [
+    "tip",
+    "arm",
+    "lift",
+    "body"
+   ],
+   "ok_with": {
+    "bucket": "resting in the bucket"
+   },
+   "color": "#ffdd00"
+  },
+  {
+   "name": "left rail",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    3.1,
+    3.2,
+    8.5
+   ],
+   "basis": "computed",
+   "size": [
+    11,
+    0.59,
+    0.6
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "left ext stage 1",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    3.1,
+    3.725,
+    8.5
+   ],
+   "basis": "assumed",
+   "size": [
+    11,
+    0.45,
+    0.6
+   ],
+   "moves": [
+    "ext1",
+    "body"
+   ],
+   "ok_with": {
+    "left rail": "slider",
+    "left ext stage 2": "slider"
+   },
+   "color": "#6699ff"
+  },
+  {
+   "name": "left ext stage 2",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    0.975,
+    4.175,
+    8.5
+   ],
+   "basis": "assumed",
+   "size": [
+    6.75,
+    0.45,
+    0.6
+   ],
+   "moves": [
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "left ext stage 1": "slider",
+    "claw bridge": "bridge bolted on"
+   },
+   "color": "#3366cc"
+  },
+  {
+   "name": "right rail",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    3.1,
+    -3.2,
+    8.5
+   ],
+   "basis": "computed",
+   "size": [
+    11,
+    0.59,
+    0.6
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "right ext stage 1",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    3.1,
+    -3.725,
+    8.5
+   ],
+   "basis": "assumed",
+   "size": [
+    11,
+    0.45,
+    0.6
+   ],
+   "moves": [
+    "ext1",
+    "body"
+   ],
+   "ok_with": {
+    "right rail": "slider",
+    "right ext stage 2": "slider"
+   },
+   "color": "#6699ff"
+  },
+  {
+   "name": "right ext stage 2",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    0.975,
+    -4.175,
+    8.5
+   ],
+   "basis": "assumed",
+   "size": [
+    6.75,
+    0.45,
+    0.6
+   ],
+   "moves": [
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "right ext stage 1": "slider",
+    "claw bridge": "bridge bolted on"
+   },
+   "color": "#3366cc"
+  },
+  {
+   "name": "extension in switch",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    -2.7,
+    3.775,
+    8.5
+   ],
+   "basis": "assumed",
+   "size": [
+    0.6,
+    0.65,
+    0.6
+   ],
+   "moves": [
+    "body"
+   ],
+   "color": "#ffee00"
+  },
+  {
+   "name": "lift bottom switch",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    -2.225,
+    4.725,
+    5.7
+   ],
+   "basis": "assumed",
+   "size": [
+    1.15,
+    0.55,
+    0.6
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left slide stage 0": "mounted on the fixed stage"
+   },
+   "color": "#ffee00"
+  },
+  {
+   "name": "extension motor",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    3.1,
+    4.165,
+    2.2
+   ],
+   "basis": "sourced",
+   "d": 1.75,
+   "len": 4.35,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "left side plate": "face bolted",
+    "extension spool": "on shaft"
+   },
+   "color": "#8844aa"
+  },
+  {
+   "name": "extension spool",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    3.1,
+    1.83,
+    2.2
+   ],
+   "basis": "assumed",
+   "d": 0.8,
+   "len": 0.3,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "extension motor": "on shaft",
+    "extension cord": "cord wound on"
+   }
+  },
+  {
+   "name": "extension cord",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    3.1,
+    1.8,
+    5.4
+   ],
+   "basis": "assumed",
+   "d": 0.08,
+   "len": 5.6,
+   "axis": "z",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "extension spool": "wound"
+   }
+  },
+  {
+   "name": "claw bridge",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -0.15,
+    0.0,
+    8.925
+   ],
+   "basis": "assumed",
+   "size": [
+    2.0,
+    8.8,
+    0.25
+   ],
+   "moves": [
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "claw rack": "rack passes through",
+    "left ext stage 2": "bolted",
+    "right ext stage 2": "bolted",
+    "camera bracket": "bolted",
+    "drop servo mount": "bolted"
+   },
+   "color": "#3366cc"
+  },
+  {
+   "name": "claw rack",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -0.15,
+    0.0,
+    10.96
+   ],
+   "basis": "assumed",
+   "size": [
+    0.25,
+    0.5,
+    6.48
+   ],
+   "moves": [
+    "drop",
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "claw bridge": "guide",
+    "drop gear": "mesh",
+    "yaw servo": "rack fixed on the yaw mount"
+   }
+  },
+  {
+   "name": "drop gear",
+   "group": "printed",
+   "shape": "cyl",
+   "at": [
+    0.89,
+    0,
+    10.05
+   ],
+   "basis": "sourced",
+   "d": 1.83,
+   "len": 0.43,
+   "axis": "y",
+   "moves": [
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "claw rack": "mesh",
+    "drop servo": "on spline"
+   }
+  },
+  {
+   "name": "drop servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    1.29,
+    1.11,
+    10.05
+   ],
+   "basis": "sourced",
+   "size": [
+    1.58,
+    1.72,
+    0.8
+   ],
+   "moves": [
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "drop gear": "on spline",
+    "drop servo mount": "mounted"
+   },
+   "color": "#2255ff"
+  },
+  {
+   "name": "drop servo mount",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    1.05,
+    1.0,
+    9.35
+   ],
+   "basis": "assumed",
+   "size": [
+    0.6,
+    1.0,
+    0.6
+   ],
+   "moves": [
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "claw bridge": "bolted",
+    "drop servo": "mounted"
+   }
+  },
+  {
+   "name": "camera bracket",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    2.01,
+    -1.2,
+    9.175
+   ],
+   "basis": "assumed",
+   "size": [
+    2.42,
+    0.3,
+    0.25
+   ],
+   "moves": [
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "claw bridge": "bolted",
+    "camera post": "joined"
+   }
+  },
+  {
+   "name": "camera post",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    3.11,
+    -1.2,
+    10.25
+   ],
+   "basis": "assumed",
+   "size": [
+    0.22,
+    0.3,
+    1.9
+   ],
+   "moves": [
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "camera bracket": "joined",
+    "webcam": "clamped"
+   }
+  },
+  {
+   "name": "webcam",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    3.85,
+    0.0,
+    12.0
+   ],
+   "basis": "sourced",
+   "size": [
+    1.26,
+    2.87,
+    2.62
+   ],
+   "moves": [
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "camera post": "clamped"
+   },
+   "color": "#662266"
+  },
+  {
+   "name": "yaw servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    -0.15,
+    0.0,
+    6.86
+   ],
+   "basis": "sourced",
+   "size": [
+    1.58,
+    0.8,
+    1.72
+   ],
+   "moves": [
+    "drop",
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "claw rack": "mount"
+   },
+   "color": "#2255ff"
+  },
+  {
+   "name": "grip servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    -0.15,
+    0.0,
+    5.545
+   ],
+   "basis": "sourced",
+   "size": [
+    1.58,
+    1.72,
+    0.79
+   ],
+   "moves": [
+    "drop",
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "claw jaw block": "mounted"
+   },
+   "color": "#2255ff"
+  },
+  {
+   "name": "claw jaw block",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -0.15,
+    0.0,
+    5.0
+   ],
+   "basis": "assumed",
+   "size": [
+    3.0,
+    1.0,
+    0.3
+   ],
+   "moves": [
+    "drop",
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "grip servo": "mounted",
+    "claw rear jaw": "jaw slides",
+    "claw front jaw": "jaw slides",
+    "claw colour sensor": "mounted"
+   }
+  },
+  {
+   "name": "claw rear jaw",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -1.0,
+    0.0,
+    4.425
+   ],
+   "basis": "computed",
+   "size": [
+    0.2,
+    1.0,
+    0.85
+   ],
+   "moves": [
+    "jawR",
+    "drop",
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "claw jaw block": "slides"
+   },
+   "color": "#0066cc"
+  },
+  {
+   "name": "claw front jaw",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    0.7,
+    0.0,
+    4.425
+   ],
+   "basis": "computed",
+   "size": [
+    0.2,
+    1.0,
+    0.85
+   ],
+   "moves": [
+    "jawF",
+    "drop",
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "claw jaw block": "slides"
+   },
+   "color": "#0066cc"
+  },
+  {
+   "name": "claw colour sensor",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    -0.15,
+    -1.19,
+    5.145
+   ],
+   "basis": "sourced",
+   "size": [
+    1.62,
+    0.66,
+    0.59
+   ],
+   "moves": [
+    "drop",
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "grip servo": "mounted"
+   },
+   "color": "#ffee00"
+  },
+  {
+   "name": "piece in claw",
+   "group": "ball",
+   "shape": "box",
+   "at": [
+    -0.15,
+    0.0,
+    4.05
+   ],
+   "basis": "sourced",
+   "size": [
+    1.5,
+    3.5,
+    1.5
+   ],
+   "moves": [
+    "drop",
+    "ext2",
+    "body"
+   ],
+   "ok_with": {
+    "claw rear jaw": "gripped",
+    "claw front jaw": "gripped",
+    "claw colour sensor": "sensed piece"
+   },
+   "color": "#ffdd00"
+  },
+  {
+   "name": "piece on floor",
+   "group": "ball",
+   "shape": "box",
+   "at": [
+    18.85,
+    0.0,
+    0.75
+   ],
+   "basis": "sourced",
+   "size": [
+    1.5,
+    3.5,
+    1.5
+   ],
+   "ok_with": {
+    "claw rear jaw": "gripped",
+    "claw front jaw": "gripped"
+   },
+   "color": "#ffdd00"
+  },
+  {
+   "name": "barrier",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    11.1,
+    0.0,
+    1.0
+   ],
+   "basis": "assumed",
+   "size": [
+    1,
+    24,
+    2
+   ],
+   "color": "#aaaaaa"
+  },
+  {
+   "name": "rung over barrier",
+   "group": "field",
+   "shape": "cyl",
+   "at": [
+    11.1,
+    0,
+    19.5
+   ],
+   "basis": "sourced",
+   "d": 1.0,
+   "len": 30,
+   "axis": "y"
+  },
+  {
+   "name": "left corner wall",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    -10.4128,
+    6.5407,
+    6
+   ],
+   "basis": "computed",
+   "size": [
+    18,
+    0.5,
+    12
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "name": "right corner wall",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    -10.4128,
+    -6.5407,
+    6
+   ],
+   "basis": "computed",
+   "size": [
+    18,
+    0.5,
+    12
+   ],
+   "rot": [
+    0,
+    0,
+    -45
+   ]
+  },
+  {
+   "name": "high basket front",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    -5.25,
+    0,
+    40.15
+   ],
+   "basis": "computed",
+   "size": [
+    5.894,
+    9.15,
+    0.12
+   ],
+   "color": "#eeeeaa",
+   "rot": [
+    0,
+    -75.26,
+    0
+   ]
+  },
+  {
+   "name": "high basket floor",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    -7.85,
+    0,
+    38.15
+   ],
+   "basis": "computed",
+   "size": [
+    4.072,
+    9.15,
+    0.12
+   ],
+   "color": "#eeeeaa",
+   "rot": [
+    0,
+    24.68,
+    0
+   ]
+  },
+  {
+   "name": "high basket back",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    -10.0,
+    0,
+    42.0
+   ],
+   "basis": "computed",
+   "size": [
+    6.03,
+    9.15,
+    0.12
+   ],
+   "color": "#eeeeaa",
+   "rot": [
+    0,
+    84.29,
+    0
+   ]
+  },
+  {
+   "name": "low basket front",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    -5.25,
+    0,
+    22.9
+   ],
+   "basis": "computed",
+   "size": [
+    5.894,
+    9.15,
+    0.12
+   ],
+   "color": "#eeeeaa",
+   "rot": [
+    0,
+    -75.26,
+    0
+   ]
+  },
+  {
+   "name": "low basket floor",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    -7.85,
+    0,
+    20.9
+   ],
+   "basis": "computed",
+   "size": [
+    4.072,
+    9.15,
+    0.12
+   ],
+   "color": "#eeeeaa",
+   "rot": [
+    0,
+    24.68,
+    0
+   ]
+  },
+  {
+   "name": "low basket back",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    -10.0,
+    0,
+    24.75
+   ],
+   "basis": "computed",
+   "size": [
+    6.03,
+    9.15,
+    0.12
+   ],
+   "color": "#eeeeaa",
+   "rot": [
+    0,
+    84.29,
+    0
+   ]
+  },
+  {
+   "name": "basket post",
+   "group": "field",
+   "shape": "cyl",
+   "at": [
+    -11.2,
+    0,
+    22.5
+   ],
+   "basis": "assumed",
+   "d": 1.5,
+   "len": 45,
+   "axis": "z"
+  },
+  {
+   "name": "rung at latches",
+   "group": "field",
+   "shape": "cyl",
+   "at": [
+    -7.275,
+    0,
+    7.0
+   ],
+   "basis": "sourced",
+   "d": 1.0,
+   "len": 30,
+   "axis": "y"
+  },
+  {
+   "name": "rung for level 1",
+   "group": "field",
+   "shape": "cyl",
+   "at": [
+    -10.4,
+    0,
+    19.5
+   ],
+   "basis": "sourced",
+   "d": 1.0,
+   "len": 30,
+   "axis": "y"
+  },
+  {
+   "name": "hang rung",
+   "group": "field",
+   "shape": "cyl",
+   "at": [
+    -7.275,
+    0,
+    19.5
+   ],
+   "basis": "sourced",
+   "d": 1.0,
+   "len": 30,
+   "axis": "y"
+  },
+  {
+   "name": "hang barrier",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    -7.3,
+    0.0,
+    1.0
+   ],
+   "basis": "assumed",
+   "size": [
+    1.0,
+    24,
+    2
+   ],
+   "color": "#aaaaaa"
+  }
+ ],
+ "poses": {
+  "start": {
+   "moves": {
+    "ext1": {
+     "move": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "full": {
+   "moves": {
+    "ext1": {
+     "move": [
+      9.5,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      19,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in bucket",
+    "piece on floor"
+   ]
+  },
+  "reach half": {
+   "moves": {
+    "ext1": {
+     "move": [
+      4.75,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      9.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in bucket",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "drop half": {
+   "moves": {
+    "ext1": {
+     "move": [
+      9.5,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      19,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      -1.65
+     ]
+    },
+    "jawR": {
+     "move": [
+      -0.55,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0.55,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in bucket",
+    "piece in claw"
+   ]
+  },
+  "pick up": {
+   "moves": {
+    "ext1": {
+     "move": [
+      9.5,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      19,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      -3.3
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in bucket",
+    "piece in claw"
+   ]
+  },
+  "retract half": {
+   "moves": {
+    "ext1": {
+     "move": [
+      4.75,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      9.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in bucket",
+    "piece on floor"
+   ]
+  },
+  "transfer": {
+   "moves": {
+    "ext1": {
+     "move": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in bucket",
+    "piece on floor"
+   ]
+  },
+  "claw cleared": {
+   "moves": {
+    "ext1": {
+     "move": [
+      2.25,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "raise quarter": {
+   "moves": {
+    "ext1": {
+     "move": [
+      2.25,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      4
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      1.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      2.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      3.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      4.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "raise half": {
+   "moves": {
+    "ext1": {
+     "move": [
+      2.25,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      16
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      4.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      8.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      12.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      16.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "swing forward": {
+   "moves": {
+    "ext1": {
+     "move": [
+      2.25,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      27
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      6.75
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      13.5
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      20.25
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      27.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      -72,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      72,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "swing up": {
+   "moves": {
+    "ext1": {
+     "move": [
+      2.25,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      30
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      7.5
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      15.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      22.5
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      30.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      -132,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      132,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "swing over": {
+   "moves": {
+    "ext1": {
+     "move": [
+      2.25,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      31
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      7.75
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      15.5
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      23.25
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      31.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      -162,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      162,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "score high": {
+   "moves": {
+    "ext1": {
+     "move": [
+      2.25,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      32
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      8.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      16.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      24.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      32.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      -188,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      188,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "tip high": {
+   "moves": {
+    "ext1": {
+     "move": [
+      2.25,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      32
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      8.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      16.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      24.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      32.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      -188,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      133,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in bucket",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "score low": {
+   "moves": {
+    "ext1": {
+     "move": [
+      2.25,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      15.4
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      3.85
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      7.7
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      11.55
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      15.4
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      -188,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      188,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "level 1": {
+   "moves": {
+    "ext1": {
+     "move": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      11.1
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      2.775
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      5.55
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      8.325
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      11.1
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      -252,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      252,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "hang rung",
+    "hang barrier",
+    "piece in bucket",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "hooks half": {
+   "moves": {
+    "ext1": {
+     "move": [
+      2.25,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      -45
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      45
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in bucket",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "hooks out": {
+   "moves": {
+    "ext1": {
+     "move": [
+      2.25,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      -90
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in bucket",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "hooks up": {
+   "moves": {
+    "ext1": {
+     "move": [
+      2.25,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      14.5
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      3.625
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      7.25
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      10.875
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      14.5
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      -90
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in bucket",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "pull half": {
+   "moves": {
+    "ext1": {
+     "move": [
+      2.25,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      4.5,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      7
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      1.75
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      3.5
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      5.25
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      7.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      -90
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in bucket",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "latched": {
+   "moves": {
+    "ext1": {
+     "move": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      -90
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung for level 1",
+    "hang rung",
+    "hang barrier",
+    "piece in bucket",
+    "piece in claw",
+    "piece on floor"
+   ]
+  },
+  "hanging": {
+   "moves": {
+    "ext1": {
+     "move": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    "ext2": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "drop": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawR": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "jawF": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lift": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    "stage1": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage2": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage3": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "stage4": {
+     "move": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    "arm": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      -2.4,
+      0,
+      9.9
+     ]
+    },
+    "tip": {
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "about": [
+      0.0721,
+      0,
+      2.291547869638772
+     ]
+    },
+    "hookL": {
+     "rot": [
+      0,
+      0,
+      -90
+     ],
+     "about": [
+      -3.47,
+      4.5,
+      0
+     ]
+    },
+    "hookR": {
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "about": [
+      -3.77,
+      -4.5,
+      0
+     ]
+    },
+    "body": {
+     "rot": [
+      0,
+      71,
+      0
+     ],
+     "about": [
+      -7.275,
+      0,
+      7.0
+     ],
+     "move": [
+      0,
+      0,
+      12.5
+     ]
+    },
+    "gate": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "barrier",
+    "rung over barrier",
+    "left corner wall",
+    "right corner wall",
+    "high basket front",
+    "high basket floor",
+    "high basket back",
+    "low basket front",
+    "low basket floor",
+    "low basket back",
+    "basket post",
+    "rung at latches",
+    "rung for level 1",
+    "piece in bucket",
+    "piece in claw",
+    "piece on floor"
+   ]
+  }
+ }
+}
