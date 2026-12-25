@@ -1,7 +1,7 @@
 """Drive module of known-spots-only: frame, mecanum wheels, motors, decks, hubs, battery, switch, stubs, signs.
 
 mm. X right, Y forward, Z up, Z = 0 on the TILES. Rear face Y = -197.5. Positions from ../../interfaces.md.
-STUB_HALF and STUB_OUT in the environment try another stub half spacing or length.
+STUB_HALF and STUB_OUT (-25..0) in the environment try another stub half spacing or length.
 """
 import os
 from math import sin, cos, radians, pi, sqrt
@@ -37,10 +37,15 @@ HUB_X, HUB_Y = 106.5, 9.5
 HUB_Z0, HUB_Z1 = 78.5, 108.0
 BUMP_Y, BUMP_Z = 140.2, 47.0    # stub extrusion centre
 STUB_HALF = float(os.environ.get("STUB_HALF", 180))   # computed: 1.414 x 6.5 in - 2.1 in (field.md: basket 6..7 in from each wall)
-STUB_OUT = float(os.environ.get("STUB_OUT", 0))       # -25..+8
+STUB_OUT = float(os.environ.get("STUB_OUT", 0))       # -25..0: longer noses rest on the barrier at the end of the hang (ruling 5)
+assert -25 <= STUB_OUT <= 0
 TIP_Y = 214.0 + STUB_OUT
 WALL_H = 12.25 * IN             # assumed, as the arm module: field.md gives no wall height
 BARRIER_H = 2.0 * IN            # sourced: field.md
+BUMPER_END = -238.3             # measured: level with the back of the lift's hooks, ruling 10
+RUNG_Y, RUNG_Z, RUNG_UP = -217.3, 177.8, 495.3      # lift/cad: rung centre seated in the hooks at lift 0; its real height
+BARRIER_Y = (-233.7, -208.3)    # 1 in thick (field.md, assumed there); face 9 outside the seated rung's centre line
+HANG_PITCH = 83.1               # computed from joining.md's 82.8 with the rung 7.3 further back
 
 
 # ---------- helpers ----------
@@ -123,7 +128,8 @@ def screw(name, at, d, length, head="socket", **kw):
     else:
         r, h = (2.75, 3.0) if head == "socket" else (2.85, 1.65)
         s = fuse(s, cyl(tuple(p - d * h), tuple(d), r, h))
-    bought(f"screw {name}", s, f"M3 x {length:g} {head} head", "assumed", **kw)
+    row = {6: "2800-0003-0006", 8: "2800-0003-0008", 10: "2800-0003-0010", 16: "M51050.030.0016"}.get(length) if head == "socket" else None
+    bought(f"screw {name}", s, f"{row + ' ' if row else ''}M3 x {length:g} {head} head", "assumed", **kw)
 
 
 def nut(name, at, d, along=(1, 0, 0), **kw):
@@ -132,12 +138,12 @@ def nut(name, at, d, along=(1, 0, 0), **kw):
     v = d.cross(u)
     r = 5.5 / sqrt(3)
     pts = [tuple(Vector(*at) + (u * cos(radians(60 * i)) + v * sin(radians(60 * i))) * r) for i in range(6)]
-    bought(f"nut {name}", cut(prism(pts, tuple(d * 2.4)), cyl(tuple(Vector(*at) - d), tuple(d), 1.5, 5)), "M3 nut", "assumed", **kw)
+    bought(f"nut {name}", cut(prism(pts, tuple(d * 2.4)), cyl(tuple(Vector(*at) - d), tuple(d), 1.5, 5)), "REV-41-1126 M3 nut", "assumed", **kw)
 
 
 def insert(name, at, d, **kw):
     s = cut(cyl(at, d, INSERT_D / 2, INSERT_L), cyl(tuple(Vector(*at) - Vector(*d)), d, 1.5, INSERT_L + 2))
-    bought(f"insert {name}", s, "M3 heat-set insert, short", "assumed", **kw)
+    bought(f"insert {name}", s, "RX-M3Sx4.0 M3 heat-set insert, short", "assumed", **kw)
 
 
 def ihole(at, d, deeper=0.0):
@@ -213,7 +219,8 @@ MOTOR_HOLES = [(16 * cos(radians(a)), 16 * sin(radians(a))) for a in (60, 120, 2
 def plate(y0, y1, axle, rail_y, front):
     s = box(FACE_X, PX1, y0, y1, PZ0, PZ1)
     if not front:     # rear bottom corner chamfered for the barrier at the hang
-        s = cut(s, prism([(FACE_X - 1, PY0 - 1, PZ0 - 1), (FACE_X - 1, PY0 + 18, PZ0 - 1), (FACE_X - 1, PY0 - 1, PZ0 + 18)], (PLATE_T + 2, 0, 0)))
+        s = cut(s, prism([(FACE_X - 1, PY0 - 1, PZ0 - 1), (FACE_X - 1, PY0 + 18, PZ0 - 1), (FACE_X - 1, PY0 - 1, PZ0 + 18)], (PLATE_T + 2, 0, 0)),
+                box(FACE_X - 1, PX1 + 1, PY0 - 1, -193.0, PZ0 - 1, 60.0))      # nothing below Z 60 behind Y -193 (ruling 7)
     else:             # stub extrusion: its back on the plate's end, a shelf under it, a web behind
         s = fuse(s, box(148, FACE_X + 0.01, 112, PY1, 35.5, BUMP_Z + 7.0),
                  box(143, PX1, 128, BUMP_Y + 7.5, 35.5, BUMP_Z - 7.5))
@@ -288,7 +295,7 @@ for sx, side in SIDES:
         printed(f"{n} wheel spacer", sided(cut(cylx(FACE_X + 6.2, WHEEL_X - 8.7, y, WHEEL_Z, SPACER_OD / 2),
                                                cylx(160, 190, y, WHEEL_Z, SPACER_ID / 2)), sx), up=(0, 90, 0), walls=5, infill=40)
         bought(f"{n} wheel", sided(wheel(y), sx), f"REV-45-1655 (REV-41-{hand} wheel)", "sourced")
-        bought(f"{n} hex adapter", sided(adapter(y), sx), "REV-41-1833 (in the REV-45-1655 box)", mass_g=22)
+        bought(f"{n} hex adapter", sided(adapter(y), sx), "REV-45-1655 (hex adapter REV-41-1833, in the box)", mass_g=22, uses=0)
         for i, (dy, dz) in enumerate(((8, 0), (-8, 0), (0, 8), (0, -8))):
             screw(f"wheel {n} {i}", (sx * (WHEEL_X + 1.2), y + dy, WHEEL_Z + dz), (-sx, 0, 0), 6, "button")
         washer = cut(cylx(STUB_X1 + 0.05, STUB_X1 + 0.85, y, WHEEL_Z, 4.5), cylx(STUB_X1 - 1, STUB_X1 + 2, y, WHEEL_Z, 1.6))
@@ -377,8 +384,6 @@ def tray():
     for sx in (-1, 1):                                            # strap slots
         a, b = sorted((sx * 56.75, sx * 58.4))
         s = cut(s, box(a, b, STRAP_Y - 11, STRAP_Y + 11, 75, 79))
-    for x in (-24, -16, 16, 24):                                  # arm's cable loop, tied on the rear wall
-        s = cut(s, cyly(-198, -192, x, 92, 2.0))
     return s
 
 
@@ -400,9 +405,10 @@ PF = -189.0      # panel front face
 
 
 def switch_wall():
-    s = fuse(box(-150, -115, PF, PF + 3, 77, 112), box(-150, -115, -197.5, -182.5, 76, 79),
+    s = fuse(box(-150, -82, PF, PF + 3, 76, 135), box(-150, -115, -197.5, -182.5, 76, 79),
              box(-161, -149.9, -196, -184, 76, 79), box(-115.1, -105, -196, -184, 76, 79))
     s = cut(s, box(SWX - 13.75, SWX + 13.75, PF - 1, PF + 4, SWZ - 5.3, SWZ + 5.3))   # sourced: 27.5 x 10.6 cutout
+    s = cut(s, prism([(x, PF - 0.1, z) for x, z in ((-115, 79), (-104, 79), (-104, 83), (-109.5, 88.5), (-115, 83))], (0, 3.2, 0)))  # ear's screw head
     for x in (-155.5, -110):
         s = cut(s, cylz(70, 90, x, -190, M3_CLEAR / 2))
     return s
@@ -419,7 +425,7 @@ def switch():
 
 printed("switch wall", switch_wall(), walls=4, infill=30)
 bought("main switch", switch(), "REV-31-1387", mass_g=30)
-bought("switch label POWER ON-OFF", box(-148, -117, PF - 0.2, PF, 105.5, 111), "printed sticker", "assumed", mass_g=0.2)
+bought("label MAIN POWER SWITCH", box(-149, -83, PF - 0.2, PF, 107, 134), "printed sticker, 66 x 27", "assumed", mass_g=0.5)
 screw("switch wall 0", (-155.5, -190, 79), (0, 0, -1), 8, "button")
 nut("switch wall 0", (-155.5, -190, 74.8), (0, 0, -1), (0, 1, 0))
 screw("switch wall 1", (-110, -190, 79), (0, 0, -1), 8, "button")
@@ -436,13 +442,13 @@ def carrier(sx):
     xs = [STUB_HALF - inward * o for o in SCREW_OFF]
     x0, x1 = min(xs) - 5, max(xs) + 5
     zt = BUMP_Z + 7.5
-    s = box(x0, x1, 128 + STUB_OUT, TIP_Y - 25, zt, zt + 6)
+    s = box(x0, x1, BUMP_Y - 3.7 + STUB_OUT, TIP_Y - 25, zt, zt + 6)
     s = fuse(s, box(min(x0, STUB_HALF - 8), max(x1, STUB_HALF + 8), TIP_Y - 37, TIP_Y - 25, BUMP_Z - 7, zt + 6))
     # clip the outboard front corner, which would meet a basket corner's wall when the carriers are swapped
     e = TIP_Y - 1 + STUB_HALF
     s = cut(s, prism([(e - 250, 250, 30), (e - 100, 100, 30), (300, 100, 30), (300, 250, 30)], (0, 0, 50)))
-    for x in xs:       # slot: the screw stays at Y 140.2 while the carrier moves -25..+8
-        a, b = BUMP_Y - 8 + STUB_OUT, BUMP_Y + 25 + STUB_OUT
+    for x in xs:       # slot: the screw stays at Y 140.2 while the carrier moves -25..0; the slot's rear end is the stop
+        a, b = BUMP_Y + STUB_OUT, BUMP_Y + 25 + STUB_OUT
         s = cut(s, box(x - M3_CLEAR / 2, x + M3_CLEAR / 2, a, b, zt - 1, zt + 7),
                 cylz(zt - 1, zt + 7, x, a, M3_CLEAR / 2), cylz(zt - 1, zt + 7, x, b, M3_CLEAR / 2))
     s = cut(s, ihole((STUB_HALF, TIP_Y - 25, BUMP_Z), (0, -1, 0), 3))
@@ -458,8 +464,8 @@ def nose(sx):
 
 
 for sx, side in SIDES:
-    s = extrusion("x", 130, 195, BUMP_Y, BUMP_Z)
-    bought(f"{side} stub extrusion", sided(s, sx), "REV-41-1431, cut to 65", uses=65 / 225, mass_g=al_mass(s))
+    s = extrusion("x", 52, 195, BUMP_Y, BUMP_Z)
+    bought(f"{side} stub extrusion", sided(s, sx), "REV-41-1431, cut to 143", uses=143 / 225, mass_g=al_mass(s))
     for i, x in enumerate((150, 160)):
         screw(f"bumper {side} {i}", (sx * x, BUMP_Y, 35.5), (0, 0, 1), 8, "button")
         nut(f"bumper {side} {i}", (sx * x, BUMP_Y, BUMP_Z - 7.5 + 1.2), (0, 0, 1))
@@ -473,29 +479,117 @@ for sx, side in SIDES:
         nut(f"carrier {side} {i}", (sx * x, BUMP_Y, BUMP_Z + 7.5 - 1.2), (0, 0, -1))
 
 # =====================================================================================
-# Signs: two posts a side, hung on the motor plate's outer face and top edge
+# Signs: two posts a side, hung on the motor plate's outer face and top edge.
+# Red one face, blue the other: turned over top for bottom between matches, the holes still match (ruling 13).
+SIGN_Z = (80.0, 143.5)
+SIGN_SCREW_Z = (90.0, 133.5)                 # equal about the sign's middle
+DIGITS = (-6.0, 36.0, 66.0, 96.0)            # each digit's rear edge; clear of the screws
+
+
 def post(y):
     pts = [(PX1, 61.5), (PX1 + 3.5, 61.5), (PX1 + 3.5, 79.5), (168.4, 79.5), (168.4, 140), (163, 140), (163, 76.5), (166.5, 76.5), (166.5, 76), (PX1, 76)]
     s = prism([(x, y - 5, z) for x, z in pts], (0, 10, 0))
     s = cut(s, cylx(PX1 - 1, PX1 + 5, y, EXZ, M3_CLEAR / 2))
-    for z in (90, 132):
+    for z in SIGN_SCREW_Z:
         s = cut(s, ihole((168.4, y, z), (-1, 0, 0), 1.5))
     return s
 
 
+def digit(y, x0, x1):
+    """A placeholder 0, 2 in high (R403), for the team number."""
+    return cut(box(x0, x1, y, y + 26, 86.35, 137.15), box(x0 - 1, x1 + 1, y + 6, y + 20, 92.35, 131.15))
+
+
 for sx, side in SIDES:
-    sign = box(168.45, 171.95, -25, 140, 80, 143.5)
-    for y in POST_Y:
-        for z in (90, 132):
-            sign = cut(sign, cylx(160, 180, y, z, M3_CLEAR / 2))
-    bought(f"{side} sign", sided(sign, sx), "56EC59 (6.5 x 2.5 in, with number)", "assumed", uses=0.04, mass_g=12)
+    layers = {"": (168.75, 171.65), " blue face": (168.55, 168.75), " red face": (171.65, 171.85)}
+    for face, (x0, x1) in layers.items():
+        s = box(x0, x1, -25, 140, *SIGN_Z)
+        for y in POST_Y:
+            for z in SIGN_SCREW_Z:
+                s = cut(s, cylx(160, 180, y, z, M3_CLEAR / 2))
+        if face:
+            bought(f"{side} sign{face}", sided(s, sx), f"{face.split()[0]} vinyl film", "assumed", mass_g=1)
+        else:
+            bought(f"{side} sign", sided(s, sx), "56EC59 (6.5 x 2.5 in)", "assumed", uses=0.04, mass_g=12)
+    for face, x0 in (("blue", 168.45), ("red", 171.85)):
+        for i, y in enumerate(DIGITS):
+            bought(f"{side} sign {face} number {i}", sided(digit(y, x0, x0 + 0.1), sx), "white vinyl digit, 2 in (team number)", "assumed", mass_g=0.1)
     for k, y in enumerate(POST_Y):
         printed(f"{side} sign post {k}", sided(post(y), sx), up=(90, 0, 0), walls=4, infill=30)
         screw(f"post {side} {k}", (sx * (PX1 + 3.5), y, EXZ), (-sx, 0, 0), 12, "button")
         nut(f"post {side} {k}", (sx * (FACE_X - 1.2), y, EXZ), (-sx, 0, 0), (0, 1, 0))
-        for z in (90, 132):
-            insert(f"sign {side} {k} {z}", (sx * 168.4, y, z), (-sx, 0, 0))
-            screw(f"sign {side} {k} {z}", (sx * 171.95, y, z), (-sx, 0, 0), 8, "button")
+        for z in SIGN_SCREW_Z:
+            insert(f"sign {side} {k} {z:g}", (sx * 168.4, y, z), (-sx, 0, 0))
+            screw(f"sign {side} {k} {z:g}", (sx * 171.95, y, z), (-sx, 0, 0), 8, "button")
+
+# =====================================================================================
+# Motor ties (ruling 8): a ring slid onto each motor's far end, with tabs to the frame both ways
+def motor_ring(y, y0, y1):
+    R = 22.05       # 0.25 round the 43.6 corners
+    hole = prism([(50, y + R * cos(radians(90 + 60 * i)), WHEEL_Z + R * sin(radians(90 + 60 * i))) for i in range(6)], (30, 0, 0))
+    return box(56, 72, y0, y1, 13, 63), hole
+
+
+def under(s, y, z0, z1):
+    """Two screw holes up into the slot under a cross member (bottom face Z 61), heads sunk in a groove."""
+    s = cut(s, box(55, 73, y - 3.25, y + 3.25, z0 - 1, 57))      # right across, so it prints without support
+    for x in (60, 68):
+        s = cut(s, cylz(z0 - 1, z1 + 1, x, y, M3_CLEAR / 2))
+    return s
+
+
+def front_tie():
+    s, hole = motor_ring(AXLES["front"], 57, 103)
+    s = fuse(s, box(56, 72, 20, 58, 49, 61),                       # under the front cross member
+             box(56, 72, 101, BUMP_Y - 7.5, 39.5, BUMP_Z + 7.5),   # against the stub extrusion's back
+             box(56, 72, 126, BUMP_Y + 7.5, BUMP_Z + 7.5, BUMP_Z + 11.5))  # and on top of it
+    s = under(cut(s, hole), CROSS_Y["front"], 49, 61)
+    for x in (60, 68):
+        s = cut(s, cylz(50, 62, x, BUMP_Y, M3_CLEAR / 2))
+    return s
+
+
+def rear_tie():
+    s, hole = motor_ring(AXLES["rear"], -182.5, -137)
+    s = fuse(s, box(56, 72, -194.5, -182, 49, 61), box(56, 72, -138, -85.1, 49, 61))
+    s = cut(s, hole)
+    return under(under(s, CROSS_Y["rear"], 49, 61), CROSS_Y["mid"], 49, 61)
+
+
+for sx, side in SIDES:
+    printed(f"{side} front motor tie", sided(front_tie(), sx), up=(0, 90 * sx, 0), walls=5, infill=50)
+    printed(f"{side} rear motor tie", sided(rear_tie(), sx), up=(0, 90 * sx, 0), walls=5, infill=50)
+    for x in (60, 68):
+        for nm, y in (("front", CROSS_Y["front"]), ("mid", CROSS_Y["mid"]), ("rear", CROSS_Y["rear"])):
+            screw(f"tie {side} {nm} {x}", (sx * x, y, 57), (0, 0, 1), 8)
+            nut(f"tie {side} {nm} {x}", (sx * x, y, 62.2), (0, 0, 1))
+        screw(f"tie {side} stub {x}", (sx * x, BUMP_Y, BUMP_Z + 11.5), (0, 0, -1), 8, "button")
+        nut(f"tie {side} stub {x}", (sx * x, BUMP_Y, BUMP_Z + 7.5 - 1.2), (0, 0, -1))
+
+
+# Rear bumpers (ruling 10): TPU on the rear cross member, above the barrier, reaching past the hooks
+def bumper():
+    s = box(120, 145, BUMPER_END, PY0, 61, 76)
+    for x in (126, 138.5):
+        s = cut(s, cyly(BUMPER_END - 1, -202.5, x, EXZ, 3.25), cyly(-203, PY0 + 1, x, EXZ, M3_CLEAR / 2))
+    return s
+
+
+for sx, side in SIDES:
+    printed(f"{side} rear bumper", sided(bumper(), sx), up=(-90, 0, 0), walls=4, infill=40, material="TPU", soft=True)
+    for x in (126, 138.5):
+        screw(f"bumper rear {side} {x:g}", (sx * x, -202.5, EXZ), (0, 1, 0), 10)
+        nut(f"bumper rear {side} {x:g}", (sx * x, PY0 + 1.2, EXZ), (0, 1, 0))
+
+# =====================================================================================
+# Front ballast (ruling 6), off by default: up to four 1/4 x 1.5 in steel flat bars, 90 long, a side
+for sx, side in SIDES:
+    bar = box(53, 143, BUMP_Y + 7.5 - 38.1, BUMP_Y + 7.5, BUMP_Z - 7.5 - 25.4, BUMP_Z - 7.5)
+    for x in (78, 120):
+        bar = cut(bar, cylz(0, 45, x, BUMP_Y, M3_CLEAR / 2))
+        screw(f"ballast {side} {x}", (sx * x, BUMP_Y, BUMP_Z - 7.5 - 25.4), (0, 0, 1), 30, "button", poses=["ballast"])
+        nut(f"ballast {side} {x}", (sx * x, BUMP_Y, BUMP_Z - 7.5 + 1.2), (0, 0, 1), poses=["ballast"])
+    bought(f"{side} ballast, four steel bars", sided(bar, sx), "steel flat bar 1/4 x 1.5 in, 4 x 90", "assumed", mass_g=680, poses=["ballast"])
 
 # =====================================================================================
 # Field and checks. Every pose but "drive" is only for this module's own check.
@@ -508,9 +602,18 @@ def check(name, s, poses):
 
 
 POSES = {"drive": {}, "wall": {}, "barrier": {}, "basket_corner": {}, "floor_sample": {}, "battery_out": {}, "reach": {},
-         "stubs_short": {"stubs": Location((0, -25 - STUB_OUT, 0))}, "stubs_long": {"stubs": Location((0, 8 - STUB_OUT, 0))}}
+         "stubs_short": {"stubs": Location((0, -25 - STUB_OUT, 0))}, "ballast": {}, "hang_start": {}, "hang_end": {}}
 
-field("TILES", box(-420, 420, -300, 520, -10, 0), list(POSES))
+field("TILES", box(-420, 420, -300, 520, -10, 0), [k for k in POSES if not k.startswith("hang")])
+# the hang, seen from the robot: rung at RUNG_Z above the lift's zero; hang_end turns the world about it
+DROP = RUNG_Z - RUNG_UP
+turn = Location((0, RUNG_Y, RUNG_Z)) * Location((0, 0, 0), (HANG_PITCH, 0, 0)) * Location((0, -RUNG_Y, -RUNG_Z))
+barrier = box(-400, 400, *BARRIER_Y, DROP, DROP + BARRIER_H)
+tiles = box(-420, 420, -420, 300, DROP - 10, DROP)
+field("barrier, hang start", box(-400, 400, *BARRIER_Y, 0, BARRIER_H), ["hang_start"])
+field("TILES, hang start", box(-420, 420, -300, 520, -10, 0), ["hang_start"])
+field("barrier, hang end", turn * barrier, ["hang_end"])
+field("TILES, hang end", turn * tiles, ["hang_end"])
 field("field wall at the OBSERVATION ZONE", box(-400, 400, TIP_Y, TIP_Y + 25, 0, WALL_H), ["wall"])
 field("barrier below the CHAMBER", box(-400, 400, TIP_Y, TIP_Y + IN, 0, BARRIER_H), ["barrier"])
 # corner: two walls at 45 degrees. The nose's 6 mm rounding meets such a wall 3 beyond the tip line.
@@ -531,19 +634,10 @@ for sx, side in SIDES:
 check("finger at the switch", box(SWX - 12, SWX + 12, -300, -197.6, 88, 106), ["reach"])
 check("battery sliding out to the right", box(BX + 0.01, BX + 230, BY0, BY1, BZ0 + 0.01, BZ1 - 0.01), ["battery_out"])
 
-# what interfaces.md gives the lift just round this module, checked even before its CAD exists
-for name, s in (("side plate left", box(-171.4, -168.45, -91, -30, 61, 170)), ("side plate right", box(184.45, 187.4, -91, -30, 61, 170)),
-                ("side plate spacer", box(168.45, 184.4, -91, -30, 61, 76)), ("bulkhead", box(-148, 148, -85.05, -81.95, 61, 128)),
-                ("top beam", box(-168.4, 184.4, -100.1, -85.1, 113.4, 128.4)), ("latch room", box(-175, -118, -175, -141, 113, 235)),
-                ("slide channel left", box(-168.4, -120.4, -84.6, -72.6, 128.4, 300)), ("slide channel right", box(136.4, 184.4, -84.6, -72.6, 128.4, 300))):
-    check(f"lift space {name}", s, ["reach"])
-
 PARTS += neighbours(__file__, "lift", "arm")
 
 OK = [
     ("floor SAMPLE path", "arm: *", "the arm rests where its jaws take the SAMPLE; its own poses check that"),
-    ("lift space *", "lift space *", "the lift's own joints"),
-    ("lift space *", "lift: *", "the lift's own parts"),
     ("battery strap", "battery sliding out to the right", "the strap comes off first"),
     ("screw motor *", "* drive motor", "screw in the motor's tapped hole"),
     ("screw wheel *", "* hex adapter", "screw in the adapter's tapped hole"),

@@ -42,7 +42,13 @@ SPACERS = [(-60.0, 180.0), (-88.0, 201.0), (-124.0, 135.0)]   # (y, z) chosen cl
 HOOK_X = 76.2
 SEAT_Z = 190.5
 RUNG_D, RUNG_LONG = 25.4, 44.5 * 25.4   # sourced: field.md RUNG 1 in dia, 44.5 in long
-RUNG_Y, RUNG_Z = -210.0, SEAT_Z - RUNG_D / 2
+RUNG_Z = SEAT_Z - RUNG_D / 2
+# ----- the hooks' reach: measure on a field and set BARRIER_OUT -----
+BARRIER_OUT = 9.0       # assumed (field.md, a picture read): barrier's outer face this far outside the LOW RUNG's centre line
+WHEEL_BACK_Y = -198.1   # computed: drive's rear wheels, what meets the barrier
+SEAT_LEAD = 10.2        # computed from the hook's lips: the seated rung sits this far behind the middle of the capture window
+RUNG_Y = WHEEL_BACK_Y - BARRIER_OUT - SEAT_LEAD       # where the rung sits in the hooks (-217.3)
+HOOK_UNDER, HOOK_DEPTH, HOOK_GAP = 15.0, 22.0, 37.0   # rear lip undercut (deg), its depth below the seat, gap between lip tips
 LATCH_X = -125.0
 PIN_Y, PIN_Z = -157.0, 208.0
 TAB_SCREW_Y = -128.6
@@ -159,12 +165,18 @@ def printed(name, s, moves=None, up=(0, 0, 0), walls=5, infill=50, material="PET
     return add(name, "printed", s, moves=moves, up=up, walls=walls, infill=infill, material=material)
 
 
+def sheet_share(s):
+    """Share of a 12 x 12 in sheet a flat part's bounding rectangle takes (its two larger sides)."""
+    a, b, c = sorted(s.bounding_box().size)
+    return b * c / 304.8 ** 2
+
+
 def alu(name, s, moves=None):
     bought(name, s, "SpeedyMetals-2406 1/8 in 6061", moves, "computed", mass_g=round(s.volume * 2.7e-3, 1),
-           uses=round(s.bounding_box().size.Y * s.bounding_box().size.Z / 304.8 ** 2, 3))
+           uses=round(sheet_share(s), 3))
 
 
-M3 = {8: "2800-0003-0008 M3 x 8 socket head", 12: "M3 x 12 socket head", 30: "M3 x 30 socket head"}
+M3 = {8: "2800-0003-0008 M3 x 8 socket head", 10: "2800-0003-0010 M3 x 10 socket head", 12: "M3 x 12 socket head", 30: "M3 x 30 socket head"}
 M4 = {12: "2800-0004-0012 M4 x 12 socket head"}
 
 
@@ -354,14 +366,14 @@ gear("motor B", *MOT_B, 7.9)
 
 
 def motor(name, y, z):
-    """UltraPlanetary with two 5:1 cartridges: 38 across flats (flats face +/-Y), 110 long, boss 22 x 6."""
+    """UltraPlanetary with a 5:1 and a 4:1 cartridge (18.9:1): 38 across flats (flats face +/-Y), 110 long, boss 22 x 6."""
     s = fuse(prism_x(hexpts(y, z, 38.0, 30), MOT_FACE, MOT_FACE + 110), cylx(MOT_FACE - 6, MOT_FACE + 0.01, y, z, 11))
     s = cut(s, hexx(MOT_FACE - 7, MOT_FACE + 4.2, y, z, HEX_AF))
     for a in (60, 120, 240, 300):
         s = cut(s, cylx(MOT_FACE - 0.1, MOT_FACE + 7, y + 16 * cos(radians(a)), z + 16 * sin(radians(a)), 1.5))
-    bought(f"lift motor {name}", s, "REV-41-1600 with two 5:1 cartridges", None, "sourced", mass_g=400)
+    bought(f"lift motor {name}", s, "REV-41-1600 with 5:1 and 4:1 cartridges, 18.9:1", None, "sourced", mass_g=400)
     bought(f"lift motor {name} plugs", box(MOT_FACE + 110, MOT_FACE + 122, y - 12, y + 12, z - 12, z + 12),
-           "REV-41-1600 plug space", None, "assumed", mass_g=5, uses=0)
+           "space for the motor plugs, not a part", None, "assumed", mass_g=5, uses=0)
     for a in (60, 120, 240, 300):
         screw(f"motor {name} {a}", (INNER[0] + 3.2, y + 16 * cos(radians(a)), z + 16 * sin(radians(a))), (1, 0, 0), 8)
     bought(f"stub {name}", hexx(-117.0, -86.0, y, z, HEX_AF), "REV-41-1347, cut to 31", None, "sourced", mass_g=5, uses=0.42)
@@ -384,12 +396,11 @@ def plate_outline():
     return hull(pts)
 
 
-FOOT_X = {"inner": -84.0, "outer": -108.0}
+FOOT_X = -108.0                     # the outer plate's foot screw; the inner plate hangs on its three spacers
 
 
 def inner_plate():
     s = prism_x(plate_outline(), *INNER)
-    s = fuse(s, box(INNER[1] - 0.01, -78, -103, -82.5, BEAM_Z1, BEAM_Z1 + 5))
     for y, z in (MOT_A, MOT_B):
         s = cut(s, cylx(INNER[0] - 1, INNER[1] + 1, y, z, MOTOR_BOSS_HOLE / 2))
         for a in (60, 120, 240, 300):
@@ -399,7 +410,6 @@ def inner_plate():
     s = cut(s, cylx(INNER[0] - 1, INNER[1] + 1, AXIS_Y, AXIS_Z, 3.6), cylx(INNER[1] - 3.05, INNER[1] + 1, AXIS_Y, AXIS_Z, BEARING_SEAT / 2))
     for y, z in SPACERS:
         s = cut(s, cylx(INNER[0] - 1, INNER[1] + 1, y, z, M3_CLEAR / 2), cylx(INNER[1] - 3.2, INNER[1] + 1, y, z, 3.1))
-    s = cut(s, cyly(-200, 0, 0, 0, 0.1), cylz(BEAM_Z1 - 1, BEAM_Z1 + 6, FOOT_X["inner"], BEAM_YC, M3_CLEAR / 2))
     return s
 
 
@@ -418,7 +428,7 @@ def outer_plate():
     s = cut(s, box(x0 - 1, x1 + 1, -105.2, -84.0, 175.8, 197.0))                  # window for the slide's end bracket
     for z in (184.4, 200.4):
         s = cut(s, cylx(x0 - 1, x1 + 1, -76.6, z, M4_CLEAR / 2))
-    s = cut(s, cylz(BEAM_Z1 - 1, BEAM_Z1 + 6, FOOT_X["outer"], BEAM_YC, M3_CLEAR / 2))
+    s = cut(s, cylz(BEAM_Z1 - 1, BEAM_Z1 + 6, FOOT_X, BEAM_YC, M3_CLEAR / 2))
     return s
 
 
@@ -430,9 +440,8 @@ for i, (y, z) in enumerate(SPACERS):
 for z in (184.4, 200.4):
     screw(f"J7 channel {z:g}", (OUTER[1], -76.6, z), (-1, 0, 0), 12, 4)
     nut(f"J7 channel {z:g}", (-122.9, -76.6, z), (-1, 0, 0), 4, flat=(0, 1, 0))
-for nm, z in (("inner", BEAM_Z1 + 5), ("outer", BEAM_Z1 + 4)):
-    screw(f"J7 foot {nm}", (FOOT_X[nm], BEAM_YC, z), (0, 0, -1), 8)
-    nut(f"J7 foot {nm}", (FOOT_X[nm], BEAM_YC, BEAM_Z1 - 3.7), (0, 0, 1), flat=(0, 1, 0))
+screw("J7 foot outer", (FOOT_X, BEAM_YC, BEAM_Z1 + 4), (0, 0, -1), 8)
+nut("J7 foot outer", (FOOT_X, BEAM_YC, BEAM_Z1 - 3.7), (0, 0, 1), flat=(0, 1, 0))
 
 
 def slot_nut(name, x, face, axis):
@@ -469,16 +478,17 @@ for x in BULK_X:
         slot_nut(f"{nm} {x:g}", x, (x, BEAM_Y1, z), (0, 1, 0))
 
 J3_Y = (-81.0, -60.0, -40.0)
+PORT_Y, PORT_Z = -63.0, 76.0    # computed: in front of this and above this the plate would cover the drive's hubs (Y -62, Z 78.5)
 
 
 def side_plate(x0, x1):
-    s = prism_x([(-100, 61), (-30, 61), (-30, 170), (-91, 170), (-91, 130), (-100, 130)], x0, x1)
+    s = prism_x([(-100, 61), (-30, 61), (-30, PORT_Z), (PORT_Y, PORT_Z), (PORT_Y, 170), (-91, 170), (-91, 130), (-100, 130)], x0, x1)
     for y in J3_Y:
         s = cut(s, cylx(x0 - 1, x1 + 1, y, 68.5, M3_CLEAR / 2))
     for z in (136.4, 152.4, 160.4):
         s = cut(s, cylx(x0 - 1, x1 + 1, -76.6, z, M4_CLEAR / 2))
     s = cut(s, cylx(x0 - 1, x1 + 1, BEAM_YC, BEAM_ZC, M3_CLEAR / 2))
-    return cut(s, cylx(x0 - 1, x1 + 1, -48, 110, 10))             # lighter
+    return s
 
 
 for sx, side, x0, x1 in ((-1, "left", -171.4, -168.4), (1, "right", 184.4, 187.4)):
@@ -506,49 +516,70 @@ for y in J3_Y:
     bought(f"washer J3 {-y:g}", cut(cylx(168.4, 169.4, y, 68.5, 3.5), cylx(168, 170, y, 68.5, 1.7)), "M3 washer, 1 thick", None, "assumed", mass_g=0.2)
 
 
+# the arm cable's fixed tie (ruling 11), at the top of the left channel: through its top outer flange hole (Z 408.4) and
+# over the channel's end. It stays inside X -177.4, where the top idler sweeps past.
+CH_X = -SX + 8 - 24.0           # the channel's outer face, -168.4
+tie = fuse(box(-177.2, -176.0, -78.4, -74.8, 407.6, 418.2), box(-176.01, CH_X + 3.5, -77.8, -75.4, 407.8, 409.0),
+           box(-176.01, CH_X + 3.5, -77.8, -75.4, 416.8, 418.0), box(CH_X + 2.6, CH_X + 3.5, -77.8, -75.4, 408.99, 416.81))
+bought("arm cable tie", tie, "zip tie, 2.5 wide", None, "assumed", mass_g=0.3)
+
+
 # =====================================================================================
 # Hang hooks and latch tab, on the arm's cross plate (J8, J9)
 def slot(x, z0, z1):
     return box(x - 1.7, x + 1.7, PLATE_REAR - 0.5, FACE_Y + 0.5, z0, z1)
 
 
-CUTS = [("arm: cross plate", slot(sx * HOOK_X, 195.5, 212.5), "slot for a hang hook tab (J8)") for sx in (-1, 1)]
-CUTS += [("arm: cross plate", slot(LATCH_X, 197.5, 214.5), "slot for the latch tab (J9)")]
-TAB_END = FACE_Y + 8.0
+HOOK_SLOT_Z = (178.0, 189.0)        # low in the plate, so the hook bears on the rear face above its slot
+LATCH_SLOT_Z = (197.5, 214.5)
+CUTS = [("arm: cross plate", slot(sx * HOOK_X, *HOOK_SLOT_Z), "slot for a hang hook tab (J8)") for sx in (-1, 1)]
+CUTS += [("arm: cross plate", slot(LATCH_X, *LATCH_SLOT_Z), "slot for the latch tab (J9)")]
+TAB_END = FACE_Y + 8.0          # latch tab
+HOOK_TAB_END = -126.8           # hook tabs stop short of lift motor B (rear face Y -126.4)
+HOOK_TAB_Z = (178.5, 188.5)
+HOOK_SCREW_Y, HOOK_SCREW_Z = -129.6, 183.5
 
 
 def hook_profile():
-    t15, t30 = tan(radians(15)), tan(radians(30))
-    y0 = RUNG_Y - (RUNG_D / 2) / cos(radians(15)) - (RUNG_D / 2) * t15     # rear lip inner face at the seat: rung tangent
-    tip = y0 + 28 * t15                                                  # undercut 15 deg
-    front_tip = tip + 33                                                 # 33 gap between the lips' tips
-    front = front_tip - 16 * t30                                         # flared 30 deg
+    t_u, c_u, t30 = tan(radians(HOOK_UNDER)), cos(radians(HOOK_UNDER)), tan(radians(30))
+    y0 = RUNG_Y - (RUNG_D / 2) / c_u - (RUNG_D / 2) * t_u                # rear lip inner face at the seat: rung tangent
+    tip = y0 + HOOK_DEPTH * t_u                                          # undercut
+    front_tip = tip + HOOK_GAP
+    front = front_tip - 16 * t30                                         # front lip flared 30 deg
+    back = y0 - 4.45
+    low = SEAT_Z - HOOK_DEPTH
     # fillet R10 in the rear corner (smaller than the rung's radius, so the rung never touches it)
-    R, half = 10.0, radians(75) / 2
-    c = (y0 + R * t15 + R / cos(radians(15)), SEAT_Z - R)
-    a0, a1 = 90.0, 180.0 + 15.0
+    R = 10.0
+    c = (y0 + R * t_u + R / c_u, SEAT_Z - R)
+    a0, a1 = 90.0, 180.0 + HOOK_UNDER
     arc = [(c[0] + R * cos(radians(a0 + (a1 - a0) * i / 8)), c[1] + R * sin(radians(a0 + (a1 - a0) * i / 8))) for i in range(9)]
-    pts = [(PLATE_REAR, 212.0), (-231, 212.0), (-231, SEAT_Z - 28), (tip, SEAT_Z - 28)]
+    z0, z1 = HOOK_TAB_Z
+    pts = [(PLATE_REAR, 212.0), (back, 212.0), (back, low - 8), (tip - 6, low - 8), (tip, low)]   # rear tip flared
     pts += arc[::-1]
     pts += [(front, SEAT_Z), (front_tip, SEAT_Z - 16), (front_tip + 7, SEAT_Z - 16), (front + 14, SEAT_Z),
-            (-150, SEAT_Z), (PLATE_REAR, 176.0), (PLATE_REAR, 196.0), (TAB_END - 4, 196.0), (TAB_END, 202.0),
-            (TAB_END, 212.0)]
+            (-150, SEAT_Z), (PLATE_REAR, 176.0),
+            (PLATE_REAR, z0), (HOOK_TAB_END - 0.8, z0), (HOOK_TAB_END, z0 + 0.8),
+            (HOOK_TAB_END, z1 - 0.8), (HOOK_TAB_END - 0.8, z1), (PLATE_REAR, z1)]
     return pts
 
 
 for sx, side in ((-1, "left"), (1, "right")):
     s = prism_x(hook_profile(), sx * HOOK_X - PLATE_T / 2, sx * HOOK_X + PLATE_T / 2)
-    s = cut(s, cylx(sx * HOOK_X - 3, sx * HOOK_X + 3, TAB_SCREW_Y, 204.0, M4_CLEAR / 2))
+    s = cut(s, cylx(sx * HOOK_X - 3, sx * HOOK_X + 3, HOOK_SCREW_Y, HOOK_SCREW_Z, M3_CLEAR / 2))
     alu(f"hang hook {side}", s, "lift")
-    screw(f"J8 {side}", (sx * HOOK_X - PLATE_T / 2, TAB_SCREW_Y, 204.0), (1, 0, 0), 12, 4, "lift")
-    nut(f"J8 {side}", (sx * HOOK_X + PLATE_T / 2, TAB_SCREW_Y, 204.0), (1, 0, 0), 4, "lift", flat=(0, 1, 0))
+    screw(f"J8 {side}", (sx * HOOK_X - PLATE_T / 2, HOOK_SCREW_Y, HOOK_SCREW_Z), (1, 0, 0), 8, 3, "lift")
+    nut(f"J8 {side}", (sx * HOOK_X + PLATE_T / 2, HOOK_SCREW_Y, HOOK_SCREW_Z), (1, 0, 0), 3, "lift", flat=(0, 1, 0))
 
-tab = prism_x([(PLATE_REAR, 214.0), (-164, 214.0), (-164, 200.0), (-160, 198.0), (PLATE_REAR, 198.0), (PLATE_REAR, 197.6),
-               (TAB_END - 2, 197.6), (TAB_END, 199.6), (TAB_END, 214.0)], LATCH_X - PLATE_T / 2, LATCH_X + PLATE_T / 2)
-tab = cut(tab, cylx(LATCH_X - 3, LATCH_X + 3, PIN_Y, PIN_Z, 3.0), cylx(LATCH_X - 3, LATCH_X + 3, TAB_SCREW_Y, 206.0, M3_CLEAR / 2))
+# the latch tab has a shoulder above and below its slot on the plate's rear face, so it cannot rock
+tab = prism_x([(PLATE_REAR, 218.0), (-164, 218.0), (-164, 196.0), (-160, 192.0), (PLATE_REAR, 192.0), (PLATE_REAR, 197.6),
+               (TAB_END - 2, 197.6), (TAB_END, 199.6), (TAB_END, 214.0), (PLATE_REAR, 214.0)],
+              LATCH_X - PLATE_T / 2, LATCH_X + PLATE_T / 2)
+pin_top = PIN_Z + HEX_AF / sqrt(3)
+LATCH_HOLE = (PIN_Y - 3.5, PIN_Y + 3.5, pin_top + 0.5 - 9.0, pin_top + 0.5)     # 7 in Y, 9 in Z, long side below the pin
+tab = cut(tab, box(LATCH_X - 3, LATCH_X + 3, *LATCH_HOLE), cylx(LATCH_X - 3, LATCH_X + 3, TAB_SCREW_Y, 206.0, M3_CLEAR / 2))
 alu("latch tab", tab, "lift")
-screw("J9", (LATCH_X - PLATE_T / 2, TAB_SCREW_Y, 206.0), (1, 0, 0), 8, 3, "lift")
-nut("J9", (LATCH_X + PLATE_T / 2, TAB_SCREW_Y, 206.0), (1, 0, 0), 3, "lift", flat=(0, 1, 0))
+screw("J9", (LATCH_X + PLATE_T / 2, TAB_SCREW_Y, 206.0), (-1, 0, 0), 8, 3, "lift")
+nut("J9", (LATCH_X - PLATE_T / 2, TAB_SCREW_Y, 206.0), (-1, 0, 0), 3, "lift", flat=(0, 1, 0))
 
 
 # =====================================================================================
@@ -603,7 +634,7 @@ for i, (x, y) in enumerate(SERVO_HOLES):
     insert(f"latch servo {i}", (x, y, FLANGE_Z), (0, 0, -1))
     screw(f"latch servo {i}", (x, y, EAR_TOP), (0, 0, -1), 8)
 for x in J10_X:
-    screw(f"J10 latch {x:g}", (x, BEAM_Y0 - 5, BEAM_ZC), (0, 1, 0), 8)
+    screw(f"J10 latch {x:g}", (x, BEAM_Y0 - 5, BEAM_ZC), (0, 1, 0), 10)
     slot_nut(f"J10 latch {x:g}", x, (x, BEAM_Y0, BEAM_ZC), (0, -1, 0))
 
 # horn 1828: disc 40 x 3.5, boss 9 x 3.5 on the spline; crank screw in the hole 8 from the centre
@@ -621,7 +652,11 @@ car = cut(car, hexx(crank[0] - 1.7, crank[0] + 8, PIN_Y, PIN_Z, HEX_AF + 0.05, 3
           box(crank[0] - 1.65, crank[0] + 1.65, -160, -151.5, HZ1, HZ0 + 8.5),          # yoke slot, along Y; 1 under the pin bore
           cyly(-168, -163.5, crank[0] + 3.2, PIN_Z, INSERT_D / 2), cyly(-163.6, PIN_Y, crank[0] + 3.2, PIN_Z, 1.7))
 printed("latch pin carrier", car, "pin", walls=5, infill=80)
-bought("latch pin", hexx(crank[0] - 1.7, -118.5, PIN_Y, PIN_Z, HEX_AF, 30), "REV-41-1347, cut to 32", "pin", "sourced", mass_g=5, uses=0.45)
+PIN_TIP = -118.5
+pin = hexx(crank[0] - 1.7, PIN_TIP, PIN_Y, PIN_Z, HEX_AF, 30) & fuse(        # 1.2 chamfer on the engaging end
+    cylx(crank[0] - 3, PIN_TIP - 1.2, PIN_Y, PIN_Z, 3.0),
+    Solid.make_cone(3.0, 1.7, 1.2, Plane(origin=(PIN_TIP - 1.2, PIN_Y, PIN_Z), z_dir=(1, 0, 0))))
+bought("latch pin", solid(pin), "REV-41-1347, cut to 32", "pin", "sourced", mass_g=5, uses=0.45)
 insert("latch pin grub", (crank[0] + 3.2, -167.5, PIN_Z), (0, 1, 0), 3, "pin")
 screw("latch pin grub", (crank[0] + 3.2, -167.5, PIN_Z), (0, 1, 0), 8, 3, "pin")
 
@@ -666,7 +701,7 @@ for x in SENS_HOLES:
     insert(f"sensor {x:g}", (x, SENS_Y, S0), (0, 0, -1))
     screw(f"sensor {x:g}", (x, SENS_Y, S0 + 3), (0, 0, -1), 8)
 for x in J10S_X:
-    screw(f"J10 sensor {x:g}", (x, BEAM_Y0 - 5, BEAM_ZC), (0, 1, 0), 8)
+    screw(f"J10 sensor {x:g}", (x, BEAM_Y0 - 5, BEAM_ZC), (0, 1, 0), 10)
     slot_nut(f"J10 sensor {x:g}", x, (x, BEAM_Y0, BEAM_ZC), (0, -1, 0))
 
 # =====================================================================================
@@ -713,3 +748,26 @@ OK = [
     ("arm: screw carriage *", "slide carriage *", "screw in the carriage's tapped hole"),
     ("gear 45T *", "gear 45T *", "meshing teeth, simplified profile"),
 ]
+
+
+# =====================================================================================
+# 1:1 DXF of every aluminium part, from the solids above (mm): python model.py
+if __name__ == "__main__":
+    from build123d import ExportDXF, Unit
+    out = Path(__file__).resolve().parent / "dxf"
+    out.mkdir(exist_ok=True)
+    for p in PARTS:
+        if not str(p.get("part", "")).startswith("SpeedyMetals-2406") or p["name"].startswith(("arm:", "drive:")):
+            continue
+        size = p["solid"].bounding_box().size
+        turn = (-90, 0, 0) if size.Y < 4 else (0, -90, 0)        # lay the plate's thickness along Z
+        flat = Location((0, 0, 0), turn) * p["solid"]
+        face = max(flat.faces(), key=lambda f: f.area)
+        face = Location((0, 0, -face.center().Z)) * face
+        bb = face.bounding_box()
+        face = Location((-bb.min.X, -bb.min.Y, 0)) * face
+        dxf = ExportDXF(unit=Unit.MM)
+        dxf.add_shape(face)
+        path = out / (p["name"].replace(" ", "-") + ".dxf")
+        dxf.write(path)
+        print(f"{path.name}: {bb.size.X:.2f} x {bb.size.Y:.2f} mm, {len(face.inner_wires())} holes")

@@ -2,8 +2,8 @@
  "printer": "Bambu H2D, one nozzle",
  "total": {
   "printed_parts": 7,
-  "grams": 203,
-  "hours": 7.5
+  "grams": 202,
+  "hours": 7.4
  },
  "problems": [],
  "notes": [
@@ -14,6 +14,7 @@
   "close: slide carriage left to slide idler top left, 0.2 mm",
   "close: slide idler top left to slide belt front left at 30, 0.05 mm",
   "close: slide idler top left to slide belt rear left at 30, 0.15 mm",
+  "close: slide idler top left to arm cable tie, 0.2 mm",
   "close: slide rail 0 right to slide rail 1 right, 0.15 mm",
   "close: slide rail 1 right to slide rail 2 right, 0.15 mm",
   "close: slide rail 2 right to slide rail 3 right, 0.15 mm",
@@ -30,6 +31,9 @@
   "close: slide idler top left to slide belt rear left at 8, 0.15 mm",
   "close: slide idler top right to slide belt front right at 8, 0.05 mm",
   "close: slide idler top right to slide belt rear right at 8, 0.15 mm",
+  "close: lift motor B to hang hook left, 0.4 mm",
+  "close: lift motor B to screw J8 left, 0.45 mm",
+  "close: lift motor B to nut J8 left, 0.45 mm",
   "close: slide idler top left to slide belt front left at 85, 0.05 mm",
   "close: slide idler top left to slide belt rear left at 85, 0.15 mm",
   "close: slide idler top right to slide belt front right at 85, 0.05 mm",
@@ -80,7 +84,6 @@
   "close: slide motor end right to arm: cross plate, 0.0 mm",
   "close: slide idler top right to slide belt front right at 0, 0.05 mm",
   "close: slide idler top right to slide belt rear right at 0, 0.15 mm",
-  "close: latch tab to latch pin, 0.11 mm",
   "close: lift home touch sensor to arm: cross plate, 0.0 mm",
   "close: slide idler top left to slide belt front left at 190, 0.05 mm",
   "close: slide idler top left to slide belt rear left at 190, 0.15 mm",
@@ -123,12 +126,12 @@
    "size_mm": [
     78.8,
     74.7,
-    18.0
+    6.0
    ],
-   "overhang_mm2": 10,
+   "overhang_mm2": 2,
    "file": "motor-plate.stl",
-   "grams": 25.7,
-   "minutes": 61
+   "grams": 24.2,
+   "minutes": 55
   },
   {
    "name": "outer plate",
@@ -720,12 +723,12 @@
   },
   {
    "name": "lift motor A",
-   "part": "REV-41-1600 with two 5:1 cartridges",
+   "part": "REV-41-1600 with 5:1 and 4:1 cartridges, 18.9:1",
    "basis": "sourced"
   },
   {
    "name": "lift motor A plugs",
-   "part": "REV-41-1600 plug space",
+   "part": "space for the motor plugs, not a part",
    "basis": "assumed"
   },
   {
@@ -760,12 +763,12 @@
   },
   {
    "name": "lift motor B",
-   "part": "REV-41-1600 with two 5:1 cartridges",
+   "part": "REV-41-1600 with 5:1 and 4:1 cartridges, 18.9:1",
    "basis": "sourced"
   },
   {
    "name": "lift motor B plugs",
-   "part": "REV-41-1600 plug space",
+   "part": "space for the motor plugs, not a part",
    "basis": "assumed"
   },
   {
@@ -856,16 +859,6 @@
   {
    "name": "nut J7 channel 200.4",
    "part": "M4 nut",
-   "basis": "assumed"
-  },
-  {
-   "name": "screw J7 foot inner",
-   "part": "2800-0003-0008 M3 x 8 socket head",
-   "basis": "assumed"
-  },
-  {
-   "name": "nut J7 foot inner",
-   "part": "REV-41-1126 M3 nut",
    "basis": "assumed"
   },
   {
@@ -1224,18 +1217,23 @@
    "basis": "assumed"
   },
   {
+   "name": "arm cable tie",
+   "part": "zip tie, 2.5 wide",
+   "basis": "assumed"
+  },
+  {
    "name": "hang hook left",
    "part": "SpeedyMetals-2406 1/8 in 6061",
    "basis": "computed"
   },
   {
    "name": "screw J8 left",
-   "part": "2800-0004-0012 M4 x 12 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "nut J8 left",
-   "part": "M4 nut",
+   "part": "REV-41-1126 M3 nut",
    "basis": "assumed"
   },
   {
@@ -1245,12 +1243,12 @@
   },
   {
    "name": "screw J8 right",
-   "part": "2800-0004-0012 M4 x 12 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "nut J8 right",
-   "part": "M4 nut",
+   "part": "REV-41-1126 M3 nut",
    "basis": "assumed"
   },
   {
@@ -1305,7 +1303,7 @@
   },
   {
    "name": "screw J10 latch -154",
-   "part": "2800-0003-0008 M3 x 8 socket head",
+   "part": "2800-0003-0010 M3 x 10 socket head",
    "basis": "assumed"
   },
   {
@@ -1315,7 +1313,7 @@
   },
   {
    "name": "screw J10 latch -122",
-   "part": "2800-0003-0008 M3 x 8 socket head",
+   "part": "2800-0003-0010 M3 x 10 socket head",
    "basis": "assumed"
   },
   {
@@ -1380,7 +1378,7 @@
   },
   {
    "name": "screw J10 sensor 37",
-   "part": "2800-0003-0008 M3 x 8 socket head",
+   "part": "2800-0003-0010 M3 x 10 socket head",
    "basis": "assumed"
   },
   {
@@ -1390,7 +1388,7 @@
   },
   {
    "name": "screw J10 sensor 74",
-   "part": "2800-0003-0008 M3 x 8 socket head",
+   "part": "2800-0003-0010 M3 x 10 socket head",
    "basis": "assumed"
   },
   {

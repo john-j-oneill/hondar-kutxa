@@ -1,41 +1,37 @@
 part,pieces,listing,price_usd,pack_qty,packs_to_buy
-"1 mm rubber sheet, 30 x 34, glued",2,,,,
 1309-0016-2005,2,1309-0016-2005,7.99,1.0,2
-2800-0003-0008 M3 x 8 socket head,42,2800-0003-0008,3.09,6.0,7
+2800-0003-0006 M3 x 6 socket head,10,2800-0003-0006,2.99,6.0,2
+2800-0003-0008 M3 x 8 socket head,71,2800-0003-0008,3.09,6.0,12
+2800-0003-0010 M3 x 10 socket head,19,2800-0003-0010,3.19,6.0,4
+2800-0004-0005 M4 x 5 socket head,8,2800-0004-0005,2.89,25.0,1
 2800-0004-0012 M4 x 12 socket head,26,2800-0004-0012,3.59,25.0,2
 3210-0004-0004 slide kit,26,3210-0004-0004,219.99,1.0,2
-"56EC59 (6.5 x 2.5 in, with number)",2,56EC59,4.99,1.0,1
-"M3 heat-set insert, short",31,,,,
-M3 nut,55,,,,
+56EC59 (6.5 x 2.5 in),2,56EC59,4.99,1.0,1
+"BULK-RS-NHS40-218 neoprene pad, 30 x 34",2,BULK-RS-NHS40-218,11.98,2.0,1
+M07000.030.0014 M3 x 14 socket head,4,M07000.030.0014,3.59,100.0,1
 "M3 washer, 1 thick",6,,,,
 "M3 washer, 9 mm outside",4,,,,
 M3 x 10 button head,30,,,,
-M3 x 10 socket head,11,,,,
 M3 x 12 button head,4,,,,
 M3 x 12 socket head,5,,,,
-M3 x 14 socket head,4,,,,
-M3 x 16 socket head,11,,,,
 M3 x 20 socket head,12,,,,
 M3 x 30 socket head,3,,,,
 M3 x 6 button head,16,,,,
 M3 x 6 flat head,4,,,,
 M3 x 6 set screw,4,,,,
-M3 x 6 socket head,10,,,,
-M3 x 8 button head,24,,,,
+M3 x 8 button head,28,,,,
 M3 x 8 flat head,2,,,,
-M3 x 8 socket head,20,,,,
-"M4 heat-set insert, 6 long",1,,,,
-"M4 heat-set insert, 8 long",1,,,,
-M4 nut,10,,,,
-M4 x 12 socket head,2,,,,
-M4 x 5 socket head,8,,,,
+M4 nut,8,,,,
+M51050.030.0016 M3 x 16 socket head,11,M51050.030.0016,3.39,50.0,1
 NO-PART-NUMBER-M4x6-INSERT,8,NO-PART-NUMBER-M4x6-INSERT,9.99,50.0,1
+"NO-PART-NUMBER-M4x6-INSERT M4 insert, 6 long",1,NO-PART-NUMBER-M4x6-INSERT,9.99,50.0,1
+"NO-PART-NUMBER-M4x8.1-INSERT M4 insert, 8 long",1,NO-PART-NUMBER-M4x8.1-INSERT,11.99,50.0,1
 REV-31-1153,1,,,,
 REV-31-1302,1,,,,
 REV-31-1387,1,REV-31-1387,13.00,1.0,1
 REV-31-1425,2,REV-31-1425,8.75,1.0,2
 REV-31-1595,1,REV-31-1595,375.00,1.0,1
-REV-41-1126 M3 nut,29,REV-41-1126-PK100,6.00,100.0,1
+REV-41-1126 M3 nut,105,REV-41-1126-PK100,6.00,100.0,2
 REV-41-1300,1,,,,
 REV-41-1326,8,,,,
 REV-41-1327,4,,,,
@@ -50,24 +46,28 @@ REV-41-1347,1,,,,
 REV-41-1348,1,,,,
 "REV-41-1362, cut to 336",1,,,,
 "REV-41-1365, 54 links",1,,,,
-"REV-41-1431, cut to 65",2,,,,
+"REV-41-1431, cut to 143",2,,,,
 "REV-41-1432, cut to 222",1,,,,
 "REV-41-1432, cut to 296",3,,,,
 "REV-41-1432, cut to 330",2,,,,
 "REV-41-1432, cut to 352.8",1,,,,
 "REV-41-1432, offcut drilled 3.4",1,,,,
-REV-41-1600 plug space,2,,,,
-REV-41-1600 with two 5:1 cartridges,2,,,,
+"REV-41-1600 with 5:1 and 4:1 cartridges, 18.9:1",2,,,,
 "REV-41-1600, 4:1 and 5:1 cartridges (18.9:1)",4,,,,
 REV-41-1820,1,REV-41-1820,7.75,1.0,1
 REV-41-1828,2,REV-41-1828,7.75,1.0,2
-REV-41-1833 (in the REV-45-1655 box),4,,,,
 REV-41-3334,3,,,,
 REV-45-1655 (REV-41-1656 wheel),2,REV-45-1655,160.00,4.0,1
 REV-45-1655 (REV-41-1657 wheel),2,REV-45-1655,160.00,4.0,1
-RX-M3Sx4.0 M3 short insert,9,RX-M3Sx4.0,8.99,100.0,1
-SpeedyMetals-2406,1,SpeedyMetals-2406,14.61,1.0,2
-SpeedyMetals-2406 1/8 in 6061,6,SpeedyMetals-2406,14.61,1.0,2
+"REV-45-1655 (hex adapter REV-41-1833, in the box)",4,REV-45-1655,160.00,4.0,1
+"RX-M3Sx4.0 M3 heat-set insert, short",10,RX-M3Sx4.0,8.99,100.0,1
+RX-M3Sx4.0 M3 short insert,30,RX-M3Sx4.0,8.99,100.0,1
+SpeedyMetals-2406 1/8 in 6061,7,SpeedyMetals-2406,14.61,1.0,2
+blue vinyl film,2,,,,
 "hook and loop strap, 20 x 300",1,,,,
-printed sticker,1,,,,
+"printed sticker, 66 x 27",1,,,,
+red vinyl film,2,,,,
+"space for the motor plugs, not a part",2,,,,
+"white vinyl digit, 2 in (team number)",16,,,,
 "zip tie, 2.5 mm",8,,,,
+"zip tie, 2.5 wide",1,,,,

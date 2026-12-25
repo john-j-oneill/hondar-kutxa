@@ -63,7 +63,7 @@ JPX, JPY = 12.0, -45.0                  # jaw pivots; gears m1.5 x 16 teeth, cen
 GEAR_Z0, GEAR_Z1 = -24.0, -17.0
 PAD_Z = 17.0
 LIP_Z = 45.5                            # lip underside: 13 over a SAMPLE picked AIM low
-PAD_FACE = 1.0                          # rubber sheet glued on each pad; GRIP is its face
+PAD_FACE = 0.8                          # 1/32 in neoprene glued on each pad (BULK-RS-NHS40-218); GRIP is its face
 AIM = 12.0                              # the claw is aimed this far toward the lip end: +/-13 along the SAMPLE
 LIP_X = 13.2                            # lip tip: the CLIP is 25.4 wide (manual 9.7.2)
 CLAW_TIP = -27.0                        # claw servo spline tip height
@@ -162,6 +162,11 @@ def add(name, kind, s, **kw):
     return p
 
 
+# part names start with the price row (intothedeep/prices.csv), so the robot's parts list merges and prices them
+SCREW_ROWS = {(3, 6): "2800-0003-0006", (3, 8): "2800-0003-0008", (3, 10): "2800-0003-0010", (3, 14): "M07000.030.0014",
+              (3, 16): "M51050.030.0016", (4, 5): "2800-0004-0005", (4, 12): "2800-0004-0012"}
+
+
 def bought(name, s, part, moves=None, basis="sourced", **kw):
     return add(name, "bought", s, part=part, basis=basis, moves=moves, **kw)
 
@@ -178,7 +183,7 @@ def screw(name, at, d, length, moves, size=3.0, head=5.5, hh=3.0):
     """at: under the head; d: the way the screw points."""
     d = Vector(*d).normalized()
     s = fuse(cyl(at, tuple(d), size / 2, length), cyl(tuple(Vector(*at) - d * hh), tuple(d), head / 2, hh))
-    bought(f"screw {name}", s, f"M{size:g} x {length:g} socket head", moves, "assumed")
+    bought(f"screw {name}", s, f"{SCREW_ROWS[(int(size), int(length))]} M{size:g} x {length:g} socket head", moves, "assumed")
 
 
 def nut(name, at, d, moves):
@@ -189,13 +194,13 @@ def nut(name, at, d, moves):
     r = 5.5 / sqrt(3)
     pts = [tuple(Vector(*at) + (u * cos(radians(60 * i)) + v * sin(radians(60 * i))) * r) for i in range(6)]
     s = cut(prism(pts, tuple(d * 2.4)), cyl(tuple(Vector(*at) - d), tuple(d), 1.5, 5))
-    bought(f"nut {name}", s, "M3 nut", moves, "assumed")
+    bought(f"nut {name}", s, "REV-41-1126 M3 nut", moves, "assumed")
 
 
 def insert(name, at, d, moves):
     """M3 heat-set insert, its mouth at `at`, going in along d."""
     s = cut(cyl(at, d, INSERT_D / 2, INSERT_L), cyl(tuple(Vector(*at) - Vector(*d)), d, 1.5, INSERT_L + 2))
-    bought(f"insert {name}", s, "M3 heat-set insert, short", moves, "assumed")
+    bought(f"insert {name}", s, "RX-M3Sx4.0 M3 short insert", moves, "assumed")
 
 
 def ihole(at, d, deeper=0.0):
@@ -223,13 +228,21 @@ def cross_plate():
         s = cut(s, cyly(PLATE_REAR - 1, FACE_Y + 1, x, z, M3_CLEAR / 2))
     for x, z in TIE_HOLES:
         s = cut(s, cyly(PLATE_REAR - 1, FACE_Y + 1, x, z, 2.0))
+    for x0, x1, z0, z1 in SLOTS:
+        s = cut(s, box(x0, x1, PLATE_REAR - 1, FACE_Y + 1, z0, z1))
     return s
 
 
-CHEEK_SCREWS = [(24.3, 252), (24.3, 361), (-9.8, 252), (-9.8, 361)]
-TIE_HOLES = [(-34, 290), (-42, 290), (-34, 340), (-42, 340), (-34, 200), (-42, 200)]
+# the lift's hang hook tabs (J8) and latch tab (J9): robot/lift/cad/cad.md, "Slots in the cross plate"
+SLOTS = [(-77.9, -74.5, 178.0, 189.0), (74.5, 77.9, 178.0, 189.0), (-126.7, -123.3, 197.5, 214.5)]
 
-bought("cross plate", cross_plate(), "SpeedyMetals-2406", "lift", "computed")
+
+CHEEK_SCREWS = [(24.3, 252), (24.3, 361), (-9.8, 252), (-9.8, 361)]
+# the last pair takes the moving tie of the arm's cable loop (lift 0 Z 300), by the left edge
+TIE_HOLES = [(-34, 290), (-42, 290), (-34, 340), (-42, 340), (-34, 200), (-42, 200), (-147, 300), (-139, 300)]
+
+bought("cross plate", cross_plate(), "SpeedyMetals-2406 1/8 in 6061", "lift", "computed", mass_g=425,
+       uses=round(304.8 * (PLATE_Z1 - PLATE_Z0) / 304.8 ** 2, 2))       # share of a 12 x 12 in sheet
 for sx, side in ((-1, "left"), (1, "right")):
     for k, cz in enumerate(CARRIAGE_Z):
         for dz in (-8, 8):
@@ -400,8 +413,8 @@ SPR_HOLES = [(-16, 0), (8, 13.86), (8, -13.86)]      # on the 40T's 32 circle, (
 s40 = sprocket(PIVOT_Y, PIVOT_Z, 42.15, 36.0)
 for a, b in SPR_HOLES:
     s40 = cut(s40, cylx(SPR_X - 8, SPR_X + 8, PIVOT_Y + a, PIVOT_Z + b, 1.8))
-bought("sprocket 40T", s40, "REV-41-1343", "arm")
-bought("sprocket 10T", sprocket(DRIVE_Y, DRIVE_Z, 11.68, 0), "REV-41-1338", "lift")
+bought("sprocket 40T", s40, "REV-41-1343", "arm", mass_g=69)
+bought("sprocket 10T", sprocket(DRIVE_Y, DRIVE_Z, 11.68, 0), "REV-41-1338", "lift", mass_g=2)
 
 
 def chain():
@@ -439,7 +452,7 @@ def sensor():
     return s
 
 
-bought("arm home touch sensor", sensor(), "REV-31-1425", "lift")
+bought("arm home touch sensor", sensor(), "REV-31-1425", "lift", mass_g=10)
 for dr in (-16, 16):
     y, z = arm_pt(SW_R + dr, SW_BACK - 3)
     screw(f"sensor {dr:+d}", (0, y, z), (0, an[0], an[1]), 8, "lift")
@@ -505,7 +518,7 @@ def extrusion():
     return cut(s, cyly(y0, y1, 0, PIVOT_Z, 1.25))
 
 
-bought("arm extrusion 222 mm", extrusion(), "REV-41-1432, cut to 222", "arm")
+bought("arm extrusion 222 mm", extrusion(), "REV-41-1432, cut to 222", "arm", mass_g=84)
 
 
 # ----- servos -----
@@ -546,7 +559,7 @@ def wrist_horn():
     return s
 
 
-bought("wrist horn", wrist_horn(), "REV-41-1828", "wrist")
+bought("wrist horn", wrist_horn(), "REV-41-1828", "wrist", mass_g=12)
 screw("wrist horn centre", (WTIP + 0.2, WY, WZ), (-1, 0, 0), 6, "wrist", 3.0, 5.5, 2.0)
 
 STOP_R = 28.0
@@ -607,7 +620,7 @@ for y, z in FRAME_SCREWS:
     insert(f"frame {-y} {z:+g}", (FX0, WY + y, WZ + z), (-1, 0, 0), "arm")
     screw(f"frame {-y} {z:+g}", (FX1, WY + y, WZ + z), (-1, 0, 0), 8, "arm")
 bought("insert wrist pivot", cut(cylx(LP0, LP1, WY, WZ, M4_INSERT_D / 2), cylx(LP0 - 1, LP1 + 1, WY, WZ, 2.0)),
-       "M4 heat-set insert, 6 long", "arm", "assumed")
+       "NO-PART-NUMBER-M4x6-INSERT M4 insert, 6 long", "arm", "assumed")
 for y, sz in BRACKET_SCREWS:
         side = "top" if sz > 0 else "bottom"
         screw(f"bracket {side} {-y}", (0, WY + y, WZ + sz * 14.0), (0, 0, -sz), 10, "arm")
@@ -674,7 +687,7 @@ for a, b in WHORN:
     screw(f"wrist horn {a:g} {b:g}", (31.0, WY + a, WZ + b), (-1, 0, 0), 8, "wrist", 3.0, 5.5, 3.0)
 screw("wrist pivot", (PIVOT_SEAT, WY, WZ), (1, 0, 0), 12, "wrist", 4.0, 7.0, 4.0)    # tip flush with the plate, at the servo
 bought("insert wrist stop", cut(cylx(-34.0, -34.0 + M4_INSERT_L, WY, WZ + STOP[1], M4_INSERT_D / 2),
-                                cylx(-35, -20, WY, WZ + STOP[1], 2.0)), "M4 heat-set insert, 8 long", "wrist", "assumed")
+                                cylx(-35, -20, WY, WZ + STOP[1], 2.0)), "NO-PART-NUMBER-M4x8.1-INSERT M4 insert, 8 long", "wrist", "assumed")
 screw("wrist stop", (-34.0, WY, WZ + STOP[1]), (1, 0, 0), 12, "wrist", 4.0, 7.0, 4.0)
 for y in SY:
     for x in (JPX - 5, JPX + 5):
@@ -696,7 +709,7 @@ def claw_horn():
     return s
 
 
-bought("claw horn", claw_horn(), "REV-41-1820", "jawR")
+bought("claw horn", claw_horn(), "REV-41-1820", "jawR", mass_g=5)
 screw("claw horn centre", at(JPX, JPY, CLAW_TIP + 0.2), (0, 0, -1), 6, "jawR", 3.0, 5.5, 2.0)
 
 
@@ -751,7 +764,7 @@ for sx, side, grp in ((1, "right", "jawR"), (-1, "left", "jawL")):
     printed(f"{side} jaw", jaw(sx), grp, walls=5, infill=40)
     printed(f"{side} jaw lip", cap(sx), grp, up=(180, 0, 0), walls=5, infill=60)
     a, c = sorted((sx * GRIP, sx * (GRIP + PAD_FACE)))
-    bought(f"{side} pad face", cbox(a, c, -14, 16, GEAR_Z1, PAD_Z), "1 mm rubber sheet, 30 x 34, glued", grp, "assumed")
+    bought(f"{side} pad face", cbox(a, c, -14, 16, GEAR_Z1, PAD_Z), "BULK-RS-NHS40-218 neoprene pad, 30 x 34", grp, "assumed", mass_g=1.5)
     insert(f"lip {side}", at(sx * 24, -5, LIP_Z), (0, 0, -1), grp)
     screw(f"lip {side}", at(sx * 24, -5, LIP_Z + 4), (0, 0, -1), 8, grp)
 for dy in (-8, 8):

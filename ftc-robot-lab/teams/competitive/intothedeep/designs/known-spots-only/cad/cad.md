@@ -19,11 +19,11 @@
 5. Claw: servo, horn, driven jaw, idle jaw (gears closed), rubber pad faces, lips. Slide it onto the wrist from the front: 4 horn screws, M4 pivot screw (into its 6 mm insert; back off until free), M4 stop screw. Thread locker on both pivot screws (not on PETG).
 6. Pivot shaft through bearing, cheek, hub, 40T, spacer, cheek; collar outside each. Drive shaft through collar, bearing, collar, spacer, 10T, spacer, bearing, motor. Chain.
 7. Cheeks to plate (4 M3 x 14, nuts on the flanges). Plate to carriages (8 M4). Thread there is unmeasured: x 5 gives 1.8 mm, x 6 with a washer about 2; keep clear of the rail.
-8. Leads: claw base holes, round the wrist with slack, extrusion slot, hub holes, outside the left cheek, plate holes. **Swing the arm by hand -47 to +90 before powering.**
+8. Leads: claw base holes, round the wrist with slack, extrusion slot, hub holes, outside the left cheek, plate holes (Z 200 tie heads on the rear). **620 free** behind the plate, from the plate's tie (X -143, Z 300) to the lift's on the left channel (Z 408). **At that tie keep the cable inside X -176..-168.4** (about 7 thick, centred X -172), or the left top idler catches it. Mock the loop with cord first, and **swing the arm by hand -47 to +90 before powering.**
 
 **Fits.** Chain 54 links, centres 86.8, 4:1, stall 12.8 Nm. Gears module 1.5, 16:16, backlash 0.15; jaws swing 18.6 degrees. Pads close to 35 on a 38.1 SAMPLE, so the servo stays loaded: give it a port pair without the wrist servo and watch its heat. Clearance 3.4, inserts 4.0 x 4 and 5.6 x 8, hex 5.1, seat 9.1. Software: arm at about 60% power except holding at CHAMBER; keep the jaws closed while the lift passes 2 to 3.5, where open jaws hit the side decks.
 
-**Pads and back stop.** 1 mm high-friction rubber sheet, 30 x 34, contact-cemented to each pad (printed 1 mm back, so close and opening are unchanged). A 30 N CLIP needs about **11 N of friction from the two faces together** (statics): 11 N squeeze a jaw at friction 0.5, 8 at 0.7; neither measured. The prongs' upper faces are 1 mm behind the SAMPLE (tip 1.3 degrees). **Set the WALL stubs so the prongs push the hanging SPECIMEN about 1 mm.** It can give 3.5 before the wall, so stubs may be 4.5 too long; short, the gap grows one for one. FLOOR has 3 mm more.
+**Pads and back stop.** 1/32 in 40A neoprene, 30 x 34 (BULK-RS-NHS40-218), contact-cemented to each pad (printed 0.8 back, so close and opening are unchanged). A 30 N CLIP needs about **11 N of friction from the two faces together** (statics): 11 N squeeze a jaw at friction 0.5, 8 at 0.7; neither measured. The prongs' upper faces are 1 mm behind the SAMPLE (tip 1.3 degrees). **Set the WALL stubs so the prongs push the hanging SPECIMEN about 1 mm.** It can give 3.5 before the wall, so stubs may be 4.5 too long; short, the gap grows one for one. FLOOR has 3 mm more.
 
 **Changed from the concept**
 - CHAMBER is arm down (lift 23.4 in, 19.9 snapped), not arm up at 9.6: the pipe pushes the claw into its end stop.
@@ -31,15 +31,13 @@
 - Arm 276 to a wrist axis 72 behind the claw centre; level claw at u = 15.3, FLOOR 13.3.
 - Start lift 1.2 (17.3 in high). BASKET 55 degrees, u = 14.0, driven 0.75 in closer than the layout.
 
-**To buy beyond the drawn parts:** second aluminium plate; horns REV-41-1820, 1828 (not in parts.csv or prices.csv); touch sensor; motor, encoder and servo extension leads (two 4-packs); #25 master link, chain breaker; thread locker; rubber sheet, contact cement; M3 and M4 screws, nuts and inserts as drawn. Print spare jaws and lips.
+**To buy beyond the drawn parts:** second aluminium plate; horns REV-41-1820, 1828 (not in parts.csv or prices.csv); touch sensor; arm motor lead REV-31-1526 with joiner REV-31-1429; encoder and sensor leads REV-31-1409 with their joiners (100 cm each); servo extensions (two 4-packs); zip ties; #25 master link, chain breaker; thread locker; rubber sheet, contact cement; M3 and M4 screws, nuts and inserts as drawn. Print spare jaws and lips.
 
 **Measure before printing.** CLIP on a SAMPLE and its snap force; wall height (12.25) and top (1 in round), assumed; basket and pipe positions; horn and carriage holes; chain width (8, assumed).
 
-**Worries.** Arm, stop and jaw loads all scale with the unknown CLIP force. Servo torque is not on file. BASKET: released 0.4 in under the far lip's assumed 45 in, 14 mm past the near lip as modelled. Slides, hooks and chassis are rough; the slides' 60 mm depth is unchecked against the climb. **Lift the robot by the chassis**, never the claw or arm.
+**Worries.** Arm, stop and jaw loads all scale with the unknown CLIP force. Servo torque is not on file. **The pipe lifts the front wheels at about 21 N** (robot review; not fixed), below the arm's 46 N stall and the 30 N used here. BASKET: released 0.4 in under the far lip's assumed 45 in, 14 mm past the near lip as modelled. Slides, hooks and chassis are rough; the slides' 60 mm depth is unchecked against the climb. **Lift the robot by the chassis**, never the claw or arm.
 
-**Needed from other modules.** Hooks 75 to 78 mm off centre; latch room 100 to 134 mm left, z 192 to 222. Open jaws hit the side decks between lift 2 and 3.5 (47 mm clear each side would fix it). Stubs: tips at u = 16.2 for WALL, trimmed as above; CHAMBER needs the pipe 0.5 in beyond the face they touch.
-
-**Not drawn:** pulleys, idlers, couplers, plugs, axles, signs, switch, lift sensor, latch, barrier, RUNGS.
+**Needed from other modules.** Open jaws hit the side decks between lift 2 and 3.5. Stubs: tips at u = 16.2 for WALL, trimmed as above; CHAMBER needs the pipe 0.5 in beyond the face they touch.
 
 ## Review findings and what I did
 
@@ -73,5 +71,11 @@ Structures (S), assembly (A), mechanism (M). Numbers computed unless said.
 | Recheck: M-C | Claw base touches at stop A | 1.2 mm chamfer on its back edge; 0.26 and 0.35 mm clear. |
 | Recheck: S-B | Wrist pivot screw and insert | M4 x 12, head sunk 2.4 (1.6 proud), 6 mm insert filling the plate, tip flush at the servo. Review's figures: insert SF 1.8, screw 2.9. |
 | Recheck: S5 | Stop and sensor body 0.07 apart | Stop face raised 0.6. |
+
+| Robot: masses | Aluminium weighed as steel (11.02 kg) | `mass_g` on plate 425, 40T 69, extrusion 84, 10T 2, sensor 10, wrist horn 12, claw horn 5, pads 1.5 each. |
+| Robot: parts list | One item two names; unpriced | Bought parts' names start with the price row. Pads are now the listed 0.8 mm neoprene (were 1 mm); GRIP and opening unchanged. Plate counts 0.76 of a sheet. |
+| Robot: arm cable (ruling 11) | 750 loop too short | Two tie holes for the moving tie at Z 300; 620 free (step 8). The channel tie is the lift's. Cable not drawn. |
+| Robot: slots J8, J9 (ruling 2) | Not in `cross_plate()` or the DXF | The lift's three slots copied into `cross_plate()` and the DXF (hooks X +/-74.5..77.9, Z 178..189; latch X -126.7..-123.3, Z 197.5..214.5). File the ends square. |
+| Robot: CHAMBER (ruling 6) | Front wheels lift at about 21 N | Arm unchanged: snapping upward needs a new pose and end stop. Measure the CLIP first. |
 
 Rechecked: all 21 poses; arm swings at four lifts; drive-in at CHAMBER, BASKET and WALL; snap, release and back-off; pickup with the SAMPLE up to 12 mm off along itself and 4 sideways. Hits: open jaws on the side decks at lift 2.5; prongs on the SAMPLE only if it is over 1 mm back at WALL (the intended push) or the claw is 6 mm low at FLOOR.

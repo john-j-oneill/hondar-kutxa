@@ -181,9 +181,9 @@
     74.1,
     69.5
    ],
-   "overhang_mm2": 60,
+   "overhang_mm2": 66,
    "file": "right-jaw.stl",
-   "grams": 20.5,
+   "grams": 20.7,
    "minutes": 53
   },
   {
@@ -209,9 +209,9 @@
     74.3,
     69.5
    ],
-   "overhang_mm2": 3,
+   "overhang_mm2": 9,
    "file": "left-jaw.stl",
-   "grams": 20.5,
+   "grams": 20.6,
    "minutes": 51
   },
   {
@@ -232,97 +232,97 @@
  "bought": [
   {
    "name": "cross plate",
-   "part": "SpeedyMetals-2406",
+   "part": "SpeedyMetals-2406 1/8 in 6061",
    "basis": "computed"
   },
   {
    "name": "screw carriage left 0 -8",
-   "part": "M4 x 5 socket head",
+   "part": "2800-0004-0005 M4 x 5 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw carriage left 0 +8",
-   "part": "M4 x 5 socket head",
+   "part": "2800-0004-0005 M4 x 5 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw carriage left 1 -8",
-   "part": "M4 x 5 socket head",
+   "part": "2800-0004-0005 M4 x 5 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw carriage left 1 +8",
-   "part": "M4 x 5 socket head",
+   "part": "2800-0004-0005 M4 x 5 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw carriage right 0 -8",
-   "part": "M4 x 5 socket head",
+   "part": "2800-0004-0005 M4 x 5 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw carriage right 0 +8",
-   "part": "M4 x 5 socket head",
+   "part": "2800-0004-0005 M4 x 5 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw carriage right 1 -8",
-   "part": "M4 x 5 socket head",
+   "part": "2800-0004-0005 M4 x 5 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw carriage right 1 +8",
-   "part": "M4 x 5 socket head",
+   "part": "2800-0004-0005 M4 x 5 socket head",
    "basis": "assumed"
   },
   {
    "name": "nut cheek 0",
-   "part": "M3 nut",
+   "part": "REV-41-1126 M3 nut",
    "basis": "assumed"
   },
   {
    "name": "screw cheek 0",
-   "part": "M3 x 14 socket head",
+   "part": "M07000.030.0014 M3 x 14 socket head",
    "basis": "assumed"
   },
   {
    "name": "nut cheek 1",
-   "part": "M3 nut",
+   "part": "REV-41-1126 M3 nut",
    "basis": "assumed"
   },
   {
    "name": "screw cheek 1",
-   "part": "M3 x 14 socket head",
+   "part": "M07000.030.0014 M3 x 14 socket head",
    "basis": "assumed"
   },
   {
    "name": "nut cheek 2",
-   "part": "M3 nut",
+   "part": "REV-41-1126 M3 nut",
    "basis": "assumed"
   },
   {
    "name": "screw cheek 2",
-   "part": "M3 x 14 socket head",
+   "part": "M07000.030.0014 M3 x 14 socket head",
    "basis": "assumed"
   },
   {
    "name": "nut cheek 3",
-   "part": "M3 nut",
+   "part": "REV-41-1126 M3 nut",
    "basis": "assumed"
   },
   {
    "name": "screw cheek 3",
-   "part": "M3 x 14 socket head",
+   "part": "M07000.030.0014 M3 x 14 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert tensioner",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw tensioner",
-   "part": "M3 x 10 socket head",
+   "part": "2800-0003-0010 M3 x 10 socket head",
    "basis": "assumed"
   },
   {
@@ -397,12 +397,12 @@
   },
   {
    "name": "screw motor -8",
-   "part": "M3 x 10 socket head",
+   "part": "2800-0003-0010 M3 x 10 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw motor +8",
-   "part": "M3 x 10 socket head",
+   "part": "2800-0003-0010 M3 x 10 socket head",
    "basis": "assumed"
   },
   {
@@ -412,92 +412,92 @@
   },
   {
    "name": "screw sensor -16",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert sensor -16",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw sensor +16",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert sensor +16",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "insert hub sprocket 0",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw sprocket 0",
-   "part": "M3 x 16 socket head",
+   "part": "M51050.030.0016 M3 x 16 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert hub sprocket 1",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw sprocket 1",
-   "part": "M3 x 16 socket head",
+   "part": "M51050.030.0016 M3 x 16 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert hub sprocket 2",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw sprocket 2",
-   "part": "M3 x 16 socket head",
+   "part": "M51050.030.0016 M3 x 16 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw hub top 25",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "nut hub top 25",
-   "part": "M3 nut",
+   "part": "REV-41-1126 M3 nut",
    "basis": "assumed"
   },
   {
    "name": "screw hub side 25",
-   "part": "M3 x 6 socket head",
+   "part": "2800-0003-0006 M3 x 6 socket head",
    "basis": "assumed"
   },
   {
    "name": "nut hub side 25",
-   "part": "M3 nut",
+   "part": "REV-41-1126 M3 nut",
    "basis": "assumed"
   },
   {
    "name": "screw hub top 40",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "nut hub top 40",
-   "part": "M3 nut",
+   "part": "REV-41-1126 M3 nut",
    "basis": "assumed"
   },
   {
    "name": "screw hub side 40",
-   "part": "M3 x 6 socket head",
+   "part": "2800-0003-0006 M3 x 6 socket head",
    "basis": "assumed"
   },
   {
    "name": "nut hub side 40",
-   "part": "M3 nut",
+   "part": "REV-41-1126 M3 nut",
    "basis": "assumed"
   },
   {
@@ -517,202 +517,202 @@
   },
   {
    "name": "screw wrist horn centre",
-   "part": "M3 x 6 socket head",
+   "part": "2800-0003-0006 M3 x 6 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert wrist servo -34.8 -5",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw wrist servo -34.8 -5",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert wrist servo -34.8 +5",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw wrist servo -34.8 +5",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert wrist servo 14.7 -5",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw wrist servo 14.7 -5",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert wrist servo 14.7 +5",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw wrist servo 14.7 +5",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert frame 48 -11.5",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw frame 48 -11.5",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert frame 48 +11.5",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw frame 48 +11.5",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert frame 62 -11.5",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw frame 62 -11.5",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert frame 62 +11.5",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw frame 62 +11.5",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert wrist pivot",
-   "part": "M4 heat-set insert, 6 long",
+   "part": "NO-PART-NUMBER-M4x6-INSERT M4 insert, 6 long",
    "basis": "assumed"
   },
   {
    "name": "screw bracket top 50",
-   "part": "M3 x 10 socket head",
+   "part": "2800-0003-0010 M3 x 10 socket head",
    "basis": "assumed"
   },
   {
    "name": "nut bracket top 50",
-   "part": "M3 nut",
+   "part": "REV-41-1126 M3 nut",
    "basis": "assumed"
   },
   {
    "name": "screw bracket top 64",
-   "part": "M3 x 10 socket head",
+   "part": "2800-0003-0010 M3 x 10 socket head",
    "basis": "assumed"
   },
   {
    "name": "nut bracket top 64",
-   "part": "M3 nut",
+   "part": "REV-41-1126 M3 nut",
    "basis": "assumed"
   },
   {
    "name": "screw bracket bottom 57",
-   "part": "M3 x 10 socket head",
+   "part": "2800-0003-0010 M3 x 10 socket head",
    "basis": "assumed"
   },
   {
    "name": "nut bracket bottom 57",
-   "part": "M3 nut",
+   "part": "REV-41-1126 M3 nut",
    "basis": "assumed"
   },
   {
    "name": "screw wrist horn 0 8",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw wrist horn 0 -8",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw wrist horn 9.2 0",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw wrist horn -9.2 0",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw wrist pivot",
-   "part": "M4 x 12 socket head",
+   "part": "2800-0004-0012 M4 x 12 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert wrist stop",
-   "part": "M4 heat-set insert, 8 long",
+   "part": "NO-PART-NUMBER-M4x8.1-INSERT M4 insert, 8 long",
    "basis": "assumed"
   },
   {
    "name": "screw wrist stop",
-   "part": "M4 x 12 socket head",
+   "part": "2800-0004-0012 M4 x 12 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert claw servo -79.8 7",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw claw servo -79.8 7",
-   "part": "M3 x 6 socket head",
+   "part": "2800-0003-0006 M3 x 6 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert claw servo -79.8 17",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw claw servo -79.8 17",
-   "part": "M3 x 6 socket head",
+   "part": "2800-0003-0006 M3 x 6 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert claw servo -30.3 7",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw claw servo -30.3 7",
-   "part": "M3 x 6 socket head",
+   "part": "2800-0003-0006 M3 x 6 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert claw servo -30.3 17",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw claw servo -30.3 17",
-   "part": "M3 x 6 socket head",
+   "part": "2800-0003-0006 M3 x 6 socket head",
    "basis": "assumed"
   },
   {
    "name": "insert idle jaw",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
@@ -727,52 +727,52 @@
   },
   {
    "name": "screw claw horn centre",
-   "part": "M3 x 6 socket head",
+   "part": "2800-0003-0006 M3 x 6 socket head",
    "basis": "assumed"
   },
   {
    "name": "right pad face",
-   "part": "1 mm rubber sheet, 30 x 34, glued",
+   "part": "BULK-RS-NHS40-218 neoprene pad, 30 x 34",
    "basis": "assumed"
   },
   {
    "name": "insert lip right",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw lip right",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "left pad face",
-   "part": "1 mm rubber sheet, 30 x 34, glued",
+   "part": "BULK-RS-NHS40-218 neoprene pad, 30 x 34",
    "basis": "assumed"
   },
   {
    "name": "insert lip left",
-   "part": "M3 heat-set insert, short",
+   "part": "RX-M3Sx4.0 M3 short insert",
    "basis": "assumed"
   },
   {
    "name": "screw lip left",
-   "part": "M3 x 8 socket head",
+   "part": "2800-0003-0008 M3 x 8 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw jaw horn -8",
-   "part": "M3 x 6 socket head",
+   "part": "2800-0003-0006 M3 x 6 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw jaw horn +8",
-   "part": "M3 x 6 socket head",
+   "part": "2800-0003-0006 M3 x 6 socket head",
    "basis": "assumed"
   },
   {
    "name": "screw idle jaw pivot",
-   "part": "M3 x 10 socket head",
+   "part": "2800-0003-0010 M3 x 10 socket head",
    "basis": "assumed"
   }
  ]

@@ -2,107 +2,107 @@
  "size_in": {
   "start": [
    16.77,
-   17.49,
+   17.78,
    17.59
   ],
   "floor_open": [
    16.77,
-   17.49,
+   17.78,
    16.72
   ],
   "floor_grab": [
    16.77,
-   17.49,
+   17.78,
    16.72
   ],
   "floor_lifted": [
    16.77,
-   17.49,
+   17.78,
    19.72
   ],
   "zone_set_down": [
    16.77,
-   17.49,
+   17.78,
    16.72
   ],
   "home": [
    16.77,
-   17.49,
+   17.78,
    22.39
   ],
   "swing_halfway": [
    16.77,
-   20.69,
+   20.98,
    22.39
   ],
   "wall_approach": [
    16.77,
-   17.49,
+   17.78,
    23.08
   ],
   "wall_grab": [
    16.77,
-   17.49,
+   17.78,
    23.08
   ],
   "wall_lifted": [
    16.77,
-   17.49,
+   17.78,
    27.08
   ],
   "chamber_drive_in": [
    16.77,
-   17.49,
+   17.78,
    39.83
   ],
   "chamber_before": [
    16.77,
-   17.49,
+   17.78,
    39.83
   ],
   "chamber_snapping": [
    16.77,
-   17.49,
+   17.78,
    37.83
   ],
   "chamber_snapped": [
    16.77,
-   17.49,
+   17.78,
    36.33
   ],
   "chamber_open": [
    16.77,
-   17.49,
+   17.78,
    36.33
   ],
   "chamber_released": [
    16.77,
-   17.49,
+   17.78,
    39.83
   ],
   "basket_drive_in": [
    16.77,
-   17.49,
+   17.78,
    48.95
   ],
   "basket": [
    16.77,
-   17.49,
+   17.78,
    48.95
   ],
   "basket_release": [
    16.77,
-   17.49,
+   17.78,
    48.92
   ],
   "hang_up": [
    16.77,
-   17.49,
+   17.78,
    40.19
   ],
   "hang_end": [
    16.77,
-   17.49,
+   17.78,
    25.19
   ]
  },
@@ -118,42 +118,22 @@
    999
   ]
  },
- "mass_kg": 11.02,
+ "mass_kg": 9.82,
  "centre_of_mass_mm": [
-  -3.9,
-  -69.0,
-  166.4
+  -5.3,
+  -65.1,
+  146.1
  ],
  "tips_at_g": {
-  "front": 0.9,
-  "back": 0.55,
-  "right": 1.18,
-  "left": 1.13
+  "front": 0.99,
+  "back": 0.65,
+  "right": 1.35,
+  "left": 1.28
  },
  "mass_guessed_from_steel": [
   [
-   1231,
-   "arm: cross plate"
-  ],
-  [
-   382,
-   "arm: sprocket 40T"
-  ],
-  [
-   243,
-   "arm: arm extrusion 222 mm"
-  ],
-  [
    98,
    "arm: chain"
-  ],
-  [
-   48,
-   "arm: arm home touch sensor"
-  ],
-  [
-   34,
-   "arm: wrist horn"
   ],
   [
    15,
@@ -161,37 +141,52 @@
   ],
   [
    13,
-   "arm: sprocket 10T"
-  ],
-  [
-   13,
    "arm: pivot shaft"
   ],
   [
-   13,
-   "arm: claw horn"
+   7,
+   "arm: collar pivot right"
   ],
   [
-   8,
-   "arm: right pad face"
+   7,
+   "arm: collar pivot left"
   ],
   [
-   8,
-   "arm: left pad face"
+   7,
+   "arm: collar drive left outer"
+  ],
+  [
+   7,
+   "arm: collar drive left inner"
+  ],
+  [
+   3,
+   "arm: bearing pivot right"
+  ],
+  [
+   3,
+   "arm: bearing pivot left"
+  ],
+  [
+   3,
+   "arm: bearing drive right"
+  ],
+  [
+   3,
+   "arm: bearing drive left"
+  ],
+  [
+   2,
+   "drive: screw cross rear right 1"
   ]
  ],
  "count": {
-  "motors": 9,
+  "motors": 7,
   "servos": 3
  },
- "parts_usd": 1132.71,
+ "parts_usd": 1206.74,
  "outside_budget_usd": 0,
  "unpriced": [
-  "M4 x 5 socket head",
-  "M3 nut",
-  "M3 x 14 socket head",
-  "M3 heat-set insert, short",
-  "M3 x 10 socket head",
   "REV-41-1347",
   "REV-41-1326",
   "REV-41-1327",
@@ -200,20 +195,13 @@
   "REV-41-1338",
   "REV-41-1365, 54 links",
   "REV-41-1300",
-  "M3 x 8 socket head",
-  "M3 x 16 socket head",
-  "M3 x 6 socket head",
   "REV-41-1432, cut to 222",
   "REV-41-3334",
-  "M4 heat-set insert, 6 long",
-  "M4 x 12 socket head",
-  "M4 heat-set insert, 8 long",
-  "1 mm rubber sheet, 30 x 34, glued",
   "REV-41-1329",
   "REV-41-1362, cut to 336",
   "REV-41-1334",
-  "REV-41-1600 with two 5:1 cartridges",
-  "REV-41-1600 plug space",
+  "REV-41-1600 with 5:1 and 4:1 cartridges, 18.9:1",
+  "space for the motor plugs, not a part",
   "REV-41-1347, cut to 31",
   "M4 nut",
   "REV-41-1432, cut to 352.8",
@@ -221,6 +209,7 @@
   "M3 washer, 1 thick",
   "M3 x 30 socket head",
   "REV-41-1432, offcut drilled 3.4",
+  "zip tie, 2.5 wide",
   "REV-41-1347, cut to 32",
   "REV-41-1432, cut to 330",
   "REV-41-1432, cut to 296",
@@ -229,7 +218,6 @@
   "REV-41-1600, 4:1 and 5:1 cartridges (18.9:1)",
   "REV-41-1347, cut to 36 and end tapped M3",
   "M3 x 6 set screw",
-  "REV-41-1833 (in the REV-45-1655 box)",
   "M3 x 6 button head",
   "M3 washer, 9 mm outside",
   "M3 x 8 button head",
@@ -239,18 +227,21 @@
   "REV-31-1302",
   "hook and loop strap, 20 x 300",
   "M3 x 6 flat head",
-  "printed sticker",
-  "REV-41-1431, cut to 65",
+  "printed sticker, 66 x 27",
+  "REV-41-1431, cut to 143",
+  "blue vinyl film",
+  "red vinyl film",
+  "white vinyl digit, 2 in (team number)",
   "M3 x 12 button head"
  ],
  "filament": {
   "PETG": {
-   "grams": 870,
-   "usd": 20.0
+   "grams": 993,
+   "usd": 22.83
   },
   "TPU": {
-   "grams": 6,
-   "usd": 0.24
+   "grams": 31,
+   "usd": 1.32
   }
  },
  "problems": []
