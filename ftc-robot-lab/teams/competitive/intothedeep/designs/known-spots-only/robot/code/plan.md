@@ -259,3 +259,30 @@ Physics in `sim/`: the two sensors follow the motor positions (position = (rever
 26. AUTO's commanded path: the integrated wheel speeds end within 3 in of each point in section 5, and red and blue need no difference.
 
 Not testable here (real robot): every time, distance, servo position, gain, direction; that the lift back-drives under its own weight; CLIP and CHAMBER forces. G410 (under-the-chassis SAMPLE) is a drivers' rule with no code.
+
+## 7. Decisions after the reviews
+
+These beat sections 1 to 6. Findings are numbered as in `reviews/code.md` (C), `driving.md` (D) and `rules.md` (R).
+
+| # | From | Decision |
+|---|---|---|
+| 1 | C1 | At CHAMBER the general arm stall doesn't apply. The arm holds hard enough that 30 N at the pipe (0.65 of stall) gives less than 5 deg, up to full power. `ARM STALL` there only when it is more than 5 deg off and not moving for 0.3 s; then lift 595 and the arm keeps holding |
+| 2 | C7, D5 | Arm power gets a gravity term, `ARM_KG` x cos(arm angle), 0.09 (computed: 1.2 of 12.8 Nm, empty claw level). The floor interlock lets go at -44, not -42 |
+| 3 | C2 | Lift sensor pressed at INIT, with no zeros from AUTO: zero there. In HANG, accept the sensor when the reading is 60 mm or less; the latch still needs 15 or less after zeroing. A sensor stuck pressed high up must still not latch |
+| 4 | C3, D1 | While HANGING with the lift stopped (Back, stall or timeout) and the latch out: Start resumes; left bumper goes back to HANG UP, slowly. Drive stays floating until HANG UP is reached |
+| 5 | C4 | At `AUTO_END` FLOAT only from APPROACH or TOUCH. Otherwise lift power 0 with BRAKE |
+| 6 | C5, D, R2 | IN: on time-out, take the corner only if odometry is within 3 in of it. Otherwise keep the claw closed and go to LOWER_END without resetting the position |
+| 7 | C6, D4 | SCORE works only when lift and arm have arrived. A press before that is ignored, not stored. After a stalled or D-pad-moved snap at CHAMBER, SCORE snaps again before it opens |
+| 8 | D2 | With the lift above 150 the sticks reach a third of `DRIVE_MAX`; the 0.2 g limit stays |
+| 9 | D3 | TeleOp doesn't hold heading in poses WALL, CHAMBER and BASKET, so the stubs can square the robot |
+| 10 | D4 | RE-ZERO: hold D-pad left for 1 s |
+| 11 | D4 | After CANCEL or `ARM STALL` the sticks work again once let go below 0.15, or after 0.5 s below half. Gamepad 1 rumbles once at every new `warn` |
+| 12 | C8 | Drive FLOAT switches the wheels to `RUN_WITHOUT_ENCODER`, and back afterwards |
+| 13 | C9 | Send zero-power behaviour only when it changes |
+| 14 | C10 | Every AUTO time limit goes in `Tuning` |
+| 15 | R, preload | AUTO's `init()` commands the claw CLOSED and nothing else, so it grips the preload while the robot waits. TeleOp's `init()` still commands nothing |
+| 16 | - | `TRIP_MIN` stays 10.5: a second SAMPLE in the HIGH BASKET averages about 13 points (middle case) and the RUNG touch under 3, so the SAMPLE comes first |
+
+Not changed: the claw swings 1.8 in past the stubs between BASKET and FLOOR (R1), so drivers back off before pressing A; the 29.5 s clock starts at the press of start (R3). Both go in the README's rules for drivers.
+
+The tests' pretend arm needs weight, and a push from the pipe while a SPECIMEN snaps on.

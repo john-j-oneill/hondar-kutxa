@@ -30,7 +30,7 @@ Scales: lift 4.41 counts/mm, arm 3.2 counts/deg, drive 2.24 counts/mm (REV figur
 | Right trigger, SCORE | CHAMBER 1st: lift 506, stop, driver looks. 2nd: open, lift 595, back 6 in. BASKET: open, back 8 in, FLOOR. FLOOR: open |
 | D-pad up/down | lift +/-25 |
 | Left bumper, HANG UP | arm +90, lift 381 |
-| Start, HANG | only from HANG UP, ignored with A or B held: lift to 0, then latch |
+| Start, HANG | also resumes a hang that stopped partway (left bumper goes back up instead); otherwise only from HANG UP, ignored with A or B held: lift to 0, then latch |
 | Back, CANCEL | stop all motion; press again to release latch |
 
 Sticks drive and turn. After any back-off, start the lift before the arm swings. To hang: back up until the rear wheels meet the barrier; float the drive motors during HANG.
@@ -38,9 +38,10 @@ Sticks drive and turn. After any back-off, start the lift before the arm swings.
 ## Limits
 
 - Lift: never past 690 (no top sensor). Slow within 50 of each end (assumed), except during HANG: at low power the lift would stall under the hanging robot. Cut power within 0.25 s of a stall. No power cap.
-- Arm: 60% at most, except holding at CHAMBER. If it stalls there, stop and lift. Jaws closed while lift passes 50 to 90. Never arm -46.6 with lift near 0 (claw hits the floor).
+- Sticks reach a third of full speed with the lift above 150. SCORE is ignored until lift and arm have arrived.
+- Arm: 60% at most, except holding at CHAMBER. At CHAMBER it must hold 30 N at the pipe; if it is still pushed 5 deg off, stop and lift. Jaws closed while lift passes 50 to 90. Never arm -46.6 with lift near 0 (claw hits the floor).
 - **Lift above 150: speed changes 0.2 g at most (1.96 m/s², 4400 counts/s²)** in driving, braking, strafing, stick release and CANCEL. It tips backward near 0.3 g at BASKET.
-- Start of match: assume the start pose (lift 30, arm -41); nothing moves before PLAY. TeleOp after AUTO keeps the encoder zeros. To re-zero (D-pad left): lift to 150, arm to its sensor, arm up to -20, lift down to its sensor, then FLOOR. The arm must not stay at -46.6: that puts the claw into the TILES.
+- Start of match: assume the start pose (lift 30, arm -41); nothing moves before PLAY, except that AUTO's INIT closes the claw on the preload. If the lift sensor is pressed at INIT, zero the lift there. TeleOp after AUTO keeps the encoder zeros. To re-zero (hold D-pad left 1 s): lift to 150, arm to its sensor, arm up to -20, lift down to its sensor, then FLOOR. The arm must not stay at -46.6: that puts the claw into the TILES.
 - AUTO stops itself by 30 s. No powered movement until TeleOp starts.
 
 ## AUTO
