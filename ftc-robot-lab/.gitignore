@@ -1,6 +1,8 @@
 # The manual is FIRST's copyright, and these can all be regenerated
 games/*/manual.pdf
-games/*/manual/
+games/*/manual/*
+# page ranges only, and the coverage check needs it
+!games/*/manual/reading_plan.json
 __pycache__/
 
 # rebuilt by scripts/layout.py

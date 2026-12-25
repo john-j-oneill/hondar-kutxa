@@ -1,0 +1,135 @@
+{
+ "scoring": [
+  [
+   26,
+   27
+  ],
+  [
+   60,
+   60
+  ],
+  [
+   79,
+   94
+  ],
+  [
+   150,
+   151
+  ],
+  [
+   167,
+   171
+  ]
+ ],
+ "match": [
+  [
+   76,
+   83
+  ],
+  [
+   95,
+   115
+  ],
+  [
+   143,
+   151
+  ],
+  [
+   167,
+   171
+  ]
+ ],
+ "robot": [
+  [
+   20,
+   24
+  ],
+  [
+   35,
+   35
+  ],
+  [
+   116,
+   142
+  ]
+ ],
+ "field": [
+  [
+   61,
+   75
+  ],
+  [
+   79,
+   79
+  ],
+  [
+   81,
+   81
+  ],
+  [
+   85,
+   88
+  ],
+  [
+   95,
+   96
+  ]
+ ],
+ "skipped": [
+  [
+   1,
+   4,
+   "cover, contents and blank pages"
+  ],
+  [
+   5,
+   18,
+   "section 1 introduction, Gracious Professionalism and Competition Integrity Contract"
+  ],
+  [
+   19,
+   19,
+   "season theme page"
+  ],
+  [
+   25,
+   25,
+   "section 4 advancement: region assignment"
+  ],
+  [
+   28,
+   30,
+   "section 4 advancement distribution by region, not match scoring"
+  ],
+  [
+   31,
+   34,
+   "section 5 event rules: general rules, machine shops and build spaces"
+  ],
+  [
+   36,
+   40,
+   "section 5 load-in, pits, ROBOT carts and ceremonies: event logistics"
+  ],
+  [
+   41,
+   58,
+   "section 6 awards"
+  ],
+  [
+   59,
+   59,
+   "section 7 game sponsor recognition"
+  ],
+  [
+   152,
+   164,
+   "playoff bracket and alliance selection (152-162) and league play tournaments (163-164): tournament structure, not robot or match-action rules"
+  ],
+  [
+   165,
+   166,
+   "FIRST Championship modifications and pit crews"
+  ]
+ ]
+}
