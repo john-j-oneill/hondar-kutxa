@@ -1,0 +1,1402 @@
+{
+ "printer": "Bambu H2D, one nozzle",
+ "total": {
+  "printed_parts": 7,
+  "grams": 203,
+  "hours": 7.5
+ },
+ "problems": [],
+ "notes": [
+  "close: slide rail 0 left to slide rail 1 left, 0.15 mm",
+  "close: slide rail 1 left to slide rail 2 left, 0.15 mm",
+  "close: slide rail 2 left to slide rail 3 left, 0.15 mm",
+  "close: slide rail 3 left to slide carriage left, 0.15 mm",
+  "close: slide carriage left to slide idler top left, 0.2 mm",
+  "close: slide idler top left to slide belt front left at 30, 0.05 mm",
+  "close: slide idler top left to slide belt rear left at 30, 0.15 mm",
+  "close: slide rail 0 right to slide rail 1 right, 0.15 mm",
+  "close: slide rail 1 right to slide rail 2 right, 0.15 mm",
+  "close: slide rail 2 right to slide rail 3 right, 0.15 mm",
+  "close: slide rail 3 right to slide carriage right, 0.15 mm",
+  "close: slide carriage right to slide idler top right, 0.2 mm",
+  "close: slide idler top right to slide belt front right at 30, 0.05 mm",
+  "close: slide idler top right to slide belt rear right at 30, 0.15 mm",
+  "close: latch servo to latch horn, 0.0 mm",
+  "close: latch bracket to latch pin, 0.12 mm",
+  "close: latch horn to latch pin carrier, 0.3 mm",
+  "close: screw latch horn centre to latch pin carrier, 0.1 mm",
+  "close: screw latch crank to latch pin carrier, 0.15 mm",
+  "close: slide idler top left to slide belt front left at 8, 0.05 mm",
+  "close: slide idler top left to slide belt rear left at 8, 0.15 mm",
+  "close: slide idler top right to slide belt front right at 8, 0.05 mm",
+  "close: slide idler top right to slide belt rear right at 8, 0.15 mm",
+  "close: slide idler top left to slide belt front left at 85, 0.05 mm",
+  "close: slide idler top left to slide belt rear left at 85, 0.15 mm",
+  "close: slide idler top right to slide belt front right at 85, 0.05 mm",
+  "close: slide idler top right to slide belt rear right at 85, 0.15 mm",
+  "close: slide idler top left to slide belt front left at 152, 0.05 mm",
+  "close: slide idler top left to slide belt rear left at 152, 0.15 mm",
+  "close: slide idler top right to slide belt front right at 152, 0.05 mm",
+  "close: slide idler top right to slide belt rear right at 152, 0.15 mm",
+  "close: slide idler top left to slide belt front left at 170, 0.05 mm",
+  "close: slide idler top left to slide belt rear left at 170, 0.15 mm",
+  "close: slide idler top right to slide belt front right at 170, 0.05 mm",
+  "close: slide idler top right to slide belt rear right at 170, 0.15 mm",
+  "close: slide idler top left to slide belt front left at 271, 0.05 mm",
+  "close: slide idler top left to slide belt rear left at 271, 0.15 mm",
+  "close: slide idler top right to slide belt front right at 271, 0.05 mm",
+  "close: slide idler top right to slide belt rear right at 271, 0.15 mm",
+  "close: slide idler top left to slide belt front left at 595, 0.05 mm",
+  "close: slide idler top left to slide belt rear left at 595, 0.15 mm",
+  "close: slide idler top right to slide belt front right at 595, 0.05 mm",
+  "close: slide idler top right to slide belt rear right at 595, 0.15 mm",
+  "close: slide idler top left to slide belt front left at 545, 0.05 mm",
+  "close: slide idler top left to slide belt rear left at 545, 0.15 mm",
+  "close: slide idler top right to slide belt front right at 545, 0.05 mm",
+  "close: slide idler top right to slide belt rear right at 545, 0.15 mm",
+  "close: slide idler top left to slide belt front left at 506, 0.05 mm",
+  "close: slide idler top left to slide belt rear left at 506, 0.15 mm",
+  "close: slide idler top right to slide belt front right at 506, 0.05 mm",
+  "close: slide idler top right to slide belt rear right at 506, 0.15 mm",
+  "close: slide idler top left to slide belt front left at 688, 0.05 mm",
+  "close: slide idler top left to slide belt rear left at 688, 0.15 mm",
+  "close: slide idler top right to slide belt front right at 688, 0.05 mm",
+  "close: slide idler top right to slide belt rear right at 688, 0.15 mm",
+  "close: slide idler top left to slide belt front left at 381, 0.05 mm",
+  "close: slide idler top left to slide belt rear left at 381, 0.15 mm",
+  "close: slide idler top right to slide belt front right at 381, 0.05 mm",
+  "close: slide idler top right to slide belt rear right at 381, 0.15 mm",
+  "close: hang hook left to rung, 0.0 mm",
+  "close: hang hook right to rung, 0.0 mm",
+  "close: slide motor end left to slide rail 1 left, 0.0 mm",
+  "close: slide motor end left to slide rail 2 left, 0.0 mm",
+  "close: slide motor end left to slide rail 3 left, 0.0 mm",
+  "close: slide motor end left to arm: cross plate, 0.0 mm",
+  "close: slide idler top left to slide belt front left at 0, 0.05 mm",
+  "close: slide idler top left to slide belt rear left at 0, 0.15 mm",
+  "close: slide motor end right to slide rail 1 right, 0.0 mm",
+  "close: slide motor end right to slide rail 2 right, 0.0 mm",
+  "close: slide motor end right to slide rail 3 right, 0.0 mm",
+  "close: slide motor end right to arm: cross plate, 0.0 mm",
+  "close: slide idler top right to slide belt front right at 0, 0.05 mm",
+  "close: slide idler top right to slide belt rear right at 0, 0.15 mm",
+  "close: latch tab to latch pin, 0.11 mm",
+  "close: lift home touch sensor to arm: cross plate, 0.0 mm",
+  "close: slide idler top left to slide belt front left at 190, 0.05 mm",
+  "close: slide idler top left to slide belt rear left at 190, 0.15 mm",
+  "close: slide idler top right to slide belt front right at 190, 0.05 mm",
+  "close: slide idler top right to slide belt rear right at 190, 0.15 mm"
+ ],
+ "printed": [
+  {
+   "name": "bearing block left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    42.6,
+    45.1,
+    16.0
+   ],
+   "overhang_mm2": 0,
+   "file": "bearing-block-left.stl",
+   "grams": 25.0,
+   "minutes": 48
+  },
+  {
+   "name": "bearing block right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    42.6,
+    45.1,
+    20.0
+   ],
+   "overhang_mm2": 0,
+   "file": "bearing-block-right.stl",
+   "grams": 30.9,
+   "minutes": 58
+  },
+  {
+   "name": "motor plate",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    78.8,
+    74.7,
+    18.0
+   ],
+   "overhang_mm2": 10,
+   "file": "motor-plate.stl",
+   "grams": 25.7,
+   "minutes": 61
+  },
+  {
+   "name": "outer plate",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    78.8,
+    74.8,
+    24.4
+   ],
+   "overhang_mm2": 8,
+   "file": "outer-plate.stl",
+   "grams": 30.8,
+   "minutes": 73
+  },
+  {
+   "name": "latch bracket",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    56.0,
+    72.6,
+    100.5
+   ],
+   "overhang_mm2": 0,
+   "file": "latch-bracket.stl",
+   "grams": 58.4,
+   "minutes": 137
+  },
+  {
+   "name": "latch pin carrier",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    11.0,
+    19.0,
+    14.7
+   ],
+   "overhang_mm2": 44,
+   "file": "latch-pin-carrier.stl",
+   "grams": 3.4,
+   "minutes": 10
+  },
+  {
+   "name": "sensor post",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    51.0,
+    41.4,
+    46.1
+   ],
+   "overhang_mm2": 0,
+   "file": "sensor-post.stl",
+   "grams": 28.9,
+   "minutes": 64
+  }
+ ],
+ "bought": [
+  {
+   "name": "slide channel left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide motor end left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide end bracket left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide rail 0 left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide rail 1 left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide rail 2 left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide rail 3 left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide carriage left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide pulley left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "pulley hub left",
+   "part": "1309-0016-2005",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw pulley left 0",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw pulley left 1",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw pulley left 2",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw pulley left 3",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide idler bottom left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide idler top left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide channel right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide motor end right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide end bracket right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide rail 0 right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide rail 1 right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide rail 2 right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide rail 3 right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide carriage right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide pulley right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "pulley hub right",
+   "part": "1309-0016-2005",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw pulley right 0",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw pulley right 1",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw pulley right 2",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw pulley right 3",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide idler bottom right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide idler top right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "slide belt front left at 30",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear left at 30",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front right at 30",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear right at 30",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front left at 545",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear left at 545",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front right at 545",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear right at 545",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front left at 0",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear left at 0",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front right at 0",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear right at 0",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front left at 8",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear left at 8",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front right at 8",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear right at 8",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front left at 170",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear left at 170",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front right at 170",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear right at 170",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front left at 271",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear left at 271",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front right at 271",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear right at 271",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front left at 688",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear left at 688",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front right at 688",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear right at 688",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front left at 595",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear left at 595",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front right at 595",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear right at 595",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front left at 85",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear left at 85",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front right at 85",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear right at 85",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front left at 152",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear left at 152",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front right at 152",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear right at 152",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front left at 506",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear left at 506",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front right at 506",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear right at 506",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front left at 190",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear left at 190",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front right at 190",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear right at 190",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front left at 381",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear left at 381",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt front right at 381",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "slide belt rear right at 381",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert block left -16",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw block left -16",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert block left -8",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw block left -8",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert block left +8",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw block left +8",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert block left +16",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw block left +16",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "bearing cube left",
+   "part": "REV-41-1329",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert block right -16",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw block right -16",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert block right -8",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw block right -8",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert block right +8",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw block right +8",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert block right +16",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw block right +16",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "bearing cube right",
+   "part": "REV-41-1329",
+   "basis": "sourced"
+  },
+  {
+   "name": "cross shaft",
+   "part": "REV-41-1362, cut to 336",
+   "basis": "sourced"
+  },
+  {
+   "name": "gear 45T shaft",
+   "part": "REV-41-1334",
+   "basis": "assumed"
+  },
+  {
+   "name": "gear 45T motor A",
+   "part": "REV-41-1334",
+   "basis": "assumed"
+  },
+  {
+   "name": "gear 45T motor B",
+   "part": "REV-41-1334",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift motor A",
+   "part": "REV-41-1600 with two 5:1 cartridges",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift motor A plugs",
+   "part": "REV-41-1600 plug space",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor A 60",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor A 120",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor A 240",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor A 300",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "stub A",
+   "part": "REV-41-1347, cut to 31",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing stub A",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift motor B",
+   "part": "REV-41-1600 with two 5:1 cartridges",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift motor B plugs",
+   "part": "REV-41-1600 plug space",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor B 60",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor B 120",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor B 240",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw motor B 300",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "stub B",
+   "part": "REV-41-1347, cut to 31",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing stub B",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing cross inner",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing cross outer",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert spacer 0",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw spacer 0",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert spacer 1",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw spacer 1",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert spacer 2",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw spacer 2",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J7 channel 184.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J7 channel 184.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J7 channel 200.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J7 channel 200.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J7 foot inner",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J7 foot inner",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J7 foot outer",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J7 foot outer",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "top beam 353",
+   "part": "REV-41-1432, cut to 352.8",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw J6 -136.4",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J6 -136.4",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J6 -128.4",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J6 -128.4",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J6 168.4",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J6 168.4",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J6 176.4",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J6 176.4",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "bulkhead",
+   "part": "SpeedyMetals-2406 1/8 in 6061",
+   "basis": "computed"
+  },
+  {
+   "name": "screw J1 -26",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J1 -26",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J2 -26",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J2 -26",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J1 -78",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J1 -78",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J2 -78",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J2 -78",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J1 -130",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J1 -130",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J2 -130",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J2 -130",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J1 26",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J1 26",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J2 26",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J2 26",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J1 78",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J1 78",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J2 78",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J2 78",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J1 130",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J1 130",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J2 130",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J2 130",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "side plate left",
+   "part": "SpeedyMetals-2406 1/8 in 6061",
+   "basis": "computed"
+  },
+  {
+   "name": "screw J3 left 81",
+   "part": "M3 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J3 left 81",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J3 left 60",
+   "part": "M3 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J3 left 60",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J3 left 40",
+   "part": "M3 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J3 left 40",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J4 left 136.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J4 left 136.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J4 left 152.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J4 left 152.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J4 left 160.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J4 left 160.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J5 left",
+   "part": "M3 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "side plate right",
+   "part": "SpeedyMetals-2406 1/8 in 6061",
+   "basis": "computed"
+  },
+  {
+   "name": "washer J3 head 81",
+   "part": "M3 washer, 1 thick",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J3 right 81",
+   "part": "M3 x 30 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J3 right 81",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "washer J3 head 60",
+   "part": "M3 washer, 1 thick",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J3 right 60",
+   "part": "M3 x 30 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J3 right 60",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "washer J3 head 40",
+   "part": "M3 washer, 1 thick",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J3 right 40",
+   "part": "M3 x 30 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J3 right 40",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J4 right 136.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J4 right 136.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J4 right 152.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J4 right 152.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J4 right 160.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J4 right 160.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J5 right",
+   "part": "M3 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "spacer offcut 55",
+   "part": "REV-41-1432, offcut drilled 3.4",
+   "basis": "computed"
+  },
+  {
+   "name": "washer J3 81",
+   "part": "M3 washer, 1 thick",
+   "basis": "assumed"
+  },
+  {
+   "name": "washer J3 60",
+   "part": "M3 washer, 1 thick",
+   "basis": "assumed"
+  },
+  {
+   "name": "washer J3 40",
+   "part": "M3 washer, 1 thick",
+   "basis": "assumed"
+  },
+  {
+   "name": "hang hook left",
+   "part": "SpeedyMetals-2406 1/8 in 6061",
+   "basis": "computed"
+  },
+  {
+   "name": "screw J8 left",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J8 left",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "hang hook right",
+   "part": "SpeedyMetals-2406 1/8 in 6061",
+   "basis": "computed"
+  },
+  {
+   "name": "screw J8 right",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J8 right",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "latch tab",
+   "part": "SpeedyMetals-2406 1/8 in 6061",
+   "basis": "computed"
+  },
+  {
+   "name": "screw J9",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J9",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "latch servo",
+   "part": "REV-41-3334",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert latch servo 0",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw latch servo 0",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert latch servo 1",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw latch servo 1",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert latch servo 2",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw latch servo 2",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J10 latch -154",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J10 latch -154",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J10 latch -122",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J10 latch -122",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "latch horn",
+   "part": "REV-41-1828",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw latch horn centre",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw latch crank",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "latch pin",
+   "part": "REV-41-1347, cut to 32",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert latch pin grub",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw latch pin grub",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift home touch sensor",
+   "part": "REV-31-1425",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert sensor 38.4",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sensor 38.4",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert sensor 70.4",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw sensor 70.4",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J10 sensor 37",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J10 sensor 37",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw J10 sensor 74",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "nut J10 sensor 74",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  }
+ ]
+}

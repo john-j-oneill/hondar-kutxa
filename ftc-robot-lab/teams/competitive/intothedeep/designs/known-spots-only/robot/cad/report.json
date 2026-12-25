@@ -1,0 +1,3371 @@
+{
+ "printer": "Bambu H2D, one nozzle",
+ "total": {
+  "printed_parts": 41,
+  "grams": 876,
+  "hours": 31.6
+ },
+ "problems": [],
+ "notes": [
+  "close: arm: cross plate to lift: slide carriage left, 0.0 mm",
+  "close: arm: cross plate to lift: slide carriage right, 0.0 mm",
+  "close: arm: cross plate to lift: hang hook left, 0.0 mm",
+  "close: arm: cross plate to lift: screw J8 left, 0.48 mm",
+  "close: arm: cross plate to lift: nut J8 left, 0.48 mm",
+  "close: arm: cross plate to lift: hang hook right, 0.0 mm",
+  "close: arm: cross plate to lift: screw J8 right, 0.48 mm",
+  "close: arm: cross plate to lift: nut J8 right, 0.48 mm",
+  "close: arm: cross plate to lift: latch tab, 0.1 mm",
+  "close: arm: cross plate to lift: slide motor end left, 0.0 mm",
+  "close: arm: cross plate to lift: slide motor end right, 0.0 mm",
+  "close: arm: cross plate to lift: lift home touch sensor, 0.0 mm"
+ ],
+ "printed": [
+  {
+   "name": "arm: right cheek",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    127.0,
+    75.1,
+    14.5
+   ],
+   "overhang_mm2": 37,
+   "file": "arm-right-cheek.stl",
+   "grams": 31.8,
+   "minutes": 62
+  },
+  {
+   "name": "arm: left cheek",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    172.7,
+    84.5,
+    28.0
+   ],
+   "overhang_mm2": 60,
+   "file": "arm-left-cheek.stl",
+   "grams": 45.1,
+   "minutes": 96
+  },
+  {
+   "name": "arm: chain tensioner",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    18.9,
+    10.6,
+    13.5
+   ],
+   "overhang_mm2": 13,
+   "file": "arm-chain-tensioner.stl",
+   "grams": 2.5,
+   "minutes": 8
+  },
+  {
+   "name": "arm: spacer drive long",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.0,
+    9.0,
+    17.5
+   ],
+   "overhang_mm2": 0,
+   "file": "arm-spacer-drive-long.stl",
+   "grams": 0.8,
+   "minutes": 7
+  },
+  {
+   "name": "arm: spacer drive short",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.0,
+    9.0,
+    2.7
+   ],
+   "overhang_mm2": 0,
+   "file": "arm-spacer-drive-short.stl",
+   "grams": 0.1,
+   "minutes": 1
+  },
+  {
+   "name": "arm: spacer pivot",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.0,
+    9.0,
+    1.7
+   ],
+   "overhang_mm2": 0,
+   "file": "arm-spacer-pivot.stl",
+   "grams": 0.1,
+   "minutes": 0
+  },
+  {
+   "name": "arm: arm hub",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    27.0,
+    41.0,
+    68.5
+   ],
+   "overhang_mm2": 71,
+   "file": "arm-arm-hub.stl",
+   "grams": 47.2,
+   "minutes": 93
+  },
+  {
+   "name": "arm: wrist bracket",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    35.3,
+    52.0,
+    101.4
+   ],
+   "overhang_mm2": 95,
+   "file": "arm-wrist-bracket.stl",
+   "grams": 44.9,
+   "minutes": 105
+  },
+  {
+   "name": "arm: wrist servo frame",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    31.0,
+    88.0,
+    5.0
+   ],
+   "overhang_mm2": 14,
+   "file": "arm-wrist-servo-frame.stl",
+   "grams": 10.1,
+   "minutes": 26
+  },
+  {
+   "name": "arm: claw base",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    65.0,
+    71.0,
+    86.3
+   ],
+   "overhang_mm2": 96,
+   "file": "arm-claw-base.stl",
+   "grams": 59.1,
+   "minutes": 152
+  },
+  {
+   "name": "arm: right jaw",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    29.1,
+    74.1,
+    69.5
+   ],
+   "overhang_mm2": 60,
+   "file": "arm-right-jaw.stl",
+   "grams": 20.5,
+   "minutes": 53
+  },
+  {
+   "name": "arm: right jaw lip",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    16.2,
+    31.0,
+    6.0
+   ],
+   "overhang_mm2": 0,
+   "file": "arm-right-jaw-lip.stl",
+   "grams": 2.2,
+   "minutes": 6
+  },
+  {
+   "name": "arm: left jaw",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    29.3,
+    74.3,
+    69.5
+   ],
+   "overhang_mm2": 3,
+   "file": "arm-left-jaw.stl",
+   "grams": 20.5,
+   "minutes": 51
+  },
+  {
+   "name": "arm: left jaw lip",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    16.2,
+    31.0,
+    6.0
+   ],
+   "overhang_mm2": 0,
+   "file": "arm-left-jaw-lip.stl",
+   "grams": 2.2,
+   "minutes": 5
+  },
+  {
+   "name": "lift: bearing block left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    42.6,
+    45.1,
+    16.0
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-bearing-block-left.stl",
+   "grams": 25.0,
+   "minutes": 48
+  },
+  {
+   "name": "lift: bearing block right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    42.6,
+    45.1,
+    20.0
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-bearing-block-right.stl",
+   "grams": 30.9,
+   "minutes": 58
+  },
+  {
+   "name": "lift: motor plate",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    78.8,
+    74.7,
+    18.0
+   ],
+   "overhang_mm2": 10,
+   "file": "lift-motor-plate.stl",
+   "grams": 25.7,
+   "minutes": 61
+  },
+  {
+   "name": "lift: outer plate",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    78.8,
+    74.8,
+    24.4
+   ],
+   "overhang_mm2": 8,
+   "file": "lift-outer-plate.stl",
+   "grams": 30.8,
+   "minutes": 73
+  },
+  {
+   "name": "lift: latch bracket",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    56.0,
+    72.6,
+    100.5
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-latch-bracket.stl",
+   "grams": 58.4,
+   "minutes": 137
+  },
+  {
+   "name": "lift: latch pin carrier",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    11.0,
+    19.0,
+    14.7
+   ],
+   "overhang_mm2": 44,
+   "file": "lift-latch-pin-carrier.stl",
+   "grams": 3.4,
+   "minutes": 10
+  },
+  {
+   "name": "lift: sensor post",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    51.0,
+    41.4,
+    46.1
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-sensor-post.stl",
+   "grams": 28.9,
+   "minutes": 64
+  },
+  {
+   "name": "drive: right motor plate rear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    61.0,
+    172.5,
+    5.4
+   ],
+   "overhang_mm2": 20,
+   "file": "drive-right-motor-plate-rear.stl",
+   "grams": 47.1,
+   "minutes": 86
+  },
+  {
+   "name": "drive: right motor plate front",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    61.0,
+    172.7,
+    25.4
+   ],
+   "overhang_mm2": 35,
+   "file": "drive-right-motor-plate-front.stl",
+   "grams": 50.1,
+   "minutes": 95
+  },
+  {
+   "name": "drive: left motor plate rear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    61.0,
+    172.5,
+    5.4
+   ],
+   "overhang_mm2": 20,
+   "file": "drive-left-motor-plate-rear.stl",
+   "grams": 47.1,
+   "minutes": 86
+  },
+  {
+   "name": "drive: left motor plate front",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    61.0,
+    172.7,
+    25.4
+   ],
+   "overhang_mm2": 35,
+   "file": "drive-left-motor-plate-front.stl",
+   "grams": 50.1,
+   "minutes": 95
+  },
+  {
+   "name": "drive: front right wheel spacer",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.5,
+    9.5,
+    14.6
+   ],
+   "overhang_mm2": 0,
+   "file": "drive-front-right-wheel-spacer.stl",
+   "grams": 0.8,
+   "minutes": 6
+  },
+  {
+   "name": "drive: rear right wheel spacer",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.5,
+    9.5,
+    14.6
+   ],
+   "overhang_mm2": 0,
+   "file": "drive-rear-right-wheel-spacer.stl",
+   "grams": 0.8,
+   "minutes": 6
+  },
+  {
+   "name": "drive: front left wheel spacer",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.5,
+    9.5,
+    14.6
+   ],
+   "overhang_mm2": 0,
+   "file": "drive-front-left-wheel-spacer.stl",
+   "grams": 0.8,
+   "minutes": 6
+  },
+  {
+   "name": "drive: rear left wheel spacer",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    9.5,
+    9.5,
+    14.6
+   ],
+   "overhang_mm2": 0,
+   "file": "drive-rear-left-wheel-spacer.stl",
+   "grams": 0.8,
+   "minutes": 6
+  },
+  {
+   "name": "drive: right deck",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    111.0,
+    203.9,
+    2.5
+   ],
+   "overhang_mm2": 0,
+   "file": "drive-right-deck.stl",
+   "grams": 44.7,
+   "minutes": 86
+  },
+  {
+   "name": "drive: left deck",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    111.0,
+    203.9,
+    2.5
+   ],
+   "overhang_mm2": 0,
+   "file": "drive-left-deck.stl",
+   "grams": 44.7,
+   "minutes": 86
+  },
+  {
+   "name": "drive: battery tray",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    138.0,
+    109.0,
+    25.0
+   ],
+   "overhang_mm2": 14,
+   "file": "drive-battery-tray.stl",
+   "grams": 39.0,
+   "minutes": 76
+  },
+  {
+   "name": "drive: switch wall",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    56.0,
+    15.0,
+    36.0
+   ],
+   "overhang_mm2": 82,
+   "file": "drive-switch-wall.stl",
+   "grams": 5.5,
+   "minutes": 21
+  },
+  {
+   "name": "drive: right stub carrier",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    43.0,
+    61.0,
+    20.5
+   ],
+   "overhang_mm2": 13,
+   "file": "drive-right-stub-carrier.stl",
+   "grams": 15.3,
+   "minutes": 29
+  },
+  {
+   "name": "drive: right stub nose",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    24.3
+   ],
+   "overhang_mm2": 0,
+   "file": "drive-right-stub-nose.stl",
+   "grams": 2.9,
+   "minutes": 14
+  },
+  {
+   "name": "drive: left stub carrier",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    43.0,
+    61.0,
+    20.5
+   ],
+   "overhang_mm2": 13,
+   "file": "drive-left-stub-carrier.stl",
+   "grams": 15.3,
+   "minutes": 29
+  },
+  {
+   "name": "drive: left stub nose",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    24.3
+   ],
+   "overhang_mm2": 0,
+   "file": "drive-left-stub-nose.stl",
+   "grams": 2.9,
+   "minutes": 14
+  },
+  {
+   "name": "drive: right sign post 0",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    8.9,
+    78.5,
+    10.0
+   ],
+   "overhang_mm2": 27,
+   "file": "drive-right-sign-post-0.stl",
+   "grams": 4.4,
+   "minutes": 10
+  },
+  {
+   "name": "drive: right sign post 1",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    8.9,
+    78.5,
+    10.0
+   ],
+   "overhang_mm2": 27,
+   "file": "drive-right-sign-post-1.stl",
+   "grams": 4.4,
+   "minutes": 10
+  },
+  {
+   "name": "drive: left sign post 0",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    8.9,
+    78.5,
+    10.0
+   ],
+   "overhang_mm2": 27,
+   "file": "drive-left-sign-post-0.stl",
+   "grams": 4.4,
+   "minutes": 10
+  },
+  {
+   "name": "drive: left sign post 1",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    8.9,
+    78.5,
+    10.0
+   ],
+   "overhang_mm2": 27,
+   "file": "drive-left-sign-post-1.stl",
+   "grams": 4.4,
+   "minutes": 10
+  }
+ ],
+ "bought": [
+  {
+   "name": "arm: cross plate",
+   "part": "SpeedyMetals-2406",
+   "basis": "computed"
+  },
+  {
+   "name": "arm: screw carriage left 0 -8",
+   "part": "M4 x 5 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw carriage left 0 +8",
+   "part": "M4 x 5 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw carriage left 1 -8",
+   "part": "M4 x 5 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw carriage left 1 +8",
+   "part": "M4 x 5 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw carriage right 0 -8",
+   "part": "M4 x 5 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw carriage right 0 +8",
+   "part": "M4 x 5 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw carriage right 1 -8",
+   "part": "M4 x 5 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw carriage right 1 +8",
+   "part": "M4 x 5 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: nut cheek 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw cheek 0",
+   "part": "M3 x 14 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: nut cheek 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw cheek 1",
+   "part": "M3 x 14 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: nut cheek 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw cheek 2",
+   "part": "M3 x 14 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: nut cheek 3",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw cheek 3",
+   "part": "M3 x 14 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert tensioner",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw tensioner",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: pivot shaft",
+   "part": "REV-41-1347",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: bearing pivot right",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: bearing pivot left",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: bearing drive left",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: bearing drive right",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: collar pivot right",
+   "part": "REV-41-1327",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: collar pivot left",
+   "part": "REV-41-1327",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: collar drive left outer",
+   "part": "REV-41-1327",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: collar drive left inner",
+   "part": "REV-41-1327",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: drive shaft",
+   "part": "REV-41-1348",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: sprocket 40T",
+   "part": "REV-41-1343",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: sprocket 10T",
+   "part": "REV-41-1338",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: chain",
+   "part": "REV-41-1365, 54 links",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: Core Hex arm motor",
+   "part": "REV-41-1300",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: screw motor -8",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw motor +8",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: arm home touch sensor",
+   "part": "REV-31-1425",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: screw sensor -16",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert sensor -16",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw sensor +16",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert sensor +16",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert hub sprocket 0",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw sprocket 0",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert hub sprocket 1",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw sprocket 1",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert hub sprocket 2",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw sprocket 2",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw hub top 25",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: nut hub top 25",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw hub side 25",
+   "part": "M3 x 6 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: nut hub side 25",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw hub top 40",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: nut hub top 40",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw hub side 40",
+   "part": "M3 x 6 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: nut hub side 40",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: arm extrusion 222 mm",
+   "part": "REV-41-1432, cut to 222",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: wrist servo",
+   "part": "REV-41-3334",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: wrist horn",
+   "part": "REV-41-1828",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: screw wrist horn centre",
+   "part": "M3 x 6 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert wrist servo -34.8 -5",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw wrist servo -34.8 -5",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert wrist servo -34.8 +5",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw wrist servo -34.8 +5",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert wrist servo 14.7 -5",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw wrist servo 14.7 -5",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert wrist servo 14.7 +5",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw wrist servo 14.7 +5",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert frame 48 -11.5",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw frame 48 -11.5",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert frame 48 +11.5",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw frame 48 +11.5",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert frame 62 -11.5",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw frame 62 -11.5",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert frame 62 +11.5",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw frame 62 +11.5",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert wrist pivot",
+   "part": "M4 heat-set insert, 6 long",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw bracket top 50",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: nut bracket top 50",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw bracket top 64",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: nut bracket top 64",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw bracket bottom 57",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: nut bracket bottom 57",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw wrist horn 0 8",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw wrist horn 0 -8",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw wrist horn 9.2 0",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw wrist horn -9.2 0",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw wrist pivot",
+   "part": "M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert wrist stop",
+   "part": "M4 heat-set insert, 8 long",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw wrist stop",
+   "part": "M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert claw servo -79.8 7",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw claw servo -79.8 7",
+   "part": "M3 x 6 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert claw servo -79.8 17",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw claw servo -79.8 17",
+   "part": "M3 x 6 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert claw servo -30.3 7",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw claw servo -30.3 7",
+   "part": "M3 x 6 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert claw servo -30.3 17",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw claw servo -30.3 17",
+   "part": "M3 x 6 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert idle jaw",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: claw servo",
+   "part": "REV-41-3334",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: claw horn",
+   "part": "REV-41-1820",
+   "basis": "sourced"
+  },
+  {
+   "name": "arm: screw claw horn centre",
+   "part": "M3 x 6 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: right pad face",
+   "part": "1 mm rubber sheet, 30 x 34, glued",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert lip right",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw lip right",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: left pad face",
+   "part": "1 mm rubber sheet, 30 x 34, glued",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: insert lip left",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw lip left",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw jaw horn -8",
+   "part": "M3 x 6 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw jaw horn +8",
+   "part": "M3 x 6 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "arm: screw idle jaw pivot",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide channel left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide motor end left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide end bracket left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide rail 0 left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide rail 1 left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide rail 2 left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide rail 3 left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide carriage left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide pulley left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: pulley hub left",
+   "part": "1309-0016-2005",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: screw pulley left 0",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw pulley left 1",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw pulley left 2",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw pulley left 3",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide idler bottom left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide idler top left",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide channel right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide motor end right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide end bracket right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide rail 0 right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide rail 1 right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide rail 2 right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide rail 3 right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide carriage right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide pulley right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: pulley hub right",
+   "part": "1309-0016-2005",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: screw pulley right 0",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw pulley right 1",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw pulley right 2",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw pulley right 3",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide idler bottom right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide idler top right",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: slide belt front left at 30",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear left at 30",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front right at 30",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear right at 30",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front left at 545",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear left at 545",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front right at 545",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear right at 545",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front left at 0",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear left at 0",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front right at 0",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear right at 0",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front left at 8",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear left at 8",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front right at 8",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear right at 8",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front left at 170",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear left at 170",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front right at 170",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear right at 170",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front left at 271",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear left at 271",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front right at 271",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear right at 271",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front left at 688",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear left at 688",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front right at 688",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear right at 688",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front left at 595",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear left at 595",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front right at 595",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear right at 595",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front left at 85",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear left at 85",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front right at 85",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear right at 85",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front left at 152",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear left at 152",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front right at 152",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear right at 152",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front left at 506",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear left at 506",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front right at 506",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear right at 506",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front left at 381",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear left at 381",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt front right at 381",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: slide belt rear right at 381",
+   "part": "3210-0004-0004 slide kit",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: insert block left -16",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw block left -16",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: insert block left -8",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw block left -8",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: insert block left +8",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw block left +8",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: insert block left +16",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw block left +16",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: bearing cube left",
+   "part": "REV-41-1329",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: insert block right -16",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw block right -16",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: insert block right -8",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw block right -8",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: insert block right +8",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw block right +8",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: insert block right +16",
+   "part": "NO-PART-NUMBER-M4x6-INSERT",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw block right +16",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: bearing cube right",
+   "part": "REV-41-1329",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: cross shaft",
+   "part": "REV-41-1362, cut to 336",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: gear 45T shaft",
+   "part": "REV-41-1334",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: gear 45T motor A",
+   "part": "REV-41-1334",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: gear 45T motor B",
+   "part": "REV-41-1334",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: lift motor A",
+   "part": "REV-41-1600 with two 5:1 cartridges",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: lift motor A plugs",
+   "part": "REV-41-1600 plug space",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw motor A 60",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw motor A 120",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw motor A 240",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw motor A 300",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: stub A",
+   "part": "REV-41-1347, cut to 31",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: bearing stub A",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: lift motor B",
+   "part": "REV-41-1600 with two 5:1 cartridges",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: lift motor B plugs",
+   "part": "REV-41-1600 plug space",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw motor B 60",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw motor B 120",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw motor B 240",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw motor B 300",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: stub B",
+   "part": "REV-41-1347, cut to 31",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: bearing stub B",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: bearing cross inner",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: bearing cross outer",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: insert spacer 0",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw spacer 0",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: insert spacer 1",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw spacer 1",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: insert spacer 2",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw spacer 2",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J7 channel 184.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J7 channel 184.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J7 channel 200.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J7 channel 200.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J7 foot inner",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J7 foot inner",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J7 foot outer",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J7 foot outer",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: top beam 353",
+   "part": "REV-41-1432, cut to 352.8",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: screw J6 -136.4",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J6 -136.4",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J6 -128.4",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J6 -128.4",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J6 168.4",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J6 168.4",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J6 176.4",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J6 176.4",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: bulkhead",
+   "part": "SpeedyMetals-2406 1/8 in 6061",
+   "basis": "computed"
+  },
+  {
+   "name": "lift: screw J1 -26",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J1 -26",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J2 -26",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J2 -26",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J1 -78",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J1 -78",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J2 -78",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J2 -78",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J1 -130",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J1 -130",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J2 -130",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J2 -130",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J1 26",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J1 26",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J2 26",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J2 26",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J1 78",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J1 78",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J2 78",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J2 78",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J1 130",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J1 130",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J2 130",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J2 130",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: side plate left",
+   "part": "SpeedyMetals-2406 1/8 in 6061",
+   "basis": "computed"
+  },
+  {
+   "name": "lift: screw J3 left 81",
+   "part": "M3 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J3 left 81",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J3 left 60",
+   "part": "M3 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J3 left 60",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J3 left 40",
+   "part": "M3 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J3 left 40",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J4 left 136.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J4 left 136.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J4 left 152.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J4 left 152.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J4 left 160.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J4 left 160.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J5 left",
+   "part": "M3 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: side plate right",
+   "part": "SpeedyMetals-2406 1/8 in 6061",
+   "basis": "computed"
+  },
+  {
+   "name": "lift: washer J3 head 81",
+   "part": "M3 washer, 1 thick",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J3 right 81",
+   "part": "M3 x 30 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J3 right 81",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: washer J3 head 60",
+   "part": "M3 washer, 1 thick",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J3 right 60",
+   "part": "M3 x 30 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J3 right 60",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: washer J3 head 40",
+   "part": "M3 washer, 1 thick",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J3 right 40",
+   "part": "M3 x 30 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J3 right 40",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J4 right 136.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J4 right 136.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J4 right 152.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J4 right 152.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J4 right 160.4",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J4 right 160.4",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J5 right",
+   "part": "M3 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: spacer offcut 55",
+   "part": "REV-41-1432, offcut drilled 3.4",
+   "basis": "computed"
+  },
+  {
+   "name": "lift: washer J3 81",
+   "part": "M3 washer, 1 thick",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: washer J3 60",
+   "part": "M3 washer, 1 thick",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: washer J3 40",
+   "part": "M3 washer, 1 thick",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: hang hook left",
+   "part": "SpeedyMetals-2406 1/8 in 6061",
+   "basis": "computed"
+  },
+  {
+   "name": "lift: screw J8 left",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J8 left",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: hang hook right",
+   "part": "SpeedyMetals-2406 1/8 in 6061",
+   "basis": "computed"
+  },
+  {
+   "name": "lift: screw J8 right",
+   "part": "2800-0004-0012 M4 x 12 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J8 right",
+   "part": "M4 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: latch tab",
+   "part": "SpeedyMetals-2406 1/8 in 6061",
+   "basis": "computed"
+  },
+  {
+   "name": "lift: screw J9",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J9",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: latch servo",
+   "part": "REV-41-3334",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: insert latch servo 0",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw latch servo 0",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: insert latch servo 1",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw latch servo 1",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: insert latch servo 2",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw latch servo 2",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J10 latch -154",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J10 latch -154",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J10 latch -122",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J10 latch -122",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: latch horn",
+   "part": "REV-41-1828",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: screw latch horn centre",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw latch crank",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: latch pin",
+   "part": "REV-41-1347, cut to 32",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: insert latch pin grub",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw latch pin grub",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: lift home touch sensor",
+   "part": "REV-31-1425",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift: insert sensor 38.4",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw sensor 38.4",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: insert sensor 70.4",
+   "part": "RX-M3Sx4.0 M3 short insert",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw sensor 70.4",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J10 sensor 37",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J10 sensor 37",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: screw J10 sensor 74",
+   "part": "2800-0003-0008 M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift: nut J10 sensor 74",
+   "part": "REV-41-1126 M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: right rail",
+   "part": "REV-41-1432, cut to 330",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: left rail",
+   "part": "REV-41-1432, cut to 330",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: rear cross member",
+   "part": "REV-41-1432, cut to 296",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: screw cross rear right 0",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw cross rear right 1",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw cross rear left 0",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw cross rear left 1",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: mid cross member",
+   "part": "REV-41-1432, cut to 296",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: screw cross mid right 0",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw cross mid right 1",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw cross mid left 0",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw cross mid left 1",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: front cross member",
+   "part": "REV-41-1432, cut to 296",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: screw cross front right 0",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw cross front right 1",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw cross front left 0",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw cross front left 1",
+   "part": "M3 x 20 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor right rear 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor right rear 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor right rear 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor right rear 3",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw plate right rear 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut plate right rear 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw plate right rear 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut plate right rear 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw plate right rear 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut plate right rear 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor right front 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor right front 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor right front 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor right front 3",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw plate right front 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut plate right front 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw plate right front 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut plate right front 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw plate right front 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut plate right front 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw plate right front 3",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut plate right front 3",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor left rear 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor left rear 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor left rear 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor left rear 3",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw plate left rear 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut plate left rear 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw plate left rear 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut plate left rear 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw plate left rear 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut plate left rear 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor left front 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor left front 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor left front 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw motor left front 3",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw plate left front 0",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut plate left front 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw plate left front 1",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut plate left front 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw plate left front 2",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut plate left front 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw plate left front 3",
+   "part": "M3 x 10 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut plate left front 3",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: front right drive motor",
+   "part": "REV-41-1600, 4:1 and 5:1 cartridges (18.9:1)",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: front right hex stub",
+   "part": "REV-41-1347, cut to 36 and end tapped M3",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: front right set screw",
+   "part": "M3 x 6 set screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: front right wheel",
+   "part": "REV-45-1655 (REV-41-1656 wheel)",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: front right hex adapter",
+   "part": "REV-41-1833 (in the REV-45-1655 box)",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: screw wheel front right 0",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel front right 1",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel front right 2",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel front right 3",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: front right washer",
+   "part": "M3 washer, 9 mm outside",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel end front right",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: rear right drive motor",
+   "part": "REV-41-1600, 4:1 and 5:1 cartridges (18.9:1)",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: rear right hex stub",
+   "part": "REV-41-1347, cut to 36 and end tapped M3",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: rear right set screw",
+   "part": "M3 x 6 set screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: rear right wheel",
+   "part": "REV-45-1655 (REV-41-1657 wheel)",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: rear right hex adapter",
+   "part": "REV-41-1833 (in the REV-45-1655 box)",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: screw wheel rear right 0",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel rear right 1",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel rear right 2",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel rear right 3",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: rear right washer",
+   "part": "M3 washer, 9 mm outside",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel end rear right",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: front left drive motor",
+   "part": "REV-41-1600, 4:1 and 5:1 cartridges (18.9:1)",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: front left hex stub",
+   "part": "REV-41-1347, cut to 36 and end tapped M3",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: front left set screw",
+   "part": "M3 x 6 set screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: front left wheel",
+   "part": "REV-45-1655 (REV-41-1657 wheel)",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: front left hex adapter",
+   "part": "REV-41-1833 (in the REV-45-1655 box)",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: screw wheel front left 0",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel front left 1",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel front left 2",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel front left 3",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: front left washer",
+   "part": "M3 washer, 9 mm outside",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel end front left",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: rear left drive motor",
+   "part": "REV-41-1600, 4:1 and 5:1 cartridges (18.9:1)",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: rear left hex stub",
+   "part": "REV-41-1347, cut to 36 and end tapped M3",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: rear left set screw",
+   "part": "M3 x 6 set screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: rear left wheel",
+   "part": "REV-45-1655 (REV-41-1656 wheel)",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: rear left hex adapter",
+   "part": "REV-41-1833 (in the REV-45-1655 box)",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: screw wheel rear left 0",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel rear left 1",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel rear left 2",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel rear left 3",
+   "part": "M3 x 6 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: rear left washer",
+   "part": "M3 washer, 9 mm outside",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw wheel end rear left",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: Control Hub",
+   "part": "REV-31-1595",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: screw hub right 0",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut hub right 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw hub right 1",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut hub right 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw hub right 2",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw hub right 3",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw deck right 0",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut deck right 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw deck right 1",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut deck right 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw deck right 2",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut deck right 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw deck cross right",
+   "part": "M3 x 8 flat head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut deck cross right",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: zip tie right 0",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: zip tie right 1",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: zip tie right 2",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: zip tie right 3",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: Expansion Hub",
+   "part": "REV-31-1153",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: screw hub left 0",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw hub left 1",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw hub left 2",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut hub left 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw hub left 3",
+   "part": "M3 x 16 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut hub left 3",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw deck left 0",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut deck left 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw deck left 1",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut deck left 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw deck left 2",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut deck left 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw deck cross left",
+   "part": "M3 x 8 flat head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut deck cross left",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: zip tie left 0",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: zip tie left 1",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: zip tie left 2",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: zip tie left 3",
+   "part": "zip tie, 2.5 mm",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: battery",
+   "part": "REV-31-1302",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: battery strap",
+   "part": "hook and loop strap, 20 x 300",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw tray 0",
+   "part": "M3 x 6 flat head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut tray 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw tray 1",
+   "part": "M3 x 6 flat head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut tray 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw tray 2",
+   "part": "M3 x 6 flat head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut tray 2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw tray 3",
+   "part": "M3 x 6 flat head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut tray 3",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: main switch",
+   "part": "REV-31-1387",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: switch label POWER ON-OFF",
+   "part": "printed sticker",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw switch wall 0",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut switch wall 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw switch wall 1",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut switch wall 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: right stub extrusion",
+   "part": "REV-41-1431, cut to 65",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: screw bumper right 0",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut bumper right 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw bumper right 1",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut bumper right 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: insert stub right",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw stub nose right",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw carrier right 0",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut carrier right 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw carrier right 1",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut carrier right 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: left stub extrusion",
+   "part": "REV-41-1431, cut to 65",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive: screw bumper left 0",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut bumper left 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw bumper left 1",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut bumper left 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: insert stub left",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw stub nose left",
+   "part": "M3 x 8 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw carrier left 0",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut carrier left 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw carrier left 1",
+   "part": "M3 x 10 socket head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut carrier left 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: right sign",
+   "part": "56EC59 (6.5 x 2.5 in, with number)",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw post right 0",
+   "part": "M3 x 12 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut post right 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: insert sign right 0 90",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw sign right 0 90",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: insert sign right 0 132",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw sign right 0 132",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw post right 1",
+   "part": "M3 x 12 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut post right 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: insert sign right 1 90",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw sign right 1 90",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: insert sign right 1 132",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw sign right 1 132",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: left sign",
+   "part": "56EC59 (6.5 x 2.5 in, with number)",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw post left 0",
+   "part": "M3 x 12 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut post left 0",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: insert sign left 0 90",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw sign left 0 90",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: insert sign left 0 132",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw sign left 0 132",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw post left 1",
+   "part": "M3 x 12 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: nut post left 1",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: insert sign left 1 90",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw sign left 1 90",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: insert sign left 1 132",
+   "part": "M3 heat-set insert, short",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive: screw sign left 1 132",
+   "part": "M3 x 8 button head",
+   "basis": "assumed"
+  }
+ ]
+}
