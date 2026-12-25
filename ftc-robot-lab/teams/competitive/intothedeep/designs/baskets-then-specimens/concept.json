@@ -1,0 +1,244 @@
+{
+ "strategy": "baskets-then-specimens",
+ "start_in": [
+  17,
+  17,
+  17.5
+ ],
+ "max_in": [
+  17,
+  31,
+  49.5
+ ],
+ "holds": 1,
+ "motors": [
+  {
+   "job": "drive",
+   "qty": 4,
+   "part": "REV-41-1600 UltraPlanetary HD Hex, 3:1 + 5:1 cartridges"
+  },
+  {
+   "job": "lift and climb",
+   "qty": 2,
+   "part": "REV-41-1600 UltraPlanetary HD Hex, 5:1 + 5:1 cartridges"
+  },
+  {
+   "job": "intake slide",
+   "qty": 1,
+   "part": "REV-41-1600 UltraPlanetary HD Hex, 3:1 + 4:1 cartridges"
+  }
+ ],
+ "servos": [
+  {
+   "job": "intake pitch",
+   "qty": 1,
+   "part": "REV-41-3334"
+  },
+  {
+   "job": "intake yaw",
+   "qty": 1,
+   "part": "REV-41-3334"
+  },
+  {
+   "job": "intake claw",
+   "qty": 1,
+   "part": "REV-41-3334"
+  },
+  {
+   "job": "arm pivot",
+   "qty": 2,
+   "part": "REV-41-3334"
+  },
+  {
+   "job": "arm wrist",
+   "qty": 1,
+   "part": "REV-41-3334"
+  },
+  {
+   "job": "arm claw",
+   "qty": 1,
+   "part": "REV-41-3334"
+  },
+  {
+   "job": "lift ratchet pawl",
+   "qty": 1,
+   "part": "REV-41-3334"
+  }
+ ],
+ "path": [
+  "floor or SUBMERSIBLE to intake claw",
+  "intake claw to arm claw (held by both, then intake opens)",
+  "arm claw to HIGH BASKET (dropped from over the opening)",
+  "SPIKE MARK floor to intake claw to OBSERVATION ZONE floor (dropped about 3 in)",
+  "HUMAN PLAYER lays SPECIMEN on the floor, clip toward the robot; floor to intake claw",
+  "intake claw to arm claw",
+  "arm claw to HIGH CHAMBER (CLIP pushed onto the pipe by driving, then claw opens)"
+ ],
+ "bought": [
+  {
+   "what": "robot controller",
+   "part": "REV-31-1595 Control Hub",
+   "qty": 1,
+   "source": "inventory/dimensions.csv; needs price"
+  },
+  {
+   "what": "second hub (owned)",
+   "part": "REV-31-1153",
+   "qty": 1,
+   "source": "parts.csv"
+  },
+  {
+   "what": "battery (in starter kit)",
+   "part": "REV-31-1302",
+   "qty": 1,
+   "source": "parts.csv"
+  },
+  {
+   "what": "4-stage belt lift, one per side",
+   "part": "goBILDA 3210-0003-0004",
+   "qty": 2,
+   "source": "https://www.gobilda.com/4-stage-viper-slide-kit-belt-driven-336mm-slides/ (229.99 USD each at search time)"
+  },
+  {
+   "what": "mecanum wheels, set of 4",
+   "part": "goBILDA 3213-3606-0002",
+   "qty": 1,
+   "source": "inventory/dimensions.csv; needs price"
+  },
+  {
+   "what": "5 mm hex hubs for mecanum wheels",
+   "part": "goBILDA 1309-0016-2005",
+   "qty": 4,
+   "source": "inventory/dimensions.csv; needs price"
+  },
+  {
+   "what": "couplers, motor shaft to lift pulley shaft",
+   "part": "needs part number",
+   "qty": 2,
+   "source": "needs part number"
+  },
+  {
+   "what": "cross shaft joining the lift pulleys",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs part number"
+  },
+  {
+   "what": "intake slides, 16 in travel, 13 in or less retracted, pair",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs part number"
+  },
+  {
+   "what": "intake belt and pulleys",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs part number"
+  },
+  {
+   "what": "6 mm aluminium plate for two climbing hooks",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "colour sensor on intake",
+   "part": "REV-31-1557",
+   "qty": 1,
+   "source": "inventory/dimensions.csv; needs price"
+  },
+  {
+   "what": "webcam",
+   "part": "Logitech 960-001063",
+   "qty": 1,
+   "source": "inventory/dimensions.csv; needs price"
+  },
+  {
+   "what": "main power switch",
+   "part": "REV-31-1387",
+   "qty": 1,
+   "source": "inventory/dimensions.csv; needs price"
+  },
+  {
+   "what": "20 A in-line fuse, wire, signs",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "Driver Hub and two gamepads",
+   "part": "REV-31-1596 plus approved gamepads",
+   "qty": 1,
+   "source": "needs price"
+  },
+  {
+   "what": "structure, gears, bearings, shafts",
+   "part": "REV starter kit extrusion and hardware",
+   "qty": 1,
+   "source": "parts.csv"
+  }
+ ],
+ "printed": [
+  {
+   "what": "arm claw jaws with sample pocket",
+   "qty": 2,
+   "grams": 15
+  },
+  {
+   "what": "intake claw jaws",
+   "qty": 2,
+   "grams": 12
+  },
+  {
+   "what": "servo brackets for intake pitch, yaw and wrist",
+   "qty": 4,
+   "grams": 25
+  },
+  {
+   "what": "arm links",
+   "qty": 2,
+   "grams": 30
+  },
+  {
+   "what": "carriage crossbar end blocks",
+   "qty": 2,
+   "grams": 45
+  },
+  {
+   "what": "lift base brackets at 13 degrees",
+   "qty": 2,
+   "grams": 90
+  },
+  {
+   "what": "motor mounts",
+   "qty": 7,
+   "grams": 25
+  },
+  {
+   "what": "ratchet wheel and pawl (PETG)",
+   "qty": 1,
+   "grams": 60
+  },
+  {
+   "what": "side panels and hub plates",
+   "qty": 4,
+   "grams": 70
+  },
+  {
+   "what": "rear skid and bumper pads",
+   "qty": 2,
+   "grams": 50
+  }
+ ],
+ "airborne": true,
+ "software": [
+  "field-centric mecanum drive",
+  "lift presets: hand-over, low basket, high basket, chamber, climb; soft limits",
+  "arm and wrist presets tied to lift height",
+  "one-button hand-over with colour check",
+  "intake reach and yaw from the gamepad",
+  "AprilTag pose (webcam) for AUTO and basket approach",
+  "climb sequence: raise, wait for driver, retract, engage ratchet, motors off",
+  "AUTO: four yellow to HIGH BASKET then LOW RUNG touch"
+ ]
+}

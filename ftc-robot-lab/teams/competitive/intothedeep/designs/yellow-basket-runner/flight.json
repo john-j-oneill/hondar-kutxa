@@ -1,0 +1,46 @@
+{
+ "shots": [
+  {
+   "name": "tip bucket into high basket",
+   "piece": "sample",
+   "target": "high_basket",
+   "height_in": 48,
+   "angle_deg": -55,
+   "speed_in_s": 22,
+   "ahead_in": 1,
+   "behind_in": 22,
+   "stands": [
+    {
+     "name": "aimed by odometry, 1.5 in short of centre",
+     "x": -1.5
+    },
+    {
+     "name": "same, held on AprilTag",
+     "x": -1.5,
+     "distance_in": 0.5
+    }
+   ]
+  },
+  {
+   "name": "tip bucket into low basket (high full)",
+   "piece": "sample",
+   "target": "low_basket",
+   "height_in": 31,
+   "angle_deg": -55,
+   "speed_in_s": 22,
+   "ahead_in": 1,
+   "behind_in": 18,
+   "stands": [
+    {
+     "name": "aimed by odometry, 1.5 in short of centre",
+     "x": -1.5
+    },
+    {
+     "name": "same, held on AprilTag",
+     "x": -1.5,
+     "distance_in": 0.5
+    }
+   ]
+  }
+ ]
+}
