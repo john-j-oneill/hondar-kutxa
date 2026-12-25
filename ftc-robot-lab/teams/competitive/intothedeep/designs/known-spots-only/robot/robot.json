@@ -105,11 +105,13 @@
   },
   "hang_up": {
    "arm": "hang_up",
-   "lift": "hang_up"
+   "lift": "hang_up",
+   "drive": "hang_start"
   },
   "hang_end": {
    "arm": "hang_end",
-   "lift": "hang_end"
+   "lift": "hang_end",
+   "drive": "hang_end"
   }
  },
  "start": [

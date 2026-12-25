@@ -19,7 +19,7 @@ Always: eye protection (CLIPS and printed parts can snap or fly). Nobody's hand 
 ## 2. Print first
 
 1. `fit-coupon.stl`. Try shaft, bearing, screws, inserts; correct the hole sizes; rerun `python3 model.py`.
-2. For test 1: claw base, jaws, lips, wrist bracket, servo frame (about 160 g, 6.6 h), plus spare jaws and lips. Buy horns REV-41-1820 and 1828 and 1 mm rubber sheet.
+2. For test 1: claw base, jaws, lips, wrist bracket, servo frame (about 160 g, 6.6 h), plus spare jaws and lips. Buy horns REV-41-1820 and 1828 and 0.8 mm neoprene sheet (pads are printed to suit).
 3. After test 1: arm hub, cheeks, tensioner, spacers (about 128 g, 4.5 h); cut the plate.
 
 ## 3. Set-up

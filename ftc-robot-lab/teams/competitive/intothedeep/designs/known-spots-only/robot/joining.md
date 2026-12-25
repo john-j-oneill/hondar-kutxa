@@ -1,31 +1,42 @@
-# known-spots-only: joining
+# known-spots-only: joining, after the fix round
 
-`scripts/robot.py`: 0 problems, 619 parts, 21 poses. No `ok` added. mm; frame as `interfaces.md`.
+`scripts/robot.py`, full run with the hang poses mapped: 0 problems, 684 parts, 21 poses, 9.82 kg, 7 motors. `robot.json` maps `hang_up` to drive's `hang_start` and `hang_end` to `hang_end`; no `ok` added. `ballast` is unmapped. Lift's `hang_partway` is unmapped: the arm has no pose at lift 190.
+
+## Earlier rows
+
+**Fixed, checked on the joined CAD**
+- Arm cable: plate tie at Z 300 and channel tie at Z 408, 620 free; reaches full lift with about 35 spare, hangs to about Z 45 (computed).
+- J7 inner foot screw gone; J9 turned; J10 x10; J1 nuts in the drive's table.
+- Rear motor plates end at Y -193 below Z 60. Hang barrier and TILES drawn.
+- J8 and J9 slots agree in lift's `CUTS`, `cross_plate()` and its DXF. Six lift DXFs exist; grommets are in the assembly steps.
+- Masses, motor count, part names, bulkhead sheet share (2 sheets).
+
+**Still open**
 
 | Problem | Owner | Change |
 |---|---|---|
-| Arm cable loop (750, tie at Z 200, tray): 800 is needed at full lift; at low lift 600 is slack and drags on the TILES | arm, lift | Fixed tie on the left channel near Z 410, moving tie on the plate at Z 300 (lift 0), 620 free, routed at X -175 and behind the plate. Lowest point about Z 45. Replaces the tray tie. Mock up with cord first |
-| J7 inner foot screw cannot be tightened: motor A is over it, and the motors must go on their plate first | lift | Delete screw and nut; 3 spacer screws hold that plate. Assembly: screw both motors to the inner plate before it meets the gears |
-| J9: screw head faces the left slide, 10 away; no key fits | lift | Turn it: head on +X, nut on -X |
-| J10: M3 x 8 reaches only 1.7 into the 4 slot nuts | lift | M3 x 10 |
-| J1 nuts are not in drive's assembly step 2; they cannot go in once the frame is closed | drive, lift | Drive: load 6 in the mid cross member's front slot. Lift: load all top-beam nuts before the side plates |
-| Hang: rear plates reach Y -197.5, level with the wheels (-198), and meet the barrier with them; a PETG corner can catch where a wheel rolls | drive | Rear plates: nothing below Z 60 behind Y -193 |
-| Hang has no barrier or TILES behind or under the robot | drive | Add poses `hang_start` (flat; barrier Y -226.5..-201.1, Z 0..50.8) and `hang_end` (barrier and TILES turned 82.8 deg about the rung centre Y -210, Z 177.8, which stands 495.3 high). Integrator then maps them in `robot.json` |
-| Slots J8, J9 are cut here but not in `cross-plate.dxf` | arm | Add the 3 slots to `cross_plate()` |
-| Lift's 6 aluminium parts have no drawing to cut from | lift | Export 1:1 DXFs. Deburr or grommet the bulkhead's three 34 holes: cables from the rear (battery, arm, latch, sensor) pass through them |
-| Mass 11.02 kg is wrong: steel assumed. Real about 9.7 | arm | `mass_g`: cross plate 425, 40T 69, extrusion 84, 10T 2, touch sensor 10, wrist horn 12, claw horn 5, pads 1.5 |
-| 9 motors counted, 7 fitted | lift | "plug space" parts must not start with `REV-41-1600` |
-| One item, two names; many unpriced | all three | Start `part` with the price row: `2800-0003-0006/8/10`, `M07000.030.0014`, `M51050.030.0016`, `2800-0004-0005/12`, `REV-41-1126`, `RX-M3Sx4.0`, `NO-PART-NUMBER-M4x6-INSERT` and `-M4x8.1-INSERT`, `BULK-RS-NHS40-218` (pads) |
-| No price row: M3 button and flat heads, set screws, M3 x 12/20/30, M4 nut, washers, strap, zip ties. Not drawn, so not in `bom.csv`: extension leads and joiners, chain link and tool, threadlocker, cement | purchaser | Add rows; order leads by hand (see `../cad/cad.md`). Parts total 1132.71 USD leaves all these out |
-| Bulkhead's sheet `uses` is computed from its thickness | lift | Use X by Z. Two sheets is still right |
-| Tips backward at 0.30 g with the lift at BASKET | code | Cap acceleration while raised (under 0.2 g) |
+| No price row: M3 button and flat heads, set screws, M3 x 12/20/30, M4 nut, washers, strap, ties, vinyl, ballast bar. So 1206.74 USD is short | purchaser | Add rows |
+| Extension leads, joiners, chain link and tool, threadlocker, cement are not drawn, so not in `bom.csv` | purchaser | Order by hand |
+| Tips backward near 0.3 g with the lift at BASKET | code | 0.2 g limit, braking and stick release included |
 
-**Departures, all accepted.** Lift: stages 1/4, 1/2, 3/4, 1; blocks screwed through the cube's rear wall; short plate bearings, 31 stubs, shaft X -188..148; upright servo to X -176; washers, longer screws; motor-plate window. Drive: switch to Y -159; tapped stubs; plate shelf and notch; 436 wide at the widest stubs; battery out rightward; right sign off for Hub side ports; full stub travel only at half spacing 163..185 and to 137; thin outer hub threads; SAMPLE lengthwise only.
+**New**
 
-**Checked, found right**
-- J1-J6, J8, J11: holes line up on both sides and each screw ends in its nut, slot or thread. J11 has only 1.8 of thread (arm's known item: measure).
-- Lift and carriage screws: tool paths clear except as above. Bulkhead holes and motor-lead paths open. No part drawn twice.
-- Hang against real solids, lift 317.5 to 0: only wheels, motor plates and stubs meet barrier or TILES. At lift 0: 82.8 deg, 56 clear of the barrier, 58 off the TILES; stubs carry about 10 N each on the way (computed). Not checked: rest of the SUBMERSIBLE, friction, swing.
-- Start 16.8 x 17.5 x 17.6 in. Centre of mass at the corrected masses (-5, -66, 148): tips at 0.98 g forward, 0.64 back, 1.26 sideways. 7 motors, 3 servos. 2 slide kits and 2 aluminium sheets are right.
+| Problem | Owner | Change |
+|---|---|---|
+| Arm leads run about 1.65 m (estimate): one extension will not reach the Expansion Hub | purchaser, arm | Lay a string before ordering; the two servo 4-packs allow two a lead |
+| Cable loop is not modelled and hangs beside the latch servo and pin carrier | build | Mock with cord, run full lift by hand |
+| Battery route in `drive/cad/cad.md` does not say how it passes the bulkhead | drive | Follow `interfaces.md`: left hole, then its front face |
+| The barrier-to-rung 9 is a picture read; hooks and both hang poses rest on it | coach | Measure on a field before cutting hooks |
+| Front wheels lift at about 21 N on the CHAMBER; CLIP force unknown (30 assumed) | coach | Measure the CLIP first |
+| G410: a SAMPLE can run under the front; no skirt fitted | coach | Decide; `drive/cad/cad.md` gives both sides |
+| Stub noses meet the barrier 3.8 under its top at the CHAMBER | coach | 20-approach test, also on a worn tile |
+| `../cad/test_plan.md` still asks for 1 mm rubber; the pads are now 0.8 neoprene | arm | Correct the line |
 
-**Not checked:** cables as solids, belt runs, hole patterns marked "measure" in both `cad.md` files.
+## Checked
+
+- Screws and nuts: the changed joints (J1, J7-J10) hold, and no new screw lacks a nut, insert or thread. The sign-post screws reach 1.9 of their 2.4 nuts, which will do.
+- Tool paths for lift and carriage screws: clear in the order in `interfaces.md`.
+- Bulkhead holes are open on both faces; the cable route across its front is clear in the poses tried.
+- Hang against real solids, lift 318 to 0, rung at Y -217.3: only wheels, motor plates, stubs and carriers meet barrier or TILES (the front motor ties would only if the robot hung free). At lift 0 it hangs at about 82 deg, noses about 50 clear (drive's own figure 56 at 83). Not checked: rest of the SUBMERSIBLE, friction, swing.
+
+**Not checked:** cables as solids, belt runs, hole sizes marked "measure" in the three `cad.md` files. Slides have no load rating.
