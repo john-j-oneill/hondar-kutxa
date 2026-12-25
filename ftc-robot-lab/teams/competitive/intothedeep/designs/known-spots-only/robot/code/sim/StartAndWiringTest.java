@@ -12,7 +12,7 @@ public class StartAndWiringTest {
         return new OpMode[] {new TeleOpMode(), Robots.auto(0), Robots.auto(1), Robots.auto(2)};
     }
 
-    public void noMotorOrServoIsCommandedBeforePlayEvenWithButtonsPressed() throws Exception {
+    public void beforePlayNothingMovesAndOnlyAutosClawIsCommandedClosed() throws Exception {
         for (OpMode o : all()) {
             Rig r = new Rig(o).init();
             r.s.pad1.y = r.s.pad1.right_bumper = r.s.pad1.dpad_up = r.s.pad1.back = true;
@@ -21,8 +21,10 @@ public class StartAndWiringTest {
             r.everythingOff(o.getClass().getSimpleName() + " before PLAY");
             for (Sim.Motor m : r.s.motors.values())
                 r.check(m.power == 0 && m.target == 0, "before PLAY " + m.name + " was given power " + m.power + " speed " + m.target);
+            boolean auto = !(o instanceof TeleOpMode);
+            if (auto) r.check(r.clawClosed(), o.getClass().getSimpleName() + " should grip the preload at INIT: claw CLOSED");
             for (String n : r.s.servos.keySet())
-                r.check(Double.isNaN(r.servo(n)), o.getClass().getSimpleName() + " moved servo " + n + " before PLAY");
+                if (!(auto && n.equals("claw"))) r.check(Double.isNaN(r.servo(n)), o.getClass().getSimpleName() + " moved servo " + n + " before PLAY");
         }
     }
 

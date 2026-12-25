@@ -6,7 +6,7 @@ final class Superstructure {
 
     private enum Step {
         NONE, CLOSING, LIFTING, OPENING, RELEASING, SNAPPED, BACKING,
-        HOME_LIFT, HOME_ARM, HOME_PARK, HOME_DOWN, LEAVING_RUNG, LATCHING
+        HOME_LIFT, HOME_ARM, HOME_PARK, HOME_DOWN, LEAVING_RUNG, LATCHING, UNHANGING
     }
 
     private final Drive drive;
@@ -16,6 +16,8 @@ final class Superstructure {
     private final Latch latch;
     Pose pose = Pose.START;
     String warn = "";
+    int warnings;                    // counts new warnings, so TeleOp can rumble once for each
+    private boolean snapStalled;     // the CHAMBER snap stalled: the next SCORE snaps again
     boolean holding;                 // the claw has a game piece: do not open it unasked
     private Step step = Step.NONE;
     private double stepStart;
@@ -31,6 +33,17 @@ final class Superstructure {
         this.arm = arm;
         this.hand = hand;
         this.latch = latch;
+    }
+
+    void warn(String why) {
+        warn = why;
+        warnings++;
+    }
+
+    /** A hang that stopped partway with the latch out: Start goes on, the left bumper goes back. */
+    private boolean hangStopped() {
+        return pose == Pose.HANGING && !latch.in
+                && (lift.state == Lift.State.STALLED || lift.state == Lift.State.HOLD_HANG);
     }
 
     boolean busy() { return step != Step.NONE; }
@@ -70,6 +83,7 @@ final class Superstructure {
         warn = "";
         armStallDone = false;
         armBadSince = -1;
+        snapStalled = false;
         move(liftMm, armDeg, wristB, time);
     }
 
@@ -101,7 +115,14 @@ final class Superstructure {
     }
 
     void hangUp(double time) {
-        if (!hanging()) setPose(Pose.HANG_UP, Tuning.HANG_LIFT, Tuning.HANG_ARM, false, time);
+        if (hangStopped()) {
+            warn = "";
+            lift.unhang(time);
+            arm.goTo(Tuning.HANG_ARM, time);
+            begin(Step.UNHANGING, time);
+        } else if (!hanging()) {
+            setPose(Pose.HANG_UP, Tuning.HANG_LIFT, Tuning.HANG_ARM, false, time);
+        }
     }
 
     void toggleClaw(double time) {
@@ -127,20 +148,28 @@ final class Superstructure {
         }
     }
 
+    /** Does nothing until lift and arm have arrived: an early press is ignored, not remembered. */
     void score(double time) {
-        if (hanging()) return;
+        if (hanging() || armPending) return;
+        // At the CHAMBER the pipe may push the arm a little off while it holds.
+        boolean armThere = arm.arrived()
+                || (pose == Pose.CHAMBER && Math.abs(arm.pos - arm.target) <= Tuning.ARM_CHAMBER_ERR_DEG);
+        if (!armThere) return;
         if (pose == Pose.CHAMBER) {
             if (step == Step.SNAPPED) {
-                release(time);
-            } else if (step == Step.NONE) {
-                lift.goTo(Tuning.CHAMBER_SNAP, time);
+                if (lift.arrived()) release(time);
+            } else if (step == Step.NONE && (lift.arrived() || (snapStalled && lift.state == Lift.State.STALLED))) {
+                snapStalled = false;
+                lift.snap(Tuning.CHAMBER_SNAP, time);
                 begin(Step.SNAPPED, time);
             }
-        } else if (pose == Pose.BASKET && step == Step.NONE) {
-            release(time);
-        } else if (pose == Pose.FLOOR) {
-            cancelSequence(time);
-            open(time);
+        } else if (lift.arrived()) {
+            if (pose == Pose.BASKET && step == Step.NONE) {
+                release(time);
+            } else if (pose == Pose.FLOOR) {
+                cancelSequence(time);
+                open(time);
+            }
         }
     }
 
@@ -152,6 +181,7 @@ final class Superstructure {
 
     void nudge(double mm, double time) {
         if (hanging() || pose == Pose.HOMING) return;
+        if (step == Step.SNAPPED) step = Step.NONE;     // moved by hand: snap again before opening
         boolean stopped = lift.state == Lift.State.STALLED;
         lift.goTo((stopped ? lift.pos : lift.target) + mm, time);
     }
@@ -164,9 +194,10 @@ final class Superstructure {
         begin(Step.HOME_LIFT, time);
     }
 
-    /** Lift and latch for the hang. Only from HANG UP with both joints there. */
+    /** Lift and latch for the hang. From HANG UP with both joints there, or to go on with a stopped hang. */
     void hang(double time) {
-        if (pose != Pose.HANG_UP || armPending || !lift.arrived() || !arm.arrived()) return;
+        if (hangStopped()) arm.goTo(Tuning.HANG_ARM, time);
+        else if (pose != Pose.HANG_UP || armPending || !lift.arrived() || !arm.arrived()) return;
         cancelSequence(time);
         pose = Pose.HANGING;
         warn = "";
@@ -188,13 +219,15 @@ final class Superstructure {
     void stop(double time) {
         step = Step.NONE;
         armPending = false;
-        drive.halt();
+        // Part-way up the rung the wheels must stay free: they are dragging on the floor or the barrier.
+        if (pose != Pose.HANGING) drive.halt();
         lift.holdHere(time);
         arm.holdHere(time);
     }
 
     private void fail(String why) {
-        warn = why;
+        // The motor that gave up has usually said so already: one warning, one rumble.
+        if (!warn.equals(why)) warn(why);
         step = Step.NONE;
     }
 
@@ -275,6 +308,21 @@ final class Superstructure {
                     fail("HOME FAILED");
                 }
                 break;
+            case SNAPPED:
+                if (lift.state == Lift.State.STALLED) {
+                    snapStalled = true;
+                    step = Step.NONE;
+                }
+                break;
+            case UNHANGING:
+                if (lift.state == Lift.State.STALLED) {
+                    step = Step.NONE;
+                } else if (lift.state != Lift.State.UNHANGING) {
+                    pose = Pose.HANG_UP;
+                    drive.unfloat();
+                    step = Step.NONE;
+                }
+                break;
             case LEAVING_RUNG:
                 if (lift.arrived() || lift.state == Lift.State.STALLED || time - stepStart > Tuning.RUNG_RAISE_S) step = Step.NONE;
                 break;
@@ -286,9 +334,9 @@ final class Superstructure {
                         latch.close(lift.pressed, lift.pos);
                         stepStart = time;
                         // Sensor or height disagrees: keep holding the robot, and say so.
-                        if (!latch.in) warn = "LIFT TIMEOUT";
+                        if (!latch.in && !warn.equals("LIFT TIMEOUT")) warn("LIFT TIMEOUT");
                     } else if (time - stepStart >= Tuning.LATCH_S) {
-                        lift.off();
+                        lift.off(false);
                         pose = Pose.HUNG;
                         step = Step.NONE;
                     }
@@ -307,15 +355,21 @@ final class Superstructure {
         }
         advance(time);
 
-        // An arm that cannot finish its swing at the CHAMBER is caught on the pipe: stop, and lift off it.
-        if (pose == Pose.CHAMBER && !armPending && !armStallDone) {
+        // An arm held off its angle at the CHAMBER is caught on the pipe: say so and lift off it.
+        boolean chamber = pose == Pose.CHAMBER;
+        if (chamber && !armPending && (arm.state == Arm.State.MOVING || arm.state == Arm.State.HOLD)) {
             boolean off = Math.abs(arm.pos - arm.aim) > Tuning.ARM_CHAMBER_ERR_DEG && arm.still();
-            if (!off) armBadSince = -1;
-            else if (armBadSince < 0) armBadSince = time;
-            if (arm.state == Arm.State.STALLED || (armBadSince >= 0 && time - armBadSince >= Tuning.ARM_STALL_S)) {
+            if (!off) {
+                armBadSince = -1;
+                if (arm.arrived()) armStallDone = false;
+            } else if (armBadSince < 0) {
+                armBadSince = time;
+            }
+            if (!armStallDone && armBadSince >= 0 && time - armBadSince >= Tuning.ARM_STALL_S) {
                 armStallDone = true;
                 step = Step.NONE;
-                arm.stall("ARM STALL", time);
+                arm.keepHolding();
+                warn("ARM STALL");
                 drive.halt();
                 lift.goTo(Tuning.CHAMBER_LIFT, time);
             }
@@ -332,16 +386,18 @@ final class Superstructure {
             else { lo = lift.pos; hi = lift.pos; }
         }
         // Floor interlock: with the arm low the lift waits, and with the lift low the arm comes up.
-        if (arm.pos < Tuning.ARM_SAFE_LOW - Tuning.ARM_TOL / 2) lo = Math.max(lo, Tuning.ARM_LOW_MIN_LIFT + Tuning.ARM_FLOOR_MARGIN);
+        if (arm.pos < Tuning.ARM_SAFE_LOW - Tuning.ARM_FLOOR_GIVE) lo = Math.max(lo, Tuning.ARM_LOW_MIN_LIFT + Tuning.ARM_FLOOR_MARGIN);
         boolean liftLow = lift.pos < Tuning.ARM_LOW_MIN_LIFT || (lift.goal() < Tuning.ARM_LOW_MIN_LIFT && !armPending);
 
         lift.update(time, lo, hi);
-        arm.update(time, liftLow ? Tuning.ARM_SAFE_LOW : -360, pose == Pose.CHAMBER ? 1 : Tuning.ARM_POWER);
+        // Full power only to hold at the CHAMBER, and not once it has been found caught.
+        double armPower = chamber && !armStallDone ? 1 : Tuning.ARM_POWER;
+        arm.update(time, liftLow ? Tuning.ARM_SAFE_LOW : -360, armPower, chamber);
         hand.update();
         latch.update();
 
-        if (lift.fault != null) warn = lift.fault;
-        if (arm.fault != null) warn = arm.fault;
+        if (lift.fault != null) warn(lift.fault);
+        if (arm.fault != null) warn(arm.fault);
         lift.fault = null;
         arm.fault = null;
     }

@@ -54,7 +54,7 @@ public class FailureTest {
 
     public void armThatIsTooSlowTimesOut() throws Exception {
         Rig r = Robots.floor();
-        r.s.motor("arm").top = 200;     // 120 counts/s at 60%: -41 to 55 takes over 2.5 s
+        r.s.motor("arm").top = 230;     // under its own weight, -41 to 55 takes over 2.5 s
         r.y();
         r.run(3.3);
         r.check(r.power("arm") == 0, "arm still powered after its 2.5 s limit");
@@ -76,6 +76,10 @@ public class FailureTest {
         r.everythingDriveStill();
         r.run(1);
         r.check(Math.abs(r.lift - 595) <= 6, "lift should go to 595 to free the arm, is " + r.lift);
+        r.check(r.power("arm") > 0.2 || r.power("arm") < -0.2, "after ARM STALL at CHAMBER the arm should keep holding, power " + r.power("arm"));
+        r.s.motor("arm").load = 0;
+        r.run(1.5);
+        r.check(Math.abs(r.arm + 46.6) <= 3, "once freed the holding arm should come back to -46.6, is " + r.arm);
     }
 
     public void driveThatCannotBackOffTimesOutAndGivesTheSticksBack() throws Exception {

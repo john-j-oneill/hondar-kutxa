@@ -37,6 +37,7 @@ final class Robot {
             lift.offset = zeros[0];
             arm.offset = zeros[1];
         }
+        if (reset || zeros == null) lift.zeroAtInit();
         saveZeros();
     }
 
@@ -56,7 +57,7 @@ final class Robot {
         boolean liftHigh = lift.pos > Tuning.ACCEL_ABOVE || lift.goal() > Tuning.ACCEL_ABOVE;
         drive.update(time, liftHigh);
         if (drive.fault != null) {
-            sup.warn = drive.fault;
+            sup.warn(drive.fault);
             drive.fault = null;
         }
         saveZeros();

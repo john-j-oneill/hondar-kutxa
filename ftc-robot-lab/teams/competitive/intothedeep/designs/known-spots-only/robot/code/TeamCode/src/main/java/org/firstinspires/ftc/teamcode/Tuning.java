@@ -20,6 +20,7 @@ final class Tuning {
     static final double LIFT_KP = 0.008;                // power per count, A: tune
     static final double LIFT_KD = 0.0007;               // power per count/s, damps overshoot, A: tune
     static final double LIFT_TOL = 5;                   // mm, A
+    static final double SNAP_TOL = 10;                  // mm for the CHAMBER snap: 30 N of CLIP holds the lift 5.1 mm short, C
     static final double LIFT_MOVE_S = 3;                // s, A
     static final double HANG_S = 6;                     // s, A
     static final double HANG_END = -5;                  // mm: stop pulling here even if the sensor never answers, A
@@ -31,6 +32,9 @@ final class Tuning {
     // ---- arm ----
     static final double ARM_KP = 0.02;                  // power per count, A: tune
     static final double ARM_KD = 0.0013;                // power per count/s, damps overshoot, A: tune
+    static final double ARM_KG = 0.09;                  // power that holds the level arm, C (1.2 of 12.8 Nm)
+    static final double ARM_CHAMBER_KP = 0.06;          // power per count while holding at CHAMBER (30 N gives under 5 deg), A: tune
+    static final double ARM_CHAMBER_KD = 0.0025;        // power per count/s for the same, A: tune
     static final double ARM_TOL = 2;                    // deg, A
     static final double ARM_MOVE_S = 2.5;               // s, A
     static final double ARM_POWER = 0.6;                // power, software.md (1.0 only at CHAMBER)
@@ -45,6 +49,7 @@ final class Tuning {
     static final double STALL_S = 0.2;                  // s, A (power must be cut within 0.25 s)
     static final double STALL_SPEED = 100;              // counts/s, A
     static final double STALL_POWER = 0.25;             // power below which a still motor is not a stall, A
+    static final double ARM_FLOOR_GIVE = 3;             // deg under ARM_SAFE_LOW the arm may sag before the lift waits (-44), A
     static final double ARM_LOW_MIN_LIFT = 60;          // mm: arm below ARM_SAFE_LOW needs the lift this high, A
     static final double ARM_FLOOR_MARGIN = 10;          // mm the lift waits above that while the arm comes up, A
     static final double JAW_LOW = 45, JAW_HIGH = 95;    // mm: jaws closed in here or they hit the decks, C + margin
@@ -56,6 +61,11 @@ final class Tuning {
     static final double CLAW_S = 0.3;                   // s for the claw to move, A
     static final double LATCH_S = 0.5;                  // s for the latch to move, A
     static final double ARM_DELAY_S = 0.2;              // s the arm starts after the lift, software.md
+    static final double HANG_SENSOR_BELOW = 60;         // mm: the hang believes the lift sensor under this reading, A
+    static final double HANG_BACK_SPEED = 80;           // mm/s going back up to HANG UP, A
+    static final double HANG_BACK_LEAD = 15;            // mm the aim may run ahead of the lift on the way, A
+    static final double REZERO_HOLD_S = 1;              // s D-pad left must be held
+    static final int RUMBLE_MS = 500;                   // ms of rumble for a new warning, A
     static final double LATCH_MAX_LIFT = 15;            // mm: the latch only goes in at or below this
     static final double HOME_POWER = 0.25;              // power, A
     static final double HOME_S = 4;                     // s, A
@@ -80,6 +90,9 @@ final class Tuning {
 
     // ---- drive ----
     static final double ACCEL = 4400;                   // counts/s^2 with the lift up (0.2 g), software.md
+    static final double LIFT_UP_STICKS = 1.0 / 3;       // share of DRIVE_MAX the sticks reach above ACCEL_ABOVE
+    static final double HALT_RELEASE = 0.15;            // stick under this: sticks work again after CANCEL or ARM STALL
+    static final double HALT_CALM = 0.5, HALT_CALM_S = 0.5;  // or under this stick for this many s
     static final double ACCEL_ABOVE = 150;              // mm of lift where that limit starts, software.md
     static final double DRIVE_MAX = 2600;               // counts/s, A
     static final double AUTO_SPEED = 1600;              // counts/s, about 28 in/s, A
@@ -124,6 +137,10 @@ final class Tuning {
     static final double TOUCH_SETTLE_S = 1.0;           // s, A
     static final double TOUCH_PUSH_S = 1.0;             // s, A
     static final double TOUCH_PUSH = 0.15;              // power, A
+    // time limit of each step, s, A
+    static final double LEAVE_S = 1.5, RAISE_S = 3.5, IN_S = 2.0, OUT_S = 2.0, FETCH_S = 3.5, GRAB_S = 2.5;
+    static final double CLOSE_S = 1.5, BRING_BACK_S = 2.0, LOWER_END_S = 4.0, CROSS_S = 4.0, APPROACH_S = 2.5;
+    static final double CORNER_ACCEPT_IN = 3;           // in: a timed-out drive into the corner counts only this close
     static final double RAISED_LIFT = 680, RAISED_ARM = 52;  // mm, deg: high enough to drive into the corner
     static final double FETCH_LIFT = 15;                // mm: low enough to drive to the SAMPLE
 }

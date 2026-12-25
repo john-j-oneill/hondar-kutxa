@@ -38,6 +38,9 @@ final class Hand {
         closedSince = time;
     }
 
+    /** AUTO's INIT only: grip the preload while the robot waits. */
+    void grip() { claw.setPosition(Tuning.CLAW_CLOSED); }
+
     void update() {
         claw.setPosition(closed() ? Tuning.CLAW_CLOSED : Tuning.CLAW_OPEN);
         wrist.setPosition(wristB ? Tuning.WRIST_B : Tuning.WRIST_A);

@@ -10,6 +10,8 @@ public class TeleOpMode extends OpMode {
     private Robot robot;
     private final Gamepad last = new Gamepad();   // last loop's buttons, to see new presses
     private boolean afterAuto;
+    private double leftSince = -1;                // when D-pad left went down; -1 once it has done its job
+    private int rumbled;                          // warnings already rumbled for
 
     @Override
     public void init() {
@@ -22,7 +24,6 @@ public class TeleOpMode extends OpMode {
         boolean onRung = Boolean.TRUE.equals(blackboard.remove(Robot.ON_RUNG));
         robot.read();
         robot.drive.start(0, 0, 0, time);
-        robot.drive.holdHeading = true;
         // Without an AUTO before, the claw was loaded by hand.
         robot.sup.start(!afterAuto, onRung, time);
         robot.hand.update();
@@ -36,8 +37,18 @@ public class TeleOpMode extends OpMode {
         buttons();
         if (robot.sup.leavingRung()) robot.drive.sticks(0, 0, 0);
         else robot.drive.sticks(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x);
+        // Square-up poses: the stubs must be free to turn the robot against a wall or the barrier.
+        Superstructure.Pose p = robot.sup.pose;
+        robot.drive.holdHeading = p != Superstructure.Pose.WALL && p != Superstructure.Pose.CHAMBER
+                && p != Superstructure.Pose.BASKET;
         robot.update(time);
+        if (robot.sup.warnings != rumbled) {
+            rumbled = robot.sup.warnings;
+            gamepad1.rumble(Tuning.RUMBLE_MS);
+        }
         robot.show(telemetry);
+        // For measuring DRIVE_COUNTS_PER_MM and STRAFE_SCALE against a tape.
+        telemetry.addData("moved", "%.0f ahead, %.0f right, mm", robot.drive.fieldX(), -robot.drive.fieldY());
         telemetry.update();
     }
 
@@ -52,7 +63,14 @@ public class TeleOpMode extends OpMode {
         boolean score = g.right_trigger > Tuning.TRIGGER_PRESS && !(last.right_trigger > Tuning.TRIGGER_PRESS);
         boolean up = g.dpad_up && !last.dpad_up;
         boolean down = g.dpad_down && !last.dpad_down;
-        boolean rezero = g.dpad_left && !last.dpad_left;
+        // RE-ZERO is next to the fine-lift buttons, so it needs a hold.
+        if (g.dpad_left && !last.dpad_left) {
+            leftSince = time;
+            s.otherButton();
+        }
+        boolean rezero = g.dpad_left && leftSince >= 0 && time - leftSince >= Tuning.REZERO_HOLD_S;
+        if (rezero) leftSince = -1;
+        if (!g.dpad_left) leftSince = -1;
         boolean hangUp = g.left_bumper && !last.left_bumper;
         boolean hang = g.start && !last.start && !g.a && !g.b;
         boolean cancel = g.back && !last.back;

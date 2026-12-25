@@ -63,13 +63,26 @@ final class Arm {
         stillSince = -1;
     }
 
-    /** floor is the lowest angle allowed for now (the lift is low), maxPower the cap for this pose. */
-    void update(double time, double floor, double maxPower) {
+    /** Hold toward the target with no time limit. */
+    void keepHolding() {
+        if (state == State.MOVING) state = State.HOLD;
+    }
+
+    /**
+     * floor is the lowest angle allowed for now (the lift is low), maxPower the cap for this pose.
+     * At the CHAMBER the pipe pushes back: the arm holds much harder, and the Superstructure judges stalls.
+     */
+    void update(double time, double floor, double maxPower, boolean chamber) {
         double power = 0;
         aim = Math.max(target, floor);
         if (state == State.MOVING || state == State.HOLD) {
-            power = Tuning.ARM_KP * (aim - pos) * Tuning.ARM_COUNTS_PER_DEG - Tuning.ARM_KD * speed;
+            boolean stiff = chamber && state == State.HOLD;
+            power = (stiff ? Tuning.ARM_CHAMBER_KP : Tuning.ARM_KP) * (aim - pos) * Tuning.ARM_COUNTS_PER_DEG
+                    - (stiff ? Tuning.ARM_CHAMBER_KD : Tuning.ARM_KD) * speed
+                    + Tuning.ARM_KG * Math.cos(Math.toRadians(pos));     // carries the arm's weight
             if (state == State.MOVING) {
+                // Waiting where the floor interlock put it, for the lift: that is not the arm being slow.
+                if (aim != target && Math.abs(aim - pos) <= Tuning.ARM_TOL) stateStart = time;
                 if (Math.abs(target - pos) <= Tuning.ARM_TOL) state = State.HOLD;
                 else if (time - stateStart > Tuning.ARM_MOVE_S) { stall("ARM TIMEOUT", time); power = 0; }
             }
@@ -87,7 +100,7 @@ final class Arm {
         }
         power = Math.max(-maxPower, Math.min(maxPower, power));
 
-        if (state == State.MOVING || state == State.HOLD || state == State.HOMING) {
+        if (state == State.HOMING || (!chamber && (state == State.MOVING || state == State.HOLD))) {
             if (Math.abs(power) < Tuning.STALL_POWER || !still()) {
                 stillSince = -1;
             } else if (stillSince < 0) {

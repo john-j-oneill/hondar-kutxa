@@ -14,7 +14,7 @@ abstract class AutoBase extends OpMode {
     private Step step = Step.LEAVE;
     private double stepStart, matchStart;
     private int fetched;
-    private boolean entered, pushed, over;
+    private boolean entered, pushed, over, floatLift;
 
     AutoBase(int marks) {
         this.marks = marks;
@@ -24,6 +24,7 @@ abstract class AutoBase extends OpMode {
     public void init() {
         blackboard.remove(Robot.ON_RUNG);
         robot = new Robot(hardwareMap, true);
+        robot.hand.grip();
     }
 
     @Override
@@ -55,11 +56,13 @@ abstract class AutoBase extends OpMode {
     private void end() {
         if (!over) {
             over = true;
+            // The lift floats only onto the rung; anywhere else it would fall, so it brakes.
+            floatLift = step == Step.APPROACH || step == Step.TOUCH || robot.lift.state == Lift.State.FLOATING;
             if (step == Step.APPROACH || step == Step.TOUCH) blackboard.put(Robot.ON_RUNG, Boolean.TRUE);
             if (step != Step.STUCK) step = Step.DONE;
         }
         robot.drive.off();
-        robot.lift.off();
+        robot.lift.off(floatLift);
         robot.arm.off();
     }
 
@@ -105,19 +108,19 @@ abstract class AutoBase extends OpMode {
         Superstructure s = robot.sup;
         switch (step) {
             case LEAVE:
-                if (first) pass(Tuning.CLEAR_X, Tuning.CLEAR_Y, Tuning.CLEAR_H, 1.5);
+                if (first) pass(Tuning.CLEAR_X, Tuning.CLEAR_Y, Tuning.CLEAR_H, Tuning.LEAVE_S);
                 else if (d.arrived) go(Step.RAISE);
-                else if (t > 1.5) stuck();
+                else if (t > Tuning.LEAVE_S) stuck();
                 break;
             case RAISE: {
                 if (first) {
-                    pass(Tuning.PRE_X, Tuning.PRE_Y, Tuning.BASKET_H, 3.5);
+                    pass(Tuning.PRE_X, Tuning.PRE_Y, Tuning.BASKET_H, Tuning.RAISE_S);
                     s.basket(time);
                     break;
                 }
                 boolean up = robot.lift.pos >= Tuning.RAISED_LIFT && robot.arm.pos >= Tuning.RAISED_ARM;
                 if (d.arrived && up) go(Step.IN);
-                else if (t > 3.5) {
+                else if (t > Tuning.RAISE_S) {
                     if (d.arrived) go(Step.LOWER_END);
                     else stuck();
                 }
@@ -126,9 +129,14 @@ abstract class AutoBase extends OpMode {
             case IN:
                 if (first) {
                     double past = Tuning.PUSH_IN / Math.sqrt(2);
-                    drive(-corner() - past, corner() + past, Tuning.BASKET_H, Tuning.CREEP_SPEED, 2.0);
-                } else if (d.arrived || t > 2.0) {
+                    drive(-corner() - past, corner() + past, Tuning.BASKET_H, Tuning.CREEP_SPEED, Tuning.IN_S);
+                } else if (d.arrived || t > Tuning.IN_S) {
                     d.stopMove();
+                    // Something in the way: keep the preload, and do not pretend to be somewhere else.
+                    if (!d.arrived && d.distanceTo(mm(-corner()), mm(corner())) > mm(Tuning.CORNER_ACCEPT_IN)) {
+                        go(Step.LOWER_END);
+                        break;
+                    }
                     // Both stubs are on the walls, so the position is known again.
                     d.setPosition(mm(-corner()), mm(corner()));
                     go(Step.DROP);
@@ -143,23 +151,23 @@ abstract class AutoBase extends OpMode {
                 }
                 break;
             case OUT:
-                if (first) pass(Tuning.PRE_X, Tuning.PRE_Y, Tuning.BASKET_H, 2.0);
+                if (first) pass(Tuning.PRE_X, Tuning.PRE_Y, Tuning.BASKET_H, Tuning.OUT_S);
                 else if (d.arrived) nextTrip();
-                else if (t > 2.0) stuck();
+                else if (t > Tuning.OUT_S) stuck();
                 break;
             case FETCH:
                 if (first) {
-                    drive(Tuning.STANDOFF_X, markY(), Tuning.MARK_H, Tuning.AUTO_SPEED, 3.5);
+                    drive(Tuning.STANDOFF_X, markY(), Tuning.MARK_H, Tuning.AUTO_SPEED, Tuning.FETCH_S);
                     s.floor(time);
                 } else if (d.arrived && robot.lift.pos <= Tuning.FETCH_LIFT && robot.arm.arrived()) {
                     go(Step.GRAB);
-                } else if (t > 3.5) {
+                } else if (t > Tuning.FETCH_S) {
                     stuck();
                 }
                 break;
             case GRAB:
-                if (first) drive(Tuning.PICKUP_X, markY(), Tuning.MARK_H, Tuning.CREEP_SPEED, 2.5);
-                else if (d.arrived || t > 2.5) {
+                if (first) drive(Tuning.PICKUP_X, markY(), Tuning.MARK_H, Tuning.CREEP_SPEED, Tuning.GRAB_S);
+                else if (d.arrived || t > Tuning.GRAB_S) {
                     d.stopMove();
                     go(Step.CLOSE);
                 }
@@ -167,15 +175,15 @@ abstract class AutoBase extends OpMode {
             case CLOSE:
                 if (first) s.toggleClaw(time);     // the claw is open: this closes it, then lifts
                 else if (!s.busy() && robot.lift.arrived()) go(Step.BACK);
-                else if (t > 1.5) stuck();
+                else if (t > Tuning.CLOSE_S) stuck();
                 break;
             case BACK:
                 if (first) {
-                    pass(Tuning.STANDOFF_X, markY(), Tuning.MARK_H, 2.0);
+                    pass(Tuning.STANDOFF_X, markY(), Tuning.MARK_H, Tuning.BRING_BACK_S);
                 } else if (d.arrived) {
                     fetched++;
                     go(Step.RAISE);
-                } else if (t > 2.0) {
+                } else if (t > Tuning.BRING_BACK_S) {
                     stuck();
                 }
                 break;
@@ -183,23 +191,23 @@ abstract class AutoBase extends OpMode {
                 if (first) {
                     robot.hand.setClosed(true, time);
                     s.move(Tuning.TOUCH_LIFT, Tuning.TOUCH_ARM, true, time);
-                    pass(Tuning.W1_X, Tuning.W1_Y, Tuning.BASKET_H, 4.0);
+                    pass(Tuning.W1_X, Tuning.W1_Y, Tuning.BASKET_H, Tuning.LOWER_END_S);
                 } else if (d.arrived && robot.lift.arrived()) {
                     go(Step.CROSS);
-                } else if (t > 4.0) {
+                } else if (t > Tuning.LOWER_END_S) {
                     stuck();
                 }
                 break;
             case CROSS:
-                if (first) drive(Tuning.W2_X, Tuning.W2_Y, Tuning.RUNG_H, Tuning.AUTO_SPEED, 4.0);
+                if (first) drive(Tuning.W2_X, Tuning.W2_Y, Tuning.RUNG_H, Tuning.AUTO_SPEED, Tuning.CROSS_S);
                 else if (d.arrived) go(Step.APPROACH);
-                else if (t > 4.0) stuck();
+                else if (t > Tuning.CROSS_S) stuck();
                 break;
             case APPROACH:
                 if (first) {
                     drive(Tuning.W2_X, Tuning.TOUCH_Y + Tuning.STUB_OUT / 25.4 - Tuning.TOUCH_SQUARE,
-                            Tuning.RUNG_H, Tuning.CREEP_SPEED, 2.5);
-                } else if (d.arrived || t > 2.5) {
+                            Tuning.RUNG_H, Tuning.CREEP_SPEED, Tuning.APPROACH_S);
+                } else if (d.arrived || t > Tuning.APPROACH_S) {
                     d.stopMove();
                     go(Step.TOUCH);
                 }

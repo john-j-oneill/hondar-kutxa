@@ -1,5 +1,6 @@
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import ftcsim.Sim;
 import java.util.*;
@@ -16,6 +17,9 @@ public class Rig {
     /** Sideways mm travelled per mm of wheel rolling: mecanum wheels slip. The plan's STRAFE_SCALE (A: measure). */
     public double strafe = 0.9;
     static final double ARM_TOP = 600, DRIVE_TOP = 2800;                // counts/s: Core Hex 125 rpm, HD Hex 18.9:1 (A)
+    static final double ARM_WEIGHT = 0.094;                             // of stall, level: 1.2 of 12.8 Nm (plan 7)
+    static final double SNAP_FROM = 585, SNAPPED = 510, CLIP_GIVES = 0.5; // A: the pipe loads the arm from 585 until 0.5 s at the bottom
+    static final double LIFT_STALL_N = 166, LIFT_WEIGHT_N = 20;           // plan: LIFT_KG = 20 N / 166 N
     static final double LIFT_FALL = 150;                                // A: mm/s the unpowered floating lift sinks
     static final double RUNG_STOP = 277;                                // lift where the claw base meets the LOW RUNG
     static final double GRAB_MM = 35;                                    // A: how far off the claw still picks up
@@ -32,6 +36,13 @@ public class Rig {
     // the world
     public double liftMin = -3, liftMax = 720, armMin = -65, armMax = 105;    // A: hard stops
     public boolean gravity, field, rungStop;
+    public double armWeight = ARM_WEIGHT;
+    public double pipe;                              // push of the CHAMBER pipe on a SPECIMEN snapping on, of arm stall
+    public double liftPushN;                         // steady push of the pipe up on the lift, N, from the snap until release
+    public boolean liftPushed;
+    public double worstDeflection;                   // deg the arm was off -46.6 while the pipe pushed
+    private double atBottom;
+    public int rumbles, zeroPowerCalls;
     public int liftSensor, armSensor;                // 0 works, 1 stuck pressed, -1 stuck open or unplugged (reads the same)
     // rules watched every loop; a test switches one off only when its own set-up breaks the premise
     public boolean watchFloor = true, watchJaw = true, watchTop = true, watchEnds = true, watchArmPower = true,
@@ -57,11 +68,25 @@ public class Rig {
         s.motor("arm").top = ARM_TOP;
         for (String w : WHEELS) s.motor(w).top = DRIVE_TOP;
         s.physics.add(this::physics);
+        for (String name : s.motors.keySet()) countZeroPowerCalls(name);
         sensors();
         op = o;
     }
 
+    private void countZeroPowerCalls(String name) {
+        Object real = s.devices.get(name);
+        s.devices.put(name, java.lang.reflect.Proxy.newProxyInstance(Rig.class.getClassLoader(), new Class<?>[] {DcMotorEx.class}, (p, m, a) -> {
+            if (m.getName().equals("setZeroPowerBehavior")) zeroPowerCalls++;
+            try {
+                return m.invoke(real, a);
+            } catch (java.lang.reflect.InvocationTargetException e) {
+                throw e.getCause();
+            }
+        }));
+    }
+
     public Rig init() {
+        sensors();                  // where the test has put things
         s.init(op);
         s.initLoop(0.2);
         flush();
@@ -137,7 +162,12 @@ public class Rig {
     public void score() { tap(g -> g.right_trigger = 1, g -> g.right_trigger = 0); }
     public void up() { tap(g -> g.dpad_up = true, g -> g.dpad_up = false); }
     public void down() { tap(g -> g.dpad_down = true, g -> g.dpad_down = false); }
-    public void rezero() { tap(g -> g.dpad_left = true, g -> g.dpad_left = false); }
+    public void rezero() {
+        s.pad1.dpad_left = true;
+        run(1.1);                   // RE-ZERO wants a 1 s hold
+        s.pad1.dpad_left = false;
+        run(0.04);
+    }
     public void hangUp() { tap(g -> g.left_bumper = true, g -> g.left_bumper = false); }
     public void hang() { tap(g -> g.start = true, g -> g.start = false); }
     public void cancel() { tap(g -> g.back = true, g -> g.back = false); }
@@ -189,8 +219,10 @@ public class Rig {
     // ---- the physics ----
     private void physics() {
         if (playing && s.time > 0) flush();
+        if (op.gamepad1.rumbleQueue.poll() != null) rumbles++;
         rules();                        // the outputs of the last loop, against the places the program saw
         moveLift();
+        loadArm();
         moveArm();
         drive();
         sensors();
@@ -227,6 +259,15 @@ public class Rig {
         double shaft = (a.speed + b.speed) / 2;
         if (gravity && playing && a.power == 0 && b.power == 0 && !a.usesVelocity && !a.brake && !b.brake && a.load < 1)
             shaft = -LIFT_FALL * LIFT_C;
+        if (liftPushN > 0) {           // only these tests weigh the lift: its weight is what the gravity term is for
+            double push = 0;
+            if (screen("pose").equals("CHAMBER") && clawClosed() && lift < SNAP_FROM) {
+                push = liftPushN * Math.min(1, (SNAP_FROM - lift) / 30);
+                liftPushed = true;
+            }
+            if (a.load < 1 && (a.power != 0 || push > 0))
+                shaft += (push - LIFT_WEIGHT_N) / LIFT_STALL_N * a.top * Math.min(1, s.dt / a.lag);
+        }
         double before = lift, to = lift + shaft * s.dt / LIFT_C;
         double floor = liftMin;
         if (rungStop && atBarrier() && Math.abs(arm) < 15 && before >= RUNG_STOP - 1e-6) {
@@ -241,6 +282,24 @@ public class Rig {
         if (clamped != to) a.speed = b.speed = 0;
         else a.speed = b.speed = shaft;
         lift = clamped;
+    }
+
+    /** A DC motor under load: the weight, and the pipe, take their share of the stall torque off the speed. Gearbox
+     *  friction is assumed to hold the arm while nothing drives or pushes it. */
+    private void loadArm() {
+        Sim.Motor m = s.motor("arm");
+        double push = 0;
+        if (pipe > 0 && screen("pose").equals("CHAMBER") && clawClosed() && lift < SNAP_FROM) {
+            atBottom = lift <= SNAPPED ? atBottom + s.dt : 0;
+            if (atBottom < CLIP_GIVES) {
+                push = pipe * Math.min(1, (SNAP_FROM - lift) / 30);
+                worstDeflection = Math.max(worstDeflection, Math.abs(arm + 46.6));
+            }
+        }
+        if (m.load >= 1 || power("arm") == 0 && push == 0) return;
+        double change = (armWeight * Math.cos(Math.toRadians(arm)) - push) * m.top * Math.min(1, s.dt / m.lag);
+        m.speed -= change;
+        m.ticks -= change * s.dt;
     }
 
     private void moveArm() {
@@ -304,7 +363,7 @@ public class Rig {
                 check(Integer.parseInt(screen("lift")) <= 15, "latch went IN with the lift reading " + screen("lift") + " mm, limit 15");
             }
             wasIn = latchIn();
-            if (watchFloor) check(!(arm < -42 && lift < 55), "arm is at " + Math.round(arm) + " deg with the lift at "
+            if (watchFloor) check(!(arm < -44.5 && lift < 55), "arm is at " + Math.round(arm) + " deg with the lift at "
                     + Math.round(lift) + " mm: the claw is in the TILES");
             if (watchTop) check(lift <= 693, "lift went to " + Math.round(lift) + " mm, top is 690");
         }

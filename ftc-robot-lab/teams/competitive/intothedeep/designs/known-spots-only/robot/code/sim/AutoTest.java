@@ -271,6 +271,9 @@ public class AutoTest {
         r.s.time = 29.5;
         r.watchAccel = false;
         allOffFrom(r);
+        boolean touching = step.equals("APPROACH") || step.equals("TOUCH");
+        for (String m : new String[] {"liftA", "liftB"})
+            r.check(r.s.motor(m).brake != touching, "after running out during " + step + ", " + m + " should " + (touching ? "FLOAT" : "BRAKE"));
         boolean onRung = Boolean.TRUE.equals(com.qualcomm.robotcore.eventloop.opmode.OpMode.blackboard.get("onRung"));
         r.check(onRung == (step.equals("APPROACH") || step.equals("TOUCH")), "onRung is " + onRung + " after running out during " + step);
     }

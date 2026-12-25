@@ -96,7 +96,8 @@ public class DriveTest {
             }
             r.s.pad1.left_stick_y = -1;
             r.run(1);
-            r.check(r.wheelAsked(0) > 1000, "lift high and full stick for 1 s: the limit should still let it speed up");
+            r.check(r.wheelAsked(0) > 700 && r.wheelAsked(0) < 930, "lift high and full stick for 1 s: should be a third of "
+                    + "DRIVE_MAX, about 867 counts/s, is " + r.wheelAsked(0));
             r.cancel();
             r.run(0.2);
         }

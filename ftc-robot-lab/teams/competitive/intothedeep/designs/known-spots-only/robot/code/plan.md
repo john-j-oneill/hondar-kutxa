@@ -281,6 +281,7 @@ These beat sections 1 to 6. Findings are numbered as in `reviews/code.md` (C), `
 | 13 | C9 | Send zero-power behaviour only when it changes |
 | 14 | C10 | Every AUTO time limit goes in `Tuning` |
 | 15 | R, preload | AUTO's `init()` commands the claw CLOSED and nothing else, so it grips the preload while the robot waits. TeleOp's `init()` still commands nothing |
+| 17 | writer | During the CHAMBER snap the lift counts as arrived within 10 mm of 506 (30 N of push holds it 5.1 mm short, and `LIFT_TOL` is 5). So a push that stays on ends in neither `LIFT TIMEOUT` nor an ignored SCORE |
 | 16 | - | `TRIP_MIN` stays 10.5: a second SAMPLE in the HIGH BASKET averages about 13 points (middle case) and the RUNG touch under 3, so the SAMPLE comes first |
 
 Not changed: the claw swings 1.8 in past the stubs between BASKET and FLOOR (R1), so drivers back off before pressing A; the 29.5 s clock starts at the press of start (R3). Both go in the README's rules for drivers.

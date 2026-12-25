@@ -30,6 +30,7 @@ final class Drive {
     private double stickX, stickY, stickW;
     private boolean via;             // a point to pass: "arrived" early, so the next move can blend in
     private boolean halted;          // stopping, and staying stopped until the sticks are let go
+    private double calmSince = -1;   // since when the sticks have all been under half
     private double toX, toY, toH, maxSpeed, deadline, lastTime;
 
     Drive(HardwareMap map) {
@@ -79,6 +80,14 @@ final class Drive {
         y += forward * Math.sin(h) - right * Math.cos(h);
     }
 
+    /** How far odometry says the robot is from a point, mm. */
+    double distanceTo(double fieldX, double fieldY) { return Math.hypot(fieldX - x, fieldY - y); }
+
+    /** Where odometry says the robot is, mm. In TeleOp: from where PLAY was pressed, x the way it faced, y left. */
+    double fieldX() { return x; }
+
+    double fieldY() { return y; }
+
     /** Sticks, each -1 to 1: right, forward, and turn clockwise. */
     void sticks(double right, double forward, double turnRight) {
         stickX = dead(right);
@@ -127,14 +136,37 @@ final class Drive {
 
     /** Ramp to a stop, leave any move or float, and ignore the sticks until they are let go. */
     void halt() {
+        unfloat();
         state = State.MANUAL;
         halted = true;
+        calmSince = -1;
     }
 
-    void floatWheels() { state = State.FLOAT; }
+    /** For the climb. In RUN_USING_ENCODER power 0 may hold the wheels still, so the mode changes too. */
+    void floatWheels() {
+        if (state == State.FLOAT) return;
+        state = State.FLOAT;
+        for (int i = 0; i < 4; i++) {
+            speed[i] = 0;
+            wheel[i].setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            wheel[i].setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        }
+    }
+
+    /** The sticks drive again after a float. */
+    void unfloat() {
+        if (state != State.FLOAT) return;
+        for (int i = 0; i < 4; i++) {
+            wheel[i].setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            wheel[i].setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        }
+        state = State.MANUAL;
+        halted = false;
+    }
 
     /** Everything off at once, for the end of AUTO. */
     void off() {
+        unfloat();
         state = State.MANUAL;
         for (int i = 0; i < 4; i++) {
             speed[i] = 0;
@@ -166,15 +198,12 @@ final class Drive {
         double dt = time - lastTime;
         lastTime = time;
         if (state == State.FLOAT) {
-            for (int i = 0; i < 4; i++) {
-                speed[i] = 0;
-                wheel[i].setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-                wheel[i].setPower(0);
-            }
+            for (int i = 0; i < 4; i++) wheel[i].setPower(0);
             return;
         }
 
         double vx = 0, vy = 0, w = 0;
+        double top = Tuning.DRIVE_MAX;       // no wheel faster than this
         if (state == State.MOVING) {
             double h = Math.toRadians(headingZero + yaw);
             double dx = toX - x, dy = toY - y;
@@ -210,28 +239,36 @@ final class Drive {
             }
         } else if (halted) {
             boolean stopped = speed[0] == 0 && speed[1] == 0 && speed[2] == 0 && speed[3] == 0;
-            if (stopped && stickX == 0 && stickY == 0 && stickW == 0) {
+            double most = Math.max(Math.abs(stickX), Math.max(Math.abs(stickY), Math.abs(stickW)));
+            if (most >= Tuning.HALT_CALM) calmSince = -1;
+            else if (calmSince < 0) calmSince = time;
+            boolean letGo = most < Tuning.HALT_RELEASE || (calmSince >= 0 && time - calmSince >= Tuning.HALT_CALM_S);
+            if (stopped && letGo) {
                 halted = false;
                 heldYaw = yaw;
             }
         } else {
-            vx = stickX * Tuning.DRIVE_MAX;
-            vy = stickY * Tuning.DRIVE_MAX;
+            // Lift up: full stick is a slower speed, because stopping from it takes so long.
+            if (liftHigh) top *= Tuning.LIFT_UP_STICKS;
+            vx = stickX * top;
+            vy = stickY * top;
             if (stickW != 0) {
-                w = -stickW * turnMax();     // stick right turns clockwise
+                w = -stickW * Math.min(turnMax(), top);     // stick right turns clockwise
                 heldYaw = yaw;
             } else if (holdHeading) {
                 w = limit(Tuning.HEADING_KP * AngleUnit.normalizeDegrees(heldYaw - yaw), turnMax());
+            } else {
+                heldYaw = yaw;               // nothing to swing back to when holding starts again
             }
         }
 
         vx /= Tuning.STRAFE_SCALE;       // mecanum wheels slip sideways: ask for more than the robot should move
         double[] want = {vy + vx - w, vy - vx + w, vy - vx - w, vy + vx + w};
-        double biggest = Tuning.DRIVE_MAX;
+        double biggest = top;
         for (double v : want) biggest = Math.max(biggest, Math.abs(v));
         double change = 0;
         for (int i = 0; i < 4; i++) {
-            want[i] *= Tuning.DRIVE_MAX / biggest;
+            want[i] *= top / biggest;
             change = Math.max(change, Math.abs(want[i] - speed[i]));
         }
         // One factor for all four wheels, so slowing the change does not bend the path.
@@ -239,7 +276,6 @@ final class Drive {
         if ((liftHigh || halted) && change > Tuning.ACCEL * dt) share = Tuning.ACCEL * dt / change;
         for (int i = 0; i < 4; i++) {
             speed[i] = share == 1 ? want[i] : speed[i] + share * (want[i] - speed[i]);
-            wheel[i].setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             wheel[i].setVelocity(speed[i]);
         }
     }
