@@ -1,59 +1,67 @@
-# Rules inspection: baskets-then-specimens
+# Rules inspection: baskets-then-specimens (second pass, changed concept)
 
-Checked against `games/intothedeep/manual`. There is no CAD, so sizes are the concept's own numbers. Legality only.
+Checked against `games/intothedeep/manual`, `concept.md`, `concept.json`, `layout.md`, `layout.json` and `clashes.json`. There is no real CAD; the layout has 95 assumed sizes among 169 parts. Legality only.
 
-No rule is failed outright. Four things need fixing or proving:
+## What happened to the first-pass findings
 
-1. **Start length with the intake claw (R101).** The intake pitch axis is at u 14 and the grip 4.75 in beyond it. If the claw points forward at the start, the grip is at about u 18.75 and the jaws go further, which is over 18 in from the rear face. The concept claims 17 in but does not give the start pitch. State it, and hold it with a servo set at INIT (R102) or a hard stop.
-2. **Slide tops at the HIGH BASKET (G413).** At carriage 41 the slide tops are at z 49.1 and the 13 degree lean puts their rear face about 2.4 in behind the robot's rear face. With the rear corners on both walls, the field there is about 6.1 to 6.8 in either side of the centre line, and the slides are 7.0 in out (my arithmetic from `geometry.py`: corner 8.5 in behind the rear edge). The tops would cross the wall plane by up to about 1 in. Contact with anything outside the FIELD is a violation. Wall height, rail width and the basket post position are not given.
-3. **OBSERVATION ZONE (G419, G432).** The intake reaches into the zone to drop and pick up. The robot must not enter while the HUMAN PLAYER is in it, and the HUMAN PLAYER may not reach in while the robot is in it. The manual does not say whether an extension alone counts. This is a driver habit.
-4. **Chassis outside at the start of the hang (G420).** The claimed 1.65 in clearance (15.4 against 13.75) rests on a RUNG position read off a picture.
+| First finding | Now |
+|---|---|
+| 1. Start length, intake claw (R101) | Claw pose is now stated, so that part is fixed. **The robot still does not fit: the layout finds 20.09 in** (below) |
+| 2. Slide tops past the wall at the HIGH BASKET (G413) | **Fixed at the basket** (vertical lift; hooks inside the corner). A smaller version appears at the wall pickup |
+| 3. OBSERVATION ZONE (G419, G432) | Stated as a driver habit. Acceptable; it depends on the drivers |
+| 4. CHASSIS outside at the hang (G420) | **Mostly fixed**: rear face 16.15. With the RUNG at its low estimate the rear bumpers are 0.1 in inside (concept says 0.05) |
+| Start hold (R102), battery, switch, signs, wiring, sharp edges, power-off removal, servo | Mostly answered; see the table |
+
+## Open problems
+
+1. **Start length (R101, p93): fails as drawn.** The concept starts with the intake run out 2.8 in (pitch axis u 9.7). The layout puts the slide front at u 17.64 and the hooks at u -2.45: 20.09 in against 18. It does not depend on the hooks: from the rear bumpers (u -1.5) it is still 19.14. It rests on the 11.3 in retracted slide (the concept's own sourced length; its section and mount are assumed) and on the start position the concept chose. `concept.json` still says 17.5.
+   - A likely fix, from my arithmetic and not a modeled pose: start with the slide fully retracted (axis u 6.9). The front is then the frame at u 15.0, giving 17.45 in, a 0.55 in margin. A rough box check of the claw parts against the tray, arm boxes and gears showed only a jaw grazing a tray wall. It needs modeling as a pose.
+2. **Hooks past the wall at the wall pickup (G413, p81).** Hooks reach 0.95 in behind the bumpers. Backed flush to the wall at pivot 7 they overhang the wall face at about z 19.5. "Nothing crosses the wall plane" is checked only at the basket. Nothing is contacted if the wall is lower than the hooks (12 in assumed) and the rail is wider than the overhang (not given).
+3. **Tray and second piece (G410, p80).** A piece in the tray counts as held. The lock is stated only for "while the arm holds", and nothing senses the tray. After an Undo or a missed pickup from the tray, Collect could take a second piece. Keep the intake locked until the tray is known empty.
+4. **Main switch above a wheel (R609, p108-109).** The layout puts it about 0.2 in above the front left wheel. The manual's note gives "immediately adjacent to moving COMPONENTS" as not quickly accessible. The switch size and place are assumed; move it.
 
 ## Findings
 
-| Rule | Page | Requires | Concept | Result |
+| Rule | Page | Requires | Concept now | Result |
 |---|---|---|---|---|
-| R101, G303.H | 93, 77 | Start inside 18 x 18 x 18 in; a preload may stick out | 17 x 17 x 17.5; intake claw start pitch and signs not drawn | **can't tell** (item 1); height margin 0.5 in |
-| R102 | 93 | Holds start shape itself, powered off or by INIT | Servos and a resting lift; not stated | **can't tell** |
-| R104, G418 | 94-95, 83 | After start, stays within 20 x 42 in; software limits allowed; no height limit | 17 wide, about 30.5 long (arm rearward adds a few in); 49.5 high | **pass** on paper; show soft limits or end stops at inspection |
-| R501 | 104 | Listed motors; any compatible gearbox | 7 HD Hex with UltraPlanetary (REV-41-1600) | **pass** |
-| R502 | 104-105 | Servo at most 8 W and 4 A stall at 6 V | 8 REV-41-3334 | **can't tell**: need no-load speed and stall current from the maker (not in the files; only examples are listed in the manual) |
-| R503 | 105 | At most 8 motors, 12 servos | 7 and 8 | **pass**. The note on servo current limits applies to the paired arm servos |
-| R505, R701 | 106, 113 | Actuators on approved ports; Control Hub plus at most one Expansion Hub | Control Hub and one Expansion Hub | **pass** |
-| R504, R506, R207, R801 | 106, 98, 118 | No modified actuators, solenoids or air | None described | **pass** |
-| R601 | 107 | One approved 12 V battery, 20 A fuse | REV-31-1302, 20 A in-line fuse | **pass** |
-| R606, R609 | 108-109 | Battery secured; approved switch, reachable, labelled | REV-31-1387; mounting places and label not given | **can't tell** |
-| R611, R612, R615, R616, R711 | 109-115 | Frame isolated; hubs and wiring visible; wire size and colour | No wiring drawn | **can't tell** |
-| R715, R901, R904 | 117-119 | UVC webcam; approved Driver Hub and gamepads | Logitech webcam, REV-31-1596, "approved gamepads" | **pass** |
-| R301, R306, R307 | 98-99 | Raw stock may be cut; bought mechanisms single-DoF, not game-specific | Belt slide kits, intake slides, cut hook plate, printed parts | **pass** (intake slide part not chosen) |
-| R401-R403 | 100-103 | Two 6.5 x 2.5 in signs, at least 90 degrees apart | "Side panels" | **can't tell**: size, visibility past the lift |
-| R202, R206 | 97-98 | No sharp edges; do not damage pieces | Aluminium hooks, printed claws | **risk**: round the hook plate |
-| R204 | 98 | Pieces and robot removable with power off | Claws, arm, pawl move by hand | **risk**: a hanging 12.5 kg robot loads the pawl; show it lifts straight off the hooks |
-| R608 | 108 | Stored energy only from height or elastic parts | None described | **pass** |
-| G303.E, F, I | 77 | Inside FIELD, outside NET and OBSERVATION ZONES, touching the alliance wall, one preload | Side wall, outside NET ZONE, one yellow preload | **pass**; also keep out of the OBSERVATION ZONE (not stated) |
-| G403, G405 | 78-79 | AUTO ends in 30 s; no powered motion in transition | OpMode ends; nothing driven | **pass**; TELEOP INIT must not twitch the arm |
-| G406, 10.5 | 79, 63 | No driver control after the buzzer | Ratchet holds, motors stop | **pass** |
-| G404 | 78 | No AUTO interference on the opposing half | Own basket, marks, RUNG | **pass** if the path stays on our half |
-| G410 | 80 | One SAMPLE or SPECIMEN; brief excess only while collecting in the SUBMERSIBLE | Intake locked while arm holds; no raking | **pass** (hand-over is one piece); **risk** of dragging a second from the pile |
-| G411 | 81 | Only momentary control of opponent pieces | Colour sensor rejects | **pass** if rejection takes under about 3 s |
-| G408, G417 | 79-82 | No ejecting or launching | Drops only | **pass** |
-| G412 | 81 | No de-scoring the opponent | Own BASKETS and CHAMBERS | **pass** |
-| G413 | 81 | Nothing contacts outside the FIELD | Basket deposit from the corner | **risk** (item 2) |
-| G416 | 82 | No grabbing or hanging on field parts except own RUNGS and pieces | Wall and barrier contact, own RUNGS, chamber pushes | **pass**; hooks must never catch a CHAMBER or frame |
-| G419, G431, G432 | 83, 88-89 | Keep apart from the HUMAN PLAYER and their pieces | Uses the zone | **risk** (item 3) |
-| G420, 10.5.3 B | 83, 65 | Ascent starts with CHASSIS outside the SUBMERSIBLE ZONE | Rear face 15.4 from centre | **pass**, small risk (item 4) |
-| 10.5.3, LEVEL 1 | 65 | Touching the LOW RUNG at period end | Claw rests on it, servos off | **pass** if it stays resting (untested) |
-| 10.5.3, LEVEL 2 | 65-66 | Supported only by RUNGS; side contact with frame allowed | Hooks on HIGH, rear on LOW, 6.4 in up | **pass** as modelled; 2D, untested |
-| G427 and other contact rules | 85-86 | Stay off protected opponents | Nothing in the design forces contact | **pass**; driver's job |
+| R101, G303.H | 93, 77 | Start within 18 in cube; preload may stick out | 17 wide, 17.4 high; 20.09 long in the layout | **fail** (item 1) |
+| R102, G303.K | 93, 77 | Holds itself, powered off or by INIT; motionless | Gravity, friction, INIT servo | **pass** on description |
+| R104, G418 | 94-95, 83 | Within 20 x 42 in after start; software limits allowed; no height limit | 38.89 long in the layout (concept 36.3); 55.5 high | **pass**, on software: the bought slide's full 27.4 in would exceed 42. The intake has no home switch stated; demonstrate the limit |
+| R501, R503 | 104, 105 | Listed motors; 8 motors, 12 servos at most | 8 HD Hex, 6 servos | **pass**; no motor spare to add |
+| R502 | 104-105 | 8 W, 4 A at 6 V | REV-41-3334 | **pass** (settled in `inventory_check.md`; bring REV's spec page) |
+| R505, R506, R701 | 106, 113 | Approved ports; one Control Hub, one added Expansion Hub | As required | **pass** |
+| R306, R307, R301 | 98-99 | Bought mechanisms single-DoF, not game-specific | Three linear slide kits, cut plate | **pass** |
+| R601, R610 | 107, 109 | Approved battery with 20 A fuse | REV-31-1302; spare holder | **pass** |
+| R606 | 108 | Secured; protected from robots | Low at rear, strapped | **can't tell**: rear cover not drawn |
+| R609 | 108-109 | Approved switch, accessible, labelled | REV-31-1387, left side | **risk** (item 4); label not drawn |
+| R611, R612, R615, R616 | 109-111 | Frame isolated, inspectable, wire size and colour | Stated; arm motor and sensor cables have no part number | **can't tell** until the cables are chosen |
+| R711, R612 | 115, 110 | Controller lights visible for inspection | Layout stacks the Expansion Hub 0.1 in above the Control Hub, webcam on top | **risk**: show the lights can be seen |
+| R714, R715, R901, R904 | 117-119 | UVC webcam; approved Driver Hub and gamepads | C270, REV-31-1596, REV-31-2983 | **pass** |
+| R401-R403 | 100-103 | Two 6.5 x 2.5 in signs, visible, solid red or blue with white numbers | Both sides, outside the lift, z 2.5 to 5 (assumed) | **pass** on size and place; colour and numbers not stated (white sheet bought) |
+| R202, R206 | 97-98 | No sharp edges or damage | Rounded hooks | **pass** (fixed) |
+| R204 | 98 | Removable with power off | Two people lift 14 kg about 1 in | **pass** (hook lip about 0.8 in, assumed) |
+| R207, R608, R801 | 98, 108, 118 | No air; limited stored energy | None | **pass** |
+| G303.E, F, I | 77 | Outside both zones, touching the alliance wall, one preload | Stated | **pass** |
+| G403, G405 | 78-79 | AUTO ends; nothing moves under power in transition | Stated; INIT moves nothing | **pass** |
+| G406 | 79 | No driver control after buzzer | Hold-to-run pull, pawl | **pass** |
+| G404 | 78 | No AUTO interference across the field | Own basket, marks, RUNG | **pass** if the path stays on our half |
+| G410 | 80 | One piece at a time | Tray hand-over, intake lock | **risk** (item 3, and picking from the pile) |
+| G411 | 81 | Momentary control of opponent pieces only | Claw opens automatically | **pass** |
+| G408, G412, G417 | 79-82 | No ejecting, de-scoring, launching | Drops only | **pass** |
+| G413 | 81 | No contact outside the FIELD | Basket clear; hooks at wall pickup | **risk** (item 2) |
+| G416 | 82 | No grabbing field parts except own RUNGS and pieces | Pads push the CHAMBER; hooks rest on own RUNGS | **pass**; hooks stick out rearward, keep them off other field parts |
+| G419, G430-G432 | 83, 88-89 | Keep apart from the HUMAN PLAYER; SPECIMENS may hang on the zone's adjacent wall (p55) | As stated | **pass** if the drivers do it; whether an extension alone is "in" the zone is not given |
+| G420, 10.5.3 B | 83, 65 | Ascent starts with CHASSIS outside the zone | Rear face 16.15 | **pass**, small risk; measure the RUNG |
+| 10.5.3 LEVEL 1, 2 | 65-66 | Touch LOW RUNG; supported only by RUNGS | Hooks rest; 3.8 to 4.1 in up | **pass** as modeled (2D, untested) |
+| G427 and contact rules | 85-86 | Stay off protected opponents | Nothing forces contact | **pass**; driver's job |
 
-**Verdict:** legal (no rule failed as described; items 1 and 2 need checking in CAD).
+**Verdict:** fixable. As drawn it is illegal at the start (R101); retracting the intake at the start appears to cure it.
 
-**Most likely inspection failure or penalty:** the robot measures over 18 in at the start because of the intake claw or the signs, against a 17 x 17 x 17.5 in claim with no CAD (R101).
+**Most likely inspection failure or penalty:** the robot measures about 20 in long at the start because the intake slide is run out to u 17.64 (R101).
 
 **Missing information:**
-- Intake claw, wrist and arm angles at the start, and what holds each
-- CAD envelope including jaws, signs and wires
-- REV-41-3334 no-load speed and stall current
-- Sign, battery, switch, hub and wiring positions
-- Wall height, rail width and BASKET post position
-- How the hung robot is taken down with power off
+- A legal start pose modeled with the intake retracted, including jaws, signs and wires
+- How the tray is known to be empty
+- Wall height and rail width; hook height at the wall
+- Intake slide section and mounting (the sketch's 2.35 in section does not fit under the crossbar)
+- Cable part numbers, switch label, battery cover, Control Hub light visibility, sign colours

@@ -1,56 +1,74 @@
-# Driving review: specimen-chamber-first
+# Driving review: specimen-chamber-first (after changes)
 
-These are a drive coach's opinions; the counts at the end follow `scorecard.md`.
+Second pass, on the LEVEL 2, two-claw version. These are a drive coach's opinions; the counts follow `scorecard.md`.
 
-## Objections, worst first
+## Earlier objections
 
-**1. The two-pull climb is too long a chain for what it adds. (hunch; point figures are from the concept's own two model files)**
-Back up, pull, pay out, raise, servos, pull, slide off the ramp, pay out. It needs the centre of mass within 1.65 in, two separately driven sides staying level, and a SUBMERSIBLE that holds still (gap 3). On a low battery, or after a hit has bent one link or hole row, one hook catches and the other does not: from the station the robot hangs crooked, and there is no time or described move to retry from a 0:25 start. Middle case is 107.4 with LEVEL 3 and 107.1 with LEVEL 2 (58.3 against 53.8 low, 177.4 against 165.0 high), because of the time the climb takes. The students would spend three weeks drilling holes, rebalancing and retuning this. Ship the LOW RUNG tongues first and treat HIGH as an extra.
+| Was | Now |
+|---|---|
+| Two-pull climb | Fixed: LEVEL 3 gone, one held pull |
+| Flat tray in a pile | Tray gone; the claw brings an aiming problem (2 below) |
+| Soft, narrow feeler | Fixed: two wide prongs and a heading button. Nothing can protect the CHAMBER spot |
+| Wall pickup by eye | Mostly fixed: prongs, heading, same staging. Sideways is still by eye |
+| Lift is also climber | Stands, smaller: bottom switches and spares. Slide rating at 9.1 Nm per side still unknown |
 
-**2. The busiest cycle digs in the SUBMERSIBLE, straight ahead, with a flat tray. (test it)**
-From the chamber pose the intake reaches under the LOW CHAMBER for one own-colour SAMPLE among mostly neutrals and opponents. A piece on edge, leaning or two deep does not feed a top roller. The driver then nudges or strafes with a long string slide out, raking pieces (gap 9, G410) and bending the slide. You see the intake spinning on top of a pile and the driver tilting up and down.
-*Test, under an hour:* 60 printed pieces in a 42.75 x 27.5 box, a hand-held roller and tray, 20 timed picks of one colour from one side only.
+## Objections now, worst first
 
-**3. Lining up for the hang leans on a soft, narrow feeler, and nothing protects the spot. (hunch)**
-Using the barrier is right, but one 4 in wide intake head on a string slide gives distance and little squareness, gives way when pushed, and takes every bump. CHAMBERS have no protected zone: a legal shove from the side during the pull-down is limited mainly by the pin count (G423) and tipping or damage rules (G421, G422); G427 covers the ASCENT ZONES, not this face. The CLIP ends up half seated or the SPECIMEN pulls out of the claw. Try two fixed prongs off the frame, about 5 in ahead and wide apart (13 + 5 = 18 in, so no start-box margin), and let software hold the lift preset.
+**1. The CLIP may not seat, and the macro lets go anyway. (test it)**
+Front wheels lift at 30 to 48 N of pull-down and the CLIP force is unknown. `layout.md` also has the claw hitting the pipe near grip 27.75, short of 25. D-pad right pulls "to 25 or current limit, opens, lifts 1": from the station the nose comes up, the claw opens, and the SPECIMEN falls. Pressing again adds no force. Make the software open only after reaching a tested seated height, and keep hold on a current-limit stop.
+*Test:* real CLIP, 1.05 in pipe, spring scale; then a claw mock-up at the drawn offset.
 
-**4. The wall pickup is fully by eye, with a fixed wrist, on a piece a person hung. (test it)**
-The HUMAN PLAYER may hang it in any orientation (field p55), wall height is unknown (gap 7), and where the claw bites sets where the CLIP lands on the pipe. A nervous driver 2 in off closes on air or grabs it askew, and finds out at the chamber. The player also cannot reach in while the robot is in the zone.
-*Test:* cardboard claw on a stick, a board at wall height, students hanging pieces at normal speed; count bad grips in 30 tries, then push each onto a 1.05 in pipe.
+**2. The busiest pickup has very little sideways room. (test it)**
+Jaws open 2.4 on a 1.5 SAMPLE: under half an inch each side, less when the 45 degree steps leave it skewed. The operator can move the slide in and out but not sideways, so the driver strafes or turns a robot with up to 20 in of arm out, among other pieces. From the station: close on air, B, re-aim, again.
+*Test:* the concept's own 60-piece box, with a hand-held 2.4 in gripper on a 20 in stick, 20 timed picks.
 
-**5. The scoring lift is also the climber. (hunch)**
-A skipped belt tooth, bent carriage or twisted column from a climb or collision takes SPECIMEN scoring with it. Motor encoders cannot see a belt skip, and no lift homing switch is described. The claw sits crooked and every preset is off. Add a bottom switch each side, and carry pre-fitted belts, links and tongues.
+**3. The right bumper does two jobs. (confident, on the text as written)**
+Step 2 rotates the intake wrist with the bumpers; step 5 closes (and reopens) the lift claw with the right bumper. Rotating during a pick would also work the lift claw, unless the software has an unstated mode. A 12-year-old will not know which mode they are in. Give the lift claw its own button, and write down what operator B does (driver B means "face the zone wall").
+
+**4. The climb is now plausible but only computed as still poses. (test it)**
+Swing and impact are not modelled, the hook throat allows about -0.45 / +0.25 of rung position on a picture-read dimension, and the tongues hold only after the full pull. A late start or a released button leaves the robot half up with no LEVEL 2. Call it earlier than 0:20 until practice says otherwise.
+*Test:* the concept's plywood side profile, including one hard back-in and one crooked back-in.
+
+**5. Setting it on the field depends on posing limp servos. (hunch)**
+`layout.md`: the start box is 19.0 in with the intake claw level and 17.5 with it tipped 60 degrees, and nothing is commanded at INIT. Prongs must also lean back. A nervous student gets this wrong, or a bump lets the claw droop. Add a rest or detent that holds both, and a stop that takes hits on the prongs instead of their one servo.
 
 ## Counts (scorecard.md)
 
-**C5 Reliability** (SPECIMEN cycle plus climb)
+**C5 Reliability**, SPECIMEN cycle from the SUBMERSIBLE plus LEVEL 2
 
-| Term | Items | Count |
-|---|---|---|
-| a, hand-overs | Intake to zone floor to HUMAN PLAYER to claw: the piece leaves the robot and is picked up again, so none is part to part | 0 |
-| b, one-time changes | Links set up for the HIGH RUNG by the servos; tongues latching LOW; tongues latching HIGH | 3 |
-| d, stuck points | Climb step 2 (one-way tongues take the LOW RUNG); step 3 (no move given for a link that snags or misses); step 4 (ramp slide-off and HIGH tongues, no undo). Each path step has a clearing move | 3 |
+- **a** "Hand-overs: each time a game piece passes from one part of the robot to another. Picking it up and the final release don't count."
+  None: intake claw to zone floor, HUMAN PLAYER, then lift claw picks it up. **a = 0**
+- **b** "One-time changes: each thing that must unfold, latch, shift or change mode once in the match for the plan to work. Count each once."
+  Prongs (unfold from the start lean; counted once though they also go upright to climb); tongues (latch on the LOW RUNG). **b = 2**
+- **d** "Stuck points: each place on the piece's path, or step of the climb, where `concept.md` gives no way for the driver to clear or undo it without touching the robot."
+  Climb step 3 (the pull: it can be stopped, but no reverse is given and the tongues are one-way). Path steps 1, 2, 4, 5 have moves; step 3 is off the robot; climb steps 1 and 2 can be lowered or driven out of. **d = 1**
 
-R = 6, so **C5 = 2**.
+R = 3, so **C5 = 4**.
 
-**C6 Driving load** (SUBMERSIBLE cycle, 4 per match in the middle case, the most used)
+**C6 Driving load**, SUBMERSIBLE cycle (5 per match, middle case, LEVEL 2 model; the most used)
 
-| Commands | Count |
-|---|---|
-| Extend intake, lower head, run roller, retract | 4 |
-| Eject to zone, close claw, raise to 28 | 3 |
-| Extend feeler 2 in, score | 2 |
-| Lineups by eye: SAMPLE pickup, wall pickup (the chamber has the feeler) | 2 |
+- "**Commands:** each separate button press or manual mechanism adjustment the driver or operator makes in one cycle. A software sequence started by one press counts as 1."
+  A; right stick (slide); bumpers (rotate); right trigger; B; Y; right bumper (close lift claw); X; D-pad up; D-pad right. **10**
+- "**Lineups:** each time the robot must be placed by eye, with no sensor, software assist or physical locator described in the concept (pickup and scoring each count)."
+  SAMPLE pickup in the SUBMERSIBLE. Wall pickup and CHAMBER have prongs and a heading button, so neither is counted. **1**
 
-D = 11, so **C6 = 0**. "Retract" and "raise" are my reading: the concept names no automatic trigger for either. If both are automatic, D = 9 and C6 = 1.
+D = 11, so **C6 = 0**. It is on the edge: a cycle needing no wrist rotation gives D = 10 and C6 = 1.
 
 **C7 Can this team build it**
-Powered motions: lift, intake slide, hook pull, intake tilt, roller, claw = 6. Printed saddles and tongue pads carry the robot: 1. Parts marked "needs part number": 1. B = 8, score 1. Needs an added Expansion Hub: minus 1. **C7 = 0**.
+
+- "1 for each separately powered motion other than driving (motors or servos working together on one motion count once; from `concept.json`)."
+  Lift and LEVEL 2 climb; intake slide; intake pitch; intake wrist rotate; intake jaws; lift claw jaws; squaring prongs. **7**
+- "1 if parts the team prints carry the robot's own weight."
+  **0**: the concept says the load path at the printed tongue post bases is aluminium. If the built base carries it in plastic, B = 8 and C7 = 0.
+- "1 if any part it needs is marked "needs part number"."
+  None marked. **0**
+
+B = 7, score 2. "**Hub mark (brief-12):** take 1 off (not below 0) if the robot needs an Expansion Hub added to its robot controller." It does. **C7 = 1**
 
 ## Result
 
-**C5 = 2, C6 = 0, C7 = 0** (before the C5 and C6 share)
+**C5 = 4, C6 = 0, C7 = 1** (before the C5 and C6 share)
 
 - **Verdict:** fix
-- **What dies first:** The HIGH RUNG half of the climb, which will eat the build time and then leave the robot on the LOW RUNG.
-- **What I'd steal from this:** The passive one-way tongues that hold the robot on a RUNG with the power off.
+- **What dies first:** The CLIP seating pull, which tips the nose up and drops the SPECIMEN.
+- **What I'd steal from this:** Prongs plus a heading button, so the same locator squares the robot at both the wall and the CHAMBER.

@@ -1,55 +1,63 @@
-# Drive coach review: baskets-then-specimens
+# Drive coach review: baskets-then-specimens (revised concept)
 
-These are opinions from reading the concept. Nothing was built or driven.
+Opinions from `concept.json`, `concept.md`, `layout.md` and the sketch. Nothing was built or driven.
 
-The basket end is good. Two rear corners on two walls is a line-up a 12-year-old can do, and G425 makes it a MAJOR FOUL for an opponent to touch you while either robot has any part in your NET ZONE. The trouble is everything needed to get a piece there, and the hang.
+## The earlier five
 
-## Objections, worst first
+| Earlier objection | Now |
+|---|---|
+| Claw-to-claw hand-over | **Changed, not gone.** The tray removes the two-claw overlap and the chamber no longer needs a hand-over, but each basket SAMPLE now changes holder twice (objection 2). |
+| Pickup by eye | **Stands.** High collect helps on a pile (objection 4). |
+| Hang | **Mostly fixed.** Hook sensors, hold-to-run, back-out and lower. Slide bending is still untested (objection 5). |
+| CHAMBER line-up | **Fixed for driving.** Two pads that rumble, and the lift does the push. The CLIP fit is still unknown. |
+| Basket slack, homing | **Mostly fixed.** Limit switch, corner bumpers, more height over the lip. 1 in short is still poor, and the taller lift brings objection 3. |
 
-**1. The hand-over sits in every HIGH score. (test it)** Two claws each hold 1 in of a 3.5 in piece with a hollow, X-shaped section. The intake claw arrives on a belt slide and three servos, so a bumped or sagging intake presents the piece crooked. From the station you see the arm close, the piece stay behind or hang skewed, and the driver press "undo" again and again. About nine things must work in a row for one basket: reach and yaw, grab, colour check, clear the barrier, flip, hand over, lift, back in, drop. Test: two printed claws, the intake one on a loose slide, 50 tries with scuffed pieces and the claw set 5 degrees off.
+## Objections now, worst first
 
-**2. Picking from the SUBMERSIBLE is by eye, at the far end of the robot. (hunch)** The driver sets reach and yaw from across the field to catch a 1.5 in width in a pile. The height is fixed, so a piece lying on another is awkward. Opponents reach into the same space, which the rules expect, and a knock lands on printed wrist brackets. You see short stabs, an empty claw, a wrong colour spat out, and the clock running. Fix between matches needs spare wrist and claw assemblies, pre-built.
+**1. As laid out, it does not pass sizing and barely goes together. (confident, on assumed part sizes)** `layout.md` has the start 20.09 in long against a limit of 18; `concept.md` says 17.45. Moving the intake back hits a lift motor. Other fits are 0.001 to 0.035 in, the intake pitch servo touches the arm sprocket, and motor plugs have 0.07 in. You see students filing brackets in week three, and after one hard hit something rubs with no room to bend it back. Redo the layout with working gaps before printing.
 
-**3. The hang will take the three weeks. (test it)** Two hooks 12.5 in apart must both catch. At 5 degrees off, one pad touches about 1 in before the other; pushing on the RUNG should square it, but nothing tells the driver that both caught. The slides then carry the robot in bending with no rating, through two belts, couplers and a cross shaft that have no part numbers. The concept gives no way to back out of a bad catch, stop a crooked pull or release the pawl. You see one corner lift, the robot twist, and 10 seconds left. Test: two pipes at 20 and 36 in, ballasted chassis, 20 approaches at 0 and 5 degrees.
+**2. The tray hand-over is in every basket. (test it)** A slide claw sets a 3.5 in piece in a V, then an arm on a chain picks it out, with 0.03 in beside the claw servo. A sagging slide or a scuffed piece lands it skewed. You see the arm come down on a crooked piece, lift nothing, and the driver press Undo. Undo "reverses the last step"; say what it does with a wedged piece. Test: tray and both claws, arm on its real chain, slide claw set 5 degrees and 0.25 in off, 50 tries.
 
-**4. The CHAMBER has no line-up aid. (test it)** Backing until the CLIP seats only works if the robot is square and the CLIP is the right way round. A HUMAN PLAYER who lays it backwards, or a driver 5 degrees off, gives a half-seated CLIP that leaves with the robot or falls. No rule protects you there except the pin count and G424. Pushing the rear against something is the obvious cure, and the LOW CHAMBER pipe is only 1.2 in behind: ask whether a bumper could use it. Test: claw on a test cart, real CLIP, 20 pushes at 0 and 5 degrees.
+**3. It can tip with the lift up. (test it)** The concept gives 0.27 g braking while reversing. That is the move into the BASKET. The acceleration cap limits the sticks, not a bumper hitting the wall fast, a stick released on a low battery, or a shove on the way in. You see the mast nod, then the robot on its back. Test: ballasted chassis with a weighted pole, 20 fast arrivals at the corner.
 
-**5. The basket drop has 1 in of slack, with the mast up. (hunch)** The concept's own rates fall from 0.98 to 0.40-0.72 when 1 in short. The lift rises while driving, the crossbar passes 1.4 in from the lip, and no lift homing switch is described. After a hard hit or a skipped belt tooth you see the arm clip the basket or drop onto the rim. Add a switch at the bottom of the lift and check the belts every match.
+**4. Picking from the SUBMERSIBLE is still by eye. (hunch)** Driver 2 sets reach and yaw from across the field, at the end of a single slide carried right of centre. You see short stabs and empty claws while the clock runs.
+
+**5. The hang rests on slides with no bending rating. (test it)** The figure is 16 Nm, 27 worst case. The D-pad override lets Pull run without both hook sensors, so agree who may press it. After the match two people must lift about 14 kg off the hooks. Build it last, as planned. Test: the concept's own board and two-pipe tests.
 
 ## Counts for scorecard.md
 
-**C5 Reliability.** The highest R is the climb.
+**C5 Reliability: R = a + b + d.** Highest R is the basket cycle.
 
-| Cycle | a hand-overs | b one-time changes | d stuck points | R |
+| Cycle | a Hand-overs | b One-time changes | d Stuck points | R |
 |---|---|---|---|---|
-| Basket or chamber | 1 (intake claw to arm claw) | 1 (pawl engages) | 0 (each path step has a clear) | 2 |
-| Climb | 0 | 1 (pawl engages) | 3 (hooks catching the RUNG; the pull; the pawl latched: no clear or undo given) | 4 |
+| Basket | 2: intake claw to tray; tray to arm claw | 1: the ratchet pawl latches | 0 | 3 |
+| Chamber | 0 (wall to arm claw is picking it up) | 1: the pawl | 0 | 1 |
+| Climb | 0 | 1: the pawl | 0: raise and back in (release, Hang raise, drive off); Pull (release stops); latched (Lower) | 1 |
 
-R = 4, so **C5 = 3** (before the share).
+d: every step on the piece's path has an entry under Jam. Lifting the robot off after the match is not counted. **R = 3, C5 = 4** (before the share).
 
-**C6 Driving load.** The model uses 5 basket and 5 chamber cycles in TELEOP, a tie, so both are counted.
+**C6 Driving load: D = commands + lineups.** The model has 5 basket and 5 chamber cycles in TELEOP, a tie. I count the heavier one, the basket.
 
-| Cycle | Commands | Lineups by eye | D |
+| Cycle | Commands | Lineups | D |
 |---|---|---|---|
-| Basket | reach, yaw, grab, release = 4 | pickup = 1 (the corner is a physical locator) | 5 |
-| Chamber | reach, yaw, grab, score = 4 | pickup, CHAMBER = 2 | 6 |
+| Basket (counted) | 6: intake reach; claw yaw; Collect; Hand-over; High basket; Claw | 1: pickup. Scoring has the corner bumpers | 7 |
+| Chamber (for comparison) | 4: Wall; Claw; Chamber; Score | 1: wall pickup, side to side. Scoring has the pads | 5 |
 
-D = 5 or 6, so **C6 = 3** (before the share). The three own-SAMPLE chamber cycles also need a trip to drop the SAMPLE first, which is not counted here.
+**D = 7, C6 = 2** (before the share). If the tie is settled for the chamber, D = 5 and C6 = 3.
 
-**C7 Can this team build it.**
+**C7 Can this team build it: B.**
 
-| Item | B |
-|---|---|
-| Powered motions: lift and climb, intake slide, intake pitch, intake yaw, intake claw, arm pivot, arm wrist, arm claw, ratchet pawl | 9 |
-| Printed parts carry the robot's weight (lift base brackets, ratchet and pawl) | 1 |
-| Parts marked "needs part number" | 1 |
-| **B** | **11** |
+| scorecard.md item | Counted | B |
+|---|---|---|
+| 1 for each separately powered motion other than driving (motors or servos working together on one motion count once; from `concept.json`) | lift and climb; arm pivot; intake slide; intake pitch; intake yaw; intake claw; arm wrist; arm claw; lift ratchet pawl | 9 |
+| 1 if parts the team prints carry the robot's own weight | lift base brackets; ratchet wheel and pawl | 1 |
+| 1 if any part it needs is marked "needs part number" | long cables for the arm motor and 4 sensors, and a cable guide | 1 |
 
-B = 11 gives 0. It needs an added Expansion Hub, but the score cannot go below 0. **C7 = 0.**
+**B = 11**, score 0 before the hub mark. **Hub mark:** it needs an added Expansion Hub (8 motors), but the score cannot go below 0. **C7 = 0.**
 
 ## Result
 
-- **Scores:** C5 = 3, C6 = 3, C7 = 0
-- **Verdict:** fix. Prove the hand-over first, and make the LEVEL 2 hang something to add only once the scoring cycle is reliable.
-- **What dies first:** the claw-to-claw hand-over, on a scuffed piece held slightly crooked after the intake has taken a knock.
-- **What I'd steal from this:** backing both rear corners into the two walls to place the drop over the HIGH BASKET, inside the protected NET ZONE.
+- **Scores:** C5 = 4, C6 = 2, C7 = 0
+- **Verdict:** fix. Make the layout start inside 18 in with real gaps, then prove the tray.
+- **What dies first:** the packaging, which as laid out is 2 in too long to pass inspection.
+- **What I'd steal from this:** the two touch pads that rumble when the robot is square on the CHAMBER, with the lift doing the push.

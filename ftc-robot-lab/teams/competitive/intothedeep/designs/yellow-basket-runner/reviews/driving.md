@@ -1,49 +1,74 @@
-# Drive coach: yellow-basket-runner
+# Drive coach: yellow-basket-runner (after the designer's changes)
 
-These are opinions from judgment, not measurements. The good part first: scoring happens in your own NET ZONE, where opponents may not touch you (G425, p85), and the climb is protected in your ASCENT ZONE in the last 30 s (G427, p86). Defence gets you at the pile and on the road.
+These are opinions from judgment. This is a much better robot to drive. Docking and tipping happen in your own NET ZONE, where opponents may not touch you (G425).
+
+## My earlier objections
+
+| Objection | Now |
+|---|---|
+| LEVEL 3, five steps with no way back | **Fixed.** LEVEL 2 only, two chords, retry until a latch closes. New hang trouble in 1 |
+| Claw had to land within a third of an inch | **Mostly fixed.** Robot does the centring, claw drops straight, 0.55 in per side. See 3 |
+| Basket aim had nothing to look at | **Fixed.** Two corner walls and two touch switches. See 4 |
+| Long front end gets hit | **Not fixed, and worse.** See 2 |
 
 ## Objections, worst first
 
-**1. The LEVEL 3 climb is a five-step stunt with no way back.** (test it)
-At about T-30 a nervous driver lines up the hooks by eye, then "eases back 0.5 in", then swings from the latches while hooks feel for the HIGH RUNG. If the real centre of mass is 1 in off, the hooks stop 1 to 2 in short (the concept's own figure). From the station you see the robot hanging tilted and swaying, hooks just missing, and nothing described to retry. Past step 4 the LOW RUNG is gone. The concept's own model gives 141.5 middle with LEVEL 3 and 139.9 with LEVEL 2: three weeks of work for 1.6 points.
-Test: the cardboard side profile with weights on two bars, then move the weight 1 in and repeat.
+**1. The latches the whole hang rests on have an unsupported wall.** (confident, by inspection in `layout.md`)
+The concept puts about 103 N on the outer walls, but in the layout they touch only the gates: any tie to the rear face crosses the rung's path. From the station you would see the rear lift, then the latch spread or bend and the robot drop. Show how the wall is held before building. Then test the whole hang on a braced bar, switch off, shake it, and check that the extension stays in while the robot hangs nose-down on tubing alone.
 
-**2. The claw has to land within about a third of an inch.** (confident)
-Jaws open 2.2 in around a 1.5 in piece: 0.35 in each side. The claw has yaw and pitch but no side-to-side motion, and the concept never says the software strafes the robot onto the target. So the driver does it with mecanum and extension, over a barrier, into 60 pieces. At 2 in off, or with a neighbour touching, you see the claw close on air or sit on a second piece, then "open, lift, retry", again and again. A low battery or a shove makes it worse.
+**2. The extension is a fishing rod with the camera on the end.** (test it)
+19 in of travel leaves 1.5 in of overlap per printed stage, carrying claw, camera and three servos. The carried piece clears the bucket wall by 0.008 in on assumed shapes. With worn sliders or one bump you see the claw droop, miss what the camera chose, or catch the bucket lip on the way home. B and D-pad may not free a racked slide. Test: one hour is enough for two stages on a rail at 1.5 in overlap with a weight on the end; measure sag and twist. Longer overlap is worth the length.
 
-**3. The basket aim may have nothing to look at.** (test it)
-The drop needs the AprilTag hold: the concept gives 0.99 with it, 0.82 by odometry and 0.50 in the low case, with odometry from drive-motor encoders that slip and get bumped. One webcam has to look down at the pile and also find a tag. Backed into the corner and facing out diagonally, the nearest side-wall tag is well off to one side; the tags ahead are across the field, about 12 ft away, past the SUBMERSIBLE. You would see the robot hunt, or tip short onto the floor.
-The corner offers walls and a post to back against, and the concept doesn't use them or say why. A rear bumper stop with tilt and slide set to suit would survive a dead camera.
-Test (under an hour): mount the webcam at 15.5 in at its picking angle, stand it at the scoring pose with a robot-sized box in the SUBMERSIBLE, and see which tags it reads and how much the pose jitters. Then try 20 tips from a hard stop.
+**3. Grabbing from the pile still has to work by itself.** (test it)
+A needs about 0.5 in accuracy from small mecanum moves on worn tiles with a low battery. It takes the *nearest* yellow, maybe one wedged against neighbours where 2.6 in jaws cannot get down. You see the robot shuffle, close on nothing, open and wait. Start (manual) is a good fallback. Test: the concept's 50 grabs, plus a button to skip to the next piece.
+Also train one rule: reach in from a RUNG face only. From a CHAMBER face the camera and raised rack meet the low pipe.
 
-**4. A long, busy front end gets hit in the pile.** (hunch)
-14 in of printed-slider extension carries three servos, reaches about 13 in past the barrier where contact with opponents is expected, and then has to retract into the same space between the towers where the bucket hangs. After a knock you see the claw drop beside the bucket, or the slide bind half out. Sliders and servos need to be spares you can swap in five minutes. Keep "shake" and "out".
+**4. The dock trusts the corner to be empty and the basket to be where it was.** (test it)
+Missed and leftover SAMPLES collect in that corner. One 1.5 in piece behind a bumper holds the robot out: one switch never presses, or both press on the piece and the tip falls short. A basket 1 in off drops the hit rate to 0.77 to 0.92, and 1 in closer touches. You see the robot sit at an angle, or Y waiting. Test: dock 20 times with pieces in the corner; adjust the bumpers on the practice field at each event.
+
+For the builders, not the driver: `layout.md` also shows the lift slides running into the rear drive motors.
 
 ## Counts (scorecard.md)
 
-**C5 Reliability** (highest cycle: the climb)
-- a = 0 (no game piece; the SAMPLE cycle has a = 1, claw to bucket)
-- b = 2: latches take the LOW RUNG; ratchet engages
-- d = 4: climb steps 2, 3, 4, 5 have no described way to clear or undo (step 1 is free repositioning)
-- R = 6, **score 2**. (SAMPLE cycle: a 1, d 0.) d = 5 gives the same score.
+### C5 Reliability: R = a + b + d
+Highest cycle: the climb (R = 3). The SAMPLE cycle is R = 1.
 
-**C6 Driving load** (SUBMERSIBLE yellow SAMPLE cycle)
-- Commands = 3: extension adjustment, grab, score (carry, transfer, raise, tip and stow are software)
-- Lineups = 1: pickup by eye. Scoring has the described AprilTag hold, so it is not counted
-- D = 4, **score 4**. (If the tag hold fails, D = 5, score 3.)
+| Term | Items counted |
+|---|---|
+| **a** "Hand-overs: each time a game piece passes from one part of the robot to another. Picking it up and the final release don't count." | Climb: none (0). SAMPLE cycle: claw to bucket (1) |
+| **b** "One-time changes: each thing that must unfold, latch, shift or change mode once in the match for the plan to work. Count each once." | 1. Hooks swing out. 2. Latches take the LOW RUNG (the pair counted once). b = 2 |
+| **d** "Stuck points: each place on the piece's path, or step of the climb, where `concept.md` gives no way for the driver to clear or undo it without touching the robot." | 1. Hook release: nothing described if a hook stays folded. d = 1. SAMPLE path: none |
 
-**C7 Can this team build it**
-- Motions = 8: lift, tilt, extension, claw grip, claw yaw, claw pitch, bucket arm, ratchet
-- +1 printed parts carry the robot's weight (hooks, latches, tower plates, ratchet)
-- +1 parts marked "needs part number"
-- B = 10, score 0 before the hub mark. Expansion Hub needed: take 1, not below 0. **Score 0**
+Not counted: drive back (reposition), the pull (B before a latch closes; "keep pulling" if only one does), SAMPLE pick, carry, transfer, raise and tip (all have a described way out).
 
-C5 and C6 are before the share multiplier, which the main session applies.
+**R = 0 + 2 + 1 = 3, score 4.** Judgment calls: a snag after both or one latch has closed counted as a second stuck point gives R = 4, score 3; counting each latch and hook separately gives R = 5, score 3.
+
+### C6 Driving load: D = commands + lineups
+Cycle: TELEOP SUBMERSIBLE yellow SAMPLE to HIGH BASKET.
+
+| Term | Items counted |
+|---|---|
+| "**Commands:** each separate button press or manual mechanism adjustment the driver or operator makes in one cycle. A software sequence started by one press counts as 1." | 1. D-pad extend. 2. A, grab. 3. X, dock. 4. Y, high |
+| "**Lineups:** each time the robot must be placed by eye, with no sensor, software assist or physical locator described in the concept (pickup and scoring each count)." | None. Pickup has software assist (camera). Scoring has software assist, sensors and the walls |
+
+**D = 4, score 4.**
+
+### C7 Can this team build it: B
+
+| Scorecard line | Items counted |
+|---|---|
+| "1 for each separately powered motion other than driving (motors or servos working together on one motion count once; from `concept.json`)." | 1. lift and hang. 2. horizontal extension. 3. claw drop. 4. claw yaw. 5. claw grip. 6. bucket arm. 7. bucket tip and level. 8. hook release. (8) |
+| "1 if parts the team prints carry the robot's own weight." | Printed "lift base and motor mounts" are in the load path of the pull (1) |
+| "1 if any part it needs is marked \"needs part number\"." | None (0) |
+
+B = 9, score 1 before the hub mark. "take 1 off (not below 0) if the robot needs an Expansion Hub added": it does (7 motors). **Score 0.** (B = 8 would also end at 0.)
+
+C5 and C6 are before the share multiplier.
 
 ## Summary
 
-**Scores:** C5 = 2, C6 = 4, C7 = 0
+**Scores:** C5 = 4, C6 = 4, C7 = 0
 
-- **Verdict:** fix. Drop to the LEVEL 2 latch hang, make the robot (not the driver) centre the claw, and give the basket a physical stop.
-- **What dies first:** the second stage of the climb, when the real robot's balance turns out not to match the model.
-- **What I'd steal from this:** the rear-face latches that give an unpowered LEVEL 2 hang from a single retraction.
+- **Verdict:** fix. Support the latch outer walls, give the extension more overlap, and clear the motor clash.
+- **What dies first:** as drawn, the latches in the hang; once those are supported, the far end of the extension in the pile.
+- **What I'd steal from this:** docking on both corner walls with two switches, and tipping only when both are pressed.

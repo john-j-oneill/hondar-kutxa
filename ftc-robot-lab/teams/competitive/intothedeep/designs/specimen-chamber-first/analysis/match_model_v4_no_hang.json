@@ -1,5 +1,5 @@
 {
- "label": "scorecard C3 V4 SUBMERSIBLE will not take a hanging robot (changed: asc3_ok, asc2_fallback); read the middle case only",
+ "label": "scorecard C3 V4 SUBMERSIBLE will not take a hanging robot (changed: asc2_ok); read the middle case only",
  "periods": {
   "auto": 30,
   "driver": 120
@@ -24,11 +24,6 @@
    "value": 15,
    "status": "sourced",
    "source": "score-21"
-  },
-  "pts_asc3": {
-   "value": 30,
-   "status": "sourced",
-   "source": "score-22"
   },
   "teleop_s_total": {
    "value": 120,
@@ -177,33 +172,12 @@
    "status": "assumed",
    "why": "inches; CHAMBER pose (-33,-5) to the +Y barrier pickup pose (-8,27) (field.md)"
   },
-  "asc3_s": {
-   "low": 20,
-   "mid": 14,
-   "high": 9,
-   "status": "assumed",
-   "why": "two-stage climb from the floor to above the LOW RUNG (score-42, 47, 48); the longest and least practised action"
-  },
-  "asc3_ok": {
-   "low": 0.3,
-   "mid": 0,
-   "high": 0.8,
-   "status": "assumed",
-   "why": "scorecard V4 SUBMERSIBLE will not take a hanging robot: middle case set to 0. hardest task in the game; load rating and sway of the SUBMERSIBLE unknown (gaps 3)"
-  },
   "latch_s": {
    "low": 2.5,
    "mid": 1.5,
    "high": 1.0,
    "status": "assumed",
    "why": "extra time to set a hold that works unpowered"
-  },
-  "asc2_fallback": {
-   "low": 0.5,
-   "mid": 0,
-   "high": 0.85,
-   "status": "assumed",
-   "why": "scorecard V4 SUBMERSIBLE will not take a hanging robot: middle case set to 0. chance a failed LEVEL 3 still ends supported at LEVEL 2 (score-51)"
   },
   "pts_park": {
    "value": 3,
@@ -221,6 +195,20 @@
    "value": 15,
    "status": "sourced",
    "source": "score-64 (blue, our side); Championship extras (score-68) not counted"
+  },
+  "asc2_s": {
+   "low": 10,
+   "mid": 7,
+   "high": 5,
+   "status": "assumed",
+   "why": "one climb from the floor onto the LOW RUNG (20 in) until fully supported (score-41): about half the LEVEL 3 time, no transfer to the HIGH RUNG. Same values behind the LEVEL 2 figures in match_model.md"
+  },
+  "asc2_ok": {
+   "low": 0.65,
+   "mid": 0,
+   "high": 0.93,
+   "status": "assumed",
+   "why": "scorecard V4 SUBMERSIBLE will not take a hanging robot: middle case set to 0. chance a LEVEL 2 attempt ends fully supported: one stage, more often than LEVEL 3 (0.55 mid), less often than a touch (0.9); sway and load rating unknown (gaps 3). Same values behind the LEVEL 2 figures in match_model.md"
   },
   "auto_ch_ok": {
    "low": 0.55,
@@ -258,7 +246,7 @@
    "seconds": "n2*(away + collect_wall_s) + max(0, n2 - early_clip)*wait",
    "points": "n2*ch_ok*pts_high_chamber",
    "let": {
-    "end_s": "d_ch_suby/spd + asc3_s + latch_s*(1 - powered_hold)",
+    "end_s": "d_ch_suby/spd + asc2_s + latch_s*(1 - powered_hold)",
     "left": "teleop_s_total - end_s",
     "sw": "0",
     "away": "2*d_obs_ch/spd + line_ch_s + hang_s",
@@ -295,9 +283,9 @@
   },
   {
    "period": "driver",
-   "action": "LEVEL 3 ASCENT",
+   "action": "LEVEL 2 ASCENT",
    "seconds": "end_s",
-   "points": "min(1,asc_slots)*(asc3_ok*pts_asc3 + (1 - asc3_ok)*(asc2_fallback*pts_asc2 + (1 - asc2_fallback)*asc1_ok*pts_asc1))"
+   "points": "min(1,asc_slots)*(asc2_ok*pts_asc2 + (1 - asc2_ok)*asc1_ok*pts_asc1)"
   }
  ]
 }

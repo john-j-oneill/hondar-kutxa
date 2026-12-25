@@ -1,5 +1,5 @@
 {
- "label": "baskets-then-specimens: MAIN case, the concept's plan, LEVEL 2",
+ "label": "baskets-then-specimens: the plan in concept.md as changed after review, LEVEL 2",
  "periods": {
   "auto": 30,
   "driver": 120
@@ -314,14 +314,14 @@
    "mid": 0.98,
    "high": 0.98,
    "status": "assumed",
-   "why": "scripts/flight.py on this concept's flight.json: drop into HIGH BASKET with both rear corners on the walls. Geometry only; no bounce or tumble"
+   "why": "scripts/flight.py on this concept's flight.json: drop into HIGH BASKET with both rear corner bumpers on the walls. Geometry only; no bounce or tumble"
   },
   "hit_obs": {
    "low": 0.99,
    "mid": 1,
    "high": 1,
    "status": "assumed",
-   "why": "scripts/flight.py on this concept's flight.json: drop in the OBSERVATION ZONE from the intake claw. Geometry only; no bounce or tumble"
+   "why": "scripts/flight.py on this concept's flight.json: put into the OBSERVATION ZONE from the intake claw. Geometry only; no bounce or tumble"
   }
  },
  "plan": [
