@@ -57,3 +57,7 @@ All other listed stock is 420 mm (16.5 in) or shorter. The longest is REV-41-143
 6. **Wheel surfaces (R201, p97)**: the 90 mm Traction Wheel (REV-41-1354-PK2) and the grip wheels (REV-41-1267, REV-41-2150-PK4, REV-41-2702-PK4) are traction devices. R201 bars surface features that damage TILE, and gives high-traction wheels as examples of damaging ones. The wheel surface data is not in the facts: **needs datasheet**.
 7. **Hub port counts**: Table 12-3 gives load limits per port (2 motors per motor port, 2 servos per servo port). The number of ports per hub is not in the facts: **needs datasheet**.
 8. **Parts list hygiene**: the Expansion Hub row in `parts.csv` has a blank category. Every row has a part number.
+
+## Settled later, by the main session
+
+**REV-41-3334 passes R502.** REV's page gives 13.5 kg-cm (1.32 Nm) of stall torque, 0.14 s per 60 degrees and a 2.1 A stall at 6 V. The manual's formula (0.25 x stall torque x no-load speed) makes that 2.5 W, against limits of 8 W and 4 A. A team must bring this page to inspection, because the manual's example list doesn't name this servo. Source: https://docs.revrobotics.com/rev-crossover-products/servo/smart-robot-servo-v2/srs-v2-specifications
