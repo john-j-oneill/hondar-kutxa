@@ -1,10 +1,81 @@
-{"modules": {"intake": {"path": "../cad", "rest": "start", "drop": ["bench *", "M3 x 30 screw bench*", "base plate*", "*to base*", "FLOWER*"]},
-             "launcher": {"path": "launcher/cad", "rest": "idle"},
-             "drive": {"path": "drive/cad", "rest": "idle"},
-             "electronics": {"path": "electronics/cad", "rest": "idle"}},
- "poses": {"start": {"intake": "start", "launcher": "idle", "drive": "idle", "electronics": "idle"},
-           "full": {"intake": "full", "launcher": "idle", "drive": "idle", "electronics": "idle"}},
- "start": ["start"],
- "wheels": ["drive: *wheel*"],
- "count": {"motors": "REV-41-(1600|1291)", "servos": "REV-41-3334"},
- "ok": []}
+{
+ "modules": {
+  "intake": {
+   "path": "../cad",
+   "rest": "start",
+   "drop": [
+    "bench *",
+    "M3 x 30 screw bench*",
+    "base plate*",
+    "*to base*",
+    "FLOWER*",
+    "launcher motor (direct drive)",
+    "launcher grip wheel",
+    "flywheel backplate",
+    "hood half L",
+    "hood half R",
+    "release sensor (hood, launcher stage)",
+    "deck plate (ends at x 1.2, layout had 3.0)",
+    "side rail L (ends at x 1.2, layout had 3.0)",
+    "side rail R (ends at x 3.0)",
+    "drive motor L",
+    "drive motor R",
+    "drive grip wheel L",
+    "drive grip wheel R",
+    "top sign post"
+   ]
+  },
+  "launcher": {
+   "path": "launcher/cad",
+   "rest": "idle"
+  },
+  "drive": {
+   "path": "drive/cad",
+   "rest": "idle",
+   "drop": [
+    "*(stand-in)"
+   ]
+  },
+  "electronics": {
+   "path": "electronics/cad",
+   "rest": "idle"
+  }
+ },
+ "poses": {
+  "start": {
+   "intake": "start",
+   "launcher": "idle",
+   "drive": "idle",
+   "electronics": "idle"
+  },
+  "full": {
+   "intake": "full",
+   "launcher": "idle",
+   "drive": "idle",
+   "electronics": "idle"
+  },
+  "open": {
+   "intake": "open",
+   "launcher": "idle",
+   "drive": "idle",
+   "electronics": "idle"
+  },
+  "door_open": {
+   "intake": "door_open",
+   "launcher": "idle",
+   "drive": "idle",
+   "electronics": "idle"
+  }
+ },
+ "start": [
+  "start"
+ ],
+ "wheels": [
+  "drive: *wheel*"
+ ],
+ "count": {
+  "motors": "REV-41-(1600|1291|1300)",
+  "servos": "REV-41-3334"
+ },
+ "ok": []
+}

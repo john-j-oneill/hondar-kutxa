@@ -1,4 +1,4 @@
-# Stage 5: stopped halfway. hive-tips can't score as designed.
+# Stage 5: stopped halfway: hive-tips can't score as designed.
 
 **Don't build or print this robot.** Its launcher can't throw a ball, and its lift drops balls beside the magazine. Both faults come from how the parts are arranged in the concept, so better parts won't fix them. Nothing has been built or tested.
 
@@ -23,7 +23,7 @@
 | Launcher | 0 problems | 0.08 kg, 4 h | Can't throw |
 | **Total** | | **3.1 kg, 102 h** | |
 
-The four modules haven't been joined and checked as one robot, and the five whole-robot reviews weren't run.
+Joined by the main session with `scripts/robot.py`: 454 parts, no overlaps in 4 positions (start, full, gate open, door open), 17.8 x 17.8 x 17.2 in against 18, about 7.5 kg (partly guessed). Priced parts come to $1,054 with nothing owned, and the smallest items have no price. The five whole-robot reviews weren't run. The parts fit together; the robot still can't score.
 
 ## What the pipeline learned
 
@@ -31,6 +31,6 @@ The four modules haven't been joined and checked as one robot, and the five whol
 - The integrator overlaps its plan with the finished CAD before anyone draws, and gives each module its share of the size limit. Two modules had come out too big for the 18 in limit.
 - Designers say what presses a piece against its wheel, and reviewers check it. That would have stopped this design in stage 2.
 
-## Decided without the coach
+## Why it stopped here
 
-- Stage 5 stopped after the modules were drawn. Joining, reviews, build guide and code would have described a robot that can't score.
+- The run stopped after the modules were drawn, and the coach then chose to end it with a report. Reviews, a build guide and code would have described a robot that can't score.

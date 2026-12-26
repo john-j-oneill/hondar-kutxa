@@ -1,0 +1,45 @@
+part,pieces,listing,price_usd,pack_qty,packs_to_buy
+94459A140 M3 brass heat-set insert,4,94459A140,12.00,50.0,1
+FIT0224 M3 x 8 truss (assumed fit),5,FIT0224,11.95,1.0,5
+"G5339582 M3 x 16 socket head (cut to 10, assumed)",1,G5339582,2.89,50.0,1
+G5346327,4,G5346327,3.09,50.0,1
+M3 grub screw,4,,,,
+M3 grub screw (buy),14,,,,
+"M3 heat-set insert (AndyMark, 4.0 hole)",17,,,,
+M3 nut,4,,,,
+M3 nut (FIT0224 kit),14,,,,
+M3 screw,71,,,,
+M3 screw (FIT0224 kit),34,,,,
+M3 screw (buy),6,,,,
+M3 x 10 screw,4,,,,
+M3 x 6 set screw (not yet priced),2,,,,
+M3 x 8 screw,14,,,,
+M3-heat-set-insert,85,,,,
+REV-31-1302,1,REV-31-1302,60.00,1.0,1
+REV-31-1387,1,REV-31-1387,13.00,1.0,1
+REV-31-1557 Color Sensor V3,2,REV-31-1557,20.75,1.0,2
+REV-31-1595,1,REV-31-1595,375.00,1.0,1
+REV-41-1190,4,REV-41-1190-PK2,31.00,2.0,2
+REV-41-1267,2,REV-41-1267,7.75,1.0,3
+"REV-41-1267 90 mm grip wheel, 5 mm bore",1,REV-41-1267,7.75,1.0,3
+REV-41-1300 Core Hex,1,REV-41-1300,32.00,1.0,1
+REV-41-1326,8,REV-41-1326-PK12,5.00,12.0,2
+REV-41-1326 flanged bush (turns on the shaft in its seat),7,REV-41-1326-PK12,5.00,12.0,2
+REV-41-1327,4,REV-41-1327-PK10,9.75,10.0,2
+REV-41-1327 collar,14,REV-41-1327-PK10,9.75,10.0,2
+REV-41-1327-PK10 shaft collar,1,,,,
+REV-41-1339 15T,4,REV-41-1339-PK4,6.00,4.0,1
+REV-41-1347,2,REV-41-1347-PK4,12.50,4.0,1
+"REV-41-1347 75 mm 5 mm hex, cut to 1.2 in",2,REV-41-1347-PK4,12.50,4.0,1
+REV-41-1348,4,,,,
+REV-41-1362 cut 4.8 in,1,REV-41-1362-PK4,23.25,4.0,1
+REV-41-1362 cut 7.0 in,1,REV-41-1362-PK4,23.25,4.0,1
+REV-41-1362 cut 9.0 in,1,REV-41-1362-PK4,23.25,4.0,1
+REV-41-1365 #25 chain,3,REV-41-1365,19.00,1.0,5
+"REV-41-1365 #25 chain, wrap arc (assumed)",2,REV-41-1365,19.00,1.0,5
+REV-41-1600,2,REV-41-1600,50.00,1.0,3
+"REV-41-1600 UltraPlanetary, 0 cartridges",1,REV-41-1600,50.00,1.0,3
+REV-41-1820 25T double arm,1,REV-41-1820,7.75,1.0,1
+REV-41-2150 1 in grip wheel,1,REV-41-2150-PK4,13.00,4.0,1
+REV-41-3334 Smart Robot Servo V2 with ears,1,REV-41-3334,32.50,1.0,1
+am-chain-attachment-link-25,6,,,,

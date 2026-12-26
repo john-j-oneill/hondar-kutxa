@@ -1,0 +1,128 @@
+{
+ "size_in": {
+  "start": [
+   17.8,
+   17.84,
+   17.16
+  ],
+  "full": [
+   17.8,
+   17.84,
+   17.16
+  ],
+  "open": [
+   17.8,
+   17.84,
+   17.16
+  ],
+  "door_open": [
+   17.8,
+   17.84,
+   17.16
+  ]
+ },
+ "limits_in": {
+  "start_in": [
+   18,
+   18,
+   18
+  ],
+  "max_in": [
+   18,
+   24,
+   29
+  ]
+ },
+ "mass_kg": 7.54,
+ "centre_of_mass_mm": [
+  -9.8,
+  25.7,
+  123.4
+ ],
+ "tips_at_g": {
+  "front": 0.86,
+  "back": 1.28,
+  "right": 1.9,
+  "left": 1.74
+ },
+ "mass_guessed_from_steel": [
+  [
+   128,
+   "intake: lift return strand (#25 chain)"
+  ],
+  [
+   128,
+   "intake: lift carry strand (#25 chain)"
+  ],
+  [
+   102,
+   "intake: lift top sprocket 15T"
+  ],
+  [
+   102,
+   "intake: lift chain 2 sprocket 15T"
+  ],
+  [
+   102,
+   "intake: lift bottom sprocket 15T"
+  ],
+  [
+   102,
+   "intake: intake sprocket 15T"
+  ],
+  [
+   82,
+   "intake: nose colour sensor REV-31-1557"
+  ],
+  [
+   57,
+   "intake: intake grip wheel"
+  ],
+  [
+   57,
+   "electronics: main switch"
+  ],
+  [
+   47,
+   "intake: intake shaft"
+  ],
+  [
+   41,
+   "launcher: hood colour sensor REV-31-1557"
+  ],
+  [
+   36,
+   "intake: lift bottom shaft"
+  ]
+ ],
+ "count": {
+  "motors": 4,
+  "servos": 1
+ },
+ "parts_usd": 1053.98,
+ "outside_budget_usd": 0,
+ "unpriced": [
+  "M3 screw (FIT0224 kit)",
+  "M3 grub screw (buy)",
+  "M3 heat-set insert (AndyMark, 4.0 hole)",
+  "M3 screw (buy)",
+  "am-chain-attachment-link-25",
+  "M3 nut (FIT0224 kit)",
+  "REV-41-1327-PK10 shaft collar",
+  "M3 x 6 set screw (not yet priced)",
+  "M3-heat-set-insert",
+  "M3 screw",
+  "REV-41-1348",
+  "M3 grub screw",
+  "M3 nut",
+  "M3 x 8 screw",
+  "M3 x 10 screw"
+ ],
+ "filament": {
+  "PETG": {
+   "grams": 3109,
+   "usd": null
+  }
+ },
+ "problems": []
+}
