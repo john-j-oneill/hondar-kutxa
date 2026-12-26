@@ -1,84 +1,37 @@
-# Mechanism review — flower-claim (stage 3, kill round)
+# Mechanism review — flower-claim v2.3 (recheck after the layout round)
 
-Independent recomputation in `/tmp/flower_check.py` (the concept's own script was not used or trusted).
-Tags: **[S]** sourced fact/inventory · **[C]** computed here · **[A]** assumed. gaps.md "Until then"
-lines followed; ball masses unknown [gaps#5], so inertia is bounded by solid-sphere (5/7) and
-thin-shell (3/5) cases. Units inches/s unless noted.
+Units inches and degrees unless noted. Tags: **[S]** sourced, **[C]** computed here (my own script, not the concept's), **[A]** assumed. I re-derived the hit rates, the wall ride-over, the bore window, the reach and the gear forces. I did not re-derive the arm moments (6.70 and 4.02 N·m): `layout.json` has no part masses, so I took them from `poses.py` and checked only the conversion to motor torque. `flight.py` was run on `flight.json` with `flight_shared.json`.
 
-**Checks that passed [C from S]:** STOW 16.7×13.2×16.94 fits the 18³ cube; max-in top 28.4 ≤ 29
-[robot-22] (0.6 margin); PLACE reach R≈20.6–20.9 vs 23.0 cap; motors 4/4, servos 2/4 [brief-05/06];
-slot excludes two-ball pass (3.9 < 2×2.95 and < 2×3.75) [field-52 + gaps#5]; largest panel 248.9 mm
-fits the 256 bed (7.1 mm margin, warp risk); fuse 4×4.4=17.6 < 20 A; 2:1 elbow gears in stock;
-assembly order plausible. gaps#10 (pass-under ≤28): head top 28.4 exceeds the line, but the
-wall-to-wall path never passes under the HIVE frame — verify the route plan.
+## Numbers to look up first (missing from `inventory/`)
 
-**Findings, worst first.**
+1. **Rated torque or tooth strength of REV-41-1332 (30T) and REV-41-1335 (60T) plastic gears.** Not in `inventory/`. The 30T pinion on the Core HEX output carries 2.07 N·m (shoulder hold, static) and 2.23 N·m (elbow, at PLACE) [C]. That is 184 and 199 N tangential on a 22.5 mm pitch circle. The design fails if the rating is below about 2.1 N·m (shoulder) or 2.3 N·m (elbow).
+2. **REV-41-3334 rotation range.** Not in `motor_specs.csv`. The blade needs 231° of its 270° (assumed) [A]. The design fails below 231°, and then needs the crank-slider.
+3. **Ball masses** (gaps #5). Cargo scales every moment. The design uses 60 g per NECTAR [A].
 
-1. **NECTAR dump misses the bore at every specified tilt.** Max-NECTAR clean-entry corridor is
-   **0.14 in wide** (centre u∈[−0.125,+0.015] from B; Ø4.0 [field-52/59], backstop face 1.89
-   [field-67]) [C]. The specified −8…−10° dump tilt on the 7.4° ramp rolls the ball 3.63 in → exit
-   **21–24.5 in/s** (≥16 even with level head) → landing **u=+0.5…+1.6** [C]: the forward edge meets
-   the backstop inner face near the ring plane at ~1.2 m/s; roll-in vs bounce-out is untested and
-   silent [gaps#7]. The concept's "exit ≤0.3 in/s, drift ≤0.033" claim [L84] describes pre-positioned
-   POLLEN on a closed tongue — it cannot apply to a rolled NECTAR. Driver aim offset (~0.9 in accepted,
-   L143) and stand-off c∈[2,5]±2 [gaps#9] alone exceed the corridor. **Smallest fix:** ramp ≤3.5–4°
-   and release without dump tilt → u≈−0.1…+0.1, inside the corridor but with zero tolerance margin
-   [C]; the robust fix is a vertical trap-release over the bore centre (tongue as trap).
+`motor_specs.csv` also contradicts itself for REV-41-3334. The note gives 13.5 kg·cm and 1.638 N·m at 7.4 V, but 13.5 kg·cm is 1.324 N·m. The stall figure used (1.324) follows the first number. The wrist margin (0.19 needed) holds either way.
 
-2. **SCOOP capture is impossible as specified.** At −45° nose-down [concept.json] the capture ramp
-   becomes a 52.4° face against gravity; climb ≥2.9 in → entry speed **≥37–44 in/s** (full toe→nest
-   path ≈57) vs the direct-drive no-load rim cap **≤23.2 in/s** [S L26-31: 125 rpm × 11.13 in ÷60],
-   and loaded is slower [C]. With the gate open there is also a 3.9-in throat void under the described
-   contact path — the ball drops through the throat at any pitch [C]. **Smallest fix:** close the gate
-   as the scoop floor and approach level/nose-up: climb 1.12 in → entry 22.8–24.9 in/s vs cap 23.2 →
-   margin **0.93–1.02×** — no margin even after the fix; needs geared-up drive or impact-assisted
-   capture, settled only by the concept's own bench-scoop test (unproven #1, "no success rate claimed").
+## Earlier findings, now
 
-3. **The POLLEN queue feeds only 1 of its 3 balls.** Side-by-side span 8.85 in vs slot y-width 3.9
-   [L59-61]: side balls (centres y=±2.95) rest on solid floor ≥1.0 in beyond the slot edge and nothing
-   feeds them laterally (wrist only pitches; the ramp runs fore-aft) [C]. The sketch puts POLLEN at
-   x=6.05, so even the centre ball does not reach the slot at level head without a tilt that would
-   release the NECTAR first (order lost). Single-file does not fit at max diameter (8.85 > ramp+slot
-   8.5) and collides with the nest [C]; and any ball rolling the full ramp exits ≥16 in/s → lands
-   u≈+0.5, outside the POLLEN corridor (+0.415). Only a ball pre-positioned on the tongue drops clean
-   — and only one ball can be there. **Smallest fix:** re-layout the queue single-file over the tongue
-   with sequential release; coupled to finding 1's trap-release.
+1. **NECTAR dump misses the bore.** Fixed in the mechanism: the release is vertical from a closed-panel lane, with no ramp and no dump tilt. The accuracy problem remains. See new finding 1.
+2. **SCOOP capture needs 37–44 in/s.** Fixed: closed panels form the floor, and capture is a reverse at about 5 in/s with no entry speed. Reversing two balls is still untested (bench #3).
+3. **POLLEN queue feeds one of three.** Moot: there is no queue. One lane ball and three rack balls are hand-loaded, and POLLEN is never scored.
+4. **Blade hangs in the scoring volume.** Fixed: the blade is a linear pusher at head level, z 23.8 to 25.0, above the ring top (21.5) and the backstop top (22.75) [S, layout.json].
+5. **Actuator specs missing.** Partly fixed. The gas spring is gone and the shoulder is 4:1, share 0.65. The elbow is 2:1, share 0.70 (the earlier 1.10× is gone). The wrist servo is now in `motor_specs.csv`. Still open: numbers 1 to 3 above.
+6. **Tongue tolerance stack.** Moot, since the tongue is gone. The head floor (23.80) clears the single +1 backstop top (23.75) by 0.05 [C]. The double +1 top (24.75) reaches the head by 0.95. Still standing: new finding 5.
 
-4. **The open gate blade hangs inside the scoring volume.** The ~3.9-in blade hinged at the slot rear
-   edge (x=7.45) must rotate ≥90° to uncover the slot → it hangs from z=23.8 down to z≈19.9, 0.05 in
-   off the bore's field-side wall, tip 1.6 in below the ring top — inside the scoring volume during
-   every drop [score-35]; a perfectly centred max NECTAR (surface at u=−2.0) grazes the blade plane
-   (u=−1.95) [C]. A front hinge instead intersects the backstop solid. The sketch also draws the ramp
-   at 20.6° (pixels) vs its own 7.4° comment, and the gate hinge at the wrong x — built-from-sketch
-   yields the wrong funnel. **Smallest fix:** side-sliding or >100° swing-clear blade; check the open
-   state against the Ø4.0 × (z 21.5–22.75) envelope; correct the SVG to its comments.
+## New findings, worst first
 
-5. **Actuator specs are missing exactly where margins are thin.** Elbow CARRY demand 5.24 N·m ÷2 ÷0.9
-   = 2.91 vs 3.2 N·m stall [S dimensions.csv] → **1.10×**; break-even payload 57 g/ball, masses unknown
-   [gaps#5]; the library has no continuous-torque figure. Hard stops carry pose gravity [robot-18], so
-   holding is defensible, but motion margin is thin and unverifiable. Wrist servo REV-41-3334:
-   dimensions only [S]; static demand 0.47 N·m [L49]; needs a datasheet showing stall ≥~1.4 N·m at
-   6 V (hub supplies 5 V [robot-91]) and legality ≤8 W / ≤4 A stall [robot-86/87] — below that it
-   fails. Shoulder gas spring has no part number; at 0% assist the structural margin is 3.2/3.2 = 1.00×.
-   **Smallest fix:** obtain the servo datasheet, a spring part number, and ball masses before stage 4.
+1. **A drop hits the bore 4 to 11 percent of the time.** The window for the centre of a NECTAR is [−0.125, +0.015] for the largest ball (0.14 wide), [−0.20, +0.09] for the mid ball (0.29 wide), from the Ø4.0 ring and the backstop face at 1.89 [S field-52/67, C]. Stand-off error is 1.5 one sigma for a rookie driver [A, flight_shared]. `flight.py` gives hit rates of 0.04 low, 0.07 mid, 0.20 high. My Gaussian check gives 0.04 at 1.5 in and 0.11 at 0.5 in for the largest ball [C]. Fix: a passive stand-off registration (a stop that makes the stand-off repeatable to about ±0.1 in). Whether it is legal to touch the FLOWER is a rules question, not checked here. That is not a small change in this design, so this is not a kill by the numbers.
+2. **The stop wall sits below a NECTAR's centre, so a NECTAR can ride over it.** `layout.json` gives the wall as 0.07 × 8.4 × 1.5, standing on the lane floor. The top is 1.5 above the floor [S]. A NECTAR's centre is 1.73 to 1.88 above the floor [S]. The concept's claim that the crown stands 0.12 above a seated max ball is not in `layout.json`. Ride-over needs a horizontal push of 1.5 N (min), 2.0 N (mid) or 2.9 N (max) [C]. A position-holding blade servo can push with up to its stall of about 52 N at its 1.0 in radius [C]. Fix: make the stop wall at least 1.95 above the floor. That adds 0.45 in, and PLACE high becomes 28.5, inside 29 [C].
+3. **The head reaches past the field limit used in the flight model.** The stop wall's front face is 1.94 ahead of the aperture centre in `layout.json` [C]. The flight file uses 2.16. At PLACE, the head front is at x 142.85 against `nearest_x` 142: 0.85 over, or 1.1 over on the flight file's figure. A centred max NECTAR needs about 1.9 in of stop, so no aperture-over-bore layout of this head meets 142. If `nearest_x` is a rule, the concept fails as drawn. This is a coach and rules decision, not a mechanism fix.
+4. **Hold torque sits on bought 30T pinions with no rating.** See the first missing number. Fix: if the rating is short, put a hard stop at PLACE so the post carries the hold (the concept's own method), or use a stronger pinion.
+5. **The head can land on a double-high backstop.** The head bottom (23.80) meets a backstop top at 24.75 by 0.95 [C]. Scoring contact is legal [S match-72], but it can move the stand-off that finding 1 needs. Test on the match-day flower (T405).
+6. **Rack balls overhang the rear deck edge by 0.75 (still standing).** `layout.json` puts the rack at x −6.6 and the deck edge at −7.25, so the POLLEN reaches −8.0 [C]. Fix: a rear pocket on the rear crossbar.
 
-6. **Worst-case tolerance stack cannot be cleared under the height cap.** Tongue lowest 23.25 vs
-   backstop top 22.75: −0.5 interference at single +1 (acknowledged); double +1 [field-01/02] → −1.5;
-   raising the head to clear puts its top at exactly 29.0 = the cap [robot-22] → no margin left [C].
-   Stand-off could be c=1 (gaps#9 ±2 on the picture-read ~3): chamfer–wall clearance is already −0.45
-   at c=2 [L142]. Printed play (~0.02 in) plus unquantified arm flex add scatter to a 0.14-in corridor.
-   **Smallest fix:** state tongue retraction that clears +2-in backstop or document accepting single-+1;
-   measure flex on the bench.
-
-Nothing above is unfixable by numbers alone, so this is not a kill — but findings 1–3 mean the
-scoring hand-over as drawn cannot place all four pieces, and each "smallest fix" still lands on a
-bench test the concept already lists as unproven.
+Not checked: whether the route passes under the HIVE frame, since the PLACE head is 28.08 high against the 28 pass-under line (gaps #10). The concept says it does not; I did not check the field geometry.
 
 **Verdict:** fix
-**Most likely failure:** the NECTAR dump — rolled release lands 0.5–1.6 in past the bore centre and
-meets the backstop/ring structure near the ring plane at ~1 m/s, so the scoring ball bounces out
-silently or rides the rim instead of entering the 0.14-in clean-entry corridor.
-**Cheapest test that would settle it:** one bench drop-rig run — print the Fig 9-12 ring/backstop
-section to size, load real (or replica-for-geometry) balls in the as-designed queue, cycle gate-open →
-POLLEN dribble → dump tilt for the NECTAR, 50 drops per size, recording one-at-a-time feeds and every
-landing point; it settles findings 1, 3 and (blade left open) 4 in a single setup.
+
+**Most likely failure:** the drop misses the bore. A rookie's stand-off error of about 1.5 in puts roughly 9 drops in 10 off a 0.14 to 0.29 in window, and the ball lands on the backstop or outside the ring.
+
+**Cheapest test that would settle it:** a drop rig with a printed Ø4.0 ring and backstop face at 1.89, 50 drops of a real max NECTAR at aim errors of 0, ±0.1 and ±0.2 to measure the window. Then 20 rookie parkings at PLACE, measuring where each drop lands. Ask the coach to decide whether `nearest_x` 142 is a rule (finding 3) before the rig is built.
