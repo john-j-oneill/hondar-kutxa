@@ -58,26 +58,16 @@
    "ratio": 1,
    "needs_rpm": 9.4,
    "needs_nm": 0.018
-  },
-  {
-   "job": "blade pusher: 4.04 in stroke [C geometry_check sec 2] along the printed rail; 1.0 in radius, 231 deg of servo travel",
-   "qty": 1,
-   "part": "candidate REV-41-3334 Smart Robot Servo V2 - same spec line; REQUIRED linear travel is 4.04 in + margin vs a 5.0 in printed rail envelope [C/A]; if the servo stroke falls short (datasheet needed), drive it through a printed crank-slider or buy a linear actuator - re-run geometry if the envelope grows",
-   "spec": "REV-41-3334",
-   "ratio": 1,
-   "needs_rpm": 19.3,
-   "needs_nm": 0.026
   }
  ],
  "path": [
-  "setup (t0): four preloads on the robot - A,B,C in the printed deck rack pockets, D lying in the head lane under the CLOSED trap panels = exactly 4 contacts with own-side preloads on our side [S score-10/11, match-39, field-78]; controlled count is 4, at the match-51 cap [S match-51/98]. Nothing rests on a tile, so no field ball is controlled.",
-  "staging drop (field piece D leaves control): head at the drop pose (wrist x 6.5, z 7.65; floor 4.45 above the tiles, over the deck front edge), panels open; D falls 4.45 in at ~58 in/s onto tiles ahead of the chassis, landing centred (x -66, y 1.59) with 0.51 in clearance to the chassis front face [C]; resting on tiles it is NOT controlled any more [S match-98]; the wrist stays at z 7.65 while the head folds, since the drop pose is already clear of the deck.",
-  "staging offload: the driver hand-places preload A from the rack onto a tile beside the robot - LEGALITY FLAG (no fact covers post-start handling of preloads; match-90 is the NECTAR analogue); controlled count falls to 2 so the two NECTAR captures cannot exceed the cap. Fallback plan skips this and the second capture: flat 2 scored instead of 4.",
-  "chime -> capture (field to robot): an own-colour driver places N1 at (-66,29) and N2 at (-66,37) on the LOADING ZONE tile before any robot contact [S match-90]; the robot deploys the scoop and reverses ~11.3 in total: N1 climbs the 19.1-deg printed wedge ramp and seats against the stop wall (centre bore-relative +1.82, upper margin to the backstop plane a constant 0.07 in for every ball size [C]); N2 climbs behind it - the carry chain [wall][N1][N2][blade at rest] fits inside the 8.4-in head [C geometry_check sec 2]; controlled = 4, at cap.",
-  "forward run to the FLOWER: route (-66,21) -> (-56,6) -> park clears the abandoned D by >= 0.80 in (chassis AABB, sampled every 0.25 in [C]); at PLACE the robot centre stands 10.0 in field-side of the left FLOWER bore [S field-66 + A], head floor plane z 23.80 clears the worst single-extreme backstop top 23.75 by 0.05 in [C].",
-  "score element 1 (robot to field): trap panels open; N1 falls ~19.9 in at ~124 in/s [C] through the 4.0-in bore [S field-52/59] and comes to rest at least partly between the top (21.5) and middle rings [S score-35, field-69] - the FIRST element in, so it is the bottom-most qualifying NECTAR of our colour in that flower (Fig 10-5 release order).",
-  "score element 2: the blade pushes N2 forward 4.04 in (0.32 in air gap + 3.71 in push [C]) until it lies fully over the aperture; N2 then falls ~17.4 in onto N1 - an N-on-N stack whose top stays 10+ in below the 21.5-in top ring [C geometry_check sec 3]; both elements are at least partly between the rings, so both score in the owned FLOWER [S score-39/55]; points are booked by the match model, not claimed here.",
-  "end of match: B and C remain in the rack (controlled = 2); they are never placed - the rack is preload insurance for match-39 contacts, not a carry queue."
+  "setup (t0): four preloads on the robot - A,B,C in the printed rack pockets on the rear shelf and deck, D lying in the head lane under the CLOSED trap panels = exactly 4 contacts with own-side preloads on our side [S score-10/11, match-39, field-78]; controlled count is 4, at the match-51 cap [S match-51/98]. Nothing rests on a tile, so no field ball is controlled.",
+  "staging drop (robot-only, no driver contact [S match-85, match-42]): head at the drop pose (wrist x 6.5, z 7.65; floor 4.45 above the tiles, over the deck front edge); panels open; D falls 4.45 in at ~58 in/s onto tiles ahead of the chassis, landing centred (x -66, y 1.59) with 0.51 in clearance [C]; resting on tiles it is NOT controlled [S match-98]; the controlled count falls to 3 (A, B, C). A is never handled by the drive team.",
+  "LZ pickup (human, before any robot contact [S match-90]): an own-colour driver places ONE NECTAR (N1) on the LOADING ZONE tile in front of the scoop; N2 is not used in this plan.",
+  "capture (LZ tile -> lane): the robot deploys the scoop and reverses ~5.1 in; N1 climbs the 19.1-deg printed wedge and seats against the stop wall at the front of the lane (centre bore-relative +0.02 [C]); the controlled count is 4 (A, B, C, N1), at the cap [S match-51]. The wall is 2.1 in high, so a seated NECTAR cannot ride over it [C].",
+  "forward run to the FLOWER: route (-66,21) -> (-56,6) -> park, with the chassis corner 0.8 in from the resting D [C]; a touch re-herds D = fifth controlled element [S match-98, match-51]. Not fixed: the corner sweep under yaw is not sampled (driving objection 2).",
+  "score (robot to field): park with the head against the FLOWER backstop (registration, untested); trap panels open; N1 falls 19.85 in from the lane floor at ~124 in/s [C] through the 4.0-in bore [S field-52/59] and comes to rest at least partly between the top (21.5) and middle rings [S score-35, field-69]; it is the only element, so it is the only ownership test [S score-39].",
+  "end of match: A, B, C remain controlled (controlled = 3 after the release); none is placed; the robot is in STOW on its hard stops, controlled elements at rest [S score-25]."
  ],
  "bought": [
   {
@@ -173,7 +163,7 @@
  ],
  "printed": [
   {
-   "what": "head floor plate with aperture, panel pockets and blade rail bosses (8.57 x 8.40 in, largest single print)",
+   "what": "head floor plate with aperture, panel pockets (8.57 x 8.40 in, largest single print)",
    "qty": 1,
    "grams": 180
   },
@@ -181,26 +171,6 @@
    "what": "sliding trap panels (3.82 x 1.95 in each, symmetric leaves)",
    "qty": 2,
    "grams": 30
-  },
-  {
-   "what": "blade pusher (1.20 x 7.40 in face)",
-   "qty": 1,
-   "grams": 25
-  },
-  {
-   "what": "blade pusher rail (5.0 x 1.2 in envelope)",
-   "qty": 1,
-   "grams": 30
-  },
-  {
-   "what": "mouth wedge with 19.1-deg ramp (1.70 x 7.80 in)",
-   "qty": 1,
-   "grams": 60
-  },
-  {
-   "what": "deck rack pocket ring (3 pocket seats for preloads A,B,C)",
-   "qty": 1,
-   "grams": 40
   },
   {
    "what": "arm links: 4 (upper arm and forearm, both sides), 11.5 x 0.3 x 0.8 in section",
@@ -236,16 +206,36 @@
    "what": "wrist forks (2, 3.6 in long, at the wrist front, outside the head)",
    "qty": 2,
    "grams": 20
+  },
+  {
+   "what": "mouth wedge with 19.1-deg ramp (1.70 x 7.80 in)",
+   "qty": 1,
+   "grams": 60
+  },
+  {
+   "what": "stop wall 2.1 in tall (0.07 x 8.4 in), on the front of the head plate",
+   "qty": 1,
+   "grams": 25
+  },
+  {
+   "what": "rear shelf, cantilevered 1.0 in past the rear deck edge, carries the rack balls (1.2 x 11.0 x 0.2 in)",
+   "qty": 1,
+   "grams": 40
+  },
+  {
+   "what": "shoulder hard stops, one on each post top (1.5 x 0.6 x ~0.5 in), at STOW and SCOOP",
+   "qty": 2,
+   "grams": 8
   }
  ],
  "software": [
   "arcade drive for the two front-axle motors; rear axle passive",
   "pose state machine STOW / DROP / SCOOP / CARRY / PLACE: driver-commanded targets for shoulder and elbow (motors) plus wrist pitch (servo); all bounded by printed hard stops so gravity loads sit on stops, not motor current [S robot-18]",
-  "trap sequencing: panels CLOSED at t0 (D rides on the closed leaves as continuous floor), OPEN only at the drop pose (after the wrist lift) and at PLACE; CLOSED again for staging and capture so a seated NECTAR always rests on solid floor",
-  "blade sequencing: rest face at s = -4.0 in head-local; single push stroke of 4.04 in at PLACE after N1 has released; return to rest",
   "calibration constants measured on the match-day flower (task T405): backstop face position and top height (single-extreme worst 23.75 vs double-extreme window 24.75), pipe outer diameter (park distance D = 10.0 in nominal, 10.5 in sensitivity case), LZ tile placement line for the human",
   "no autonomous scoring and no claimed speeds, success rates or point totals - the driver times every maneuver; the match model books the points",
-  "drop-pose guard: DROP is at wrist z 7.65 (floor 4.45 over the deck front edge), so the head cannot fold back until the wrist is back at z 7.65 or higher"
+  "drop-pose guard: DROP is at wrist z 7.65 (floor 4.45 over the deck front edge), so the head cannot fold back until the wrist is back at z 7.65 or higher",
+  "trap sequencing: panels CLOSED at t0 and during the staging drop and capture (a seated NECTAR rests on solid floor); OPEN only at the drop pose (for D) and at PLACE (for N1)",
+  "registration: the driver drives the head into the FLOWER backstop before release; no software gate, and no AUTO action on the flower"
  ],
  "airborne": true
 }

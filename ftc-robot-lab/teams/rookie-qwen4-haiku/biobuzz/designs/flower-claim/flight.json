@@ -1,16 +1,12 @@
 {"shots": [
-  {"name": "N1 drop, first element into the owned FLOWER (lane to bore)", "piece": "nectar", "target": "flower_top",
+  {"name": "N1 drop into the owned FLOWER, released by eye at PLACE (lane to bore)", "piece": "nectar", "target": "flower_top",
    "height_in": 25.6, "angle_deg": -90, "speed_in_s": 0, "ahead_in": 2.16, "behind_in": 16.4,
    "stands": [
-     {"name": "PLACE, aperture centre over bore", "x": 140.91},
-     {"name": "1 in field-side of PLACE", "x": 139.91},
-     {"name": "2 in field-side of PLACE", "x": 138.91}
+     {"name": "PLACE by eye, aperture centre over bore", "x": 140.91}
    ]},
-  {"name": "N2 drop, second element onto N1 (lane to bore)", "piece": "nectar", "target": "flower_top",
-   "height_in": 25.6, "angle_deg": -90, "speed_in_s": 0, "ahead_in": 2.16, "behind_in": 16.4,
+  {"name": "N1 drop, head registered on the FLOWER backstop (assumed repeatable to 0.1 in; untested)", "piece": "nectar", "target": "flower_top",
+   "height_in": 25.6, "angle_deg": -90, "speed_in_s": 0, "ahead_in": 1.87, "behind_in": 16.4,
    "stands": [
-     {"name": "PLACE, aperture centre over bore", "x": 140.91},
-     {"name": "1 in field-side of PLACE", "x": 139.91},
-     {"name": "2 in field-side of PLACE", "x": 138.91}
+     {"name": "PLACE, wall touches backstop (N1 seated centre on the bore)", "x": 141.02, "distance_in": 0.1}
    ]}
 ]}

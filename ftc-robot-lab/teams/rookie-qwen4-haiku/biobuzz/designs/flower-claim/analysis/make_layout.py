@@ -9,7 +9,7 @@ posts at the arm sides, the shoulder motor above the posts, and elbow gears betw
 The rear axle is two stubs so the folded head can pass between them. The poses come from poses.py.
 Run scripts/layout.py afterwards: it reports what is still wrong.
 """
-import copy, json, sys
+import copy, json, math, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -28,6 +28,7 @@ S = P.S
 j0 = P.joints("start")
 E0, W_ = j0["E"], j0["W"]
 ARM_LEN = P.L1
+FA_Y = 5.0           # forearm sides, outboard of the upper arm (4.5) so the links fold past each other at STOW
 
 
 def at3(x, y, z):
@@ -61,13 +62,13 @@ fa_mid = ((E0[0] + W_[0]) / 2, (E0[1] + W_[1]) / 2)
 for side, y in (("L", YA), ("R", -YA)):
     byname[f"upper arm link {side}"].update(size=[ARM_LEN, 0.3, 0.8], at=at3(ua_mid[0], y, ua_mid[1]),
                                           rot=[0, round(-j0["alpha"], 4), 0], moves=["shoulder"])
-    byname[f"forearm link {side}"].update(size=[ARM_LEN, 0.3, 0.8], at=at3(fa_mid[0], y, fa_mid[1]),
+    byname[f"forearm link {side}"].update(size=[ARM_LEN, 0.3, 0.8], at=at3(fa_mid[0], FA_Y * (1 if y > 0 else -1), fa_mid[1]),
                                         rot=[0, round(-j0["beta"], 4), 0], moves=["elbow", "shoulder"])
-    byname[f"wrist fork {side}"].update(size=[0.4, 0.3, 3.6], at=at3(W_[0] + 1.2, y, W_[1] - 1.8),
+    byname[f"wrist fork {side}"].update(size=[0.4, 0.3, 3.6], at=at3(W_[0] + 1.2, FA_Y * (1 if y > 0 else -1), W_[1] - 1.8),
                                         moves=["wrist", "elbow", "shoulder"], basis="assumed")
 
-ARM_PIN = 2 * YA + 0.6
-byname["shoulder axle"].update(at=at3(0, 0, S[1]), len=ARM_PIN, moves=["shoulder"])
+ARM_PIN = 2 * FA_Y + 0.6
+byname["shoulder axle"].update(at=at3(0, 0, S[1]), len=2 * YA + 0.4, moves=["shoulder"])
 byname["elbow pin"].update(at=at3(E0[0], 0, E0[1]), len=ARM_PIN, moves=["elbow", "shoulder"])
 byname["wrist pin"].update(at=at3(W_[0], 0, W_[1]), len=ARM_PIN, moves=["wrist", "elbow", "shoulder"])
 byname["wrist pin"]["ok_with"] = {"wrist fork L": "pin through fork", "wrist fork R": "pin through fork",
@@ -78,6 +79,13 @@ byname["elbow pin"]["ok_with"] = {"upper arm link L": "pin through link", "upper
 byname["shoulder axle"]["ok_with"] = {"shoulder tower": "axle through post top",
                                       "shoulder tower R": "axle through post top",
                                       "upper arm link L": "axle through link", "upper arm link R": "axle through link"}
+
+byname["upper arm link L"]["ok_with"] = {"shoulder axle": "axle through link", "elbow pin": "pin through link",
+                                        "shoulder tower": "link pivots on post top"}
+byname["upper arm link R"]["ok_with"] = {"shoulder axle": "axle through link", "elbow pin": "pin through link",
+                                        "shoulder tower R": "link pivots on post top"}
+byname["forearm link L"]["ok_with"] = {"wrist pin": "pin through link", "elbow pin": "pin through link"}
+byname["forearm link R"]["ok_with"] = {"wrist pin": "pin through link", "elbow pin": "pin through link"}
 
 # shoulder: two posts at the arm sides (the head passes over y = 0, so no tower there)
 byname["shoulder tower"].update(at=at3(0, YA, 5.625), size=[0.59, 0.59, 3.25],
@@ -102,8 +110,8 @@ remove("elbow pinion 30T b")
 remove("elbow gear 60T b")
 
 # wrist servo: outside each fork, on the wrist axis; its ears above it
-byname["wrist servo"].update(at=at3(W_[0], 5.2, W_[1]), moves=["elbow", "shoulder"])
-byname["wrist servo ears"].update(at=at3(W_[0], 5.2, W_[1] + 0.91), moves=["elbow", "shoulder"], ok_with={})
+byname["wrist servo"].update(at=at3(W_[0], 5.7, W_[1]), moves=["elbow", "shoulder"])
+byname["wrist servo ears"].update(at=at3(W_[0], 5.7, W_[1] + 0.91), moves=["elbow", "shoulder"], ok_with={})
 
 # chassis: rear wheels and axle stubs at -7.0; rails and deck to match
 RA = P.REAR_AXLE
@@ -117,21 +125,50 @@ for name in ("left rail", "right rail"):
     byname[name].update(size=[13.75, 0.5, 3.0], at=at3(-0.375, byname[name]["at"][1], 2.5))
 byname["deck plate"].update(size=[13.75, 11.0, 0.2], at=at3(-0.375, 0, 3.9))
 
+for name in ("blade pusher", "blade rail L", "blade rail R", "blade servo", "blade servo ears",
+             "NECTAR N2 lane", "NECTAR N2 tile", "NECTAR N2 flower"):
+    remove(name)
+# switch: off the centre line, below the head's sweep, clear of the front motors and the battery
+byname["switch and bracket"]["at"] = at3(3.5, -3.6, 2.5)
+
+# stop wall: 2.1 in above the floor, so a seated max NECTAR (centre 1.88 above the floor) cannot ride over it
+WALL_TOP = 2.1
+byname["stop wall"].update(size=[0.07, 8.4, WALL_TOP], at=at3(W0[0] + 3.73, 0, W0[1] - 3.2 + WALL_TOP / 2))
+
+# rear shelf: the rack balls sit on it, 1 in past the rear deck edge, bolted to the deck plate (0.2 in overlap)
+add_like("deck plate", "rear shelf", size=[1.2, 11.0, 0.2], at=at3(-7.65, 0, 3.9), basis="assumed", moves=[],
+         ok_with={"deck plate": "shelf bolted to the deck plate edge"})
+byname["deck plate"]["ok_with"] = {"rear shelf": "shelf bolted to the deck plate edge"}
+
+# hard stop, from the STOW arm: the upper arm rests on a block at each post at STOW and SCOOP.
+# No stop at PLACE: the arm passes through vertical on the way from DROP, so a stop there would block the sweep.
+ua_under = lambda x: S[1] + x * math.tan(math.radians(j0["alpha"])) - 0.4 / abs(math.cos(math.radians(j0["alpha"])))
+st_x0, st_x1 = -2.6, -1.0
+st_top = ua_under(-1.0)   # the flat top touches the underside at its front edge, x -1.0
+add_like("shoulder tower", "shoulder stop L", size=[st_x1 - st_x0, 0.6, st_top - S[1]],
+         at=at3((st_x0 + st_x1) / 2, YA, S[1] + (st_top - S[1]) / 2), basis="assumed", moves=[],
+         ok_with={})
+add_like("shoulder tower", "shoulder stop R", size=[st_x1 - st_x0, 0.6, st_top - S[1]],
+         at=at3((st_x0 + st_x1) / 2, -YA, S[1] + (st_top - S[1]) / 2), basis="assumed", moves=[],
+         ok_with={})
+byname["shoulder tower"]["ok_with"] = {"shoulder axle": "axle through post top", "upper arm link L": "link pivots on post top"}
+byname["shoulder tower R"]["ok_with"] = {"shoulder axle": "axle through post top", "upper arm link R": "link pivots on post top"}
+
 # rack: on the deck at the rear, clear of the head and the mouth wedge
 byname["ball B rack"]["at"] = at3(-6.6, 5.1, 5.4)
 byname["ball C rack"]["at"] = at3(-6.6, -5.1, 5.4)
 byname["ball A rack"]["at"] = at3(-6.6, 0, 5.4)
 
 # trap and blade servos: long axis across the robot, so the rear end stays behind the blade's rest face
-for name in ("trap servo", "blade servo"):
+for name in ("trap servo",):
     byname[name].update(size=[0.79, 1.58, 1.72], at=at3(W0[0] - 5.2, byname[name]["at"][1], byname[name]["at"][2]))
-for name in ("trap servo ears", "blade servo ears"):
+for name in ("trap servo ears",):
     byname[name].update(size=[0.79, 2.15, 0.1], at=at3(W0[0] - 5.2, byname[name]["at"][1], byname[name]["at"][2]))
 
+# SCOOP: the one NECTAR waits on the LZ tile, behind the mouth (N1 is the only capture)
 # SCOOP capture balls: on the tiles, just behind the mouth wedge, not under the folded head
 xs = P.POSES["scoop"][0]
 byname["NECTAR N1 tile"]["at"] = at3(xs - 8.0, 0, 1.8)
-byname["NECTAR N2 tile"]["at"] = at3(xs - 11.6, 0, 1.8)
 
 
 def pose_moves(name):
@@ -147,11 +184,20 @@ for name in P.POSES:
     new = {}
     if name != "start":
         new["moves"] = pose_moves(name)
-        for trap in ("trapL", "trapR", "blade"):
+        for trap in ("trapL", "trapR"):
             if trap in old.get("moves", {}):
                 new["moves"][trap] = old["moves"][trap]
-    if "hide" in old:
-        new["hide"] = old["hide"]
+    # hand-overs, one ball state per pose: D lane -> D tile (drop); N1 LZ tile -> N1 lane (capture) -> N1 flower (release)
+    FLOWER = ["flower backstop", "flower top ring", "flower middle ring", "flower lower ring", "NECTAR N1 flower"]
+    hide = {
+        "start": FLOWER + ["NECTAR N1 lane", "NECTAR N1 tile", "POLLEN D tile"],
+        "drop": FLOWER + ["POLLEN D lane", "NECTAR N1 lane", "NECTAR N1 tile"],
+        "half": FLOWER + ["POLLEN D lane", "NECTAR N1 lane", "NECTAR N1 tile"],
+        "scoop": FLOWER + ["POLLEN D lane", "NECTAR N1 lane"],
+        "place": ["NECTAR N1 tile", "POLLEN D lane", "NECTAR N1 flower", "POLLEN D tile"],
+        "score": ["NECTAR N1 lane", "NECTAR N1 tile", "POLLEN D lane", "POLLEN D tile"],
+    }[name]
+    new["hide"] = hide
     poses[name] = new
 
 # ok_with only names parts that exist, and only real joints: drop entries left over from v2.2

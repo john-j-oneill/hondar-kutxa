@@ -47,7 +47,10 @@
     13.75,
     11.0,
     0.2
-   ]
+   ],
+   "ok_with": {
+    "rear shelf": "shelf bolted to the deck plate edge"
+   }
   },
   {
    "name": "rear crossbar",
@@ -311,8 +314,8 @@
    "shape": "box",
    "at": [
     3.5,
-    0,
-    3.12
+    -3.6,
+    2.5
    ],
    "basis": "sourced",
    "size": [
@@ -443,8 +446,9 @@
     "shoulder"
    ],
    "ok_with": {
-    "forearm link L": "elbow joint",
-    "elbow pin": "pin through link"
+    "shoulder axle": "axle through link",
+    "elbow pin": "pin through link",
+    "shoulder tower": "link pivots on post top"
    }
   },
   {
@@ -453,7 +457,7 @@
    "shape": "box",
    "at": [
     -3.7646,
-    4.5,
+    5.0,
     11.6146
    ],
    "basis": "assumed",
@@ -472,9 +476,8 @@
     "shoulder"
    ],
    "ok_with": {
-    "upper arm link L": "elbow joint",
-    "elbow pin": "pin through link",
-    "wrist pin": "pin through link"
+    "wrist pin": "pin through link",
+    "elbow pin": "pin through link"
    }
   },
   {
@@ -501,8 +504,9 @@
     "shoulder"
    ],
    "ok_with": {
-    "forearm link R": "elbow joint",
-    "elbow pin": "pin through link"
+    "shoulder axle": "axle through link",
+    "elbow pin": "pin through link",
+    "shoulder tower R": "link pivots on post top"
    }
   },
   {
@@ -511,7 +515,7 @@
    "shape": "box",
    "at": [
     -3.7646,
-    -4.5,
+    -5.0,
     11.6146
    ],
    "basis": "assumed",
@@ -530,9 +534,8 @@
     "shoulder"
    ],
    "ok_with": {
-    "upper arm link R": "elbow joint",
-    "elbow pin": "pin through link",
-    "wrist pin": "pin through link"
+    "wrist pin": "pin through link",
+    "elbow pin": "pin through link"
    }
   },
   {
@@ -546,7 +549,7 @@
    ],
    "basis": "sourced",
    "d": 0.2,
-   "len": 9.6,
+   "len": 9.4,
    "axis": "y",
    "moves": [
     "shoulder"
@@ -588,7 +591,7 @@
    ],
    "basis": "sourced",
    "d": 0.2,
-   "len": 9.6,
+   "len": 10.6,
    "axis": "y",
    "moves": [
     "elbow",
@@ -642,7 +645,7 @@
    "shape": "box",
    "at": [
     0.4,
-    5.2,
+    5.7,
     7.65
    ],
    "basis": "sourced",
@@ -662,7 +665,7 @@
    "shape": "box",
    "at": [
     0.4,
-    5.2,
+    5.7,
     8.56
    ],
    "basis": "assumed",
@@ -688,7 +691,7 @@
    ],
    "basis": "sourced",
    "d": 0.2,
-   "len": 9.6,
+   "len": 10.6,
    "axis": "y",
    "moves": [
     "wrist",
@@ -708,7 +711,7 @@
    "shape": "box",
    "at": [
     1.6,
-    4.5,
+    5.0,
     5.85
    ],
    "basis": "assumed",
@@ -729,7 +732,7 @@
    "shape": "box",
    "at": [
     1.6,
-    -4.5,
+    -5.0,
     5.85
    ],
    "basis": "assumed",
@@ -862,15 +865,15 @@
    "group": "intake",
    "shape": "box",
    "at": [
-    4.1304,
+    4.13,
     0,
-    5.2203
+    5.5
    ],
    "basis": "sourced",
    "size": [
     0.07,
     8.4,
-    1.5
+    2.1
    ],
    "moves": [
     "wrist",
@@ -902,76 +905,6 @@
     "elbow",
     "shoulder"
    ]
-  },
-  {
-   "name": "blade pusher",
-   "group": "intake",
-   "shape": "box",
-   "at": [
-    -4.0246,
-    0,
-    5.0703
-   ],
-   "basis": "sourced",
-   "size": [
-    0.4,
-    7.4,
-    1.2
-   ],
-   "moves": [
-    "blade",
-    "wrist",
-    "elbow",
-    "shoulder"
-   ]
-  },
-  {
-   "name": "blade rail L",
-   "group": "printed",
-   "shape": "box",
-   "at": [
-    -1.7246,
-    4.05,
-    5.0703
-   ],
-   "basis": "sourced",
-   "size": [
-    5.0,
-    0.3,
-    1.2
-   ],
-   "moves": [
-    "wrist",
-    "elbow",
-    "shoulder"
-   ],
-   "ok_with": {
-    "head plate rear": "rail sits on plate"
-   }
-  },
-  {
-   "name": "blade rail R",
-   "group": "printed",
-   "shape": "box",
-   "at": [
-    -1.7246,
-    -4.05,
-    5.0703
-   ],
-   "basis": "sourced",
-   "size": [
-    5.0,
-    0.3,
-    1.2
-   ],
-   "moves": [
-    "wrist",
-    "elbow",
-    "shoulder"
-   ],
-   "ok_with": {
-    "head plate rear": "rail sits on plate"
-   }
   },
   {
    "name": "trap servo",
@@ -1016,71 +949,11 @@
    ]
   },
   {
-   "name": "blade servo",
-   "group": "servo",
-   "shape": "box",
-   "at": [
-    -4.8,
-    -2.8,
-    5.3303
-   ],
-   "basis": "sourced",
-   "size": [
-    0.79,
-    1.58,
-    1.72
-   ],
-   "moves": [
-    "wrist",
-    "elbow",
-    "shoulder"
-   ]
-  },
-  {
-   "name": "blade servo ears",
-   "group": "servo",
-   "shape": "box",
-   "at": [
-    -4.8,
-    -2.8,
-    6.2403
-   ],
-   "basis": "assumed",
-   "size": [
-    0.79,
-    2.15,
-    0.1
-   ],
-   "moves": [
-    "wrist",
-    "elbow",
-    "shoulder"
-   ]
-  },
-  {
    "name": "NECTAR N1 lane",
    "group": "ball",
    "shape": "sphere",
    "at": [
     2.2254,
-    0,
-    6.2703
-   ],
-   "basis": "sourced",
-   "d": 3.6,
-   "moves": [
-    "wrist",
-    "elbow",
-    "shoulder"
-   ],
-   "color": "#c0392b"
-  },
-  {
-   "name": "NECTAR N2 lane",
-   "group": "ball",
-   "shape": "sphere",
-   "at": [
-    -1.5246,
     0,
     6.2703
    ],
@@ -1138,19 +1011,6 @@
    "color": "#c0392b"
   },
   {
-   "name": "NECTAR N2 tile",
-   "group": "ball",
-   "shape": "sphere",
-   "at": [
-    -21.8,
-    0,
-    1.8
-   ],
-   "basis": "sourced",
-   "d": 3.6,
-   "color": "#c0392b"
-  },
-  {
    "name": "NECTAR N1 flower",
    "group": "ball",
    "shape": "sphere",
@@ -1158,19 +1018,6 @@
     10.0,
     0,
     5.75
-   ],
-   "basis": "computed",
-   "d": 3.6,
-   "color": "#c0392b"
-  },
-  {
-   "name": "NECTAR N2 flower",
-   "group": "ball",
-   "shape": "sphere",
-   "at": [
-    10.0,
-    0,
-    9.35
    ],
    "basis": "computed",
    "d": 3.6,
@@ -1271,6 +1118,62 @@
     "right rail": "axle through rail bearing",
     "rear wheel R": "axle through hub"
    }
+  },
+  {
+   "name": "rear shelf",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -7.65,
+    0,
+    3.9
+   ],
+   "basis": "assumed",
+   "size": [
+    1.2,
+    11.0,
+    0.2
+   ],
+   "moves": [],
+   "ok_with": {
+    "deck plate": "shelf bolted to the deck plate edge"
+   }
+  },
+  {
+   "name": "shoulder stop L",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -1.8,
+    4.5,
+    7.4852
+   ],
+   "basis": "assumed",
+   "size": [
+    1.6,
+    0.6,
+    0.4703168133712037
+   ],
+   "ok_with": {},
+   "moves": []
+  },
+  {
+   "name": "shoulder stop R",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -1.8,
+    -4.5,
+    7.4852
+   ],
+   "basis": "assumed",
+   "size": [
+    1.6,
+    0.6,
+    0.4703168133712037
+   ],
+   "ok_with": {},
+   "moves": []
   }
  ],
  "poses": {
@@ -1280,13 +1183,10 @@
     "flower top ring",
     "flower middle ring",
     "flower lower ring",
-    "NECTAR N1 lane",
-    "NECTAR N2 lane",
-    "POLLEN D tile",
-    "NECTAR N1 tile",
-    "NECTAR N2 tile",
     "NECTAR N1 flower",
-    "NECTAR N2 flower"
+    "NECTAR N1 lane",
+    "NECTAR N1 tile",
+    "POLLEN D tile"
    ]
   },
   "drop": {
@@ -1347,13 +1247,10 @@
     "flower top ring",
     "flower middle ring",
     "flower lower ring",
+    "NECTAR N1 flower",
     "POLLEN D lane",
     "NECTAR N1 lane",
-    "NECTAR N2 lane",
-    "NECTAR N1 tile",
-    "NECTAR N2 tile",
-    "NECTAR N1 flower",
-    "NECTAR N2 flower"
+    "NECTAR N1 tile"
    ]
   },
   "half": {
@@ -1400,14 +1297,10 @@
     "flower top ring",
     "flower middle ring",
     "flower lower ring",
+    "NECTAR N1 flower",
     "POLLEN D lane",
     "NECTAR N1 lane",
-    "NECTAR N2 lane",
-    "POLLEN D tile",
-    "NECTAR N1 tile",
-    "NECTAR N2 tile",
-    "NECTAR N1 flower",
-    "NECTAR N2 flower"
+    "NECTAR N1 tile"
    ]
   },
   "scoop": {
@@ -1454,13 +1347,9 @@
     "flower top ring",
     "flower middle ring",
     "flower lower ring",
-    "POLLEN D lane",
-    "NECTAR N1 lane",
-    "NECTAR N2 lane",
-    "POLLEN D tile",
     "NECTAR N1 flower",
-    "NECTAR N2 flower",
-    "ball A rack"
+    "POLLEN D lane",
+    "NECTAR N1 lane"
    ]
   },
   "place": {
@@ -1503,13 +1392,10 @@
     }
    },
    "hide": [
-    "POLLEN D lane",
-    "POLLEN D tile",
     "NECTAR N1 tile",
-    "NECTAR N2 tile",
+    "POLLEN D lane",
     "NECTAR N1 flower",
-    "NECTAR N2 flower",
-    "ball A rack"
+    "POLLEN D tile"
    ]
   },
   "score": {
@@ -1563,23 +1449,13 @@
       -1.95,
       0
      ]
-    },
-    "blade": {
-     "move": [
-      4.04,
-      0,
-      0
-     ]
     }
    },
    "hide": [
-    "POLLEN D lane",
     "NECTAR N1 lane",
-    "NECTAR N2 lane",
-    "POLLEN D tile",
     "NECTAR N1 tile",
-    "NECTAR N2 tile",
-    "ball A rack"
+    "POLLEN D lane",
+    "POLLEN D tile"
    ]
   }
  }

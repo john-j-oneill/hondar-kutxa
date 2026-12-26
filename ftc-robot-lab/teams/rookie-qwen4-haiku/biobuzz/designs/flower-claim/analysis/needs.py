@@ -21,7 +21,7 @@ G = 9.81
 MOVE_S = 2.0          # assumed: a full-range driver move takes 2 s
 EFF = 0.9             # assumed: efficiency of one printed 30T:60T stage (concept.md)
 WHEEL_IN = 90 / 25.4  # REV-41-1354
-PINION_IN = 1.0       # assumed: servo output radius for the trap and blade (both are 1.0 in)
+PINION_IN = 1.0       # assumed: servo output radius for the trap panels (1.0 in)
 
 
 def up(x, step):
@@ -59,12 +59,9 @@ rows["wrist"] = dict(needs_rpm=up(180 / 360 / MOVE_S * 60, 0.1),
                      needs_nm=up(wr_nm * 2, 0.01),
                      note=f"worst {wr_nm:.2f} N m at {worst_wr}, x2 dynamic assumed")
 f_trap = 0.3 * 2 * 0.060 * G                      # friction on the two NECTARs, mu 0.3, 60 g each (assumed)
-rows["trap"] = dict(needs_rpm=up(rpm := (1.95 / PINION_IN) / MOVE_S * 60 / (2 * math.pi), 0.1),
+rows["trap"] = dict(needs_rpm=up((1.95 / PINION_IN) / MOVE_S * 60 / (2 * math.pi), 0.1),
                     needs_nm=up(f_trap * PINION_IN * 0.0254 * 2, 0.001),
-                    note=f"friction {f_trap:.2f} N, pinion {PINION_IN} in, x2 safety; 1.95 in leaf travel")
-rows["blade"] = dict(needs_rpm=up((4.04 / PINION_IN) / MOVE_S * 60 / (2 * math.pi), 0.1),
-                     needs_nm=up(1.0 * PINION_IN * 0.0254, 0.001),
-                     note=f"1.0 N assumed push, pinion {PINION_IN} in; 4.04 in stroke")
+                    note=f"friction {f_trap:.2f} N, pinion {PINION_IN} in, x2 safety; 1.95 in leaf travel = 112 deg of the 270 deg default")
 
 for n in names:
     m = M[n]
@@ -79,10 +76,11 @@ print(f"sensitivity: with 1.0 kg of cargo (v2.2 stress case), elbow at {worst_el
 if "--write" in sys.argv:
     path = folder / "concept.json"
     c = json.loads(path.read_text())
-    first = {"drive": "drive", "shoulder": "shoulder", "elbow": "elbow", "wrist": "wrist", "twin-panel": "trap", "blade": "blade"}
-    ratios = {"drive": 1, "shoulder": 4, "elbow": 2, "wrist": 1, "trap": 1, "blade": 1}
+    first = {"drive": "drive", "shoulder": "shoulder", "elbow": "elbow", "wrist": "wrist", "twin-panel": "trap"}
+    ratios = {"drive": 1, "shoulder": 4, "elbow": 2, "wrist": 1, "trap": 1}
     spec = {"drive": "REV-41-1300", "shoulder": "REV-41-1300", "elbow": "REV-41-1300",
-            "wrist": "REV-41-3334", "trap": "REV-41-3334", "blade": "REV-41-3334"}
+            "wrist": "REV-41-3334", "trap": "REV-41-3334"}
+    c["servos"] = [m for m in c["servos"] if not m["job"].startswith("blade")]
     for m in c["motors"] + c["servos"]:
         key = next(v for k, v in first.items() if m["job"].lower().startswith(k))
         m["spec"], m["ratio"] = spec[key], ratios[key]

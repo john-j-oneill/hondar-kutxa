@@ -5,7 +5,7 @@
 
 Panels: side view at PLACE (main), side view at STOW, side view at SCOOP, top view at PLACE. Parts are the
 layout's bounding boxes; the two arm links are drawn as lines between the joints, since they are tilted.
-Piece path (dashed red): N1 falls through the bore; N2 is pushed over the aperture and falls onto it.
+Piece path (dashed red): N1 falls through the bore (one NECTAR per trip).
 """
 import json, sys
 from pathlib import Path
@@ -117,11 +117,7 @@ def dashed(ox, oy):
     # N1: fall through the bore at x 10.0, from the lane (floor 23.80 + 1.80)
     out.append(f'<line x1="{sx(ox, 9.9):.1f}" y1="{sy(oy, 25.6):.1f}" x2="{sx(ox, 9.9):.1f}" y2="{sy(oy, 5.75):.1f}" '
                f'stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>')
-    # N2: pushed from the lane to over the aperture, then down onto N1
-    out.append(f'<line x1="{sx(ox, 6.1):.1f}" y1="{sy(oy, 25.6):.1f}" x2="{sx(ox, 10.1):.1f}" y2="{sy(oy, 25.6):.1f}" '
-               f'stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>')
-    out.append(f'<line x1="{sx(ox, 10.1):.1f}" y1="{sy(oy, 25.6):.1f}" x2="{sx(ox, 10.1):.1f}" y2="{sy(oy, 9.35):.1f}" '
-               f'stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>')
+
 
 
 W, H = 1500, 1000
@@ -156,10 +152,10 @@ out.append(f'<text x="{220}" y="{880 + 12}" font-size="10"></text>')
 legend = [
     "drive: 2 x Core HEX on the front axle, passive rear axle as two stubs at y +/-5.55, wheels at x 6.0 and -7.0",
     "shoulder: Core HEX + two 30T:60T stages (4:1) on posts at y +/-4.5; elbow: Core HEX + one stage (2:1)",
-    "arm: two links at y +/-4.5 (outside the 8.4 in head); wrist pin across them; forks at the wrist front",
-    "wrist servo outside each fork (y +/-5.2); head: flat lane, twin panels, stop wall, blade rail",
-    "trap servo and blade servo (y +/-2.8, rotated, rear of the head); rack balls on the deck at the rear",
-    "dashed red: piece path. N1 falls through the 4.0 in bore; N2 is pushed over the aperture and falls onto N1.",
+    "arm: upper arm at y +/-4.5, forearm outboard at y +/-5.0 (outside the 8.4 in head); forks at the wrist front",
+    "wrist servo outside the forks (y +5.7); head: flat lane, twin panels, 2.1 in stop wall",
+    "trap servo (rotated, rear of the head); rack balls on a rear shelf; hard stops on the posts at STOW",
+    "dashed red: piece path of N1, which falls through the 4.0 in bore (one NECTAR per trip; the blade is gone).",
     "Angles and points: the table in concept.md (Poses); all positions from analysis/poses.py and layout.json.",
 ]
 for i, t in enumerate(legend):
