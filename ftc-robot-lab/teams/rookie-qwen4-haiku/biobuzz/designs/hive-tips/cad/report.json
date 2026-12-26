@@ -1,6 +1,10 @@
 {
  "printer": "Bambu P2S",
- "total": {},
+ "total": {
+  "printed_parts": 44,
+  "grams": 1759,
+  "hours": 61.2
+ },
  "problems": [],
  "notes": [
   "close: magazine side wall L (port cut t 9.1-12.1) to S1 blade and side tab, 0.0 mm",
@@ -18,7 +22,9 @@
     6.3
    ],
    "overhang_mm2": 0,
-   "file": "base-plate-a-bolts-to-board.stl"
+   "file": "base-plate-a-bolts-to-board.stl",
+   "grams": 97.5,
+   "minutes": 154
   },
   {
    "name": "base plate B (bolts to board)",
@@ -30,7 +36,9 @@
     6.4
    ],
    "overhang_mm2": 0,
-   "file": "base-plate-b-bolts-to-board.stl"
+   "file": "base-plate-b-bolts-to-board.stl",
+   "grams": 86.0,
+   "minutes": 140
   },
   {
    "name": "intake motor cradle (on base)",
@@ -42,7 +50,9 @@
     14.5
    ],
    "overhang_mm2": 0,
-   "file": "intake-motor-cradle-on-base.stl"
+   "file": "intake-motor-cradle-on-base.stl",
+   "grams": 31.1,
+   "minutes": 52
   },
   {
    "name": "intake bearing block (inboard, on motor face)",
@@ -54,7 +64,9 @@
     71.8
    ],
    "overhang_mm2": 0,
-   "file": "intake-bearing-block-inboard-on-motor-face.stl"
+   "file": "intake-bearing-block-inboard-on-motor-face.stl",
+   "grams": 60.4,
+   "minutes": 119
   },
   {
    "name": "intake bearing block (outboard, slotted to base)",
@@ -66,7 +78,9 @@
     46.5
    ],
    "overhang_mm2": 0,
-   "file": "intake-bearing-block-outboard-slotted-to-base.stl"
+   "file": "intake-bearing-block-outboard-slotted-to-base.stl",
+   "grams": 18.4,
+   "minutes": 51
   },
   {
    "name": "lift bearing block (inboard, tall, to base)",
@@ -78,7 +92,9 @@
     120.7
    ],
    "overhang_mm2": 91,
-   "file": "lift-bearing-block-inboard-tall-to-base.stl"
+   "file": "lift-bearing-block-inboard-tall-to-base.stl",
+   "grams": 66.3,
+   "minutes": 149
   },
   {
    "name": "lift bearing block (outboard) and standoff to side plate",
@@ -90,7 +106,9 @@
     33.0
    ],
    "overhang_mm2": 0,
-   "file": "lift-bearing-block-outboard-and-standoff-to-side-plate.stl"
+   "file": "lift-bearing-block-outboard-and-standoff-to-side-plate.stl",
+   "grams": 11.8,
+   "minutes": 36
   },
   {
    "name": "lift top bearing block (two seats, 2.0 in apart, slotted to side plate)",
@@ -102,7 +120,9 @@
     74.9
    ],
    "overhang_mm2": 64,
-   "file": "lift-top-bearing-block-two-seats-2-0-in-apart-slotted-to-side-plate.stl"
+   "file": "lift-top-bearing-block-two-seats-2-0-in-apart-slotted-to-side-plate.stl",
+   "grams": 43.6,
+   "minutes": 99
   },
   {
    "name": "lift flight carry 1",
@@ -114,7 +134,9 @@
     29.5
    ],
    "overhang_mm2": 0,
-   "file": "lift-flight-carry-1.stl"
+   "file": "lift-flight-carry-1.stl",
+   "grams": 4.2,
+   "minutes": 23
   },
   {
    "name": "lift flight carry 2",
@@ -126,7 +148,9 @@
     29.5
    ],
    "overhang_mm2": 0,
-   "file": "lift-flight-carry-2.stl"
+   "file": "lift-flight-carry-2.stl",
+   "grams": 4.2,
+   "minutes": 23
   },
   {
    "name": "lift flight carry 3",
@@ -138,7 +162,9 @@
     29.5
    ],
    "overhang_mm2": 0,
-   "file": "lift-flight-carry-3.stl"
+   "file": "lift-flight-carry-3.stl",
+   "grams": 4.2,
+   "minutes": 23
   },
   {
    "name": "lift flight return 1",
@@ -150,7 +176,9 @@
     24.0
    ],
    "overhang_mm2": 0,
-   "file": "lift-flight-return-1.stl"
+   "file": "lift-flight-return-1.stl",
+   "grams": 3.3,
+   "minutes": 18
   },
   {
    "name": "lift flight return 2",
@@ -162,7 +190,9 @@
     24.0
    ],
    "overhang_mm2": 0,
-   "file": "lift-flight-return-2.stl"
+   "file": "lift-flight-return-2.stl",
+   "grams": 3.3,
+   "minutes": 18
   },
   {
    "name": "lift flight wrap (rest)",
@@ -174,7 +204,9 @@
     30.8
    ],
    "overhang_mm2": 0,
-   "file": "lift-flight-wrap-rest.stl"
+   "file": "lift-flight-wrap-rest.stl",
+   "grams": 4.6,
+   "minutes": 15
   },
   {
    "name": "lift flight wrap (pushing POLLEN off the grip)",
@@ -186,7 +218,9 @@
     20.7
    ],
    "overhang_mm2": 0,
-   "file": "lift-flight-wrap-pushing-pollen-off-the-grip.stl"
+   "file": "lift-flight-wrap-pushing-pollen-off-the-grip.stl",
+   "grams": 4.1,
+   "minutes": 10
   },
   {
    "name": "lift flight carry 3 (on the top wrap, pushing POLLEN over)",
@@ -198,7 +232,9 @@
     39.5
    ],
    "overhang_mm2": 0,
-   "file": "lift-flight-carry-3-on-the-top-wrap-pushing-pollen-over.stl"
+   "file": "lift-flight-carry-3-on-the-top-wrap-pushing-pollen-over.stl",
+   "grams": 5.5,
+   "minutes": 18
   },
   {
    "name": "side plate +Y lower (with base flange)",
@@ -210,7 +246,9 @@
     10.2
    ],
    "overhang_mm2": 0,
-   "file": "side-plate-y-lower-with-base-flange.stl"
+   "file": "side-plate-y-lower-with-base-flange.stl",
+   "grams": 103.8,
+   "minutes": 170
   },
   {
    "name": "side plate +Y upper",
@@ -222,7 +260,9 @@
     177.8
    ],
    "overhang_mm2": 48,
-   "file": "side-plate-y-upper.stl"
+   "file": "side-plate-y-upper.stl",
+   "grams": 181.5,
+   "minutes": 355
   },
   {
    "name": "side plate joint splice bar",
@@ -234,7 +274,9 @@
     20.3
    ],
    "overhang_mm2": 20,
-   "file": "side-plate-joint-splice-bar.stl"
+   "file": "side-plate-joint-splice-bar.stl",
+   "grams": 4.9,
+   "minutes": 13
   },
   {
    "name": "side door (closed)",
@@ -246,7 +288,9 @@
     200.5
    ],
    "overhang_mm2": 0,
-   "file": "side-door-closed.stl"
+   "file": "side-door-closed.stl",
+   "grams": 50.5,
+   "minutes": 122
   },
   {
    "name": "side door (open 90 deg)",
@@ -258,7 +302,9 @@
     185.1
    ],
    "overhang_mm2": 0,
-   "file": "side-door-open-90-deg.stl"
+   "file": "side-door-open-90-deg.stl",
+   "grams": 43.8,
+   "minutes": 102
   },
   {
    "name": "side door stop (open at 90 deg)",
@@ -270,7 +316,9 @@
     182.2
    ],
    "overhang_mm2": 40,
-   "file": "side-door-stop-open-at-90-deg.stl"
+   "file": "side-door-stop-open-at-90-deg.stl",
+   "grams": 43.4,
+   "minutes": 97
   },
   {
    "name": "side plate -Y lower (magazine bracket, with base flange)",
@@ -282,7 +330,9 @@
     10.2
    ],
    "overhang_mm2": 0,
-   "file": "side-plate-y-lower-magazine-bracket-with-base-flange.stl"
+   "file": "side-plate-y-lower-magazine-bracket-with-base-flange.stl",
+   "grams": 103.5,
+   "minutes": 164
   },
   {
    "name": "magazine bracket (wall R to side plate -Y)",
@@ -294,7 +344,9 @@
     107.3
    ],
    "overhang_mm2": 0,
-   "file": "magazine-bracket-wall-r-to-side-plate-y.stl"
+   "file": "magazine-bracket-wall-r-to-side-plate-y.stl",
+   "grams": 66.4,
+   "minutes": 123
   },
   {
    "name": "ramp bracket (ramp to top shaft collar)",
@@ -306,7 +358,9 @@
     7.6
    ],
    "overhang_mm2": 0,
-   "file": "ramp-bracket-ramp-to-top-shaft-collar.stl"
+   "file": "ramp-bracket-ramp-to-top-shaft-collar.stl",
+   "grams": 0.7,
+   "minutes": 3
   },
   {
    "name": "lift floor rail bridge to top block",
@@ -318,7 +372,9 @@
     20.3
    ],
    "overhang_mm2": 0,
-   "file": "lift-floor-rail-bridge-to-top-block.stl"
+   "file": "lift-floor-rail-bridge-to-top-block.stl",
+   "grams": 1.9,
+   "minutes": 9
   },
   {
    "name": "lift floor rail L lower",
@@ -330,7 +386,9 @@
     118.5
    ],
    "overhang_mm2": 0,
-   "file": "lift-floor-rail-l-lower.stl"
+   "file": "lift-floor-rail-l-lower.stl",
+   "grams": 24.9,
+   "minutes": 61
   },
   {
    "name": "lift floor rail L upper",
@@ -342,7 +400,9 @@
     118.5
    ],
    "overhang_mm2": 0,
-   "file": "lift-floor-rail-l-upper.stl"
+   "file": "lift-floor-rail-l-upper.stl",
+   "grams": 24.9,
+   "minutes": 61
   },
   {
    "name": "lift floor rail R lower",
@@ -354,7 +414,9 @@
     118.5
    ],
    "overhang_mm2": 0,
-   "file": "lift-floor-rail-r-lower.stl"
+   "file": "lift-floor-rail-r-lower.stl",
+   "grams": 24.9,
+   "minutes": 61
   },
   {
    "name": "lift floor rail R upper",
@@ -366,7 +428,9 @@
     118.5
    ],
    "overhang_mm2": 0,
-   "file": "lift-floor-rail-r-upper.stl"
+   "file": "lift-floor-rail-r-upper.stl",
+   "grams": 24.9,
+   "minutes": 61
   },
   {
    "name": "lift inner wall",
@@ -378,7 +442,9 @@
     195.2
    ],
    "overhang_mm2": 0,
-   "file": "lift-inner-wall.stl"
+   "file": "lift-inner-wall.stl",
+   "grams": 50.5,
+   "minutes": 115
   },
   {
    "name": "transfer ramp",
@@ -390,7 +456,9 @@
     15.8
    ],
    "overhang_mm2": 0,
-   "file": "transfer-ramp.stl"
+   "file": "transfer-ramp.stl",
+   "grams": 13.0,
+   "minutes": 28
   },
   {
    "name": "magazine side wall R (1 of 2, notched for the S1 tab)",
@@ -402,7 +470,9 @@
     151.4
    ],
    "overhang_mm2": 18,
-   "file": "magazine-side-wall-r-1-of-2-notched-for-the-s1-tab.stl"
+   "file": "magazine-side-wall-r-1-of-2-notched-for-the-s1-tab.stl",
+   "grams": 60.3,
+   "minutes": 131
   },
   {
    "name": "magazine side wall R (2 of 2)",
@@ -414,7 +484,9 @@
     171.2
    ],
    "overhang_mm2": 18,
-   "file": "magazine-side-wall-r-2-of-2.stl"
+   "file": "magazine-side-wall-r-2-of-2.stl",
+   "grams": 73.6,
+   "minutes": 157
   },
   {
    "name": "magazine side wall L (port cut t 9.1-12.1)",
@@ -426,7 +498,9 @@
     225.4
    ],
    "overhang_mm2": 27,
-   "file": "magazine-side-wall-l-port-cut-t-9-1-12-1.stl"
+   "file": "magazine-side-wall-l-port-cut-t-9-1-12-1.stl",
+   "grams": 110.2,
+   "minutes": 230
   },
   {
    "name": "magazine rear wall",
@@ -438,7 +512,9 @@
     60.2
    ],
    "overhang_mm2": 0,
-   "file": "magazine-rear-wall.stl"
+   "file": "magazine-rear-wall.stl",
+   "grams": 87.9,
+   "minutes": 182
   },
   {
    "name": "magazine front wall (1 of 2)",
@@ -450,7 +526,9 @@
     60.2
    ],
    "overhang_mm2": 0,
-   "file": "magazine-front-wall-1-of-2.stl"
+   "file": "magazine-front-wall-1-of-2.stl",
+   "grams": 58.6,
+   "minutes": 114
   },
   {
    "name": "magazine front wall (2 of 2, port-side relief)",
@@ -462,7 +540,9 @@
     111.0
    ],
    "overhang_mm2": 90,
-   "file": "magazine-front-wall-2-of-2-port-side-relief.stl"
+   "file": "magazine-front-wall-2-of-2-port-side-relief.stl",
+   "grams": 47.6,
+   "minutes": 93
   },
   {
    "name": "magazine top cap (port-side relief)",
@@ -474,7 +554,9 @@
     60.2
    ],
    "overhang_mm2": 0,
-   "file": "magazine-top-cap-port-side-relief.stl"
+   "file": "magazine-top-cap-port-side-relief.stl",
+   "grams": 19.7,
+   "minutes": 40
   },
   {
    "name": "S1 blade and side tab",
@@ -486,7 +568,9 @@
     63.7
    ],
    "overhang_mm2": 0,
-   "file": "s1-blade-and-side-tab.stl"
+   "file": "s1-blade-and-side-tab.stl",
+   "grams": 36.3,
+   "minutes": 88
   },
   {
    "name": "servo post (ear mount, on base)",
@@ -498,7 +582,9 @@
     156.2
    ],
    "overhang_mm2": 0,
-   "file": "servo-post-ear-mount-on-base.stl"
+   "file": "servo-post-ear-mount-on-base.stl",
+   "grams": 34.3,
+   "minutes": 80
   },
   {
    "name": "S1 crank arm (closed)",
@@ -510,7 +596,9 @@
     24.8
    ],
    "overhang_mm2": 1,
-   "file": "s1-crank-arm-closed.stl"
+   "file": "s1-crank-arm-closed.stl",
+   "grams": 5.3,
+   "minutes": 17
   },
   {
    "name": "S1 crank arm (open)",
@@ -522,7 +610,9 @@
     67.7
    ],
    "overhang_mm2": 3,
-   "file": "s1-crank-arm-open.stl"
+   "file": "s1-crank-arm-open.stl",
+   "grams": 6.2,
+   "minutes": 33
   },
   {
    "name": "nose sensor bracket",
@@ -534,7 +624,9 @@
     7.6
    ],
    "overhang_mm2": 0,
-   "file": "nose-sensor-bracket.stl"
+   "file": "nose-sensor-bracket.stl",
+   "grams": 6.8,
+   "minutes": 14
   }
  ],
  "bought": [

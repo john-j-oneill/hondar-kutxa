@@ -137,7 +137,7 @@ def figures(folder, m):
     import cad
     spec, bad = json.loads((folder / "robot.json").read_text()), []
     own = [p for p in m.PARTS if p["kind"] in ("printed", "bought")]
-    report = json.loads((folder / "cad/report.json").read_text())
+    report = json.loads(max((folder / "cad").glob("report*.json"), key=lambda f: f.stat().st_mtime).read_text())   # the run just done, full or --fast
 
     # size in every pose
     lim, sizes = limits(folder), {}

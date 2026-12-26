@@ -3,7 +3,7 @@
 
     python3 scripts/cad.py teams/<TEAM>/<GAME>/designs/<concept> [--fast] [--only TEXT] [--steps]
 
---fast skips slicing. --only checks overlaps for parts whose name has TEXT, and exports nothing.
+--fast skips slicing, and writes report_fast.json instead of report.json. --only checks overlaps for parts whose name has TEXT, and exports nothing.
 --steps writes a STEP file for every pose, not just the first.
 Exits 1 on a problem. Needs build123d, trimesh and, without --fast, prusa-slicer.
 """
@@ -253,7 +253,8 @@ def main(folder, fast=False, only=None, steps=False, m=None):
     done = [r for r in report if "grams" in r]
     total = {"printed_parts": sum(r["qty"] for r in report), "grams": round(sum(r["grams"] * r["qty"] for r in done)),
              "hours": round(sum(r["minutes"] * r["qty"] for r in done) / 60, 1)} if not fast else {}
-    (cad / "report.json").write_text(json.dumps({"printer": bed["name"], "total": total, "problems": bad, "notes": notes, "printed": report,
+    keep = cad / ("report_fast.json" if fast else "report.json")   # a quick run has no weights, so it leaves the full report alone
+    keep.write_text(json.dumps({"printer": bed["name"], "total": total, "problems": bad, "notes": notes, "printed": report,
         "bought": [{k: p.get(k) for k in ("name", "part", "basis")} for p in parts if p["kind"] == "bought"]}, indent=1) + "\n")
     print(f"{len(parts)} parts, {len(poses)} poses", total or "(not sliced)")
     print("\n".join(notes))
