@@ -16,6 +16,7 @@ Include:
 - every motor with its gearbox, servo, wheel, hub, the battery, the switch, both robot signs and any sensor, even where the concept only mentions it. Count them against `concept.json`.
 - frame members, plates, rollers, ramps, trays, arms, hoods and guards, each as one or a few solids. Gears, chain runs and shafts as thin solids where they need room.
 - the game pieces it holds, in their places, and one being picked up
+- a game piece at every step of its path, from pickup to scoring, above all where one mechanism hands it to the next. The script finds overlaps, not gaps: check yourself that each part ends where the next one starts, and that something moves the piece all the way.
 - the part of the field it works against, placed where the concept says the robot stands
 - poses: `start`, `full`, each scoring position, each pickup position, and a halfway point of every large movement
 
