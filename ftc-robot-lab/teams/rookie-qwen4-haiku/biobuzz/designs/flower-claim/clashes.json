@@ -1,0 +1,510 @@
+[
+ {
+  "parts": [
+   "deck plate",
+   "wrist fork L"
+  ],
+  "poses": {
+   "start": 0.02,
+   "drop": 0.01
+  }
+ },
+ {
+  "parts": [
+   "deck plate",
+   "wrist fork R"
+  ],
+  "poses": {
+   "start": 0.02,
+   "drop": 0.01
+  }
+ },
+ {
+  "parts": [
+   "deck plate",
+   "POLLEN D lane"
+  ],
+  "poses": {
+   "start": 0.68
+  }
+ },
+ {
+  "parts": [
+   "front motor L",
+   "head plate front L"
+  ],
+  "poses": {
+   "start": 1.3
+  }
+ },
+ {
+  "parts": [
+   "front motor L",
+   "trap panel L"
+  ],
+  "poses": {
+   "start": 0.22
+  }
+ },
+ {
+  "parts": [
+   "front motor R",
+   "head plate front R"
+  ],
+  "poses": {
+   "start": 1.3
+  }
+ },
+ {
+  "parts": [
+   "front motor R",
+   "trap panel R"
+  ],
+  "poses": {
+   "start": 0.22
+  }
+ },
+ {
+  "parts": [
+   "battery",
+   "head plate rear"
+  ],
+  "poses": {
+   "start": 3.82
+  }
+ },
+ {
+  "parts": [
+   "battery",
+   "mouth wedge"
+  ],
+  "poses": {
+   "start": 2.08
+  }
+ },
+ {
+  "parts": [
+   "battery",
+   "blade pusher"
+  ],
+  "poses": {
+   "start": 0.43
+  }
+ },
+ {
+  "parts": [
+   "deck plate",
+   "head plate rear"
+  ],
+  "poses": {
+   "drop": 0.76
+  }
+ },
+ {
+  "parts": [
+   "deck plate",
+   "mouth wedge"
+  ],
+  "poses": {
+   "drop": 0.21
+  }
+ },
+ {
+  "parts": [
+   "deck plate",
+   "blade pusher"
+  ],
+  "poses": {
+   "drop": 0.53
+  }
+ },
+ {
+  "parts": [
+   "deck plate",
+   "blade rail L"
+  ],
+  "poses": {
+   "drop": 0.25
+  }
+ },
+ {
+  "parts": [
+   "deck plate",
+   "blade rail R"
+  ],
+  "poses": {
+   "drop": 0.25
+  }
+ },
+ {
+  "parts": [
+   "deck plate",
+   "trap servo"
+  ],
+  "poses": {
+   "drop": 0.22
+  }
+ },
+ {
+  "parts": [
+   "deck plate",
+   "blade servo"
+  ],
+  "poses": {
+   "drop": 0.22
+  }
+ },
+ {
+  "parts": [
+   "switch and bracket",
+   "head plate rear"
+  ],
+  "poses": {
+   "drop": 0.85
+  }
+ },
+ {
+  "parts": [
+   "shoulder tower",
+   "head plate rear"
+  ],
+  "poses": {
+   "half": 0.06
+  }
+ },
+ {
+  "parts": [
+   "shoulder tower",
+   "mouth wedge"
+  ],
+  "poses": {
+   "half": 0.09
+  }
+ },
+ {
+  "parts": [
+   "shoulder tower",
+   "blade pusher"
+  ],
+  "poses": {
+   "half": 0.17
+  }
+ },
+ {
+  "parts": [
+   "shoulder bracket",
+   "blade pusher"
+  ],
+  "poses": {
+   "half": 0.04
+  }
+ },
+ {
+  "parts": [
+   "shoulder motor",
+   "trap servo"
+  ],
+  "poses": {
+   "half": 0.07
+  }
+ },
+ {
+  "parts": [
+   "shoulder motor",
+   "trap servo ears"
+  ],
+  "poses": {
+   "half": 0.06
+  }
+ },
+ {
+  "parts": [
+   "ball B rack",
+   "mouth wedge"
+  ],
+  "poses": {
+   "half": 0.15
+  }
+ },
+ {
+  "parts": [
+   "deck plate",
+   "forearm link L"
+  ],
+  "poses": {
+   "scoop": 0.07
+  }
+ },
+ {
+  "parts": [
+   "deck plate",
+   "forearm link R"
+  ],
+  "poses": {
+   "scoop": 0.07
+  }
+ },
+ {
+  "parts": [
+   "deck plate",
+   "wrist servo"
+  ],
+  "poses": {
+   "scoop": 0.29
+  }
+ },
+ {
+  "parts": [
+   "deck plate",
+   "wrist servo ears"
+  ],
+  "poses": {
+   "scoop": 0.02
+  }
+ },
+ {
+  "parts": [
+   "rear crossbar",
+   "blade pusher"
+  ],
+  "poses": {
+   "scoop": 0.39
+  }
+ },
+ {
+  "parts": [
+   "rear crossbar",
+   "blade rail L"
+  ],
+  "poses": {
+   "scoop": 0.07
+  }
+ },
+ {
+  "parts": [
+   "rear crossbar",
+   "blade rail R"
+  ],
+  "poses": {
+   "scoop": 0.07
+  }
+ },
+ {
+  "parts": [
+   "battery",
+   "wrist fork L"
+  ],
+  "poses": {
+   "scoop": 0.11
+  }
+ },
+ {
+  "parts": [
+   "battery",
+   "wrist fork R"
+  ],
+  "poses": {
+   "scoop": 0.11
+  }
+ },
+ {
+  "parts": [
+   "battery",
+   "stop wall"
+  ],
+  "poses": {
+   "scoop": 0.19
+  }
+ },
+ {
+  "parts": [
+   "control hub",
+   "forearm link L"
+  ],
+  "poses": {
+   "scoop": 0.06
+  }
+ },
+ {
+  "parts": [
+   "control hub",
+   "forearm link R"
+  ],
+  "poses": {
+   "scoop": 0.06
+  }
+ },
+ {
+  "parts": [
+   "control hub",
+   "wrist servo"
+  ],
+  "poses": {
+   "scoop": 1.26
+  }
+ },
+ {
+  "parts": [
+   "control hub",
+   "wrist servo ears"
+  ],
+  "poses": {
+   "scoop": 0.07
+  }
+ },
+ {
+  "parts": [
+   "control hub",
+   "wrist pin"
+  ],
+  "poses": {
+   "scoop": 0.08
+  }
+ },
+ {
+  "parts": [
+   "control hub",
+   "wrist fork L"
+  ],
+  "poses": {
+   "scoop": 0.12
+  }
+ },
+ {
+  "parts": [
+   "control hub",
+   "wrist fork R"
+  ],
+  "poses": {
+   "scoop": 0.12
+  }
+ },
+ {
+  "parts": [
+   "ball B rack",
+   "forearm link L"
+  ],
+  "poses": {
+   "scoop": 0.09
+  }
+ },
+ {
+  "parts": [
+   "ball B rack",
+   "forearm link R"
+  ],
+  "poses": {
+   "scoop": 0.09
+  }
+ },
+ {
+  "parts": [
+   "ball B rack",
+   "wrist servo"
+  ],
+  "poses": {
+   "scoop": 0.38
+  }
+ },
+ {
+  "parts": [
+   "ball B rack",
+   "wrist servo ears"
+  ],
+  "poses": {
+   "scoop": 0.07
+  }
+ },
+ {
+  "parts": [
+   "ball C rack",
+   "forearm link L"
+  ],
+  "poses": {
+   "scoop": 0.45
+  }
+ },
+ {
+  "parts": [
+   "ball C rack",
+   "forearm link R"
+  ],
+  "poses": {
+   "scoop": 0.45
+  }
+ },
+ {
+  "parts": [
+   "forearm link L",
+   "head plate rear"
+  ],
+  "poses": {
+   "place": 0.13,
+   "score": 0.13
+  }
+ },
+ {
+  "parts": [
+   "forearm link L",
+   "NECTAR N2 lane"
+  ],
+  "poses": {
+   "place": 0.73
+  }
+ },
+ {
+  "parts": [
+   "forearm link R",
+   "head plate rear"
+  ],
+  "poses": {
+   "place": 0.13,
+   "score": 0.13
+  }
+ },
+ {
+  "parts": [
+   "forearm link R",
+   "NECTAR N2 lane"
+  ],
+  "poses": {
+   "place": 0.73
+  }
+ },
+ {
+  "parts": [
+   "wrist servo",
+   "NECTAR N1 lane"
+  ],
+  "poses": {
+   "place": 0.29
+  }
+ },
+ {
+  "parts": [
+   "wrist servo",
+   "NECTAR N2 lane"
+  ],
+  "poses": {
+   "place": 0.25
+  }
+ },
+ {
+  "parts": [
+   "wrist servo ears",
+   "NECTAR N1 lane"
+  ],
+  "poses": {
+   "place": 0.04
+  }
+ },
+ {
+  "parts": [
+   "wrist servo ears",
+   "NECTAR N2 lane"
+  ],
+  "poses": {
+   "place": 0.11
+  }
+ }
+]

@@ -1,0 +1,1627 @@
+{
+ "concept": "flower-claim",
+ "parts": [
+  {
+   "name": "left rail",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    0,
+    5.75,
+    2.5
+   ],
+   "basis": "computed",
+   "size": [
+    13.0,
+    0.5,
+    3.0
+   ]
+  },
+  {
+   "name": "right rail",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    0,
+    -5.75,
+    2.5
+   ],
+   "basis": "computed",
+   "size": [
+    13.0,
+    0.5,
+    3.0
+   ]
+  },
+  {
+   "name": "deck plate",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    0,
+    0,
+    3.9
+   ],
+   "basis": "computed",
+   "size": [
+    13.0,
+    11.0,
+    0.2
+   ]
+  },
+  {
+   "name": "rear crossbar",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -6.0,
+    0,
+    1.4
+   ],
+   "basis": "assumed",
+   "size": [
+    0.5,
+    11.0,
+    0.5
+   ]
+  },
+  {
+   "name": "shoulder tower",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    0,
+    0,
+    5.625
+   ],
+   "basis": "sourced",
+   "size": [
+    0.59,
+    0.59,
+    3.25
+   ]
+  },
+  {
+   "name": "shoulder bracket",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    0,
+    0.665,
+    6.625
+   ],
+   "basis": "assumed",
+   "size": [
+    0.59,
+    0.73,
+    1.25
+   ],
+   "ok_with": {
+    "shoulder axle": "axle sits on bracket top",
+    "upper arm link L": "link bolted to bracket",
+    "upper arm link R": "link bolted to bracket"
+   }
+  },
+  {
+   "name": "sign L",
+   "group": "sign",
+   "shape": "box",
+   "at": [
+    0,
+    6.025,
+    2.75
+   ],
+   "basis": "sourced",
+   "size": [
+    6.5,
+    0.05,
+    2.5
+   ]
+  },
+  {
+   "name": "sign R",
+   "group": "sign",
+   "shape": "box",
+   "at": [
+    0,
+    -6.025,
+    2.75
+   ],
+   "basis": "sourced",
+   "size": [
+    6.5,
+    0.05,
+    2.5
+   ]
+  },
+  {
+   "name": "front wheel L",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.0,
+    6.3,
+    1.77
+   ],
+   "basis": "sourced",
+   "d": 3.54,
+   "len": 0.59,
+   "axis": "y"
+  },
+  {
+   "name": "front wheel R",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.0,
+    -6.3,
+    1.77
+   ],
+   "basis": "sourced",
+   "d": 3.54,
+   "len": 0.59,
+   "axis": "y"
+  },
+  {
+   "name": "rear wheel L",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -6.0,
+    6.3,
+    1.77
+   ],
+   "basis": "sourced",
+   "d": 3.54,
+   "len": 0.59,
+   "axis": "y"
+  },
+  {
+   "name": "rear wheel R",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -6.0,
+    -6.3,
+    1.77
+   ],
+   "basis": "sourced",
+   "d": 3.54,
+   "len": 0.59,
+   "axis": "y"
+  },
+  {
+   "name": "rear axle",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -6.0,
+    0,
+    1.77
+   ],
+   "basis": "computed",
+   "d": 0.2,
+   "len": 13.5,
+   "axis": "y",
+   "ok_with": {
+    "left rail": "axle through rail bearing",
+    "right rail": "axle through rail bearing",
+    "rear wheel L": "axle through wheel bore",
+    "rear wheel R": "axle through wheel bore"
+   }
+  },
+  {
+   "name": "front drive shaft L",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.0,
+    5.75,
+    1.77
+   ],
+   "basis": "sourced",
+   "d": 0.2,
+   "len": 0.5,
+   "axis": "y",
+   "ok_with": {
+    "frame": "shaft through rail bearing"
+   }
+  },
+  {
+   "name": "front drive shaft R",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.0,
+    -5.75,
+    1.77
+   ],
+   "basis": "sourced",
+   "d": 0.2,
+   "len": 0.5,
+   "axis": "y",
+   "ok_with": {
+    "frame": "shaft through rail bearing"
+   }
+  },
+  {
+   "name": "front motor L",
+   "group": "motor",
+   "shape": "box",
+   "at": [
+    6.0,
+    3.53,
+    1.77
+   ],
+   "basis": "sourced",
+   "size": [
+    1.44,
+    3.94,
+    1.36
+   ]
+  },
+  {
+   "name": "front motor R",
+   "group": "motor",
+   "shape": "box",
+   "at": [
+    6.0,
+    -3.53,
+    1.77
+   ],
+   "basis": "sourced",
+   "size": [
+    1.44,
+    3.94,
+    1.36
+   ]
+  },
+  {
+   "name": "shoulder motor",
+   "group": "motor",
+   "shape": "box",
+   "at": [
+    0,
+    3.0,
+    7.25
+   ],
+   "basis": "sourced",
+   "size": [
+    1.44,
+    3.94,
+    1.36
+   ]
+  },
+  {
+   "name": "battery",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    0.035,
+    0,
+    1.655
+   ],
+   "basis": "sourced",
+   "size": [
+    4.47,
+    3.56,
+    0.91
+   ]
+  },
+  {
+   "name": "control hub",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    -3.4,
+    0,
+    3.18
+   ],
+   "basis": "sourced",
+   "size": [
+    5.63,
+    4.06,
+    1.16
+   ]
+  },
+  {
+   "name": "switch and bracket",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    3.5,
+    0,
+    3.12
+   ],
+   "basis": "sourced",
+   "size": [
+    1.5,
+    1.77,
+    1.24
+   ]
+  },
+  {
+   "name": "shoulder pinion 30T a",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    1.8,
+    1.2,
+    6.0
+   ],
+   "basis": "sourced",
+   "d": 0.97,
+   "len": 0.2,
+   "axis": "y"
+  },
+  {
+   "name": "shoulder gear 60T a",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    1.8,
+    1.2,
+    7.33
+   ],
+   "basis": "sourced",
+   "d": 1.85,
+   "len": 0.2,
+   "axis": "y"
+  },
+  {
+   "name": "shoulder pinion 30T b",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    1.8,
+    1.5,
+    6.0
+   ],
+   "basis": "sourced",
+   "d": 0.97,
+   "len": 0.2,
+   "axis": "y"
+  },
+  {
+   "name": "shoulder gear 60T b",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    1.8,
+    1.5,
+    7.33
+   ],
+   "basis": "sourced",
+   "d": 1.85,
+   "len": 0.2,
+   "axis": "y"
+  },
+  {
+   "name": "ball B rack",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -2.2,
+    0,
+    5.4
+   ],
+   "basis": "sourced",
+   "d": 2.8,
+   "color": "#e6c200"
+  },
+  {
+   "name": "ball C rack",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -5.0,
+    0,
+    5.4
+   ],
+   "basis": "sourced",
+   "d": 2.8,
+   "color": "#e6c200"
+  },
+  {
+   "name": "ball A rack",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -3.6,
+    2.8,
+    5.4
+   ],
+   "basis": "sourced",
+   "d": 2.8,
+   "color": "#e6c200"
+  },
+  {
+   "name": "upper arm link L",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    3.7114,
+    0.85,
+    11.6418
+   ],
+   "basis": "assumed",
+   "size": [
+    0.8,
+    0.3,
+    11.5
+   ],
+   "rot": [
+    0,
+    40.2,
+    0
+   ],
+   "moves": [
+    "shoulder"
+   ],
+   "ok_with": {
+    "forearm link L": "elbow joint",
+    "elbow bracket": "bracket at elbow joint",
+    "elbow pin": "pin through link"
+   }
+  },
+  {
+   "name": "forearm link L",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    5.8186,
+    0.85,
+    10.512
+   ],
+   "basis": "assumed",
+   "size": [
+    0.8,
+    0.3,
+    11.5
+   ],
+   "rot": [
+    0,
+    -163.8,
+    0
+   ],
+   "moves": [
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {
+    "upper arm link L": "elbow joint",
+    "elbow bracket": "bracket at elbow joint",
+    "elbow pin": "pin through link",
+    "wrist pin": "pin through link",
+    "wrist servo": "servo sits on forearm end"
+   }
+  },
+  {
+   "name": "upper arm link R",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    3.7114,
+    -0.85,
+    11.6418
+   ],
+   "basis": "assumed",
+   "size": [
+    0.8,
+    0.3,
+    11.5
+   ],
+   "rot": [
+    0,
+    40.2,
+    0
+   ],
+   "moves": [
+    "shoulder"
+   ],
+   "ok_with": {
+    "forearm link R": "elbow joint",
+    "elbow bracket": "bracket at elbow joint",
+    "elbow pin": "pin through link"
+   }
+  },
+  {
+   "name": "forearm link R",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    5.8186,
+    -0.85,
+    10.512
+   ],
+   "basis": "assumed",
+   "size": [
+    0.8,
+    0.3,
+    11.5
+   ],
+   "rot": [
+    0,
+    -163.8,
+    0
+   ],
+   "moves": [
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {
+    "upper arm link R": "elbow joint",
+    "elbow bracket": "bracket at elbow joint",
+    "elbow pin": "pin through link",
+    "wrist pin": "pin through link",
+    "wrist servo": "servo sits on forearm end"
+   }
+  },
+  {
+   "name": "shoulder axle",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    0,
+    0,
+    7.25
+   ],
+   "basis": "sourced",
+   "d": 0.2,
+   "len": 2.4,
+   "axis": "y",
+   "moves": [
+    "shoulder"
+   ],
+   "ok_with": {
+    "shoulder tower": "axle through tower top",
+    "upper arm link L": "axle through link",
+    "upper arm link R": "axle through link",
+    "shoulder motor": "gearbox output shaft"
+   }
+  },
+  {
+   "name": "elbow motor",
+   "group": "motor",
+   "shape": "box",
+   "at": [
+    7.423,
+    3.0,
+    16.034
+   ],
+   "basis": "sourced",
+   "size": [
+    1.44,
+    3.94,
+    1.36
+   ],
+   "moves": [
+    "shoulder"
+   ]
+  },
+  {
+   "name": "elbow bracket",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    7.423,
+    0.665,
+    16.034
+   ],
+   "basis": "assumed",
+   "size": [
+    0.59,
+    0.73,
+    1.25
+   ],
+   "moves": [
+    "shoulder"
+   ],
+   "ok_with": {
+    "upper arm link L": "bracket bolted to link",
+    "upper arm link R": "bracket bolted to link",
+    "elbow motor": "motor bolted to bracket"
+   }
+  },
+  {
+   "name": "elbow pin",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    7.423,
+    0,
+    16.034
+   ],
+   "basis": "sourced",
+   "d": 0.2,
+   "len": 2.4,
+   "axis": "y",
+   "moves": [
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {
+    "upper arm link L": "pin through link",
+    "upper arm link R": "pin through link",
+    "forearm link L": "pin through link",
+    "forearm link R": "pin through link",
+    "elbow bracket": "pin through bracket"
+   }
+  },
+  {
+   "name": "elbow pinion 30T a",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.923,
+    -1.2,
+    15.364
+   ],
+   "basis": "sourced",
+   "d": 0.97,
+   "len": 0.2,
+   "axis": "y",
+   "moves": [
+    "shoulder"
+   ]
+  },
+  {
+   "name": "elbow gear 60T a",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.923,
+    -1.2,
+    16.704
+   ],
+   "basis": "sourced",
+   "d": 1.85,
+   "len": 0.2,
+   "axis": "y",
+   "moves": [
+    "shoulder"
+   ]
+  },
+  {
+   "name": "elbow pinion 30T b",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.923,
+    -1.5,
+    15.364
+   ],
+   "basis": "sourced",
+   "d": 0.97,
+   "len": 0.2,
+   "axis": "y",
+   "moves": [
+    "shoulder"
+   ]
+  },
+  {
+   "name": "elbow gear 60T b",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    6.923,
+    -1.5,
+    16.704
+   ],
+   "basis": "sourced",
+   "d": 1.85,
+   "len": 0.2,
+   "axis": "y",
+   "moves": [
+    "shoulder"
+   ]
+  },
+  {
+   "name": "wrist servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    4.214,
+    0,
+    4.99
+   ],
+   "basis": "sourced",
+   "size": [
+    1.58,
+    0.79,
+    1.72
+   ],
+   "moves": [
+    "elbow",
+    "shoulder"
+   ]
+  },
+  {
+   "name": "wrist servo ears",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    4.214,
+    0,
+    5.9
+   ],
+   "basis": "assumed",
+   "size": [
+    2.15,
+    0.79,
+    0.1
+   ],
+   "moves": [
+    "elbow",
+    "shoulder"
+   ]
+  },
+  {
+   "name": "wrist pin",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    4.214,
+    0,
+    4.99
+   ],
+   "basis": "sourced",
+   "d": 0.2,
+   "len": 2.4,
+   "axis": "y",
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {
+    "wrist fork": "pin through fork",
+    "forearm link L": "pin through link",
+    "forearm link R": "pin through link",
+    "wrist servo": "servo horn on pin"
+   }
+  },
+  {
+   "name": "wrist fork L",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    4.214,
+    1.2,
+    3.4
+   ],
+   "basis": "assumed",
+   "size": [
+    0.4,
+    0.3,
+    3.18
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ]
+  },
+  {
+   "name": "wrist fork R",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    4.214,
+    -1.2,
+    3.4
+   ],
+   "basis": "assumed",
+   "size": [
+    0.4,
+    0.3,
+    3.18
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ]
+  },
+  {
+   "name": "head plate rear",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    1.8644,
+    0,
+    1.6103
+   ],
+   "basis": "assumed",
+   "size": [
+    4.55,
+    8.4,
+    0.4
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ]
+  },
+  {
+   "name": "head plate front L",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    6.0394,
+    3.075,
+    1.6103
+   ],
+   "basis": "assumed",
+   "size": [
+    3.8,
+    2.25,
+    0.4
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ]
+  },
+  {
+   "name": "head plate front R",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    6.0394,
+    -3.075,
+    1.6103
+   ],
+   "basis": "assumed",
+   "size": [
+    3.8,
+    2.25,
+    0.4
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ]
+  },
+  {
+   "name": "trap panel L",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    6.0394,
+    0.975,
+    1.6103
+   ],
+   "basis": "sourced",
+   "size": [
+    3.8,
+    1.95,
+    0.4
+   ],
+   "moves": [
+    "trapL",
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {
+    "head plate front L": "panel slides in a pocket in the plate"
+   }
+  },
+  {
+   "name": "trap panel R",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    6.0394,
+    -0.975,
+    1.6103
+   ],
+   "basis": "sourced",
+   "size": [
+    3.8,
+    1.95,
+    0.4
+   ],
+   "moves": [
+    "trapR",
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {
+    "head plate front R": "panel slides in a pocket in the plate"
+   }
+  },
+  {
+   "name": "stop wall",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    7.9444,
+    0,
+    2.5603
+   ],
+   "basis": "sourced",
+   "size": [
+    0.07,
+    8.4,
+    1.5
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {
+    "head plate front L": "wall stands on plate edge",
+    "head plate front R": "wall stands on plate edge"
+   }
+  },
+  {
+   "name": "mouth wedge",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    -1.0606,
+    0,
+    1.5853
+   ],
+   "basis": "computed",
+   "size": [
+    1.3,
+    8.0,
+    0.45
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ]
+  },
+  {
+   "name": "blade pusher",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    -0.2106,
+    0,
+    2.4103
+   ],
+   "basis": "sourced",
+   "size": [
+    0.4,
+    7.4,
+    1.2
+   ],
+   "moves": [
+    "blade",
+    "wrist",
+    "elbow",
+    "shoulder"
+   ]
+  },
+  {
+   "name": "blade rail L",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    2.0894,
+    4.05,
+    2.4103
+   ],
+   "basis": "sourced",
+   "size": [
+    5.0,
+    0.3,
+    1.2
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {
+    "head plate rear": "rail sits on plate"
+   }
+  },
+  {
+   "name": "blade rail R",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    2.0894,
+    -4.05,
+    2.4103
+   ],
+   "basis": "sourced",
+   "size": [
+    5.0,
+    0.3,
+    1.2
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {
+    "head plate rear": "rail sits on plate"
+   }
+  },
+  {
+   "name": "trap servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    -1.5106,
+    2.8,
+    2.6703
+   ],
+   "basis": "sourced",
+   "size": [
+    1.58,
+    0.79,
+    1.72
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ]
+  },
+  {
+   "name": "trap servo ears",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    -1.5106,
+    2.8,
+    3.5803
+   ],
+   "basis": "assumed",
+   "size": [
+    2.15,
+    0.79,
+    0.1
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ]
+  },
+  {
+   "name": "blade servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    -1.5106,
+    -2.8,
+    2.6703
+   ],
+   "basis": "sourced",
+   "size": [
+    1.58,
+    0.79,
+    1.72
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ]
+  },
+  {
+   "name": "blade servo ears",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    -1.5106,
+    -2.8,
+    3.5803
+   ],
+   "basis": "assumed",
+   "size": [
+    2.15,
+    0.79,
+    0.1
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ]
+  },
+  {
+   "name": "NECTAR N1 lane",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    6.0394,
+    0,
+    3.6103
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "color": "#c0392b"
+  },
+  {
+   "name": "NECTAR N2 lane",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    2.2894,
+    0,
+    3.6103
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "color": "#c0392b"
+  },
+  {
+   "name": "POLLEN D lane",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    6.0394,
+    0,
+    3.2103
+   ],
+   "basis": "sourced",
+   "d": 2.8,
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "color": "#e6c200"
+  },
+  {
+   "name": "POLLEN D tile",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    8.41,
+    0,
+    1.4
+   ],
+   "basis": "sourced",
+   "d": 2.8,
+   "color": "#e6c200"
+  },
+  {
+   "name": "NECTAR N1 tile",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -9.65,
+    0,
+    1.8
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#c0392b"
+  },
+  {
+   "name": "NECTAR N2 tile",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -13.45,
+    0,
+    1.8
+   ],
+   "basis": "sourced",
+   "d": 3.6,
+   "color": "#c0392b"
+  },
+  {
+   "name": "NECTAR N1 flower",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    10.0,
+    0,
+    5.75
+   ],
+   "basis": "computed",
+   "d": 3.6,
+   "color": "#c0392b"
+  },
+  {
+   "name": "NECTAR N2 flower",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    10.0,
+    0,
+    9.35
+   ],
+   "basis": "computed",
+   "d": 3.6,
+   "color": "#c0392b"
+  },
+  {
+   "name": "flower backstop",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    12.445,
+    0,
+    22.125
+   ],
+   "basis": "assumed",
+   "size": [
+    1.11,
+    4.0,
+    1.25
+   ]
+  },
+  {
+   "name": "flower top ring",
+   "group": "field",
+   "shape": "tube",
+   "at": [
+    10.0,
+    0,
+    21.25
+   ],
+   "basis": "computed",
+   "d": 4.8,
+   "len": 0.5,
+   "hole": 4.0
+  },
+  {
+   "name": "flower middle ring",
+   "group": "field",
+   "shape": "tube",
+   "at": [
+    10.0,
+    0,
+    3.75
+   ],
+   "basis": "assumed",
+   "d": 4.8,
+   "len": 0.4,
+   "hole": 4.0
+  },
+  {
+   "name": "flower lower ring",
+   "group": "field",
+   "shape": "tube",
+   "at": [
+    10.0,
+    0,
+    0.2
+   ],
+   "basis": "assumed",
+   "d": 4.8,
+   "len": 0.4,
+   "hole": 2.79
+  }
+ ],
+ "poses": {
+  "start": {
+   "hide": [
+    "flower backstop",
+    "flower top ring",
+    "flower middle ring",
+    "flower lower ring",
+    "NECTAR N1 lane",
+    "NECTAR N2 lane",
+    "POLLEN D tile",
+    "NECTAR N1 tile",
+    "NECTAR N2 tile",
+    "NECTAR N1 flower",
+    "NECTAR N2 flower"
+   ]
+  },
+  "drop": {
+   "moves": {
+    "shoulder": {
+     "rot": [
+      0,
+      -21.569,
+      0
+     ],
+     "about": [
+      0,
+      0,
+      7.25
+     ]
+    },
+    "elbow": {
+     "rot": [
+      0,
+      -8.857,
+      0
+     ],
+     "about": [
+      7.423,
+      0,
+      16.034
+     ]
+    },
+    "wrist": {
+     "rot": [
+      0,
+      30.426,
+      0
+     ],
+     "about": [
+      4.214,
+      0,
+      4.99
+     ]
+    },
+    "trapL": {
+     "move": [
+      0,
+      1.95,
+      0
+     ]
+    },
+    "trapR": {
+     "move": [
+      0,
+      -1.95,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "flower backstop",
+    "flower top ring",
+    "flower middle ring",
+    "flower lower ring",
+    "POLLEN D lane",
+    "NECTAR N1 lane",
+    "NECTAR N2 lane",
+    "NECTAR N1 tile",
+    "NECTAR N2 tile",
+    "NECTAR N1 flower",
+    "NECTAR N2 flower"
+   ]
+  },
+  "half": {
+   "moves": {
+    "shoulder": {
+     "rot": [
+      0,
+      -39.8,
+      0
+     ],
+     "about": [
+      0,
+      0,
+      7.25
+     ]
+    },
+    "elbow": {
+     "rot": [
+      0,
+      -0.0,
+      0
+     ],
+     "about": [
+      7.423,
+      0,
+      16.034
+     ]
+    },
+    "wrist": {
+     "rot": [
+      0,
+      39.8,
+      0
+     ],
+     "about": [
+      4.214,
+      0,
+      4.99
+     ]
+    }
+   },
+   "hide": [
+    "flower backstop",
+    "flower top ring",
+    "flower middle ring",
+    "flower lower ring",
+    "POLLEN D lane",
+    "NECTAR N1 lane",
+    "NECTAR N2 lane",
+    "POLLEN D tile",
+    "NECTAR N1 tile",
+    "NECTAR N2 tile",
+    "NECTAR N1 flower",
+    "NECTAR N2 flower"
+   ]
+  },
+  "scoop": {
+   "moves": {
+    "shoulder": {
+     "rot": [
+      0,
+      -112.522,
+      0
+     ],
+     "about": [
+      0,
+      0,
+      7.25
+     ]
+    },
+    "elbow": {
+     "rot": [
+      0,
+      44.525,
+      0
+     ],
+     "about": [
+      7.423,
+      0,
+      16.034
+     ]
+    },
+    "wrist": {
+     "rot": [
+      0,
+      67.997,
+      0
+     ],
+     "about": [
+      4.214,
+      0,
+      4.99
+     ]
+    }
+   },
+   "hide": [
+    "flower backstop",
+    "flower top ring",
+    "flower middle ring",
+    "flower lower ring",
+    "POLLEN D lane",
+    "NECTAR N1 lane",
+    "NECTAR N2 lane",
+    "POLLEN D tile",
+    "NECTAR N1 flower",
+    "NECTAR N2 flower",
+    "ball A rack"
+   ]
+  },
+  "place": {
+   "moves": {
+    "shoulder": {
+     "rot": [
+      0,
+      -39.8,
+      0
+     ],
+     "about": [
+      0,
+      0,
+      7.25
+     ]
+    },
+    "elbow": {
+     "rot": [
+      0,
+      -112.0,
+      0
+     ],
+     "about": [
+      7.423,
+      0,
+      16.034
+     ]
+    },
+    "wrist": {
+     "rot": [
+      0,
+      151.8,
+      0
+     ],
+     "about": [
+      4.214,
+      0,
+      4.99
+     ]
+    }
+   },
+   "hide": [
+    "POLLEN D lane",
+    "POLLEN D tile",
+    "NECTAR N1 tile",
+    "NECTAR N2 tile",
+    "NECTAR N1 flower",
+    "NECTAR N2 flower",
+    "ball A rack"
+   ]
+  },
+  "score": {
+   "moves": {
+    "shoulder": {
+     "rot": [
+      0,
+      -39.8,
+      0
+     ],
+     "about": [
+      0,
+      0,
+      7.25
+     ]
+    },
+    "elbow": {
+     "rot": [
+      0,
+      -112.0,
+      0
+     ],
+     "about": [
+      7.423,
+      0,
+      16.034
+     ]
+    },
+    "wrist": {
+     "rot": [
+      0,
+      151.8,
+      0
+     ],
+     "about": [
+      4.214,
+      0,
+      4.99
+     ]
+    },
+    "trapL": {
+     "move": [
+      0,
+      1.95,
+      0
+     ]
+    },
+    "trapR": {
+     "move": [
+      0,
+      -1.95,
+      0
+     ]
+    },
+    "blade": {
+     "move": [
+      4.04,
+      0,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "POLLEN D lane",
+    "NECTAR N1 lane",
+    "NECTAR N2 lane",
+    "POLLEN D tile",
+    "NECTAR N1 tile",
+    "NECTAR N2 tile",
+    "ball A rack"
+   ]
+  }
+ }
+}
