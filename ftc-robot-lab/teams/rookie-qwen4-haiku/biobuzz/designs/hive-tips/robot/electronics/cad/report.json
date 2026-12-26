@@ -1,0 +1,333 @@
+{
+ "printer": "Bambu P2S",
+ "total": {
+  "printed_parts": 6,
+  "grams": 371,
+  "hours": 10.5
+ },
+ "problems": [],
+ "notes": [],
+ "printed": [
+  {
+   "name": "battery tray",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    98.4,
+    140.0,
+    26.0
+   ],
+   "overhang_mm2": 28,
+   "file": "battery-tray.stl",
+   "grams": 80.0,
+   "minutes": 146
+  },
+  {
+   "name": "battery lid",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    98.0,
+    126.5,
+    3.0
+   ],
+   "overhang_mm2": 0,
+   "file": "battery-lid.stl",
+   "grams": 28.8,
+   "minutes": 52
+  },
+  {
+   "name": "rear panel",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    170.0,
+    220.9,
+    13.0
+   ],
+   "overhang_mm2": 71,
+   "file": "rear-panel.stl",
+   "grams": 146.5,
+   "minutes": 234
+  },
+  {
+   "name": "rear sign",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    165.0,
+    76.0,
+    3.0
+   ],
+   "overhang_mm2": 0,
+   "file": "rear-sign.stl",
+   "grams": 29.2,
+   "minutes": 53
+  },
+  {
+   "name": "sign post",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    20.0,
+    235.9,
+    20.0
+   ],
+   "overhang_mm2": 36,
+   "file": "sign-post.stl",
+   "grams": 57.1,
+   "minutes": 93
+  },
+  {
+   "name": "top sign",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    165.0,
+    76.0,
+    3.0
+   ],
+   "overhang_mm2": 0,
+   "file": "top-sign.stl",
+   "grams": 29.1,
+   "minutes": 52
+  }
+ ],
+ "bought": [
+  {
+   "name": "control hub",
+   "part": "REV-31-1595",
+   "basis": "sourced"
+  },
+  {
+   "name": "battery",
+   "part": "REV-31-1302",
+   "basis": "sourced"
+  },
+  {
+   "name": "main switch",
+   "part": "REV-31-1387",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 hub 1",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 35 hub 1",
+   "part": "G5346327",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 hub 2",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 35 hub 2",
+   "part": "G5346327",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 hub 3",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 35 hub 3",
+   "part": "G5346327",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 hub 4",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 35 hub 4",
+   "part": "G5346327",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 tray 1",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 tray 1",
+   "part": "M3 x 8 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 tray 2",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 tray 2",
+   "part": "M3 x 8 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 tray 3",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 tray 3",
+   "part": "M3 x 8 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 tray 4",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 tray 4",
+   "part": "M3 x 8 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 lid 1",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 lid 1",
+   "part": "M3 x 8 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 lid 2",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 lid 2",
+   "part": "M3 x 8 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 lid 3",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 lid 3",
+   "part": "M3 x 8 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 lid 4",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 lid 4",
+   "part": "M3 x 8 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 foot 1",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 10 foot 1",
+   "part": "M3 x 10 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 foot 2",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 10 foot 2",
+   "part": "M3 x 10 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 sign 1",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 sign 1",
+   "part": "M3 x 8 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 sign 2",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 sign 2",
+   "part": "M3 x 8 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 sign 3",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 sign 3",
+   "part": "M3 x 8 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 sign 4",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 sign 4",
+   "part": "M3 x 8 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 post 1",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 10 post 1",
+   "part": "M3 x 10 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 top sign 1",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 top sign 1",
+   "part": "M3 x 8 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 post 2",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 10 post 2",
+   "part": "M3 x 10 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 top sign 2",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 top sign 2",
+   "part": "M3 x 8 screw",
+   "basis": "assumed"
+  }
+ ]
+}
