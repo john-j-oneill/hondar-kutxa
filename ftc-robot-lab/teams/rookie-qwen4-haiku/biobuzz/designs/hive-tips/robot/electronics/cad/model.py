@@ -67,8 +67,8 @@ def pocket(x, y, z, direction, depth=INSERT_LEN):
     return cyl(x, y, z, direction, depth, INSERT_HOLE / 2)
 
 
-def clearance(x, y, z, direction, length):
-    return cyl(x, y, z, direction, length, M3_THROUGH / 2)
+def clearance(x, y, z, direction, length, r=M3_THROUGH / 2):
+    return cyl(x, y, z, direction, length, r)
 
 
 def screw(x, y, face, direction, length):
@@ -93,6 +93,8 @@ for x, y in HUB_HOLES:   # hub screws M3 x 35 run 1.5 mm past the drive's insert
                  "electronics: clearance under the hub insert for M3 x 35"))
 for x, y in TRAY_TABS + FOOT_BOLTS:   # my inserts for the tray tabs and the rear foot
     CUTS.append((deck_part(y), pocket(x, y, DECK_TOP - INSERT_LEN, UP, INSERT_LEN + 1), "electronics: insert pocket"))
+for x, y in POST_BOLTS:   # sign post bolts come up from under the deck: 3.6 mm clearance through it
+    CUTS.append((deck_part(y), clearance(x, y, DECK_BOT - 1, UP, DECK_TOP - DECK_BOT + 2, 1.8), "electronics: post bolt clearance"))
 
 # ---- the Control Hub (REV-31-1595): box 103 x 143 x 29.5, mounting holes through its full height -----
 hub = box(-51.5, 51.5, -170.6, -27.6, DECK_TOP, DECK_TOP + HUB_H)

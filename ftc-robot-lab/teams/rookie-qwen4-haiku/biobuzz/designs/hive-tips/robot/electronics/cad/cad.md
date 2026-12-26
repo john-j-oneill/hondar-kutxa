@@ -4,7 +4,7 @@
 
 **Extent (module only).** X -171.5 to 150.0, Y -217.0 to -27.6, Z 77.5 (post screw heads under the deck) to 326.5 (top-sign screw heads). Nothing of this module lies behind Y -217.
 
-**Check.** `python3 scripts/cad.py .../robot/electronics` (full run, 25 s): 326 parts, 38 poses, **10 problems**, all of them the drive's duplicates listed below. With those drive lines removed (checked in a scratch run that drops them), the module gives **0 problems**. The 38 poses are `idle` (intake at its start) and `at <pose>` for each of the intake's 37 poses. The drive's real parts come in through `neighbours()` at rest. The only overlaps kept are press rings and the hub screws' passage through the drive's insert, both in OK.
+**Check.** `python3 scripts/cad.py .../robot/electronics` (full run, 25 s): 312 parts, 38 poses, **0 problems**, against the drive module as it now stands (its duplicate screws and inserts removed). The 38 poses are `idle` (intake at its start) and `at <pose>` for each of the intake's 37 poses. The drive's real parts come in through `neighbours()` at rest.
 
 ## Who draws what (agreed split)
 
@@ -12,18 +12,15 @@
 - **Drive draws:** the deck halves and every deck insert, including the four hub inserts (interfaces: insert side deck).
 - **Length agreed:** hub screws are **M3 x 35**, not the drive's M3 x 30. The M3 x 30 tip stops at Z 84.6, inside the insert's top 0.5 mm, which holds almost nothing. The M3 x 35 tip reaches Z 79.6, 4 mm into the insert (81.1 to 85.1) and 1.5 mm below it, in the clearance I cut under the insert.
 
-## Mismatches the drive owner has to fix (`drive/cad/model.py`)
+## Mismatches with the drive (resolved)
 
-1. Remove the four `M3 x 30 screw hub` lines (around line 454). Electronics draws the hub screws.
-2. Remove the `insert M3 in sign post base` lines (around line 151). Electronics draws the post base inserts.
-3. Remove the `M3 x 8 screw sign post` lines (around line 456). Electronics draws the post screws, M3 x 10, from under the deck.
-4. The hub inserts (`insert M3 in deck front/rear hub`) are drawn solid, with no bore. Give them a 3.1 bore like mine, or leave it: my OK entry already passes the screw through it.
+The drive owner removed its duplicate hub M3 x 30 screws, its sign-post base inserts and its M3 x 8 sign-post screws, and the two sign-post clearance holes. Electronics now draws those. The hub inserts stay the drive's, drawn solid; my OK entry passes the M3 x 35 through them.
 
 Nothing else of the drive's collides with this module. Checked: rails, cross-members, rear bar (Y -186 to -170, under the deck, clear of the post bolt heads at Y -190.5), the deck splice bar (X -20 to 10, far from every screw), and the front deck split at Y -40 (the nearest screw, the tab insert at Y -34.7, is 2.9 mm clear of it).
 
 ## Cuts for the drive's deck
 
-`CUTS` aim each hole at the half that holds it: `drive: deck front` for Y above -40, `drive: deck rear` below. They are: a 3.4 clearance under each hub insert (Z 79 to 81.1, for the M3 x 35 tip), 4 insert pockets for the tray tabs (two front, two rear), and 2 for the rear foot. The post bolt holes at (-93.9, -190.5) and (-83.9, -190.5) are already cleared by the drive (`clear_z`, Z 79 to 86), so no cut is needed for them.
+`CUTS` aim each hole at the half that holds it: `drive: deck front` for Y above -40, `drive: deck rear` below. They are: a 3.4 clearance under each hub insert (Z 79 to 81.1, for the M3 x 35 tip), 4 insert pockets for the tray tabs (two front, two rear), and 2 for the rear foot. Two 3.6 clearances for the sign post bolts at (-93.9, -190.5) and (-83.9, -190.5), Z 79 to 86, also come from my `CUTS`, since the drive no longer clears them.
 
 ## How it goes together
 
