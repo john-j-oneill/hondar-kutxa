@@ -1,68 +1,77 @@
-# hive-tips robot: interfaces (stage 5, step R2)
+# hive-tips robot: interfaces (stage 5, R2, revision 2)
 
-**Units:** mm. X right, Y forward, Z up, Z = 0 on the tiles. Layout values (inches) are converted; **measured** = from `cad/model.py` by script; **simulated** = a 2-D drop model, not a test; **assumed** = not checked.
+**Units:** mm. X right, Y forward, Z up, Z = 0 on the tiles. **measured** = from `cad/model.py` by script (scratchpad `qh/integrate`); **simulated** = a 2-D or 3-D rigid-ball model, not a test; **assumed** = not checked.
 
-## Ball transfer: lift to magazine (decision)
+## 0. Status: the ball transfer is NOT settled
 
-Facts first. The ball is carried by the top sprocket's outer face, so it does not fall from the lane. Gravity holds it on the chain over the top wrap until about 178 deg (chain 4.5 in/s), and it leaves at **X -102 (lane), Y -111, Z 348, t 266 mm** (t is up the magazine column from its outlet; n is across its depth, the rear wall at n -1.57 in = -40 mm). Measured ramp top face: high edge **X -86.1** (Y 3.39 in), low edge **X -38.4**, t 242 to 303. The plate's outer corner is at 3.48 in. `cad/cad.md` still says 3.58 in: the CAD moved the ramp 0.1 in, so that number is stale.
+The lift-to-magazine transfer is the blocking item. I could not find a design that I can check. What I measured:
 
-Simulated (not tested): with no guide, the ball lands on the high edge. With the ball's +Y side against a guide at X -115.6, it lands at **X -80** (0.44 in inside the high edge). As built, the ball would leave the ramp's t-low end at t 242, n -44, X -70, outside the column's +Y wall (X -45 to -40). It misses.
+- **Lane:** the ball rides the chain at X -102 (Y 4.0 in), 35.6 mm radius. The paddle band is X -113 to -90 (**measured**). A ramp cannot sit under the lane, because it would meet the band.
+- **Where the ball leaves:** the ball is held on the top wrap by gravity until about 178 deg of the wrap (**simulated**, chain 4.5 in/s). It leaves at X -102, Y -111, Z 348, t 266 (column frame: t up the column from its outlet, n across its depth, rear wall at n -40). That is at the column's rear, not its centre.
+- **The ramp is fixed by the column.** Its top face (**measured**) runs X -86 (high edge) to X -38 (low edge), t 242 to 303, n -40 to -17. Only the Z band 13 to 15 under the top wrap can hold it.
 
-**Decision: four additions, all owned by the intake-lift module:**
+Options checked, all rejected:
 
-1. **Guide plate** on the top outboard block's -X face: X -123.2 to -115.6, Y -127.0 to -82.8, Z 327.7 to 381.0 (layout x -5.00 to -3.26, y 4.55 to 4.85, z 12.90 to 15.00). It overlaps the block by 2.5 mm, so it fuses. Measured: 2.5 mm from the paddles (Y 4.45 edge), no other overlap. Its only contact is the ball, which must be moved in the `top_over` pose to X -80.
-2. **Ramp:** keep its position (measured above).
-3. **Stop lip** on the ramp's t-low end: t 235 to 241, n -45 to 18, Y -86.4 to -38.1. Measured: at least 3.9 mm from the nominal ball 4 and 4 mm from flights and nuts. It stops the ball at t about 277, so the `handover_ramp` pose moves from t 272 to t 277.
-4. **Rear wall extension:** the magazine rear wall runs from t 231 to 307 at n -45 to -40, X -38 to +42. Measured: clear of every part; it touches ball 4 at its nominal place (n -0.17 in). It holds the ball at the column centre so it rolls toward the port (X -45 to -40, t 231 to 307).
+1. **Guide plate on the top block, X -123 to -116 (the draft).** Fails. The ball's centre would be 21.6 mm off the 8.6 mm chain strip (half-width 4.3), so it tips off the chain. The plate's top corner also touches the ball on the wrap at about 160 deg (**measured**, 1.29 in against 1.40 needed).
+2. **Plate below the wrap (top at Z 12.4).** Clears the wrap, but the ramp sits in the same Z band, so the ball lands before it reaches the plate. Conflicts with the column geometry.
+3. **Move the lane or the column.** The lane is set by the FLOWER centre (opening 3.55 in nominal, 2.55 worst). The column is set by the launcher axis. No room.
+4. **Stop lip and rear-wall extension (the draft roll fix).** The 3-D roll (**simulated**) pushes the landing ball onto the ramp's high edge, not into the port. Not reliable.
 
-**Not measured:** the roll after the lip. Gravity should carry the ball along the lip toward the port. This is assumed. Test: 20 drops from the top, count port entries.
+**Recommended next step (intake-lift owner, a layout round):** choose between a **powered flap** (a spare REV-41-3334, which keeps servos at 2 of 4) that sweeps the ball off the top wrap at the 178 deg departure with no chain support, and a **redesigned lift top** that releases the ball over a supported surface. Each needs a 3-D drop test (20 drops, count port entries). Until then, treat the transfer as open.
 
-## 1. Modules
+## 1. Modules (three new, as `pipeline/stage5.md` allows)
 
-| Module | Job | Owns | Space, mm (X, Y, Z) |
+| Module | Job | Owns | Space it may use |
 |---|---|---|---|
-| **intake** (`../cad`, built) | pull the ball from the FLOWER, lift it, transfer it, hold 4, release one | grip wheel, Core Hex, shaft, bushes, collars; lift chain, paddles, links, blocks, rails, side door and pins; transfer ramp and its block; the two additions above; magazine walls, cap, bracket and rear extension; S1 servo, horn, crank, blade; nose colour sensor and bracket | X -208 to 172, Y -144 to 236, Z 16 to 436 (**measured**, bench excluded) |
-| **launcher** | throw into the CELL | flywheel REV-41-1600 (direct), 90 mm wheel, backplate, hood halves, hood colour sensor | X -79 to 79, Y 76 to 216, Z 64 to 185 (assumed, layout) |
-| **drive** | move, carry the rest | 2 drive motors with cartridges, drive mounts, grip and omni wheels, side rails, chassis plate (not drawn yet), floor under the intake | wheels at X ±213; floor top Z 16 (assumed) |
-| **electronics** | power and control | Control Hub, battery, hub and battery tray (Z 79), switch and its rear panel (X 0, Y -216, Z 292), all cables | hub X ±52, Y -171 to -28, Z 81 to 109 (assumed, layout) |
-| **signs** | R401 to R403 | top sign post (2 sections), top and side panels | post X -89, Y -191, Z 0 to 340; top panel Z 423; side panel X -222 (assumed, layout) |
+| **intake** (`../cad`, built) | pull, lift, transfer, hold 4, release one | grip wheel, Core Hex, shaft, bushes, collars; chain, paddles, links, lift blocks, rails, side door; ramp and block; magazine walls, cap, bracket; S1 servo, horn, crank, blade; nose sensor and bracket | its solids only (below) |
+| **launcher** | throw into the CELL | flywheel REV-41-1600, 90 mm wheel, backplate, hood halves, hood colour sensor | the keep-out-free volume below the magazine outlet: X -80 to 80, Y 76 to 216, Z 64 to 185 (assumed) |
+| **drive** | move; carry the rest | 2 drive motors, drive mounts, grip and omni wheels, side rails, chassis floor, electronics deck | wheels at X ±213; floor top Z 16; deck Z 76 to 81 (assumed) |
+| **electronics** | power and control | Control Hub, battery, switch and rear panel, sign post, top and side panels, all wiring | hub and battery on the deck; switch at X 0, Y -216, Z 292; post at X -89, Y -191 (assumed) |
 
-Bench stand (posts, base plates, board, feet) is dropped on the robot. It is about 12% of the intake print.
+**What the intake really fills (measured):** 238 solids, 2,366 cm³ in a bounding box of about 372 × 380 × 420 mm (59 L). That is about 4% of its box. Its bounding box is not a space to give away. The **keep-outs** the other modules must respect are: the paddle sweep (the lift top and bottom wraps to radius 66 mm, Y 90 to 113 mm); the ball lane (X -102 ± 40 along the lift and the top wrap); the column (X -40 to 40 at its t and n, t 0 to 307); the S1 crank arc (radius 65 mm about its horn); the door swing (to Y 7.6 in). Everything else is free.
 
-## 2. Joints
+## 2. Joints (screws, sizes, centres, insert side)
 
-- **J1 intake to drive:** 4 M3 x 35 into the drive floor (top at Z 16) at the lift feet (X -28 and -46, Y 99 and 142) and the outboard block feet (X -170, Y 168 and 213). Also two motor-flange feet (X 20 and 154, Y 190). Every intake load goes through these to the drive mounts and wheels.
-- **J2 launcher to drive:** backplate screwed to the drive deck. Position assumed.
-- **J3 electronics to drive:** tray screwed to the deck at Z 79. Assumed.
-- **J4 signs to electronics:** post into the rear panel at X -89, Y -191. Assumed.
-- **J5 intake internal:** all blocks, rails and the magazine are screwed in the intake module as built (as built; see cad.md).
+- **J1 intake to drive floor (floor top Z 16).** M3 x 8 from above through each foot's 3.6 mm hole into a 4.0 mm heat-set insert, 4 mm deep, in the floor top. Insert side: floor. Foot centres (X, Y): (-28, 99), (-28, 142), (-46, 99), (-46, 142) [lift tall block]; (-170, 168), (-170, 213) [outboard block]; (20, 190), (154, 190) [motor flanges]. Direction: down. (**measured** from the foot positions in model.py; the floor is assumed.)
+- **J2 launcher to drive deck.** Four M3 x 8 from below through the launcher's base flanges into inserts in the deck underside, two each on X ±25 at Y 116 and Y 176, deck underside Z 76. Insert side: launcher's base. (Positions assumed; the launcher must keep the ball path clear.)
+- **J3 hub to deck (measured hub pattern).** Four M3 x 35 from the hub's top face through its 3.4 holes at (X ±64, Y -143.1 and -55.1), into 4.0 mm inserts in the deck top at Z 81.3, 4 mm deep. Hub back face sits on the deck top. Insert side: deck. Battery: strap to the tray, no screws (assumed).
+- **J4 sign post to deck.** Two M3 x 10 from under the deck into a post-base insert at (X -89 ± 6, Y -191); post base is 15 mm square. Insert side: post base. (Assumed.)
+- **J5 intake internal.** As built in `cad/model.py`.
 
-## 3. Changes to finished CAD
+## 3. Changes to finished CAD (intake)
 
-- **Intake (small, the module's own):** the four additions above; `top_over` ball to X -80; `handover_ramp` ball to t 277; the bush bores (hex, per cad.md item 3); the top inboard block split at the ramp (cad.md item 2).
-- **Drive (bigger, for its owner):** a floor top at Z 16 under the intake footprint with the J1 holes. Mass between the wheels is not checked.
+- The four additions from revision 1 are withdrawn. Remaining changes: the bush bores and the top inboard block split (`cad.md` items 2 and 3), the tapped-hole pilot holes (4), the link tab thickness (5), and the ball poses (already listed in the transfer section).
+- Review items for the intake owner (not decided here): **cut the lift to 4 flights and add a magazine-top stop** (mechanism review, finding 1: six flights and a ramp can hold a fifth ball); **match the grip feed to the lift** (mechanism finding 2: grip 3.8 in/s against lift 3.0); a **blind-stall sensor** or a lift check (driving review, objection 2).
 
 ## 4. Cables
 
-- Core Hex, from intake to the hub's motor port: about 300 mm. Route under the lift floor rail on the -Y side, out of the paddle band (X -113 to -90) and out of the lane (X -102 ± 40). Assumed.
-- Two drive motors and the launcher: hub motor ports. S1 servo: hub servo port. Two colour sensors: hub I2C ports. Battery to switch to hub XT30: 18 AWG, short runs.
+- Wire: main battery and switch 18 AWG (robot-137); Core Hex and servo 22 AWG (robot-138); I2C and signal 28 AWG (robot-139). No parallel wires (robot-141).
+- Ports: hub motor ports, two motors per port max (robot-98): drive L and R on one port, launcher and Core Hex on another. Servo ports, two per port max (robot-99): S1 (and a flap if chosen). Colour sensors: the two I2C ports.
+- Route: the Core Hex cable runs from the intake (X 7.6 in, the front) back along the -Y side under the floor rail, outside the paddle band and the lane (assumed).
 
 ## 5. Assembly
 
-Order: (1) drive floor, motors, wheels; (2) intake motor, grip wheel, shaft and collars, on J1; (3) lift blocks, shafts, chain and paddles (turn by hand before the ramp); (4) side door on its pins; (5) magazine, S1 gate and cap; (6) nose sensor; (7) ramp, stop lip, guide and rear extension (printed with their blocks); (8) launcher; (9) electronics. Hub ports and battery XT30 are reachable from -Y at the rear. Assumed. Assembly time is not timed (brief: 4 to 5 practices).
+Order: (1) drive floor, deck, motors, wheels; (2) J1 intake feet and intake motor; (3) lift blocks, shafts, chain, paddles (turn by hand before the ramp); (4) side door on its pins; (5) magazine, S1 gate, cap; (6) nose sensor; (7) ramp and block (after the transfer is settled); (8) launcher; (9) electronics. Hub screws (J3) are reachable from above, since the magazine bottom is at Z 157 and the hub top at Z 111. Assumed.
 
-## 6. Budgets
+## 6. Budget (mass, filament, print hours)
 
-- **Motors:** 4 of 4 (2 drive, launcher, Core Hex). **Servos:** 1 of 4 (S1). Measured by count.
-- **Intake, measured:** 2021 g printed, 56 printed parts (13 bench, dropped), 68 h (rough). About 1.8 kg on the robot once the bench is dropped (assumed, 12%).
-- **Bought, intake:** 141 rows in report.json, including 17 inserts, 14 nuts, 14 collars, 7 bushes, 6 links. Prices not checked.
-- **Size:** intake alone is 15 in long in Y (start cube 18 in), 17.2 in tall (cube 18 in), with the expanded envelope 18 x 24 x 29 in (measured).
-- **Other modules:** not modelled, so no numbers.
+| Module | Printed mass | Print hours | Basis |
+|---|---|---|---|
+| intake | 2,021 g; about 1,780 g without the bench (12%) | 68 (rough) | **measured** from report.json, bench part assumed |
+| launcher | ~120 g | ~4 | assumed (hood, backplate, bracket) |
+| drive | ~760 g | ~22 | assumed (mounts, four quadrants, rails, deck) |
+| electronics | ~350 g | ~10 | assumed (tray halves, switch plate, post, panels) |
+| **Total** | **~3.0 kg** | **~104 h** | the concept's 2.2 kg (assumed) was low |
 
-## 7. Left over from stage 4
+Motors: 4 of 4 (drive 2, launcher 1, Core Hex 1). Servos: 1 of 4 (S1), or 2 with a flap. Robot weight: no limit (robot-19). Filament: $50 to 100 (brief-11); price not in the workspace, so needs price. Bought parts: 141 intake rows (report.json); others not counted.
 
-- Ball transfer: decided above; drop test needed (intake).
-- Hex bush bores (cad.md 3), tapped and pilot holes (4), attachment-link tab thickness (5), top inboard block underside (2): intake.
-- Fifth ball, current caps, wiring, battery, switch, 1 N m software cap (6): electronics.
-- Tool reach (8): assembly.
-- Chassis floor and J1 holes: drive.
+## 7. Left over
+
+- Transfer: section 0, owner intake; blocking.
+- Intake items: `cad.md` 2 to 6; reviews above.
+- Electronics: fifth ball, current caps, 1 N m software cap (`cad.md` 6); the hub and battery leads.
+- Drive: floor, deck, J1 and J2 holes, the wheels' mass balance.
+
+## Still assumed
+
+Floor and deck levels, launcher and electronics volumes, J2 and J4 positions, the Core Hex route, the non-intake masses and hours, and the flap option.
