@@ -9,6 +9,7 @@ from pathlib import Path
 
 from build123d import Box, Location, Plane, Solid
 import cad as cadlib   # scripts/cad.py, for loading the intake's model
+from robot import neighbours
 
 HERE = Path(__file__).resolve()
 
@@ -79,27 +80,19 @@ def screw(x, y, face, direction, length):
     return head + shank
 
 
-# ---- the stand-in deck (drive module not written yet; outline from interfaces.md section 2) -------
-DECK_OUTLINE = box(-86, 150, -209, 86, DECK_BOT, DECK_TOP) + box(-104, -86, -203, -178, DECK_BOT, DECK_TOP)
+# ---- the drive's deck is the drive module's, two halves (front Y -40 to 86, rear -209 to -40). Its real parts come
+# in through neighbours() below. My CUTS are the holes my fasteners need, each aimed at the half that holds it.
 UP = (0, 0, 1)
 DOWN = (0, 0, -1)
-DECK_TOOLS = []
-for x, y in HUB_HOLES:
-    DECK_TOOLS += [("pocket", pocket(x, y, DECK_TOP - INSERT_LEN, UP, INSERT_LEN + 1)),
-                   ("through", clearance(x, y, DECK_BOT - 1, UP, DECK_TOP - DECK_BOT + 2))]
-for x, y in TRAY_TABS:
-    DECK_TOOLS += [("pocket", pocket(x, y, DECK_TOP - INSERT_LEN, UP, INSERT_LEN + 1))]
-for x, y in FOOT_BOLTS:
-    DECK_TOOLS += [("pocket", pocket(x, y, DECK_TOP - INSERT_LEN, UP, INSERT_LEN + 1))]
-for x, y in POST_BOLTS:
-    DECK_TOOLS += [("through", clearance(x, y, DECK_BOT - 1, UP, DECK_TOP - DECK_BOT + 2))]
-deck = DECK_OUTLINE
-for _, t in DECK_TOOLS:
-    deck = deck - t
-deck = deck.solids()[0]
-
-# Holes this module needs in the drive's deck. robot.py cuts them from the real deck when the robot is joined.
-CUTS = [("drive: deck", t, "electronics: insert pocket or screw hole") for _, t in DECK_TOOLS]
+DECK_SPLIT_Y = -40    # sourced: drive module, deck halves split at Y -40
+def deck_part(y):
+    return "drive: deck front" if y > DECK_SPLIT_Y else "drive: deck rear"
+CUTS = []
+for x, y in HUB_HOLES:   # hub screws M3 x 35 run 1.5 mm past the drive's insert: clearance under it, Z 79 to 81.1
+    CUTS.append((deck_part(y), clearance(x, y, DECK_BOT - 1, UP, DECK_TOP - INSERT_LEN - (DECK_BOT - 1)),
+                 "electronics: clearance under the hub insert for M3 x 35"))
+for x, y in TRAY_TABS + FOOT_BOLTS:   # my inserts for the tray tabs and the rear foot
+    CUTS.append((deck_part(y), pocket(x, y, DECK_TOP - INSERT_LEN, UP, INSERT_LEN + 1), "electronics: insert pocket"))
 
 # ---- the Control Hub (REV-31-1595): box 103 x 143 x 29.5, mounting holes through its full height -----
 hub = box(-51.5, 51.5, -170.6, -27.6, DECK_TOP, DECK_TOP + HUB_H)
@@ -179,17 +172,9 @@ PARTS = [
     {"name": "sign post", "kind": "printed", "solid": post, "material": PRINT_MAT, "walls": 4, "infill": 30, "qty": 1,
      "up": (90, 0, 0)},
     {"name": "top sign", "kind": "printed", "solid": sign_top, "material": PRINT_MAT, "walls": 3, "infill": 20, "qty": 1},
-    {"name": "drive: deck", "kind": "field", "solid": deck, "stand_in": True},
-    # the drive's path from the deck to the floor, so the deck is held by the intake's group (section 2, J2b):
-    {"name": "drive: side rail right", "kind": "field", "solid": box(108, 123, -203, 102, 64.5, DECK_BOT), "stand_in": True},
-    {"name": "drive: post right", "kind": "field", "solid": box(111, 120, 94.5, 103.5, 16.15, 64.5), "stand_in": True},
-    {"name": "drive: floor", "kind": "field", "solid": box(-180, 160, 94, 196, 4.15, 16.15) - box(-120, -84, 90, 160, 0, 20),
-     "stand_in": True},
 ]
 
 for i, (x, y) in enumerate(HUB_HOLES, 1):
-    PARTS.append({"name": f"insert M3 hub {i}", "kind": "bought", "solid": insert(x, y, DECK_TOP - INSERT_LEN, UP),
-                  "part": "M3-heat-set-insert", "basis": "sourced"})
     PARTS.append({"name": f"screw M3 x 35 hub {i}", "kind": "bought", "solid": screw(x, y, (x, y, HUB_H + DECK_TOP), DOWN, 35),
                   "part": "G5346327", "basis": "sourced"})
 for i, (x, y) in enumerate(TRAY_TABS, 1):
@@ -256,6 +241,7 @@ for p in intake.PARTS:
         d["moves"] = f"intake: {p['moves']}"
     stand.append(d)
 PARTS += stand
+PARTS += neighbours(__file__, "drive", cuts=CUTS)   # the drive's real deck, rails, mounts, wheels and inserts
 
 USED = {d["moves"] for d in stand if "moves" in d}
 POSES = {f"at {P}": {f"intake: {g}": loc for g, loc in pose.items() if f"intake: {g}" in USED}
@@ -264,11 +250,11 @@ POSES["idle"] = POSES["at start"]     # the robot's rest pose for this module: t
 
 # Pairs that touch or overlap on purpose. Press-fit inserts are 0.1 mm bigger than their holes.
 OK = [
-    ("insert M3 hub *", "drive: deck", "heat-set insert pressed into its 4.0 pocket, 0.1 mm interference"),
-    ("insert M3 tray *", "drive: deck", "heat-set insert pressed into its 4.0 pocket, 0.1 mm interference"),
-    ("insert M3 foot *", "drive: deck", "heat-set insert pressed into its 4.0 pocket, 0.1 mm interference"),
+    ("insert M3 tray *", "drive: deck*", "heat-set insert pressed into its 4.0 pocket, 0.1 mm interference"),
+    ("insert M3 foot *", "drive: deck*", "heat-set insert pressed into its 4.0 pocket, 0.1 mm interference"),
     ("insert M3 post *", "sign post", "heat-set insert pressed into the post base, 0.1 mm interference"),
     ("insert M3 top sign *", "sign post", "heat-set insert pressed into the column top, 0.1 mm interference"),
     ("insert M3 lid *", "battery tray", "heat-set insert pressed into the tray end wall, 0.1 mm interference"),
     ("insert M3 sign *", "rear panel", "heat-set insert pressed into the rear panel, 0.1 mm interference"),
+    ("screw M3 x 35 hub *", "drive: insert M3 in deck * hub*", "screw runs through the drive's insert, which is drawn solid (no bore); see cad.md"),
 ]
