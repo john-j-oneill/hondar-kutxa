@@ -2,932 +2,1165 @@
  "concept": "hive-tips",
  "parts": [
   {
-   "name": "chassis plate",
-   "group": "frame",
+   "name": "deck plate (hub and battery tray)",
+   "group": "printed",
    "shape": "box",
-   "basis": "assumed",
    "at": [
+    -2.375,
     0,
-    0,
-    0.625
+    3.1
    ],
+   "basis": "assumed",
+   "color": "#e9a23b",
    "size": [
-    16.6,
-    16.6,
-    0.25
-   ],
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "left rail",
-   "group": "frame",
-   "shape": "box",
-   "basis": "sourced",
-   "at": [
-    0,
-    7.5,
-    1.0455
-   ],
-   "size": [
-    16.54,
-    0.591,
-    0.591
-   ],
-   "ok_with": {
-    "chassis plate": "rail bolted to plate top"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "right rail",
-   "group": "frame",
-   "shape": "box",
-   "basis": "sourced",
-   "at": [
-    0,
-    -7.5,
-    1.0455
-   ],
-   "size": [
-    16.54,
-    0.591,
-    0.591
-   ],
-   "ok_with": {
-    "chassis plate": "rail bolted to plate top"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "nose wing left",
-   "group": "frame",
-   "shape": "box",
-   "basis": "assumed",
-   "at": [
-    8.375,
-    5.05,
-    2.125
-   ],
-   "size": [
-    0.25,
-    6.5,
-    2.75
-   ],
-   "ok_with": {
-    "chassis plate": "wing screwed to plate front edge"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "nose wing right",
-   "group": "frame",
-   "shape": "box",
-   "basis": "assumed",
-   "at": [
-    8.375,
-    -5.05,
-    2.125
-   ],
-   "size": [
-    0.25,
-    6.5,
-    2.75
-   ],
-   "ok_with": {
-    "chassis plate": "wing screwed to plate front edge"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "drive motor left",
-   "group": "motor",
-   "shape": "cyl",
-   "basis": "assumed",
-   "at": [
-    0,
-    5.0275,
-    1.7715
-   ],
-   "d": 1.75,
-   "len": 4.35,
-   "axis": "y",
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "drive axle left",
-   "group": "drive",
-   "shape": "cyl",
-   "basis": "assumed",
-   "at": [
-    0,
-    7.99,
-    1.7715
-   ],
-   "d": 0.197,
-   "len": 1.58,
-   "axis": "y",
-   "ok_with": {
-    "drive motor left": "axle in motor output",
-    "drive wheel left": "hex axle in wheel bore",
-    "left rail": "axle passes through rail slot"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "drive wheel left",
-   "group": "drive",
-   "shape": "cyl",
-   "basis": "sourced",
-   "at": [
-    0,
-    8.29,
-    1.7715
-   ],
-   "d": 3.5433070866141736,
-   "len": 0.984251968503937,
-   "axis": "y",
-   "ok_with": {
-    "drive axle left": "hex axle in wheel bore"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "drive motor right",
-   "group": "motor",
-   "shape": "cyl",
-   "basis": "assumed",
-   "at": [
-    0,
-    -5.0275,
-    1.7715
-   ],
-   "d": 1.75,
-   "len": 4.35,
-   "axis": "y",
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "drive axle right",
-   "group": "drive",
-   "shape": "cyl",
-   "basis": "assumed",
-   "at": [
-    0,
-    -7.99,
-    1.7715
-   ],
-   "d": 0.197,
-   "len": 1.58,
-   "axis": "y",
-   "ok_with": {
-    "drive motor right": "axle in motor output",
-    "drive wheel right": "hex axle in wheel bore",
-    "right rail": "axle passes through rail slot"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "drive wheel right",
-   "group": "drive",
-   "shape": "cyl",
-   "basis": "sourced",
-   "at": [
-    0,
-    -8.29,
-    1.7715
-   ],
-   "d": 3.5433070866141736,
-   "len": 0.984251968503937,
-   "axis": "y",
-   "ok_with": {
-    "drive axle right": "hex axle in wheel bore"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "funnel top plate",
-   "group": "intake",
-   "shape": "box",
-   "basis": "assumed",
-   "at": [
-    6.5,
-    0,
-    3.4
-   ],
-   "size": [
-    3.4,
-    3.5,
+    11.75,
+    8.4,
     0.2
    ],
    "moves": [
-    "robot"
+    "body"
    ]
   },
   {
-   "name": "funnel side left",
-   "group": "intake",
+   "name": "side rail L",
+   "group": "frame",
    "shape": "box",
-   "basis": "assumed",
    "at": [
-    6.5,
-    1.625,
-    1.9
+    -2.0,
+    4.55,
+    2.95
    ],
+   "basis": "sourced",
+   "color": "#777777",
    "size": [
-    3.4,
-    0.25,
-    2.8
+    12.0,
+    0.59,
+    0.59
    ],
-   "ok_with": {
-    "funnel top plate": "sides screwed to top plate"
-   },
    "moves": [
-    "robot"
+    "body"
    ]
   },
   {
-   "name": "funnel side right",
-   "group": "intake",
+   "name": "drive mount L",
+   "group": "printed",
    "shape": "box",
-   "basis": "assumed",
    "at": [
-    6.5,
-    -1.625,
-    1.9
-   ],
-   "size": [
-    3.4,
-    0.25,
-    2.8
-   ],
-   "ok_with": {
-    "funnel top plate": "sides screwed to top plate"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "grip ramp",
-   "group": "intake",
-   "shape": "box",
-   "basis": "assumed",
-   "at": [
-    6.9,
     0,
-    0.6
+    3.05,
+    1.75
    ],
+   "basis": "assumed",
+   "color": "#e9a23b",
    "size": [
-    2.6,
-    2.8,
-    0.15
+    1.8,
+    0.3,
+    2.4
    ],
-   "rot": [
-    0,
-    -20,
-    0
-   ],
-   "ok_with": {
-    "funnel side left": "ramp edge in side plate",
-    "funnel side right": "ramp edge in side plate"
-   },
    "moves": [
-    "robot"
+    "body"
    ]
   },
   {
-   "name": "intake motor",
+   "name": "drive motor L",
    "group": "motor",
-   "shape": "box",
-   "basis": "assumed",
-   "at": [
-    6.3,
-    0,
-    4.25
-   ],
-   "size": [
-    3.0,
-    2.0,
-    1.5
-   ],
-   "ok_with": {
-    "funnel top plate": "motor bolted to funnel top"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "intake grip wheel",
-   "group": "intake",
    "shape": "cyl",
-   "basis": "assumed",
    "at": [
-    7.9,
     0,
-    3.9
+    5.51,
+    1.77
    ],
-   "d": 1.0,
-   "len": 0.6,
+   "basis": "sourced",
+   "color": "#555555",
+   "d": 1.72,
+   "len": 4.58,
    "axis": "y",
-   "ok_with": {
-    "intake motor": "wheel hub on motor shaft (mount)",
-    "funnel top plate": "shaft passes through a plate bearing hole"
-   },
    "moves": [
-    "robot"
+    "body"
    ]
   },
   {
-   "name": "intake ball",
-   "group": "ball",
-   "shape": "sphere",
-   "basis": "assumed",
+   "name": "drive grip wheel L",
+   "group": "drive",
+   "shape": "cyl",
    "at": [
-    7.3,
     0,
-    2.25
+    8.3,
+    1.77
    ],
-   "d": 2.8,
+   "basis": "sourced",
+   "color": "#222222",
+   "d": 3.54,
+   "len": 0.98,
+   "axis": "y",
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "omni wheel rear L",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -5.2,
+    8.4,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#222222",
+   "d": 3.54,
+   "len": 0.59,
+   "axis": "y",
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "omni bracket rear L",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -5.2,
+    7.3,
+    1.8
+   ],
+   "basis": "assumed",
+   "color": "#777777",
+   "size": [
+    1.0,
+    0.6,
+    1.2
+   ],
+   "moves": [
+    "body"
+   ],
    "ok_with": {
-    "intake grip wheel": "ball pinched between wheel and ramp (nip)",
-    "grip ramp": "ball rests on the ramp between pulses (contact)"
+    "omni axle rear L": "axle runs through the bracket"
    }
   },
   {
-   "name": "chute section 1",
-   "group": "printed",
-   "shape": "box",
-   "basis": "computed",
+   "name": "omni axle rear L",
+   "group": "frame",
+   "shape": "cyl",
    "at": [
-    7.65,
-    0,
-    6.35
+    -5.2,
+    7.85,
+    1.77
    ],
-   "size": [
-    6.670832032063167,
-    3.4,
-    0.25
-   ],
-   "rot": [
-    0,
-    -102.9946167919165,
-    0
-   ],
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "chute section 2",
-   "group": "printed",
-   "shape": "box",
-   "basis": "computed",
-   "at": [
-    3.9056539906648875,
-    0,
-    11.757690506726773
-   ],
-   "size": [
-    9.381527307120106,
-    3.4,
-    0.25
-   ],
-   "rot": [
-    0,
-    -144.22392228210535,
-    0
-   ],
-   "ok_with": {
-    "chute section 1": "1-in printed lap joint at the splice (real joint)"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "feed port collar",
-   "group": "printed",
-   "shape": "box",
-   "basis": "computed",
-   "at": [
-    0.09,
-    0,
-    14.49
-   ],
-   "size": [
-    0.9,
-    3.4,
-    0.25
-   ],
-   "rot": [
-    0,
-    -45,
-    0
-   ],
-   "ok_with": {
-    "magazine side wall left": "collar bonded to column wall (real joint)",
-    "magazine side wall right": "collar bonded to column wall (real joint)",
-    "chute section 2": "chute end lapped at the feed port (real joint)"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "magazine side wall left",
-   "group": "printed",
-   "shape": "box",
    "basis": "assumed",
-   "at": [
-    0.75,
-    1.7,
-    11.245
-   ],
-   "size": [
-    12.0,
-    0.25,
-    3.65
-   ],
-   "rot": [
-    0,
-    -135,
-    0
-   ],
-   "ok_with": {
-    "magazine side wall left": "walls joined by floor/cap (real joint)",
-    "feed port collar": "collar bonded to column wall (real joint)",
-    "magazine floor": "floor bolted to wall foot (real joint)"
-   },
+   "color": "#777777",
+   "d": 0.3,
+   "len": 0.5,
+   "axis": "y",
    "moves": [
-    "robot"
+    "body"
    ]
   },
   {
-   "name": "magazine side wall right",
-   "group": "printed",
-   "shape": "box",
-   "basis": "assumed",
+   "name": "omni wheel front L",
+   "group": "drive",
+   "shape": "cyl",
    "at": [
-    0.75,
-    -1.7,
-    11.245
+    5.2,
+    8.4,
+    1.77
    ],
-   "size": [
-    12.0,
-    0.25,
-    3.65
-   ],
-   "rot": [
-    0,
-    -135,
-    0
-   ],
-   "ok_with": {
-    "side clear door": "door hinged on this wall (real joint)",
-    "feed port collar": "collar bonded to column wall (real joint)",
-    "magazine floor": "floor bolted to wall foot (real joint)"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "magazine floor",
-   "group": "printed",
-   "shape": "box",
-   "basis": "assumed",
-   "at": [
-    4.893933982822018,
-    0.0,
-    7.106066017177982
-   ],
-   "size": [
-    0.3,
-    3.65,
-    3.65
-   ],
-   "rot": [
-    0,
-    -135,
-    0
-   ],
-   "ok_with": {
-    "magazine side wall left": "floor bolted to wall foot (real joint)",
-    "magazine side wall right": "floor bolted to wall foot (real joint)"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "magazine top cap",
-   "group": "printed",
-   "shape": "box",
-   "basis": "assumed",
-   "at": [
-    -3.5913473914165532,
-    0.0,
-    15.591347391416553
-   ],
-   "size": [
-    0.3,
-    3.65,
-    3.65
-   ],
-   "rot": [
-    0,
-    -135,
-    0
-   ],
-   "ok_with": {
-    "magazine side wall left": "cap bolted to wall top (real joint)",
-    "magazine side wall right": "cap bolted to wall top (real joint)"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "side clear door",
-   "group": "printed",
-   "shape": "box",
-   "basis": "assumed",
-   "at": [
-    0.75,
-    1.95,
-    11.245
-   ],
-   "size": [
-    12.0,
-    0.2,
-    3.65
-   ],
-   "rot": [
-    0,
-    -135,
-    0
-   ],
-   "ok_with": {
-    "magazine side wall left": "door hinged on magazine wall (real joint)"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "S1 gate servo",
-   "group": "servo",
-   "shape": "box",
    "basis": "sourced",
-   "at": [
-    5.9,
-    0,
-    6.2
-   ],
-   "size": [
-    1.577,
-    2.15,
-    1.36
-   ],
+   "color": "#222222",
+   "d": 3.54,
+   "len": 0.59,
+   "axis": "y",
    "moves": [
-    "robot"
+    "body"
    ]
   },
   {
-   "name": "S1 gate blade",
-   "group": "printed",
+   "name": "omni bracket front L",
+   "group": "frame",
    "shape": "box",
-   "basis": "assumed",
    "at": [
-    5.14,
-    0,
-    6.86
+    5.2,
+    7.3,
+    1.8
    ],
+   "basis": "assumed",
+   "color": "#777777",
    "size": [
-    0.2,
-    3.0,
-    3.6
+    1.0,
+    0.6,
+    1.2
    ],
-   "rot": [
-    0,
-    -135,
-    0
+   "moves": [
+    "body"
    ],
    "ok_with": {
-    "S1 gate servo": "blade hubbed on the servo output (real joint)"
-   },
-   "moves": [
-    "robot",
-    "gate"
-   ]
+    "omni axle front L": "axle runs through the bracket"
+   }
   },
   {
-   "name": "S2 sweep servo",
-   "group": "servo",
-   "shape": "box",
-   "basis": "sourced",
+   "name": "omni axle front L",
+   "group": "frame",
+   "shape": "cyl",
    "at": [
-    -0.6,
-    -3.9000000000000004,
-    8.0
+    5.2,
+    7.85,
+    1.77
    ],
-   "size": [
-    1.577,
-    2.15,
-    1.36
-   ],
+   "basis": "assumed",
+   "color": "#777777",
+   "d": 0.3,
+   "len": 0.5,
+   "axis": "y",
    "moves": [
-    "robot",
-    "sweep"
+    "body"
    ]
   },
   {
-   "name": "S2 sweep arm",
+   "name": "side rail R",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -2.0,
+    -4.55,
+    2.95
+   ],
+   "basis": "sourced",
+   "color": "#777777",
+   "size": [
+    12.0,
+    0.59,
+    0.59
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "drive mount R",
    "group": "printed",
    "shape": "box",
-   "basis": "assumed",
    "at": [
-    -0.6,
-    -2.6,
-    6.0
+    0,
+    -3.05,
+    1.75
    ],
+   "basis": "assumed",
+   "color": "#e9a23b",
    "size": [
-    0.8,
-    0.4,
+    1.8,
+    0.3,
+    2.4
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "drive motor R",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    0,
+    -5.51,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#555555",
+   "d": 1.72,
+   "len": 4.58,
+   "axis": "y",
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "drive grip wheel R",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    0,
+    -8.3,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#222222",
+   "d": 3.54,
+   "len": 0.98,
+   "axis": "y",
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "omni wheel rear R",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -5.2,
+    -8.4,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#222222",
+   "d": 3.54,
+   "len": 0.59,
+   "axis": "y",
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "omni bracket rear R",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    -5.2,
+    -7.3,
+    1.8
+   ],
+   "basis": "assumed",
+   "color": "#777777",
+   "size": [
+    1.0,
+    0.6,
+    1.2
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "omni axle rear R": "axle runs through the bracket"
+   }
+  },
+  {
+   "name": "omni axle rear R",
+   "group": "frame",
+   "shape": "cyl",
+   "at": [
+    -5.2,
+    -7.85,
+    1.77
+   ],
+   "basis": "assumed",
+   "color": "#777777",
+   "d": 0.3,
+   "len": 0.5,
+   "axis": "y",
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "omni wheel front R",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    5.2,
+    -8.4,
+    1.77
+   ],
+   "basis": "sourced",
+   "color": "#222222",
+   "d": 3.54,
+   "len": 0.59,
+   "axis": "y",
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "omni bracket front R",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    5.2,
+    -7.3,
+    1.8
+   ],
+   "basis": "assumed",
+   "color": "#777777",
+   "size": [
+    1.0,
+    0.6,
+    1.2
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "omni axle front R": "axle runs through the bracket"
+   }
+  },
+  {
+   "name": "omni axle front R",
+   "group": "frame",
+   "shape": "cyl",
+   "at": [
+    5.2,
+    -7.85,
+    1.77
+   ],
+   "basis": "assumed",
+   "color": "#777777",
+   "d": 0.3,
+   "len": 0.5,
+   "axis": "y",
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "launcher motor (direct drive)",
+   "group": "motor",
+   "shape": "cyl",
+   "at": [
+    6.0,
+    -2.26,
     4.0
    ],
-   "ok_with": {
-    "S2 sweep servo": "arm on servo spline (real joint)"
-   },
+   "basis": "sourced",
+   "color": "#555555",
+   "d": 1.72,
+   "len": 3.54,
+   "axis": "y",
    "moves": [
-    "robot",
-    "sweep"
+    "body"
+   ]
+  },
+  {
+   "name": "launcher grip wheel",
+   "group": "launcher",
+   "shape": "cyl",
+   "at": [
+    6.0,
+    0,
+    4.0
+   ],
+   "basis": "sourced",
+   "color": "#8ab17d",
+   "d": 3.54,
+   "len": 0.98,
+   "axis": "y",
+   "moves": [
+    "body"
    ]
   },
   {
    "name": "flywheel backplate",
    "group": "printed",
    "shape": "box",
-   "basis": "assumed",
    "at": [
-    3.5,
+    4.0,
     0,
-    3.5
+    4.2
    ],
+   "basis": "assumed",
+   "color": "#e9a23b",
    "size": [
-    0.25,
-    4.4,
-    3.4
+    0.3,
+    3.0,
+    2.2
    ],
-   "ok_with": {
-    "launcher motor": "backplate bolted to motor face (real joint)"
-   },
    "moves": [
-    "robot"
+    "body"
    ]
   },
   {
-   "name": "flywheel",
-   "group": "launcher",
-   "shape": "cyl",
-   "basis": "sourced",
-   "at": [
-    3.5,
-    0,
-    3.5
-   ],
-   "d": 3.5433070866141736,
-   "len": 0.984251968503937,
-   "axis": "y",
-   "ok_with": {
-    "flywheel backplate": "wheel on motor shaft (real joint)",
-    "launcher motor": "wheel on motor shaft (real joint)"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "launcher motor",
-   "group": "motor",
-   "shape": "cyl",
-   "basis": "assumed",
-   "at": [
-    3.5,
-    -3.4,
-    3.5
-   ],
-   "d": 1.75,
-   "len": 4.35,
-   "axis": "y",
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "launcher hood",
+   "name": "hood half L",
    "group": "printed",
    "shape": "box",
-   "basis": "assumed",
    "at": [
-    6.0,
-    0,
-    4.6
+    7.5,
+    0.85,
+    6.24
    ],
+   "basis": "computed",
+   "color": "#e9a23b",
    "size": [
-    2.0,
-    4.4,
-    1.6
+    1.6,
+    1.5,
+    0.2
    ],
    "rot": [
     0,
-    -22,
+    -68,
     0
    ],
-   "ok_with": {
-    "flywheel backplate": "hood clipped to backplate (real joint)"
-   },
    "moves": [
-    "robot"
+    "body"
    ]
   },
   {
-   "name": "ball on flywheel",
-   "group": "ball",
-   "shape": "sphere",
-   "basis": "assumed",
+   "name": "hood half R",
+   "group": "printed",
+   "shape": "box",
    "at": [
-    5.3,
-    0.0,
-    5.74
+    7.5,
+    -0.85,
+    6.24
    ],
-   "d": 2.8,
+   "basis": "computed",
+   "color": "#e9a23b",
+   "size": [
+    1.6,
+    1.5,
+    0.2
+   ],
+   "rot": [
+    0,
+    -68,
+    0
+   ],
    "moves": [
-    "robot"
+    "body"
+   ]
+  },
+  {
+   "name": "intake motor (Core Hex)",
+   "group": "motor",
+   "shape": "box",
+   "at": [
+    7.6,
+    -3.57,
+    1.5
+   ],
+   "basis": "sourced",
+   "color": "#555555",
+   "size": [
+    1.44,
+    3.94,
+    1.36
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "intake shaft",
+   "group": "intake",
+   "shape": "cyl",
+   "at": [
+    7.6,
+    -0.95,
+    1.5
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "d": 0.4,
+   "len": 1.3,
+   "axis": "y",
+   "moves": [
+    "body"
    ],
    "ok_with": {
-    "flywheel": "ball resting on the wheel (contact)",
-    "launcher hood": "ball under the hood at the exit (nip)"
+    "intake wheel": "shaft runs into the wheel hub",
+    "scoop half L": "shaft passes through the funnel wall"
    }
   },
   {
-   "name": "control hub",
-   "group": "electronics",
-   "shape": "box",
-   "basis": "sourced",
+   "name": "intake grip wheel",
+   "group": "intake",
+   "shape": "cyl",
    "at": [
-    -7.4,
+    7.6,
     0,
+    1.5
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "d": 1.0,
+   "len": 0.6,
+   "axis": "y",
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "scoop half L",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    8.0,
+    0.75,
     2.6
    ],
+   "basis": "assumed",
+   "color": "#e9a23b",
    "size": [
-    1.163,
-    4.055,
-    5.63
+    1.0,
+    0.8,
+    0.8
    ],
    "moves": [
-    "robot"
+    "body"
+   ]
+  },
+  {
+   "name": "scoop half R",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    8.0,
+    -0.75,
+    2.6
+   ],
+   "basis": "assumed",
+   "color": "#e9a23b",
+   "size": [
+    1.0,
+    0.8,
+    0.8
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "pollen in grip",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    8.9,
+    0,
+    1.4
+   ],
+   "basis": "sourced",
+   "color": "#ffd60a",
+   "d": 2.8,
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "intake grip wheel": "grip wheel bears on the ball",
+    "scoop half L": "funnel squeezes the ball",
+    "scoop half R": "funnel squeezes the ball"
+   }
+  },
+  {
+   "name": "chute floor",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    2.3,
+    3.6,
+    8.1
+   ],
+   "basis": "computed",
+   "color": "#e9a23b",
+   "size": [
+    14.977,
+    3.2,
+    0.2
+   ],
+   "rot": [
+    0,
+    -124.11,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "chute wall (inner)",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    2.797,
+    1.9,
+    8.437
+   ],
+   "basis": "computed",
+   "color": "#e9a23b",
+   "size": [
+    14.977,
+    0.2,
+    1.2
+   ],
+   "rot": [
+    0,
+    -124.11,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "side clear door",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    2.797,
+    5.3,
+    8.437
+   ],
+   "basis": "computed",
+   "color": "#e9a23b",
+   "size": [
+    14.977,
+    0.2,
+    1.2
+   ],
+   "rot": [
+    0,
+    -124.11,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "magazine wall (side) L",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    0.25,
+    1.675,
+    11.25
+   ],
+   "basis": "computed",
+   "color": "#e9a23b",
+   "size": [
+    11.6,
+    0.2,
+    3.55
+   ],
+   "rot": [
+    0,
+    -135.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "magazine wall (side) R",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    0.25,
+    -1.675,
+    11.25
+   ],
+   "basis": "computed",
+   "color": "#e9a23b",
+   "size": [
+    11.6,
+    0.2,
+    3.55
+   ],
+   "rot": [
+    0,
+    -135.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "magazine wall (front)",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    1.434,
+    0,
+    12.434
+   ],
+   "basis": "computed",
+   "color": "#e9a23b",
+   "size": [
+    11.6,
+    3.15,
+    0.2
+   ],
+   "rot": [
+    0,
+    -135.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "magazine wall (rear)",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -0.934,
+    0,
+    10.066
+   ],
+   "basis": "computed",
+   "color": "#e9a23b",
+   "size": [
+    11.6,
+    3.15,
+    0.2
+   ],
+   "rot": [
+    0,
+    -135.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "magazine top cap",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -3.922,
+    0.0,
+    15.422
+   ],
+   "basis": "computed",
+   "color": "#e9a23b",
+   "size": [
+    0.2,
+    3.15,
+    3.15
+   ],
+   "rot": [
+    0,
+    -135.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "S1 gate blade",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    4.422,
+    0.0,
+    7.078
+   ],
+   "basis": "assumed",
+   "color": "#e9a23b",
+   "size": [
+    0.2,
+    3.15,
+    3.55
+   ],
+   "rot": [
+    0,
+    -135.0,
+    0
+   ],
+   "moves": [
+    "gate",
+    "body"
+   ],
+   "ok_with": {
+    "magazine wall (rear)": "hinge end of the blade at the wall corner"
+   }
+  },
+  {
+   "name": "S1 gate servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    3.167,
+    -2.2,
+    5.823
+   ],
+   "basis": "assumed",
+   "color": "#2255aa",
+   "size": [
+    2.15,
+    0.79,
+    1.72
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "S1 horn",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    3.167,
+    -1.69,
+    5.823
+   ],
+   "basis": "assumed",
+   "color": "#2255aa",
+   "size": [
+    0.8,
+    0.22,
+    0.8
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "S1 gate blade": "horn bolts to the blade",
+    "S1 gate servo": "horn on the servo output",
+    "magazine wall (side) R": "hinge pin passes through the wall corner"
+   }
+  },
+  {
+   "name": "ball 1",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    3.291,
+    0.0,
+    8.209
+   ],
+   "basis": "sourced",
+   "color": "#ffd60a",
+   "d": 2.8,
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "ball 2",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    1.311,
+    0.0,
+    10.189
+   ],
+   "basis": "sourced",
+   "color": "#ffd60a",
+   "d": 2.8,
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "ball 3",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -0.669,
+    0.0,
+    12.169
+   ],
+   "basis": "sourced",
+   "color": "#ffd60a",
+   "d": 2.8,
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "ball 4",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -2.649,
+    0.0,
+    14.149
+   ],
+   "basis": "sourced",
+   "color": "#ffd60a",
+   "d": 2.8,
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "ball on wheel",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    6.0,
+    0,
+    7.17
+   ],
+   "basis": "sourced",
+   "color": "#ffd60a",
+   "d": 2.8,
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "S2 jam servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    0.5,
+    5.8,
+    8.0
+   ],
+   "basis": "assumed",
+   "color": "#2255aa",
+   "size": [
+    2.15,
+    0.79,
+    1.72
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "S2 sweep arm",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    3.6,
+    5.8,
+    8.0
+   ],
+   "basis": "assumed",
+   "color": "#e9a23b",
+   "size": [
+    4.0,
+    0.2,
+    0.4
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "switch plate (rear panel)",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -8.375,
+    0,
+    5.7
+   ],
+   "basis": "assumed",
+   "color": "#e9a23b",
+   "size": [
+    0.25,
+    8.0,
+    5.0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "REV switch",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    -7.5,
+    0,
+    3.82
+   ],
+   "basis": "sourced",
+   "color": "#2a9d8f",
+   "size": [
+    1.5,
+    1.77,
+    1.24
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "Control Hub",
+   "group": "electronics",
+   "shape": "box",
+   "at": [
+    -3.9,
+    0,
+    3.78
+   ],
+   "basis": "sourced",
+   "color": "#2a9d8f",
+   "size": [
+    5.63,
+    4.06,
+    1.16
+   ],
+   "moves": [
+    "body"
    ]
   },
   {
    "name": "battery",
    "group": "electronics",
    "shape": "box",
+   "at": [
+    -4.0,
+    -4.3,
+    3.705
+   ],
    "basis": "sourced",
-   "at": [
-    -7.4,
-    0,
-    6.6
-   ],
+   "color": "#2a9d8f",
    "size": [
-    0.905,
-    4.465,
-    1.135
+    4.47,
+    3.56,
+    0.91
    ],
    "moves": [
-    "robot"
+    "body"
    ]
   },
   {
-   "name": "main switch",
-   "group": "electronics",
-   "shape": "box",
-   "basis": "assumed",
-   "at": [
-    -8.3,
-    0,
-    9.6
-   ],
-   "size": [
-    0.4,
-    2.0,
-    1.0
-   ],
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "hub battery tray",
-   "group": "printed",
-   "shape": "box",
-   "basis": "assumed",
-   "at": [
-    -7.4,
-    0,
-    4.35
-   ],
-   "size": [
-    1.4,
-    4.8,
-    6.2
-   ],
-   "ok_with": {
-    "control hub": "hub bolted in tray (real joint)",
-    "battery": "battery sits in tray (real joint)",
-    "main switch": "switch plate on tray rear (real joint)"
-   },
-   "moves": [
-    "robot"
-   ]
-  },
-  {
-   "name": "team sign nose",
+   "name": "team sign (nose)",
    "group": "sign",
    "shape": "box",
-   "basis": "sourced",
    "at": [
-    8.4375,
-    5.05,
-    2.125
+    8.45,
+    0,
+    10.5
    ],
+   "basis": "assumed",
+   "color": "#ffffff",
    "size": [
-    0.125,
+    0.1,
     6.5,
     2.5
    ],
-   "ok_with": {
-    "nose wing left": "panel recessed and bonded in wing pocket (real joint)"
-   },
    "moves": [
-    "robot"
+    "body"
    ]
   },
   {
-   "name": "team sign side",
+   "name": "team sign (side)",
    "group": "sign",
    "shape": "box",
-   "basis": "sourced",
    "at": [
-    5.1,
-    7.858,
-    2.0
+    0,
+    8.75,
+    10.5
    ],
+   "basis": "assumed",
+   "color": "#ffffff",
    "size": [
     6.5,
-    0.125,
+    0.1,
     2.5
    ],
-   "ok_with": {
-    "left rail": "panel bonded along rail outer face (real joint)"
-   },
    "moves": [
-    "robot"
+    "body"
    ]
   },
   {
    "name": "field tiles",
    "group": "field",
    "shape": "box",
-   "basis": "sourced",
    "at": [
-    63,
+    63.5,
     -12.75,
     -0.295
    ],
+   "basis": "sourced",
+   "color": "#cccccc",
    "size": [
     144,
     144,
@@ -935,427 +1168,312 @@
    ]
   },
   {
-   "name": "audience wall",
+   "name": "perimeter wall (audience)",
    "group": "field",
    "shape": "box",
-   "basis": "assumed",
    "at": [
-    -9.25,
+    -8.75,
     -12.75,
-    6.0
-   ],
-   "size": [
-    0.5,
-    144,
-    12
-   ]
-  },
-  {
-   "name": "far wall",
-   "group": "field",
-   "shape": "box",
-   "basis": "assumed",
-   "at": [
-    135.25,
-    -12.75,
-    6.0
-   ],
-   "size": [
-    0.5,
-    144,
-    12
-   ]
-  },
-  {
-   "name": "flower aud tube",
-   "group": "field",
-   "shape": "cyl",
-   "basis": "sourced",
-   "at": [
-    -6.0,
-    -36.75,
-    12.525
-   ],
-   "d": 4.0,
-   "len": 17.95,
-   "axis": "z"
-  },
-  {
-   "name": "flower aud lower ring",
-   "group": "field",
-   "shape": "tube",
-   "basis": "assumed",
-   "at": [
-    -6.0,
-    -36.75,
-    0.215
-   ],
-   "d": 4.0,
-   "hole": 2.79,
-   "len": 0.43,
-   "axis": "z",
-   "note": "outer dia not given; hole 2.79 / thk 0.43 sourced"
-  },
-  {
-   "name": "flower aud backstop",
-   "group": "field",
-   "shape": "cyl",
-   "basis": "assumed",
-   "at": [
-    -7.5,
-    -36.75,
-    22.75
-   ],
-   "d": 1.5,
-   "len": 0.4,
-   "axis": "x"
-  },
-  {
-   "name": "flower far tube",
-   "group": "field",
-   "shape": "cyl",
-   "basis": "sourced",
-   "at": [
-    132,
-    11.25,
-    12.525
-   ],
-   "d": 4.0,
-   "len": 17.95,
-   "axis": "z"
-  },
-  {
-   "name": "flower far lower ring",
-   "group": "field",
-   "shape": "tube",
-   "basis": "assumed",
-   "at": [
-    132,
-    11.25,
-    0.215
-   ],
-   "d": 4.0,
-   "hole": 2.79,
-   "len": 0.43,
-   "axis": "z"
-  },
-  {
-   "name": "flower far backstop",
-   "group": "field",
-   "shape": "cyl",
-   "basis": "assumed",
-   "at": [
-    133.9,
-    11.25,
-    22.75
-   ],
-   "d": 1.5,
-   "len": 0.4,
-   "axis": "x"
-  },
-  {
-   "name": "hive pivot bar",
-   "group": "field",
-   "shape": "cyl",
-   "basis": "assumed",
-   "at": [
-    63.0,
-    0.0,
-    43.95
-   ],
-   "d": 1.5,
-   "len": 16,
-   "axis": "y",
-   "moves": [
-    "hive"
-   ]
-  },
-  {
-   "name": "hive arm",
-   "group": "field",
-   "shape": "box",
-   "basis": "sourced",
-   "at": [
-    63.0,
-    0.0,
-    43.95
-   ],
-   "size": [
-    42.92,
-    2.5,
     2
    ],
-   "rot": [
-    0,
-    30,
-    0
-   ],
-   "moves": [
-    "hive"
-   ]
-  },
-  {
-   "name": "hive up cell",
-   "group": "field",
-   "shape": "box",
-   "basis": "sourced",
-   "at": [
-    49.62856776556826,
-    0.0,
-    51.67
-   ],
+   "basis": "assumed",
+   "color": "#cccccc",
    "size": [
-    12.04,
-    20,
-    10
-   ],
-   "rot": [
-    0,
-    30,
-    0
-   ],
-   "moves": [
-    "hive"
+    0.5,
+    145,
+    4
    ]
   },
   {
-   "name": "hive down cell",
+   "name": "perimeter wall (far)",
    "group": "field",
    "shape": "box",
-   "basis": "sourced",
    "at": [
-    76.37143223443174,
-    0.0,
-    36.230000000000004
+    135.75,
+    -12.75,
+    2
    ],
+   "basis": "assumed",
+   "color": "#cccccc",
    "size": [
-    12.04,
-    20,
-    10
-   ],
-   "rot": [
-    0,
-    30,
-    0
-   ],
-   "moves": [
-    "hive"
+    0.5,
+    145,
+    4
    ]
   },
   {
-   "name": "hive up opening",
+   "name": "perimeter wall (red)",
    "group": "field",
    "shape": "box",
+   "at": [
+    63.5,
+    59.5,
+    2
+   ],
+   "basis": "assumed",
+   "color": "#cccccc",
+   "size": [
+    145,
+    0.5,
+    4
+   ]
+  },
+  {
+   "name": "perimeter wall (blue)",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    63.5,
+    -85.0,
+    2
+   ],
+   "basis": "assumed",
+   "color": "#cccccc",
+   "size": [
+    145,
+    0.5,
+    4
+   ]
+  },
+  {
+   "name": "red HIVE pivot axle",
+   "group": "field",
+   "shape": "cyl",
+   "at": [
+    63.5,
+    -0.0,
+    43.95
+   ],
+   "basis": "sourced",
+   "color": "#cccccc",
+   "d": 0.5,
+   "len": 24.5,
+   "axis": "x"
+  },
+  {
+   "name": "red HIVE frame",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    63.5,
+    -0.0,
+    43.95
+   ],
    "basis": "computed",
+   "color": "#cccccc",
+   "size": [
+    2.0,
+    24.5,
+    1.0
+   ]
+  },
+  {
+   "name": "red up CELL floor",
+   "group": "field",
+   "shape": "box",
    "at": [
-    47.5,
-    0,
-    59.55
+    50.077,
+    -0.0,
+    51.7
    ],
    "size": [
-    14,
+    12.04,
     20,
     0.3
    ],
    "rot": [
     0,
-    -60,
+    30,
     0
    ],
-   "moves": [
-    "hive"
-   ]
+   "basis": "computed",
+   "color": "#cccccc"
   },
   {
-   "name": "preload ball 1",
-   "group": "ball",
-   "shape": "sphere",
-   "basis": "sourced",
+   "name": "red up CELL wall (red side)",
+   "group": "field",
+   "shape": "box",
    "at": [
-    3.797918471982869,
-    0.0,
-    8.20208152801713
+    51.977,
+    10.15,
+    54.991
    ],
-   "d": 2.8,
-   "moves": [
-    "robot"
-   ]
+   "size": [
+    12.04,
+    0.3,
+    7.61
+   ],
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "basis": "computed",
+   "color": "#cccccc"
   },
   {
-   "name": "preload ball 2",
-   "group": "ball",
-   "shape": "sphere",
-   "basis": "sourced",
+   "name": "red up CELL wall (blue side)",
+   "group": "field",
+   "shape": "box",
    "at": [
-    1.7119534674825534,
-    0.0,
-    10.288046532517447
+    51.977,
+    -10.15,
+    54.991
    ],
-   "d": 2.8,
-   "moves": [
-    "robot"
-   ]
+   "size": [
+    12.04,
+    0.3,
+    7.61
+   ],
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "basis": "computed",
+   "color": "#cccccc"
   },
   {
-   "name": "preload ball 3",
-   "group": "ball",
-   "shape": "sphere",
-   "basis": "sourced",
+   "name": "red down CELL floor",
+   "group": "field",
+   "shape": "box",
    "at": [
-    -0.37401153701776124,
-    0.0,
-    12.374011537017761
+    76.923,
+    -0.0,
+    36.2
    ],
-   "d": 2.8,
-   "moves": [
-    "robot"
-   ]
+   "size": [
+    12.04,
+    20,
+    0.3
+   ],
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "basis": "computed",
+   "color": "#cccccc"
   },
   {
-   "name": "preload ball 4",
-   "group": "ball",
-   "shape": "sphere",
-   "basis": "sourced",
+   "name": "red down CELL wall (red side)",
+   "group": "field",
+   "shape": "box",
    "at": [
-    -2.4599765415180777,
-    0.0,
-    14.459976541518078
+    75.023,
+    10.15,
+    32.909
    ],
-   "d": 2.8,
-   "moves": [
-    "robot"
-   ]
+   "size": [
+    12.04,
+    0.3,
+    7.61
+   ],
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "basis": "computed",
+   "color": "#cccccc"
+  },
+  {
+   "name": "red down CELL wall (blue side)",
+   "group": "field",
+   "shape": "box",
+   "at": [
+    75.023,
+    -10.15,
+    32.909
+   ],
+   "size": [
+    12.04,
+    0.3,
+    7.61
+   ],
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "basis": "computed",
+   "color": "#cccccc"
+  },
+  {
+   "name": "FLOWER audience (scoring tube)",
+   "group": "field",
+   "shape": "tube",
+   "at": [
+    -5.5,
+    -36.75,
+    12.525
+   ],
+   "basis": "assumed",
+   "color": "#cccccc",
+   "d": 5.0,
+   "len": 17.95,
+   "axis": "z",
+   "hole": 4.0
   }
  ],
  "poses": {
   "start": {
+   "moves": {},
    "hide": [
-    "ball on flywheel",
-    "intake ball"
+    "pollen in grip",
+    "ball on wheel"
    ]
   },
   "full": {
-   "hide": [
-    "ball on flywheel",
-    "intake ball"
-   ]
-  },
-  "score": {
    "moves": {
-    "robot": {
-     "move": [
-      0,
-      0,
-      0
-     ],
-     "rot": [
-      0,
-      0,
-      0
-     ],
-     "about": [
-      0,
-      0,
-      0
-     ]
-    },
     "gate": {
      "rot": [
       0,
-      -45,
+      90,
       0
      ],
      "about": [
-      5.6,
-      0.0,
-      6.4
+      3.167,
+      0,
+      5.823
      ]
     }
    },
    "hide": [
-    "intake ball",
-    "preload ball 1"
+    "ball 1",
+    "pollen in grip"
    ]
   },
-  "gate_mid": {
+  "pickup_halfway": {
    "moves": {
-    "robot": {
+    "body": {
      "move": [
-      0,
-      0,
+      2.5,
+      -18.375,
       0
      ],
      "rot": [
       0,
       0,
-      0
+      90
      ],
      "about": [
       0,
       0,
       0
-     ]
-    },
-    "gate": {
-     "rot": [
-      0,
-      -22.5,
-      0
-     ],
-     "about": [
-      5.6,
-      0.0,
-      6.4
      ]
     }
    },
    "hide": [
-    "ball on flywheel",
-    "intake ball"
-   ]
-  },
-  "sweep_mid": {
-   "moves": {
-    "robot": {
-     "move": [
-      0,
-      0,
-      0
-     ],
-     "rot": [
-      0,
-      0,
-      0
-     ],
-     "about": [
-      0,
-      0,
-      0
-     ]
-    },
-    "sweep": {
-     "rot": [
-      0,
-      -45,
-      0
-     ],
-     "about": [
-      -0.6,
-      -2.6,
-      8.0
-     ]
-    }
-   },
-   "hide": [
-    "ball on flywheel",
-    "intake ball"
+    "ball 4",
+    "ball on wheel"
    ]
   },
   "pickup": {
    "moves": {
-    "robot": {
+    "body": {
      "move": [
-      0.9,
+      5.0,
       -36.75,
       0
      ],
@@ -1372,15 +1490,15 @@
     }
    },
    "hide": [
-    "ball on flywheel",
-    "preload ball 1"
+    "ball 4",
+    "ball on wheel"
    ]
   },
-  "repark_mid": {
+  "repark_halfway": {
    "moves": {
-    "robot": {
+    "body": {
      "move": [
-      63,
+      63.5,
       22.25,
       0
      ],
@@ -1394,30 +1512,19 @@
       0,
       0
      ]
-    },
-    "hive": {
-     "rot": [
-      0,
-      -60,
-      0
-     ],
-     "about": [
-      63.0,
-      0.0,
-      43.95
-     ]
     }
    },
    "hide": [
-    "ball on flywheel",
-    "intake ball"
+    "ball 1",
+    "pollen in grip",
+    "ball on wheel"
    ]
   },
-  "score_b": {
+  "spot_B": {
    "moves": {
-    "robot": {
+    "body": {
      "move": [
-      126,
+      127.0,
       0,
       0
      ],
@@ -1431,35 +1538,12 @@
       0,
       0
      ]
-    },
-    "gate": {
-     "rot": [
-      0,
-      -45,
-      0
-     ],
-     "about": [
-      5.6,
-      0.0,
-      6.4
-     ]
-    },
-    "hive": {
-     "rot": [
-      0,
-      -60,
-      0
-     ],
-     "about": [
-      63.0,
-      0.0,
-      43.95
-     ]
     }
    },
    "hide": [
-    "intake ball",
-    "preload ball 1"
+    "ball 1",
+    "pollen in grip",
+    "ball on wheel"
    ]
   }
  }
