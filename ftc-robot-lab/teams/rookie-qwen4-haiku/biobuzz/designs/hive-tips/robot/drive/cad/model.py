@@ -24,7 +24,9 @@ SEAT_R = 4.7                  # computed: printed seat 9.4 dia, so the bush turn
 BUSH_BORE_R = 2.95            # computed: bore clearance over the 5 mm hex
 AXLE_R = 2.885                # sourced: 5 mm hex, 5.77 across corners (dimensions.csv REV-41-1347)
 BLOCK_BORE_R = 3.2            # computed: bore for the 5 mm hex through a printed block
-COLLAR_R, COLLAR_L = 6.5, 8.0  # sourced: REV-41-1327 shaft collar, 13 dia x 8 long
+COLLAR_R, COLLAR_L = 6.5, 8.0  # sourced: REV-41-1327 shaft collar, 13 dia x 8 long (inboard collars only)
+CAP_R = 6.5                   # computed: printed axle cap, 13 dia x 2.5 thick, same diameter as the collar
+CAP_BORE_R = 2.4              # computed: press-fit bore in the cap, 4.8 dia against the 5.77 hex corners
 COLLAR_BORE_R = 2.95          # computed: bore clearance over the hex
 WHEEL_R, WHEEL_W = 45.0, 25.0  # sourced: REV-41-1267 grip wheel, 90 dia x 25 wide
 RECESS_R, RECESS_D = 35.0, 12.0  # assumed: recess on the wheel's inner face for the motor boss (wheel's own hub is off centre)
@@ -85,8 +87,10 @@ def clear_z(host, x, y, z0, z1):
     HOLES.append((host, None, cz(x, y, z0, z1, CLEAR_R), None))
 
 
-def ins_z(host, name, x, y, z0, z1):
-    HOLES.append((host, name, cz(x, y, z0, z1, INS_R), cz(x, y, z0, z1, INS_R)))
+def ins_z(host, name, x, y, z0, z1, bore=None):
+    """Insert pocket in the host; the insert is a tube when bore is given (its own through-bore)."""
+    ins = cz(x, y, z0, z1, INS_R) if bore is None else cz(x, y, z0, z1, INS_R) - cz(x, y, z0 - 1, z1 + 1, bore)
+    HOLES.append((host, name, cz(x, y, z0, z1, INS_R), ins))
 
 
 def clear_x(host, x0, x1, y, z):
@@ -146,9 +150,7 @@ add("control hub (stand-in)", "field",
     D(bx(-51.5, 51.5, -170.6, -27.6, 85.1, 114.6), *[cz(x, y, 84, 116, 1.7) for x, y in HUB_HOLES]))
 add("battery (stand-in)", "field", bx(53.7, 144.7, -158.4, -44.8, 85.1, 108.1))
 SIGN = [(-93.9, -190.5), (-83.9, -190.5)]
-add("sign post base (stand-in)", "field", D(bx(-96.5, -81.3, -198.1, -182.9, 85.1, 95), *[cz(x, y, 85.1, 89.1, INS_R) for x, y in SIGN]))
-for x, y in SIGN:
-    add(f"insert M3 in sign post base {x:g}", "bought", cz(x, y, 85.1, 89.1, INS_R), part="M3-heat-set-insert", basis="sourced")
+add("sign post base (stand-in)", "field", bx(-96.5, -81.3, -198.1, -182.9, 85.1, 95))
 
 
 def rc(side):
@@ -173,6 +175,8 @@ ins_z("floor front-left", "insert M3 in floor front-left at outboard foot (-170,
 ins_z("floor front-left", "insert M3 in floor front-left at outboard foot (-170,213)", -170, 213, FZ1 - INS_L, FZ1)
 ins_z("floor front-left", "insert M3 in floor front-left at lift tall foot (-46,99)", -46, 99, FZ1 - INS_L, FZ1)
 ins_z("floor front-left", "insert M3 in floor front-left at lift tall foot (-46,142)", -46, 142, FZ1 - INS_L, FZ1)
+for y in (162, 172):
+    ins_z("floor front-left", f"insert M3 in floor front-left splice x-43 y{y}", -43, y, FZ1 - INS_L, FZ1)
 printed("floor front-left", "floor front-left", PF1_BASE)
 
 PF2_BASE = U(bx(-40, 172, 94, 196, FZ0, FZ1), bx(172, 208, 120, 144, FZ0, FZ1), bx(-10, 172, 196, 215, FZ0, FZ1))
@@ -184,7 +188,13 @@ for x, y in [(180, 124), (180, 140), (200, 124), (200, 140)]:
 clear_z("floor front-right", 166.4, 106.6, FZ0 - 1, FZ1 + 1)
 ins_z("floor front-right", "insert M3 in floor front-right at lift tall foot (-28,99)", -28, 99, FZ1 - INS_L, FZ1)
 ins_z("floor front-right", "insert M3 in floor front-right at lift tall foot (-28,142)", -28, 142, FZ1 - INS_L, FZ1)
+for y in (162, 172):
+    ins_z("floor front-right", f"insert M3 in floor front-right splice x-37 y{y}", -37, y, FZ1 - INS_L, FZ1)
 printed("floor front-right", "floor front-right", PF2_BASE)
+for y in (162, 172):
+    for x in (-43, -37):
+        clear_z("floor splice", x, y, FZ1, FZ1 + 5)
+printed("floor splice", "floor splice", bx(-45, -35, 160, 176, FZ1, FZ1 + 4))
 
 PW_L_BASE = D(bx(-208, -178, -76, 94, FZ0, FZ1), bx(-209, -198.5, -46, 46, FZ0 - 1, FZ1 + 1))
 clear_z("floor wing left", -202.5, 76.3, FZ0 - 1, FZ1 + 1)
@@ -266,7 +276,19 @@ for side, (x0, x1) in (("left", (-81.3, -77.3)), ("right", (77.3, 81.3))):
         clear_x(host, x0 - 1, x1 + 1, y, AXIS_Z)
     printed(host, host, bx(x0, x1, -22.9, 22.9, 26, 80), up=(0, 90, 0))
 
-# ---- drive motors, output bosses, hex shafts, wheels, collars ------------------------------------
+# ---- drive motors, output bosses, hex shafts, wheels, caps ----------------------------------------
+CAP_FITS = []   # (cap, shaft): press fits, allowed in the OK list
+
+
+def axle_cap(name, shaft, s, yc, x_face):
+    """Printed retainer, 2.5 mm thick, pressed on the outboard hex end of an axle and touching the wheel's outer
+    face. A grub screw would need X 225 to 226.5 (no room inside X 226, and it would poke into the wheel), so the
+    cap is a press fit on the 5 mm hex: bore 4.8, interference at the hex corners. Keeps the part inside X 226."""
+    c0, c1 = mir(s, x_face, x_face + 2.5)
+    base = D(cx(c0, c1, yc, AXIS_Z, CAP_R), cx(c0 - 1, c1 + 1, yc, AXIS_Z, CAP_BORE_R))
+    printed(name, name, base, up=(0, 90, 0))
+    CAP_FITS.append((name, shaft))
+
 for s in (-1, 1):
     side = "left" if s < 0 else "right"
     body = bx(*mir(s, 81.3, 195), -19, 19, AXIS_Z - 19, AXIS_Z + 19)
@@ -279,13 +301,9 @@ for s in (-1, 1):
               cx(w0 - 1, w1 + 1, 0, AXIS_Z, WHEEL_HOLE_R))
     add(f"drive grip wheel {side}", "bought", wheel, part="REV-41-1267", basis="sourced")
 
-    add(f"drive hex shaft {side}", "bought", cx(*mir(s, 199, 232), 0, AXIS_Z, AXLE_R),
-        part="REV-41-1347", basis="sourced", uses=round(33 / 75, 2))
-
-    c0, c1 = mir(s, 223.5, 231.5)
-    add(f"collar drive wheel {side}", "bought", D(cx(c0, c1, 0, AXIS_Z, COLLAR_R), cx(c0 - 1, c1 + 1, 0, AXIS_Z, COLLAR_BORE_R)),
-        part="REV-41-1327", basis="sourced")
-    grub(f"M3 x 6 grub screw collar drive wheel {side}", f"collar drive wheel {side}", f"drive hex shaft {side}", s * 227.5, 0)
+    add(f"drive hex shaft {side}", "bought", cx(*mir(s, 199, 226), 0, AXIS_Z, AXLE_R),
+        part="REV-41-1347", basis="sourced", uses=round(27 / 75, 2))
+    axle_cap(f"axle cap {side} drive wheel", f"drive hex shaft {side}", s, 0, 223.5)
 
     # motor back: two M3 screws from the drive mount, tapped into the motor
     xf = s * 77.3
@@ -302,10 +320,10 @@ for s in (-1, 1):
 for s in (-1, 1):
     side = "left" if s < 0 else "right"
     for yc, tag in ((132, "front"), (-132, "rear")):
-        w0, w1 = mir(s, 211, 226)
+        w0, w1 = mir(s, 208.5, 223.5)
         add(f"drive omni wheel {side} {tag}", "bought", D(cx(w0, w1, yc, AXIS_Z, 45.0), cx(w0 - 1, w1 + 1, yc, AXIS_Z, WHEEL_HOLE_R)),
             part="REV-41-1190", basis="sourced")
-        a0, a1 = mir(s, 160, 234)
+        a0, a1 = mir(s, 160, 226)
         add(f"drive omni axle {side} {tag}", "bought", cx(a0, a1, yc, AXIS_Z, AXLE_R), part="REV-41-1348",
             basis="sourced", uses=round((a1 - a0) / 90, 2))
         # inboard bush: flange outside the block, barrel inside it
@@ -316,14 +334,14 @@ for s in (-1, 1):
             add(nm, "bought", D(cx(f_[0], f_[1], yc, AXIS_Z, BUSH_FLANGE_R) + cx(b_[0], b_[1], yc, AXIS_Z, BUSH_BARREL_R), bore),
                 part="REV-41-1326", basis="sourced")
         bushing_fn(f"bearing REV-41-1326 omni {side} {tag} inboard", fl, br)
-        fl2, br2 = mir(s, 208, 210), mir(s, 205, 208)
+        fl2, br2 = mir(s, 206, 208), mir(s, 203, 206)
         bushing_fn(f"bearing REV-41-1326 omni {side} {tag} outboard", fl2, br2)
-        for nm, (c_a, c_b), gx in ((f"collar omni axle {side} {tag} inboard", mir(s, 160, 168), s * 164),
-                                    (f"collar omni axle {side} {tag} outboard", mir(s, 226, 234), s * 230)):
-            add(nm, "bought", D(cx(c_a, c_b, yc, AXIS_Z, COLLAR_R), cx(c_a - 1, c_b + 1, yc, AXIS_Z, COLLAR_BORE_R)),
-                part="REV-41-1327", basis="sourced")
-            grub(f"M3 x 6 grub screw omni axle {side} {tag} {'inboard' if 'inboard' in nm else 'outboard'}",
-                 nm, f"drive omni axle {side} {tag}", gx, yc)
+        c_a, c_b = mir(s, 160, 168)
+        nm = f"collar omni axle {side} {tag} inboard"
+        add(nm, "bought", D(cx(c_a, c_b, yc, AXIS_Z, COLLAR_R), cx(c_a - 1, c_b + 1, yc, AXIS_Z, COLLAR_BORE_R)),
+            part="REV-41-1327", basis="sourced")
+        grub(f"M3 x 6 grub screw omni axle {side} {tag} inboard", nm, f"drive omni axle {side} {tag}", s * 164, yc)
+        axle_cap(f"axle cap {side} omni {tag}", f"drive omni axle {side} {tag}", s, yc, 223.5)
 
 
 def hubname(x, y):
@@ -334,9 +352,11 @@ def hubname(x, y):
 for s in (-1, 1):
     side = "left" if s < 0 else "right"
     host = f"front block {side}"
-    seat_a, seat_b = mir(s, 170, 173), mir(s, 205, 208)
+    seat_a, seat_b = mir(s, 170, 173), mir(s, 203, 206)
+    cbore = mir(s, 205.9, 208.5)
     base = D(bx(*mir(s, 170, 208), 120, 144, FZ1, 56), cx(*mir(s, 169, 209), 132, AXIS_Z, BLOCK_BORE_R),
-             cx(seat_a[0], seat_a[1], 132, AXIS_Z, SEAT_R), cx(seat_b[0], seat_b[1], 132, AXIS_Z, SEAT_R))
+             cx(seat_a[0], seat_a[1], 132, AXIS_Z, SEAT_R), cx(seat_b[0], seat_b[1], 132, AXIS_Z, SEAT_R),
+             cx(cbore[0], cbore[1], 132, AXIS_Z, BUSH_FLANGE_R + 0.2))
     for x in (180, 200):
         for y in (124, 140):
             ins_z(host, f"insert M3 in front block {side} floor x{s*x} y{y}", s * x, y, FZ1, FZ1 + INS_L)
@@ -344,20 +364,22 @@ for s in (-1, 1):
 
     host = f"rear arm {side}"
     rcx = rc(side)
-    seat_a, seat_b = mir(s, 170, 173), mir(s, 205, 208)
+    seat_a, seat_b = mir(s, 170, 173), mir(s, 203, 206)
+    cbore = mir(s, 205.9, 208.5)
     base = D(U(bx(*mir(s, 108, 158), -144, -120, 46, 64.5), bx(*mir(s, 158, 208), -144, -120, 52, 64.5),
                bx(*mir(s, 170, 208), -144, -120, 36, 64.5)),
              cx(*mir(s, 169, 209), -132, AXIS_Z, BLOCK_BORE_R),
-             cx(seat_a[0], seat_a[1], -132, AXIS_Z, SEAT_R), cx(seat_b[0], seat_b[1], -132, AXIS_Z, SEAT_R))
+             cx(seat_a[0], seat_a[1], -132, AXIS_Z, SEAT_R), cx(seat_b[0], seat_b[1], -132, AXIS_Z, SEAT_R),
+             cx(cbore[0], cbore[1], -132, AXIS_Z, BUSH_FLANGE_R + 0.2))
     for y in (-138, -126):
         clear_z(host, rcx, y, 44, 66)
     printed(host, host, base, up=(180, 0, 0))
 
 # ---- the deck, in two halves at Y -40 (bed), with a splice bar under the joint -------------------
 for x, y in [(44, -35.1), (-44, -35.1)]:
-    ins_z("deck front", hubname(x, y), x, y, 81.1, 85.1)
+    ins_z("deck front", hubname(x, y), x, y, 81.1, 85.1, bore=1.55)
 for x, y in [(44, -163.1), (-44, -163.1)]:
-    ins_z("deck rear", hubname(x, y), x, y, 81.1, 85.1)
+    ins_z("deck rear", hubname(x, y), x, y, 81.1, 85.1, bore=1.55)
 for x, y in [(-84, 12), (-84, -12), (95, 12), (95, -12)]:
     clear_z("deck front", x, y, 79, 86)
 clear_z("deck front", 115.5, 20, 79, 86)
@@ -365,7 +387,7 @@ clear_z("deck front", 115.5, 60, 79, 86)
 ins_z("deck front", "insert M3 in deck front splice (5,-37)", 5, -37, 80, 84)
 printed("deck front", "deck front", bx(-86, 150, -40, 86, 80, 85.1))
 
-for x, y in [(-93.9, -190.5), (-83.9, -190.5), (-70, -178), (85, -178), (115.5, -170), (115.5, -190)]:
+for x, y in [(-70, -178), (85, -178), (115.5, -170), (115.5, -190)]:
     clear_z("deck rear", x, y, 79, 86)
 ins_z("deck rear", "insert M3 in deck rear splice (-5,-43)", -5, -43, 80, 84)
 printed("deck rear", "deck rear", U(bx(-86, 150, -209, -40, 80, 85.1), bx(-104, -86, -203, -178, 80, 85.1)))
@@ -391,6 +413,12 @@ for s in (-1, 1):
         for y in (124, 140):
             screw_z(f"M3 x 16 screw floor to front block {side} x{s*x} y{y}", s * x, y, FZ0, 16, +1,
                     into=(f"insert M3 in front block {side} floor x{s*x} y{y}",))
+
+for y in (162, 172):
+    screw_z(f"M3 x 8 screw floor splice x-43 y{y}", -43, y, FZ1 + 4, 8, -1,
+            into=(f"insert M3 in floor front-left splice x-43 y{y}",))
+    screw_z(f"M3 x 8 screw floor splice x-37 y{y}", -37, y, FZ1 + 4, 8, -1,
+            into=(f"insert M3 in floor front-right splice x-37 y{y}",))
 
 # side-plate feet (intake): a screw up through the foot hole into a nut on the foot
 for x, y, side in [(-202.5, 76.3, "left"), (-202.5, 106.6, "left"), (166.4, 76.2, "right"), (166.4, 106.6, "right")]:
@@ -449,18 +477,14 @@ screw_z("M3 x 8 screw deck splice rear", -5, -43, 76, 8, +1, into=("insert M3 in
 screw_z("M3 x 8 screw deck splice front", 5, -37, 76, 8, +1, into=("insert M3 in deck front splice (5,-37)",))
 
 # hub (electronics) and sign post base: from above the deck, from below it
-for x, y in HUB_HOLES:
-    # M3 x 30, not 35: the 35 runs 1.5 mm past the deck insert into the deck plastic
-    screw_z(f"M3 x 30 screw hub x{x:+g} y{y:g}", x, y, 114.6, 30, -1, into=(hubname(x, y),))
-for x, y in SIGN:
-    screw_z(f"M3 x 8 screw sign post x{x:g}", x, y, 80, 8, +1, into=(f"insert M3 in sign post base {x:g}",))
+# hub and sign-post screws are drawn by electronics (M3 x 35 through the hub inserts)
 
 # launcher (J2): screws from under the front bar, up into the launcher base inserts
 for x, y in LB:
     screw_z(f"M3 x 16 screw front bar to launcher base x{x:g}", x, y, 64.5, 16, +1,
             into=(f"insert M3 in launcher base {x:g}",))
 
-# omni axles and wheels are held by their collars; motor shafts by the motor
+# omni axles: inboard collar (bought) and outboard press-fit cap; wheels: press-fit cap; motor shafts by the motor
 
 # ---- assemble --------------------------------------------------------------------------------
 # holes the intake's feet need for the J1 screws (robot.py applies them to the intake's part; intake owner to add)
@@ -471,6 +495,7 @@ CUTS = [("intake: lift bearing block, inboard (tall, with foot)", cz(-46, 142, 1
 PARTS += neighbours(__file__, "intake", cuts=CUTS)
 POSES = {"idle": {}}
 OK = [(name, t, "screw runs into it" if "insert" in t else "screw passes into the host") for name, into in SCREWS for t in into]
+OK += [(c, sh, "axle cap pressed on the hex (press fit)") for c, sh in CAP_FITS]
 OK += [
     ("drive hex shaft left", "drive motor left", "shaft runs into the output boss"),
     ("drive hex shaft right", "drive motor right", "shaft runs into the output boss"),

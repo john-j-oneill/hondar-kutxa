@@ -1,14 +1,15 @@
 {
  "printer": "Bambu P2S",
  "total": {
-  "printed_parts": 25,
-  "grams": 872,
-  "hours": 26.1
+  "printed_parts": 32,
+  "grams": 876,
+  "hours": 26.3
  },
  "problems": [],
  "notes": [
-  "supports: rear arm left has 130 mm2 of flat underside in the air",
-  "supports: rear arm right has 130 mm2 of flat underside in the air"
+  "supports: rear arm left has 137 mm2 of flat underside in the air",
+  "supports: front block right has 144 mm2 of flat underside in the air",
+  "supports: rear arm right has 137 mm2 of flat underside in the air"
  ],
  "printed": [
   {
@@ -22,8 +23,8 @@
    ],
    "overhang_mm2": 0,
    "file": "floor-front-left.stl",
-   "grams": 89.9,
-   "minutes": 151
+   "grams": 90.0,
+   "minutes": 152
   },
   {
    "name": "floor front-right",
@@ -36,8 +37,22 @@
    ],
    "overhang_mm2": 0,
    "file": "floor-front-right.stl",
-   "grams": 166.2,
-   "minutes": 255
+   "grams": 166.3,
+   "minutes": 256
+  },
+  {
+   "name": "floor splice",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    10.0,
+    16.0,
+    4.0
+   ],
+   "overhang_mm2": 0,
+   "file": "floor-splice.stl",
+   "grams": 0.6,
+   "minutes": 2
   },
   {
    "name": "floor wing left",
@@ -264,6 +279,90 @@
    "minutes": 16
   },
   {
+   "name": "axle cap left drive wheel",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    2.5
+   ],
+   "overhang_mm2": 0,
+   "file": "axle-cap-left-drive-wheel.stl",
+   "grams": 0.4,
+   "minutes": 1
+  },
+  {
+   "name": "axle cap right drive wheel",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    2.5
+   ],
+   "overhang_mm2": 0,
+   "file": "axle-cap-right-drive-wheel.stl",
+   "grams": 0.4,
+   "minutes": 1
+  },
+  {
+   "name": "axle cap left omni front",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    2.5
+   ],
+   "overhang_mm2": 0,
+   "file": "axle-cap-left-omni-front.stl",
+   "grams": 0.4,
+   "minutes": 1
+  },
+  {
+   "name": "axle cap left omni rear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    2.5
+   ],
+   "overhang_mm2": 0,
+   "file": "axle-cap-left-omni-rear.stl",
+   "grams": 0.4,
+   "minutes": 1
+  },
+  {
+   "name": "axle cap right omni front",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    2.5
+   ],
+   "overhang_mm2": 0,
+   "file": "axle-cap-right-omni-front.stl",
+   "grams": 0.4,
+   "minutes": 1
+  },
+  {
+   "name": "axle cap right omni rear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    13.0,
+    13.0,
+    2.5
+   ],
+   "overhang_mm2": 0,
+   "file": "axle-cap-right-omni-rear.stl",
+   "grams": 0.4,
+   "minutes": 1
+  },
+  {
    "name": "front block left",
    "material": "PETG",
    "qty": 1,
@@ -286,10 +385,10 @@
     24.0,
     28.5
    ],
-   "overhang_mm2": 130,
+   "overhang_mm2": 137,
    "file": "rear-arm-left.stl",
    "grams": 34.0,
-   "minutes": 68
+   "minutes": 69
   },
   {
    "name": "front block right",
@@ -300,10 +399,10 @@
     24.0,
     38.0
    ],
-   "overhang_mm2": 72,
+   "overhang_mm2": 144,
    "file": "front-block-right.stl",
-   "grams": 23.4,
-   "minutes": 51
+   "grams": 23.9,
+   "minutes": 53
   },
   {
    "name": "rear arm right",
@@ -314,10 +413,10 @@
     24.0,
     28.5
    ],
-   "overhang_mm2": 130,
+   "overhang_mm2": 137,
    "file": "rear-arm-right.stl",
-   "grams": 34.0,
-   "minutes": 67
+   "grams": 34.1,
+   "minutes": 68
   },
   {
    "name": "deck front",
@@ -344,8 +443,8 @@
    ],
    "overhang_mm2": 13,
    "file": "deck-rear.stl",
-   "grams": 137.3,
-   "minutes": 223
+   "grams": 137.2,
+   "minutes": 221
   },
   {
    "name": "deck splice",
@@ -379,16 +478,6 @@
    "basis": "sourced"
   },
   {
-   "name": "insert M3 in sign post base -93.9",
-   "part": "M3-heat-set-insert",
-   "basis": "sourced"
-  },
-  {
-   "name": "insert M3 in sign post base -83.9",
-   "part": "M3-heat-set-insert",
-   "basis": "sourced"
-  },
-  {
    "name": "insert M3 in floor front-left at outboard foot (-170,168)",
    "part": "M3-heat-set-insert",
    "basis": "sourced"
@@ -409,12 +498,32 @@
    "basis": "sourced"
   },
   {
+   "name": "insert M3 in floor front-left splice x-43 y162",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in floor front-left splice x-43 y172",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
    "name": "insert M3 in floor front-right at lift tall foot (-28,99)",
    "part": "M3-heat-set-insert",
    "basis": "sourced"
   },
   {
    "name": "insert M3 in floor front-right at lift tall foot (-28,142)",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in floor front-right splice x-37 y162",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in floor front-right splice x-37 y172",
    "part": "M3-heat-set-insert",
    "basis": "sourced"
   },
@@ -634,16 +743,6 @@
    "basis": "sourced"
   },
   {
-   "name": "collar drive wheel left",
-   "part": "REV-41-1327",
-   "basis": "sourced"
-  },
-  {
-   "name": "M3 x 6 grub screw collar drive wheel left",
-   "part": "M3 grub screw",
-   "basis": "assumed"
-  },
-  {
    "name": "M3 x 12 screw drive motor back left rear",
    "part": "M3 screw",
    "basis": "assumed"
@@ -677,16 +776,6 @@
    "name": "drive hex shaft right",
    "part": "REV-41-1347",
    "basis": "sourced"
-  },
-  {
-   "name": "collar drive wheel right",
-   "part": "REV-41-1327",
-   "basis": "sourced"
-  },
-  {
-   "name": "M3 x 6 grub screw collar drive wheel right",
-   "part": "M3 grub screw",
-   "basis": "assumed"
   },
   {
    "name": "M3 x 12 screw drive motor back right rear",
@@ -739,16 +828,6 @@
    "basis": "assumed"
   },
   {
-   "name": "collar omni axle left front outboard",
-   "part": "REV-41-1327",
-   "basis": "sourced"
-  },
-  {
-   "name": "M3 x 6 grub screw omni axle left front outboard",
-   "part": "M3 grub screw",
-   "basis": "assumed"
-  },
-  {
    "name": "drive omni wheel left rear",
    "part": "REV-41-1190",
    "basis": "sourced"
@@ -775,16 +854,6 @@
   },
   {
    "name": "M3 x 6 grub screw omni axle left rear inboard",
-   "part": "M3 grub screw",
-   "basis": "assumed"
-  },
-  {
-   "name": "collar omni axle left rear outboard",
-   "part": "REV-41-1327",
-   "basis": "sourced"
-  },
-  {
-   "name": "M3 x 6 grub screw omni axle left rear outboard",
    "part": "M3 grub screw",
    "basis": "assumed"
   },
@@ -819,16 +888,6 @@
    "basis": "assumed"
   },
   {
-   "name": "collar omni axle right front outboard",
-   "part": "REV-41-1327",
-   "basis": "sourced"
-  },
-  {
-   "name": "M3 x 6 grub screw omni axle right front outboard",
-   "part": "M3 grub screw",
-   "basis": "assumed"
-  },
-  {
    "name": "drive omni wheel right rear",
    "part": "REV-41-1190",
    "basis": "sourced"
@@ -855,16 +914,6 @@
   },
   {
    "name": "M3 x 6 grub screw omni axle right rear inboard",
-   "part": "M3 grub screw",
-   "basis": "assumed"
-  },
-  {
-   "name": "collar omni axle right rear outboard",
-   "part": "REV-41-1327",
-   "basis": "sourced"
-  },
-  {
-   "name": "M3 x 6 grub screw omni axle right rear outboard",
    "part": "M3 grub screw",
    "basis": "assumed"
   },
@@ -1015,6 +1064,26 @@
   },
   {
    "name": "M3 x 16 screw floor to front block right x200 y140",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw floor splice x-43 y162",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw floor splice x-37 y162",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw floor splice x-43 y172",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw floor splice x-37 y172",
    "part": "M3 screw",
    "basis": "assumed"
   },
@@ -1235,36 +1304,6 @@
   },
   {
    "name": "M3 x 8 screw deck splice front",
-   "part": "M3 screw",
-   "basis": "assumed"
-  },
-  {
-   "name": "M3 x 30 screw hub x+44 y-163.1",
-   "part": "M3 screw",
-   "basis": "assumed"
-  },
-  {
-   "name": "M3 x 30 screw hub x-44 y-163.1",
-   "part": "M3 screw",
-   "basis": "assumed"
-  },
-  {
-   "name": "M3 x 30 screw hub x+44 y-35.1",
-   "part": "M3 screw",
-   "basis": "assumed"
-  },
-  {
-   "name": "M3 x 30 screw hub x-44 y-35.1",
-   "part": "M3 screw",
-   "basis": "assumed"
-  },
-  {
-   "name": "M3 x 8 screw sign post x-93.9",
-   "part": "M3 screw",
-   "basis": "assumed"
-  },
-  {
-   "name": "M3 x 8 screw sign post x-83.9",
    "part": "M3 screw",
    "basis": "assumed"
   },
