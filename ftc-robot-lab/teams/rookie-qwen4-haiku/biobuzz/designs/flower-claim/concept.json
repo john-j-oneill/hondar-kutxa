@@ -19,7 +19,7 @@
    "spec": "REV-41-1300",
    "ratio": 1,
    "needs_rpm": 65,
-   "needs_nm": 0.72
+   "needs_nm": 0.71
   },
   {
    "job": "shoulder pitch (two 30T:60T stages in series, 4:1; no spring)",
@@ -37,7 +37,7 @@
    "spec": "REV-41-1300",
    "ratio": 2,
    "needs_rpm": 15.0,
-   "needs_nm": 4.47
+   "needs_nm": 5.06
   }
  ],
  "servos": [
@@ -66,7 +66,7 @@
   "LZ pickup (human, before any robot contact [S match-90]): an own-colour driver places ONE NECTAR (N1) on the LOADING ZONE tile in front of the scoop; N2 is not used in this plan.",
   "capture (LZ tile -> lane): the robot deploys the scoop and reverses ~5.1 in; N1 climbs the 19.1-deg printed wedge and seats against the stop wall at the front of the lane (centre bore-relative +0.02 [C]); the controlled count is 4 (A, B, C, N1), at the cap [S match-51]. The wall is 2.1 in high, so a seated NECTAR cannot ride over it [C].",
   "forward run to the FLOWER: route (-66,21) -> (-56,6) -> park, with the chassis corner 0.8 in from the resting D [C]; a touch re-herds D = fifth controlled element [S match-98, match-51]. Not fixed: the corner sweep under yaw is not sampled (driving objection 2).",
-  "score (robot to field): park with the head against the FLOWER backstop (registration, untested); trap panels open; N1 falls 19.85 in from the lane floor at ~124 in/s [C] through the 4.0-in bore [S field-52/59] and comes to rest at least partly between the top (21.5) and middle rings [S score-35, field-69]; it is the only element, so it is the only ownership test [S score-39].",
+  "score (robot to field): the head drives into the FLOWER backstop until the two registration fins bear on its front face and the guide prongs stand beside its ends (seated, a stop felt by the driver); the panels open; N1 falls 18.7 in from the lane floor (22.62 in) at about 120 in/s [C] through the 4.0-in bore [S field-52/59] and comes to rest at least partly between the top (21.5) and middle rings [S score-35, field-69]; it is the only element, so it is the only ownership test [S score-39]. Hit per seated release 0.91 (analysis/registration.py, assumed inputs).",
   "end of match: A, B, C remain controlled (controlled = 3 after the release); none is placed; the robot is in STOW on its hard stops, controlled elements at rest [S score-25]."
  ],
  "bought": [
@@ -163,9 +163,9 @@
  ],
  "printed": [
   {
-   "what": "head floor plate with aperture, panel pockets (8.57 x 8.40 in, largest single print)",
+   "what": "head floor plate with aperture and panel pockets, two registration fins at the front corners, two guide prongs, 8.57 x 8.40 in (largest single print)",
    "qty": 1,
-   "grams": 180
+   "grams": 190
   },
   {
    "what": "sliding trap panels (3.82 x 1.95 in each, symmetric leaves)",
@@ -173,9 +173,9 @@
    "grams": 30
   },
   {
-   "what": "arm links: 4 (upper arm and forearm, both sides), 11.5 x 0.3 x 0.8 in section",
+   "what": "arm links: 4 (upper arm and forearm, both sides), 11.5 x 0.3 x 0.8 in section, with 2 elbow stop tabs on the upper arms (PLACE stop)",
    "qty": 4,
-   "grams": 55
+   "grams": 62
   },
   {
    "what": "two shoulder posts at y +/-4.5 (outside the head), with the shoulder gear housing",
@@ -198,9 +198,14 @@
    "grams": 30
   },
   {
-   "what": "printed hard-stop blocks (shoulder, elbow, wrist, drop-pose stop)",
-   "qty": 5,
+   "what": "lane rails, two, 2.1 in tall at the aperture edges (|y| 1.95 to 2.05), on the plate top",
+   "qty": 2,
    "grams": 10
+  },
+  {
+   "what": "shoulder stop blocks, one on each post top, at SCOOP (1.6 x 0.6 in; top 7.63 in; v2.4 had them at STOW)",
+   "qty": 2,
+   "grams": 8
   },
   {
    "what": "wrist forks (2, 3.6 in long, at the wrist front, outside the head)",
@@ -221,21 +226,16 @@
    "what": "rear shelf, cantilevered 1.0 in past the rear deck edge, carries the rack balls (1.2 x 11.0 x 0.2 in)",
    "qty": 1,
    "grams": 40
-  },
-  {
-   "what": "shoulder hard stops, one on each post top (1.5 x 0.6 x ~0.5 in), at STOW and SCOOP",
-   "qty": 2,
-   "grams": 8
   }
  ],
  "software": [
   "arcade drive for the two front-axle motors; rear axle passive",
-  "pose state machine STOW / DROP / SCOOP / CARRY / PLACE: driver-commanded targets for shoulder and elbow (motors) plus wrist pitch (servo); all bounded by printed hard stops so gravity loads sit on stops, not motor current [S robot-18]",
+  "pose state machine STOW / DROP / SCOOP / CARRY / PLACE: driver-commanded targets for shoulder and elbow (motors) plus wrist pitch (servo). SCOOP: the shoulder rests on its printed stop, so the motor does not hold it there. PLACE: the elbow rests on its tab. STOW: no stop; the motors hold it (OpMode, robot-18), so power-off at STOW lets the arm fall to the SCOOP stop.",
   "calibration constants measured on the match-day flower (task T405): backstop face position and top height (single-extreme worst 23.75 vs double-extreme window 24.75), pipe outer diameter (park distance D = 10.0 in nominal, 10.5 in sensitivity case), LZ tile placement line for the human",
   "no autonomous scoring and no claimed speeds, success rates or point totals - the driver times every maneuver; the match model books the points",
   "drop-pose guard: DROP is at wrist z 7.65 (floor 4.45 over the deck front edge), so the head cannot fold back until the wrist is back at z 7.65 or higher",
   "trap sequencing: panels CLOSED at t0 and during the staging drop and capture (a seated NECTAR rests on solid floor); OPEN only at the drop pose (for D) and at PLACE (for N1)",
-  "registration: the driver drives the head into the FLOWER backstop before release; no software gate, and no AUTO action on the flower"
+  "registration: drive the head forward until it stops against the FLOWER backstop (fins seated on the face, prongs beside its ends); release only when the head has stopped; no software gate and no AUTO action on the flower."
  ],
  "airborne": true
 }

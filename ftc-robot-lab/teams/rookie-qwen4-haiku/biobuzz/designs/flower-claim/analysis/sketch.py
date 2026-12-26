@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw sketch.svg for flower-claim v2.3 from layout.json and analysis/poses.py. One scale: 10 px per inch.
+"""Draw sketch.svg for flower-claim v2.5 from layout.json and analysis/poses.py. One scale: 10 px per inch.
 
     python3 analysis/sketch.py
 
@@ -123,7 +123,7 @@ def dashed(ox, oy):
 W, H = 1500, 1000
 out.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Helvetica, Arial, sans-serif">')
 out.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="#fff"/>')
-out.append(f'<text x="30" y="28" font-size="16" font-weight="bold">flower-claim v2.3 — sketch from layout.json and analysis/poses.py (10 px per inch, one scale)</text>')
+out.append(f'<text x="30" y="28" font-size="16" font-weight="bold">flower-claim v2.5 — sketch from layout.json and analysis/poses.py (10 px per inch, one scale)</text>')
 
 # side view at PLACE
 ox, oy = 220, 430
@@ -154,7 +154,7 @@ legend = [
     "shoulder: Core HEX + two 30T:60T stages (4:1) on posts at y +/-4.5; elbow: Core HEX + one stage (2:1)",
     "arm: upper arm at y +/-4.5, forearm outboard at y +/-5.0 (outside the 8.4 in head); forks at the wrist front",
     "wrist servo outside the forks (y +5.7); head: flat lane, twin panels, 2.1 in stop wall",
-    "trap servo (rotated, rear of the head); rack balls on a rear shelf; hard stops on the posts at STOW",
+    "trap servo (rotated, rear of the head); rack balls on a rear shelf; shoulder stop at SCOOP; elbow stop tabs at PLACE; registration fins and guide prongs at the front, lane rails above the plate",
     "dashed red: piece path of N1, which falls through the 4.0 in bore (one NECTAR per trip; the blade is gone).",
     "Angles and points: the table in concept.md (Poses); all positions from analysis/poses.py and layout.json.",
 ]

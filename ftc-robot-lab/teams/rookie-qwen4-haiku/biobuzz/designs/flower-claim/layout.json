@@ -773,13 +773,13 @@
    "group": "intake",
    "shape": "box",
    "at": [
-    2.2254,
+    2.3077,
     3.075,
     4.2703
    ],
    "basis": "assumed",
    "size": [
-    3.8,
+    3.9646,
     2.25,
     0.4
    ],
@@ -794,13 +794,13 @@
    "group": "intake",
    "shape": "box",
    "at": [
-    2.2254,
+    2.3077,
     -3.075,
     4.2703
    ],
    "basis": "assumed",
    "size": [
-    3.8,
+    3.9646,
     2.25,
     0.4
    ],
@@ -815,7 +815,7 @@
    "group": "intake",
    "shape": "box",
    "at": [
-    2.2254,
+    2.32,
     0.975,
     4.2703
    ],
@@ -840,7 +840,7 @@
    "group": "intake",
    "shape": "box",
    "at": [
-    2.2254,
+    2.32,
     -0.975,
     4.2703
    ],
@@ -865,7 +865,7 @@
    "group": "intake",
    "shape": "box",
    "at": [
-    4.13,
+    4.255,
     0,
     5.5
    ],
@@ -953,7 +953,7 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    2.2254,
+    2.42,
     0,
     6.2703
    ],
@@ -1146,13 +1146,13 @@
    "at": [
     -1.8,
     4.5,
-    7.4852
+    7.437
    ],
    "basis": "assumed",
    "size": [
     1.6,
     0.6,
-    0.4703168133712037
+    0.37395590408904056
    ],
    "ok_with": {},
    "moves": []
@@ -1164,16 +1164,198 @@
    "at": [
     -1.8,
     -4.5,
-    7.4852
+    7.437
    ],
    "basis": "assumed",
    "size": [
     1.6,
     0.6,
-    0.4703168133712037
+    0.37395590408904056
    ],
    "ok_with": {},
    "moves": []
+  },
+  {
+   "name": "registration lug L",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    4.255,
+    1.7,
+    4.2703
+   ],
+   "basis": "assumed",
+   "size": [
+    0.07000000000000028,
+    0.5,
+    0.4
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {}
+  },
+  {
+   "name": "registration lug R",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    4.255,
+    -1.7,
+    4.2703
+   ],
+   "basis": "assumed",
+   "size": [
+    0.07000000000000028,
+    0.5,
+    0.4
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {}
+  },
+  {
+   "name": "guide prong L",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    4.595,
+    2.3,
+    4.2703
+   ],
+   "basis": "assumed",
+   "size": [
+    0.6100000000000003,
+    0.4,
+    0.4
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {}
+  },
+  {
+   "name": "guide prong R",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    4.595,
+    -2.3,
+    4.2703
+   ],
+   "basis": "assumed",
+   "size": [
+    0.6100000000000003,
+    0.4,
+    0.4
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {}
+  },
+  {
+   "name": "lane rail L",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    2.31,
+    2.0,
+    5.5203
+   ],
+   "basis": "assumed",
+   "size": [
+    3.8199999999999994,
+    0.1,
+    2.1
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {}
+  },
+  {
+   "name": "lane rail R",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    2.31,
+    -2.0,
+    5.5203
+   ],
+   "basis": "assumed",
+   "size": [
+    3.8199999999999994,
+    0.1,
+    2.1
+   ],
+   "moves": [
+    "wrist",
+    "elbow",
+    "shoulder"
+   ],
+   "ok_with": {}
+  },
+  {
+   "name": "elbow stop tab L",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -8.5397,
+    4.9,
+    16.0347
+   ],
+   "basis": "assumed",
+   "size": [
+    1.8,
+    0.5,
+    0.6
+   ],
+   "rot": [
+    0,
+    -76.4733,
+    0
+   ],
+   "moves": [
+    "shoulder"
+   ],
+   "ok_with": {}
+  },
+  {
+   "name": "elbow stop tab R",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -8.5397,
+    -4.9,
+    16.0347
+   ],
+   "basis": "assumed",
+   "size": [
+    1.8,
+    0.5,
+    0.6
+   ],
+   "rot": [
+    0,
+    -76.4733,
+    0
+   ],
+   "moves": [
+    "shoulder"
+   ],
+   "ok_with": {}
   }
  ],
  "poses": {
@@ -1357,7 +1539,7 @@
     "shoulder": {
      "rot": [
       0,
-      43.5324,
+      38.3609,
       0
      ],
      "about": [
@@ -1369,7 +1551,7 @@
     "elbow": {
      "rot": [
       0,
-      -132.9626,
+      -120.064,
       0
      ],
      "about": [
@@ -1381,7 +1563,7 @@
     "wrist": {
      "rot": [
       0,
-      89.4302,
+      81.7031,
       0
      ],
      "about": [
@@ -1403,7 +1585,7 @@
     "shoulder": {
      "rot": [
       0,
-      43.5324,
+      38.3609,
       0
      ],
      "about": [
@@ -1415,7 +1597,7 @@
     "elbow": {
      "rot": [
       0,
-      -132.9626,
+      -120.064,
       0
      ],
      "about": [
@@ -1427,7 +1609,7 @@
     "wrist": {
      "rot": [
       0,
-      89.4302,
+      81.7031,
       0
      ],
      "about": [

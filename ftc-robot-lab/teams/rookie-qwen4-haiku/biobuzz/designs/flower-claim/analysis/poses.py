@@ -13,7 +13,7 @@ import math
 S = (0.0, 7.25)
 L1 = L2 = 11.5
 Y_ARM = 4.5            # the two arm sides straddle the head (head half-width 4.2 + clearance)
-W_START = (0.4, 7.65)  # STOW wrist; head underside 4.05 clears the deck top 4.0; fork is ahead of the shoulder post
+W_START = (0.4, 7.65)  # STOW wrist; head underside 4.07 clears the deck top 4.0 (v2.5: unchanged)
 REAR_AXLE = -7.0       # rear passive axle, moved back from -6.0 so SCOOP does not tip (v2.3)
 FRONT_AXLE = 6.0
 
@@ -23,8 +23,8 @@ POSES = {
     "drop": (6.5, 7.65, None, "DROP: head over the deck front edge, floor 4.45 above tiles; D falls from it"),
     "half": (7.0, 9.5, None, "HALF: head lifting off the drop, elbow over the shoulder (keeps the elbow moment at 3.4 N m, not 5.8)"),
     "scoop": (-10.2, 3.65, None, "SCOOP: head folded back, level, floor 0.45 above tiles"),
-    "place": (8.0, 27.0, None, "PLACE: aperture over the bore (x 10.0), floor 23.80"),
-    "score": (8.0, 27.0, None, "SCORE: as PLACE, trap open and blade pushed"),
+    "place": (8.0, 25.8, None, "PLACE: aperture over the bore (x 10.0), head plate underside 22.22 (floor 22.62; v2.4: 27.0 / 23.80)"),
+    "score": (8.0, 25.8, None, "SCORE: as PLACE, trap open"),
 }
 
 
@@ -125,3 +125,10 @@ if __name__ == "__main__":
               f"shoulder {m['shoulder_nm']:6.2f} N m, elbow {m['elbow_nm']:6.2f} N m, "
               f"com x {m['xcom']:6.2f} margins {m['margin_front']:5.2f}/{m['margin_rear']:5.2f} cargo {m['cargo']}")
         print(f"       {j['note']}")
+
+
+def joints_from(wx, wz):
+    """Joints for any wrist target, with the elbow branch rule of joints() for non-STOW poses (v2.5, for sweeps)."""
+    opts = [ik(wx, wz, b) for b in (+1, -1)]
+    E = max(opts, key=lambda e: e[1])
+    return dict(S=S, E=E, W=(wx, wz), alpha=angles(S, E), beta=angles(E, (wx, wz)))
