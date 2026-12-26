@@ -1,6 +1,9 @@
 {
   "note": "Rookie full plan: drive off the wall in AUTO (LEAVE), then collect-and-shoot cycles in TELEOP that tip the alliance's HIVE. Partner robot does nothing. Totals are averages over many matches played this way; 'low' is the pessimistic case. Free alliance points (own GARDEN 4 POLLEN = 4 pts, kept because the plan does not touch the GARDEN; CELL nectar 6 pts, given up if any TIP happens) are listed separately in match_model.md; points the plan gives up are subtracted as negative steps.",
-  "periods": {"auto": 30, "driver": 120},
+  "periods": {
+    "auto": 30,
+    "driver": 120
+  },
   "parameters": {
     "auto_leave_pts": {
       "value": 3,
@@ -140,10 +143,44 @@
     {
       "period": "driver",
       "action": "cell_free_given_up",
-      "let": {"cell_loss": "min(tips_k, 1)*cell_free_pts"},
+      "let": {
+        "cell_loss": "min(tips_k, 1)*cell_free_pts"
+      },
       "seconds": "0",
       "points": "-cell_loss",
       "note": "if the hive tips at all, the 3 staged NECTAR in the up CELL (6 free points the alliance would have had for doing nothing: score-16, score-53, score-34) leave the up CELL and are not assumed back (gaps.md #2), so they are subtracted once. If no TIP happens the hive stays as staged and the alliance keeps them; that is a free point, not credited to the robot"
+    }
+  ],
+  "pieces": [
+    {
+      "name": "POLLEN",
+      "used": "gathered",
+      "from": [
+        {
+          "what": "pre-loaded with each ROBOT",
+          "count": "4",
+          "status": "sourced",
+          "source": "field-78 (4 with each ROBOT)"
+        },
+        {
+          "what": "staged in the 4 FLOWERS, 4 each",
+          "count": "16",
+          "status": "assumed",
+          "why": "field-75 stages 4 POLLEN per FLOWER, but the other alliance may take them from the same FLOWERs and the manual gives no protection (gaps.md #4), so all 16 are counted as at risk"
+        }
+      ]
+    },
+    {
+      "name": "NECTAR",
+      "used": "0",
+      "from": [
+        {
+          "what": "staged in the upward CELL, the 3 that count toward the first TIP",
+          "count": "3",
+          "status": "sourced",
+          "source": "field-79 (3 NECTAR in each upward CELL); the plan never picks up or launches NECTAR"
+        }
+      ]
     }
   ]
 }

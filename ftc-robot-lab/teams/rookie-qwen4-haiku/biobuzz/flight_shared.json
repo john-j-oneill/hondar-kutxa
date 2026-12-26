@@ -1,0 +1,145 @@
+{
+  "note": "BIOBUZZ flight values, team rookie, shared by every concept. Frame for every target: x grows away from a robot standing on the audience side with its back at the audience perimeter wall, so audience wall = x 0 and far wall = x 144 (x = Y + 72). z is height above the TILES. The far-side CELL and FLOWER are the same numbers mirrored (the robot stands on the far side). Pieces: POLLEN and NECTAR only, the two scoring elements (field.md, Scoring elements). Not modelled, because the manual gives no numbers (gaps.md #7, #8, #10): spin lift, the CELL rim and roof, the HIVE frame, and the FLOWER pipes and middle ring. Obstacles are only the FLOWER backstop. Errors are rookie-team values (coach: assume rookie drivers); low is the bad case.",
+  "pieces": {
+    "pollen": {
+      "diameter_in": {
+        "low": 2.65,
+        "mid": 2.8,
+        "high": 2.95,
+        "status": "assumed",
+        "why": "nominal 2.8 in. (field.md, facts field-70 and field-72, am-5851); +/- 0.15 in. variation allowed (gaps.md #5)"
+      },
+      "mass_g": {
+        "low": 8,
+        "mid": 15,
+        "high": 30,
+        "status": "assumed",
+        "why": "mass is not in the manual (gaps.md #5, searched); a hollow plastic ball of this size could be well under or over 15 g, so a wide range is used"
+      },
+      "drag": {
+        "low": 0.35,
+        "mid": 0.5,
+        "high": 0.7,
+        "status": "assumed",
+        "why": "drag coefficient not in the manual; a smooth sphere is about 0.5, and the holes and surface are unknown (gaps.md #5), so the range is wide"
+      }
+    },
+    "nectar": {
+      "diameter_in": {
+        "low": 3.45,
+        "mid": 3.6,
+        "high": 3.75,
+        "status": "assumed",
+        "why": "nominal 3.6 in. (field.md, facts field-71 and field-73, am-5852); +/- 0.15 in. variation allowed (gaps.md #5)"
+      },
+      "mass_g": {
+        "low": 20,
+        "mid": 35,
+        "high": 60,
+        "status": "assumed",
+        "why": "mass is not in the manual (gaps.md #5, searched); a larger ball than POLLEN, range wide because the material is unknown"
+      },
+      "drag": {
+        "low": 0.35,
+        "mid": 0.5,
+        "high": 0.7,
+        "status": "assumed",
+        "why": "drag coefficient not in the manual (gaps.md #5); same range as POLLEN"
+      }
+    }
+  },
+  "targets": {
+    "cell": {
+      "opening": [
+        [
+          53.0,
+          53.5
+        ],
+        [
+          60.0,
+          65.6
+        ]
+      ],
+      "width_in": [
+        [
+          0,
+          20
+        ],
+        [
+          1,
+          20
+        ]
+      ],
+      "wall_x": 0,
+      "nearest_x": 52.0,
+      "basis": "CELL opening 20 wide, lower edge Z 53.5 at about 19 in. from Y = 0 and upper edge Z 65.6 at about 12 in. (field.md, Lower and Upper edge rows; field-39, field-40; the distances are read from a figure, +/- 2 in. assumed, gaps.md #9). Opening faces the robot and 30 degrees up. Robot back limit is the audience wall (field-03). nearest_x keeps the robot's front 1 in. short of the lower edge (tolerance +/- 1 in., field-01); the HIVE and frame may limit this more (gaps.md #10). No obstacles: rim and roof widths are not given (gaps.md #8)."
+    },
+    "flower_top": {
+      "opening": [
+        [
+          139.0,
+          21.5
+        ],
+        [
+          143.0,
+          21.5
+        ]
+      ],
+      "width_in": [
+        [
+          0,
+          4.0
+        ],
+        [
+          1,
+          4.0
+        ]
+      ],
+      "obstacles": [
+        [
+          [
+            142.89,
+            21.5
+          ],
+          [
+            142.89,
+            22.75
+          ]
+        ]
+      ],
+      "wall_x": 0,
+      "nearest_x": 142.0,
+      "basis": "Top ring opening diameter 4.0, top face Z 21.5 (field.md; field-52, field-53, field-59, field-61). FLOWER centre about 3 in. inside the far wall, at Y = +69, so x = 141 (field.md, Read off the picture). Backstop 1.25 in. above the top ring, 1.89 in. from the centre on the wall side, so x = 142.89 (field-54, field-67). A drop has to be made over the ring, so the robot's reach can go past x = 141 while above Z 21.5. nearest_x = 142 is assumed: the robot stays 2 in. off the wall line x = 144. The scoring volume below the top ring must not be entered (G304.D); the FLOWER standoff and pipes are not given (gaps.md #6, #7). Robot back limit is the audience wall."
+    }
+  },
+  "errors": {
+    "speed_pct": {
+      "low": 10,
+      "mid": 5,
+      "high": 2,
+      "status": "assumed",
+      "why": "rookie team with no launcher test (coach notes: no real-field testing); typical 1 sigma as percent of the planned speed"
+    },
+    "angle_deg": {
+      "low": 5,
+      "mid": 2.5,
+      "high": 1,
+      "status": "assumed",
+      "why": "rookie team, no launcher test; typical 1 sigma in degrees"
+    },
+    "heading_deg": {
+      "low": 5,
+      "mid": 2.5,
+      "high": 1,
+      "status": "assumed",
+      "why": "rookie drivers aiming with no test (brief-01, coach notes); typical 1 sigma in degrees"
+    },
+    "distance_in": {
+      "low": 3,
+      "mid": 1.5,
+      "high": 0.5,
+      "status": "assumed",
+      "why": "rookie drivers stopping at a launch spot with no test; typical 1 sigma in inches on where the robot stands"
+    }
+  }
+}

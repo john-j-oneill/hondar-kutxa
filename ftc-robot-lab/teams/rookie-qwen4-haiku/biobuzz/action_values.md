@@ -160,3 +160,9 @@ pieces, block, or score must say so in its own analysis.
    how many cycles fit: at pessimistic times a cycle is 50 s, so only 2 fit
    (template caps at `min(floor(120/50), 5)`). Cheap test: time one full
    collect→drive→align→score→return cycle in practice.
+
+## Flight and pieces (added for the flight and piece checks)
+
+- **`flight_shared.json`** holds the flight values that concept shots use: POLLEN and NECTAR (the only scoring elements that can be in the air), and two targets, the upward CELL and the FLOWER top ring. Each target is given in one frame: x grows away from a robot on the audience side with its back at the audience wall. The far-side CELL and FLOWER are the same numbers mirrored. Diameters are the nominal 2.8 and 3.6 in. from the field facts, +/- 0.15 in. (gaps.md #5). Mass and drag are not in the manual, so they are assumed wide ranges. Launch and aim errors are rookie-team values with low as the bad case. Obstacles are only the FLOWER backstop, because the CELL rim and roof, the HIVE frame and the FLOWER pipes are not given (gaps.md #6, #8, #10). A launch into a CELL can only be checked for a planned speed that goes in; the test in scratch confirmed the CELL is reachable at about 50 degrees.
+- **`pieces`** in `match_model.json`: the plan uses POLLEN only. 4 come pre-loaded with each robot (sourced, field-78). The 16 staged in the FLOWERS (field-75) are assumed, because the other alliance may take them (gaps.md #4). The 3 NECTAR in the upward CELL (field-79) count toward the first TIP but the plan never picks them up, so they are listed with `used` 0. Spilled balls after a TIP are not counted (gaps.md #2). `match_model_simple.json` uses only its 4 pre-loaded POLLEN, held all match (sourced).
+- Neither change alters any value already in the models: a check against the files before this step found every existing key identical.

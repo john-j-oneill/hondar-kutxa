@@ -1,6 +1,9 @@
 {
   "note": "Simplest robot that can score at all: drive-only chassis, no mechanisms, 4 pre-load POLLEN never used for scoring. Every later concept has to beat this total. Totals are averages over many matches; 'low' is the pessimistic case. The alliance's free points (own GARDEN 4, CELL nectar 6 = 10) are NOT given up by this plan and are not credited here; they are listed separately in match_model.md.",
-  "periods": {"auto": 30, "driver": 120},
+  "periods": {
+    "auto": 30,
+    "driver": 120
+  },
   "parameters": {
     "auto_leave_pts": {
       "value": 3,
@@ -55,6 +58,20 @@
       "seconds": "hold_s",
       "points": "0",
       "note": "wait near the zone so the robot is still partially inside it when the match ends; no points of its own"
+    }
+  ],
+  "pieces": [
+    {
+      "name": "POLLEN",
+      "used": "4",
+      "from": [
+        {
+          "what": "pre-loaded with each ROBOT, held all match",
+          "count": "4",
+          "status": "sourced",
+          "source": "field-78 (4 with each ROBOT)"
+        }
+      ]
     }
   ]
 }
