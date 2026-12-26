@@ -154,11 +154,11 @@ out.append(f'<text x="{220}" y="{880 + 12}" font-size="10"></text>')
 
 # legend
 legend = [
-    "1 drive: 2 x Core HEX on the front axle, passive rear axle as two stubs at y +/-5.55, wheels at x 6.0 and -7.0",
-    "2 shoulder: Core HEX + two 30T:60T stages (4:1) on posts at y +/-4.5; 3 elbow: Core HEX + one stage (2:1)",
-    "4 arm: two links at y +/-4.5 (outside the 8.4 in head); wrist pin across them; forks at the wrist front",
-    "5 wrist servo outside each fork (y +/-5.2); 6 head: flat lane, twin panels, stop wall, blade rail",
-    "7 trap servo and blade servo (y +/-2.8, rotated, rear of the head); 8 rack balls on the deck at the rear",
+    "drive: 2 x Core HEX on the front axle, passive rear axle as two stubs at y +/-5.55, wheels at x 6.0 and -7.0",
+    "shoulder: Core HEX + two 30T:60T stages (4:1) on posts at y +/-4.5; elbow: Core HEX + one stage (2:1)",
+    "arm: two links at y +/-4.5 (outside the 8.4 in head); wrist pin across them; forks at the wrist front",
+    "wrist servo outside each fork (y +/-5.2); head: flat lane, twin panels, stop wall, blade rail",
+    "trap servo and blade servo (y +/-2.8, rotated, rear of the head); rack balls on the deck at the rear",
     "dashed red: piece path. N1 falls through the 4.0 in bore; N2 is pushed over the aperture and falls onto N1.",
     "Angles and points: the table in concept.md (Poses); all positions from analysis/poses.py and layout.json.",
 ]

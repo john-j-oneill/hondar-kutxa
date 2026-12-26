@@ -154,6 +154,13 @@ for name in P.POSES:
         new["hide"] = old["hide"]
     poses[name] = new
 
+# ok_with only names parts that exist, and only real joints: drop entries left over from v2.2
+names = {p["name"] for p in parts} | {"wrist servo", "forearm link L"}
+for p in parts:
+    if p.get("ok_with"):
+        p["ok_with"] = {k: v for k, v in p["ok_with"].items() if k in {q["name"] for q in parts} | {"front", "frame", "shaft"} and "bracket" not in v and "elbow bracket" not in k}
+    if p["name"].startswith("forearm link"):
+        p["ok_with"] = {k: v for k, v in p.get("ok_with", {}).items() if k != "wrist servo"}
 out = {"concept": spec["concept"], "parts": parts, "poses": poses}
 (folder / "layout.json").write_text(json.dumps(out, indent=1) + "\n")
 print("wrote", folder / "layout.json", len(parts), "parts,", len(poses), "poses")

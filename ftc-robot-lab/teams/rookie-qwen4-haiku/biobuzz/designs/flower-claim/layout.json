@@ -444,7 +444,6 @@
    ],
    "ok_with": {
     "forearm link L": "elbow joint",
-    "elbow bracket": "bracket at elbow joint",
     "elbow pin": "pin through link"
    }
   },
@@ -474,10 +473,8 @@
    ],
    "ok_with": {
     "upper arm link L": "elbow joint",
-    "elbow bracket": "bracket at elbow joint",
     "elbow pin": "pin through link",
-    "wrist pin": "pin through link",
-    "wrist servo": "servo sits on forearm end"
+    "wrist pin": "pin through link"
    }
   },
   {
@@ -505,7 +502,6 @@
    ],
    "ok_with": {
     "forearm link R": "elbow joint",
-    "elbow bracket": "bracket at elbow joint",
     "elbow pin": "pin through link"
    }
   },
@@ -535,10 +531,8 @@
    ],
    "ok_with": {
     "upper arm link R": "elbow joint",
-    "elbow bracket": "bracket at elbow joint",
     "elbow pin": "pin through link",
-    "wrist pin": "pin through link",
-    "wrist servo": "servo sits on forearm end"
+    "wrist pin": "pin through link"
    }
   },
   {
