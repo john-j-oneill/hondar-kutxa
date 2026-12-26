@@ -1,0 +1,135 @@
+{
+  "note": "Stage 2 concept model for flower-claim. Shared values copied from action_values.json unchanged except hit_rate (flight.py, main case) and the concept's own preloads/trip counts. FAILS GATE R105. SECOND RESULT, labelled: same plan with the shared hit_rate 0.5/0.75/0.9 instead of the flight.py rate.",
+  "periods": {
+    "auto": 30,
+    "driver": 120
+  },
+  "parameters": {
+    "auto_leave_pts": {
+      "value": 3,
+      "status": "sourced",
+      "origin": "kept from stage 1 match_model.json and match_model_simple.json",
+      "source": "score-48 (Table 10-2, p.89): LEAVE is worth 3 points, AUTO column only; condition: no longer contacting the perimeter wall (score-46, match-108), assessed at end of AUTO (score-27)"
+    },
+    "leave_s": {
+      "low": 8,
+      "mid": 5,
+      "high": 3,
+      "status": "assumed",
+      "origin": "kept from stage 1 match_model.json and match_model_simple.json (same value in both)",
+      "why": "rookie drivers (brief-01, coach notes: assume rookie drivers): driving off the perimeter wall at match start. Pessimistic 8 s (slow start, wall scrape), middle 5 s, optimistic 3 s. LEAVE only needs the robot to no longer contact the wall (score-46)"
+    },
+    "flower_pts": {
+      "value": 2,
+      "status": "sourced",
+      "origin": "new in shared values (FLOWER elements were left out of both stage 1 models)",
+      "source": "score-55 (Table 10-2, p.89): each POLLEN or NECTAR in an OWNED FLOWER is worth 2 points. Owner = the alliance with the top-most qualifying NECTAR of its color (score-39; Figure 10-5 marks one TOP per FLOWER, score-40/41). Elements must be at least partially between the top and middle rings (score-35, field-69) and may only be entered into the top (score-37, match-70/G418). FLOWER scoring may not begin until 1:00 remains (score-36 note per G410; chime at 1:00 on the field timer, match-02); gaps.md instructs every model's main case to put nothing into a FLOWER before the last 60 s. Ownership is binary and NOT multiplied by a probability here - see action_values.md 'Decisions recorded'"
+    },
+    "flower_capacity": {
+      "low": 5,
+      "mid": 7,
+      "high": 9,
+      "status": "assumed",
+      "origin": "new in shared values; from gaps.md #7 'Until then', identically for every team",
+      "why": "gaps.md #7 (top of a FLOWER: placing and capacity): 'Capacity 5 to 9 balls (assumed, read from Figure 10-5)', a mix of sizes drawn in the scoring volume. Low (pessimistic) 5, mid 7, high 9. Bounds how many elements one FLOWER can hold, so it caps what repeated FLOWER trips can bank"
+    },
+    "max_control": {
+      "value": 4,
+      "status": "sourced",
+      "origin": "kept from stage 1 match_model.json",
+      "source": "match-51 (G407): a robot may not simultaneously CONTROL more than 4 SCORING ELEMENTS; match-98 defines control as fully supported, stuck in/on/under, or intentionally pushed (herding counts). The plan loads exactly this many per trip and never exceeds it; match-53 warns repeated over-limit control is likely strategic even with a sorter"
+    },
+    "collect_s": {
+      "low": 16,
+      "mid": 10,
+      "high": 6,
+      "status": "assumed",
+      "origin": "kept from stage 1 match_model.json",
+      "why": "rookie team (brief-01), no field testing possible (coach notes: keep assumed ranges); the brief describes no driving or cycle times, so all times are rookie-calibrated assumptions. Scooping up to 4 balls from a FLOWER bottom opening with an intake: pessimistic 16 s (fumbled scoops, re-attempts), middle 10 s, optimistic 6 s. Flower pull-out itself is the gaps.md #6 assumption. 'low' is the pessimistic case, so it holds the LARGEST times"
+    },
+    "drive_s": {
+      "low": 10,
+      "mid": 7,
+      "high": 5,
+      "status": "assumed",
+      "origin": "kept from stage 1 match_model.json",
+      "why": "collection spot to launch spot leg. Distances worked out from field.md: the up CELL opening's lower edge sits ~19 in from Y=0 at Z=53.5 and the hive centre is X=+/-12.75, so a launch spot ~4 ft beyond the opening puts collection sources 3-12 ft away (nearest FLOWER ~3 ft, farthest combination ~12 ft; figure-read positions +/-2 in per gaps.md #9). Rookie drivers with error-prone paths and turns: pessimistic 10 s, middle 7 s, optimistic 5 s"
+    },
+    "place_s": {
+      "low": 20,
+      "mid": 12,
+      "high": 6,
+      "status": "assumed",
+      "origin": "new in shared values (FLOWER claim was left out of both stage 1 models)",
+      "why": "rookie-calibrated (brief-01; coach: assume rookie drivers, no real-field testing). The placing motion of one FLOWER-claim trip: getting up to 4 balls (match-51) into a 4.0 in top opening whose face is 21.5 in above the tiles (field-52/53/59/61), clearing a 1.25 in backstop (field-54/62), with only about 0.2 in a side for a 3.6 in NECTAR (computed from nominals, gaps #7). A ball that bounces off the ring or perches above the volume does not count (score-42; gaps #7: unknown whether a ball dropped with some error rolls in). Pessimistic 20 s (missed drops, re-positioning), middle 12 s, optimistic 6 s"
+    },
+    "hit_rate": {
+      "low": 0.5,
+      "mid": 0.75,
+      "high": 0.9,
+      "status": "assumed",
+      "origin": "kept from stage 1 match_model.json",
+      "why": "share of launched POLLEN that land in the CELL and count toward a TIP or end-of-match residue. The opening is large (20 x 14 in., field.md) which helps, but ball properties are unknown (gaps.md #5) and CELL rebound/capacity unknown (gaps.md #8). Pessimistic 0.5, middle 0.75, optimistic 0.9. Applied to every launch, pre-loads included"
+    },
+    "trips": {
+      "value": 1,
+      "status": "assumed",
+      "why": "concept design: one NECTAR per trip (N1); N2 and the blade are removed, and the match model had not been rerun for it. One trip fits the last 60 s (collect+drive+place 46 s at low)"
+    },
+    "nectar_per_trip": {
+      "value": 1,
+      "status": "assumed",
+      "why": "concept design: the robot places one NECTAR per trip, and keeps the 3 preloads controlled (none placed)"
+    },
+    "preloads": {
+      "value": 4,
+      "status": "sourced",
+      "source": "field-78 (4 with each ROBOT); score-10/11 (4 pre-loads at setup)"
+    }
+  },
+  "plan": [
+    {
+      "period": "auto",
+      "action": "leave_wall",
+      "seconds": "leave_s",
+      "points": "auto_leave_pts",
+      "note": "AUTO: drop the lane pre-load during staging (robot only), hold at the wall, then leave (strategies.md Play 3). No PARK in AUTO"
+    },
+    {
+      "period": "driver",
+      "action": "claim_trip",
+      "let": {
+        "placed": "min(nectar_per_trip*trips, max_control, flower_capacity)"
+      },
+      "seconds": "trips*(collect_s + drive_s + place_s)",
+      "points": "hit_rate*placed*flower_pts",
+      "note": "one trip: the LOADING ZONE NECTAR is captured (collect_s, the reverse capture), driven to the FLOWER backstop (drive_s), seated and released (place_s). Points only for the element that lands in the owned FLOWER; ownership is contestable (score-39) and the model books it as the shared place_in_flower does. Must start in the last 60 s (score-36)"
+    }
+  ],
+  "pieces": [
+    {
+      "name": "NECTAR",
+      "used": "trips*nectar_per_trip",
+      "from": [
+        {
+          "what": "placed on the LOADING ZONE tile by an own-colour driver, one per trip",
+          "count": "trips*nectar_per_trip",
+          "status": "assumed",
+          "why": "match-90 lets an own-colour driver place it before any robot contact; that the drive team has one ready each trip is a plan assumption, and the other alliance may take the tile"
+        }
+      ]
+    },
+    {
+      "name": "POLLEN",
+      "used": "0",
+      "from": [
+        {
+          "what": "pre-loaded with the robot (4 at setup, held, none placed)",
+          "count": "preloads",
+          "status": "sourced",
+          "source": "field-78; score-10/11"
+        }
+      ]
+    }
+  ]
+}

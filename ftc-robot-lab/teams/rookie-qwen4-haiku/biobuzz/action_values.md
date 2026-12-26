@@ -166,3 +166,15 @@ pieces, block, or score must say so in its own analysis.
 - **`flight_shared.json`** holds the flight values that concept shots use: POLLEN and NECTAR (the only scoring elements that can be in the air), and two targets, the upward CELL and the FLOWER top ring. Each target is given in one frame: x grows away from a robot on the audience side with its back at the audience wall. The far-side CELL and FLOWER are the same numbers mirrored. Diameters are the nominal 2.8 and 3.6 in. from the field facts, +/- 0.15 in. (gaps.md #5). Mass and drag are not in the manual, so they are assumed wide ranges. Launch and aim errors are rookie-team values with low as the bad case. Obstacles are only the FLOWER backstop, because the CELL rim and roof, the HIVE frame and the FLOWER pipes are not given (gaps.md #6, #8, #10). A launch into a CELL can only be checked for a planned speed that goes in; the test in scratch confirmed the CELL is reachable at about 50 degrees.
 - **`pieces`** in `match_model.json`: the plan uses POLLEN only. 4 come pre-loaded with each robot (sourced, field-78). The 16 staged in the FLOWERS (field-75) are assumed, because the other alliance may take them (gaps.md #4). The 3 NECTAR in the upward CELL (field-79) count toward the first TIP but the plan never picks them up, so they are listed with `used` 0. Spilled balls after a TIP are not counted (gaps.md #2). `match_model_simple.json` uses only its 4 pre-loaded POLLEN, held all match (sourced).
 - Neither change alters any value already in the models: a check against the files before this step found every existing key identical.
+
+## Added in the concept update (stage 2 concept mode)
+
+- `turn_s` (assumed, 3 / 2 / 1 s per 180° turn, rookie-calibrated, no heading sensor). Used by `turn_pair`
+  (`2*turn_s`, time only) in hive-tips' trips. The stage 1 `launch_cycle` template has no turns and is unchanged.
+- `repark_s` (assumed, 12 / 8 / 5 s, a drive around the hive to the other side after a TIP, gaps.md #2). Used by
+  `repark_after_tip` (time only, charged once and only when a TIP happens). A concept that re-parks reserves it in
+  its cycle time.
+- Concept-specific `preloads` (4, sourced field-78), `trips` and `nectar_per_trip` (design counts, assumed) are local
+  to each concept's model and are not shared values.
+- `hit_rate` is still the shared 0.5 / 0.75 / 0.9. Concept models use the flight.py rate for their own shot as the
+  main case and run the shared rate as a labelled second result (`match_model_shared_hit.json`).

@@ -1,373 +1,152 @@
-# scores_model — team rookie, game biobuzz (stage 3 kill round, scorecard mode)
+# scores_model — team rookie, game biobuzz (stage 3 kill round, scorecard mode, updated)
 
-Scores **C1** (expected match points, mid case) and **C2** (bad-day points, pessimistic case + zero path)
-for the four concepts, from `scripts/match_model.py` runs on the model files already in each
-`designs/<concept>/analysis/`. Values come from the frozen shared `action_values.json`; no concept was
-re-planned and no designer claim entered (scorecard rule 1). **No totals are computed here, no winner
-is picked, and C3/C4/C5/C6 are not scored in this file** (C3's input — the swing tables — is recorded
-per concept; C4 is drive-coach's; C5/C6 are the main session's). Gates G1–G6 are checked before
-scoring by `check_concept.py` / `rules-inspector` (scorecard §1) — outside this file's scope.
+Scores **C1** (expected match points, mid case), **C2** (bad-day points, pessimistic case) and **C3** (exposure to the
+biggest unknown, with `reviews/mechanism.md` as evidence) for the three concepts **hive-tips, residue-park and
+flower-claim**, from `scripts/match_model.py` runs on the model files in each `designs/<concept>/analysis/`. Values come
+from the frozen shared `action_values.json` (now with `turn_s` and `repark_s`, added in the concept update); the hit
+rate is the flight.py result for each concept's own shot (see §1). No concept was re-planned, and no designer claim
+entered (scorecard rule 1). **No totals are computed, no winner is picked, and C4, C5 and C6 are not scored here.**
+flower-claim **fails a gate** in its rules review (R105): it is scored below for comparison only.
 
-All runs from repo root `/work/ftc-robot-lab`, all **exit 0** (no case over time, no parameter marked
-NOT USED):
+Band reading: C1 anchors are 0 at 8 or fewer, 3 at about 19, 5 at 40 or more; C2 anchors are 0 at 8 or fewer, 3 at about
+11 to 16, 5 at 20 or more. Scores are linear between the anchors, to the nearest half point (scorecard §3).
+
+Runs (exit 0 on all, no case over time, no parameter marked NOT USED):
 
 ```
 python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/hive-tips/analysis/match_model.json
+python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/hive-tips/analysis/match_model_shared_hit.json   (second result, labelled)
 python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/residue-park/analysis/match_model.json
-python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/flower-claim/analysis/match_model.json
-python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/flower-claim/analysis/match_model_alt_bottom_bonus.json      (labelled alt — not scored)
-python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/garden-herd/analysis/match_model.json
-python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/garden-herd/analysis/match_model_alt_deterministic_drop.json (labelled alt — not scored)
-python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/match_model_simple.json                                               (baseline floor: 8.0 / 8.0 / 8.0)
+python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/residue-park/analysis/match_model_shared_hit.json   (second result, labelled)
+python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/flower-claim/analysis/match_model.json                 (fails R105; comparison only)
+python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/flower-claim/analysis/match_model_shared_hit.json    (fails R105; second result, labelled)
+python3 scripts/flight.py teams/rookie-qwen4-haiku/biobuzz/designs/<concept>/flight.json teams/rookie-qwen4-haiku/biobuzz/flight_shared.json   (exit 1 on all three; §1)
 ```
 
-Every points total quoted below is an **average over many matches** played that way, per the models'
-own convention ("low" is the pessimistic case: time parameters hold their LARGEST seconds, rates their
-smallest — `action_values.md`).
+Every points total below is an **average over many matches** played that way.
 
 ---
 
-## 1. C2 variant files — none needed; every model's `low` case already IS the C2 setting
+## 1. The C2 setting, and the hit-rate conflict
 
-Scorecard §3 C2 defines the pessimistic run as "**largest seconds, the low end of every gaps.md range,
-`hit_rate` 0.5**". The audit below (script run; checks every ranged parameter of every model against
-those settings) shows each main model's existing `low` case already matches exactly, so **no variant
-file was written** — the C2 numbers are each model's `low` case, pasted per concept.
+**Conflict.** scorecard.md §3 C2 defines the pessimistic run as "largest seconds, the low end of every gaps.md range,
+`hit_rate` 0.5". The match-modeler instructions say that concept models use flight.py's hit rates, because they fly.
+Main case: **flight.py** (the instructions). Labelled second result: **shared hit_rate 0.5 / 0.75 / 0.9** (the scorecard).
+The C2 score below is from the main case, and the scorecard's own setting is shown beside it.
 
-```
-=== C2 pessimistic-settings audit of each model's 'low' case ===
-hive-tips: low-case total 11.0 | audit: OK - low case IS the C2 setting
-   ranged params at low: collect_s=16 (largest), drive_s=10 (largest), align_s=10 (largest), score_s=16 (largest), return_s=8 (largest), hit_rate=0.5, first_tip_pollen=15 (gaps low 15), later_tip_pollen=21 (gaps low 21), leave_s=8 (largest)
-residue-park: low-case total 12.0 | audit: OK - low case IS the C2 setting
-   ranged params at low: leave_s=8 (largest), hit_rate=0.5, first_tip_pollen=15 (gaps low 15), later_tip_pollen=21 (gaps low 21), drive_s=10 (largest), align_s=10 (largest), score_s=16 (largest), park_s=20 (largest), hold_s=10 (largest)
-flower-claim: low-case total 11.0 | audit: OK - low case IS the C2 setting
-   ranged params at low: leave_s=8 (largest), drive_s=10 (largest), place_s=20 (largest), flower_capacity=5 (gaps low 5)
-garden-herd: low-case total 4.6 | audit: OK - low case IS the C2 setting
-   ranged params at low: leave_s=8 (largest), herd_s=30 (largest), garden_share=0.4 (gaps low 0.4)
-```
+| Concept | flight.py hit rate (low / mid / high) | Shared hit rate (low / mid / high) |
+|---|---|---|
+| hive-tips | 0.29 / 0.68 / 1.00 (tail to wall, 232 in/s tuned) | 0.5 / 0.75 / 0.9 |
+| residue-park | 0.32 / 0.68 / 0.99 (preset 70, trim 0, design spot, 238 in/s tuned) | 0.5 / 0.75 / 0.9 |
+| flower-claim | 0.82 / 0.82 / 0.82 (seated drop, 0 in/s) | 0.5 / 0.75 / 0.9 |
 
-Cross-check from the script's own low-case tables (§2–§5 below): hive-tips `cycles` runs 120.0 s =
-2 × 60 s with collect/drive/align/score/return at 16/10/10/16/8 s (all largest); residue-park
-`fire_preloads` 36.0 s = drive 10 + align 10 + score 16 and `park_zone` 30.0 s = park 20 + hold 10;
-flower-claim `claim_trip` 30.0 s = drive 10 + place 20; garden-herd `garden_pass` 30.0 s. `hit_rate`
-is 0.5 wherever it exists (flower-claim and garden-herd launch nothing). The gaps.md ranges table
-(first TIP 15/8/4, later TIPs 21/12/7, garden_share 0.4/0.7/0.9) and gap #7 capacity (5–9) enter each
-model at its low end, used exactly as given (`action_values.md` "Neutrality").
-
-**Zero-path facts used in §2–§5** (quoted from `games/biobuzz/facts/scoring.jsonl`):
-
-- score-71: "A MINOR FOUL credits 5 points to the opponent." (Table 10-4, p. 90)
-- score-72: "A MAJOR FOUL credits 20 points to the opponent." (Table 10-4, p. 90)
-- score-76: "A DISQUALIFIED team gets 0 MATCH points and 0 RP in a Qualification MATCH; in Playoffs
-  the whole ALLIANCE gets 0 MATCH points." (Table 10-4, p. 91)
-
-So a **foul credits the opponent** (score-71/72) — it can out-score these totals (+20 beats every
-concept's pessimistic case) but does not zero our own score; only a **DQ (score-76) literally zeroes
-our match total**, and that is generic to every robot including the baseline. "One single failure takes
-the whole match to 0" is therefore read as: does a failure of the concept's own plan/mechanism take
-its match total to 0? Generic DQ risk applies equally to all four concepts and, applied alone, would
-make C2 unscoreable (anchors 3 and 5 exist), so it is not counted as a concept-specific zero path.
-
-Band arithmetic used for C1 (anchors 0 @ ≤8, 3 @ ~19, 5 @ ≥40; linear between anchors, rounded to the
-nearest half point — script run):
-
-```
-hive-tips: mid 19.0 -> raw band score 3.000 -> nearest half 3.0
-residue-park: mid 14.0 -> raw band score 1.636 -> nearest half 1.5
-flower-claim: mid 11.0 -> raw band score 0.818 -> nearest half 1.0
-garden-herd: mid 5.8 -> raw band score 0.000 -> nearest half 0.0
-```
+The flight.py hit rates use each shot's tuned speed. The planned speeds miss at some drag (hive-tips at the most drag;
+residue-park at least and most drag at the design spot; flower-claim's seated stand is flagged 1.5 in too close to the
+target). These are reported in `designs/points.md`. Nothing here is changed to fit the scorecard.
 
 ---
 
 ## 2. hive-tips
 
-Plan (from its `match_model_notes.md`): LEAVE in AUTO, then collect-and-launch cycles tipping the
-hive; landed-but-un tipped POLLEN scores as CELL residue; the 6 free CELL points are given up exactly
-when a TIP happens. Shared `launch_cycle` route method. Partner does nothing; no result needs it.
+**Plan priced:** AUTO leave (3 pts, LEAVE). TELEOP: the 4 pre-loads fired from the tail-to-wall spot first, then trips
+of collect at a FLOWER bottom, two 180° turns, drive, align, fire 4, return. One re-park is reserved and charged after
+a TIP. Points: TIP 20 each, CELL residue 2 each, −6 CELL give-up when a TIP happens.
 
-### C1 — expected match points (weight 30): mid case = **19.0** → score **3**
+### C1 — expected match points (weight 30): mid case = **17.3** → score **2.5**
 
-Script output (mid case):
+Script, mid case (main):
 
-```
-## mid: 19.0 points on average
+| Period | Action | Seconds | Points |
+|---|---|---|---|
+| auto | leave_wall | 5.0 | 3.0 |
+| driver | fire_preloads | 23.0 | 0.0 |
+| driver | cycles (2 trips, 12 POLLEN gathered, landed 8.2, one TIP) | 84.0 | 20.0 |
+| driver | repark_after_tip | 8.0 | 0.0 |
+| driver | cell_residue | 0.0 | 0.3 |
+| driver | cell_free_given_up | 0.0 | −6.0 |
 
-| Period | Action | Seconds | Points | Points/s |
-|---|---|---|---|---|
-| auto | leave_wall | 5.0 | 3.0 | 0.60 |
-| driver | cycles | 114.0 | 20.0 | 0.18 |
-| driver | cell_residue | 0.0 | 2.0 | - |
-| driver | cell_free_given_up | 0.0 | -6.0 | - |
+Band: between the 0 anchor (8) and the 3 anchor (19), so 3 × (17.3 − 8) / 11 = 2.5.
+Labelled second result (shared hit rate): mid **19.0** → score **3**.
 
-auto: 5.0 of 30 s used
-driver: 114.0 of 120 s used
-```
+### C2 — bad-day points (weight 16): pessimistic (low) case = **7.6** → score **0**
 
-Every counted action is on C1's list (LEAVE 3 score-48; TIP 20 score-51/52; CELL residue 2/element
-score-53/34; the −6 give-up is endorsed by anchor 3's own wording "3 + one TIP 20 + residue 2 − 6 CELL
-given up"). High case: `## high: 57.0 points on average`; low case §C2 below.
+Script, low case (main): leave 3.0; fire_preloads 36 s; cycles 1 trip, 66 s, 0 points; cell_residue 4.6; no TIP.
+7.6 is at or below the 0 anchor (8). Zero path: a jam that stops every cycle leaves LEAVE (3); a DQ or foul is common to
+every concept and is not used to change this band.
+Labelled second result (shared hit rate 0.5): low **11.0** → score **3** (scorecard's own C2 setting).
 
-**Band:** the card's anchor-3 number *is* this concept's mid case — 3 + 20 + 2 − 6 = 19.0, exactly the
-script's total ("**3** — about 19: the full rookie plan's mid case"). Raw interpolation 3.000.
-**Score: 3.**
+### C3 — exposure to the biggest unknown (weight 10): score **0**
 
-### C2 — bad-day points (weight 16): pessimistic case = **11.0** → score **3**
-
-Script output (low case — the C2 setting, §1):
-
-```
-## low: 11.0 points on average
-
-| Period | Action | Seconds | Points | Points/s |
-|---|---|---|---|---|
-| auto | leave_wall | 8.0 | 3.0 | 0.38 |
-| driver | cycles | 120.0 | 0.0 | 0.00 |
-| driver | cell_residue | 0.0 | 8.0 | - |
-| driver | cell_free_given_up | 0.0 | 0.0 | - |
-
-auto: 8.0 of 30 s used
-driver: 120.0 of 120 s used
-```
-
-At the pessimistic setting (hit_rate 0.5, first-TIP threshold 15) only 8 balls are gathered, 4 land,
-no TIP triggers, and residue alone pays 8 — a second mode still pays when the TIP fails, which is
-exactly anchor 3's example ("residue at 2 per ball").
-
-**Can one single failure zero the whole match? No.** The C2 text's own candidate — "a jam that stops
-every cycle" — was checked: no balls launch → tips 0 *and* residue 0 → **LEAVE 3 only**, not 0 (its
-notes name this path: "One real match scores most 57 and least 3 + whatever residue survives; a jam
-that stops every cycle leaves LEAVE 3 only"). DQ (score-76) would zero it but is generic to every
-robot (§1); fouls (score-71/72) credit the opponent, they do not zero our total. The anchor-5 "two
-scoring modes that cannot fail together" clause does **not** apply: TIP and residue share one launch
-chain — a total jam kills both at once.
-
-**Band:** 11.0 is in the "**3** — …about 11-16 … no one failure zeroes the match" band; the zero veto
-does not fire. **Score: 3.**
-
-### Swing table (recorded for C3 — which parameters move the mid case most)
-
-```
-## What matters most (middle case is 19.0)
-
-One parameter changes at a time. Time limits aren't checked here.
-
-| Parameter | At low | At high | Swing | Status |
-|---|---|---|---|---|
-| first_tip_pollen | 21.0 | 27.0 | 8.0 | assumed |
-| hit_rate | 15.0 | 22.6 | 7.6 | assumed |
-| score_s | 15.0 | 19.0 | 4.0 | assumed |
-| return_s | 15.0 | 19.0 | 4.0 | assumed |
-| drive_s | 15.0 | 19.0 | 4.0 | assumed |
-| collect_s | 15.0 | 19.0 | 4.0 | assumed |
-| align_s | 15.0 | 19.0 | 4.0 | assumed |
-| leave_s | 19.0 | 19.0 | 0.0 | assumed |
-| later_tip_pollen | 19.0 | 19.0 | 0.0 | assumed |
-```
-
-Largest swings: `first_tip_pollen` (gaps #1) 8.0, then `hit_rate` (gaps #5/#8) 7.6; the five cycle
-times each swing 4.0 through the cycle count. Free alliance points (never credited to the robot): own
-GARDEN 4 POLLEN kept; CELL nectar 6 kept while no TIP happens, subtracted (−6) exactly when one does.
+Evidence: `designs/hive-tips/reviews/mechanism.md` (the untested grip-wheel roll-over onto the lift, the lift holding
+more than 4 balls, the FLOWER interface, and the POLLEN mass). The model's swing table, mid case, top rows: hit rate
+(swing 15.0, low 10.0 / high 25.0), first-TIP threshold (`first_tip_pollen`, swing 8.0), then the five time parameters
+at 3.4 each. Its main points rest on gaps #1, #5/#8 (landing share) and #6 (FLOWER pull-out). Its only scoring route is
+the TIP route: LEAVE is not a field mode and cannot pay for a missed TIP. Anchor 0 is "its only scoring route rests on
+an untested gap with no fallback", which this is. A named test exists (20 balls from a mock FLOWER through the grip wheel,
+mechanism review), but the anchor for 3 needs a second scoring mode, and there is none.
 
 ---
 
 ## 3. residue-park
 
-Plan (from its `match_model_notes.md`): LEAVE in AUTO and stop; ONE visit to the launch spot fires the
-4 pre-loads into the up CELL; landed balls score as residue; then PARK in the LOADING ZONE and hold.
-`tips_k` = 0 in every case (max landed 4 × 0.9 = 3.6 < best first-TIP threshold 4), so the free CELL 6
-are never given up. Partner does nothing; no result needs it.
+**Plan priced:** AUTO leave (3 pts). TELEOP: one launch-spot visit firing the 4 pre-loads, then the drive to the
+LOADING ZONE, end inside it and hold. Points: CELL residue 2 each (balls that land and stay), PARK 5. No turn, no FLOWER.
 
-### C1 — expected match points (weight 30): mid case = **14.0** → score **1.5**
+### C1 — expected match points (weight 30): mid case = **13.4** → score **1.5**
 
-Script output (mid case):
+Script, mid case (main): leave 3.0; fire_preloads 23 s, 0 points (tips_k 0); cell_residue 5.4 (2.7 landed, 2 each);
+park_zone 19 s, 5.0. Total 13.4.
 
-```
-## mid: 14.0 points on average
+Band: 3 × (13.4 − 8) / 11 = 1.47 → 1.5. Labelled second result (shared hit rate): mid **14.0** → score **1.5**.
 
-| Period | Action | Seconds | Points | Points/s |
-|---|---|---|---|---|
-| auto | leave_wall | 5.0 | 3.0 | 0.60 |
-| driver | fire_preloads | 23.0 | 0.0 | 0.00 |
-| driver | cell_residue | 0.0 | 6.0 | - |
-| driver | cell_free_given_up | 0.0 | 0.0 | - |
-| driver | park_zone | 19.0 | 5.0 | 0.26 |
+### C2 — bad-day points (weight 16): pessimistic (low) case = **10.6** → score **2.5**
 
-auto: 5.0 of 30 s used
-driver: 42.0 of 120 s used
-```
+Script, low case (main): leave 3.0; fire_preloads 36 s; cell_residue 2.6; park_zone 30 s, 5.0. Total 10.6, between the 0
+anchor (8) and the 3 anchor (11): 3 × (10.6 − 8) / 3 = 2.6 → 2.5. The 5 anchor's second clause (two modes that cannot
+fail together) is not met: the launcher and the drive that parks share the driver and the same battery. No zero path
+here that a single failure reaches; LEAVE and PARK both survive a launcher jam.
+Labelled second result (shared hit rate 0.5): low **12.0** → score **3**.
 
-Counted actions all on C1's list (LEAVE 3; residue 6 = 3 landed × 2, score-53; PARK 5, score-50). High
-case: `## high: 15.2 points on average` — the spread is narrow because the hive can never tip in this
-plan.
+### C3 — exposure to the biggest unknown (weight 10): score **3**
 
-**Band:** between the 0 anchor (≤ 8, the move/park floor) and the 3 anchor (~19). Linear interpolation
-between (8 → 0) and (19 → 3): 3 × (14 − 8) / (19 − 8) = **1.636 raw** → nearest half point **1.5**.
-**Score: 1.5.**
-
-### C2 — bad-day points (weight 16): pessimistic case = **12.0** → score **3**
-
-Script output (low case — the C2 setting, §1):
-
-```
-## low: 12.0 points on average
-
-| Period | Action | Seconds | Points | Points/s |
-|---|---|---|---|---|
-| auto | leave_wall | 8.0 | 3.0 | 0.38 |
-| driver | fire_preloads | 36.0 | 0.0 | 0.00 |
-| driver | cell_residue | 0.0 | 4.0 | - |
-| driver | cell_free_given_up | 0.0 | 0.0 | - |
-| driver | park_zone | 30.0 | 5.0 | 0.17 |
-
-auto: 8.0 of 30 s used
-driver: 66.0 of 120 s used
-```
-
-**Can one single failure zero the whole match? No.** The one uncertain action is the launcher visit;
-if it fails outright (gaps #8: balls neither enter nor stay), residue → 0 but LEAVE 3 + PARK 5 = **8**
-remain — its notes name this fallback: "If balls neither enter nor stay, the score falls back to
-LEAVE + PARK = 8, exactly the floor brief-02 rules out." That is the floor, not zero. DQ (score-76) is
-generic (§1). No single failure of the plan takes the match total to 0.
-
-**Band:** 12.0 is in the "**3** — …about 11-16 … no one failure zeroes the match" band; at hit_rate
-0.5 the residue mode still pays 4, so it is "better than move/park". **Score: 3.**
-
-**Flag for C3 (not deducted here — C2 owns this number):** every uncertain point rests on gaps #8 alone
-(swing table: `hit_rate` 3.2 is the only parameter that moves the total at all), and a *total* gaps #8
-failure — below the shared hit_rate low of 0.5, which no shared range bounds (gaps #8: "Don't assume a
-bounce-out limit") — drops the concept to the 8-point floor brief-02 rules out. C3's anchor-0 wording
-("its only scoring route rests on an untested gap with no fallback") is where that structure is judged.
-
-### Swing table (recorded for C3)
-
-```
-## What matters most (middle case is 14.0)
-
-One parameter changes at a time. Time limits aren't checked here.
-
-| Parameter | At low | At high | Swing | Status |
-|---|---|---|---|---|
-| hit_rate | 12.0 | 15.2 | 3.2 | assumed |
-| score_s | 14.0 | 14.0 | 0.0 | assumed |
-| park_s | 14.0 | 14.0 | 0.0 | assumed |
-| leave_s | 14.0 | 14.0 | 0.0 | assumed |
-| later_tip_pollen | 14.0 | 14.0 | 0.0 | assumed |
-| hold_s | 14.0 | 14.0 | 0.0 | assumed |
-| first_tip_pollen | 14.0 | 14.0 | 0.0 | assumed |
-| drive_s | 14.0 | 14.0 | 0.0 | assumed |
-| align_s | 14.0 | 14.0 | 0.0 | assumed |
-```
-
-Free alliance points: own GARDEN 4 kept; CELL nectar 6 **kept** (the hive never tips in this model, so
-nothing is given up — the plan's stated advantage over hive-tips).
+Evidence: `designs/residue-park/reviews/mechanism.md`. Its main points rest on gap #8 (whether balls stay in the tilted
+CELL) through the launcher hit rate (swing 5.4 in the mid case, low 10.6 / high 15.9). Gap #8 is named in the concept,
+and so is a cheap test: a bench shot series at a true-size mock CELL (about 20 shots), plus the wheels-off nip test in the
+mechanism review. A second mode still pays when the gap breaks: LEAVE 3 and PARK 5, 8 in all. Anchor 3 is met. Its
+mechanism finding (the nip ball rolls forward with nothing in front of it) is a build risk, not a gap in the points, and
+it is noted here without moving the band.
 
 ---
 
-## 4. flower-claim
+## 4. flower-claim — FAILS A GATE (R105), for comparison only
 
-Plan (from its `match_model_notes.md`): LEAVE in AUTO; stage beside the LOADING ZONE tile before the
-chime for a human-placed NECTAR (match-90/G427 — a human action, not robot time); after the chime one
-trip carrying 3 POLLEN + the NECTAR enters last, so our NECTAR is the top-most qualifying one of our
-colour and we own the FLOWER (score-39); every element in an owned FLOWER scores 2 (score-55), capped
-by the gaps #7 capacity. Ownership is **binary and not probabilised** (action_values decision 1).
-Partner robot does nothing; the plan does need one human drive-team action (the LZ-tile NECTAR
-hand-off) — legal, outside the model.
+**Plan priced:** AUTO leave (3 pts). One claim trip in the last 60 s: capture one LOADING ZONE NECTAR, drive to the FLOWER
+backstop, seat, release, place (2 pts × hit rate). One NECTAR per trip, one trip. The 3 pre-loads stay controlled and are
+not placed. No PARK, no CELL.
 
-### C1 — expected match points (weight 30): mid case = **11.0** → score **1.0**
+### C1 — expected match points (weight 30): mid case = **4.6** → score **0**
 
-Script output (mid case):
+Script, mid case (main): leave 3.0; claim_trip 29 s, 1.6 (0.82 × 1 × 2). Total 4.6. At or below the 0 anchor (8).
+Labelled second result (shared hit rate): mid **4.5** → score **0**.
 
-```
-## mid: 11.0 points on average
+### C2 — bad-day points (weight 16): pessimistic (low) case = **4.6** → score **0**
 
-| Period | Action | Seconds | Points | Points/s |
-|---|---|---|---|---|
-| auto | leave_wall | 5.0 | 3.0 | 0.60 |
-| driver | stage_at_lz | 7.0 | 0.0 | 0.00 |
-| driver | claim_trip | 19.0 | 8.0 | 0.42 |
+Script, low case (main): leave 3.0; claim_trip 46 s, 1.6. Total 4.6. Labelled second result: low **4.0** → score **0**.
 
-auto: 5.0 of 30 s used
-driver: 26.0 of 120 s used
-```
+### C3 — exposure to the biggest unknown (weight 10): score **1.5**
 
-Counted actions on C1's list (LEAVE 3; owned-FLOWER elements 8 = min(max_control 4, capacity 5…9) × 2,
-score-55). Low and high cases are **identical** (`## low: 11.0`, `## high: 11.0`): no uncertain
-parameter reaches the points — only times vary, and time is not scored.
-
-**Band:** between the 0 anchor (≤ 8) and the 3 anchor (~19): 3 × (11 − 8) / (19 − 8) = **0.818 raw** →
-nearest half point **1.0**. **Score: 1.0.** Caveat carried from §C2: the flat 11 books the ownership
-contest as certain; the script cannot price a lost contest, so 11.0 is the model's book value, not a
-probabilised expectation.
-
-### C2 — bad-day points (weight 16): pessimistic case = **11.0** → score **3** (flagged — bottom of band)
-
-Script output (low case — the C2 setting, §1):
-
-```
-## low: 11.0 points on average
-
-| Period | Action | Seconds | Points | Points/s |
-|---|---|---|---|---|
-| auto | leave_wall | 8.0 | 3.0 | 0.38 |
-| driver | stage_at_lz | 10.0 | 0.0 | 0.00 |
-| driver | claim_trip | 30.0 | 8.0 | 0.27 |
-
-auto: 8.0 of 30 s used
-driver: 40.0 of 120 s used
-```
-
-**Can one single failure zero the whole match? Not the total — but one failure zeroes ALL of its field
-points at once.** No single failure takes the match *total* to 0: the worst structural case is LEAVE 3
-(its notes: "One real match scores most 11 and least 3 (leave succeeds, claim trip fails or ownership
-is contested); DQ zeroes it (score-76)" — DQ generic, §1). But the whole 8-point claim rests on one
-binary condition — keeping our NECTAR the top-most qualifying one of our colour (score-39) — which is
-contestable because nothing protects a FLOWER (gaps #4) and an opponent may place higher in the same
-last-60 s window; or the LZ-tile NECTAR scoop into the nest fails outright. Either failure drops all 8
-points together, leaving 3. **The model cannot express that outcome** — ownership is booked as certain
-with no parameter (action_values decision 1: "Ownership stays binary… The contest is flagged as the top
-unmodelled risk") — so it is reported **missing**, not estimated here.
-
-**Band and score:** under the strict reading of anchor 0's veto ("one single failure takes the *whole
-match* to 0"), the veto does not fire, and 11.0 sits in the "**3** — …about 11-16" band → **score 3**,
-at the very bottom of it. Under a loose reading ("all meaningful points rest on one do-or-die
-condition"), this concept would drop to anchor 0. Both readings are recorded so the main session can
-see exactly where the judgement sits; C3's anchors ("one gap decides its main points" vs "its only
-scoring route rests on an untested gap with no fallback") are the right home for the fragility, and
-the concept's real bad day (ownership lost → 3) is outside the script's reach. Note also that anchor 3's
-"second mode still pays" language fits hive-tips/residue-park (residue pays when TIPs fail);
-flower-claim has one uncertain mode plus deterministic LEAVE only.
-
-### Swing table (recorded for C3)
-
-```
-## What matters most (middle case is 11.0)
-
-One parameter changes at a time. Time limits aren't checked here.
-
-| Parameter | At low | At high | Swing | Status |
-|---|---|---|---|---|
-| place_s | 11.0 | 11.0 | 0.0 | assumed |
-| leave_s | 11.0 | 11.0 | 0.0 | assumed |
-| flower_capacity | 11.0 | 11.0 | 0.0 | assumed |
-| drive_s | 11.0 | 11.0 | 0.0 | assumed |
-```
-
-**Every swing is 0.0** — the swing table is blind to this concept's real risk (the ownership contest),
-which no parameter carries. C3 must read the concept's notes alongside the table. Free alliance
-points: own GARDEN 4 kept; CELL nectar 6 kept (no launches at any CELL, hive never moves).
-
-### Labelled alternative present — NOT scored
-
-`match_model_alt_bottom_bonus.json` adds the Bottom NECTAR Bonus (5, score-54): script totals
-**16.0 / 16.0 / 16.0** (low/mid/high; `claim_trip` points 13.0 = 8 + 5). Not scored: bottom status is
-contested like ownership (gaps #4) and gaps #3 says assume a bottom NECTAR blocks the POLLEN above it —
-the analysis folder itself labels it "a labelled alternative, not the main case", and scorecard rule 1
-bars designer claims from the main numbers.
+Evidence: `designs/flower-claim/reviews/mechanism.md`. Its one element rests on two untested things: the first-try seat
+(0.26, 0.16 and 0.08 at 0.3, 0.5 and 1.0 in aim sigma without a chamfer; 0.62 with one, the mechanism review's number) and
+the FLOWER's ownership (gaps #4: the manual is silent, and the model does not price it). The points also rest on the LZ
+scoop (rehearsal required). The model's own swing table (main, mid) shows nothing: the hit rate's low, mid and high are equal
+(0.82), so every parameter in the table has zero swing: the script shows no uncertainty in the points at all. The seat and ownership risks are therefore not visible in the
+script, and the review is the evidence for C3. A fallback exists (LEAVE 3),
+but it is a weak one, and no test is named for ownership. The band lies between the 0 anchor (one untested gap, no
+fallback) and the 3 anchor (one gap, a second mode, a named test): **1.5**.
 
 ---
 
-## 5. garden-herd
+## 5. garden-herd (unchanged from the previous run; not re-run in this update)
 
 Plan (from its `match_model_notes.md`): LEAVE in AUTO carrying all 4 pre-loads (control = 4, exactly
 the match-51 cap); one TELEOP pass putting those 4 POLLEN into our own GARDEN strip, priced with the
@@ -452,31 +231,27 @@ does not count"); the analysis folder itself excludes it from the main case for 
 
 ---
 
+
+
+---
+
 ## 6. Missing — reported, not estimated
 
-1. **flower-claim: the ownership-contest outcome is unmodelled.** No parameter carries it (action_values
-   decision 1: gaps #4 silent, no shared range exists). The script cannot answer "what if we lose the
-   contest or the NECTAR scoop fails" — the documented worst case (3 points) comes from the model's own
-   notes, not from a script run. C2 above is scored from the script's 11.0 with that gap flagged.
-2. **garden-herd: the GARDEN free-point give-up is unpriced.** Herding near own strip can dislodge its
-   staged 4 POLLEN (score-45), costing the alliance 4 free points — plan-dependent, no gaps range
-   (action_values decision 2). Booked as narrative risk in the model, not a number; neither C1 nor C2
-   above adjusts for it.
-3. **hive-tips / residue-park: a *total* gaps #8 failure is outside every shared range.** hit_rate's low
-   (0.5) is the scorecard-pinned pessimistic setting; gaps #8 gives no bounce-out/retention range
-   ("Don't assume a bounce-out limit"), so no shared number exists to price balls never landing or never
-   staying. residue-park's documented fallback (LEAVE + PARK = 8) and hive-tips' jam path (LEAVE 3) are
-   from the models' notes, used in §3/§2 only as zero-path answers, never as scored totals. C3 owns this.
-4. **All concepts: no real-field testing is possible** (coach_notes via scorecard §8 item 6), so every
-   time and rate is an assumed shared value by design (scorecard rule 1). This is not a modelling error;
-   it is the season's condition.
+1. **flower-claim: ownership of the FLOWER is unpriced.** The model books the two points as if owned. gaps #4 is silent,
+   and no shared range exists (action_values decision 1). If another alliance places a higher NECTAR, the points go.
+2. **flower-claim: the seat rate is a flight.py number for a stand the script flags as too close.** The mechanism review's
+   0.08 to 0.26 first-try seat (without a chamfer) is not in the model. The model uses 0.82 per seated release.
+3. **hive-tips: the lift can hold more than 4 balls.** The model counts 4 per trip, the match-51 limit. The mechanism
+   review finds the lift can hold a fifth (finding 1). Not priced.
+4. **hive-tips and residue-park: a total gaps #8 failure is outside every shared range.** No bounce-out or retention range
+   exists (gaps #8: "Don't assume a bounce-out limit"), so no shared number prices balls that never stay.
+5. **All concepts: no real-field testing is possible** (coach notes), so every time and rate is an assumed shared value.
+   The new `turn_s` and `repark_s` values are assumed in the same way.
 
 ## 7. What this file does not do
 
-- **No totals.** `scripts/score.py` with `weights.json` is the main session's step; C3 (with the
-  mechanism reviews as K4 evidence), C4 (drive-coach), C5 and C6 (main session) are not scored here.
-- **No winner picked**, no ranking between concepts. The swing tables in §2–§5 are recorded as C3's
-  input, exactly as the script printed them.
-- The baseline floor for reference only: `match_model_simple.json` runs **8.0 / 8.0 / 8.0** (quoted
-  from its run above), matching scorecard §6; every concept total here is an average over many matches,
-  and the floor's "most 8 / least 0" characterisation stays the card's.
+- **No totals**, no winner, no ranking between concepts. `scripts/score.py` with `weights.json` is the main session's step.
+  C4 (drive-coach), C5 and C6 (main session) are not scored here.
+- The swing tables are recorded as C3's input, exactly as the script printed them. C3 scores above rest on the mechanism
+  reviews as evidence, as the scorecard asks.
+- `match_model_simple.json` is the baseline floor (8.0 / 8.0 / 8.0); it was not rerun in this update.

@@ -3,7 +3,10 @@
   "game": "biobuzz",
   "team": "rookie",
   "mode": "shared-values",
-  "periods": {"auto": 30, "driver": 120},
+  "periods": {
+    "auto": 30,
+    "driver": 120
+  },
   "parameters": {
     "auto_leave_pts": {
       "value": 3,
@@ -78,79 +81,105 @@
       "source": "score-04 / match-05 (Section 10.4): TELEOP lasts 2 minutes. The 8 s transition (match-04) is excluded from every plan: no powered movement is allowed in it (match-45/G403). AUTO is 30 s (score-02/match-03), carried by the periods block"
     },
     "collect_s": {
-      "low": 16, "mid": 10, "high": 6,
+      "low": 16,
+      "mid": 10,
+      "high": 6,
       "status": "assumed",
       "origin": "kept from stage 1 match_model.json",
       "why": "rookie team (brief-01), no field testing possible (coach notes: keep assumed ranges); the brief describes no driving or cycle times, so all times are rookie-calibrated assumptions. Scooping up to 4 balls from a FLOWER bottom opening with an intake: pessimistic 16 s (fumbled scoops, re-attempts), middle 10 s, optimistic 6 s. Flower pull-out itself is the gaps.md #6 assumption. 'low' is the pessimistic case, so it holds the LARGEST times"
     },
     "drive_s": {
-      "low": 10, "mid": 7, "high": 5,
+      "low": 10,
+      "mid": 7,
+      "high": 5,
       "status": "assumed",
       "origin": "kept from stage 1 match_model.json",
       "why": "collection spot to launch spot leg. Distances worked out from field.md: the up CELL opening's lower edge sits ~19 in from Y=0 at Z=53.5 and the hive centre is X=+/-12.75, so a launch spot ~4 ft beyond the opening puts collection sources 3-12 ft away (nearest FLOWER ~3 ft, farthest combination ~12 ft; figure-read positions +/-2 in per gaps.md #9). Rookie drivers with error-prone paths and turns: pessimistic 10 s, middle 7 s, optimistic 5 s"
     },
     "align_s": {
-      "low": 10, "mid": 6, "high": 3,
+      "low": 10,
+      "mid": 6,
+      "high": 3,
       "status": "assumed",
       "origin": "kept from stage 1 match_model.json",
       "why": "aiming at the 20 x 14 in. CELL opening (field.md CELL sizes). Harder than it looks: the only AprilTags move with the hive and swap height and side at every TIP (gaps.md #11), and the up CELL switches sides after each tip so the launch spot moves (gaps.md #2). Pessimistic 10 s, middle 6 s, optimistic 3 s"
     },
     "score_s": {
-      "low": 16, "mid": 10, "high": 6,
+      "low": 16,
+      "mid": 10,
+      "high": 6,
       "status": "assumed",
       "origin": "kept from stage 1 match_model.json",
       "why": "spin up the launcher and feed 4 balls into the CELL from ~4 ft. Pessimistic 16 s (spin-up waits, jams, re-feeds), middle 10 s, optimistic 6 s. No rebound or capacity data exists (gaps.md #8: do not assume a bounce-out limit)"
     },
     "return_s": {
-      "low": 8, "mid": 5, "high": 3,
+      "low": 8,
+      "mid": 5,
+      "high": 3,
       "status": "assumed",
       "origin": "kept from stage 1 match_model.json",
       "why": "driving from the launch spot back to the next collection spot, a similar 3-12 ft leg (field.md distances above). Pessimistic 8 s, middle 5 s, optimistic 3 s for rookie drivers"
     },
     "leave_s": {
-      "low": 8, "mid": 5, "high": 3,
+      "low": 8,
+      "mid": 5,
+      "high": 3,
       "status": "assumed",
       "origin": "kept from stage 1 match_model.json and match_model_simple.json (same value in both)",
       "why": "rookie drivers (brief-01, coach notes: assume rookie drivers): driving off the perimeter wall at match start. Pessimistic 8 s (slow start, wall scrape), middle 5 s, optimistic 3 s. LEAVE only needs the robot to no longer contact the wall (score-46)"
     },
     "park_s": {
-      "low": 20, "mid": 14, "high": 8,
+      "low": 20,
+      "mid": 14,
+      "high": 8,
       "status": "assumed",
       "origin": "kept from stage 1 match_model_simple.json",
       "why": "rookie drivers finding and entering the LOADING ZONE (23 in. wide x 11 in. deep against the wall, match-110/111) near mid-match and staying in it until the end. Pessimistic 20 s (missed entry, re-approach), middle 14 s, optimistic 8 s. Kept identical here so PARK concepts are judged alike and so the stage 1 simple total (8) is reproducible"
     },
     "hold_s": {
-      "low": 10, "mid": 5, "high": 2,
+      "low": 10,
+      "mid": 5,
+      "high": 2,
       "status": "assumed",
       "origin": "kept from stage 1 match_model_simple.json",
       "why": "rookie drivers idling near the LOADING ZONE so the robot is still partially inside it when TELEOP PARK is assessed at end of MATCH (score-28). Pessimistic 10 s of drift/adjustment, middle 5 s, optimistic 2 s. For PARK in AUTO the same hold applies until end of AUTO (score-27)"
     },
     "hit_rate": {
-      "low": 0.5, "mid": 0.75, "high": 0.9,
+      "low": 0.5,
+      "mid": 0.75,
+      "high": 0.9,
       "status": "assumed",
       "origin": "kept from stage 1 match_model.json",
       "why": "share of launched POLLEN that land in the CELL and count toward a TIP or end-of-match residue. The opening is large (20 x 14 in., field.md) which helps, but ball properties are unknown (gaps.md #5) and CELL rebound/capacity unknown (gaps.md #8). Pessimistic 0.5, middle 0.75, optimistic 0.9. Applied to every launch, pre-loads included"
     },
     "first_tip_pollen": {
-      "low": 15, "mid": 8, "high": 4,
+      "low": 15,
+      "mid": 8,
+      "high": 4,
       "status": "assumed",
       "origin": "kept from stage 1 match_model.json; gaps.md range used exactly as given, identically for every team",
       "why": "gaps.md 'Ranges to use in every match model', gap #1: POLLEN that must land on top of the 3 staged NECTAR for the first TIP. Low (pessimistic) 15, mid 8, high 4"
     },
     "later_tip_pollen": {
-      "low": 21, "mid": 12, "high": 7,
+      "low": 21,
+      "mid": 12,
+      "high": 7,
       "status": "assumed",
       "origin": "kept from stage 1 match_model.json; gaps.md range used exactly as given, identically for every team",
       "why": "gaps.md 'Ranges to use in every match model', gap #1: POLLEN that must land for each later TIP, from an empty CELL. Low (pessimistic) 21, mid 12, high 7"
     },
     "garden_share": {
-      "low": 0.4, "mid": 0.7, "high": 0.9,
+      "low": 0.4,
+      "mid": 0.7,
+      "high": 0.9,
       "status": "assumed",
       "origin": "new in shared values; gaps.md range used exactly as given, identically for every team",
       "why": "gaps.md 'Ranges to use in every match model': share of balls pushed towards a GARDEN that end up scoring (the strip is 2 in. deep). Low (pessimistic) 0.4, mid 0.7, high 0.9. Stage 1 kept this range deliberately unused because neither stage 1 plan pushes any ball; it is added here so GARDEN-herding concepts are priced with the same numbers every team must use"
     },
     "flower_capacity": {
-      "low": 5, "mid": 7, "high": 9,
+      "low": 5,
+      "mid": 7,
+      "high": 9,
       "status": "assumed",
       "origin": "new in shared values; from gaps.md #7 'Until then', identically for every team",
       "why": "gaps.md #7 (top of a FLOWER: placing and capacity): 'Capacity 5 to 9 balls (assumed, read from Figure 10-5)', a mix of sizes drawn in the scoring volume. Low (pessimistic) 5, mid 7, high 9. Bounds how many elements one FLOWER can hold, so it caps what repeated FLOWER trips can bank"
@@ -162,16 +191,36 @@
       "why": "plan bound: supply is 20 balls and the hold limit is 4 (match-51), so more than 5 collection trips cannot pay. Spilled balls from earlier TIPs are not counted as supply (gaps.md #2: do not assume where they land)"
     },
     "place_s": {
-      "low": 20, "mid": 12, "high": 6,
+      "low": 20,
+      "mid": 12,
+      "high": 6,
       "status": "assumed",
       "origin": "new in shared values (FLOWER claim was left out of both stage 1 models)",
       "why": "rookie-calibrated (brief-01; coach: assume rookie drivers, no real-field testing). The placing motion of one FLOWER-claim trip: getting up to 4 balls (match-51) into a 4.0 in top opening whose face is 21.5 in above the tiles (field-52/53/59/61), clearing a 1.25 in backstop (field-54/62), with only about 0.2 in a side for a 3.6 in NECTAR (computed from nominals, gaps #7). A ball that bounces off the ring or perches above the volume does not count (score-42; gaps #7: unknown whether a ball dropped with some error rolls in). Pessimistic 20 s (missed drops, re-positioning), middle 12 s, optimistic 6 s"
     },
     "herd_s": {
-      "low": 30, "mid": 20, "high": 12,
+      "low": 30,
+      "mid": 20,
+      "high": 12,
       "status": "assumed",
       "origin": "new in shared values (GARDEN herding was left out of both stage 1 models)",
       "why": "rookie-calibrated (brief-01; coach: assume rookie drivers). One herd pass: taking control of up to 4 POLLEN (match-51/G407 caps control at 4, and herding counts as control, match-98) and pushing them along the tiles towards a GARDEN strip only 2 in deep (score-103/104). Legs are long: the red GARDEN centre is 4.0-12.2 ft from the hive launch spots (match_model.md distance table) and start positions are not given numerically (field.md 'Not given'; Figure 11-1 draws legal starts on all four walls of own half). Pushing is unreliable - that is why gaps.md hands out the garden_share range. Pessimistic 30 s (balls escape control, re-approach), middle 20 s, optimistic 12 s"
+    },
+    "turn_s": {
+      "low": 3,
+      "mid": 2,
+      "high": 1,
+      "status": "assumed",
+      "origin": "new in shared values (stage 2 concept mode): turns were not in the stage 1 values, and hive-tips must turn twice per trip",
+      "why": "one 180 degree turn on the spot, by a rookie driver, with no heading sensor and no encoders assumed (brief-01, coach notes: assume rookie drivers). Pessimistic 3 s, middle 2 s, optimistic 1 s per 180 degrees. A cycle that turns twice pays it twice. Concept designers' own turn times do not enter"
+    },
+    "repark_s": {
+      "low": 12,
+      "mid": 8,
+      "high": 5,
+      "status": "assumed",
+      "origin": "new in shared values (stage 2 concept mode): needed by a concept that re-parks after each TIP",
+      "why": "after a TIP the up CELL swaps sides (gaps.md #2), so the robot must drive from its tail-to-wall park around the hive to the other side, a longer leg than return_s (3-12 ft) plus turns. Rookie-calibrated, pessimistic 12 s, middle 8 s, optimistic 5 s. Charged only once, and only when a TIP happens; a concept that re-parks reserves it in its cycle time so it still fits in TELEOP"
     }
   },
   "actions": {
@@ -182,7 +231,13 @@
       "once": true,
       "when": "AUTO only; LEAVE is assessed at end of AUTO (score-27); the TELEOP column of Table 10-2 is blank (score-48)",
       "limits": "Once per match. The robot starts touching the perimeter wall (match-35/G304) and must end AUTO no longer contacting it (score-46, match-108). Any driving that ends off the wall earns it; a robot that ends still touching scores 0",
-      "fact_ids": ["score-48", "score-46", "score-27", "match-108", "match-35"],
+      "fact_ids": [
+        "score-48",
+        "score-46",
+        "score-27",
+        "match-108",
+        "match-35"
+      ],
       "note": "Free-ish but not free: execution risk sits outside the average, like every deterministic action here (stage 1 precedent). Subsumed by park_auto's drive-out if the robot ends the AUTO not touching the wall"
     },
     "park_auto": {
@@ -192,7 +247,17 @@
       "once": true,
       "when": "AUTO only; assessed at end of AUTO (score-27)",
       "limits": "Once. Robot must be at least partially in the LOADING ZONE (score-47, match-109) and may not start there (match-37/G304). Zone about 23 x 11 in against the wall (match-110/111, score-105/106). Nothing protects the zone from an opponent (gaps #4: the manual is silent)",
-      "fact_ids": ["score-49", "score-47", "score-27", "match-109", "match-37", "match-110", "match-111", "score-105", "score-106"],
+      "fact_ids": [
+        "score-49",
+        "score-47",
+        "score-27",
+        "match-109",
+        "match-37",
+        "match-110",
+        "match-111",
+        "score-105",
+        "score-106"
+      ],
       "note": "Timing finding from this table: at pessimistic times a separate leave_wall step (8 s) plus this action (20 + 10 = 30 s) is 38 s, OVER the 30 s AUTO. The drive to the zone normally departs the wall anyway, so one combined move can earn LEAVE and PARK AUTO together if the robot ends not touching the wall; a concept claiming both must show it fits (mid 19 s and high 10 s do)"
     },
     "park_teleop": {
@@ -202,7 +267,13 @@
       "once": true,
       "when": "TELEOP; assessed at end of MATCH (score-28)",
       "limits": "Once. Same zone conditions as park_auto (score-47, match-37). The robot must still be at least partially inside the zone when the match ends, hence hold_s",
-      "fact_ids": ["score-50", "score-47", "score-28", "match-109", "match-37"],
+      "fact_ids": [
+        "score-50",
+        "score-47",
+        "score-28",
+        "match-109",
+        "match-37"
+      ],
       "note": "Kept from the stage 1 simple model so its 8-point total is reproducible from this table"
     },
     "launch_cycle": {
@@ -212,7 +283,17 @@
       "once": false,
       "when": "TELEOP. A TIP completed before TELEOP starts counts as AUTO (score-23) at the same 20 points; stage 1 kept that out of the main case as risk without gain",
       "limits": "Repeatable, but each cycle carries at most max_control = 4 balls (match-51/G407, match-98); total reachable supply is 20 (supply); at most max_trips = 5 trips can pay; 120 s of TELEOP caps the count. A TIP additionally needs enough balls to have LANDED (first_tip_pollen for the first, later_tip_pollen for each later one - gaps #1, no official count). Launching into the upward-facing CELL is the only allowed way to move the hive (score-32, match-67/G417); launching at the down CELL during a tip may stop it (score-33)",
-      "fact_ids": ["score-51", "score-52", "score-31", "score-32", "score-33", "score-23", "match-67", "match-51", "match-98"],
+      "fact_ids": [
+        "score-51",
+        "score-52",
+        "score-31",
+        "score-32",
+        "score-33",
+        "score-23",
+        "match-67",
+        "match-51",
+        "match-98"
+      ],
       "plan_template": {
         "period": "driver",
         "action": "cycles",
@@ -238,7 +319,11 @@
       "once": false,
       "when": "End state after TELEOP: assessed after everything is at rest at MATCH end (score-24), upward-facing CELL only (score-34)",
       "limits": "Not a schedulable action - it has no time of its own; it is what launch_cycle leaves behind. 'remaining' comes from the launch_cycle plan_template (balls that landed but did not trigger a TIP). Assumes balls stay put in the tilted CELL (gaps #8: unknown, no retention data)",
-      "fact_ids": ["score-53", "score-34", "score-24"],
+      "fact_ids": [
+        "score-53",
+        "score-34",
+        "score-24"
+      ],
       "note": "Counted in every case where launch_cycle runs. At the pessimistic first_tip_pollen a single TIP can earn less than leaving the same balls as residue (stage 1 finding: gap = -2*first_tip_pollen + 14), so a concept must be allowed to stop rather than force a TIP"
     },
     "cell_free_given_up": {
@@ -248,7 +333,12 @@
       "once": true,
       "when": "Accounting step, no time: subtracted once if at least one TIP happens",
       "limits": "If the hive tips, the 3 staged NECTAR in the up CELL (6 free alliance points: score-16 x score-53) leave the up CELL and are not assumed back anywhere (gaps #2: do not assume where they spill). If no TIP happens the alliance keeps them - free points, listed separately, never credited to the robot",
-      "fact_ids": ["score-16", "score-53", "score-34", "score-24"],
+      "fact_ids": [
+        "score-16",
+        "score-53",
+        "score-34",
+        "score-24"
+      ],
       "note": "Kept from stage 1. 'tips_k' comes from the launch_cycle plan_template"
     },
     "place_in_flower": {
@@ -258,7 +348,21 @@
       "once": false,
       "when": "TELEOP, but FLOWER scoring may not begin until 1:00 remains (score-36 note per G410; chime match-02). gaps.md instruction: every model's main case puts nothing into a FLOWER before the last 60 s; show early POLLEN as an alternative. NECTAR may only enter a FLOWER in the last 60 s at all (match-57/G410; early = MAJOR FOUL per NECTAR, match-58)",
       "limits": "Each trip carries at most max_control = 4 (match-51); one FLOWER holds at most flower_capacity (gaps #7: 5-9). Elements must be entered only into the TOP (score-37, match-70/G418) and end at least partially between top and middle rings to count (score-35, field-69); a perched ball outside the volume does not count (score-42). With 60 s left the alliance may enter all leftover NECTAR (score-21), which is the window score-36 opens; FLOWER scoring is finally assessed at end of TELEOP after everything is at rest (score-25). Points are CONDITIONAL on owning the FLOWER: owner = alliance with the top-most qualifying NECTAR of its color (score-39), contestable because nothing protects a FLOWER (gaps #4) and an opponent may place higher in the same last-60 s window. Removing staged POLLEN from the bottoms for supply is allowed (match-71/G418: POLLEN only, from the bottom) and destroys no points; NECTAR may never be removed (match-71). gaps #3: assume a bottom NECTAR blocks the POLLEN above it",
-      "fact_ids": ["score-55", "score-39", "score-35", "score-37", "match-70", "score-36", "score-21", "score-25", "match-57", "match-58", "match-71", "score-42", "field-69"],
+      "fact_ids": [
+        "score-55",
+        "score-39",
+        "score-35",
+        "score-37",
+        "match-70",
+        "score-36",
+        "score-21",
+        "score-25",
+        "match-57",
+        "match-58",
+        "match-71",
+        "score-42",
+        "field-69"
+      ],
       "note": "Seconds assume the trip collects staged POLLEN from a FLOWER bottom first (collect_s); a concept running only its 4 pre-loads drops collect_s and must say so. The NECTAR that establishes ownership is placed by a drive-team member onto the LOADING ZONE tile first (match-90/G427) - a human action, not robot time. No ownership probability is multiplied in: see action_values.md 'Decisions recorded'"
     },
     "bottom_bonus": {
@@ -268,7 +372,12 @@
       "once": true,
       "when": "End state of a place_in_flower trip; TELEOP column of Table 10-2 (score-54)",
       "limits": "Once per match, alliance-level. Earned by the alliance holding the bottom-most scoring NECTAR of its color (score-38); Figure 10-5 marks one BOTTOM per FLOWER (score-40/41) and a lone NECTAR is both TOP and BOTTOM (score-41), so a single well-placed NECTAR can bank it. Same ownership contest as place_in_flower (score-39, gaps #4). Trade-off: gaps #3 says assume a bottom NECTAR blocks the POLLEN above it in that FLOWER for both alliances",
-      "fact_ids": ["score-54", "score-38", "score-40", "score-41"],
+      "fact_ids": [
+        "score-54",
+        "score-38",
+        "score-40",
+        "score-41"
+      ],
       "note": "No time of its own: it is an end state, like cell_residue. Concept models should book it only on trips that actually leave a qualifying bottom NECTAR"
     },
     "herd_to_garden": {
@@ -278,8 +387,41 @@
       "once": false,
       "when": "TELEOP; GARDEN points are assessed at end of TELEOP after everything is at rest (score-26), so pushing must stop early enough for balls to settle",
       "limits": "Each pass controls at most max_control = 4 (match-51/G407; herding counts as control, match-98; repeated over-limit control is likely strategic even with a sorter, match-53). Points go to the GARDEN's own-color alliance (score-44): pushing towards the far corner gifts the opponent. Either alliance may remove elements from either GARDEN and none are protected (score-45), so herding near own GARDEN can knock out its staged 4 POLLEN - the alliance's free 4 points (score-08 x score-56); that give-up is plan-dependent and has no shared rate, so it is not parameterised - a concept doing it must book the risk in its own analysis. Supply for pushing comes from the same 20-ball reachable supply (pre-loads and FLOWER bottoms)",
-      "fact_ids": ["score-56", "score-43", "score-44", "score-45", "score-26", "match-51", "match-98", "match-53", "score-103", "score-104"],
+      "fact_ids": [
+        "score-56",
+        "score-43",
+        "score-44",
+        "score-45",
+        "score-26",
+        "match-51",
+        "match-98",
+        "match-53",
+        "score-103",
+        "score-104"
+      ],
       "note": "garden_share is the gaps.md range used exactly as given (0.4 / 0.7 / 0.9), multiplied into the points, so the total is an average over many matches. The expression prices one full pass of 4 controlled balls; a concept with fewer balls per pass scales max_control down and must say so"
+    },
+    "turn_pair": {
+      "period": "driver",
+      "seconds": "2*turn_s",
+      "points": "0",
+      "once": false,
+      "when": "TELEOP, any collect-and-launch trip that collects at one end of the field and launches at the other",
+      "limits": "Time only, no points. A robot that turns to face the hive and turns back for the next FLOWER pays two 180-degree turns per trip (turn_s each). Concepts that do not turn in their route do not use it",
+      "fact_ids": [],
+      "note": "added in stage 2 concept mode; the stage 1 launch_cycle template does not include turns, so a concept that turns must add this step to its own plan"
+    },
+    "repark_after_tip": {
+      "period": "driver",
+      "seconds": "repark_s",
+      "points": "0",
+      "once": true,
+      "when": "TELEOP, only after a TIP (the up CELL swaps sides, gaps.md #2)",
+      "limits": "Time only, no points. A concept that re-parks after a TIP must reserve repark_s in its cycle time and charge it only when tips_k is at least 1",
+      "fact_ids": [
+        "gaps #2"
+      ],
+      "note": "added in stage 2 concept mode"
     }
   }
 }
