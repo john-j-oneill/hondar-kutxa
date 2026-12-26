@@ -40,7 +40,7 @@ START_EX = (-30.0, -63.0)     # [A] example wall start, cube centre; rear face o
 ROB_W, ROB_L, ROB_H = 13.0, 15.0, 17.5   # [A] envelope (rev2: cap over magazine)
 MUZZLE_Z, MUZZLE_FWD = 5.2, 4.0          # [A] rev2 (geometry_check.py s.5)
 THETA_D, THETA_LO, THETA_HI = 70.0, 64.5, 75.5   # [C] design / recovery window (s.3)
-V0 = 219.5                    # [C] required speed at the design preset (NOT a claim)
+V0 = 236.0                    # [C] speed at the design preset: flight.py, mid drag (NOT a claim)
 CHAN_TILT = 58.0              # [A] channel tilt at the design pose
 CHAN_LEN, CHAN_AXIS, CHAN_H = 12.4, 12.8, 3.1    # [C] / [A]
 CAP_CROWN = 17.0              # [A] cap crown Z at design pose
@@ -265,7 +265,7 @@ rect(LX(N[0] - MODULE_HALF), LZ(N[1] + MODULE_HALF), 2 * MODULE_HALF * SC, 2 * M
      "none", "#060", 1, dash="4,3")
 # front-face plane at local Y +7.5 [A]: ball crossing heights from geometry_check.py s.5
 line(LX(7.5), LZ(0), LX(7.5), LZ(ROB_H), "#036", 1.2, dash="5,3")
-# trajectory (no drag): required speed ~219.5 in/s at 70 deg [C — requirement, not a claim]
+# trajectory: speed 236 in/s at 70 deg (flight.py mid drag) [C — requirement, not a claim]
 th = math.radians(THETA_D)
 vy, vz = V0 * math.cos(th), V0 * math.sin(th)
 t_end = 0.5929
@@ -277,9 +277,9 @@ for i in range(17):
     pts_t.append((SX(Y), SY(Z)))
 poly(pts_t, "#d00", 2, dash="6,4")
 arrow(pts_t[-4][0], pts_t[-4][1], pts_t[-1][0], pts_t[-1][1], "#d00", 2)
-label(556, 150, ["required muzzle speed ≈219.5 in/s at 70°",
-                 "[C — UNPROVEN] (no drag); with Core Hex",
-                 "= risk #1; bench test first"], color="#a00")
+label(556, 150, ["planned muzzle speed 236 in/s at 70°",
+                 "[C] flight.py, mid drag; least/most drag",
+                 "miss, see concept.md; bench test first"], color="#a00")
 # up CELL mouth at true height (side view: tilted line, lower edge Z=53.5)
 m_lo = (SX(MOUTH_Y0), SY(MOUTH_ZLO)); m_hi = (SX(-12.0), SY(MOUTH_ZHI))
 line(*m_lo, *m_hi, "#8b0000", 4)
@@ -293,7 +293,7 @@ label(784, 150, ["up CELL mouth:", "lower Z=53.5 [field-39]", "upper Z=65.6 [fie
 label(516, 312, ["magazine: 4 pre-loads [S]; true-58° channel,",
                  "captive flip cap crown Z 17.0 [A]"],
       anchor="end", lead=(514, 318, LX(-3.4), LZ(16.6)))
-label(516, 398, ["elevation servo REV-41-3334 [S] turns the whole",
+label(516, 398, ["elevation servo REV-41-3334 [S], 3:1 gear, turns the whole",
                  "carriage about pivot P; shoot preset 70°,",
                  "trim window 64.5..75.5° [C/A]; dashed =",
                  "extreme poses; tilt floor 52.5° ≥ 45° [C]"],

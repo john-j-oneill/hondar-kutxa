@@ -74,3 +74,13 @@ What changed and why, on top of the stage-2 text above. I read the three reviews
 **Sketch.** Rev 2 draws the magazine at true 58° tilt with both sweep extremes dashed about the pivot crosshair, the module envelope and front-face plane, and exactly 4 balls in the magazine (rev 1 drew 5 — an internal inconsistency with match-51, fixed). Label audit passes clean: 79 boxes, no overlaps; SVG validated well-formed via `xml.dom.minidom`. Regenerate with `python3 analysis/make_sketch.py` after any constant change.
 
 **Citation hygiene.** Fixed while editing: servo-port limit is robot-99 (2 servos per port), not the "robot-97–101" range rev 1 cited; R402/R403 sign content rules DO exist (manual p. 127 — alliance-colour rectangle ≥ 6.5 × 2.5 in plus team number) and are now cited instead of listed as "not located"; an unsupported [S] citation for brake-hold behaviour was demoted to [A] pending the bench test. Everything quoted in concept.md rev 2 traces to a fact id, a manual page, the kit CSV, the script output, or an explicit [A].
+
+## Rev 3 (stage-2 fix round, reasoning)
+
+- Ran `analysis/needs.py` and `scripts/check_concept.py` first. The Core Hex launcher failed on paper: 125 rpm free at its output against 1183 rpm needed, at ratio 1. A speed-up stage would need extra gears in a fixed geometry, so I swapped to the REV-41-1600 with one 3:1 cartridge (2071 rpm free). The cartridge ratio is from `inventory/placeholders.md` (84/29); the 5:1 (68/13) is from `dimensions.csv`. Check the 3:1 ratio on the box on day one.
+- Drive: 15.15:1 (two cartridges) so a full traction push still has torque at stall. The cruise speed (4 ft/s) and the mass (6 kg) and grip coefficient (0.8) are my assumptions, not workspace facts. Gearbox losses are not in the workspace, so the numbers are upper bounds.
+- Elevation: I considered (a) a counterweight (about 1 kg, too heavy), (b) moving pivot P toward the centre of mass (blocked: the flywheel motor body sits in the way, and the containment search fixes P), (c) a Core Hex on the pivot (no position control), and (d) a 3:1 gear train. (d) was chosen. The gear module is unknown, so the 45T gear's size is an assumption to measure.
+- Flight: at 219.5 in/s (no drag) the flight with the POLLEN drag range misses at the design preset. 236 in/s passes the middle drag only. I did not find any preset where one speed passes all three drag cases. This stays a standing fault and is stated in concept.md.
+- Core Hex wiring, sketch labels and the no-drag geometry text were updated; the rest of the design is unchanged.
+- Not reasoned from memory of the game; all numbers are from the workspace or marked assumed.
+

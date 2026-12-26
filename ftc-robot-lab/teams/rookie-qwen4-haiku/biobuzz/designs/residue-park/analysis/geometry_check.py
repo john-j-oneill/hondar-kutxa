@@ -341,7 +341,7 @@ def main():
     rpm = v_d / (2 * math.pi * WHEEL_R) * 60.0     # [C] no-slip: rim surface speed >= ball speed
     print(f"\nrim-speed requirement at design point (NOT a claim): ball must leave at ~{v_d:.0f} in/s; "
           f"with {2 * WHEEL_R:.2f} in wheels that is ~{rpm:.0f} rim RPM no-slip [C].")
-    print("  Feasibility with the Core Hex direct drive is UNPROVEN (no datasheet in workspace); "
+    print("  Feasibility with the REV-41-1600 + 3:1 cartridge is UNPROVEN (speed under load not measured); "
           "bench test = risk #1.")
 
     print("\n=== 4. CARRIAGE SWEEP: containment at every pose (robot-23) + channel tilt ===")
