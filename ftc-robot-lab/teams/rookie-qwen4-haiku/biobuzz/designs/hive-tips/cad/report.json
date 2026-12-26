@@ -2,29 +2,19 @@
  "printer": "Bambu P2S",
  "total": {
   "printed_parts": 56,
-  "grams": 2001,
-  "hours": 66.9
+  "grams": 2017,
+  "hours": 67.8
  },
  "problems": [],
  "notes": [
-  "close: lift bottom sprocket 15T to lift flight wrap, 0.18 mm",
   "close: magazine side wall L (port cut t 9.1-12.1) to S1 blade and side tab, 0.0 mm",
   "close: magazine rear wall to S1 blade and side tab, 0.0 mm",
   "close: magazine front wall (1 of 2) to S1 blade and side tab, 0.25 mm",
-  "close: lift top sprocket 15T to lift flight carry 3, 0.18 mm",
-  "close: lift bottom sprocket 15T to lift flight return 1, 0.18 mm",
-  "close: lift bottom sprocket 15T to lift flight return 2, 0.18 mm",
-  "close: lift top sprocket 15T to lift flight carry 2, 0.18 mm",
-  "close: lift top sprocket 15T to lift flight carry 1, 0.18 mm",
-  "close: lift top sprocket 15T to lift flight wrap, 0.18 mm",
-  "close: lift bottom sprocket 15T to lift flight carry 3, 0.18 mm",
-  "close: lift top sprocket 15T to lift flight return 1, 0.18 mm",
-  "close: lift bottom sprocket 15T to lift flight carry 2, 0.18 mm",
-  "close: lift top sprocket 15T to lift flight return 2, 0.18 mm",
-  "close: lift bottom sprocket 15T to lift flight carry 1, 0.18 mm",
   "close: lift flight carry 1 to FLOWER tube (scoring volume), 0.44 mm",
-  "an OK entry excuses 61 mm3 between parts that move apart: lift return strand (#25 chain) / lift flight wrap, sweep 11",
-  "supports: top inboard block with transfer ramp has 119 mm2 of flat underside in the air"
+  "OK entry never used: intake bearing * / intake bearing block*",
+  "OK entry never used: lift bearing * / lift bearing block*",
+  "OK entry never used: lift top bearing * / top*block*",
+  "supports: top inboard block with transfer ramp has 382 mm2 of flat underside in the air"
  ],
  "printed": [
   {
@@ -246,10 +236,10 @@
     50.8,
     24.1
    ],
-   "overhang_mm2": 33,
+   "overhang_mm2": 0,
    "file": "intake-bearing-block-inboard-with-foot.stl",
-   "grams": 18.8,
-   "minutes": 39
+   "grams": 18.7,
+   "minutes": 40
   },
   {
    "name": "intake bearing block, outboard (with slotted foot)",
@@ -260,10 +250,10 @@
     50.8,
     39.7
    ],
-   "overhang_mm2": 80,
+   "overhang_mm2": 91,
    "file": "intake-bearing-block-outboard-with-slotted-foot.stl",
-   "grams": 15.4,
-   "minutes": 32
+   "grams": 15.0,
+   "minutes": 31
   },
   {
    "name": "nose sensor bracket",
@@ -288,10 +278,10 @@
     63.5,
     27.9
    ],
-   "overhang_mm2": 76,
+   "overhang_mm2": 43,
    "file": "lift-bearing-block-inboard-tall-with-foot.stl",
    "grams": 57.0,
-   "minutes": 97
+   "minutes": 100
   },
   {
    "name": "lift bearing block, outboard, with standoff to the +Y side plate",
@@ -302,10 +292,10 @@
     36.8,
     22.9
    ],
-   "overhang_mm2": 83,
+   "overhang_mm2": 93,
    "file": "lift-bearing-block-outboard-with-standoff-to-the-y-side-plate.stl",
-   "grams": 11.9,
-   "minutes": 26
+   "grams": 11.6,
+   "minutes": 25
   },
   {
    "name": "top inboard block with transfer ramp",
@@ -313,13 +303,13 @@
    "qty": 1,
    "size_mm": [
     50.5,
-    63.2,
-    83.1
+    78.0,
+    112.6
    ],
-   "overhang_mm2": 119,
+   "overhang_mm2": 382,
    "file": "top-inboard-block-with-transfer-ramp.stl",
-   "grams": 26.3,
-   "minutes": 67
+   "grams": 38.0,
+   "minutes": 102
   },
   {
    "name": "top outboard block (two bearing seats)",
@@ -327,13 +317,13 @@
    "qty": 1,
    "size_mm": [
     30.5,
-    30.5,
-    74.9
+    40.6,
+    73.9
    ],
-   "overhang_mm2": 33,
+   "overhang_mm2": 0,
    "file": "top-outboard-block-two-bearing-seats.stl",
-   "grams": 41.4,
-   "minutes": 76
+   "grams": 53.4,
+   "minutes": 109
   },
   {
    "name": "lift flight carry 1",
@@ -341,13 +331,13 @@
    "qty": 1,
    "size_mm": [
     22.9,
-    44.2,
-    35.8
+    40.4,
+    28.1
    ],
    "overhang_mm2": 0,
    "file": "lift-flight-carry-1.stl",
-   "grams": 5.8,
-   "minutes": 18
+   "grams": 4.3,
+   "minutes": 14
   },
   {
    "name": "lift flight carry 2",
@@ -355,13 +345,13 @@
    "qty": 1,
    "size_mm": [
     22.9,
-    44.2,
-    35.8
+    40.4,
+    28.1
    ],
    "overhang_mm2": 0,
    "file": "lift-flight-carry-2.stl",
-   "grams": 5.8,
-   "minutes": 18
+   "grams": 4.3,
+   "minutes": 14
   },
   {
    "name": "lift flight carry 3",
@@ -369,13 +359,13 @@
    "qty": 1,
    "size_mm": [
     22.9,
-    44.2,
-    35.8
+    40.4,
+    28.1
    ],
    "overhang_mm2": 0,
    "file": "lift-flight-carry-3.stl",
-   "grams": 5.8,
-   "minutes": 18
+   "grams": 4.3,
+   "minutes": 14
   },
   {
    "name": "lift flight return 1",
@@ -383,13 +373,13 @@
    "qty": 1,
    "size_mm": [
     22.9,
-    35.7,
-    30.3
+    40.4,
+    28.1
    ],
    "overhang_mm2": 0,
    "file": "lift-flight-return-1.stl",
-   "grams": 4.9,
-   "minutes": 15
+   "grams": 4.3,
+   "minutes": 14
   },
   {
    "name": "lift flight return 2",
@@ -397,13 +387,13 @@
    "qty": 1,
    "size_mm": [
     22.9,
-    35.7,
-    30.3
+    40.4,
+    28.1
    ],
    "overhang_mm2": 0,
    "file": "lift-flight-return-2.stl",
-   "grams": 4.9,
-   "minutes": 15
+   "grams": 4.3,
+   "minutes": 14
   },
   {
    "name": "lift flight wrap",
@@ -411,13 +401,13 @@
    "qty": 1,
    "size_mm": [
     22.9,
-    46.3,
-    32.8
+    39.6,
+    29.3
    ],
    "overhang_mm2": 0,
    "file": "lift-flight-wrap.stl",
-   "grams": 5.9,
-   "minutes": 17
+   "grams": 4.4,
+   "minutes": 15
   },
   {
    "name": "side plate +Y lower (with base flange)",
@@ -442,7 +432,7 @@
     193.0,
     177.8
    ],
-   "overhang_mm2": 30,
+   "overhang_mm2": 43,
    "file": "side-plate-y-upper.stl",
    "grams": 181.3,
    "minutes": 353
@@ -498,9 +488,9 @@
     160.0,
     36.3
    ],
-   "overhang_mm2": 25,
+   "overhang_mm2": 16,
    "file": "servo-shelf-bar-under-the-body-bolted-to-the-y-plate-bosses-under-the-ears.stl",
-   "grams": 71.4,
+   "grams": 71.3,
    "minutes": 117
   },
   {
@@ -666,10 +656,10 @@
     25.4,
     40.6
    ],
-   "overhang_mm2": 25,
+   "overhang_mm2": 16,
    "file": "magazine-bracket-wall-r-to-y-plate.stl",
-   "grams": 61.6,
-   "minutes": 96
+   "grams": 61.5,
+   "minutes": 95
   },
   {
    "name": "S1 blade and side tab",
@@ -722,7 +712,7 @@
     121.8,
     182.2
    ],
-   "overhang_mm2": 28,
+   "overhang_mm2": 18,
    "file": "side-door-stop-open-at-90-deg.stl",
    "grams": 43.3,
    "minutes": 97
@@ -752,8 +742,8 @@
    ],
    "overhang_mm2": 0,
    "file": "lift-floor-rail-l-upper.stl",
-   "grams": 21.8,
-   "minutes": 59
+   "grams": 22.0,
+   "minutes": 60
   },
   {
    "name": "lift floor rail R lower",
@@ -840,7 +830,7 @@
   },
   {
    "name": "intake shaft",
-   "part": "REV-41-1362 cut 8.9 in",
+   "part": "REV-41-1362 cut 9.0 in",
    "basis": "sourced"
   },
   {
@@ -904,14 +894,24 @@
    "basis": "sourced"
   },
   {
-   "name": "intake bearing (inboard)",
-   "part": "REV-41-1326 through-bore (bore assumed)",
-   "basis": "assumed"
+   "name": "bearing REV-41-1326 intake inboard",
+   "part": "REV-41-1326 flanged bush (turns on the shaft in its seat)",
+   "basis": "sourced"
   },
   {
-   "name": "intake bearing (outboard)",
-   "part": "REV-41-1326 through-bore (bore assumed)",
-   "basis": "assumed"
+   "name": "collar intake inboard bush",
+   "part": "REV-41-1327 collar",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw intake inboard bush",
+   "part": "M3 grub screw (buy)",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing REV-41-1326 intake outboard",
+   "part": "REV-41-1326 flanged bush (turns on the shaft in its seat)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 35 screw intake outboard block to base, slot (x 6.62)",
@@ -935,8 +935,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw nose sensor bracket to block (x 7.3)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 8 screw nose sensor bracket to block (x 7.9)",
@@ -945,12 +945,12 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw nose sensor bracket to block (x 7.9)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "lift bottom shaft",
-   "part": "REV-41-1362 cut 6.4 in",
+   "part": "REV-41-1362 cut 7.0 in",
    "basis": "sourced"
   },
   {
@@ -1004,9 +1004,19 @@
    "basis": "sourced"
   },
   {
-   "name": "lift bearing bottom inboard",
-   "part": "REV-41-1326 through-bore (bore assumed)",
-   "basis": "assumed"
+   "name": "bearing REV-41-1326 lift bottom inboard",
+   "part": "REV-41-1326 flanged bush (turns on the shaft in its seat)",
+   "basis": "sourced"
+  },
+  {
+   "name": "collar lift bottom inboard bush",
+   "part": "REV-41-1327 collar",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw lift bottom inboard bush",
+   "part": "M3 grub screw (buy)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 35 screw lift tall block to base (x 3.9, y 1.1)",
@@ -1029,9 +1039,9 @@
    "basis": "sourced"
   },
   {
-   "name": "lift bearing bottom outboard",
-   "part": "REV-41-1326 through-bore (bore assumed)",
-   "basis": "assumed"
+   "name": "bearing REV-41-1326 lift bottom outboard",
+   "part": "REV-41-1326 flanged bush (turns on the shaft in its seat)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 8 screw standoff to +Y side plate (x 4.05, z 2.6)",
@@ -1040,8 +1050,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw standoff to +Y side plate (x 4.05, z 2.6)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 8 screw standoff to +Y side plate (x 4.3, z 3.2)",
@@ -1050,8 +1060,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw standoff to +Y side plate (x 4.3, z 3.2)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "lift top sprocket 15T",
@@ -1060,7 +1070,7 @@
   },
   {
    "name": "lift top shaft",
-   "part": "REV-41-1362 cut 4.4 in",
+   "part": "REV-41-1362 cut 4.8 in",
    "basis": "sourced"
   },
   {
@@ -1084,19 +1094,39 @@
    "basis": "sourced"
   },
   {
-   "name": "lift top bearing inboard",
-   "part": "REV-41-1326 through-bore (bore assumed)",
-   "basis": "assumed"
+   "name": "bearing REV-41-1326 lift top inboard",
+   "part": "REV-41-1326 flanged bush (turns on the shaft in its seat)",
+   "basis": "sourced"
   },
   {
-   "name": "lift top bearing 4.9",
-   "part": "REV-41-1326 through-bore (bore assumed)",
-   "basis": "assumed"
+   "name": "collar lift top inboard bush",
+   "part": "REV-41-1327 collar",
+   "basis": "sourced"
   },
   {
-   "name": "lift top bearing 6.9",
-   "part": "REV-41-1326 through-bore (bore assumed)",
-   "basis": "assumed"
+   "name": "M3 x 20 screw top inboard tie to floor rail L (y 3.05)",
+   "part": "M3 screw (buy)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 20 screw top inboard tie to floor rail L (y 3.3)",
+   "part": "M3 screw (buy)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw lift top inboard bush",
+   "part": "M3 grub screw (buy)",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing REV-41-1326 lift top outboard A",
+   "part": "REV-41-1326 flanged bush (turns on the shaft in its seat)",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing REV-41-1326 lift top outboard B",
+   "part": "REV-41-1326 flanged bush (turns on the shaft in its seat)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 8 screw top block to +Y side plate (x -3.16, z 13.2)",
@@ -1105,8 +1135,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw top block to +Y side plate (x -3.16, z 13.2)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 8 screw top block to +Y side plate (x -3.16, z 13.65)",
@@ -1115,8 +1145,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw top block to +Y side plate (x -3.16, z 13.65)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 8 screw top block to +Y side plate (x -3.16, z 14.1)",
@@ -1125,8 +1155,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw top block to +Y side plate (x -3.16, z 14.1)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 8 screw top block to +Y side plate (x -2.56, z 13.2)",
@@ -1135,18 +1165,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw top block to +Y side plate (x -2.56, z 13.2)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
-  },
-  {
-   "name": "M3 x 8 screw top block to +Y side plate (x -2.56, z 13.65)",
-   "part": "M3 screw (FIT0224 kit)",
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
    "basis": "sourced"
-  },
-  {
-   "name": "insert M3 for M3 x 8 screw top block to +Y side plate (x -2.56, z 13.65)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
   },
   {
    "name": "M3 x 8 screw top block to +Y side plate (x -2.56, z 14.1)",
@@ -1155,18 +1175,18 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw top block to +Y side plate (x -2.56, z 14.1)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "lift carry strand (#25 chain)",
    "part": "REV-41-1365 #25 chain",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "lift return strand (#25 chain)",
    "part": "REV-41-1365 #25 chain",
-   "basis": "assumed"
+   "basis": "sourced"
   },
   {
    "name": "chain 2 (intake to lift)",
@@ -1182,6 +1202,156 @@
    "name": "lift chain wrap (top)",
    "part": "REV-41-1365 #25 chain, wrap arc (assumed)",
    "basis": "assumed"
+  },
+  {
+   "name": "attachment link (flight carry 1)",
+   "part": "am-chain-attachment-link-25",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 12 screw flight carry 1 to link (y -0.315)",
+   "part": "M3 screw (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 nut for M3 x 12 screw flight carry 1 to link (y -0.315)",
+   "part": "M3 nut (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 12 screw flight carry 1 to link (y +0.315)",
+   "part": "M3 screw (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 nut for M3 x 12 screw flight carry 1 to link (y +0.315)",
+   "part": "M3 nut (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "attachment link (flight carry 2)",
+   "part": "am-chain-attachment-link-25",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 12 screw flight carry 2 to link (y -0.315)",
+   "part": "M3 screw (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 nut for M3 x 12 screw flight carry 2 to link (y -0.315)",
+   "part": "M3 nut (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 12 screw flight carry 2 to link (y +0.315)",
+   "part": "M3 screw (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 nut for M3 x 12 screw flight carry 2 to link (y +0.315)",
+   "part": "M3 nut (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "attachment link (flight carry 3)",
+   "part": "am-chain-attachment-link-25",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 12 screw flight carry 3 to link (y -0.315)",
+   "part": "M3 screw (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 nut for M3 x 12 screw flight carry 3 to link (y -0.315)",
+   "part": "M3 nut (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 12 screw flight carry 3 to link (y +0.315)",
+   "part": "M3 screw (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 nut for M3 x 12 screw flight carry 3 to link (y +0.315)",
+   "part": "M3 nut (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "attachment link (flight return 1)",
+   "part": "am-chain-attachment-link-25",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 12 screw flight return 1 to link (y -0.315)",
+   "part": "M3 screw (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 nut for M3 x 12 screw flight return 1 to link (y -0.315)",
+   "part": "M3 nut (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 12 screw flight return 1 to link (y +0.315)",
+   "part": "M3 screw (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 nut for M3 x 12 screw flight return 1 to link (y +0.315)",
+   "part": "M3 nut (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "attachment link (flight return 2)",
+   "part": "am-chain-attachment-link-25",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 12 screw flight return 2 to link (y -0.315)",
+   "part": "M3 screw (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 nut for M3 x 12 screw flight return 2 to link (y -0.315)",
+   "part": "M3 nut (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 12 screw flight return 2 to link (y +0.315)",
+   "part": "M3 screw (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 nut for M3 x 12 screw flight return 2 to link (y +0.315)",
+   "part": "M3 nut (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "attachment link (flight wrap)",
+   "part": "am-chain-attachment-link-25",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 12 screw flight wrap to link (y -0.315)",
+   "part": "M3 screw (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 nut for M3 x 12 screw flight wrap to link (y -0.315)",
+   "part": "M3 nut (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 12 screw flight wrap to link (y +0.315)",
+   "part": "M3 screw (FIT0224 kit)",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 nut for M3 x 12 screw flight wrap to link (y +0.315)",
+   "part": "M3 nut (FIT0224 kit)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 16 screw splice bar to side plate (x 2.8, z 6.8)",
@@ -1230,8 +1400,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw servo shelf to -Y plate (x 3.6)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 8 screw servo shelf to -Y plate (x 4.4)",
@@ -1240,8 +1410,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw servo shelf to -Y plate (x 4.4)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "S1 servo REV-41-3334 (body and ears)",
@@ -1260,8 +1430,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw servo ear to shelf (x 6.95)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 8 screw servo ear to shelf (x 8.95)",
@@ -1270,8 +1440,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw servo ear to shelf (x 8.95)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 12 screw crank boss to horn (x 7.37)",
@@ -1285,8 +1455,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw magazine bracket to -Y plate (z 11.2)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 8 screw magazine bracket to -Y plate (z 12.0)",
@@ -1295,8 +1465,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw magazine bracket to -Y plate (z 12.0)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "hinge pin 1",
@@ -1315,8 +1485,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw door stop to +Y side plate (d -2)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 8 screw door stop to +Y side plate (d +2)",
@@ -1325,8 +1495,8 @@
   },
   {
    "name": "insert M3 for M3 x 8 screw door stop to +Y side plate (d +2)",
-   "part": "M3 heat-set insert",
-   "basis": "assumed"
+   "part": "M3 heat-set insert (AndyMark, 4.0 hole)",
+   "basis": "sourced"
   },
   {
    "name": "M3 x 20 screw floor bridge to rail L (y 2.85)",
