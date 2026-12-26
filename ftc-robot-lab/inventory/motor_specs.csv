@@ -1,5 +1,5 @@
-part_number,description,free_rpm,stall_nm,volts,source,seen
-REV-41-1291,HD Hex Motor no gearbox; output = motor shaft with pressed-on pinion (no gearbox),6000,0.105,12,https://www.revrobotics.com/REV-41-1291/,page
-REV-41-1600,UltraPlanetary kit HD Hex Motor with no cartridges fitted; output = motor shaft with UltraPlanetary 550 pinion (REV-41-1608) and no gearbox,6000,0.105,12,https://www.revrobotics.com/REV-41-1600/,page
-REV-41-1300,Core Hex Motor; output = 5mm female hex shaft after its built-in 72:1 gearbox,125,3.2,12,https://www.revrobotics.com/REV-41-1300/,page
-REV-41-3334,Smart Robot Servo V2 Balanced; output = servo spline (25T) shaft; speed 0.14 s/60 deg and torque 13.5 kg-cm converted to rpm and N m at 6V (vendor 7.4V figures: 83.3 rpm and 1.638 N m),71.4,1.324,6,https://www.revrobotics.com/Smart-servo-v2,page
+part_number,description,free_rpm,stall_nm,stall_amps,volts,source,seen
+REV-41-1291,HD Hex Motor no gearbox; output = motor shaft with pressed-on pinion (no gearbox),6000,0.105,8.5,12,https://www.revrobotics.com/REV-41-1291/,page
+REV-41-1600,UltraPlanetary kit HD Hex Motor with no cartridges fitted; output = motor shaft with UltraPlanetary 550 pinion (REV-41-1608) and no gearbox,6000,0.105,8.5,12,https://www.revrobotics.com/REV-41-1600/,page
+REV-41-1300,Core Hex Motor; output = 5mm female hex shaft after its built-in 72:1 gearbox,125,3.2,4.4,12,https://www.revrobotics.com/REV-41-1300/,page
+REV-41-3334,Smart Robot Servo V2 Balanced; output = servo spline (25T) shaft; speed 0.14 s/60 deg and torque 13.5 kg-cm converted to rpm and N m at 6V (vendor 7.4V figures: 83.3 rpm and 1.638 N m),71.4,1.324,2.1,6,https://www.revrobotics.com/Smart-servo-v2,page

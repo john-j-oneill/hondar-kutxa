@@ -35,7 +35,7 @@ Reply with the number of parts, the ones without a price, and any part that look
 
 If you're told spec mode, you look up what motors and servos can do. You'll be given their part numbers. Add one line each to `inventory/motor_specs.csv`:
 
-`part_number,description,free_rpm,stall_nm,volts,source,seen`
+`part_number,description,free_rpm,stall_nm,stall_amps,volts,source,seen`
 
 - The figures are for the part's own output shaft, with any gearbox that's built in. Say in `description` which output that is.
 - For a servo, turn the vendor's speed into rpm and its torque into N m, and give the figures at the voltage the robot supplies. Say so if they're only published at another voltage.
