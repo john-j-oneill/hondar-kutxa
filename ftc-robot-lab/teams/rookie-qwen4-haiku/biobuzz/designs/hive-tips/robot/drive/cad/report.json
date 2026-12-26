@@ -1,0 +1,1287 @@
+{
+ "printer": "Bambu P2S",
+ "total": {
+  "printed_parts": 25,
+  "grams": 872,
+  "hours": 26.1
+ },
+ "problems": [],
+ "notes": [
+  "supports: rear arm left has 130 mm2 of flat underside in the air",
+  "supports: rear arm right has 130 mm2 of flat underside in the air"
+ ],
+ "printed": [
+  {
+   "name": "floor front-left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    168.0,
+    123.0,
+    12.0
+   ],
+   "overhang_mm2": 0,
+   "file": "floor-front-left.stl",
+   "grams": 89.9,
+   "minutes": 151
+  },
+  {
+   "name": "floor front-right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    248.0,
+    121.0,
+    12.0
+   ],
+   "overhang_mm2": 0,
+   "file": "floor-front-right.stl",
+   "grams": 166.2,
+   "minutes": 255
+  },
+  {
+   "name": "floor wing left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    30.0,
+    170.0,
+    12.0
+   ],
+   "overhang_mm2": 0,
+   "file": "floor-wing-left.stl",
+   "grams": 31.6,
+   "minutes": 53
+  },
+  {
+   "name": "floor wing right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    20.0,
+    170.0,
+    12.0
+   ],
+   "overhang_mm2": 0,
+   "file": "floor-wing-right.stl",
+   "grams": 26.4,
+   "minutes": 44
+  },
+  {
+   "name": "rail post left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.0,
+    12.0,
+    48.4
+   ],
+   "overhang_mm2": 25,
+   "file": "rail-post-left.stl",
+   "grams": 6.3,
+   "minutes": 25
+  },
+  {
+   "name": "rail post right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    12.0,
+    12.0,
+    48.4
+   ],
+   "overhang_mm2": 25,
+   "file": "rail-post-right.stl",
+   "grams": 6.3,
+   "minutes": 25
+  },
+  {
+   "name": "front bar with posts",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    110.0,
+    12.0,
+    62.4
+   ],
+   "overhang_mm2": 72,
+   "file": "front-bar-with-posts.stl",
+   "grams": 23.8,
+   "minutes": 72
+  },
+  {
+   "name": "rail left rear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    15.5,
+    163.0,
+    10.0
+   ],
+   "overhang_mm2": 26,
+   "file": "rail-left-rear.stl",
+   "grams": 17.8,
+   "minutes": 32
+  },
+  {
+   "name": "rail left front",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    15.5,
+    145.0,
+    10.0
+   ],
+   "overhang_mm2": 70,
+   "file": "rail-left-front.stl",
+   "grams": 16.2,
+   "minutes": 33
+  },
+  {
+   "name": "rail splice left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    10.0,
+    24.0,
+    4.0
+   ],
+   "overhang_mm2": 0,
+   "file": "rail-splice-left.stl",
+   "grams": 1.0,
+   "minutes": 3
+  },
+  {
+   "name": "rail right rear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    15.5,
+    163.0,
+    15.0
+   ],
+   "overhang_mm2": 44,
+   "file": "rail-right-rear.stl",
+   "grams": 25.5,
+   "minutes": 46
+  },
+  {
+   "name": "rail right front",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    15.5,
+    145.0,
+    15.0
+   ],
+   "overhang_mm2": 88,
+   "file": "rail-right-front.stl",
+   "grams": 23.2,
+   "minutes": 46
+  },
+  {
+   "name": "rail splice right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    15.0,
+    24.0,
+    4.0
+   ],
+   "overhang_mm2": 0,
+   "file": "rail-splice-right.stl",
+   "grams": 1.4,
+   "minutes": 4
+  },
+  {
+   "name": "rear bar",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    226.0,
+    16.0,
+    15.5
+   ],
+   "overhang_mm2": 18,
+   "file": "rear-bar.stl",
+   "grams": 37.0,
+   "minutes": 63
+  },
+  {
+   "name": "cross-member left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    36.7,
+    45.8,
+    15.5
+   ],
+   "overhang_mm2": 35,
+   "file": "cross-member-left.stl",
+   "grams": 16.0,
+   "minutes": 28
+  },
+  {
+   "name": "cross-member right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    26.7,
+    45.8,
+    15.5
+   ],
+   "overhang_mm2": 35,
+   "file": "cross-member-right.stl",
+   "grams": 12.2,
+   "minutes": 22
+  },
+  {
+   "name": "drive mount left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    54.0,
+    45.8,
+    4.0
+   ],
+   "overhang_mm2": 0,
+   "file": "drive-mount-left.stl",
+   "grams": 8.0,
+   "minutes": 16
+  },
+  {
+   "name": "drive mount right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    54.0,
+    45.8,
+    4.0
+   ],
+   "overhang_mm2": 0,
+   "file": "drive-mount-right.stl",
+   "grams": 8.0,
+   "minutes": 16
+  },
+  {
+   "name": "front block left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    39.9,
+    24.0,
+    38.0
+   ],
+   "overhang_mm2": 72,
+   "file": "front-block-left.stl",
+   "grams": 23.4,
+   "minutes": 51
+  },
+  {
+   "name": "rear arm left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    100.0,
+    24.0,
+    28.5
+   ],
+   "overhang_mm2": 130,
+   "file": "rear-arm-left.stl",
+   "grams": 34.0,
+   "minutes": 68
+  },
+  {
+   "name": "front block right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    39.9,
+    24.0,
+    38.0
+   ],
+   "overhang_mm2": 72,
+   "file": "front-block-right.stl",
+   "grams": 23.4,
+   "minutes": 51
+  },
+  {
+   "name": "rear arm right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    100.0,
+    24.0,
+    28.5
+   ],
+   "overhang_mm2": 130,
+   "file": "rear-arm-right.stl",
+   "grams": 34.0,
+   "minutes": 67
+  },
+  {
+   "name": "deck front",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    236.0,
+    126.0,
+    5.1
+   ],
+   "overhang_mm2": 13,
+   "file": "deck-front.stl",
+   "grams": 102.0,
+   "minutes": 167
+  },
+  {
+   "name": "deck rear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    254.0,
+    169.0,
+    5.1
+   ],
+   "overhang_mm2": 13,
+   "file": "deck-rear.stl",
+   "grams": 137.3,
+   "minutes": 223
+  },
+  {
+   "name": "deck splice",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    30.0,
+    14.0,
+    4.0
+   ],
+   "overhang_mm2": 0,
+   "file": "deck-splice.stl",
+   "grams": 1.6,
+   "minutes": 4
+  }
+ ],
+ "bought": [
+  {
+   "name": "insert M3 in launcher base 25",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in launcher base 60",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in launcher base 85",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in sign post base -93.9",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in sign post base -83.9",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in floor front-left at outboard foot (-170,168)",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in floor front-left at outboard foot (-170,213)",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in floor front-left at lift tall foot (-46,99)",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in floor front-left at lift tall foot (-46,142)",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in floor front-right at lift tall foot (-28,99)",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in floor front-right at lift tall foot (-28,142)",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail post left top y96",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail post left top y102",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail post left bottom y96",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail post left bottom y102",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail post right top y96",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail post right top y102",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail post right bottom y96",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail post right bottom y102",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in front bar post x-10 y96",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in front bar post x-10 y102",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in front bar post x75 y96",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in front bar post x75 y102",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail left rear under arm y-138",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail left rear under arm y-126",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail left rear splice y-46",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail left front splice y-34",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail right rear under arm y-138",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail right rear under arm y-126",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail right rear splice y-46",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail right rear deck y-170",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail right rear deck y-190",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail right front splice y-34",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail right front deck y20",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rail right front deck y60",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rear bar left end",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rear bar right end",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rear bar deck x-70",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in rear bar deck x85",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in cross-member left rail end y-12",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in cross-member left plate y-12",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in cross-member left deck y-12",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in cross-member left rail end y+12",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in cross-member left plate y+12",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in cross-member left deck y+12",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in cross-member right rail end y-12",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in cross-member right plate y-12",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in cross-member right deck y-12",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in cross-member right rail end y+12",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in cross-member right plate y+12",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in cross-member right deck y+12",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive motor left",
+   "part": "REV-41-1600",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive grip wheel left",
+   "part": "REV-41-1267",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive hex shaft left",
+   "part": "REV-41-1347",
+   "basis": "sourced"
+  },
+  {
+   "name": "collar drive wheel left",
+   "part": "REV-41-1327",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw collar drive wheel left",
+   "part": "M3 grub screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 12 screw drive motor back left rear",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 12 screw drive motor back left front",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw drive mount left to cross-member rear",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw drive mount left to cross-member front",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive motor right",
+   "part": "REV-41-1600",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive grip wheel right",
+   "part": "REV-41-1267",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive hex shaft right",
+   "part": "REV-41-1347",
+   "basis": "sourced"
+  },
+  {
+   "name": "collar drive wheel right",
+   "part": "REV-41-1327",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw collar drive wheel right",
+   "part": "M3 grub screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 12 screw drive motor back right rear",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 12 screw drive motor back right front",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw drive mount right to cross-member rear",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw drive mount right to cross-member front",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive omni wheel left front",
+   "part": "REV-41-1190",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive omni axle left front",
+   "part": "REV-41-1348",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing REV-41-1326 omni left front inboard",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing REV-41-1326 omni left front outboard",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "collar omni axle left front inboard",
+   "part": "REV-41-1327",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw omni axle left front inboard",
+   "part": "M3 grub screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "collar omni axle left front outboard",
+   "part": "REV-41-1327",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw omni axle left front outboard",
+   "part": "M3 grub screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive omni wheel left rear",
+   "part": "REV-41-1190",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive omni axle left rear",
+   "part": "REV-41-1348",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing REV-41-1326 omni left rear inboard",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing REV-41-1326 omni left rear outboard",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "collar omni axle left rear inboard",
+   "part": "REV-41-1327",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw omni axle left rear inboard",
+   "part": "M3 grub screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "collar omni axle left rear outboard",
+   "part": "REV-41-1327",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw omni axle left rear outboard",
+   "part": "M3 grub screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive omni wheel right front",
+   "part": "REV-41-1190",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive omni axle right front",
+   "part": "REV-41-1348",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing REV-41-1326 omni right front inboard",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing REV-41-1326 omni right front outboard",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "collar omni axle right front inboard",
+   "part": "REV-41-1327",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw omni axle right front inboard",
+   "part": "M3 grub screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "collar omni axle right front outboard",
+   "part": "REV-41-1327",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw omni axle right front outboard",
+   "part": "M3 grub screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "drive omni wheel right rear",
+   "part": "REV-41-1190",
+   "basis": "sourced"
+  },
+  {
+   "name": "drive omni axle right rear",
+   "part": "REV-41-1348",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing REV-41-1326 omni right rear inboard",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing REV-41-1326 omni right rear outboard",
+   "part": "REV-41-1326",
+   "basis": "sourced"
+  },
+  {
+   "name": "collar omni axle right rear inboard",
+   "part": "REV-41-1327",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw omni axle right rear inboard",
+   "part": "M3 grub screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "collar omni axle right rear outboard",
+   "part": "REV-41-1327",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw omni axle right rear outboard",
+   "part": "M3 grub screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 in front block left floor x-180 y124",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in front block left floor x-180 y140",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in front block left floor x-200 y124",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in front block left floor x-200 y140",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in front block right floor x180 y124",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in front block right floor x180 y140",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in front block right floor x200 y124",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in front block right floor x200 y140",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in deck front hub x44 y-35.1",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in deck front hub x-44 y-35.1",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in deck front splice (5,-37)",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in deck rear hub x44 y-163.1",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in deck rear hub x-44 y-163.1",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 in deck rear splice (-5,-43)",
+   "part": "M3-heat-set-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 16 screw floor to rail post left y96",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to rail post left y102",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to rail post right y96",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to rail post right y102",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to front bar x-10 y96",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to front bar x-10 y102",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to front bar x75 y96",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to front bar x75 y102",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to front block left x-180 y124",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to front block left x-180 y140",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to front block left x-200 y124",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to front block left x-200 y140",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to front block right x180 y124",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to front block right x180 y140",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to front block right x200 y124",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw floor to front block right x200 y140",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 nut plate foot left y76.3",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 20 screw floor to plate foot left y76.3",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 nut plate foot left y106.6",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 20 screw floor to plate foot left y106.6",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 nut plate foot right y76.2",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 20 screw floor to plate foot right y76.2",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 nut plate foot right y106.6",
+   "part": "M3 nut",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 20 screw floor to plate foot right y106.6",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw intake foot to floor x-28 y99",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw intake foot to floor x-28 y142",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw intake foot to floor x-46 y99",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw intake foot to floor x-46 y142",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw intake foot to floor x-170 y168",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw intake foot to floor x-170 y213",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 20 screw rail left to rail post y96",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 20 screw rail left to rail post y102",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 20 screw rear arm left to rail y-138",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 20 screw rear arm left to rail y-126",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw rail splice left rear",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw rail splice left front",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 20 screw rail right to rail post y96",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 20 screw rail right to rail post y102",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 20 screw rear arm right to rail y-138",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 20 screw rear arm right to rail y-126",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw rail splice right rear",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw rail splice right front",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 12 screw rail left to cross-member y-12",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw rail right to cross-member y-12",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 10 screw deck to cross-member left y-12",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 10 screw deck to cross-member right y-12",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 12 screw rail left to cross-member y+12",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw rail right to cross-member y+12",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 10 screw deck to cross-member left y+12",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 10 screw deck to cross-member right y+12",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 10 screw deck to rail right front y20",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 10 screw deck to rail right front y60",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 10 screw deck to rail right rear y-170",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 10 screw deck to rail right rear y-190",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 12 screw rear bar to rail left",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw rear bar to rail right",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 10 screw deck to rear bar x-70",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 10 screw deck to rear bar x85",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw deck splice rear",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw deck splice front",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 30 screw hub x+44 y-163.1",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 30 screw hub x-44 y-163.1",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 30 screw hub x+44 y-35.1",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 30 screw hub x-44 y-35.1",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw sign post x-93.9",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 8 screw sign post x-83.9",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw front bar to launcher base x25",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw front bar to launcher base x60",
+   "part": "M3 screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "M3 x 16 screw front bar to launcher base x85",
+   "part": "M3 screw",
+   "basis": "assumed"
+  }
+ ]
+}
