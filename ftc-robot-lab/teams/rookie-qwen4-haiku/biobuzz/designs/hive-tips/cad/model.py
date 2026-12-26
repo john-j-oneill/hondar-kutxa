@@ -146,9 +146,18 @@ def bearing(c, axis="y"):
     return cyl_c(c, BRG_OD, BRG_L / S, axis) - cyl_c(c, BRG_BORE, 1.0, axis)
 
 
-def seat(c, axis="y", length=2.0):
-    """Bearing seat through a printed block: SEAT_D, under the bearing OD."""
+BRG_SEAT_L = BRG_L / S + 0.005          # seat length in inches: the bearing's own length (press fit over it)
+SHAFT_BORE_D = 5.9                      # clearance bore for the 5 mm hex shaft through a block (5.77 across corners)
+
+
+def seat(c, axis="y", length=BRG_SEAT_L):
+    """Bearing seat through a printed block: SEAT_D, under the bearing OD, as long as the bearing."""
     return cyl_c(c, SEAT_D, length, axis)
+
+
+def shaft_bore(c, axis="y"):
+    """Clearance bore for the shaft through a block, longer than any block (cut from that block only)."""
+    return cyl_c(c, SHAFT_BORE_D, 3.0, axis)
 
 
 def collar(c, axis="y"):
@@ -197,7 +206,9 @@ def fasten(name, head, axis, stack, mode):
     HOLES.append(cyl(add(back, a, -0.02), add(tip, a, 0.03), M3_HOLE))
     if mode == "nut":
         n0 = add(head, a, stack)
-        bought(f"M3 nut for {label}", cyl(n0, add(n0, a, NUT_T), M3_NUT_D), "M3 nut (FIT0224 kit)")
+        # the nut is bored to the shank, so the screw passes through its thread, not through solid nut
+        bought(f"M3 nut for {label}", cyl(n0, add(n0, a, NUT_T), M3_NUT_D) - cyl(add(n0, a, -0.02), add(n0, a, NUT_T + 0.02), M3_D),
+               "M3 nut (FIT0224 kit)")
     if mode == "insert":
         i0 = add(head, a, stack)
         i1 = add(i0, a, INS_L / S)
@@ -256,17 +267,16 @@ def flight_plane(s, kind):
     return Plane(origin=P(*centre), x_dir=Vector(t[0], 0, t[1]), z_dir=Vector(-o[0], 0, -o[1]))
 
 
-def flight_solid(s, kind, foot=True):
-    """A flight: a 0.15 in plate standing on the chain, with a foot on the chain's top face (carry and return)."""
+def flight_solid(s, kind):
+    """A flight: a 0.15 in plate standing on the chain. Its foot sits on the chain's outer face, 0.03 in into it
+    (a press fit), and is set back from the ball side so the POLLEN at the flight's face clears its corner."""
     centre, t, o, h, seg = flight_frame(s, kind)
     phi = math.degrees(math.atan2(-t[1], t[0]))
     rot = (0, phi, 0)
     plate = bx(centre, (0.15, 0.9, h), rot)
-    if not foot:
-        return plate
     p, _, _, _ = loop_at(s)
-    foot_c = (p[0] + 0.2 * o[0], Y_LANE, p[1] + 0.2 * o[1])
-    return plate + bx(foot_c, (0.6, 0.9, 0.2), rot)
+    foot_c = (p[0] + 0.17 * o[0] - 0.1 * t[0], Y_LANE, p[1] + 0.17 * o[1] - 0.1 * t[1])
+    return plate + bx(foot_c, (0.5, 0.9, 0.2), rot)
 
 
 def s_on_straight_carry(p2):
@@ -326,10 +336,9 @@ def solve_angle(ball_xz, cen, lo, hi, r0, r1, want=1.478):
 
 ROLL_BALL_XZ = (7.6, 3.4)                           # POLLEN on the grip wheel top
 ANG_BOTTOM = solve_angle(ROLL_BALL_XZ, B2, -40, -5, 0.7, 2.5)   # wrap flight pushing it from behind
-TOP_BALL_XZ = (T[0] + 2.73 * math.cos(math.radians(-9.8)), T[2] + 2.73 * math.sin(math.radians(-9.8)))
 OVER_BALL_ANG = 95.0                                 # POLLEN riding the top wrap, 2.1 in from the sprocket centre
 OVER_BALL_XZ = (T[0] + 2.1 * math.cos(math.radians(OVER_BALL_ANG)), T[2] + 2.1 * math.sin(math.radians(OVER_BALL_ANG)))
-ANG_TOP_OVER = solve_angle(OVER_BALL_XZ, T2, 0, 90, 0.7, 2.6)   # carry flight 3 on the wrap, behind the POLLEN
+ANG_TOP_OVER = solve_angle(OVER_BALL_XZ, T2, 0, 90, 0.7, 2.6, want=1.52)   # carry flight 3 on the wrap, behind the POLLEN
 
 # ---- bench stand: board, base plates on posts, bolts into the board (bench only; not in the chain sweep)
 field("bench board (stand-in, 3/4 in plywood)", bx((3.25, 0.5, -0.375), (18.5, 19.0, 0.75)))
@@ -345,7 +354,9 @@ for k, ((x0, x1), (y0, y1)) in POSTS.items():
                                                       (x1 - x0, y1 - y0, POST_Z)),
              material=PRINT_MATERIAL, walls=4, infill=30)
 printed("base plate A (on posts)", bx((6.0, -3.2, (POST_Z + BASE_Z) / 2), (6.9, 6.4, BASE_Z - POST_Z)))
-printed("base plate B (on posts)", bx((5.55, 4.0, (POST_Z + BASE_Z) / 2), (6.0, 7.6, BASE_Z - POST_Z)))
+# relief under the bottom flight's lowest swing (the flight tip reaches z 0.4 at the sprocket's underside)
+printed("base plate B (on posts)", bx((5.55, 4.0, (POST_Z + BASE_Z) / 2), (6.0, 7.6, BASE_Z - POST_Z))
+        - cyl((4.75, 4.0, 0.0), (4.75, 4.0, 1.0), 3.0 * S))
 
 
 # ---- intake: motor, flanges, bearing blocks, shaft, wheels, collars ----------------------------------------------
@@ -358,7 +369,7 @@ for dx in (-0.315, 0.315):
     fasten(f"intake motor flange to output face (x {dx:+.3f})", (7.6 + dx, -1.36, 1.5), (0, -1, 0), 0.24, "tap")
 # far flange: plate on the motor's other face (y -5.54), foot on the base
 printed("intake motor flange, far side (with foot)",
-        bx((7.6, -5.64, 1.5), (1.44, 0.2, 1.36))
+        bx((7.6, -5.64, (BASE_Z + 2.18) / 2), (1.44, 0.2, 2.18 - BASE_Z))
         + bx((7.5, -6.07, (BASE_Z + FOOT_Z) / 2), (2.0, 0.66, FOOT_Z - BASE_Z)))
 for dx in (-0.315, 0.315):
     fasten(f"intake motor flange to far face (x {dx:+.3f})", (7.6 + dx, -5.74, 1.5), (0, 1, 0), 0.2, "tap")
@@ -371,12 +382,12 @@ for nm, y in (("grip inboard", 3.5475), ("grip outboard", 4.4525), ("sprocket in
     grub(f"intake {nm}", (7.6, y, 1.5 + COLLAR_D / 2 / S), (7.6, y, 1.5), COLLAR_D / 2 / S)
 # inboard intake block: bearing 2.9 in from the motor (was 0.9), so the grip pinch moment halves
 printed("intake bearing block, inboard (with foot)",
-        bx((7.6, 2.875, (BASE_Z + 2.0) / 2), (1.2, 0.95, 2.0 - BASE_Z)) - seat((7.6, 2.875, 1.5), "y", 1.5)
+        bx((7.6, 2.875, (BASE_Z + 2.0) / 2), (1.2, 0.95, 2.0 - BASE_Z)) - seat((7.6, 2.875, 1.5), "y") - shaft_bore((7.6, 2.875, 1.5), "y")
         + bx((7.5, 2.875, (BASE_Z + FOOT_Z) / 2), (2.0, 0.95, FOOT_Z - BASE_Z)))
 bought("intake bearing (inboard)", bearing((7.6, 2.875, 1.5)), "REV-41-1326 through-bore (bore assumed)", basis="assumed")
 # outboard intake block: slotted foot for chain 2 tension
 printed("intake bearing block, outboard (with slotted foot)",
-        bx((7.6, 6.68, (BASE_Z + 2.2) / 2), (1.2, 0.64, 2.2 - BASE_Z)) - seat((7.6, 6.68, 1.5), "y", 1.5)
+        bx((7.6, 6.68, (BASE_Z + 2.2) / 2), (1.2, 0.64, 2.2 - BASE_Z)) - seat((7.6, 6.68, 1.5), "y") - shaft_bore((7.6, 6.68, 1.5), "y")
         + bx((7.5, 6.68, (BASE_Z + FOOT_Z) / 2), (2.0, 0.64, FOOT_Z - BASE_Z)))
 HOLES.append(bx((6.62, 6.68, 0.6), (0.5, 0.14, 3.0)))           # slot for the bolt at x 6.62 (chain 2 tension)
 bought("intake bearing (outboard)", bearing((7.6, 6.68, 1.5)), "REV-41-1326 through-bore (bore assumed)", basis="assumed")
@@ -384,9 +395,10 @@ fasten("intake outboard block to base, slot (x 6.62)", (6.62, 6.68, FOOT_Z), (0,
 fasten("intake outboard block to base (x 8.40)", (8.40, 6.68, FOOT_Z), (0, 0, -1), FOOT_Z, "wood")
 # nose colour sensor on its bracket, the bracket screwed to the outboard block through its own face
 bought("nose colour sensor REV-31-1557", bx((8.0, 6.25, 2.6), (1.634, 0.661, 0.591)), "REV-31-1557 Color Sensor V3")
-printed("nose sensor bracket", bx((8.0, 6.2025, 2.4), (1.9, 0.315, 1.2)))
+# bracket sits between the intake sprocket (face y 6.045) and the outboard block (face y 6.36)
+printed("nose sensor bracket", bx((8.0, 6.2525, 2.4), (1.9, 0.215, 1.2)))
 for x in (7.3, 7.9):
-    fasten(f"nose sensor bracket to block (x {x})", (x, 6.045, 1.95), (0, 1, 0), 0.315, "insert")
+    fasten(f"nose sensor bracket to block (x {x})", (x, 6.145, 1.95), (0, 1, 0), 0.215, "insert")
 
 # ---- lift bottom: shaft, sprockets, blocks, outboard part ----------------------------------------------------
 bought("lift bottom shaft", cyl((4.75, 0.95, 2.9), (4.75, 7.315, 2.9), HEX5), "REV-41-1362 cut 6.4 in")
@@ -397,17 +409,17 @@ for nm, y in (("sprocket inboard", 3.5475), ("chain 2 inboard", 5.2975), ("chain
     bought(f"collar lift bottom {nm}", collar((4.75, y, 2.9)), "REV-41-1327 collar")
     grub(f"lift bottom {nm}", (4.75, y, 2.9 + COLLAR_D / 2 / S), (4.75, y, 2.9), COLLAR_D / 2 / S)
 printed("lift bearing block, inboard (tall, with foot)",
-        bx((4.75, 1.45, (BASE_Z + 5.0) / 2), (1.2, 1.1, 5.0 - BASE_Z)) - seat((4.75, 1.2, 2.9), "y", 2.0)
+        bx((4.75, 1.45, (BASE_Z + 5.0) / 2), (1.2, 1.1, 5.0 - BASE_Z)) - seat((4.75, 1.2, 2.9), "y") - shaft_bore((4.75, 1.2, 2.9), "y")
         + bx((4.75, 1.45, (BASE_Z + FOOT_Z) / 2), (2.5, 1.1, FOOT_Z - BASE_Z)))
 bought("lift bearing bottom inboard", bearing((4.75, 1.2, 2.9)), "REV-41-1326 through-bore (bore assumed)", basis="assumed")
 for (x, y) in ((3.9, 1.1), (3.9, 1.8), (5.6, 1.1), (5.6, 1.8)):
     fasten(f"lift tall block to base (x {x}, y {y})", (x, y, FOOT_Z), (0, 0, -1), FOOT_Z, "wood")
 printed("lift bearing block, outboard, with standoff to the +Y side plate",
-        bx((4.75, 6.68, 2.9), (1.2, 0.64, 0.9)) - seat((4.75, 6.68, 2.9), "y", 1.5)
-        + bx((4.375, 7.3, 2.9), (0.45, 0.6, 0.9)))
+        bx((4.75, 6.68, 2.9), (1.2, 0.64, 0.9)) - seat((4.75, 6.68, 2.9), "y") - shaft_bore((4.75, 6.68, 2.9), "y")
+        + bx((4.175, 7.3, 2.9), (0.55, 0.6, 0.9)))
 bought("lift bearing bottom outboard", bearing((4.75, 6.68, 2.9)), "REV-41-1326 through-bore (bore assumed)", basis="assumed")
 # standoff screws: diagonal (the standoff is 0.45 in wide), inserts in the standoff, from the plate's outer face
-for (x, z) in ((4.27, 2.6), (4.50, 3.2)):
+for (x, z) in ((4.05, 2.6), (4.30, 3.2)):
     fasten(f"standoff to +Y side plate (x {x}, z {z})", (x, 7.8, z), (0, -1, 0), 0.2, "insert")
 
 # ---- lift top: one sprocket, shaft with three bearings, the inboard block that carries the ramp ---------------
@@ -419,19 +431,26 @@ for nm, y in (("inboard", 3.5475), ("outboard", 4.4525)):
 TOP_IN_Y = (3.0, 3.35)
 RAMP_C = (-4.2841, 2.495, 14.0666)          # transfer ramp, moved 0.1 in toward the magazine so its outer edge is
 printed("top inboard block with transfer ramp",   # clear of the flight band (y 3.55 to 4.45)
-        bx((T[0] - 0.6, 3.175, 13.65), (1.2, 0.35, 1.2)) - seat((T[0], 3.175, T[2]), "y", 1.5)
+        bx((T[0] - 0.6, 3.175, 13.65), (1.2, 0.35, 1.2)) - seat((T[0], 3.175, T[2]), "y") - shaft_bore((T[0], 3.175, T[2]), "y")
         + bx((-2.95, 3.25, 13.55), (0.2, 0.5, 0.6))
-        + bx(RAMP_C, (2.4, 2.1, 0.2), (153.43, -135, 0)), up=(45, -26.57, 0))
+        + bx(RAMP_C, (2.4, 2.1, 0.2), (153.43, -135, 0))
+        - bx((-3.2, 3.0, 14.5), (0.8, 0.7, 1.2)), up=(45, -26.57, 0))   # corner cut: the POLLEN rests on the ramp past it
 bought("lift top bearing inboard", bearing((T[0], 3.175, T[2])), "REV-41-1326 through-bore (bore assumed)", basis="assumed")
 printed("top outboard block (two bearing seats)",
-        bx((T[0] - 0.6, 6.125, 13.65), (1.2, 2.95, 1.2)) - seat((T[0], 4.9, T[2]), "y", 1.5)
-        - seat((T[0], 6.9, T[2]), "y", 1.5))
+        bx((T[0] - 0.6, 6.125, 13.65), (1.2, 2.95, 1.2)) - seat((T[0], 4.9, T[2]), "y") - shaft_bore((T[0], 4.9, T[2]), "y")
+        - seat((T[0], 6.9, T[2]), "y") - shaft_bore((T[0], 6.9, T[2]), "y"))
 for yy in (4.9, 6.9):
     bought(f"lift top bearing {yy}", bearing((T[0], yy, T[2])), "REV-41-1326 through-bore (bore assumed)", basis="assumed")
 # plate screws to the outboard top block: through the plate's slot (tension), into inserts in the block
+# four screws (2 x 2) from the +Y plate into inserts in the outboard block; the two at the middle height run
+# through the plate's tension slot, the two above and below it do not
 for x in (T[0] - 0.6 - 0.3, T[0] - 0.6 + 0.3):
-    fasten(f"top block to +Y side plate (x {x:.2f})", (x, 7.8, 13.65), (0, -1, 0), 0.2, "insert")
-    PLATE_SLOTS.append((((x), 6.7, 13.65), D_VEC, 0.5, 0.14))
+    for z in (13.2, 13.65, 14.1):
+        if z == 13.65:
+            fasten(f"top block to +Y side plate (x {x:.2f}, z {z})", (x, 7.8, z), (0, -1, 0), 0.2, "insert")
+            PLATE_SLOTS.append(((x, 6.7, 13.65), D_VEC, 0.5, 0.14))
+        else:
+            fasten(f"top block to +Y side plate (x {x:.2f}, z {z})", (x, 7.8, z), (0, -1, 0), 0.2, "insert")
 
 # ---- chain strands, chain 2 ---------------------------------------------------------------------------------
 Mx = ((B2[0] + T2[0]) / 2, (B2[1] + T2[1]) / 2)
@@ -442,6 +461,16 @@ bought("lift return strand (#25 chain)", bx(ret_c, (LSTR, CHAIN_W / S, 0.2), LIF
 bought("chain 2 (intake to lift)", bx((6.521, 5.75, 2.905), (3.175, CHAIN_W / S, 0.25), (0, -153.838, 0)),
        "REV-41-1365 #25 chain", basis="assumed")
 
+# the chain on each sprocket's wrap (half a ring, radius 0.5 to 0.7 in, on the side away from the other sprocket)
+def wrap_ring(c, dvec, name):
+    half = bx((c[0] + dvec[0], c[1], c[2] + dvec[1]), (2.0, 2.0, 2.0), LIFT_ROT)
+    ring = cyl_c(c, 1.4 * S, CHAIN_W / S, "y") - cyl_c(c, 1.0 * S, CHAIN_W / S, "y")
+    bought(name, ring & half, "REV-41-1365 #25 chain, wrap arc (assumed)", basis="assumed")
+
+
+wrap_ring(B, (-D_VEC[0], -D_VEC[2]), "lift chain wrap (bottom)")
+wrap_ring(T, (D_VEC[0], D_VEC[2]), "lift chain wrap (top)")
+
 # ---- flights: six, each moves on the chain loop (their own group) -----------------------------------------
 REST = {"carry 1": ((5.2294, 4.0, 5.003), "carry"), "carry 2": ((3.0451, 4.0, 8.354), "carry"),
         "carry 3": ((0.8609, 4.0, 11.705), "carry"), "return 1": ((1.5403, 4.0, 4.9857), "return"),
@@ -451,65 +480,80 @@ for tag, (c, kind) in REST.items():
     s = s_bottom_arc(325.0) if tag == "wrap" else s_of_flight(c, kind)
     S_REST[tag] = s
     grp = f"flight {tag}"
-    printed(f"lift flight {tag}", flight_solid(s, kind, foot=(kind != "wrap")), moves=grp)
-    if kind != "wrap":                       # two M3 through the foot into the chain, nut behind the link
-        for dx in (-0.2, 0.2):
-            ctr, t, o, h, seg = flight_frame(s, kind)
-            p, _, _, _ = loop_at(s)
-            head = (p[0] + 0.2 * o[0] + dx * t[0], Y_LANE, p[1] + 0.2 * o[1] + dx * t[1])
-            fasten(f"flight {tag} to chain (t {dx:+.1f})", head, (-o[0], 0, -o[1]), 0.4, "nut")
+    printed(f"lift flight {tag}", flight_solid(s, kind), moves=grp)
 
 # ---- side plates: +Y outboard (clear of the door's swing, y 7.55); -Y outboard -----------------------------
 printed("side plate +Y lower (with base flange)",
         bx((0.8, 7.7, (BASE_Z + 7.0) / 2), (7.6, 0.2, 7.0 - BASE_Z))
         - bx((0.0, 7.7, (BASE_Z + 3.0) / 2), (2.0, 0.4, 3.0 - BASE_Z))
-        + bx((3.55, 7.8, (BASE_Z + FOOT_Z) / 2), (2.1, 0.4, FOOT_Z - BASE_Z)))
+        + bx((3.55, 7.9, (BASE_Z + FOOT_Z) / 2), (2.1, 0.6, FOOT_Z - BASE_Z)))
 printed("side plate +Y upper", bx((0.8, 7.7, 10.5), (7.6, 0.2, 7.0)))
 printed("side plate joint splice bar", bx((3.15, 7.9, 6.9), (1.7, 0.2, 0.8)))
 for (x, z) in ((2.8, 6.8), (3.5, 7.2)):
     fasten(f"splice bar to side plate (x {x}, z {z})", (x, 8.0, z), (0, -1, 0), 0.4, "nut")
-for (x, y) in ((3.0, 7.8), (4.2, 7.8)):
+for (x, y) in ((3.0, 7.97), (4.2, 7.97)):
     fasten(f"+Y plate foot to base (x {x})", (x, y, FOOT_Z), (0, 0, -1), FOOT_Z, "wood")
 printed("side plate -Y upper", bx((0.8, -6.1, 10.5), (7.6, 0.2, 7.0)))
 printed("side plate -Y lower (with base flange)",
         bx((0.8, -6.1, (BASE_Z + 7.0) / 2), (7.6, 0.2, 7.0 - BASE_Z))
         - bx((0.0, -6.1, (BASE_Z + 3.0) / 2), (2.0, 0.4, 3.0 - BASE_Z))
-        + bx((3.55, -6.2, (BASE_Z + FOOT_Z) / 2), (2.1, 0.4, FOOT_Z - BASE_Z)))
-for (x, y) in ((3.0, -6.2), (4.2, -6.2)):
+        + bx((3.55, -6.45, (BASE_Z + FOOT_Z) / 2), (2.1, 0.6, FOOT_Z - BASE_Z)))
+for (x, y) in ((3.0, -6.55), (4.2, -6.55)):
     fasten(f"-Y plate foot to base (x {x})", (x, y, FOOT_Z), (0, 0, -1), FOOT_Z, "wood")
 
-# ---- servo: shelf (U under the ears, bolted to the -Y plate), servo, horn, crank, pin ----------------------------
-SERVO_O = (6.9, -3.6, 6.104)
-HORN_C = (6.9, -3.6, 6.987)
-printed("servo shelf (under the ears, bolted to the -Y plate)",
-        bx((4.6, -5.5, 6.21), (2.8, 1.0, 0.42)))
-for x in (4.1, 4.45):
-    fasten(f"servo shelf to -Y plate (x {x})", (x, -6.2, 6.21), (0, 1, 0), 0.2, "insert")
+SWEEP = [f"sweep {k:02d}" for k in range(20)]
+POSE_NAMES = ["start", "pickup", "handover_lift_entry", "lift", "lift_min", "lift_max", "handover_top",
+              "top_over", "handover_ramp", "handover_port", "full", "full_min", "full_max", "ramp_min", "ramp_max",
+              "open", "door_open"]
+
+# ---- servo: body on a bar bolted to the -Y plate, ears on bosses, horn, crank, pin ------------------------------
+# The hub is 1.0 in outboard of the first layout (x 8.0, not 6.9) so the crank arm's inner end clears the S1 blade.
+HUB = (8.0, -3.6)
+SERVO_O = (HUB[0], HUB[1], 6.104)
+HORN_C = (HUB[0], HUB[1], 6.987)
+EAR_X = (HUB[0] - 1.05, HUB[0] + 0.95)        # ear holes, inside the 54 mm ears (tips at x 6.94 and 9.06)
+BODY_TOP_BOT = SERVO_O[2] - SERVO_H / S / 2  # underside of the servo body, z 5.36
+EAR_Z = 6.472                                # ear centre height; underside 6.417
+BOSS_Z0 = BODY_TOP_BOT - 0.1                  # bosses start inside the bar, so the shelf is one solid
+printed("servo shelf (bar under the body, bolted to the -Y plate, bosses under the ears)",
+        bx((6.15, -4.6, BODY_TOP_BOT - 0.19), (6.3, 2.8, 0.36))      # top 0.01 in under the body (no overlap)
+        + bx((6.9, -3.6, (BOSS_Z0 + EAR_Z - 0.056) / 2), (0.55, 0.8, EAR_Z - 0.056 - BOSS_Z0))
+        + bx((9.05, -3.6, (BOSS_Z0 + EAR_Z - 0.056) / 2), (0.5, 0.8, EAR_Z - 0.056 - BOSS_Z0)))
+for x in (3.6, 4.4):
+    fasten(f"servo shelf to -Y plate (x {x})", (x, -6.2, 5.18), (0, 1, 0), 0.2, "insert")
 bought("S1 servo REV-41-3334 (body and ears)",
-       bx(SERVO_O, (SERVO_U / S, SERVO_V / S, SERVO_H / S)) + bx((6.9, -3.6, 6.472), (EAR_L / S, SERVO_V / S, EAR_T / S)),
+       bx(SERVO_O, (SERVO_U / S, SERVO_V / S, SERVO_H / S)) + bx((HUB[0], HUB[1], EAR_Z), (EAR_L / S, SERVO_V / S, EAR_T / S)),
        "REV-41-3334 Smart Robot Servo V2 with ears")
 bought("S1 horn REV-41-1820", bx(HORN_C, (HORN_L / S, HORN_W / S, HORN_T / S)), "REV-41-1820 25T double arm")
-for x in (5.92, 7.88):
-    fasten(f"servo ear to shelf (x {x})", (x, -3.6, 6.53), (0, 0, -1), 0.11, "insert")
+for x in EAR_X:
+    fasten(f"servo ear to shelf (x {x:.2f})", (x, -3.6, EAR_Z + 0.055), (0, 0, -1), 0.11, "insert")
+
+CRANK_R = 2.55                                 # crank radius, inches (sourced from the layout)
 
 
 def crank(name, pin_y, poses):
-    pin = (5.1, pin_y)
-    ang = 135 if pin_y > -3.6 else -135
-    arm_len = math.dist(pin, (6.9, -3.6))
-    mid = ((pin[0] + 6.9) / 2, (pin_y + -3.6) / 2)
-    s = bx((mid[0], mid[1], 7.59), (arm_len, 0.3, 0.28), (0, 0, ang))
-    s = s + cyl((6.9, -3.6, 7.125), (6.9, -3.6, 7.5), 12.7)
-    s = s + cyl((6.27, -3.6, 7.125), (6.27, -3.6, 7.5), 6.0) + bx((6.519, -3.6, 7.3), (0.262, 0.15, 0.3))
-    s = s - cyl((5.1, pin_y, 7.3), (5.1, pin_y, 7.8), 5.0)        # bore for the pin (the pin is its own part)
+    pin = (HUB[0] - CRANK_R * math.cos(math.radians(45)), HUB[1] + (CRANK_R * math.sin(math.radians(45)) if pin_y > HUB[1]
+                                                                    else -CRANK_R * math.sin(math.radians(45))))
+    pin = (pin[0], pin_y)
+    ang = 135 if pin_y > HUB[1] else -135
+    arm_len = math.dist(pin, HUB)
+    mid = ((pin[0] + HUB[0]) / 2, (pin_y + HUB[1]) / 2)
+    # the arm runs 0.2 in above the horn screw head (its path passes over the screw as the arm turns)
+    s = bx((mid[0], mid[1], 7.79), (arm_len, 0.3, 0.28), (0, 0, ang))
+    s = s + cyl((HUB[0], HUB[1], 7.125), (HUB[0], HUB[1], 7.72), 12.7)
+    s = s + cyl((HUB[0] - 0.63, HUB[1], 7.125), (HUB[0] - 0.63, HUB[1], 7.5), 6.0) + bx((HUB[0] - 0.475, HUB[1], 7.3), (0.55, 0.15, 0.3))
+    s = s - cyl((pin[0], pin_y, 7.5), (pin[0], pin_y, 8.0), 5.0)        # bore for the pin (the pin is its own part)
     printed(name, s, poses=poses)
 
 
-crank("S1 crank arm (closed)", -1.8, [])
-crank("S1 crank arm (open)", -5.4, [])
-fasten("crank boss to horn (x 6.27)", (6.27, -3.6, 7.5), (0, 0, -1), 0.375, "tap")
-for name, y, poses in (("closed", -1.8, []), ("open", -5.4, [])):
-    add_part(f"S1 crank pin ({name})", "printed", cyl((5.1, y, 7.12), (5.1, y, 7.73), 5.0),
+CLOSED_POSES = [n for n in POSE_NAMES + SWEEP if n != "open"]
+crank("S1 crank arm (closed)", HUB[1] + CRANK_R * math.sin(math.radians(135)), CLOSED_POSES)
+crank("S1 crank arm (open)", HUB[1] + CRANK_R * math.sin(math.radians(-135)), ["open"])
+fasten("crank boss to horn (x 7.37)", (HUB[0] - 0.63, HUB[1], 7.5), (0, 0, -1), 0.375, "tap")
+for name, y, poses in (("closed", HUB[1] + CRANK_R * math.sin(math.radians(135)), CLOSED_POSES),
+                       ("open", HUB[1] + CRANK_R * math.sin(math.radians(-135)), ["open"])):
+    x = HUB[0] - CRANK_R * math.cos(math.radians(45))
+    add_part(f"S1 crank pin ({name})", "printed", cyl((x, y, 7.12), (x, y, 7.95), 5.0),
              material=PRINT_MATERIAL, walls=4, infill=30, poses=poses)
 
 # ---- magazine column (layout inches; t along it from the outlet, n across it) ---------------------------------
@@ -531,13 +575,9 @@ for z in (11.2, 12.0):
     fasten(f"magazine bracket to -Y plate (z {z})", (0.0, -6.2, z), (0, 1, 0), 0.2, "insert")
 printed("S1 blade and side tab",
         bx((4.148, 0.0, 7.352), (0.2, 3.15, 3.55), (0, -135, 0))
-        + bx((4.8, -1.85, 7.30), (1.2, 0.7, 0.28)) - bx((4.725, -1.8, 7.30), (0.95, 0.2, 2.0)),
+        + bx((5.35, -1.85, 7.30), (2.3, 0.7, 0.28)) - bx((5.85, -1.8, 7.30), (1.2, 0.2, 2.0)),   # slot takes the crank pin
         moves="gate", up=(135, 45, 0))
 
-SWEEP = [f"sweep {k:02d}" for k in range(20)]
-POSE_NAMES = ["start", "pickup", "handover_lift_entry", "lift", "lift_min", "lift_max", "handover_top",
-              "top_over", "handover_ramp", "handover_port", "full", "full_min", "full_max", "ramp_min", "ramp_max",
-              "open", "door_open"]
 
 # ---- door: hinged on two knuckles at its bottom edge; pins; stop -------------------------------------------------
 knuckles = [shift(shift(DOOR_C, D_VEC, s_), H_VEC, 0.75) for s_ in (-4.0, 4.0)]
@@ -562,8 +602,26 @@ for dd in (-2.0, 2.0):
 # ---- lift floor rails and inner wall (the chain runs in the slot between them, 1.0 in wide) ----------------------
 for side, yy in (("L", 2.85), ("R", 5.15)):
     c = (1.8652, yy, 8.2414)
-    for s_ in (-2.725, 2.725):
-        printed(f"lift floor rail {side} {'lower' if s_ < 0 else 'upper'}", bx(shift(c, D_VEC, s_), (5.44, 1.3, 0.2), LIFT_ROT))
+    for s_, kn in ((-2.725, knuckles[0]), (2.725, knuckles[1])):
+        rail = bx(shift(c, D_VEC, s_), (5.44, 1.3, 0.2), LIFT_ROT)
+        if side == "R":          # a tab at each end carries the door's knuckle, which sits just outboard of it
+            rail = rail + bx((kn[0] + 0.225 * N_VEC[0], 5.37, kn[2] + 0.225 * N_VEC[2]), (0.6, 0.74, 0.75), LIFT_ROT)
+        printed(f"lift floor rail {side} {'lower' if s_ < 0 else 'upper'}", rail)
+# the bridge ties the two floor rails under the chain's slot (it sits below the chain strand, which runs at normal 0.5 in).
+# Its underside is at normal -0.2, its top 0.01 in under the rails; two M3 x 20 screws from below tie it to each rail.
+BR_D, BR_N0, BR_N1 = (-0.865, 0.135), -0.2, 0.39
+
+
+def lift_pt(d, n, y):
+    """Layout point at distance d along the chain (from the middle of the lift), n along its normal, at height y."""
+    return (Mx[0] + d * DV2[0] + n * NV2[0], y, Mx[1] + d * DV2[1] + n * NV2[1])
+
+
+printed("lift floor bridge (under the chain slot)",
+        bx(lift_pt((BR_D[0] + BR_D[1]) / 2, (BR_N0 + BR_N1) / 2, 3.9), (BR_D[1] - BR_D[0], 3.4, BR_N1 - BR_N0), LIFT_ROT))
+for side, yy in (("L", 2.85), ("R", 5.15)):
+    fasten(f"floor bridge to rail {side} (y {yy})", lift_pt(-0.6, BR_N0, yy), NV2 and (NV2[0], 0, NV2[1]),
+           BR_N1 - BR_N0, "tap")
 printed("lift inner wall", bx((1.9763, 2.1, 8.2541), (8.0, 0.2, 1.8), LIFT_ROT))
 
 # ---- the wrap flight pushing POLLEN off the grip, and carry flight 3 on the top wrap: pose transforms -------
@@ -578,11 +636,26 @@ S_PUSH = s_bottom_arc(ANG_BOTTOM)
 S_TOP_OVER = s_top_arc(ANG_TOP_OVER)
 POSE_MOVES = {
     "handover_lift_entry": {"flight wrap": pose_loc("wrap", S_PUSH)},
+    "handover_top": {"flight carry 3": pose_loc("carry 3", S_REST["carry 3"] + 1.0)},
     "top_over": {"flight carry 3": pose_loc("carry 3", S_TOP_OVER)},
 }
 for k, name in enumerate(SWEEP):
     d = k * LOOP / len(SWEEP)
     POSE_MOVES[name] = {f"flight {tag}": pose_loc(tag, S_REST[tag] + d) for tag in REST}
+
+BALL_R = BALL_D / 2 / S                  # POLLEN radius, inches
+FLIGHT_T = 0.075                         # half the flight plate's thickness, inches
+
+
+def strand_ball(s, r):
+    """Ball centre (x, z) on the carry strand's top face (normal 0.7 in from the axis line), s along the chain.
+    The flight behind it touches it at s - FLIGHT_T - r, so pass s = flight s + FLIGHT_T + r."""
+    return (B2[0] + (0.7 + r) * NV2[0] + s * DV2[0], B2[1] + (0.7 + r) * NV2[1] + s * DV2[1])
+
+
+def ball3(p):
+    return (p[0], Y_LANE, p[1])
+
 
 # ---- balls (layout inches) --------------------------------------------------------------------------------------
 COLUMN_NOM = [col(1.505 + 2.8 * k, -0.17, 0.0) for k in range(4)]
@@ -592,8 +665,9 @@ for i in (1, 2, 3):
 ball_part("ball on wheel (launch pocket)", ball((6.0, 0.0, 7.17)), ["open"])
 ball_part("POLLEN in grip (pickup)", ball((9.4711, 4.0, 1.83)), ["pickup"] + SWEEP)
 ball_part("POLLEN on grip top (hand-over 2)", ball((7.6, 4.0, 3.4)), ["handover_lift_entry"])
-ball_part("POLLEN on lift (nominal)", ball((2.6167, 4.0, 9.8354)), ["lift"])
-ball_part("POLLEN at lift top (hand-over 3)", ball((TOP_BALL_XZ[0], 4.0, TOP_BALL_XZ[1])), ["handover_top"])
+ball_part("POLLEN on lift (nominal)", ball(ball3(strand_ball(S_REST["carry 2"] + FLIGHT_T + BALL_R, BALL_R))), ["lift"])
+ball_part("POLLEN at lift top (hand-over 3)", ball(ball3(strand_ball(S_REST["carry 3"] + 1.0 + FLIGHT_T + BALL_R, BALL_R))),
+          ["handover_top"])
 ball_part("POLLEN over the lift top (hand-over 3)", ball((OVER_BALL_XZ[0], 4.0, OVER_BALL_XZ[1])), ["top_over"])
 RAMP_REST = (-3.3177, 1.8739, 15.033)
 RAMP_N = (0.6325, -0.4472, 0.6325)
@@ -602,7 +676,7 @@ ball_part("POLLEN at feed port (free fall)", ball((-3.3546, 0.9, 14.8546)), ["ha
 for tag, dia in (("min", BALL_MIN_D), ("max", BALL_MAX_D)):
     r = dia / 2 / S
     ball_part(f"POLLEN on transfer ramp ({tag})", ball(shift(RAMP_REST, RAMP_N, r - 1.4), dia), [f"ramp_{tag}"])
-    ball_part(f"POLLEN on lift ({tag})", ball(shift(shift((2.6167, 4.0, 9.8354), D_VEC, r - 1.4), N_VEC, r - 1.4), dia), [f"lift_{tag}"])
+    ball_part(f"POLLEN on lift ({tag})", ball(ball3(strand_ball(S_REST["carry 2"] + FLIGHT_T + r, r)), dia), [f"lift_{tag}"])
     for k in range(4):
         ball_part(f"ball column {tag} {k + 1}", ball(col(0.1 + r + k * 2 * r + 0.005, -(1.575 - r) + 0.005, 0.0), dia), [f"full_{tag}"])
 
@@ -618,8 +692,9 @@ field("flywheel backplate", bx((4.0, 0.0, 4.2), (0.3, 3.0, 2.2)))
 field("hood half L", bx((7.5, 0.85, 6.24), (1.6, 1.5, 0.2), (0, -68, 0)))
 field("hood half R", bx((7.5, -0.85, 6.24), (1.6, 1.5, 0.2), (0, -68, 0)))
 field("release sensor (hood, launcher stage)", bx((8.0, 2.4, 6.6), (1.634, 0.591, 0.661)))
-field("deck plate (ends at x 3.0)", bx((-2.625, 0.0, 3.1), (11.25, 8.4, 0.2)))
-field("side rail L (ends at x 3.0)", bx((-2.5, 4.55, 2.95), (11.0, 0.59, 0.59)))
+# chassis edge at x 1.2 (was 3.0): the lift's return flights and bottom wrap sweep down past x 1.2 at z 3.0 to 3.3
+field("deck plate (ends at x 1.2, layout had 3.0)", bx(((-8.25 + 1.2) / 2, 0.0, 3.1), (1.2 + 8.25, 8.4, 0.2)))
+field("side rail L (ends at x 1.2, layout had 3.0)", bx(((-8.0 + 1.2) / 2, 4.55, 2.95), (1.2 + 8.0, 0.59, 0.59)))
 field("side rail R (ends at x 3.0)", bx((-2.5, -4.55, 2.95), (11.0, 0.59, 0.59)))
 field("drive motor L", cyl((0.0, 3.22, 1.77), (0.0, 7.8, 1.77), 43.7))
 field("drive motor R", cyl((0.0, -7.8, 1.77), (0.0, -3.22, 1.77), 43.7))
@@ -648,6 +723,17 @@ for p in PARTS:
     if p["kind"] in ("printed", "bought", "ball", "field") and "poses" not in p and not p["name"].startswith("bench board"):
         p["poses"] = POSE_NAMES + SWEEP if p["kind"] in ("printed", "bought") else p.get("poses", POSE_NAMES)
 
+# ---- print orientation: the turn that leaves the least flat underside in the air (searched, see cad.md) ----------
+PRINT_UP = {
+    "S1 crank arm": (90, 0, 180), "side plate +Y lower": (0, 90, 0), "top inboard block": (90, 0, 180),
+    "top outboard block": (0, 90, 0), "intake bearing block, inboard": (0, 90, 0), "lift bearing block, inboard": (0, 90, 0),
+    "nose sensor bracket": (0, 90, 0), "intake motor flange, far": (0, 0, 0), "side plate -Y lower": (90, 0, 90),
+}
+for p in PARTS:
+    for key, up in PRINT_UP.items():
+        if p["kind"] == "printed" and p["name"].startswith(key):
+            p["up"] = up
+
 # ---- convert every part to the CAD frame ----------------------------------------------------------------------------
 for p in PARTS:
     p["solid"] = cad(p["solid"])
@@ -659,18 +745,19 @@ OK = [
     ("*screw intake motor*", "intake motor flange*", "screw through the flange"),
     ("intake bearing *", "intake bearing block*", "press-fit bearing"),
     ("intake bearing *", "intake shaft", "bearing bore on the shaft"),
+    ("lift bearing *", "lift bearing block*", "press-fit bearing, 0.1 mm interference in its seat"),
+    ("lift top bearing *", "top*block*", "press-fit bearing, 0.1 mm interference in its seat"),
+    ("collar*", "*shaft*", "collar bored to the shaft (touching)"),
+    ("collar*", "*sprocket*", "collar touches the sprocket's hub face (touching)"),
+    ("collar*", "intake grip wheel", "collar touches the wheel's hub face (touching)"),
+    ("M3 x 6 grub*", "collar*", "grub screw through the collar wall into the shaft"),
     ("lift*sprocket*", "lift*strand*", "chain wraps the sprocket"),
     ("lift*sprocket*", "chain 2*", "chain wraps the sprocket"),
-    ("lift*sprocket*", "lift flight*", "flight rides the sprocket wrap"),
     ("chain 2*", "intake sprocket*", "chain wraps the sprocket"),
-    ("*screw flight*", "lift carry strand*", "screw runs into the chain link"),
-    ("*screw flight*", "lift return strand*", "screw runs into the chain link"),
-    ("*screw flight*", "lift flight*", "screw in the flight's own foot"),
-    ("M3 nut for*flight*", "lift carry strand*", "nut behind the chain link"),
-    ("M3 nut for*flight*", "lift return strand*", "nut behind the chain link"),
+    ("lift chain wrap*", "lift*sprocket*", "chain wraps the sprocket (teeth in its rollers)"),
+    ("lift flight*", "lift*strand*", "press-fit foot, 0.03 in into the chain's outer face"),
+    ("lift flight*", "lift chain wrap*", "press-fit foot, 0.03 in into the chain's outer face"),
     ("nose colour sensor*", "nose sensor bracket", "sensor clipped into its bracket"),
-    ("*screw sensor bracket*", "nose sensor bracket", "screw through the bracket into its insert"),
-    ("*screw sensor bracket*", "intake bearing block, outboard*", "screw runs into the insert"),
     ("insert M3*sensor bracket*", "nose sensor bracket", "insert in the bracket"),
     ("insert M3*sensor bracket*", "intake bearing block, outboard*", "insert in the block"),
     ("S1 horn*", "S1 servo*", "horn on the servo spline"),
@@ -692,38 +779,11 @@ OK = [
     ("*screw magazine bracket*", "magazine bracket*", "screw runs into the insert"),
     ("*screw servo shelf*", "side plate -Y*", "screw through the -Y plate into the shelf"),
     ("*screw servo shelf*", "servo shelf*", "screw runs into the insert"),
-    ("insert M3*servo shelf*", "servo shelf*", "insert in the shelf"),
     ("*screw standoff*", "side plate +Y*", "screw through the plate into the standoff insert"),
     ("*screw standoff*", "lift bearing block, outboard*", "screw through the standoff into its insert"),
-    ("insert M3*standoff*", "lift bearing block, outboard*", "insert in the standoff"),
     ("*screw top block*", "side plate +Y*", "screw through the slot in the plate"),
     ("*screw top block*", "top outboard block*", "screw runs into the insert"),
-    ("insert M3*top block*", "top outboard block*", "insert in the block"),
-    ("*screw bridge*", "bridge*", "screw through the bridge into the block insert"),
-    ("insert M3*bridge*", "top inboard block*", "insert in the block"),
-    ("insert M3*bridge*", "top outboard block*", "insert in the block"),
     ("*screw splice*", "side plate +Y*", "screw through the splice bar and plate"),
     ("*screw splice*", "side plate joint*", "screw through the splice bar"),
-    ("M3 nut for*splice*", "side plate +Y*", "nut against the plate"),
-    ("M3 nut for*standoff*", "side plate +Y*", "nut against the plate"),
-    ("*screw*", "bench board*", "screw into the board"),
-    ("*screw*", "base plate*", "screw through the base"),
-    ("*screw*", "bench post*", "screw through the bench post"),
-    ("*screw*", "intake bearing block, inboard (with foot)", "screw through the foot"),
-    ("*screw*", "intake bearing block, outboard (with slotted foot)", "screw through the slotted foot"),
-    ("*screw*", "intake motor flange*", "screw through the flange foot"),
-    ("*screw*", "lift bearing block, inboard (tall, with foot)", "screw through the foot"),
-    ("*screw*", "side plate*", "screw through the plate"),
-    ("*screw*", "intake bearing block*", "screw through the block"),
-    ("collar*", "*", "collar on the shaft"),
-    ("M3 x 6 grub*", "collar*", "grub screw into the collar"),
     ("M3 x 6 grub*", "*shaft*", "grub screw into the shaft"),
-    ("*bearing*", "*block*", "press-fit bearing (0.1 mm interference)"),
-    ("*bearing*", "*shaft*", "bearing bore on the shaft"),
-    ("lift top bearing *", "lift top shaft", "bearing bore on the shaft"),
-    ("lift top bearing *", "top outboard block*", "press-fit bearing"),
-    ("lift bearing *", "lift*block*", "press-fit bearing"),
-    ("lift bearing *", "lift top shaft", "bearing bore on the shaft"),
-    ("insert M3*", "*", "insert pressed in its hole"),
-    ("M3 screw*", "M3 nut*", "screw through its nut"),
 ]

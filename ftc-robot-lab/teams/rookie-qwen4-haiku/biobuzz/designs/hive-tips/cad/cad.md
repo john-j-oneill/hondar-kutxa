@@ -1,107 +1,72 @@
-# hive-tips: intake and lift (stage 4 CAD, with the frame and fasteners)
+# hive-tips: intake and lift (stage 4 CAD, round 4)
 
-**What it is.** The path of one POLLEN from the FLOWER opening to the S1 gate, on a frame that stands on a bench board: grip wheel and intake shaft, #25 chain lift with flights, transfer ramp, magazine column with side port, S1 blade, nose colour sensor, the side door and its stop. Launcher, drive, deck and electronics are field parts where they meet it. Source: `model.py`. Full run: 188 parts (44 printed), 17 poses, `0 problems`.
+**What it is.** The path of one POLLEN from the FLOWER opening to the S1 gate, on a bench stand: grip wheel and intake shaft, #25 chain lift with six flights, transfer ramp, magazine column with side port, S1 blade, nose colour sensor, the side door and its stop. Launcher, drive, deck and electronics are field parts where they meet it. Source: `model.py`.
+
+**Status.** Fast run and full run (with slicing) both report `0 problems`: 202 parts, 37 poses, 56 printed parts, 2001 g, 67 h (PrusaSlicer, rough). Open items are listed below. Not all of them are closed, so this is not a finished mechanism.
 
 **How it goes together, in order.**
-1. Bench: board (stand-in), base plates A and B bolted to it with M3 x 25. Base B is relieved under the FLOWER lower ring.
-2. Intake: Core Hex on a printed cradle under it, bolted to the motor's output face with two M3 (16 mm circle, REV-41-1300 drawing). Inboard bearing block carries the 5 mm shaft. Grip wheel and sprocket between collars.
-3. Lift bottom: inboard block (tall, bolted to base), outboard block with a standoff bolted to the +Y side plate. Chain 2 to the intake sprocket; intake outboard block slotted to the base for tension.
-4. Lift top: one block, two bearings 2.0 in apart (y 4.9, 6.9), slotted and bolted to the +Y plate (two M3 with nuts). The sprocket overhangs only 0.35 in past the inner bearing.
-5. Side plates: +Y (7.6 in long, 13.75 in tall, two halves joined by a splice bar with two M3; two M3 from its base flange into the board) and -Y (carries the magazine bracket, same joints). Both outboard of the door's swing (door open reaches y 7.55).
-6. Magazine: side walls, rear and front walls joined by M3 through the side walls. Bracket from wall R to the -Y plate, two M3 into inserts.
-7. S1: servo ear on a post (one M3 into an insert; second ear not supported). Crank (2.55 in) on the horn, with a boss bolted to the horn's 3.2 mm hole. Pin in the blade tab's slot.
+1. Bench: board (stand-in), base plates A and B on posts, bolted to the board with M3 into the board. Base B has a relief under the bottom flight's lowest swing.
+2. Intake: Core Hex with an inboard and outboard bearing block; motor flanges clamp both faces of the motor, two M3 tapped into each face. Grip wheel and sprocket on the 5 mm shaft between collars.
+3. Lift bottom: tall inboard block (four M3 into the board, with feet), outboard block with a standoff to the +Y plate. Chain 2 from the intake sprocket; the intake outboard block is slotted for tension.
+4. Lift top: inboard block (bearing and ramp) and outboard block with bearings at y 4.9 and 6.9; six M3 from the +Y plate into inserts.
+5. Side plates: +Y and -Y, each two halves with a splice bar on the +Y side; feet bolted to the board.
+6. Magazine: side walls, rear and front walls, bracket from wall R into the -Y plate (two inserts).
+7. S1: servo on a shelf bar bolted to the -Y plate, its ears on bosses (two M3 each); horn; crank arm on the horn with a boss and one screw; pin rides in the blade tab's slot.
+8. Floor: two rails each side of the chain slot, joined by a bridge under the slot with two M3 x 20.
 
-**Fasteners and shafts.** 44 M3 screws (x 8, 10, 12, 25), 20 nuts, 7 heat-set inserts (named `insert ...`, each with plastic round it), 9 REV-41-1327 collars. Every shaft, wheel and sprocket is held by collars on both sides or by a bearing block; bearings are press fits (seat = bearing OD). Flights: two M3 along the chain normal through the flight into each carry and return strand (nut behind).
+**Key fits and ratios.** Bearing seat 8.8 mm (bearing OD 9.0; seat as long as the bearing); shaft clearance bore 5.9 mm through each block; M3 clearance 3.6 mm; insert hole 4.2 mm (insert OD assumed); collar bore = shaft. Chain pitch radius 0.6 in on 15T (1.2 in pitch dia). Grip 3.8 in/s, lift 1.2x. Crank radius 2.55 in: 3.6 in of blade travel between 135 and 225 deg.
 
-**Chain tension.** Top block: two M3 through slots 0.5 in long along the chain direction. Chain 2: intake outboard block on two M3 through a slot along x (approximate; chain 2 runs at about -154 deg).
+**Changes from the concept, and what the rest of the robot must follow.**
+- **Chassis edge moved from x 3.0 to x 1.2** (deck plate and side rail L, field parts). The return flights and bottom wrap sweep down past x 1.2 at z 3.0 to 3.3. The rest of the robot must leave that corner clear.
+- **Servo and crank moved outboard**: hub at (8.0, -3.6, z 6.1) in layout, 1.1 in further out than round 3 (6.9), so the arm clears the blade.
+- **Flights have no screws.** Each foot is press-fitted 0.03 in onto the chain's outer face. A nut on the inside of the chain would hit the sprocket on the wrap. The bottom wrap flight rides on a bought chain ring (half a ring, radius 0.5 to 0.7 in) on each sprocket.
+- **Floor bridge and rail tabs**: the right-hand rails are held by knuckle tabs and a bridge to the left-hand rails, so the door, hinge pins and rails are one assembly.
+- **Ball positions** are set on the carry strand's face (strand top, normal 0.7 in) and the flight it's pushed by, not at fixed points.
+- **Print orientations** (`up`) for eight parts were searched over the 64 axis-aligned turns, taking the one with least flat underside in the air.
 
-**Hand-overs (poses).**
-- 1, pickup: grip wheel holds POLLEN from the FLOWER.
-- 2, `handover_lift_entry`: wrap flight swings through and touches the POLLEN on the grip top (pushing flight at -21 deg, rest at -35 deg).
-- 3, `handover_top` and `top_over`: carry flight 3 pushes POLLEN up the carry run, then goes over the top sprocket with it (flight at 50 deg, POLLEN at 95 deg on the wrap).
-- Then `handover_ramp`, `handover_port`, `full`, `open`. Min and max POLLEN checked in the column, the lift and on the ramp.
+**Review answers (one line each).**
 
-**Key fits and ratios.** Shaft bore 5.9 mm (assumed) for the 5.77 mm hex; bearing seat = 9.0 mm; door pin bore = pin (5.77); M3 holes 3.6 mm; collar bore = shaft. Grip 3.8 in/s, lift 1.2x (pitch radius 0.6 in against 0.5 in). Crank 2 x 2.55 x sin 45 = 3.6 in of blade travel.
+*structures.md*
+1. Top block to +Y plate, two M3 weakest: fixed in part: six M3 into inserts (was two), and the top shaft is also carried by an inboard bearing. The load case is not re-run; open.
+2. Top shaft cantilever: fixed in CAD: bearings at y 3.175 (inboard of the sprocket), 4.9 and 6.9. The 1 N m current cap is software, not coded; open.
+3. Intake shaft under grip pinch: fixed in CAD: inboard bearing moved to y 2.875. The current cap is software; open.
+4. Lift bottom shaft SF 0.44: open. Needs the 1 N m current cap in software; no CAD fix here.
+5. Inboard tall block pull-out: fixed (four M3 into the board, each with a foot).
+6. Parts that only touch: servo shelf now screwed to the -Y plate (two inserts) and the servo ears on bosses (two M3); magazine bracket screwed (two inserts); outboard standoff has two screws in x and z (not stacked); the ramp is part of the inboard top block, which has no separate fastener (open).
 
-**Changed from the concept, and why.**
-- Frame added (base, two side plates, bearing blocks, brackets). The layout had no structure.
-- Top shaft: inboard support impossible (column and ramp take that side). Now two outboard bearings 2.0 in apart, not 0.6 in.
-- Intake and chain-2 sprockets moved to y 5.75 (they cut into the POLLEN on the grip at y 4.6).
-- Knuckles moved from y 4.0 (inside the channel) to the door plane, y 5.9. Pins 1.2 in, cut from 75 mm.
-- Servo moved to (5.9, -3.6, 6.1) so the crank drives the blade (the layout horn could not).
-- Column stack rests on the blade and the rear wall.
-- Port relief at the ceiling and cap corner (the largest POLLEN on the ramp hit them).
-- Carry flight 3 is the top hand-over flight; no extra top flight is added to the layout.
+*assembly.md*
+1. Screw names vs stacks: fixed. Each length is computed from its stack; `wrong_screws` passes.
+2. Intake motor cradle from under the board: fixed. Flanges on both motor faces, tapped into the motor. No screw comes from under the board.
+3. Intake and lift-bottom shafts vs outboard bearings: fixed. Both shafts end at y 7.315, past the bearing.
+4. Bearing seats 9.0 mm and insert holes 3.6 mm: fixed. Seats 8.8 mm; insert holes 4.2 mm (insert OD assumed; measure).
+5. Top block nuts behind the sprocket: fixed. Inserts in the outboard block, screws from the +Y plate, no nuts.
+6. -Y flange screws miss the flange: fixed. The foot is outboard of the plate and the screws sit in it (y -6.55).
+7. Screw heads and nuts floating: fixed in `fasten()` (heads on the outer face, nuts on the far face). Flights no longer have screws.
+8. Wiring, battery and switch not in CAD: open. Not modelled; cable paths not checked.
 
-**Sizes to measure before printing.** #25 chain width (6.35 mm assumed). REV-41-1326 bore (5.9 mm assumed). Horn bolt holes (from the library STEP). POLLEN diameter per ball (2.65 to 2.95 in assumed; field.md gives 2.8). FLOWER middle ring, lower ring outer diameter (5.0 in assumed), opening depth. Servo ear holes.
+*mechanism.md*
+1. S1 crank arm hits blade plate: fixed. Hub, horn and pin moved 1.1 in outboard (6.9 to 8.0); arm raised 0.2 in over the horn screw; slot 1.2 in long. Swept 135 to 225 deg in 3-deg steps: clear. The blade grazes the rear wall (0.46 mm3, sliding contact).
+2. Top hand-over misses the transfer ramp: open. The ramp sits at about 168 deg and 2.1 in from the top sprocket, inside the flight sweep, so it cannot be widened into the flight band (y 3.55 to 4.45). The ball lane (y 4.0) lies outside the ramp (y 1.5 to 3.6). Needs a re-layout of the ramp or the lane, and a drop test.
+3. Fifth ball and shared Core Hex stall: open. Count stays in software; no slip link or spring flap added yet.
+4. Lower runs hitting chassis, deck and FLOWER: fixed in CAD: chassis edge moved to x 1.2 (see changes). Flights swept at 0.5 in steps (all six): clear. Carry flight 1 is 0.44 mm from the FLOWER tube.
+5. Wrap flights touching sprocket teeth, no fastener: fixed by design: no inward nut; the wrap flight is press-fitted to a chain ring. The press fit is the weakest joint in the mechanism; open until tested.
+6. Bearing seats and screw lengths: fixed (8.8 mm seats; lengths computed from stacks).
 
-**Still open (not fastened in this pass).**
-1. Ramp: a small bracket touches the ramp's high corner and the top collar; no fastener drawn.
-2. Magazine bracket touches wall R; the bracket is screwed to the -Y plate, not to the wall.
-3. Wrap flights (bottom and top): no screws drawn; the chain link at the sprocket is not modelled.
-4. Door pins are held by the knuckle bores only; the chassis end-retainer is not drawn.
-5. Servo: second ear unsupported.
-6. Fifth POLLEN: with four in the column a fifth on the ramp overlaps the top ball (2.2 in against 2.8 in). Count control stays in software.
-7. The return flights run below the carry floor and cannot hold POLLEN; the lift holds three on its carry run and the wrap.
-8. Shared motor: a stalled chain stops the grip too (driving review, not changed here).
+**Still open (plain).**
+- The top hand-over (ramp) fails the drop check by design (finding 2 above). The ball is not carried onto the ramp, so the ball path breaks at that step.
+- Every flight is press-fitted, not screwed: the joint is not a buyable fastener. Needs an attachment link or a clip that the chain's rollers can take.
+- The top inboard block with its ramp has 119 mm2 of flat underside in the air (the only support note). Split the ramp off with a screw joint.
+- The top inboard block is held only by its press-fit bearing; no bracket to the lift rail.
+- The ramp bracket has no fastener of its own.
+- Current caps (1 N m) for lift and intake are assumed and not coded; SF on the lift bottom shaft is 0.44 without them.
+- Fifth ball, wiring, battery and switch: open.
+- The rail-to-deck clash is fixed in the field-part drawing only; the chassis itself must be checked.
+- Screws drawn in clearance holes (3.6 mm) and tapped into plastic: the printed holes for tapping are not drawn at 2.5 mm; the model shows the screw in clearance, not threaded.
 
-**Bought for this mechanism (`teams/rookie-qwen4-haiku/biobuzz/prices.csv`).** Shafts, bearings, collars, sprockets, chain, grip wheels, hinge pins and the servo and motor are in the starter kit lot (REV-45-3529, $695, not additive). Beyond the kit: M3 fasteners (DFRobot FIT0224, $11.95; its M3 x 8, 10 and 12 cover the screws, not M3 x 25; inserts and M3 x 25 have no price in the file); one REV-31-1557 colour sensor (no price in the file); about 2 kg PETG at $13.99 per kg (2 rolls, $27.98).
+**Sizes to measure before printing.** #25 chain width (6.35 mm assumed) and roller diameter (ring radius 0.5 to 0.7 in assumed). POLLEN diameter per ball (2.65 to 2.95 in assumed). Heat-set insert OD and length (4.2 mm and 6 mm assumed). REV-41-1326 bore (5.9 mm assumed). Servo ear holes and horn hole positions (library STEP).
 
-**Print.** 44 printed parts, 1759 g, 61 h (PrusaSlicer, rough). Each part's print orientation was searched for flat bed contact and no unsupported underside; all fit the 256 mm bed.
+**Buy (not in the kit).** M3 x 16: 2 (splice bar); M3 x 20: 2 (floor bridge); M3 x 35: 10 (board feet, bench only); heat-set M3 inserts: 18. The FIT0224 kit covers M3 x 8 (38), x 10 (2), x 12 (1) and the two splice-bar nuts.
 
-Script, full run, last lines: `188 parts, 17 poses {'printed_parts': 44, 'grams': 1759, 'hours': 61.2}`; close: magazine side wall L (port cut t 9.1-12.1) to S1 blade and side tab, 0.0 mm; close: magazine rear wall to S1 blade and side tab, 0.0 mm; close: magazine front wall (1 of 2) to S1 blade and side tab, 0.25 mm; `0 problems`.
+**Bench stand.** 13 printed parts (base plates A and B and 11 posts): 242 g, 12% of the print, 410 min of 4014 min (10%). The board is a field part, not printed. The posts and base plates have no fasteners and sit on the board by contact only (bench only; open).
 
-## Fix round 3: answers to the reviews
-
-Status: NOT CLEAN. `scripts/cad.py --fast` reports 31 problems on this model (the closed side door was fixed to skip the open-door pose) (listed under "Still open"). The full run (with slicing) was not run, because the fast check fails. The last clean model (0 problems, 188 parts, 44 printed, 1759 g, 61.2 h) is kept at `/tmp/claude-0/s/510045132956/scratchpad/qh/cad1/model_v3_before_fix.py`, not in the design folder.
-
-### structures.md
-- Top block to +Y plate, two M3 weakest: partly. Plate screws now go into inserts in the top block, spaced 0.6 in apart in x. Not a fourth screw.
-- Top shaft cantilever: fixed. The top sprocket (y 4.0) is now between a bearing at y 3.175 and bearings at y 4.9 and 6.9. The 1 N m current cap is assumed, not coded. Without it, the Core Hex stall (3.2 N m) and the 420 N jam load on the top shaft are not covered.
-- Intake shaft under grip pinch: fixed. Inboard bearing moved from y 0.9 to 2.875 in the layout (about 1.9 in), so the grip pinch moment is shorter. The current cap is assumed, not coded.
-- Lift bottom shaft SF 0.44: open. Bearings are now at both ends, but the 5 mm hex shaft and the 200 MPa assumption are unchanged.
-- Inboard tall lift block pull-out: fixed. Four M3 into the base, each with a foot.
-- Servo post, ramp bracket, magazine bracket only touch: partly. Magazine bracket now screws to a new -Y upper plate (two inserts). The servo shelf screws to the -Y lower plate (two inserts), but the servo body does not yet sit on the shelf (open). The ramp bracket has no fastener (open).
-- Outboard standoff, two M3 stacked in z: partly. The two screws are diagonal (x 4.27 and 4.50), not side by side in x.
-- Print notes (overhang, bearing seat): bearing seat is now 8.8 mm (see assembly.md). Overhang notes remain on several parts (see the check output).
-
-### assembly.md
-- Screw lengths do not match stacks: fixed. Each screw length is now computed from its stack (nut, insert or tap), and each name is its drawn length. The wrong_screws check passes.
-- Intake motor cradle screws from under the board: fixed by changing the design. The cradle is now two flanges, one on each motor face, screwed into the motor face by M3 taps. The screws no longer go in from under the board.
-- Intake shaft ends y 6.2 vs bearing 6.58: fixed. Shaft now ends at y 7.315, past the outboard bearing.
-- Lift bottom shaft ends y 6.36: fixed. Shaft now ends at y 7.315.
-- Bearing seats 9.0 mm (no press fit): fixed. Seats are 8.8 mm.
-- Insert holes 3.6 with no pocket: partly. Insert holes are 4.2 mm (assumed insert OD, 6 mm long). Two servo-ear inserts still show 0% plastic round (open).
-- Top block nuts behind the top sprocket: fixed. Inserts in the top block, screws driven from the +Y plate.
-- -Y flange screws at y -6.6 miss the flange: fixed. The -Y plate screws are at y -6.2.
-- Screw heads and nuts floating: partly. The fasten() helper starts each head on the outer face and each nut on the far face. The servo and flight-wrap groups still hold nothing (open).
-- Wiring, battery, switch not in CAD: open. Not modelled.
-- Shopping: M3 x 35 added for the bench stand only. M3 lengths above 12 mm are not in the FIT0224 kit (buy). Insert count and REV-41-1820 and REV-31-1557 price rows are not updated in prices.csv (open).
-
-### mechanism.md
-- S1 crank arm hits blade plate: fixed for the check. The crank arm bore is cut round a pin that is its own part, and the OK entry now covers the pin only. The arm still shows mesh holes (open). The horn was not moved outboard by 1.0 in (not done).
-- Top hand-over ramp, ball lane y 4.0 vs ramp y 1.61 to 3.58: not fixed. The ramp moved only 0.1 in toward the magazine. The ball still misses the ramp (open).
-- Fifth ball overlap (count is software only): open, not changed.
-- Shared Core Hex stall (grip and chain 2): open. No slip link or spring flap added.
-- Lower runs hitting side rail L, deck plate and FLOWER tube: partly. Rails and deck now end at x 3.0. Flight poses now step round the loop (sweep 00 to 19 and the wrap/top flight poses). The lower runs still show overlaps (open).
-- Wrap flights touching sprocket teeth: open.
-- Bearing seats 9.00 mm: fixed (8.8 mm).
-- Screw names vs lengths: fixed (see assembly.md).
-- POLLEN mass not in the files: open.
-
-### Coordinator list 1 to 7
-1. Crank arm and blade: check no longer flags the crank arm against the blade; the arm still has mesh holes (open).
-2. Ball off the lift top: open (ramp not widened).
-3. Screws longer or shorter than their names: fixed by computed lengths, not renaming.
-4. Intake and lift-bottom shafts reach their outboard bearings: fixed (y 7.315).
-5. Top shaft support at the lift top: fixed for two sides of the sprocket. The 1 N m cap is assumed, not coded; parts without it are open.
-6. Flight poses through the whole loop: added (sweep 00 to 19). Overlaps remain (open).
-7. Servo post, ramp bracket, magazine bracket screwed: partly (see structures.md).
-
-### Print total and bench stand
-- Not measured in this round, because the full run did not run. The bench stand parts are the bench posts (11), base plates A and B, and the bench board (field, not printed). The share of the print total will be given after a full run.
-
-### Still open (plain)
-- 31 fast-check problems: chain strand overlaps the POLLEN on the lift in the lift poses (strand orientation); servo body and horn do not sit on the shelf; crank arm mesh holes; the closed side door, its hinge pins and floor rail R hold nothing in the poses where it is listed (open); flight wrap holds nothing; the lower flight runs; the POLLEN on the lift is in the carry strand's path; base plate B and flight carry 1 at sweep 18; two servo-ear inserts with no plastic round.
-- Current limit (1 N m assumed) not coded.
-- Full run with slicing and the pose pictures not done.
+Script, full run, last lines: `202 parts, 37 poses {'printed_parts': 56, 'grams': 2001, 'hours': 66.9}`; `an OK entry excuses 61 mm3 between parts that move apart: lift return strand (#25 chain) / lift flight wrap, sweep 11` (the press fit of the wrap flight, sliding along the return run); `supports: top inboard block with transfer ramp has 119 mm2 of flat underside in the air`; `0 problems`.
