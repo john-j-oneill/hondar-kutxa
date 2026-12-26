@@ -42,10 +42,13 @@ MUZZLE_Z, MUZZLE_FWD = 5.2, 4.0          # [A] rev2 (geometry_check.py s.5)
 THETA_D, THETA_LO, THETA_HI = 70.0, 64.5, 75.5   # [C] design / recovery window (s.3)
 V0 = 236.0                    # [C] speed at the design preset: flight.py, mid drag (NOT a claim)
 CHAN_TILT = 58.0              # [A] channel tilt at the design pose
-CHAN_LEN, CHAN_AXIS, CHAN_H = 12.4, 12.8, 3.1    # [C] / [A]
+CHAN_LEN, CHAN_AXIS, CHAN_H = 12.4, 11.15, 3.1    # [C] internal length; cap at s = 11.15 [rev 4]
 CAP_CROWN = 17.0              # [A] cap crown Z at design pose
-PIVOT = (-2.25, 5.25)         # [A/C] elevation pivot, robot-local (Y fwd, Z up)
-MODULE_HALF = 2.6             # [A] conservative square half-extent of wheel+guard+motor box
+PIVOT = (-0.75, 4.5)          # [A/C] elevation pivot, robot-local (Y fwd, Z up); rev 4 search
+MODULE_HALF = 2.6             # [A] (rev 3 square; kept for reference)
+W_BACK = math.sqrt((1.772 + 1.4) ** 2 - 4.0)      # [C] 2.46 in: wheel centre behind the nip (ball tangent to both)
+WHEEL_C = (MUZZLE_FWD - W_BACK * math.cos(math.radians(70.0)), MUZZLE_Z - W_BACK * math.sin(math.radians(70.0)))  # [C] (3.16, 2.89)
+MOD_Y0, MOD_Y1, MOD_Z0, MOD_Z1 = -0.1, 5.2, 0.85, 5.0     # [C/A] module box: wheels, guards, motors (Y-Z)
 G = 386.4                     # [A] in/s^2
 
 def rot_local(q, beta_deg, p=PIVOT):
@@ -185,26 +188,25 @@ label(240, 582, ["launch spot — centre (−12.75,−64) [A]; rear 0.5 in",
                  "off −Y wall; match_model's −67 would put a 15-in robot",
                  "through the wall (wall at Y=−72, field.md GARDEN)"])
 # park route (robot path, not piece path)
-arrow(TX(LAUNCH[0]), TY(LAUNCH[1]), TX(-66.5), TY(36), "#369", 1.4, dash="7,4")
-label(190, 330, ["park route 9.5 ft", "launch → zone [C]"], anchor="end")
+arrow(TX(LAUNCH[0]), TY(LAUNCH[1]), TX(-65.0), TY(36), "#369", 1.4, dash="7,4")
+label(190, 330, ["park route 9.4 ft", "launch → park spot [C]"], anchor="end")
 # piece path in plan: straight from robot nose to mouth (aim along hive-centre X)
 arrow(TX(HIVE_CX), ry_top - 2, TX(HIVE_CX), TY(-13.5), "#d00", 2, dash="6,4")
 label(270, 444, ["ball path (plan)"], anchor="end", color="#d00")
 # ---- rev2 mechanisms in plan: wheels side by side along X, magazine behind, pivot
-circle(TX(HIVE_CX - 2.0), TY(LAUNCH[1] + MUZZLE_FWD), 1.772 * SC, "#ddf", "#036", 1.4)   # [S wheel]
-circle(TX(HIVE_CX + 2.0), TY(LAUNCH[1] + MUZZLE_FWD), 1.772 * SC, "#ddf", "#036", 1.4)
+circle(TX(HIVE_CX - 2.0), TY(LAUNCH[1] + WHEEL_C[0]), 1.772 * SC, "#ddf", "#036", 1.4)   # [S wheel]
+circle(TX(HIVE_CX + 2.0), TY(LAUNCH[1] + WHEEL_C[0]), 1.772 * SC, "#ddf", "#036", 1.4)
 mag_run = CHAN_LEN * math.cos(math.radians(CHAN_TILT))   # [C] 6.6 in plan run
 rect(TX(HIVE_CX - CHAN_H / 2), TY(LAUNCH[1] + MUZZLE_FWD), CHAN_H * SC, mag_run * SC,
      "none", "#888", 1, dash="4,3")
-rect(TX(LAUNCH[0] - MODULE_HALF), TY(LAUNCH[1] + MUZZLE_FWD + MODULE_HALF),
-     2 * MODULE_HALF * SC, 2 * MODULE_HALF * SC, "none", "#060", 1, dash="4,3")
+rect(TX(HIVE_CX - 3.97), TY(LAUNCH[1] + MOD_Y1), 7.94 * SC, (MOD_Y1 - MOD_Y0) * SC, "none", "#060", 1, dash="4,3")
 line(TX(HIVE_CX), TY(LAUNCH[1] + PIVOT[1]) - 5, TX(HIVE_CX), TY(LAUNCH[1] + PIVOT[1]) + 5, "#000", 1.2)
 line(TX(HIVE_CX) - 5, TY(LAUNCH[1] + PIVOT[1]), TX(HIVE_CX) + 5, TY(LAUNCH[1] + PIVOT[1]), "#000", 1.2)
-arrow(TX(HIVE_CX), TY(LAUNCH[1] + MUZZLE_FWD + MODULE_HALF) - 2,
-      TX(HIVE_CX), TY(LAUNCH[1] + MUZZLE_FWD + MODULE_HALF) - 14, "#d00", 1.6)
+arrow(TX(HIVE_CX), TY(LAUNCH[1] + MOD_Y1) - 2,
+      TX(HIVE_CX), TY(LAUNCH[1] + MOD_Y1) - 14, "#d00", 1.6)
 label(78, 552, ["flywheels side by side along X̂ (centres 4.0 [A]);",
-                "rim gap 0.46 blocks double feed [C]; pivot local Y −2.25"],
-      lead=(250, 548, TX(HIVE_CX - 2.0) - 6, TY(LAUNCH[1] + MUZZLE_FWD) - 4))
+                "rim gap 0.46 blocks double feed; no gears [C]"],
+      lead=(250, 548, TX(HIVE_CX - 2.0) - 6, TY(LAUNCH[1] + WHEEL_C[0]) - 4))
 label(365, 548, ["magazine footprint (plan);", "channel rises up-back 58°"], size=8, color="#555")
 
 # ------------------------------------------------------------------ SIDE VIEW
@@ -253,15 +255,15 @@ for s in (1.6, 4.55, 7.5, 10.45):
     c = (N[0] + s * u[0], N[1] + s * u[1])
     circle(LX(c[0]), LZ(c[1]), BALL_R_PX, "#ffd", "#a80", 1)
 # wheel+guard envelope and wheel projection at the nip [S wheel; A guard]
-circle(LX(N[0]), LZ(N[1]), (1.772 + 0.2) * SC, "none", "#036", 1, dash="3,2")
-circle(LX(N[0]), LZ(N[1]), 1.772 * SC, "#ddf", "#036", 1.4)
+circle(LX(WHEEL_C[0]), LZ(WHEEL_C[1]), (1.772 + 0.2) * SC, "none", "#036", 1, dash="3,2")
+circle(LX(WHEEL_C[0]), LZ(WHEEL_C[1]), 1.772 * SC, "#ddf", "#036", 1.4)
 # axles along a-hat (side view: tilted 70 deg from vertical); exit arrow along e-hat
 ax = (math.sin(math.radians(THETA_D)), -math.cos(math.radians(THETA_D)))   # local (Y,Z)
-line(LX(N[0]) - ax[0] * 4.8, LZ(N[1]) - ax[1] * 4.8, LX(N[0]) + ax[0] * 4.8, LZ(N[1]) + ax[1] * 4.8, "#036", 1)
+line(LX(WHEEL_C[0]) - ax[0] * 4.8, LZ(WHEEL_C[1]) - ax[1] * 4.8, LX(WHEEL_C[0]) + ax[0] * 4.8, LZ(WHEEL_C[1]) + ax[1] * 4.8, "#036", 1)
 ex = (math.cos(math.radians(THETA_D)), math.sin(math.radians(THETA_D)))
 arrow(LX(N[0]), LZ(N[1]), LX(N[0]) + ex[0] * 9, LZ(N[1]) - ex[1] * 9, "#d00", 1.6)
 # module envelope (conservative square around the nip) [A]
-rect(LX(N[0] - MODULE_HALF), LZ(N[1] + MODULE_HALF), 2 * MODULE_HALF * SC, 2 * MODULE_HALF * SC,
+rect(LX(MOD_Y0), LZ(MOD_Z1), (MOD_Y1 - MOD_Y0) * SC, (MOD_Z1 - MOD_Z0) * SC,
      "none", "#060", 1, dash="4,3")
 # front-face plane at local Y +7.5 [A]: ball crossing heights from geometry_check.py s.5
 line(LX(7.5), LZ(0), LX(7.5), LZ(ROB_H), "#036", 1.2, dash="5,3")
@@ -298,16 +300,16 @@ label(516, 398, ["elevation servo REV-41-3334 [S], 3:1 gear, turns the whole",
                  "trim window 64.5..75.5° [C/A]; dashed =",
                  "extreme poses; tilt floor 52.5° ≥ 45° [C]"],
       anchor="end", lead=(514, 428, LX(PIVOT[0]), LZ(PIVOT[1])))
-label(516, 450, ["module envelope 5.2 sq at the nip [A]; muzzle",
-                 "local +4.0 → ball crosses front face at",
-                 "Z 12.3 / 14.4 / 17.9 (θ 64.5/70/75.5) [C]:",
-                 "clears module top (7.8) by ≥ 3.0 in"],
-      anchor="end", lead=(514, 456, LX(N[0] + MODULE_HALF), LZ(N[1])))
+label(516, 450, ["module box Y −0.1..5.2, Z 0.85..5.0 [C/A]; the",
+                 "ball crosses front face at Z 12.3 / 14.4 /",
+                 "17.9 (θ 64.5/70/75.5) [C]; clears module",
+                 "top (5.0) by ≥ 5.8 in"],
+      anchor="end", lead=(514, 456, LX(MOD_Y1), LZ(WHEEL_C[1])))
 label(606, 370, ["twin 90 mm traction wheels side by side along",
-                 "X̂ — side view: one circle at the nip; centres",
-                 "4.0 [A]; rim gap 0.46 in [S/C] blocks double",
-                 "feed; throat 3.4×3.4 [A]; gate pawl meters 1 [S]"],
-      lead=(604, 384, LX(N[0]) + 8, LZ(N[1]) - 4))
+                 "X̂ — side view: one circle, centre 2.46 in behind",
+                 "the nip (Y 3.16, Z 2.89); rim gap 0.46 in [S/C]",
+                 "blocks double feed; throat 3.4×3.4 [A]; pawl [S]"],
+      lead=(604, 384, LX(WHEEL_C[0]) + 8, LZ(WHEEL_C[1]) - 4))
 label(604, 424, ["envelope 15 × 17.5 [A]; nothing deploys outside (robot-23)"])
 label(528, 446, ["wall — height unknown [gaps #12]"], size=8, color="#444", lead=(536, 440, 526, 412))
 
@@ -332,7 +334,7 @@ rect(lx + 12, lyy - 9, 28, 10, "#8b0000", "#500", 1); label(lx + 48, lyy, ["up C
 lyy += 15
 line(lx + 12, lyy - 3, lx + 40, lyy - 3, "#999", 1, dash="4,3"); label(lx + 48, lyy, ["carriage sweep extremes + muzzle arc; pivot crosshair [C/A]"], size=9)
 lyy += 15
-rect(lx + 12, lyy - 9, 28, 10, "none", "#060", 1, dash="4,3"); label(lx + 48, lyy, ["module envelope 5.2 sq [A]; blue dashed circle = wheel guard [A]"], size=9)
+rect(lx + 12, lyy - 9, 28, 10, "none", "#060", 1, dash="4,3"); label(lx + 48, lyy, ["module box [C/A]; blue dashed circle = wheel guard [A]"], size=9)
 lyy += 15
 circle(lx + 26, lyy - 4, BALL_R_PX, "#ffd", "#a80", 1); label(lx + 48, lyy, ["POLLEN Ø2.8 nominal ±0.15 [gaps #5] — drawn true size"], size=9)
 lyy += 17

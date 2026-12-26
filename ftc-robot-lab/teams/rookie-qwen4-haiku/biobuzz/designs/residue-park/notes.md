@@ -84,3 +84,13 @@ What changed and why, on top of the stage-2 text above. I read the three reviews
 - Core Hex wiring, sketch labels and the no-drag geometry text were updated; the rest of the design is unchanged.
 - Not reasoned from memory of the game; all numbers are from the workspace or marked assumed.
 
+## Rev 4 (layout fault round, reasoning)
+
+- The layout found five faults. The flywheel fault was real: a 2.8 in ball cannot sit in a 0.46 in rim gap at axle height. The ball rests on top, so the wheel centres are 2.46 in behind the nip (Y 3.16, Z 2.89). I kept the nip and the muzzle where they were, so the flight results do not change.
+- The 60T gears could not mesh at 4.0 in centres, and one idler (a chain of three gears) turns both flywheels the same way, which is wrong for the ball. The cleanest fix was one motor per flywheel: 4 motors (the brief's limit), one more UltraPlanetary kit (needs price). The concept's motors and the parts list are updated.
+- The hex stub is gone; the wheel sits on the boss. The drive is 12.99 in wide without it.
+- The pivot moved to (−0.75, 4.5) because the module moved and the old pivot gave 0.16 in at the top, below the 0.2 in target. A pivot further back would clear the launcher motors but fails the containment target; I chose the searched point and put the servo behind it, between the motors' ends.
+- The servo, pinion and gear are on the gear plane at lateral 0.92 in; the pivot is two stubs, not an axle, because an axle through the pivot would pass through the launcher motors.
+- Park moved 0.5 in to clear the wall. The magazine is one length (12.4 in) with a 2.4 in relief at the nip.
+- Gear modules, cartridge ratios, masses and the cruise speed are assumed or to check on day one, as before. Nothing about other teams, scorecards or the game was used.
+

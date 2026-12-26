@@ -13,7 +13,7 @@
  "holds": 4,
  "motors": [
   {
-   "job": "drive left — HD Hex Motor + UltraPlanetary, two cartridges (3:1 and 5:1), skid steer; direct to the 90 mm Grip Wheel stub",
+   "job": "drive left — HD Hex Motor + UltraPlanetary, two cartridges (3:1 and 5:1), skid steer; direct to the 90 mm Grip Wheel on the output boss (no stub)",
    "qty": 1,
    "part": "REV-41-1600",
    "spec": "REV-41-1600",
@@ -22,7 +22,7 @@
    "needs_nm": 1.06
   },
   {
-   "job": "drive right — HD Hex Motor + UltraPlanetary, two cartridges (3:1 and 5:1), skid steer; direct to the 90 mm Grip Wheel stub",
+   "job": "drive right — HD Hex Motor + UltraPlanetary, two cartridges (3:1 and 5:1), skid steer; direct to the 90 mm Grip Wheel on the output boss (no stub)",
    "qty": 1,
    "part": "REV-41-1600",
    "spec": "REV-41-1600",
@@ -31,13 +31,13 @@
    "needs_nm": 1.06
   },
   {
-   "job": "launcher — HD Hex Motor + UltraPlanetary, one 3:1 cartridge (84/29), direct-drives one flywheel through its 5 mm hex output; twin 60T gears mesh at mid-axle to counter-rotate the other",
-   "qty": 1,
+   "job": "launcher — two HD Hex + UltraPlanetary motors, one 3:1 cartridge each (84/29), each drives one 90 mm Traction Wheel directly through its 5 mm hex output; no gears between the wheels; the two wheels turn in opposite directions so the ball is pushed forward",
+   "qty": 2,
    "part": "REV-41-1600",
    "spec": "REV-41-1600",
    "ratio": 2.897,
-   "needs_rpm": 1273,
-   "needs_nm": 0.078
+   "needs_rpm": 1272,
+   "needs_nm": 0.041
   }
  ],
  "servos": [
@@ -48,7 +48,7 @@
    "spec": "REV-41-3334",
    "ratio": 3,
    "needs_rpm": 2,
-   "needs_nm": 1.66
+   "needs_nm": 0.93
   },
   {
    "job": "magazine escapement gate — single-ball release onto the flywheel nip; holds position between shots",
@@ -63,15 +63,15 @@
  "path": [
   "staged POLLEN -> magazine on robot: driver hand-loads exactly 4 pre-loads at setup, ball rests in or on the ROBOT (score-10/11) and the robot contacts exactly 4 (match-39/G304); nothing is powered",
   "magazine -> flywheel nip: gravity feed down a 58 deg single-file channel [C]; the printed floor starts 1.5 in up-axis from the mouth because the wheel+guard envelope (r 1.97) crosses the floor line by 0.42 in — that relief IS the feed/nip zone where the bottom ball sits during a shot [C]; servo pawl exposes one ball at a time; double-feed is geometrically blocked (channel one ball wide, rim gap 0.457 in < min ball 2.65 in [S gaps #5])",
-  "nip -> up CELL mouth: fired between twin 90 mm traction wheels side by side along X, through a 3.4 x 3.4 exit throat [A], at the elevation preset (70 deg design [C]); requirement is ~219.5 in/s (~18.3 ft/s) muzzle speed, ~1183 rim RPM no-slip [C]; feasibility with Core Hex is UNPROVEN (no datasheet in workspace)",
+  "nip -> up CELL mouth: fired between two 90 mm traction wheels, one per motor, counter-rotating, through a 3.4 x 3.4 exit throat [A], at the elevation preset (70 deg design [C]); requirement is 236 in/s (~19.7 ft/s) muzzle speed, 1272 rim RPM no-slip [C]; the REV-41-1600 with a 3:1 cartridge gives 2071 rpm free [C]; speed under a ball load is unmeasured (bench test)",
   "mouth -> inside the up CELL: a ball that comes to rest there scores as residue at MATCH end (score-53/34/24); retention in the tilted 12 in-deep CELL and post-TIP fate are unknown (gaps #8/#2), so this hand-off is designed for but not guaranteed; bounce-outs are not recovered (one-shot supply)"
  ],
  "bought": [
   {
-   "what": "UltraPlanetary Gearbox Kit & HD Hex Motor (kit holds one 3:1, one 4:1 and one 5:1 cartridge). Used: 2 drive motors (each with the 3:1 and 5:1 cartridges) and 1 launcher motor (3:1 cartridge). Motor is on Table 12-1 allowed list (robot-76), gearbox use per robot-83; motor must be verified against Table 12-1 on day one",
+   "what": "UltraPlanetary Gearbox Kit & HD Hex Motor, 4 needed (kit holds one 3:1, one 4:1 and one 5:1 cartridge). Used: 2 drive motors (each with the 3:1 and 5:1 cartridges) and 2 launcher motors (each with a 3:1 cartridge). The starter kit holds 3, so one more kit is bought. Motor on Table 12-1 allowed list (robot-76); gearbox use per robot-83; motor verified on day one",
    "part": "REV-41-1600",
-   "qty": 3,
-   "source": "inventory/kits/rev-ftc-starter-v3.1.csv row 2; cartridge split inventory/placeholders.md",
+   "qty": 4,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv row 2 (qty 3) plus one more kit; cartridge split inventory/placeholders.md",
    "price": "needs price"
   },
   {
@@ -103,37 +103,30 @@
    "price": "needs price"
   },
   {
-   "what": "5 mm hex shaft 75 mm (drive stubs; drop if measured gearbox outputs reach the wheels directly — brief-10 wants few shafts)",
+   "what": "5 mm hex shaft 75 mm (2 caster axles, cut to 2.8 in; no drive stubs, the wheels mount on the motor bosses)",
    "part": "REV-41-1347-PK4",
    "qty": 2,
    "source": "inventory/kits/rev-ftc-starter-v3.1.csv row 10",
    "price": "needs price"
   },
   {
-   "what": "5 mm hex shaft 135 mm (flywheel axles)",
-   "part": "REV-41-1349-PK4",
-   "qty": 2,
-   "source": "inventory/kits/rev-ftc-starter-v3.1.csv row 12",
+   "what": "5 mm hex shaft 400 mm (pivot stubs: two pieces cut to about 1.4 in; the rest is spare)",
+   "part": "REV-41-1362-PK4",
+   "qty": 1,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv row 13 (5 mm hex shaft 400 mm)",
    "price": "needs price"
   },
   {
-   "what": "60 tooth plastic gear (counter-rotation pair at mid-axle; pitch diameter / module unknown — day-one measure against 4.0 in centres with the printed bearing-block gauge, then re-run geometry_check.py)",
-   "part": "REV-41-1335-PK4",
-   "qty": 2,
-   "source": "inventory/kits/rev-ftc-starter-v3.1.csv row 22 (row lists qty 8; 2 used, rest spares)",
-   "price": "needs price"
-  },
-  {
-   "what": "Through Bore Bearing Short (2 per flywheel axle; brief-10: few bearings)",
+   "what": "Through Bore Bearing Short (2 for the carriage pivot, in the side plates)",
    "part": "REV-41-1326-PK12",
-   "qty": 4,
+   "qty": 2,
    "source": "inventory/kits/rev-ftc-starter-v3.1.csv row 15",
    "price": "needs price"
   },
   {
-   "what": "Shaft Collar (axial location on flywheel axles)",
+   "what": "Shaft Collar (2, outboard of the pivot brackets)",
    "part": "REV-41-1327-PK10",
-   "qty": 4,
+   "qty": 2,
    "source": "inventory/kits/rev-ftc-starter-v3.1.csv row 18",
    "price": "needs price"
   },
@@ -234,8 +227,8 @@
    "grams": 40
   },
   {
-   "what": "bearing blocks and flywheel hubs (printed hub adapts wheel bore to 5 mm hex; blocks bored to the measured gear pair form the ~30 s centres gauge)",
-   "qty": 6,
+   "what": "flywheel hubs (5 mm hex boss to 90 mm wheel bore; the wheel mounts on the motor boss)",
+   "qty": 2,
    "grams": 25
   },
   {
@@ -247,6 +240,31 @@
    "what": "bumpers and skids (wall-contact protection at setup)",
    "qty": 4,
    "grams": 23
+  },
+  {
+   "what": "pivot brackets (fixed to the chassis; bored for the stubs)",
+   "qty": 2,
+   "grams": 15
+  },
+  {
+   "what": "electronics standoffs (hub on the rear deck)",
+   "qty": 4,
+   "grams": 3
+  },
+  {
+   "what": "sign plate brackets (rear bracket, two left posts)",
+   "qty": 3,
+   "grams": 8
+  },
+  {
+   "what": "carriage web (pivot gear plane)",
+   "qty": 1,
+   "grams": 5
+  },
+  {
+   "what": "fuse holder (20 A in-line, rear deck)",
+   "qty": 1,
+   "grams": 5
   }
  ],
  "software": [
@@ -254,7 +272,7 @@
   "AUTO: timed wall departure using the leave_s shared value (8 s pessimistic of 30 s AUTO), then stop and hold; no firing in AUTO — an early TIP would flip the up CELL and move the launch spot (gaps #2) and forfeit the alliance's free CELL points, and the strategy fixes AUTO = leave and stop",
   "match-45 transition lockout: every actuator de-energised through the AUTO->TELEOP transition; DS use during the transition is allowed if INIT causes no actuator movement (match-46)",
   "end-of-match: all outputs zeroed at 0:00 (match-47 — no powered movement after TELEOP); the parked robot holds position by static friction with brakes released [A]",
-  "ARMED gating: the gate may open only when the spin-up dwell is complete AND elevation is at the shoot preset AND battery voltage is above a bench-set threshold (hub ADC [A]); per-shot duty-compensation table for feed sag (bench-tuned); upgrade to measured RPM if the Core Hex encoder proves SDK-accessible (unknown — day-one probe)",
+  "ARMED gating: the gate may open only when the spin-up dwell is complete AND elevation is at the shoot preset AND battery voltage is above a bench-set threshold (hub ADC [A]); per-shot duty-compensation table for feed sag (bench-tuned); upgrade to measured RPM if the launcher motors' encoders prove SDK-accessible (not in the workspace — day-one probe)",
   "elevation presets as servo angles (shoot 70 deg [C]; recovery window at fixed design speed 64.5..75.5 deg [C/A]) plus driver trim",
   "single-ball gate: pawl opens only while ARMED; per-shot open timing tuned on the bench; jam clears on DS buttons — gate cycle with wheels off, and a 0.5 s wheel purge with the gate closed (driving review #3)",
   "FIRED counter (auto-increments on gate open) vs CONFIRMED count (driver presses a DS button after visually seeing the ball enter the CELL); magazine fill is NOT sensed; counters capped at 4 (match-51), launcher and gate disabled after the last shot and during park driving; all indicators, counters and the voltage readout live on the DS app only (robot-157)",

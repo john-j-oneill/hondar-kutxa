@@ -1499,14 +1499,14 @@
    "group": "printed",
    "shape": "box",
    "size": [
-    4.0,
+    0.9,
     0.44,
-    2.2
+    1.2
    ],
    "at": [
-    0.6,
+    -0.55,
     0.92,
-    4.6
+    4.5
    ],
    "basis": "assumed",
    "moves": [
@@ -1515,6 +1515,56 @@
    ],
    "ok_with": {
     "pivot gear 45T": "gear bolted to the web"
+   }
+  },
+  {
+   "name": "flywheel hub left (printed, 5 mm hex to wheel bore)",
+   "group": "printed",
+   "shape": "cyl",
+   "d": 0.9,
+   "len": 0.6,
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "at": [
+    3.16,
+    2.0,
+    2.89
+   ],
+   "basis": "assumed",
+   "moves": [
+    "launcher",
+    "chassis"
+   ],
+   "ok_with": {
+    "flywheel left (90 mm traction)": "hub pressed into the wheel bore"
+   }
+  },
+  {
+   "name": "flywheel hub right (printed, 5 mm hex to wheel bore)",
+   "group": "printed",
+   "shape": "cyl",
+   "d": 0.9,
+   "len": 0.6,
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "at": [
+    3.16,
+    -2.0,
+    2.89
+   ],
+   "basis": "assumed",
+   "moves": [
+    "launcher",
+    "chassis"
+   ],
+   "ok_with": {
+    "flywheel right (90 mm traction)": "hub pressed into the wheel bore"
    }
   }
  ],

@@ -82,12 +82,12 @@ launch_share_of_free = RIM_RPM / launch_free                              # [C]
 # Local frame, Y forward (toward the hive), Z up, inches. Design pose: nip N, channel tilt 58 deg,
 # preset 70 deg. Pivot P from geometry_check.py (grid search for containment).
 N = (4.0, 5.2)
-P = (-2.25, 5.25)
+P = (-0.75, 4.5)     # rev 4: pivot moved to the containment-searched point (geometry_check.py)
 ALPHA = math.radians(58.0)
 U = (-math.cos(ALPHA), math.sin(ALPHA))               # up-and-back along the channel
-S_TOP = (N[0] + 10.95 * U[0], N[1] + 10.95 * U[1])     # [C] cap centre, just past the channel top (s = 10.8)
+S_TOP = (N[0] + 11.15 * U[0], N[1] + 11.15 * U[1])     # [C] cap centre at the top of the walled channel (s = 11.0)
 CHAN_LEN = 12.4                                       # [C] internal length for 4 balls (concept text, one value)
-MAG_C = (N[0] + 4.6 * U[0], N[1] + 4.6 * U[1])        # [C] magazine centre: channel from s = -1.6 to 10.8
+MAG_C = (N[0] + 6.0 * U[0], N[1] + 6.0 * U[1])        # [C] walled magazine centre: s = 1.0 to 11.0 (relief below)
 BALL_C = (N[0] + 4.2 * U[0], N[1] + 4.2 * U[1])       # [C] four balls, s = 0 .. 8.4, centroid 4.2
 # rev 4: wheel centres are 2.46 in BEHIND the nip along the exit (ball tangent to both wheels):
 # W = N - sqrt((R_wheel + R_ball)^2 - (CENTRES/2)^2) * e, e = (cos 70, sin 70)
@@ -108,6 +108,7 @@ CARRIAGE = [
     ("captive flip cap, 75 g [printed list]", 0.075, (S_TOP[0], S_TOP[1])),
     ("gate pawl and arm, 2 x 25 g [printed list]", 0.050, N),
     ("gate servo REV-41-3334 [A 0.10 kg]", 0.10, (0.9, 4.4)),
+    ("carriage web and pivot gear 45T [A 0.05 kg]", 0.05, (-0.55, 4.5)),
 ]
 SWEEP = [70.0 + d for d in (-5.5, -2.75, 0.0, 2.75, 5.5)]             # presets 64.5 .. 75.5 deg [geometry_check]
 
@@ -166,8 +167,8 @@ def main():
           f"share {elev_nm / elev_stall_hub:.2f}")
     print("\n=== gate: REV-41-3334, direct ===")
     line("gate", GATE_RPM, gate_free, gate_nm, gate_stall, f"[C] column of 4 balls at the steepest tilt: {gate_nm:.3f} N m")
-    print("\nratios and counts: drive 2 x 2 cartridges (84/29 and 68/13), launcher 1 x 84/29; "
-          "3 kits give 3 x 84/29 and 3 x 68/13")
+    print("\nratios and counts: drive 2 x 2 cartridges (84/29 and 68/13), launcher 2 x 1 cartridge (84/29); "
+          "4 x 84/29 needed (starter kit gives 3: buy one more kit), 2 x 68/13 (3 given)")
 
 
 if __name__ == "__main__":

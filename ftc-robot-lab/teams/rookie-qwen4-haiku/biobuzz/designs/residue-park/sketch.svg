@@ -46,27 +46,27 @@
 <text x="240.0" y="582.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">launch spot — centre (−12.75,−64) [A]; rear 0.5 in</text>
 <text x="240.0" y="595.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">off −Y wall; match_model's −67 would put a 15-in robot</text>
 <text x="240.0" y="608.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">through the wall (wall at Y=−72, field.md GARDEN)</text>
-<line x1="323.0" y1="534.0" x2="108.0" y2="134.0" stroke="#369" stroke-width="1.4" stroke-dasharray="7,4"/>
-<line x1="108.0" y1="134.0" x2="115.7" y2="138.6" stroke="#369" stroke-width="1.4"/>
-<line x1="108.0" y1="134.0" x2="107.6" y2="143.0" stroke="#369" stroke-width="1.4"/>
-<text x="190.0" y="330.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">park route 9.5 ft</text>
-<text x="190.0" y="343.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">launch → zone [C]</text>
+<line x1="323.0" y1="534.0" x2="114.0" y2="134.0" stroke="#369" stroke-width="1.4" stroke-dasharray="7,4"/>
+<line x1="114.0" y1="134.0" x2="121.7" y2="138.7" stroke="#369" stroke-width="1.4"/>
+<line x1="114.0" y1="134.0" x2="113.5" y2="143.0" stroke="#369" stroke-width="1.4"/>
+<text x="190.0" y="330.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">park route 9.4 ft</text>
+<text x="190.0" y="343.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">launch → park spot [C]</text>
 <line x1="323.0" y1="502.0" x2="323.0" y2="332.0" stroke="#d00" stroke-width="2" stroke-dasharray="6,4"/>
 <line x1="323.0" y1="332.0" x2="327.6" y2="339.7" stroke="#d00" stroke-width="2"/>
 <line x1="323.0" y1="332.0" x2="318.4" y2="339.7" stroke="#d00" stroke-width="2"/>
 <text x="270.0" y="444.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#d00">ball path (plan)</text>
-<circle cx="315.0" cy="518.0" r="7.1" fill="#ddf" stroke="#036" stroke-width="1.4"/>
-<circle cx="331.0" cy="518.0" r="7.1" fill="#ddf" stroke="#036" stroke-width="1.4"/>
+<circle cx="315.0" cy="521.4" r="7.1" fill="#ddf" stroke="#036" stroke-width="1.4"/>
+<circle cx="331.0" cy="521.4" r="7.1" fill="#ddf" stroke="#036" stroke-width="1.4"/>
 <rect x="316.8" y="518.0" width="12.4" height="26.3" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4,3"/>
-<rect x="312.6" y="507.6" width="20.8" height="20.8" fill="none" stroke="#060" stroke-width="1" stroke-dasharray="4,3"/>
-<line x1="323.0" y1="508.0" x2="323.0" y2="518.0" stroke="#000" stroke-width="1.2"/>
-<line x1="318.0" y1="513.0" x2="328.0" y2="513.0" stroke="#000" stroke-width="1.2"/>
-<line x1="323.0" y1="505.6" x2="323.0" y2="493.6" stroke="#d00" stroke-width="1.6"/>
-<line x1="323.0" y1="493.6" x2="327.6" y2="501.3" stroke="#d00" stroke-width="1.6"/>
-<line x1="323.0" y1="493.6" x2="318.4" y2="501.3" stroke="#d00" stroke-width="1.6"/>
+<rect x="307.1" y="513.2" width="31.8" height="21.2" fill="none" stroke="#060" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="323.0" y1="511.0" x2="323.0" y2="521.0" stroke="#000" stroke-width="1.2"/>
+<line x1="318.0" y1="516.0" x2="328.0" y2="516.0" stroke="#000" stroke-width="1.2"/>
+<line x1="323.0" y1="511.2" x2="323.0" y2="499.2" stroke="#d00" stroke-width="1.6"/>
+<line x1="323.0" y1="499.2" x2="327.6" y2="506.9" stroke="#d00" stroke-width="1.6"/>
+<line x1="323.0" y1="499.2" x2="318.4" y2="506.9" stroke="#d00" stroke-width="1.6"/>
 <text x="78.0" y="552.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">flywheels side by side along X̂ (centres 4.0 [A]);</text>
-<text x="78.0" y="565.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">rim gap 0.46 blocks double feed [C]; pivot local Y −2.25</text>
-<line x1="250.0" y1="548.0" x2="309.0" y2="514.0" stroke="#888" stroke-width="0.8"/>
+<text x="78.0" y="565.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">rim gap 0.46 blocks double feed; no gears [C]</text>
+<line x1="250.0" y1="548.0" x2="309.0" y2="517.4" stroke="#888" stroke-width="0.8"/>
 <text x="365.0" y="548.0" font-family="sans-serif" font-size="8" font-weight="normal" text-anchor="start" fill="#555">magazine footprint (plan);</text>
 <text x="365.0" y="560.0" font-family="sans-serif" font-size="8" font-weight="normal" text-anchor="start" fill="#555">channel rises up-back 58°</text>
 <text x="520.0" y="128.0" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#333">SIDE VIEW (looking along +X)</text>
@@ -82,25 +82,25 @@
 <circle cx="542.0" cy="422.9" r="7.1" fill="#fff" stroke="#444" stroke-width="1.2"/>
 <circle cx="592.0" cy="422.9" r="7.1" fill="#fff" stroke="#444" stroke-width="1.2"/>
 <circle cx="556.0" cy="422.9" r="7.1" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="3,2"/>
-<polygon points="589.4,408.8 566.6,363.0 555.5,368.5 578.3,414.4" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
-<polygon points="588.8,403.0 557.7,362.4 547.8,370.0 579.0,410.6" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
-<polyline points="583.9,411.6 583.9,411.4 583.9,411.2 583.9,411.0 583.9,410.8 583.9,410.6 584.0,410.4 584.0,410.2 584.0,410.0 584.0,409.8 584.0,409.6 584.0,409.4 584.0,409.2 584.0,409.0 584.0,408.8 584.0,408.6 584.0,408.4 584.0,408.2 584.0,408.0 584.0,407.8 584.0,407.6 583.9,407.4 583.9,407.2 583.9,407.0 583.9,406.8" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="554.0" y1="409.0" x2="564.0" y2="409.0" stroke="#000" stroke-width="1.2"/>
-<line x1="559.0" y1="404.0" x2="559.0" y2="414.0" stroke="#000" stroke-width="1.2"/>
-<polygon points="589.3,405.9 562.1,362.5 551.6,369.1 578.7,412.5" fill="#fff" stroke="#000" stroke-width="1.6"/>
-<polygon points="562.1,362.5 554.1,362.0 551.6,369.1" fill="none" stroke="#000" stroke-width="2.0"/>
-<circle cx="551.6" cy="369.1" r="2.2" fill="#000" stroke="#000" stroke-width="1"/>
+<polygon points="589.7,408.3 569.8,368.4 558.7,373.9 578.6,413.8" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+<polygon points="588.6,403.6 561.4,368.2 551.6,375.8 578.7,411.2" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+<polyline points="584.2,411.0 584.2,410.9 584.2,410.7 584.2,410.6 584.1,410.4 584.1,410.3 584.1,410.1 584.1,410.0 584.1,409.8 584.1,409.7 584.0,409.5 584.0,409.4 584.0,409.2 584.0,409.0 584.0,408.9 583.9,408.7 583.9,408.6 583.9,408.4 583.8,408.3 583.8,408.1 583.8,408.0 583.7,407.8 583.7,407.7 583.7,407.5 583.6,407.4" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="560.0" y1="412.0" x2="570.0" y2="412.0" stroke="#000" stroke-width="1.2"/>
+<line x1="565.0" y1="407.0" x2="565.0" y2="417.0" stroke="#000" stroke-width="1.2"/>
+<polygon points="589.3,405.9 565.6,368.1 555.1,374.7 578.7,412.5" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<polygon points="565.6,368.1 557.6,362.0 555.1,374.7" fill="none" stroke="#000" stroke-width="2.0"/>
+<circle cx="555.1" cy="374.7" r="2.2" fill="#000" stroke="#000" stroke-width="1"/>
 <circle cx="580.6" cy="403.8" r="5.6" fill="#ffd" stroke="#a80" stroke-width="1"/>
 <circle cx="574.4" cy="393.8" r="5.6" fill="#ffd" stroke="#a80" stroke-width="1"/>
 <circle cx="568.1" cy="383.8" r="5.6" fill="#ffd" stroke="#a80" stroke-width="1"/>
 <circle cx="561.8" cy="373.8" r="5.6" fill="#ffd" stroke="#a80" stroke-width="1"/>
-<circle cx="584.0" cy="409.2" r="7.9" fill="none" stroke="#036" stroke-width="1" stroke-dasharray="3,2"/>
-<circle cx="584.0" cy="409.2" r="7.1" fill="#ddf" stroke="#036" stroke-width="1.4"/>
-<line x1="579.5" y1="410.8" x2="588.5" y2="407.6" stroke="#036" stroke-width="1"/>
+<circle cx="580.6" cy="418.5" r="7.9" fill="none" stroke="#036" stroke-width="1" stroke-dasharray="3,2"/>
+<circle cx="580.6" cy="418.5" r="7.1" fill="#ddf" stroke="#036" stroke-width="1.4"/>
+<line x1="576.1" y1="420.1" x2="585.1" y2="416.8" stroke="#036" stroke-width="1"/>
 <line x1="584.0" y1="409.2" x2="587.1" y2="400.7" stroke="#d00" stroke-width="1.6"/>
 <line x1="587.1" y1="400.7" x2="588.8" y2="409.6" stroke="#d00" stroke-width="1.6"/>
 <line x1="587.1" y1="400.7" x2="580.1" y2="406.4" stroke="#d00" stroke-width="1.6"/>
-<rect x="573.6" y="398.8" width="20.8" height="20.8" fill="none" stroke="#060" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="567.6" y="410.0" width="21.2" height="16.6" fill="none" stroke="#060" stroke-width="1" stroke-dasharray="4,3"/>
 <line x1="598.0" y1="430.0" x2="598.0" y2="360.0" stroke="#036" stroke-width="1.2" stroke-dasharray="5,3"/>
 <polygon points="584.0,409.2 596.0,377.4 607.9,347.7 619.9,320.1 631.9,294.7 643.8,271.4 655.8,250.2 667.7,231.1 679.7,214.1 691.7,199.3 703.6,186.6 715.6,176.0 727.6,167.6 739.5,161.2 751.5,157.0 763.5,154.9 775.4,154.9" fill="none" stroke="#d00" stroke-width="2" stroke-dasharray="6,4"/>
 <line x1="739.5" y1="161.2" x2="775.4" y2="154.9" stroke="#d00" stroke-width="2"/>
@@ -130,17 +130,17 @@
 <text x="516.0" y="411.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">carriage about pivot P; shoot preset 70°,</text>
 <text x="516.0" y="424.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">trim window 64.5..75.5° [C/A]; dashed =</text>
 <text x="516.0" y="437.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">extreme poses; tilt floor 52.5° ≥ 45° [C]</text>
-<line x1="514.0" y1="428.0" x2="559.0" y2="409.0" stroke="#888" stroke-width="0.8"/>
-<text x="516.0" y="450.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">module envelope 5.2 sq at the nip [A]; muzzle</text>
-<text x="516.0" y="463.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">local +4.0 → ball crosses front face at</text>
-<text x="516.0" y="476.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">Z 12.3 / 14.4 / 17.9 (θ 64.5/70/75.5) [C]:</text>
-<text x="516.0" y="489.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">clears module top (7.8) by ≥ 3.0 in</text>
-<line x1="514.0" y1="456.0" x2="594.4" y2="409.2" stroke="#888" stroke-width="0.8"/>
+<line x1="514.0" y1="428.0" x2="565.0" y2="412.0" stroke="#888" stroke-width="0.8"/>
+<text x="516.0" y="450.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">module box Y −0.1..5.2, Z 0.85..5.0 [C/A]; the</text>
+<text x="516.0" y="463.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">ball crosses front face at Z 12.3 / 14.4 /</text>
+<text x="516.0" y="476.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">17.9 (θ 64.5/70/75.5) [C]; clears module</text>
+<text x="516.0" y="489.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">top (5.0) by ≥ 5.8 in</text>
+<line x1="514.0" y1="456.0" x2="588.8" y2="418.5" stroke="#888" stroke-width="0.8"/>
 <text x="606.0" y="370.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">twin 90 mm traction wheels side by side along</text>
-<text x="606.0" y="383.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">X̂ — side view: one circle at the nip; centres</text>
-<text x="606.0" y="396.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">4.0 [A]; rim gap 0.46 in [S/C] blocks double</text>
-<text x="606.0" y="409.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">feed; throat 3.4×3.4 [A]; gate pawl meters 1 [S]</text>
-<line x1="604.0" y1="384.0" x2="592.0" y2="405.2" stroke="#888" stroke-width="0.8"/>
+<text x="606.0" y="383.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">X̂ — side view: one circle, centre 2.46 in behind</text>
+<text x="606.0" y="396.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">the nip (Y 3.16, Z 2.89); rim gap 0.46 in [S/C]</text>
+<text x="606.0" y="409.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">blocks double feed; throat 3.4×3.4 [A]; pawl [S]</text>
+<line x1="604.0" y1="384.0" x2="588.6" y2="414.5" stroke="#888" stroke-width="0.8"/>
 <text x="604.0" y="424.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">envelope 15 × 17.5 [A]; nothing deploys outside (robot-23)</text>
 <text x="528.0" y="446.0" font-family="sans-serif" font-size="8" font-weight="normal" text-anchor="start" fill="#444">wall — height unknown [gaps #12]</text>
 <line x1="536.0" y1="440.0" x2="526.0" y2="412.0" stroke="#888" stroke-width="0.8"/>
@@ -163,7 +163,7 @@
 <line x1="532.0" y1="633.0" x2="560.0" y2="633.0" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
 <text x="568.0" y="636.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">carriage sweep extremes + muzzle arc; pivot crosshair [C/A]</text>
 <rect x="532.0" y="642.0" width="28.0" height="10.0" fill="none" stroke="#060" stroke-width="1" stroke-dasharray="4,3"/>
-<text x="568.0" y="651.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">module envelope 5.2 sq [A]; blue dashed circle = wheel guard [A]</text>
+<text x="568.0" y="651.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">module box [C/A]; blue dashed circle = wheel guard [A]</text>
 <circle cx="546.0" cy="662.0" r="5.6" fill="#ffd" stroke="#a80" stroke-width="1"/>
 <text x="568.0" y="666.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">POLLEN Ø2.8 nominal ±0.15 [gaps #5] — drawn true size</text>
 <text x="532.0" y="683.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">side view: magazine at true 58° design tilt; flywheels side by side along X̂</text>
