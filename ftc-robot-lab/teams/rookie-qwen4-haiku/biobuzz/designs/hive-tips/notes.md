@@ -202,3 +202,11 @@ every other bought line still has no price → brief-04/09/11 wishes remain unve
 - Setpoint moved 222 → 236 in/s because flight.py with drag puts 222 out at mid drag and 236 in at least and mid drag. The point-mass window [209,235] (no drag) does not include 236; I kept it as a no-drag check only. The geometry script's V_SET is now pinned to 236 with that reason in a comment.
 - No single speed works for all drag cases at 68°. A scan of 55–85° (scratch script, not kept) found no angle where least, mid and most drag windows overlap at either stand. The most-drag fault is left standing as the brief allows; the bench test should measure the real ball's drag before choosing the preset.
 - Needs come from `analysis/needs.py`. Most inputs are assumed (robot mass 9 kg, grip μ 1.0, leg 12 ft in 5 s, gate and sweep loads, pull-out force); the wheel mass 88 g is sourced. The servo spec is at 6 V and the hub gives 5 V, so the S1/S2 torque margin is unverified (unproven #1).
+
+## Layout round
+
+- Hinged S1 cannot open without entering the column or the launcher; any 90° swing about an outlet edge does one or the other. Changed to a sliding blade (servo on −Y). The pushrod and guides are not drawn; the crank is 2.3 in (assumed).
+- Sign moved from the nose to the top face on a post: the nose face is where the FLOWER tube sits at pickup.
+- The pickup ball was placed inside the grip wheel; moved to contact.
+- Column moved 0.4 in up-back to clear the ball on the flywheel. The sketch's column drawing was not redrawn for this 0.4 in shift (under 2 px at 4 px/in).
+- Turn cost (180° each way, about 2.6 s per trip, assumed) is not in the match model; the match model should be checked for it.

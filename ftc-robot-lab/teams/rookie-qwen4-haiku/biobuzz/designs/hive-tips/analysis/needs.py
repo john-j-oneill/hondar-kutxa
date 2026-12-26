@@ -41,10 +41,10 @@ CHUTE_IN_S = 4.0                            # [assumed] surface speed that carri
 PULL_N = 10.0                               # [assumed] worst pull-out force from a FLOWER cubby (gaps #6 unknown)
 
 # ---- servos ----
-GATE_DEG, GATE_S = 60.0, 0.25               # [assumed] S1 gate swing and time, for one meter pulse
+GATE_TRAVEL_IN, GATE_S = 3.6, 0.3           # [assumed] S1 blade slide out of the column outlet (3.15 in outlet + clearance), time for one pulse
+GATE_CRANK_IN = 2.3                         # [assumed] servo horn crank to the pushrod, until stage-4 CAD
 COLUMN_BALLS = 4                            # [sourced] match-51 hold limit
-GATE_ARM_IN = 2.0                           # [assumed] gate pivot to ball contact, until stage-4 CAD
-GATE_MU = 0.5                               # [assumed] sliding friction on the gate
+GATE_MU = 0.5                               # [assumed] sliding friction of the blade under the balls
 GATE_GEOM = 2.0                             # [assumed] margin for unknown geometry
 SWEEP_N, SWEEP_ARM_IN = 2.0, 4.0            # [assumed] jam force on the sweep arm, arm from concept geometry
 SWEEP_DEG, SWEEP_S = 90.0, 0.5              # [assumed] sweep across the chute mouth
@@ -71,10 +71,11 @@ def main():
                            detail=f"spin-up {spin:.3f} Nm, recovery {recover:.4f} Nm, speed drop {dw / w_top:.1%}")
     # intake: wheel speed, and the worst pull-out force at the 1-in wheel
     out["intake"] = dict(rpm=rpm_of(CHUTE_IN_S, 1.0), nm=PULL_N * 0.5 * IN, ratio=1)
-    # S1 gate: swing speed, and the ball load of a full column on the gate
-    hold = COLUMN_BALLS * BALL_KG_HEAVY * G * math.sin(math.radians(45)) * GATE_ARM_IN * IN
-    out["gate"] = dict(rpm=GATE_DEG / GATE_S / 6, nm=hold * (1 + GATE_MU) * GATE_GEOM, ratio=1,
-                       detail=f"hold {hold:.3f} Nm before friction and margin")
+    # S1 gate: crank swing for the slide travel, and the normal load of a full column on the blade
+    swing = GATE_TRAVEL_IN / GATE_CRANK_IN                            # radians
+    normal = COLUMN_BALLS * BALL_KG_HEAVY * G * math.sin(math.radians(45))
+    out["gate"] = dict(rpm=math.degrees(swing) / GATE_S / 6, nm=normal * GATE_MU * GATE_CRANK_IN * IN * GATE_GEOM, ratio=1,
+                       detail=f"swing {math.degrees(swing):.0f} deg, normal {normal:.2f} N")
     # S2 sweep: swing speed, and the jam force at the arm end
     out["sweep"] = dict(rpm=SWEEP_DEG / SWEEP_S / 6, nm=SWEEP_N * SWEEP_ARM_IN * IN, ratio=1)
     for k, v in out.items():

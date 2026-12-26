@@ -26,7 +26,7 @@ the floor, so there is no room for a second wheel; A2 (chosen): one grip wheel b
 printed inclined ramp inside a compliant funnel, feeding an upward chute — simple, one motor, printable;
 A3: passive sweep-in fingers plus a backing motion — rejected: needs a precise reverse from rookie drivers.
 
-**Feed/magazine (B).** B1 (chosen): tilted vertical column, gravity-fed from a top port, servo gate at the
+**Feed/magazine (B).** B1 (chosen): tilted vertical column, gravity-fed from a top port, sliding servo gate at the
 bottom metering one ball onto the flywheel, cap enforcing ≤4; B2: horizontal drum carousel — rejected: extra
 servo, harder to print single-file; B3: no magazine, scoop feeds the flywheel directly — rejected: the hold
 limit would then depend on driver discipline instead of geometry, and pre-loads (match-39) need somewhere
@@ -38,7 +38,7 @@ to live. Full reasoning and rejected drive variants: `notes.md`.
 |---|---|---|---|---|
 | Drive | tank, 3–12 ft legs | two geared motors, one per side, grip wheels | 2× REV-41-1600 + 2× REV-41-1603 cartridges each (68/13 **[sourced dimensions.csv]**) = 27.4:1 → 219 rpm out, 41 in/s no-load, stall 2.87 Nm/motor **[computed]**; overall width 17.57 in **[computed]** from 25 mm tyres **[sourced dimensions.csv REV-41-1267]** | motor port pair (hub takes 2 motors/port **[sourced robot-98]**) |
 | Intake | pull POLLEN out of the FLOWER bottom | 1-in grip wheel on a Core Hex shaft presses the ball against a printed ramp; compliant funnel wraps the opening, a printed hard depth stop caps insertion | mouth 3.3 in tall vs cubby 3.55 (0.25 clear), insertion 3.4 deep; worst-case tolerance math and the T405 measurement plan: geometry checks + unproven #4 **[computed vs sourced field-01/02/55/56/63/64]**; surface speed 6.5 in/s **[computed from sourced 125 rpm, 3.2 Nm]**; opening **width unknown** (gaps #6) | REV-41-1300 Core Hex **[sourced kit CSV; Table 12-1 robot-77 legal — but see unproven #2: Table 12-8 shows REV-14-1300, robot-76/83]** |
-| Magazine | hold ≤4, feed one at a time | tilted column, balls drop from a top feed port, stack under a cap; servo blade gate at the bottom opens one pulse per fire | internal width 3.15 in vs ball 2.8±0.15 **[assumed gaps #5]**; column axis **12.0 in at 45°**, gate Z=7.0, cap top ≈15.8 in **[design K2-corrected; numbers: geometry checks]** — leftover axis ≪ one ball so a 5th cannot seat: match-51 by physical constraint (robot-23) | S1 = REV-41-3334 (kit **[sourced]**); legality spec-based (robot-86/87): **needs datasheet**; hub gives 5 V (robot-91); gate torque demand ≈0.04–0.33 N·m → bench **[computed from assumed friction]** |
+| Magazine | hold ≤4, feed one at a time | tilted column, balls drop from a top feed port, stack under a cap; servo-driven sliding blade at the column outlet slides 3.6 in sideways (−Y) to open for one pulse per fire, then back | internal width 3.15 in vs ball 2.8±0.15 **[assumed gaps #5]**; column axis **12.0 in at 45°**, outlet at Z≈7.0, cap top ≈15.8 in on the axis model and **16.9 in** in the 3D layout after the column moved 0.4 in up-back to clear the ball on the flywheel **[design K2-corrected; numbers: geometry checks, layout.md]** — leftover axis ≪ one ball so a 5th cannot seat: match-51 by physical constraint (robot-23) | S1 = REV-41-3334 (kit **[sourced]**); legality spec-based (robot-86/87): **needs datasheet**; hub gives 5 V (robot-91); gate load: normal 1.66 N from four 60 g balls, friction 0.5, 2.3 in crank, margin 2 → **≈0.10 N·m** at the servo → bench **[computed from assumed friction and crank]** |
 | Jam sweep | clear chute/column hangs | printed arm sweeps the chute mouth; combined with intake reverse; primary jam access is a printed **side clear door** with painted datum lines and one fastener type (driving review) | ~4 in arm from a Z≈8 in pivot → highest sweep point ≈12 in ≤ 17 envelope; max_in = start_in so nothing extends past it at any time **[computed/assumed vs sourced robot-20–23]** | S2 = REV-41-3334 (same datasheet risk; fallback: delete, clear by hand through the clear door) |
 | Launcher | throw through the opening | direct-drive 90 mm grip wheel under a printed hood, fixed 68° throw | setpoint exit **236 in/s** (chosen with `scripts/flight.py`, was 222); point-mass window **[209, 235]** in/s with no drag **[computed]**; with drag the planned speed is in for least and middle drag at both stands, and misses at most drag **[flight.py]**; wheel speed at the setpoint **4241 rpm** for ball efficiency 0.3, under 6000 free **[computed]** | REV-41-1600 direct (encoder socket **[sourced]**) — closed-loop RPM via HD Hex encoder |
 | Electronics | power/control | Control Hub + battery + main switch | hub REV-31-1595 **[sourced robot-150 legal; not in kit CSV → buy]**; battery REV-31-1302 (kit CSV line 36 → buy list, was missing); switch REV-31-1387 on the **rear panel**, accessible and away from wheels/intake/flywheel and pinch hazards **[robot-126]**; wiring isolated from the frame **[robot-129]**, buses colour-coded full length (pos red/yellow/white/brown/black-striped, neg black/blue) **[robot-142/143]**, COTS wires gauge-exempt **[robot-137/138]**, battery per maker instructions **[robot-136]**, power devices/fuses/hub lights visible for inspection **[robot-134]** | — |
@@ -51,7 +51,7 @@ robot uses 4+2, leaving headroom for any later second configuration, which must 
 ## Path of a game piece, and how the driver clears a jam at each step
 
 1. **Setup:** drive team hand-loads exactly 4 pre-load POLLEN into the column top (match-39; score-10/11
-   "in or on ROBOT"; robot-17 lets pre-loads extend outside the start cube — column top ≈15.8 in stays inside
+   "in or on ROBOT"; robot-17 lets pre-loads extend outside the start cube — column top ≈16.9 in (3D layout) stays inside
    the 18-in cube anyway **[computed]**). *Jam: none by definition; if a ball won't pass the cap, it is the
    wrong ball size (gaps #5) — swap balls.*
 2. **FLOWER bottom → scoop:** drive nose-in to the retrieval opening (match-72 allows touching contents;
@@ -62,8 +62,8 @@ robot uses 4+2, leaving headroom for any later second configuration, which must 
    carries the ball over the frame to the feed port at the column top; it drops in under the cap. *Jam: column
    full → the 5th cannot seat (leftover axis ≪ one ball **[computed]**) and bounces back; software inhibits the
    intake while a fire is armed/pulsing; driver opens the clear door and runs S2 + reverse if the chute hangs.*
-4. **Magazine → flywheel:** on FIRE software confirms wheel RPM at setpoint, inhibits the intake, then S1 opens
-   one pulse and one ball drops onto the wheel; the gate stays closed after a pulse until encoder RPM returns to
+4. **Magazine → flywheel:** on FIRE software confirms wheel RPM at setpoint, inhibits the intake, then S1 slides the
+   blade out for one pulse and one ball drops onto the wheel; the gate stays closed after a pulse until encoder RPM returns to
    band, so no second ball drops while one sits on the wheel. *Jam: ball bridges the gate → second pulse (legal
    only while the count stays ≤4, match-51); if still stuck, S2 sweep with the wheel off.*
 5. **Flywheel → CELL opening:** hood throws at 68° from a tail-to-wall park ≈3.0 ft beyond the opening's lower
@@ -76,6 +76,14 @@ robot uses 4+2, leaving headroom for any later second configuration, which must 
    corridor (hive ends X=−24.7 **[computed]**), across ≈12 ft — never assume an under-frame pass (gaps #10).
    *Jam: a shoved park is recoverable by re-approaching (gaps #4/#8).*
 
+**Turns in a collect-and-launch trip (added after the 3D layout):** the robot parks facing the field with the
+launcher at the nose (spot A). To reach the FLOWER it turns 180° on the way (pickup_halfway at 90°, pickup at 180°,
+after a 36.75 in sideways leg along the audience wall). To launch again it turns 180° back (repark_halfway at 0°).
+Each 180° turn is 26.1 in of wheel travel per side (π × 8.3 in, the wheel centres' distance from the middle)
+**[computed]**: 0.64 s at the 41 in/s no-load speed **[computed]**, about 1.3 s with acceleration and rookie steering
+(assumed ×2). **Cycle-time effect:** two turns add about 2.6 s to each collect-and-launch trip (assumed), on top of
+the drive legs. The match model's cycle estimates must include this; it is not in the drive_s figure.
+
 **Driver jam triage order (driving review):** stop firing → intake reverse momentary → open the side clear
 door and look (datum lines show where the ball should be) → S2 sweep + reverse → hand-clear with the door open.
 The clear door, not the sweep arm, is the primary access; S2 only reaches what the door exposes.
@@ -87,7 +95,8 @@ The clear door, not the sweep arm, is the primary access; S2 only reaches what t
 door first, sweep second). **By software:** RPM closed-loop to the driver's preset, gate pulse metering with
 intake inhibited while arming/pulsing and the gate held closed after a pulse until RPM returns to band, intake
 on/off + reverse momentary, S2 sweep on a button, T-minus launcher/feed inhibit. No vision processing on this
-robot. The driver station shows RPM-at-setpoint and gate state so the driver can see why a pulse is withheld.
+robot. The driver station shows RPM-at-setpoint and gate state so the driver can see why a pulse is withheld. The turns in
+the trip above (about 2.6 s, assumed) are part of each cycle.
 
 ## AUTO and end-of-match plan
 
@@ -114,7 +123,7 @@ concept books no PARK points.
   compliant funnel + depth stop + measure a real FLOWER at T405 before the final print (gaps #6).
 - **Magazine (K2-corrected):** the old script computed rise as N·d·cos²(tilt) — a sin/cos swap that held only 3
   balls at the drawn geometry. Axis 12.0 in @ 45° → worst-case band 4×(2.8+0.15) = 11.8 in (margin 0.2), rise and
-  run 8.49 in each ≤ 17.0, cap top = 7.0 + 8.49 + 0.3 = **15.8 in** ≤ 17 envelope **[computed]**; leftover axis
+  run 8.49 in each ≤ 17.0, cap top = 7.0 + 8.49 + 0.3 = **15.8 in** on the axis model, **16.9 in** in the 3D layout (bounding box, cap corner) ≤ 17 envelope **[computed]**; leftover axis
   with 4 seated is 0.2–0.8 in ≪ one ball → a 5th cannot seat: match-51/G407 by geometry, not software.
 - **Chute vs bed (K2):** scoop-lip-to-port length ≈14.6 in = **371 mm > 256 mm bed** (printer.json) — split
   into two ~211 mm sections with a 1-in lap joint, datum line across the joint, one fastener type; climb angle
@@ -143,21 +152,27 @@ concept books no PARK points.
 - **Motor and servo needs** (`analysis/needs.py`; the script shows each job's basis): drive 155 rpm and 1.99 N·m
   per motor at the wheel (12 ft leg in 5 s, 9 kg, grip μ 1.0 — **assumed**; wheel mass 88 g **sourced**);
   launcher 4241 rpm and 0.04 N·m (spin-up in 1 s, recovery between balls in 0.25 s, heaviest ball **assumed**);
-  intake 76 rpm and 0.13 N·m (4 in/s chute speed, 10 N pull-out — **assumed**, gaps #6); S1 gate 40 rpm and 0.26 N·m
-  (60° in 0.25 s, four 60 g balls on the gate with friction and a 2 in arm — **assumed**); S2 sweep 30 rpm and
+  intake 76 rpm and 0.13 N·m (4 in/s chute speed, 10 N pull-out — **assumed**, gaps #6); S1 slide gate 50 rpm and 0.10 N·m
+  (90° crank swing for 3.6 in of slide in 0.3 s, four 60 g balls with friction 0.5, 2.3 in crank, margin 2 — **assumed**); S2 sweep 30 rpm and
   0.21 N·m (2 N jam at 4 in — **assumed**). All fit their spec at the gearing in `concept.json`; the servo spec is
   at 6 V, and the hub gives 5 V (unproven #1).
 - **Launcher rpm:** at 236 in/s the wheel needs 1496 / 2393 / 4241 rpm for ball efficiencies 0.8 / 0.5 / 0.3 — all under 6000 free **[computed]**.
+- **3D layout (`scripts/layout.py`, `layout.md`):** six poses (start, full, pickup_halfway, pickup, repark_halfway,
+  spot_B); 71 parts, 30 with assumed sizes. Size 17.0 × 17.6 × 16.9 in, within the 18 in start cube and the
+  declared 17.6 × 17.0 × 17.0 **[computed]**. **0 problems** after the K4 round: the S1 gate now slides out instead of
+  hinging into the launcher; the nose sign moved to the top face; the pickup ball sits at its contact with the grip
+  wheel; the magazine column moved 0.4 in up-back so the front wall clears the ball on the flywheel. No overlap is
+  allowed by a shared joint except the listed real joints (omni axles through brackets, intake shaft through its
+  wheel and funnel wall, S1 horn on the servo output).
 
 ## How it's built
 
 **Printed (Bambu P2S, bed 256 mm ≈ 10.04 in → every part splits to fit):** chassis plate quadrants ×4, drive
 mounts ×4, scoop body halves ×2 (compliant funnel + hard depth stop), feed chute **2 sections** + lap joint,
 magazine side-wall sections ×4, floor + gate housing + top cap ×1, **side clear door ×1** (painted datum lines,
-one fastener type), S1 blade ×1, S2 sweep arm ×1, hood halves ×2, flywheel backplate ×1, hub/battery tray ×1,
-switch plate ×1, switch-cutout test coupon ×1, team signs ×2. Total ≈2.2 kg **[assumed]**.
-**Signs (R401–R403 [sourced robot-53–69]):** two printed panels on adjacent faces ≥90° apart — nose face and
-−X side (top face is the legal fallback if a panel fouls the scoop or launch path at stage-4 CAD); each a solid
+one fastener type), S1 sliding blade ×1 (runs in printed guides on the floor, not in the layout), S2 sweep arm ×1, hood halves ×2, flywheel backplate ×1, hub/battery tray ×1,
+switch plate ×1, switch-cutout test coupon ×1, team signs ×2, top-sign post ×1 (13.4 in, ≈25 g **[assumed]**). Total ≈2.2 kg **[assumed]**.
+**Signs (R401–R403 [sourced robot-53–69]):** two printed panels on adjacent faces ≥90° apart — **top face** (on the post, so it stays out of the FLOWER at pickup; the nose face sat inside the FLOWER tube in the layout, 0.72 cu in) and the **left side face (+Y)**; each a solid
 opaque alliance-colour rectangle ≥6.5 × 2.5 in with white Arabic-numeral team number ≈2.25 in tall, ≥0.25 in
 margin, not stacked, unpowered, frame-supported, readable ≥12 ft. Two filament changes or paint — assumed within
 the 40 g sign allowance.
@@ -166,6 +181,21 @@ extrusions; **not in the kit, must buy:** 4× REV-41-1603 cartridges, 1× extra 
 REV-31-1595 hub, REV-31-1387 switch, **REV-31-1302 battery (kit CSV line 36 — added in K2, was missing from
 the buy list)**, test balls am-5851/am-5852, filament. No price exists anywhere in the workspace → every bought
 line says "needs price"; brief-04/09/11 cost wishes are unverifiable here.
+**Positions for the parts the layout placed (decided here):** all taken as placed unless stated.
+- Four passive omni wheels (Ø3.54, 0.59 wide) at X ±5.2, Y ±8.4, Z 1.77; brackets at Y ±7.3, axles through them.
+  Accepted. Their bracket-to-chassis fixing is not in the layout (stage-4 CAD).
+- Two driven grip wheels at X 0, Y ±8.3, Z 1.77 with the drive motors at Y ±5.5 (axis along Y); side rails at Y ±4.55,
+  Z 2.95, 12 in long; drive mounts at Y ±3.05. Accepted.
+- Flywheel backplate (ball rest) at X 4.0, Z 4.2, behind the launcher wheel. Accepted.
+- **S1 changed:** a sliding blade across the column outlet (not a hinge) on the −Y side. Servo at (2.5, −7.2, 7.0),
+  horn at its output, 2.3 in crank and pushrod to the blade (pushrod not modelled). Gate housing: none; the blade and
+  the floor make the outlet.
+- S2 servo at (0.5, 5.8, 8.0) and sweep arm (3.6, 5.8, 8.0), 4 in long. Accepted (pivot Z 8 in).
+- Intake ramp: the printed funnel halves, not a separate part. Accepted.
+- Pickup ball: centre 1.9 in from the grip-wheel axle (1.4 ball + 0.5 wheel radius), X 9.5, Z 1.5 — at contact,
+  not penetrating.
+- Top sign: 2.5 × 6.5 × 0.1 in at X −7.2, Z 16.65, on a 0.6 in post at (−7.5, 3.5) standing on the deck plate. Replaces the nose sign.
+
 **Wiring practice (assembly):** follow the Electronics row's rules **[robot-129/134/136/137/138/142/143]**.
 **Assembly order (fits brief-03, ~4–5 two-hour practices):** (1) chassis quadrants + drive base + wheels;
 (2) switch-cutout coupon first (per dimensions.csv note), then panels, hub/battery/switch wiring on the rear
@@ -177,7 +207,7 @@ flywheel, RPM tune on the bench, then ~20 launches into a mock CELL at the true 
 ## What's unproven, worst first (each with a cheap test)
 
 1. **REV-41-3334 legality/power/torque** — no datasheet in the workspace; hub rail is 5 V **[robot-91]** while
-   specs quote 6 V **[robot-86/87]**; gate demand ≈0.04–0.33 N·m **[computed from assumed friction]**; both
+   specs quote 6 V **[robot-86/87]**; gate demand ≈0.10 N·m **[computed from assumed friction and crank]**; both
    servos on one rail → brownout risk. Test: get the datasheet, bench stall current + gate torque, run S1+S2
    together on the hub rail. Fallbacks: S1 only (hand-clear via the door), print-only blade variants.
 2. **Gearmotor legality + part-number mismatch** — Table 12-1 vs Table 12-8's REV-14-1300 Core Hex vs the kit's
@@ -239,4 +269,12 @@ flywheel, RPM tune on the bench, then ~20 launches into a mock CELL at the true 
 - Launch setpoint 222 → 236 in/s (flight.py: in for least and middle drag at both stands); point-mass window now shown as a no-drag check only. Setpoint change moved `analysis/geometry_checks.py` (`V_SET` pinned to 236) and the sketch's trajectory and labels.
 - Spec, ratio, needs_rpm and needs_nm added for all 4 motors and 2 servos; computed by `analysis/needs.py`; the check (`scripts/check_concept.py`) passes with 0 problems.
 - **Left standing:** flight.py exits 1 on the most-drag case at both stands (no speed works for all drag cases; see Geometry checks and unproven #3).
+
+**Layout round (3D layout check, K4):**
+- S1 gate changed from a hinged blade to a sliding blade on the −Y side: the hinge swing hit the launcher wheel, motor and backplate, and any hinge swing either enters the column or the launcher. Gate torque, speed, servo position and text updated.
+- Nose sign moved to the top face on a post (the nose face sat inside the FLOWER tube at pickup, 0.72 cu in). The sign is now on the top and the left side (+Y) face.
+- Pickup ball moved to its contact point with the grip wheel (it had penetrated the wheel and grazed the intake shaft).
+- Magazine column moved 0.4 in up-back, which clears the ball on the flywheel by the front wall (0.03 cu in graze). Cap top now 16.9 in (layout bounding box).
+- The 180° turn between park and pickup (and back) is now stated, with its cycle-time cost.
+- Positions for the parts the layout had placed are decided above; no ok_with allowances added except the real joints named there.
 

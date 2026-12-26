@@ -553,8 +553,8 @@
     "body"
    ],
    "ok_with": {
-    "intake wheel": "shaft runs into the wheel hub",
-    "scoop half L": "shaft passes through the funnel wall"
+    "scoop half L": "shaft passes through the funnel wall",
+    "intake grip wheel": "shaft runs into the wheel hub"
    }
   },
   {
@@ -620,9 +620,9 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    8.9,
-    0,
-    1.4
+    9.5,
+    0.0,
+    1.5
    ],
    "basis": "sourced",
    "color": "#ffd60a",
@@ -630,11 +630,7 @@
    "moves": [
     "body"
    ],
-   "ok_with": {
-    "intake grip wheel": "grip wheel bears on the ball",
-    "scoop half L": "funnel squeezes the ball",
-    "scoop half R": "funnel squeezes the ball"
-   }
+   "ok_with": {}
   },
   {
    "name": "chute floor",
@@ -716,9 +712,9 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    0.25,
+    -0.033,
     1.675,
-    11.25
+    11.533
    ],
    "basis": "computed",
    "color": "#e9a23b",
@@ -741,9 +737,9 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    0.25,
+    -0.033,
     -1.675,
-    11.25
+    11.533
    ],
    "basis": "computed",
    "color": "#e9a23b",
@@ -766,9 +762,9 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    1.434,
-    0,
-    12.434
+    1.151,
+    0.0,
+    12.717
    ],
    "basis": "computed",
    "color": "#e9a23b",
@@ -791,9 +787,9 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    -0.934,
-    0,
-    10.066
+    -1.217,
+    0.0,
+    10.349
    ],
    "basis": "computed",
    "color": "#e9a23b",
@@ -816,9 +812,9 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    -3.922,
+    -4.205,
     0.0,
-    15.422
+    15.705
    ],
    "basis": "computed",
    "color": "#e9a23b",
@@ -841,9 +837,9 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    4.422,
+    4.139,
     0.0,
-    7.078
+    7.361
    ],
    "basis": "assumed",
    "color": "#e9a23b",
@@ -861,18 +857,16 @@
     "gate",
     "body"
    ],
-   "ok_with": {
-    "magazine wall (rear)": "hinge end of the blade at the wall corner"
-   }
+   "ok_with": {}
   },
   {
    "name": "S1 gate servo",
    "group": "servo",
    "shape": "box",
    "at": [
-    3.167,
-    -2.2,
-    5.823
+    2.5,
+    -7.2,
+    7.0
    ],
    "basis": "assumed",
    "color": "#2255aa",
@@ -890,9 +884,9 @@
    "group": "servo",
    "shape": "box",
    "at": [
-    3.167,
-    -1.69,
-    5.823
+    2.5,
+    -6.695,
+    7.0
    ],
    "basis": "assumed",
    "color": "#2255aa",
@@ -905,9 +899,7 @@
     "body"
    ],
    "ok_with": {
-    "S1 gate blade": "horn bolts to the blade",
-    "S1 gate servo": "horn on the servo output",
-    "magazine wall (side) R": "hinge pin passes through the wall corner"
+    "S1 gate servo": "horn on the servo output"
    }
   },
   {
@@ -915,9 +907,9 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    3.291,
+    3.008,
     0.0,
-    8.209
+    8.492
    ],
    "basis": "sourced",
    "color": "#ffd60a",
@@ -931,9 +923,9 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    1.311,
+    1.028,
     0.0,
-    10.189
+    10.472
    ],
    "basis": "sourced",
    "color": "#ffd60a",
@@ -947,9 +939,9 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    -0.669,
+    -0.952,
     0.0,
-    12.169
+    12.452
    ],
    "basis": "sourced",
    "color": "#ffd60a",
@@ -963,9 +955,9 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    -2.649,
+    -2.932,
     0.0,
-    14.149
+    14.432
    ],
    "basis": "sourced",
    "color": "#ffd60a",
@@ -1111,20 +1103,40 @@
    ]
   },
   {
-   "name": "team sign (nose)",
+   "name": "top sign post",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.6,
+    13.4
+   ],
+   "at": [
+    -7.5,
+    3.5,
+    9.9
+   ],
+   "basis": "assumed",
+   "color": "#e9a23b",
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "team sign (top)",
    "group": "sign",
    "shape": "box",
    "at": [
-    8.45,
-    0,
-    10.5
+    -7.2,
+    0.0,
+    16.65
    ],
    "basis": "assumed",
    "color": "#ffffff",
    "size": [
-    0.1,
+    2.5,
     6.5,
-    2.5
+    0.1
    ],
    "moves": [
     "body"
@@ -1427,15 +1439,20 @@
   "full": {
    "moves": {
     "gate": {
+     "move": [
+      0,
+      -3.6,
+      0
+     ],
      "rot": [
       0,
-      90,
+      0,
       0
      ],
      "about": [
-      3.167,
       0,
-      5.823
+      0,
+      0
      ]
     }
    },

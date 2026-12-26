@@ -42,13 +42,13 @@
  ],
  "servos": [
   {
-   "job": "S1 magazine feed gate: meters one ball per fire pulse, blocks the column otherwise",
+   "job": "S1 magazine feed gate: sliding blade (servo crank + pushrod), slides out for one ball per fire pulse, blocks the column otherwise",
    "qty": 1,
    "part": "REV-41-3334 Smart Robot Servo V2 (kit qty 3; legality is spec-based robot-86/87 - 6 V power/stall-current not in workspace, needs datasheet; hub gives servos 5V, robot-91)",
    "spec": "REV-41-3334",
    "ratio": 1,
-   "needs_rpm": 40,
-   "needs_nm": 0.26
+   "needs_rpm": 50,
+   "needs_nm": 0.1
   },
   {
    "job": "S2 jam sweep: printed arm clears chute/column hangs; used with intake reverse",
@@ -61,10 +61,10 @@
   }
  ],
  "path": [
-  "SETUP: drive team hand-loads exactly 4 pre-load POLLEN into the magazine column (score-10/11 in or on ROBOT; match-39; robot-17 lets pre-loads extend outside the start cube - column top ~15.8 in stays inside the 18-in cube anyway)",
+  "SETUP: drive team hand-loads exactly 4 pre-load POLLEN into the magazine column (score-10/11 in or on ROBOT; match-39; robot-17 lets pre-loads extend outside the start cube - column top ~16.9 in (3D layout) stays inside the 18-in cube anyway)",
   "FLOWER bottom -> intake scoop: 1-in grip wheel against a printed ramp pulls staged POLLEN out of the retrieval opening (match-71: POLLEN only, from the bottom only; match-72: driving in and touching contents is legal); pull-out force unproven (gaps #6)",
   "intake -> magazine column: a printed chute (two ~211 mm sections with a 1-in lap joint - one piece measured 282 mm exceeds the 256 mm bed, printer.json) carries each ball from the scoop up and over the frame and drops it through a feed port at the TOP of the tilted column; the column axis is 12.0 in at 45 deg from vertical [computed], so the worst-case 4-ball band 4 x (2.8+0.15) = 11.8 in fits with 0.2 in to spare and the leftover axis (0.2-0.8 in) is far less than one ball - a 5th cannot seat under the top cap, so match-51/G407 (<=4 controlled) is enforced by geometry, not software (robot-23 requires physical constraint)",
-  "magazine -> flywheel pocket: on a fire command software confirms wheel RPM at setpoint via the HD Hex encoder, inhibits the intake, then S1 opens one pulse and one ball drops onto the wheel; after the pulse the gate stays closed until encoder RPM returns to the setpoint band so no second ball is dropped while one sits on the wheel (momentary-5th risk, G407/match-51); residual double-feed bridging is a bench test item",
+  "magazine -> flywheel pocket: on a fire command software confirms wheel RPM at setpoint via the HD Hex encoder, inhibits the intake, then S1 slides the blade out for one pulse and one ball drops onto the wheel; after the pulse the gate stays closed until encoder RPM returns to the setpoint band so no second ball is dropped while one sits on the wheel (momentary-5th risk, G407/match-51); residual double-feed bridging is a bench test item",
   "flywheel -> CELL opening: hood throws at ~68 deg from a tail-to-wall park ~3.0 ft from the opening lower edge; computed exit-speed setpoint 236 in/s (flight.py: in for least and middle drag; point-mass window [209,235]) crosses the 20 x 14 in plane; launching into the upward-facing CELL is the only permitted way to move the hive (match-67/G417)",
   "CELL -> score: landed POLLEN counts toward the TIP threshold (action_values first_tip_pollen/later_tip_pollen ranges kept verbatim); a TIP is 20 pts (score-51/52 via action_values tip_pts source); the up CELL swaps sides at every TIP (gaps #2) so the robot re-parks tail-to-wall on the other side; untipped residue is assessed at rest (score-22/24)"
  ],
@@ -173,7 +173,7 @@
    "grams": 40
   },
   {
-   "what": "S1 feed-gate blade",
+   "what": "S1 sliding blade (runs in printed guides on the floor)",
    "qty": 1,
    "grams": 30
   },
@@ -208,6 +208,11 @@
    "grams": 10
   },
   {
+   "what": "top-sign post (13.4 in, on the deck plate; carries the top sign)",
+   "qty": 1,
+   "grams": 25
+  },
+  {
    "what": "team signs (required R401-R403)",
    "qty": 2,
    "grams": 40
@@ -219,7 +224,7 @@
   "AUTO: timed straight exit off the wall, stop clear of the hive footprint and out of wall contact -> LEAVE (auto_leave_pts=3 from action_values.json, score-48 source); no PARK attempt (the play skips it)",
   "transition: stop AUTO and initialize/start TELEOP on the driver station only if INIT causes no actuator movement; powered movement of robot or mechanisms is prohibited during the transition (match-45/46, G403)",
   "launcher: HD Hex encoder closed-loop RPM to a driver-selected preset; presets bracket the setpoint 236 in/s (flight.py range 218-276 in/s across drag; analysis/geometry_checks.py); feed gated until at setpoint",
-  "feed sequencer: S1 gate open-pulse meters one ball per fire command; intake inhibited while arming/pulsing and the gate stays closed after a pulse until encoder RPM returns to the setpoint band, so no second ball is dropped while one sits on the flywheel (momentary-5th risk, G407/match-51); pulse width and inter-fire delay are tuned parameters; residual double-feed bridging goes to the bench test",
+  "feed sequencer: S1 slide-gate pulse meters one ball per fire command; intake inhibited while arming/pulsing and the gate stays closed after a pulse until encoder RPM returns to the setpoint band, so no second ball is dropped while one sits on the flywheel (momentary-5th risk, G407/match-51); pulse width and inter-fire delay are tuned parameters; residual double-feed bridging goes to the bench test",
   "intake: on/off plus momentary reverse for jam clearing; software never commands shaking the robot or the FLOWER (match-73: grabbing/shaking a FLOWER is likely strategic)",
   "S2 jam sweep on a driver button: extend sweep arm + reverse intake + retract, to clear chute and column hangs; used with the printed side clear door open, following the documented driver triage order (driving review)",
   "end of match: inhibit launcher and feed at a T-minus parameter (assumed 12-15 s) so TIPs and residue are assessed with everything at rest (score-22/24)",

@@ -57,7 +57,7 @@
   <circle cx="68.1" cy="282.1" r="5.6" fill="#ffe9a8" stroke="#c90" stroke-width="0.8"/>
   <circle cx="60.2" cy="274.2" r="5.6" fill="#ffe9a8" stroke="#c90" stroke-width="0.8"/>
   <line x1="59.1" y1="262.9" x2="48.9" y2="273.1" stroke="#333" stroke-width="3"/>
-  <!-- S1 gate on the column bottom edge, flywheel, hood, scoop -->
+  <!-- S1 blade at the column bottom edge (closed; it slides to −Y to open, see top view), flywheel, hood, scoop -->
   <line x1="84.1" y1="305.9" x2="91.9" y2="298.1" stroke="#d33" stroke-width="3"/>
   <circle cx="98" cy="292" r="2.5" fill="#d33"/>
   <line x1="98" y1="292" x2="92" y2="298" stroke="#d33" stroke-width="1.2"/>
@@ -87,9 +87,9 @@
   <text x="115" y="344" font-size="8">drive: 2× REV-41-1600 + 2× REV-41-1603 each (68/13 sourced) → 27.4:1, 41 in/s no-load [computed]</text>
   <text x="115" y="356" font-size="8">intake: REV-41-1300 + 1-in grip wheel on printed ramp; surface 6.5 in/s [computed from sourced]</text>
   <text x="115" y="368" font-size="8">magazine: axis 12.0 in @ 45° [design; numbers computed] — holds exactly 4; worst-case band 4×(2.8+0.15)=11.8 in;</text>
-  <text x="115" y="379" font-size="8">cap top ≈15.8 in ≤ 17; a 5th cannot seat → match-51 by geometry.</text>
+  <text x="115" y="379" font-size="8">cap top ≈16.9 in ≤ 17 (layout); a 5th cannot seat → match-51 by geometry.</text>
   <text x="115" y="392" font-size="8">chute: two printed sections ~211 mm + 1-in lap joint (bed 256 mm, printer.json); datum line at the</text>
-  <text x="115" y="403" font-size="8">joint, one fastener type. S1 gate + S2 sweep: REV-41-3334 ×2 (kit; needs datasheet — robot-86/87,</text>
+  <text x="115" y="403" font-size="8">joint, one fastener type. S1 slide gate + S2 sweep: REV-41-3334 ×2 (kit; needs datasheet — robot-86/87,</text>
   <text x="115" y="414" font-size="8">hub 5 V robot-91); side clear door with painted datum = primary jam-clear access (driving review).</text>
   <text x="115" y="427" font-size="8">launcher: REV-41-1600 direct drive, 90 mm wheel REV-41-1267, hood fixed 68° [computed geometry]</text>
   <text x="115" y="440" font-size="8">envelope 17.6 W × 17.0 L × 17.0 H = start_in = max_in; nothing extends; wheels drawn not to scale</text>
@@ -143,8 +143,8 @@
   <text x="330" y="604" font-size="8">spot A × = match_model (−12.75,−67): UNREACHABLE as robot centre —</text>
   <text x="330" y="616" font-size="8">robot is 17 in long, wall at Y=−72; real park ≈35.5 in to the lower edge</text>
   <text x="330" y="628" font-size="8">[computed] — stage 3 must re-derive the spot; window holds at either.</text>
-  <text x="330" y="642" font-size="8">signs (R401–R403): two printed panels ≥90° apart — nose</text>
-  <text x="330" y="654" font-size="8">face + −X side face; solid alliance-colour rectangle ≥6.5×2.5 in,</text>
+  <text x="330" y="642" font-size="8">signs (R401–R403): two printed panels ≥90° apart — top</text>
+  <text x="330" y="654" font-size="8">face (on a post) + left side face (+Y); solid alliance rectangle ≥6.5×2.5 in,</text>
   <text x="330" y="666" font-size="8">white ~2.25-in numerals, unpowered (robot-53–69). Battery REV-31-</text>
   <text x="330" y="678" font-size="8">1302 + switch on rear panel, away from wheels/intake/flywheel and</text>
   <text x="330" y="690" font-size="8">pinch points (robot-126); hub LEDs inspectable (robot-134), bus</text>
