@@ -1,5 +1,5 @@
 {
-  "note": "Stage 2 concept model for residue-park. Shared values copied from action_values.json unchanged except hit_rate (flight.py, main case) and the concept's own preloads/trip counts. SECOND RESULT, labelled: same plan with the shared hit_rate 0.5/0.75/0.9 from action_values.json instead of the flight.py hit rate.",
+  "note": "Stage 2 concept model (checker fixes P2, P8). hit_rate = shared. AUTO PARK added (combined with LEAVE); TIP payout is a binomial chance of 4 whole balls landing.",
   "periods": {
     "auto": 30,
     "driver": 120
@@ -11,13 +11,11 @@
       "origin": "kept from stage 1 match_model.json and match_model_simple.json",
       "source": "score-48 (Table 10-2, p.89): LEAVE is worth 3 points, AUTO column only; condition: no longer contacting the perimeter wall (score-46, match-108), assessed at end of AUTO (score-27)"
     },
-    "leave_s": {
-      "low": 8,
-      "mid": 5,
-      "high": 3,
-      "status": "assumed",
-      "origin": "kept from stage 1 match_model.json and match_model_simple.json (same value in both)",
-      "why": "rookie drivers (brief-01, coach notes: assume rookie drivers): driving off the perimeter wall at match start. Pessimistic 8 s (slow start, wall scrape), middle 5 s, optimistic 3 s. LEAVE only needs the robot to no longer contact the wall (score-46)"
+    "auto_park_pts": {
+      "value": 5,
+      "status": "sourced",
+      "origin": "new in shared values (PARK in AUTO was left out of both stage 1 models)",
+      "source": "score-49 (Table 10-2, p.89): PARK in AUTO is worth 5 points; PARK means at least partially in the LOADING ZONE (score-47, match-109; zone is about 23 in wide x 11 in deep, match-110/111, score-105/106), assessed at end of AUTO (score-27). The robot may not start in the LOADING ZONE (match-37/G304), so it must be driven to during AUTO"
     },
     "tip_pts": {
       "value": 20,
@@ -42,6 +40,12 @@
       "status": "sourced",
       "origin": "kept from stage 1 match_model.json",
       "source": "match-51 (G407): a robot may not simultaneously CONTROL more than 4 SCORING ELEMENTS; match-98 defines control as fully supported, stuck in/on/under, or intentionally pushed (herding counts). The plan loads exactly this many per trip and never exceeds it; match-53 warns repeated over-limit control is likely strategic even with a sorter"
+    },
+    "supply": {
+      "value": 20,
+      "status": "sourced",
+      "origin": "kept from stage 1 match_model.json",
+      "source": "counts from sourced facts: 4 pre-load POLLEN (score-10) + 16 POLLEN staged in the 4 FLOWERS, 4 each (score-06, score-07). GARDEN POLLEN are deliberately NOT used so the alliance keeps its 4 free GARDEN points (score-08, score-56). That every staged FLOWER POLLEN can actually be pulled out is the coach-sanctioned assumption in gaps.md #6; it is still untested"
     },
     "drive_s": {
       "low": 10,
@@ -110,66 +114,66 @@
       "status": "sourced",
       "source": "field-78 (4 with each ROBOT); score-10/11 (4 pre-loads at setup)"
     },
-    "supply": {
-      "value": 20,
-      "status": "sourced",
-      "origin": "kept from stage 1 match_model.json",
-      "source": "counts from sourced facts: 4 pre-load POLLEN (score-10) + 16 POLLEN staged in the 4 FLOWERS, 4 each (score-06, score-07). GARDEN POLLEN are deliberately NOT used so the alliance keeps its 4 free GARDEN points (score-08, score-56). That every staged FLOWER POLLEN can actually be pulled out is the coach-sanctioned assumption in gaps.md #6; it is still untested"
-    },
     "hit_rate": {
       "low": 0.5,
       "mid": 0.75,
       "high": 0.9,
       "status": "assumed",
-      "origin": "kept from stage 1 match_model.json",
-      "why": "share of launched POLLEN that land in the CELL and count toward a TIP or end-of-match residue. The opening is large (20 x 14 in., field.md) which helps, but ball properties are unknown (gaps.md #5) and CELL rebound/capacity unknown (gaps.md #8). Pessimistic 0.5, middle 0.75, optimistic 0.9. Applied to every launch, pre-loads included"
+      "why": "shared hit_rate from action_values.json (scorecard C2 setting, 0.5 low); used as the labelled second result"
+    },
+    "tip_chance_1": {
+      "low": 0.0,
+      "mid": 0.0,
+      "high": 0.6561,
+      "status": "assumed",
+      "why": "P(at least 1-th TIP threshold of landed balls) = binomial tail P(X >= first_tip_pollen + 0*later_tip_pollen) for X ~ Binomial(gathered, hit_rate) in that case; gathered and hit_rate from the same case (scratch/build2.py, exact sum, not an average)"
+    },
+    "tip_chance_2": {
+      "low": 0.0,
+      "mid": 0.0,
+      "high": 0.0,
+      "status": "assumed",
+      "why": "P(at least 2-th TIP threshold of landed balls) = binomial tail P(X >= first_tip_pollen + 1*later_tip_pollen) for X ~ Binomial(gathered, hit_rate) in that case; gathered and hit_rate from the same case (scratch/build2.py, exact sum, not an average)"
+    },
+    "tip_chance_3": {
+      "low": 0.0,
+      "mid": 0.0,
+      "high": 0.0,
+      "status": "assumed",
+      "why": "P(at least 3-th TIP threshold of landed balls) = binomial tail P(X >= first_tip_pollen + 2*later_tip_pollen) for X ~ Binomial(gathered, hit_rate) in that case; gathered and hit_rate from the same case (scratch/build2.py, exact sum, not an average)"
     }
   },
   "plan": [
     {
       "period": "auto",
-      "action": "leave_wall",
-      "seconds": "leave_s",
-      "points": "auto_leave_pts",
-      "note": "timed departure off the wall, then stop and hold (score-46, match-108). No firing and no PARK in AUTO (concept: AUTO = leave and stop)"
+      "action": "leave_park",
+      "seconds": "park_s + hold_s",
+      "points": "auto_leave_pts + auto_park_pts",
+      "note": "AUTO: one move into the LOADING ZONE and hold: LEAVE and PARK in AUTO. Fits at all cases (30 s at low, 19 mid, 10 high). The zone is partly off the wall, assumed possible"
     },
     {
       "period": "driver",
       "action": "fire_preloads",
       "let": {
-        "gathered": "min(preloads, max_control, supply)",
-        "landed": "gathered*hit_rate",
-        "tips_k": "max(0, floor((landed + later_tip_pollen - first_tip_pollen) / later_tip_pollen))",
-        "consumed": "first_tip_pollen*min(tips_k, 1) + later_tip_pollen*max(0, tips_k - 1)",
-        "remaining": "max(0, landed - consumed)"
+        "gathered": "min(preloads, max_control, supply)"
       },
       "seconds": "drive_s + align_s + score_s",
-      "points": "tips_k*tip_pts",
-      "note": "one visit to the launch spot (about 3.75 ft from the mouth) fires all 4 pre-loads. Single trip: no FLOWER, no turn, no return leg. Stays inside the 120 s with the park"
+      "points": "0",
+      "note": "one launch-spot visit fires all 4 pre-loads (no FLOWER, no turn). Points booked in the TIP step"
     },
     {
       "period": "driver",
       "action": "cell_residue",
       "seconds": "0",
-      "points": "remaining*cell_left_pts",
-      "note": "balls that land and stay in the up CELL score 2 each at match end (score-53/34/24). Assumes they stay (gaps #8)"
-    },
-    {
-      "period": "driver",
-      "action": "cell_free_given_up",
-      "let": {
-        "cell_loss": "min(tips_k, 1)*cell_free_pts"
-      },
-      "seconds": "0",
-      "points": "-cell_loss",
-      "note": "subtracted only if a TIP happens, which the hit rates above make rare here"
+      "points": "tip_pts*tip_chance_1 + cell_left_pts*(gathered*hit_rate - first_tip_pollen*tip_chance_1 - later_tip_pollen*(tip_chance_2 + tip_chance_3)) - cell_free_pts*tip_chance_1 + tip_pts*(tip_chance_2 + tip_chance_3)",
+      "note": "expected TIP payout over the whole-ball chance of landing at least the threshold (4 balls only: at high the chance of all 4 landing is hit^4), plus the residue of balls that land and stay, minus the 6 CELL points given up when a TIP happens"
     },
     {
       "period": "driver",
       "action": "park_zone",
       "seconds": "park_s + hold_s",
       "points": "teleop_park_pts",
-      "note": "drive about 9.5 ft to the LOADING ZONE, end at least partly inside it, and hold until 0:00 (score-50, match-109)"
+      "note": "drive about 9.5 ft to the LOADING ZONE, end at least partly inside it, hold until 0:00 (score-50)"
     }
   ],
   "pieces": [

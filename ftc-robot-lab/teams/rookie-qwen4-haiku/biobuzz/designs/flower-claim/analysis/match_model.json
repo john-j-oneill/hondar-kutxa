@@ -1,5 +1,5 @@
 {
-  "note": "Stage 2 concept model for flower-claim. Shared values copied from action_values.json unchanged except hit_rate (flight.py, main case) and the concept's own preloads/trip counts. FAILS GATE R105 (rules review). Scored for comparison only. Hit rate is the flight.py result for the seated drop (main case).",
+  "note": "FAILS GATE R105 (rules review), for comparison only. hit_rate = flight. Bottom NECTAR Bonus, AUTO and TELEOP PARK added (checker P3, P4, P5, P6).",
   "periods": {
     "auto": 30,
     "driver": 120
@@ -11,13 +11,11 @@
       "origin": "kept from stage 1 match_model.json and match_model_simple.json",
       "source": "score-48 (Table 10-2, p.89): LEAVE is worth 3 points, AUTO column only; condition: no longer contacting the perimeter wall (score-46, match-108), assessed at end of AUTO (score-27)"
     },
-    "leave_s": {
-      "low": 8,
-      "mid": 5,
-      "high": 3,
-      "status": "assumed",
-      "origin": "kept from stage 1 match_model.json and match_model_simple.json (same value in both)",
-      "why": "rookie drivers (brief-01, coach notes: assume rookie drivers): driving off the perimeter wall at match start. Pessimistic 8 s (slow start, wall scrape), middle 5 s, optimistic 3 s. LEAVE only needs the robot to no longer contact the wall (score-46)"
+    "auto_park_pts": {
+      "value": 5,
+      "status": "sourced",
+      "origin": "new in shared values (PARK in AUTO was left out of both stage 1 models)",
+      "source": "score-49 (Table 10-2, p.89): PARK in AUTO is worth 5 points; PARK means at least partially in the LOADING ZONE (score-47, match-109; zone is about 23 in wide x 11 in deep, match-110/111, score-105/106), assessed at end of AUTO (score-27). The robot may not start in the LOADING ZONE (match-37/G304), so it must be driven to during AUTO"
     },
     "flower_pts": {
       "value": 2,
@@ -63,22 +61,50 @@
       "origin": "new in shared values (FLOWER claim was left out of both stage 1 models)",
       "why": "rookie-calibrated (brief-01; coach: assume rookie drivers, no real-field testing). The placing motion of one FLOWER-claim trip: getting up to 4 balls (match-51) into a 4.0 in top opening whose face is 21.5 in above the tiles (field-52/53/59/61), clearing a 1.25 in backstop (field-54/62), with only about 0.2 in a side for a 3.6 in NECTAR (computed from nominals, gaps #7). A ball that bounces off the ring or perches above the volume does not count (score-42; gaps #7: unknown whether a ball dropped with some error rolls in). Pessimistic 20 s (missed drops, re-positioning), middle 12 s, optimistic 6 s"
     },
+    "bottom_bonus_pts": {
+      "value": 5,
+      "status": "sourced",
+      "origin": "new in shared values (Bottom NECTAR Bonus was left out of both stage 1 models)",
+      "source": "score-54 (Table 10-2, p.89): the Bottom NECTAR Bonus is worth 5 points. Earned by the alliance with the bottom-most scoring NECTAR of its color (score-38); Figure 10-5 marks one BOTTOM per FLOWER even when both colors are present (score-40/41), and a lone NECTAR is labelled both TOP and BOTTOM (score-41). gaps #3: until the Q&A says otherwise, assume a bottom NECTAR blocks the POLLEN above it - the bonus trades against that FLOWER's POLLEN supply for both alliances"
+    },
+    "teleop_park_pts": {
+      "value": 5,
+      "status": "sourced",
+      "origin": "kept from stage 1 match_model_simple.json",
+      "source": "score-50 (Table 10-2, p.89): PARK in TELEOP is worth 5 points; PARK means being at least partially in the LOADING ZONE (score-47), assessed at end of MATCH (score-28). The robot starts outside the LOADING ZONE (match-37), so entering it during TELEOP earns this once"
+    },
+    "park_s": {
+      "low": 20,
+      "mid": 14,
+      "high": 8,
+      "status": "assumed",
+      "origin": "kept from stage 1 match_model_simple.json",
+      "why": "rookie drivers finding and entering the LOADING ZONE (23 in. wide x 11 in. deep against the wall, match-110/111) near mid-match and staying in it until the end. Pessimistic 20 s (missed entry, re-approach), middle 14 s, optimistic 8 s. Kept identical here so PARK concepts are judged alike and so the stage 1 simple total (8) is reproducible"
+    },
+    "hold_s": {
+      "low": 10,
+      "mid": 5,
+      "high": 2,
+      "status": "assumed",
+      "origin": "kept from stage 1 match_model_simple.json",
+      "why": "rookie drivers idling near the LOADING ZONE so the robot is still partially inside it when TELEOP PARK is assessed at end of MATCH (score-28). Pessimistic 10 s of drift/adjustment, middle 5 s, optimistic 2 s. For PARK in AUTO the same hold applies until end of AUTO (score-27)"
+    },
     "hit_rate": {
       "low": 0.82,
       "mid": 0.82,
       "high": 0.82,
       "status": "assumed",
-      "why": "flight.py on designs/flower-claim/flight.json, shot 'N1 drop, head seated on the FLOWER backstop' (0 in/s, drop from 24.4 in). The drop is the same at every drag; errors are the assumed 0.07 in x error. The script flags the seated stand as 1.5 in too close to the target, so this rate is for a position the robot may not reach"
+      "why": "flight.py on designs/flower-claim/flight.json, shot 'N1 drop, head seated on the FLOWER backstop'. Same at every drag; x error 0.07 in assumed. The script flags this stand 1.5 in too close to the target"
     },
     "trips": {
       "value": 1,
       "status": "assumed",
-      "why": "concept design: one NECTAR per trip (N1); N2 and the blade are removed, and the match model had not been rerun for it. One trip fits the last 60 s (collect+drive+place 46 s at low)"
+      "why": "concept design: one NECTAR per trip; N2 and the blade removed. One trip fits the last 60 s at every case"
     },
     "nectar_per_trip": {
       "value": 1,
       "status": "assumed",
-      "why": "concept design: the robot places one NECTAR per trip, and keeps the 3 preloads controlled (none placed)"
+      "why": "concept design: one NECTAR per trip (N1), placed by the robot after the staging drop of one pre-load"
     },
     "preloads": {
       "value": 4,
@@ -89,23 +115,51 @@
   "plan": [
     {
       "period": "auto",
-      "action": "leave_wall",
-      "seconds": "leave_s",
-      "points": "auto_leave_pts",
-      "note": "AUTO: drop the lane pre-load during staging (robot only), hold at the wall, then leave (strategies.md Play 3). No PARK in AUTO"
+      "action": "leave_park",
+      "seconds": "park_s + hold_s",
+      "points": "auto_leave_pts + auto_park_pts",
+      "note": "AUTO: staging drop of one pre-load (robot only), then one move into the LOADING ZONE and hold: LEAVE and PARK in AUTO. Fits at all cases (30, 19, 10 s). The concept says no PARK; the time allows it, so it is added (see points.md)"
     },
     {
       "period": "driver",
       "action": "claim_trip",
       "let": {
-        "placed": "min(nectar_per_trip*trips, max_control, flower_capacity)"
+        "claim_s": "collect_s + drive_s + place_s",
+        "placed": "min(nectar_per_trip*trips, max_control, flower_capacity)",
+        "park_on": "max(0, min(1, floor((60 - trips*claim_s)/(park_s + hold_s))))"
       },
-      "seconds": "trips*(collect_s + drive_s + place_s)",
+      "seconds": "trips*claim_s",
       "points": "hit_rate*placed*flower_pts",
-      "note": "one trip: the LOADING ZONE NECTAR is captured (collect_s, the reverse capture), driven to the FLOWER backstop (drive_s), seated and released (place_s). Points only for the element that lands in the owned FLOWER; ownership is contestable (score-39) and the model books it as the shared place_in_flower does. Must start in the last 60 s (score-36)"
+      "note": "one trip in the last 60 s (score-36): LZ NECTAR capture (collect_s), drive to the FLOWER (drive_s), seat, release (place_s). Points only if the element lands in the owned FLOWER (score-39, contestable, not priced as a probability)"
+    },
+    {
+      "period": "driver",
+      "action": "bottom_bonus",
+      "seconds": "0",
+      "points": "hit_rate*bottom_bonus_pts*nectar_per_trip*trips",
+      "note": "the one NECTAR is both TOP and BOTTOM (score-41), so it earns the Bottom NECTAR Bonus if it lands in the FLOWER (score-54). gaps.md Minor says the bottom wording can read as one winner per colour; not resolved"
+    },
+    {
+      "period": "driver",
+      "action": "park_teleop",
+      "seconds": "park_on*(park_s + hold_s)",
+      "points": "park_on*teleop_park_pts",
+      "note": "TELEOP PARK after the claim, inside the last 60 s, if the time left in that window allows it (60 - claim time >= park + hold). Off at low (76 s needed in 60)"
     }
   ],
   "pieces": [
+    {
+      "name": "POLLEN",
+      "used": "preloads",
+      "from": [
+        {
+          "what": "pre-loaded with the robot (4 at setup): 1 sent in the staging drop, 3 held, none placed",
+          "count": "preloads",
+          "status": "sourced",
+          "source": "field-78; score-10/11"
+        }
+      ]
+    },
     {
       "name": "NECTAR",
       "used": "trips*nectar_per_trip",
@@ -114,19 +168,7 @@
           "what": "placed on the LOADING ZONE tile by an own-colour driver, one per trip",
           "count": "trips*nectar_per_trip",
           "status": "assumed",
-          "why": "match-90 lets an own-colour driver place it before any robot contact; that the drive team has one ready each trip is a plan assumption, and the other alliance may take the tile"
-        }
-      ]
-    },
-    {
-      "name": "POLLEN",
-      "used": "0",
-      "from": [
-        {
-          "what": "pre-loaded with the robot (4 at setup, held, none placed)",
-          "count": "preloads",
-          "status": "sourced",
-          "source": "field-78; score-10/11"
+          "why": "match-90 lets an own-colour driver place it before any robot contact; that the drive team has one ready each trip is a plan assumption; the other alliance may take the tile"
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "note": "Stage 2 concept model for hive-tips. Shared values copied from action_values.json unchanged except hit_rate (flight.py, main case) and the concept's own preloads/trip counts. SECOND RESULT, labelled: same plan with the shared hit_rate 0.5/0.75/0.9 from action_values.json instead of the flight.py hit rate.",
+  "note": "Stage 2 concept model (checker fixes P1, P2, P5, P7). hit_rate = shared. Tip payouts are binomial chances of whole-ball landings. The main case includes AUTO PARK; TELEOP PARK only where time allows.",
   "periods": {
     "auto": 30,
     "driver": 120
@@ -11,13 +11,11 @@
       "origin": "kept from stage 1 match_model.json and match_model_simple.json",
       "source": "score-48 (Table 10-2, p.89): LEAVE is worth 3 points, AUTO column only; condition: no longer contacting the perimeter wall (score-46, match-108), assessed at end of AUTO (score-27)"
     },
-    "leave_s": {
-      "low": 8,
-      "mid": 5,
-      "high": 3,
-      "status": "assumed",
-      "origin": "kept from stage 1 match_model.json and match_model_simple.json (same value in both)",
-      "why": "rookie drivers (brief-01, coach notes: assume rookie drivers): driving off the perimeter wall at match start. Pessimistic 8 s (slow start, wall scrape), middle 5 s, optimistic 3 s. LEAVE only needs the robot to no longer contact the wall (score-46)"
+    "auto_park_pts": {
+      "value": 5,
+      "status": "sourced",
+      "origin": "new in shared values (PARK in AUTO was left out of both stage 1 models)",
+      "source": "score-49 (Table 10-2, p.89): PARK in AUTO is worth 5 points; PARK means at least partially in the LOADING ZONE (score-47, match-109; zone is about 23 in wide x 11 in deep, match-110/111, score-105/106), assessed at end of AUTO (score-27). The robot may not start in the LOADING ZONE (match-37/G304), so it must be driven to during AUTO"
     },
     "tip_pts": {
       "value": 20,
@@ -127,11 +125,27 @@
       "origin": "kept from stage 1 match_model.json; gaps.md range used exactly as given, identically for every team",
       "why": "gaps.md 'Ranges to use in every match model', gap #1: POLLEN that must land for each later TIP, from an empty CELL. Low (pessimistic) 21, mid 12, high 7"
     },
-    "max_trips": {
-      "value": 5,
+    "park_s": {
+      "low": 20,
+      "mid": 14,
+      "high": 8,
       "status": "assumed",
-      "origin": "kept from stage 1 match_model.json",
-      "why": "plan bound: supply is 20 balls and the hold limit is 4 (match-51), so more than 5 collection trips cannot pay. Spilled balls from earlier TIPs are not counted as supply (gaps.md #2: do not assume where they land)"
+      "origin": "kept from stage 1 match_model_simple.json",
+      "why": "rookie drivers finding and entering the LOADING ZONE (23 in. wide x 11 in. deep against the wall, match-110/111) near mid-match and staying in it until the end. Pessimistic 20 s (missed entry, re-approach), middle 14 s, optimistic 8 s. Kept identical here so PARK concepts are judged alike and so the stage 1 simple total (8) is reproducible"
+    },
+    "hold_s": {
+      "low": 10,
+      "mid": 5,
+      "high": 2,
+      "status": "assumed",
+      "origin": "kept from stage 1 match_model_simple.json",
+      "why": "rookie drivers idling near the LOADING ZONE so the robot is still partially inside it when TELEOP PARK is assessed at end of MATCH (score-28). Pessimistic 10 s of drift/adjustment, middle 5 s, optimistic 2 s. For PARK in AUTO the same hold applies until end of AUTO (score-27)"
+    },
+    "teleop_park_pts": {
+      "value": 5,
+      "status": "sourced",
+      "origin": "kept from stage 1 match_model_simple.json",
+      "source": "score-50 (Table 10-2, p.89): PARK in TELEOP is worth 5 points; PARK means being at least partially in the LOADING ZONE (score-47), assessed at end of MATCH (score-28). The robot starts outside the LOADING ZONE (match-37), so entering it during TELEOP earns this once"
     },
     "preloads": {
       "value": 4,
@@ -143,24 +157,51 @@
       "mid": 0.75,
       "high": 0.9,
       "status": "assumed",
-      "origin": "kept from stage 1 match_model.json",
-      "why": "share of launched POLLEN that land in the CELL and count toward a TIP or end-of-match residue. The opening is large (20 x 14 in., field.md) which helps, but ball properties are unknown (gaps.md #5) and CELL rebound/capacity unknown (gaps.md #8). Pessimistic 0.5, middle 0.75, optimistic 0.9. Applied to every launch, pre-loads included"
+      "why": "shared hit_rate from action_values.json (scorecard C2 setting, 0.5 low); used as the labelled second result"
+    },
+    "trips": {
+      "low": 1,
+      "mid": 2,
+      "high": 3,
+      "status": "assumed",
+      "why": "trip count per case: the largest count whose expected time, with one re-park per expected TIP (repark_s x E_tips), fits 120 s; chosen by scratch/build2.py; the script checks the time"
+    },
+    "tip_chance_1": {
+      "low": 0.0,
+      "mid": 0.842356,
+      "high": 1.0,
+      "status": "assumed",
+      "why": "P(at least 1-th TIP threshold of landed balls) = binomial tail P(X >= first_tip_pollen + 0*later_tip_pollen) for X ~ Binomial(gathered, hit_rate) in that case; gathered and hit_rate from the same case (scratch/build2.py, exact sum, not an average)"
+    },
+    "tip_chance_2": {
+      "low": 0.0,
+      "mid": 0.0,
+      "high": 0.996703,
+      "status": "assumed",
+      "why": "P(at least 2-th TIP threshold of landed balls) = binomial tail P(X >= first_tip_pollen + 1*later_tip_pollen) for X ~ Binomial(gathered, hit_rate) in that case; gathered and hit_rate from the same case (scratch/build2.py, exact sum, not an average)"
+    },
+    "tip_chance_3": {
+      "low": 0.0,
+      "mid": 0.0,
+      "high": 0.0,
+      "status": "assumed",
+      "why": "P(at least 3-th TIP threshold of landed balls) = binomial tail P(X >= first_tip_pollen + 2*later_tip_pollen) for X ~ Binomial(gathered, hit_rate) in that case; gathered and hit_rate from the same case (scratch/build2.py, exact sum, not an average)"
     }
   },
   "plan": [
     {
       "period": "auto",
-      "action": "leave_wall",
-      "seconds": "leave_s",
-      "points": "auto_leave_pts",
-      "note": "AUTO: back off the perimeter wall and stop clear of it (LEAVE, score-46/48). No firing in AUTO"
+      "action": "leave_park",
+      "seconds": "park_s + hold_s",
+      "points": "auto_leave_pts + auto_park_pts",
+      "note": "one AUTO move: off the perimeter wall into the LOADING ZONE and hold. LEAVE (score-46/48) and PARK in AUTO (score-47/49) are both earned. The zone is 11 in deep, so a robot partly in it can be off the wall (assumed; not tested). Time 30 s at low, which is exactly AUTO"
     },
     {
       "period": "driver",
       "action": "fire_preloads",
       "seconds": "drive_s + align_s + score_s",
       "points": "0",
-      "note": "the 4 pre-loads are fired first from the tail-to-wall launch spot: no FLOWER trip and no turn. Their landed count is booked in the cycles step, with the rest"
+      "note": "the 4 pre-loads fire first from the tail-to-wall launch spot. No FLOWER trip, no turn. Their landed count is in the cycles step with the rest"
     },
     {
       "period": "driver",
@@ -168,43 +209,46 @@
       "let": {
         "preload_s": "drive_s + align_s + score_s",
         "cycle_s": "collect_s + 2*turn_s + drive_s + align_s + score_s + return_s",
-        "n_cycles": "min(floor((teleop_s - preload_s - repark_s)/cycle_s), max_trips)",
+        "n_cycles": "trips",
         "gathered": "min(preloads + n_cycles*max_control, supply)",
         "landed": "gathered*hit_rate",
-        "tips_k": "max(0, floor((landed + later_tip_pollen - first_tip_pollen) / later_tip_pollen))",
-        "consumed": "first_tip_pollen*min(tips_k, 1) + later_tip_pollen*max(0, tips_k - 1)",
-        "remaining": "max(0, landed - consumed)"
+        "E_tips": "tip_chance_1 + tip_chance_2 + tip_chance_3",
+        "E_consumed": "first_tip_pollen*tip_chance_1 + later_tip_pollen*(tip_chance_2 + tip_chance_3)",
+        "remaining": "landed - E_consumed",
+        "slack": "teleop_s - preload_s - n_cycles*cycle_s - repark_s*E_tips",
+        "park_on": "max(0, min(1, floor(slack/(park_s + hold_s))))"
       },
       "seconds": "n_cycles*cycle_s",
-      "points": "tips_k*tip_pts",
-      "note": "each trip: collect at a FLOWER bottom (nose in), turn 180 to launch tail-to-wall, drive, align, fire 4, return, turn 180 to nose in again (2 x turn_s). Time reserved for one re-park, so the plan fits even when a TIP happens. gathered is capped by supply (20 including the pre-loads); the magazine holds 4 (max_control)"
+      "points": "tip_pts*E_tips",
+      "note": "expected payout over the binomial chance that enough balls land (whole balls, not the average count against a threshold). trips is the largest count whose expected time, with the expected re-parks, fits 120 s (chosen by scratch/build2.py; the script checks the time)"
     },
     {
       "period": "driver",
       "action": "repark_after_tip",
-      "let": {
-        "tipped": "min(tips_k, 1)"
-      },
-      "seconds": "tipped*repark_s",
+      "seconds": "repark_s*E_tips",
       "points": "0",
-      "note": "after a TIP the up CELL swaps sides (gaps #2): drive around the hive to the other side. Charged only if a TIP happens"
+      "note": "after each TIP the up CELL swaps sides (gaps #2), so the robot drives around the hive to the other side. Charged per expected TIP; the last one may need none, so this is slightly high"
+    },
+    {
+      "period": "driver",
+      "action": "park_teleop",
+      "seconds": "park_on*(park_s + hold_s)",
+      "points": "park_on*teleop_park_pts",
+      "note": "TELEOP PARK at the end (score-50) if the time left after the trips and the reserved re-park allows it. Off in the main case where no time is left"
     },
     {
       "period": "driver",
       "action": "cell_residue",
       "seconds": "0",
       "points": "remaining*cell_left_pts",
-      "note": "balls that landed but did not TIP stay in the up CELL: 2 each at match end (score-53/34/24). Assumes they stay put (gaps #8)"
+      "note": "balls that landed and did not TIP stay in the up CELL: 2 each at match end (score-53/34/24). Expected count after the TIP share is taken out. Assumes they stay (gaps #8)"
     },
     {
       "period": "driver",
       "action": "cell_free_given_up",
-      "let": {
-        "cell_loss": "min(tips_k, 1)*cell_free_pts"
-      },
       "seconds": "0",
-      "points": "-cell_loss",
-      "note": "if the hive tips, the 3 staged NECTAR in the up CELL (6 free points, score-16 x score-53) leave it and are not assumed back. If no TIP, the alliance keeps them: not credited to the robot"
+      "points": "-tip_chance_1*cell_free_pts",
+      "note": "the 3 staged NECTAR (6 points) leave the CELL if a TIP happens: chance of at least one TIP times 6. Not credited to the robot otherwise"
     }
   ],
   "pieces": [
@@ -222,7 +266,7 @@
           "what": "staged in the 4 FLOWERs, 4 each",
           "count": "16",
           "status": "assumed",
-          "why": "field-75 stages 4 POLLEN per FLOWER, but the other alliance may take them and the manual gives no protection (gaps #4); counted as at risk, as in the shared values"
+          "why": "field-75 stages 4 POLLEN per FLOWER, but the other alliance may take them and the manual gives no protection (gaps #4)"
         }
       ]
     },
@@ -234,7 +278,7 @@
           "what": "staged in the upward CELL",
           "count": "3",
           "status": "sourced",
-          "source": "field-79 (3 NECTAR in each upward CELL)"
+          "source": "field-79"
         }
       ]
     }

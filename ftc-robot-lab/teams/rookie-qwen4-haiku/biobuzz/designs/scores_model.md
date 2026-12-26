@@ -1,152 +1,180 @@
-# scores_model — team rookie, game biobuzz (stage 3 kill round, scorecard mode, updated)
+# scores_model — team rookie, game biobuzz (stage 3 kill round, scorecard mode, after the model check)
 
-Scores **C1** (expected match points, mid case), **C2** (bad-day points, pessimistic case) and **C3** (exposure to the
-biggest unknown, with `reviews/mechanism.md` as evidence) for the three concepts **hive-tips, residue-park and
-flower-claim**, from `scripts/match_model.py` runs on the model files in each `designs/<concept>/analysis/`. Values come
-from the frozen shared `action_values.json` (now with `turn_s` and `repark_s`, added in the concept update); the hit
-rate is the flight.py result for each concept's own shot (see §1). No concept was re-planned, and no designer claim
-entered (scorecard rule 1). **No totals are computed, no winner is picked, and C4, C5 and C6 are not scored here.**
-flower-claim **fails a gate** in its rules review (R105): it is scored below for comparison only.
+Scores **C1** (expected match points, mid case), **C2** (bad-day points, pessimistic case) and **C3** (exposure to the biggest
+unknown) for **hive-tips, residue-park and flower-claim**, from `scripts/match_model.py` on the files in each
+`designs/<concept>/analysis/`. Values come from the frozen shared `action_values.json`. No designer claim entered (scorecard
+rule 1). **No totals, no winner. C4, C5, C6 are not scored here.** flower-claim **fails a gate** (R105): scored for
+comparison only.
 
-Band reading: C1 anchors are 0 at 8 or fewer, 3 at about 19, 5 at 40 or more; C2 anchors are 0 at 8 or fewer, 3 at about
-11 to 16, 5 at 20 or more. Scores are linear between the anchors, to the nearest half point (scorecard §3).
+Anchors, read from `scorecard.md` §3, scored linearly between them and rounded to the nearest half point:
+- **C1** (mid): 0 at ≤ 8, 3 at about 19, 5 at ≥ 40.
+- **C2** (pessimistic run): 0 at ≤ 8, 3 at about 11–16, 5 at ≥ 20. Scores flat at 3 from 11 to 16.
+- **C3**: the anchor words, applied to the gaps each concept's main points rest on (§C3 below).
 
-Runs (exit 0 on all, no case over time, no parameter marked NOT USED):
+Every run exits 0 (no case over time, no parameter marked NOT USED):
 
 ```
 python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/hive-tips/analysis/match_model.json
-python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/hive-tips/analysis/match_model_shared_hit.json   (second result, labelled)
+python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/hive-tips/analysis/match_model_shared_hit.json
+python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/hive-tips/analysis/match_model_alt_park.json            (labelled alternative, not scored)
 python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/residue-park/analysis/match_model.json
-python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/residue-park/analysis/match_model_shared_hit.json   (second result, labelled)
-python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/flower-claim/analysis/match_model.json                 (fails R105; comparison only)
-python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/flower-claim/analysis/match_model_shared_hit.json    (fails R105; second result, labelled)
-python3 scripts/flight.py teams/rookie-qwen4-haiku/biobuzz/designs/<concept>/flight.json teams/rookie-qwen4-haiku/biobuzz/flight_shared.json   (exit 1 on all three; §1)
+python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/residue-park/analysis/match_model_shared_hit.json
+python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/flower-claim/analysis/match_model.json                   (fails R105)
+python3 scripts/match_model.py teams/rookie-qwen4-haiku/biobuzz/designs/flower-claim/analysis/match_model_shared_hit.json       (fails R105)
 ```
 
-Every points total below is an **average over many matches** played that way.
-
 ---
 
-## 1. The C2 setting, and the hit-rate conflict
+## 1. Hit rate: C1 on flight.py, C2 on the scorecard's 0.5
 
-**Conflict.** scorecard.md §3 C2 defines the pessimistic run as "largest seconds, the low end of every gaps.md range,
-`hit_rate` 0.5". The match-modeler instructions say that concept models use flight.py's hit rates, because they fly.
-Main case: **flight.py** (the instructions). Labelled second result: **shared hit_rate 0.5 / 0.75 / 0.9** (the scorecard).
-The C2 score below is from the main case, and the scorecard's own setting is shown beside it.
+**Conflict.** `scorecard.md` §3 C2 pins `hit_rate` at 0.5 (frozen). The match-modeler instructions use flight.py's hit rate
+for a concept's own flying piece. Decision in this update: **C1 uses flight.py** (instructions); **C2 is scored on the
+scorecard's 0.5** (card). Both are shown under both hit rates below.
 
-| Concept | flight.py hit rate (low / mid / high) | Shared hit rate (low / mid / high) |
+| Concept | flight.py hit rate (low / mid / high) | Scorecard hit rate (low / mid / high) |
 |---|---|---|
-| hive-tips | 0.29 / 0.68 / 1.00 (tail to wall, 232 in/s tuned) | 0.5 / 0.75 / 0.9 |
-| residue-park | 0.32 / 0.68 / 0.99 (preset 70, trim 0, design spot, 238 in/s tuned) | 0.5 / 0.75 / 0.9 |
-| flower-claim | 0.82 / 0.82 / 0.82 (seated drop, 0 in/s) | 0.5 / 0.75 / 0.9 |
+| hive-tips | 0.29 / 0.68 / 1.00 | 0.5 / 0.75 / 0.9 |
+| residue-park | 0.32 / 0.68 / 0.99 | 0.5 / 0.75 / 0.9 |
+| flower-claim | 0.82 / 0.82 / 0.82 (seated drop) | 0.5 / 0.75 / 0.9 |
 
-The flight.py hit rates use each shot's tuned speed. The planned speeds miss at some drag (hive-tips at the most drag;
-residue-park at least and most drag at the design spot; flower-claim's seated stand is flagged 1.5 in too close to the
-target). These are reported in `designs/points.md`. Nothing here is changed to fit the scorecard.
-
----
-
-## 2. hive-tips
-
-**Plan priced:** AUTO leave (3 pts, LEAVE). TELEOP: the 4 pre-loads fired from the tail-to-wall spot first, then trips
-of collect at a FLOWER bottom, two 180° turns, drive, align, fire 4, return. One re-park is reserved and charged after
-a TIP. Points: TIP 20 each, CELL residue 2 each, −6 CELL give-up when a TIP happens.
-
-### C1 — expected match points (weight 30): mid case = **17.3** → score **2.5**
-
-Script, mid case (main):
-
-| Period | Action | Seconds | Points |
-|---|---|---|---|
-| auto | leave_wall | 5.0 | 3.0 |
-| driver | fire_preloads | 23.0 | 0.0 |
-| driver | cycles (2 trips, 12 POLLEN gathered, landed 8.2, one TIP) | 84.0 | 20.0 |
-| driver | repark_after_tip | 8.0 | 0.0 |
-| driver | cell_residue | 0.0 | 0.3 |
-| driver | cell_free_given_up | 0.0 | −6.0 |
-
-Band: between the 0 anchor (8) and the 3 anchor (19), so 3 × (17.3 − 8) / 11 = 2.5.
-Labelled second result (shared hit rate): mid **19.0** → score **3**.
-
-### C2 — bad-day points (weight 16): pessimistic (low) case = **7.6** → score **0**
-
-Script, low case (main): leave 3.0; fire_preloads 36 s; cycles 1 trip, 66 s, 0 points; cell_residue 4.6; no TIP.
-7.6 is at or below the 0 anchor (8). Zero path: a jam that stops every cycle leaves LEAVE (3); a DQ or foul is common to
-every concept and is not used to change this band.
-Labelled second result (shared hit rate 0.5): low **11.0** → score **3** (scorecard's own C2 setting).
-
-### C3 — exposure to the biggest unknown (weight 10): score **0**
-
-Evidence: `designs/hive-tips/reviews/mechanism.md` (the untested grip-wheel roll-over onto the lift, the lift holding
-more than 4 balls, the FLOWER interface, and the POLLEN mass). The model's swing table, mid case, top rows: hit rate
-(swing 15.0, low 10.0 / high 25.0), first-TIP threshold (`first_tip_pollen`, swing 8.0), then the five time parameters
-at 3.4 each. Its main points rest on gaps #1, #5/#8 (landing share) and #6 (FLOWER pull-out). Its only scoring route is
-the TIP route: LEAVE is not a field mode and cannot pay for a missed TIP. Anchor 0 is "its only scoring route rests on
-an untested gap with no fallback", which this is. A named test exists (20 balls from a mock FLOWER through the grip wheel,
-mechanism review), but the anchor for 3 needs a second scoring mode, and there is none.
+**What moved the numbers in this update (not the hit rate):** TIP payouts are chances of whole-ball landings (checker P2);
+re-park per TIP (P1); AUTO PARK added (P6, P7, P8); TELEOP PARK where time allows (P5, P7); flower bottom bonus (P3).
 
 ---
 
-## 3. residue-park
+## 2. Scores at a glance (per criterion; no totals)
 
-**Plan priced:** AUTO leave (3 pts). TELEOP: one launch-spot visit firing the 4 pre-loads, then the drive to the
-LOADING ZONE, end inside it and hold. Points: CELL residue 2 each (balls that land and stay), PARK 5. No turn, no FLOWER.
+| Concept | C1 mid, flight.py (score) | C1 mid, scorecard rate (score) | C2 low, scorecard 0.5 (score, scored) | C2 low, flight.py (score) | C3 lenient (scored) | C3 strict (scored) |
+|---|---|---|---|---|---|---|
+| hive-tips | 23.0 → **3.5** | 24.3 → **3.5** | 16.0 → **3.0** | 12.6 → 3.0 | **3** | 0 |
+| residue-park | 18.4 → **3.0** | 19.0 → **3.0** | 17.0 → **3.5** | 15.6 → 3.0 | **3** | 0 |
+| flower-claim (fails R105) | 18.7 → **3.0** | 18.2 → **3.0** | 11.5 → **3.0** | 13.7 → 3.0 | **1.5** | 0 |
 
-### C1 — expected match points (weight 30): mid case = **13.4** → score **1.5**
-
-Script, mid case (main): leave 3.0; fire_preloads 23 s, 0 points (tips_k 0); cell_residue 5.4 (2.7 landed, 2 each);
-park_zone 19 s, 5.0. Total 13.4.
-
-Band: 3 × (13.4 − 8) / 11 = 1.47 → 1.5. Labelled second result (shared hit rate): mid **14.0** → score **1.5**.
-
-### C2 — bad-day points (weight 16): pessimistic (low) case = **10.6** → score **2.5**
-
-Script, low case (main): leave 3.0; fire_preloads 36 s; cell_residue 2.6; park_zone 30 s, 5.0. Total 10.6, between the 0
-anchor (8) and the 3 anchor (11): 3 × (10.6 − 8) / 3 = 2.6 → 2.5. The 5 anchor's second clause (two modes that cannot
-fail together) is not met: the launcher and the drive that parks share the driver and the same battery. No zero path
-here that a single failure reaches; LEAVE and PARK both survive a launcher jam.
-Labelled second result (shared hit rate 0.5): low **12.0** → score **3**.
-
-### C3 — exposure to the biggest unknown (weight 10): score **3**
-
-Evidence: `designs/residue-park/reviews/mechanism.md`. Its main points rest on gap #8 (whether balls stay in the tilted
-CELL) through the launcher hit rate (swing 5.4 in the mid case, low 10.6 / high 15.9). Gap #8 is named in the concept,
-and so is a cheap test: a bench shot series at a true-size mock CELL (about 20 shots), plus the wheels-off nip test in the
-mechanism review. A second mode still pays when the gap breaks: LEAVE 3 and PARK 5, 8 in all. Anchor 3 is met. Its
-mechanism finding (the nip ball rolls forward with nothing in front of it) is a build risk, not a gap in the points, and
-it is noted here without moving the band.
+Scores in bold are the scored values. C1 and C2 are shown under both hit rates, as asked.
 
 ---
 
-## 4. flower-claim — FAILS A GATE (R105), for comparison only
+## 3. hive-tips
 
-**Plan priced:** AUTO leave (3 pts). One claim trip in the last 60 s: capture one LOADING ZONE NECTAR, drive to the FLOWER
-backstop, seat, release, place (2 pts × hit rate). One NECTAR per trip, one trip. The 3 pre-loads stay controlled and are
-not placed. No PARK, no CELL.
+Plan: AUTO leave + park (one move, 3 + 5). Fire the 4 pre-loads (no trip). Trips per case 1 / 2 / 3 (low / mid / high), with
+re-park per expected TIP. TIP 20 each; residue 2 each; −6 give-up with the chance of a TIP. TELEOP PARK at high only.
 
-### C1 — expected match points (weight 30): mid case = **4.6** → score **0**
+Script, mid case (main; flight.py): AUTO 8; fire_preloads 23 s; cycles 2 trips, 84 s, expected TIPs 0.67, 20 × 0.67 = 13.4;
+repark 5.4 s; residue (landed 8.16, minus 8 × 0.67) 5.6; give-up −6 × 0.67 = −4.0. Total 23.0.
 
-Script, mid case (main): leave 3.0; claim_trip 29 s, 1.6 (0.82 × 1 × 2). Total 4.6. At or below the 0 anchor (8).
-Labelled second result (shared hit rate): mid **4.5** → score **0**.
+### C1 (weight 30): mid **23.0** → score **3.5** (flight.py). Scorecard rate: 24.3 → **3.5**.
 
-### C2 — bad-day points (weight 16): pessimistic (low) case = **4.6** → score **0**
+### C2 (weight 16): low **16.0** on the scorecard's 0.5 → score **3.0**. Flight.py low: 12.6 → 3.0.
+The zero path is common to all three concepts (a DQ or foul), so it is not used to change the band.
 
-Script, low case (main): leave 3.0; claim_trip 46 s, 1.6. Total 4.6. Labelled second result: low **4.0** → score **0**.
-
-### C3 — exposure to the biggest unknown (weight 10): score **1.5**
-
-Evidence: `designs/flower-claim/reviews/mechanism.md`. Its one element rests on two untested things: the first-try seat
-(0.26, 0.16 and 0.08 at 0.3, 0.5 and 1.0 in aim sigma without a chamfer; 0.62 with one, the mechanism review's number) and
-the FLOWER's ownership (gaps #4: the manual is silent, and the model does not price it). The points also rest on the LZ
-scoop (rehearsal required). The model's own swing table (main, mid) shows nothing: the hit rate's low, mid and high are equal
-(0.82), so every parameter in the table has zero swing: the script shows no uncertainty in the points at all. The seat and ownership risks are therefore not visible in the
-script, and the review is the evidence for C3. A fallback exists (LEAVE 3),
-but it is a weak one, and no test is named for ownership. The band lies between the 0 anchor (one untested gap, no
-fallback) and the 3 anchor (one gap, a second mode, a named test): **1.5**.
+### C3 (weight 10): see §C3 below. Lenient **3**, strict **0**.
 
 ---
 
-## 5. garden-herd (unchanged from the previous run; not re-run in this update)
+## 4. residue-park
+
+Plan: AUTO leave + park (one move, 8). One launch-spot visit fires the 4 pre-loads. Residue 2 per ball that lands and stays;
+TIP 20 with the chance that all 4 land at high (0.96 at flight.py's rate); TELEOP PARK 5.
+
+Script, mid case (flight.py): AUTO 8; fire 23 s; residue 2 × 2.72 = 5.4; TELEOP park 19 s, 5. Total 18.4.
+
+### C1 (weight 30): mid **18.4** → score **3.0** (flight.py). Scorecard rate: 19.0 → **3.0**.
+
+### C2 (weight 16): low **17.0** on the scorecard's 0.5 → score **3.5**. Flight.py low: 15.6 → 3.0.
+
+### C3 (weight 10): see §C3. Lenient **3**, strict **0**.
+
+---
+
+## 5. flower-claim — FAILS A GATE (R105), for comparison only
+
+Plan: AUTO leave + park (one move, 8); staging drop of one pre-load (robot only); one claim trip in the last 60 s (2 × hit rate
+for one NECTAR); Bottom NECTAR Bonus (5 × hit rate); TELEOP PARK where the time left in the last 60 s allows it (mid, high).
+
+Script, mid case (flight.py): AUTO 8; claim 29 s, 1.6 (0.82 × 2); bottom bonus 4.1; TELEOP park 19 s, 5. Total 18.7.
+
+### C1 (weight 30): mid **18.7** → score **3.0** (flight.py). Scorecard rate: 18.2 → **3.0**.
+The change from 0 in the last version is from the corrected plan (bottom bonus, AUTO and TELEOP PARK), not the hit rate.
+
+### C2 (weight 16): low **11.5** on the scorecard's 0.5 → score **3.0**. Flight.py low: 13.7 → 3.0.
+
+### C3 (weight 10): see §C3. Lenient **1.5**, strict **0**.
+
+---
+
+## C3 — exposure to the biggest unknown, one reading for everyone
+
+**Readings.** Lenient (the coordinator's reading): a *second mode* is any other step of the plan that still earns points when
+the gap breaks, PARK and LEAVE included. Strict: only field scoring (TIP, CELL, FLOWER, GARDEN) counts.
+
+**Anchors, word for word** (`scorecard.md` §3):
+- 0: "its only scoring route rests on an untested gap with no fallback, or it has no field-scoring route at all."
+- 3: "one gap decides its main points, but a second mode still pays when that gap breaks, and the concept names the gap and the test."
+- 5: "its main points do not rest on gaps #1/#5/#6/#8, or it carries a named cheap test ... that settles the riskiest gap before the mechanism is committed."
+
+**What "breaks" means:** the gap moves to its bad end (balls do not stay, balls do not pull out, the count is higher, the ball bounces
+off). A step pays if it still scores at that end.
+
+### hive-tips
+
+| Gap | Main points that rest on it | What breaks | Step that still pays (lenient / strict) | Named test |
+|---|---|---|---|---|
+| #1 TIP count | TIP 20 each | the TIP needs more balls | residue of landed balls, 2 each (strict and lenient); LEAVE + AUTO PARK 8 (lenient) | count balls on a real HIVE (gaps #1 "Find out") |
+| #5 ball properties | landing share (hit rate) | balls land less | residue at the lower rate (strict and lenient) | weigh and drop-test the balls (concept unproven #13) |
+| #6 FLOWER pull-out | the supply: 16 staged POLLEN | pull-out fails; supply is 4 | residue of the 4 pre-loads (strict and lenient) | pull test on a real or printed FLOWER; measure the opening at T405 (concept unproven #4) |
+| #8 CELL entry and retention | every TIP and every residue point | balls bounce out and do not stay | **none in the field**; LEAVE + AUTO PARK + TELEOP PARK (lenient only) | launch into a real or mock CELL (gaps #8; concept unproven #6 counts landings, not retention) |
+
+- **Strict:** the only route rests on #8, which has no field step that still pays. Anchor 0: **0**.
+- **Lenient:** every gap has a second mode that still pays (LEAVE and PARK), and each gap names a test. Anchor 3 applies; not 5,
+  since main points rest on #1, #5, #6 and #8, and no test settles #1 or #8 before commitment. **3**.
+
+### residue-park
+
+| Gap | Main points that rest on it | What breaks | Step that still pays (lenient / strict) | Named test |
+|---|---|---|---|---|
+| #8 CELL retention | every residue point and the high TIP | balls do not stay | **none in the field**; LEAVE + AUTO PARK + TELEOP PARK, 13 (lenient only) | ~20 shots at a true-size mock CELL (concept, "the strategy's own cheapest test"); counts landings, does not settle the real CELL's rebound or capacity (gaps #8) |
+| #5 ball properties | the hit rate | balls land less | residue at the lower rate (strict and lenient) | weigh and drop-test (concept) |
+| #1 TIP threshold | the high-case TIP only (threshold 4) | threshold higher | residue unaffected (strict and lenient) | count balls on a real HIVE |
+
+- **Strict:** #8 leaves no field step: **0**.
+- **Lenient:** the second mode pays (13 points), the gap and test are named. Not 5: the named test does not settle retention in
+  the real CELL. **3**.
+
+### flower-claim (fails R105; for comparison)
+
+| Gap | Main points that rest on it | What breaks | Step that still pays (lenient / strict) | Named test |
+|---|---|---|---|---|
+| #4 opponent and LZ | the LZ NECTAR is not protected; ownership is contested (score-39) | the claim is lost or the NECTAR is taken | **none in the field**; LEAVE + AUTO PARK 8, and TELEOP PARK where the window allows (lenient only) | Official Q&A (gaps #4 "Find out"); a rules question, not a field test |
+| #7 FLOWER top | the one NECTAR's landing | it bounces off the backstop | **none in the field** (lenient: LEAVE + PARK) | printed top ring and backstop, real balls (gaps #7) |
+| the seat (mechanism, not a gap) | the one element | first-try seat 8–26 % without a chamfer (mechanism review) | none in the field (lenient: LEAVE + PARK) | fifty rookie approaches, with and without a chamfer (mechanism review) |
+
+- **Strict:** the only field route rests on #4 and #7, and neither has a paying field step: **0**.
+- **Lenient:** the second mode pays, and two gaps decide the points. Anchor 3 says "one gap decides", so this is between 0 and 3,
+  and the #4 test is a rules question, not a test. **1.5**.
+
+---
+
+## 6. Missing — reported, not estimated
+
+1. **flower-claim: ownership of the FLOWER is unpriced** (no shared range; gaps #4 silent). The points assume it is won.
+2. **flower-claim: the seat rate** is the mechanism review's 8–26 % without a chamfer; the model uses flight.py's 0.82 for a stand it
+   flags as too close.
+3. **hive-tips: the lift can hold more than 4 balls.** Not priced; the model counts 4 per trip (match-51).
+4. **hive-tips and residue-park: a total gaps #8 failure** has no shared range (gaps #8: "Don't assume a bounce-out limit").
+5. **Time for PARK** is the rookie `park_s` + `hold_s` and is untested. The AUTO leave-and-park move assumes the robot can be partly
+   in the zone and off the wall (not tested).
+6. **All concepts: no real-field testing is possible** (coach notes); every time and rate is an assumed shared value.
+
+## 7. What this file does not do
+
+- **No totals, no winner, no ranking.** `scripts/score.py` with `weights.json` is the main session's step. C4 (drive-coach),
+  C5 and C6 (main session) are not scored here.
+- The swing tables are C3's input as the script printed them. The C3 scores rest on the gap tables above, which use the mechanism
+  reviews as evidence, as the scorecard asks.
+
+---
+
+## 8. garden-herd (unchanged from the previous run; not re-run in this update)
 
 Plan (from its `match_model_notes.md`): LEAVE in AUTO carrying all 4 pre-loads (control = 4, exactly
 the match-51 cap); one TELEOP pass putting those 4 POLLEN into our own GARDEN strip, priced with the
@@ -234,24 +262,3 @@ does not count"); the analysis folder itself excludes it from the main case for 
 
 
 ---
-
-## 6. Missing — reported, not estimated
-
-1. **flower-claim: ownership of the FLOWER is unpriced.** The model books the two points as if owned. gaps #4 is silent,
-   and no shared range exists (action_values decision 1). If another alliance places a higher NECTAR, the points go.
-2. **flower-claim: the seat rate is a flight.py number for a stand the script flags as too close.** The mechanism review's
-   0.08 to 0.26 first-try seat (without a chamfer) is not in the model. The model uses 0.82 per seated release.
-3. **hive-tips: the lift can hold more than 4 balls.** The model counts 4 per trip, the match-51 limit. The mechanism
-   review finds the lift can hold a fifth (finding 1). Not priced.
-4. **hive-tips and residue-park: a total gaps #8 failure is outside every shared range.** No bounce-out or retention range
-   exists (gaps #8: "Don't assume a bounce-out limit"), so no shared number prices balls that never stay.
-5. **All concepts: no real-field testing is possible** (coach notes), so every time and rate is an assumed shared value.
-   The new `turn_s` and `repark_s` values are assumed in the same way.
-
-## 7. What this file does not do
-
-- **No totals**, no winner, no ranking between concepts. `scripts/score.py` with `weights.json` is the main session's step.
-  C4 (drive-coach), C5 and C6 (main session) are not scored here.
-- The swing tables are recorded as C3's input, exactly as the script printed them. C3 scores above rest on the mechanism
-  reviews as evidence, as the scorecard asks.
-- `match_model_simple.json` is the baseline floor (8.0 / 8.0 / 8.0); it was not rerun in this update.
