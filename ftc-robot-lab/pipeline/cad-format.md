@@ -21,7 +21,7 @@ OK = [("608 bearing *", "left side plate", "press fit, 0.05 each side")]
 - **up:** rotation in degrees that turns the part from its place on the robot to how it prints. The script drops it onto the bed.
 - **print settings:** `material` PLA, PETG or TPU, `walls`, `infill` in percent. `qty` is how many extra-identical parts to print, normally 1; use more only for spares.
 - **moves** and **POSES:** each pose gives a moving group's `Location`, applied after the part's own place. Include both ends and the middle of every movement, and balls at each important step: name a ball group per ball and move it, or use `"poses": ["open"]` on a part to show it only there.
-- **OK:** pairs that may overlap or touch, with the real reason. `*` matches any text. Use it for press fits, threads and squeezed balls, never to hide a clash.
+- **OK:** pairs that may overlap or touch, with the real reason. `*` matches any text. Use it for press fits, threads and squeezed balls, never to hide a clash. Name both parts as narrowly as you can. The full run lists what each entry excuses between parts that move apart: read those.
 
 Then run:
 

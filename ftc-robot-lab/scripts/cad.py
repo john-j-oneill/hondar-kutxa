@@ -188,6 +188,7 @@ def main(folder, fast=False, only=None, steps=False, m=None):
                 return True
 
     boxes = {}   # (part, its place) -> bounding box
+    excused = {}   # OK entry -> (biggest overlap it lets through, the pair, the pose)
     hits, near, seen = {}, {}, {}   # seen: pair -> {both parts' positions: overlap already found there}
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import robot                    # other modules' holes count here, though this module's print files leave them out
@@ -209,7 +210,12 @@ def main(folder, fast=False, only=None, steps=False, m=None):
             old = seen.setdefault(pair, {})
             if where not in old:
                 old[where] = 0
-                if apart(box[pair[0]], box[pair[1]], CLOSE) or allowed(*pair):
+                if apart(box[pair[0]], box[pair[1]], CLOSE):
+                    continue
+                if allowed(*pair):
+                    if moving and not fast and (both := a & b) and (vol := sum(s.volume for s in both.solids())) > 50:
+                        i = next(i for i, (x, y, _) in enumerate(oks) if fnmatch(pair[0], x) and fnmatch(pair[1], y) or fnmatch(pair[1], x) and fnmatch(pair[0], y))
+                        excused[i] = max(excused.get(i, (0,)), (round(vol), pair, name))
                     continue
                 both = a & b
                 vol = sum(s.volume for s in both.solids()) if both else 0
@@ -224,6 +230,7 @@ def main(folder, fast=False, only=None, steps=False, m=None):
         line = f"{a} overlaps {b} by up to {max(v['poses'].values())} mm3: {', '.join(v['poses'])}"
         (notes if v["soft"] else bad).append(("squeeze: " if v["soft"] else "") + line)
     notes += [f"close: {a} to {b}, {d} mm" for (a, b), d in near.items()]
+    notes += [f"an OK entry excuses {v} mm3 between parts that move apart: {a} / {b}, {q}" for v, (a, b), q in excused.values()]
     if only:
         print("\n".join(bad + notes) or "0 problems")
         return bool(bad)
