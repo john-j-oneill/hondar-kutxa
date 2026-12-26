@@ -780,7 +780,7 @@ for p in PARTS:
 
 # ---- print orientation: the turn that leaves the least flat underside in the air (searched, see cad.md) ----------
 PRINT_UP = {
-    "S1 crank arm": (90, 0, 180), "side plate +Y lower": (0, 90, 0), "top inboard block": (90, 0, 180),
+    "S1 crank arm": (90, 0, 180), "side plate +Y lower": (0, 90, 0), "top inboard block": (90, 0, 0),
     "top outboard block": (0, 90, 0), "intake bearing block, inboard": (0, 90, 0), "lift bearing block, inboard": (0, 90, 0),
     "nose sensor bracket": (0, 90, 0), "intake motor flange, far": (0, 0, 0), "side plate -Y lower": (90, 0, 90),
 }
@@ -798,10 +798,7 @@ OK = [
     ("intake Core Hex*", "intake motor flange*", "flange clamped to the motor face"),
     ("*screw intake motor*", "intake Core Hex*", "screw tapped into the motor face"),
     ("*screw intake motor*", "intake motor flange*", "screw through the flange"),
-    ("intake bearing *", "intake bearing block*", "press-fit bearing"),
     ("intake bearing *", "intake shaft", "bearing bore on the shaft"),
-    ("lift bearing *", "lift bearing block*", "press-fit bearing, 0.1 mm interference in its seat"),
-    ("lift top bearing *", "top*block*", "press-fit bearing, 0.1 mm interference in its seat"),
     ("collar*", "*shaft*", "collar bored to the shaft (touching)"),
     ("collar*", "*sprocket*", "collar touches the sprocket's hub face (touching)"),
     ("collar*", "intake grip wheel", "collar touches the wheel's hub face (touching)"),

@@ -2,8 +2,8 @@
  "printer": "Bambu P2S",
  "total": {
   "printed_parts": 56,
-  "grams": 2017,
-  "hours": 67.8
+  "grams": 2021,
+  "hours": 68.0
  },
  "problems": [],
  "notes": [
@@ -11,10 +11,7 @@
   "close: magazine rear wall to S1 blade and side tab, 0.0 mm",
   "close: magazine front wall (1 of 2) to S1 blade and side tab, 0.25 mm",
   "close: lift flight carry 1 to FLOWER tube (scoring volume), 0.44 mm",
-  "OK entry never used: intake bearing * / intake bearing block*",
-  "OK entry never used: lift bearing * / lift bearing block*",
-  "OK entry never used: lift top bearing * / top*block*",
-  "supports: top inboard block with transfer ramp has 382 mm2 of flat underside in the air"
+  "supports: top inboard block with transfer ramp has 299 mm2 of flat underside in the air"
  ],
  "printed": [
   {
@@ -306,10 +303,10 @@
     78.0,
     112.6
    ],
-   "overhang_mm2": 382,
+   "overhang_mm2": 299,
    "file": "top-inboard-block-with-transfer-ramp.stl",
-   "grams": 38.0,
-   "minutes": 102
+   "grams": 41.8,
+   "minutes": 113
   },
   {
    "name": "top outboard block (two bearing seats)",
