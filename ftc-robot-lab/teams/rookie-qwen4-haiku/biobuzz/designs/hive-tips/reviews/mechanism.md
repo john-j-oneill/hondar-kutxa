@@ -1,35 +1,35 @@
-# Mechanism review — hive-tips (stage 3, recheck after "Changes after review")
+# Mechanism review — hive-tips (stage 3, recheck after chain-lift redesign)
 
-Numbers redone by hand and in scratch scripts (launcher speed-torque, flight sensitivity, layout reading); not the concept's own results. **[S]** sourced · **[C]** computed · **[A]** assumed.
+Numbers redone in scratch scripts (`/tmp/claude-0/s/510045132956/scratchpad/qh/r1b/`: `launcher2.py`, `flight_r2.json`, `flight_r2_out.txt`) and read from `layout.json` poses; not the concept's own results. **[S]** sourced · **[C]** computed · **[A]** assumed.
 
-**Missing inputs (looked up in `inventory/` first, not found):**
-- POLLEN mass **[gaps #5]**. Fails if the real ball is over ~61 g at 0.3 efficiency (disc wheel; 122 g if the wheel mass is all at the rim). Concept uses 8–30 g **[A]**; 30 g is not a bound.
-- Wheel inertia with hub (REV-41-1267, vendor CAD only). Bounded here as solid disc and all-rim **[C]**.
-- Servo torque, no-load speed and stall current at 5 V (inventory has 6 V only). Fails if 5 V stall < ~0.2 N·m or no-load < ~57 rpm.
-- Robot mass and centre of mass. Not in the concept; tipping stays open.
+**Missing inputs (not in `inventory/` or the workspace):**
+- POLLEN mass **[gaps #5]**. Fails if over ~68 g at 0.3 efficiency (disc wheel; 136 g if all wheel mass is at the rim) **[C]**. Concept uses 8–30 g **[A]**.
+- Friction of POLLEN on the lift chain and on the grip wheel. Concept uses μ 0.3 **[A]**; the roll-over and the bunching depend on it.
+- FLOWER opening width, middle-ring height and pipe layout **[gaps #6, #7]**. Fails if the ring's underside is under 3.6 in at the wrap, or if the pipes on the +Y side are within the lift's width.
+- Servo no-load speed at 4.8 V (only 6 V measured). Fails if below ~56 rpm **[C, linear scaling, assumed]**.
 
-## Earlier problems
+## Status of last round's findings
 
-1. **Launcher mass / depletion: partly fixed.** Mass is now an assumed range, not a sourced one. Depletion is still not in the concept's check, which uses free speed, not the motor's torque at speed.
-2. **Magazine holds 3: partly fixed.** The sin/cos error is corrected, but the layout's column interior is 11.6 in, not 12.0 (finding 3).
-3. **Chute too big for the bed: fixed** (two sections). **Climb: open** (unproven #5). Layout incline is 55.9°, not the 47–52° of the old review.
-4. **Nose-in tolerance: not fixed.** Deferred to the T405 measurement. Under-ring worst case (−1.83 in) is not addressed (finding 6).
-5. **S1 torque: fixed on the numbers** (need ≈ 0.10–0.19 N·m; stall ≈ 1.1 N·m at 5 V, linear scaling **[C]**). Crank geometry is wrong (finding 4). The 6 V legality numbers now pass (stall current 2.1 A ≤ 4 A; power 0.25·T·ω ≈ 2.5 W ≤ 8 W **[S, C]**). The 5 V rail question is still open.
-6. **Window, grazing, bounce: partly fixed.** Drag and errors are modelled, and the min-velocity claim is removed. Open: the most-drag ball misses at 236 in/s, the mid-case hit rate is 0.59, the entry is about 41° from the opening normal **[C]**, and rim and roof are not modelled (gaps #8).
+1. **Chute/column/intake hand-overs: fixed in the layout.** Transfer ramp and side port close hand-over 3; the lift closes hand-over 2 geometrically. Roll-over is still untested (finding 2).
+2. **Release point and setpoint: fixed.** Release is now X 15.7 in, Z 7.2 in; setpoint 228 in/s. Least and middle drag go in at both stands. Most drag still misses (mid-case hit rate 0.68 tail to wall, 0.59 at the 3-in gap) **[flight.py rerun]**.
+3. **Magazine length: fixed.** Interior 12.0 in; four worst-case balls (11.8 in) fit **[layout, C]**.
+4. **S1 crank: fixed.** 2.55 in gives 3.61 in in 90° **[C]**. Speed margin is now the issue (finding 4).
+5. **Launcher torque and depletion: partly fixed.** Torque at speed is now checked: 0.033 N·m at the setpoint, 0.019 N·m at pre-shot for 30 g, recovery 0.31 s for 30 g and 0.13 s for 15 g **[C]**. Break mass at 228 in/s is 68 g (disc). Mass is still unsourced.
+6. **Intake mouth at worst case: open.** Funnel removed, grip wheel is the mouth. Ball top at the pickup is 3.23 in (ball on the 0.43 in lower ring, centre 1.83 in **[C]**), against a 3.55 in opening (0.32 in nominal clearance) and 2.55 in worst case (−0.68 in). The layout still puts the pickup ball at Z 1.5, which assumes it rests on the tiles.
 
 ## Findings, worst first
 
-1. **The chute does not meet the column or the intake.** Layout chute channel is centred at Y = 3.6 in (2.0 to 5.2). The column and the pickup are at Y ≈ 0 (column walls |Y| ≤ 1.8). The chute's top end (X −1.9, Z 14.3) lies outside the column walls, and its bottom end (X 6.5, Z 1.9) is behind the grip wheel (X 7.6) while the ball is at X 9.5 **[C from layout.json]**. No part carries the ball across. The layout's clash check passes because it tests overlap, not hand-over. **Fix:** move the chute to Y ≈ 0 at both ends, or design a printed jog, then add a hand-over pose to the layout. Bench-test the climb at 56° with wheel drive (sliding needs μ > 1.5).
-2. **Shot release point is 1.2–1.8 in too far from the wall, and the setpoint is not pinned.** Concept uses 17.5 in (nose). Layout hood lip is at X 7.2 and the hood top at X 7.8; with the tail at X −8.5 on the wall, that is 15.7 and 16.3 in from the wall **[C from layout.json]**. With the lip at 5.5 in high and release at 16.0 in, 236 in/s misses least drag (flight.py, rerun). With release at 15.7 in and 7.2 in high (wheel-top ball), the setpoint moves to 232 in/s and the mid-case hit rate is 0.68 **[flight.py rerun]**. Mid-case hit rate at 17.5 in is 0.59, with the most-drag ball missing at every speed. **Fix:** re-run flight.json with layout release points, set the stands from the layout, and choose the setpoint on the bench.
-3. **Magazine: 4 balls fit only up to about 2.9 in.** Interior 11.6 in (blade top to cap inner face, layout). Four nominal balls need 11.2 in (0.4 spare). Four worst-case balls need 11.8 in (0.2 short) **[C]**. The concept's "0.2 spare" assumes 12.0 in. **Fix:** lengthen the column by 0.4 in along its axis. The cap then rises about 0.28 in, top about 17.2 in: change the declared height from 17.0 to ~17.3, still inside the 18 in start cube.
-4. **S1 gate crank cannot give 3.6 in in 90°.** With a 2.3 in crank, 90° gives 2 × 2.3 × sin 45° = 3.25 in. 3.6 in needs about 103°. At 0.3 s that is 57 rpm, against about 60 rpm no-load at 5 V (71.4 rpm at 6 V, sourced, scaled linearly **[C]**). Zero margin under load. **Fix:** crank 2.55 in (gives 3.6 in at 90°, 50 rpm as the concept assumes), or allow a longer pulse.
-5. **Launcher check uses free speed, not torque at speed.** 30 g at 0.3 efficiency needs 5,107 rpm pre-shot on a disc wheel. Available torque there is 0.016 N·m. Recovery between balls is 0.36 s, against 0.25 s in `needs.py` **[C, linear motor curve, 12 V, stall 0.105 N·m sourced]**. Break mass is 61 g (disc), 122 g (rim). The 8–30 g range is assumed. **Fix:** weigh the six am-5851 balls before printing; if the real ball is over ~40 g, add rim inertia or change the efficiency target.
-6. **Intake mouth is taller than the cubby at worst tolerance.** Mouth 3.3 in against cubby 3.55 − 1 = 2.55 in worst case (±1 general tolerance **[field-01]**). Insertion 3.4 in against worst depth 2.57 in. Nominal ball 2.8 in in a 2.55 in opening **[C]**. The concept defers this to a T405 measurement. **Fix:** mouth ≤ 2.5 in, or confirm the cubby height first, then print the funnel; test with a printed FLOWER section at the Figure 9-12 sizes.
+1. **The robot can hold more than 4 balls, and nothing stops the intake.** The lift has 6 flights (3 carry, 2 return, 1 wrap) that can each hold a ball, the ramp holds a 5th, and the magazine holds 4. The layout's ramp pose overlaps ball 4 (centre distance 2.07 in against 2.8 in needed) and the port pose overlaps it too (1.03 in), so the layout cannot show that the ramp is clear with 4 in the column. A ball can wait on the ramp beside the stack **[C]**. Result: G407/match-51 is no longer enforced by geometry; it depends on software with no count. **Fix:** cut the lift to 4 flights and add a touch stop or sensor at the magazine top (check it is a legal part); add a 5-ball pose to the layout.
+2. **Hand-over 2 (grip wheel onto the first flight) is untested and under-driven.** The ball must ride a ~90° arc on the 1-in wheel's front and top (radius 1.9 in from the axle), with friction as its only guide, then drop into the bucket at (7.05, 4.0, 3.77). Wheel surface is 3.8 in/s and the lift chain 3.0 in/s, so the grip feeds 25% faster than the lift takes, and balls bunch at the entry **[C]**. **Fix:** add a printed guide along the arc, or match speeds (10T → 12T); test 20 balls.
+3. **FLOWER interface not modelled.** The lift's wrap reaches Z 4.2 in, above the middle ring's underside (3.55 in nominal) **[C from concept]**. The lift and intake sit at Y +4, off the robot centreline, so the FLOWER's pipes on that side decide clearance (gaps #6, unknown). The layout draws the FLOWER as a plain cylinder. **Fix:** draw the middle ring and pipes at the field's sizes; measure a real FLOWER at T405 before printing the lift.
+4. **Gate servo has no speed margin at 4.8 V under load.** 90° in 0.3 s needs 50 rpm. At 4.8 V no-load is ~57 rpm; under the 0.11 N·m gate load it is ~51 rpm, and at 0.20 N·m (μ 1.0) ~46 rpm **[C, linear scaling]**. Torque is fine (stall ~1.06 N·m at 4.8 V **[C]**). **Fix:** lengthen the pulse to 0.45 s (33 rpm for 90°); this is a software change.
+5. **Launcher mass unsourced (carried).** Break mass is 68 g at 0.3 efficiency (disc) **[C]**; the 30 g upper range is assumed. **Fix:** weigh the six am-5851 balls before printing; if over ~40 g, add rim inertia to the wheel.
+6. **Most-drag shot still misses (carried).** At 228 in/s the lightest, draggiest ball misses at both stands; the concept reports no angle that covers it, and I did not rerun that scan. The 6 V legality numbers (stall 2.1 A, ~2.5 W) pass and the servo is rated 4.8–7.4 V, so the 5 V rail is no longer a legality issue.
 
-**Passes:** drive gearing reproduces (27.36:1, 219 rpm no-load **[C]**). Motor count 4 and servo count 2 are within limits. Layout is 17.0 × 17.6 × 16.9 in, inside the 18 in start cube and the after-start envelope. Hub ports fit (4 motors, 2 servos).
+**Passes:** lift speed and chain ratio reproduce (48 rpm on the 15T, 3.0 in/s **[C]**). Intake torque at 4 balls is ~0.018 N·m against a 3.2 N·m stall **[C, S]**. Size 16.8 × 17.6 × 17.2 in in the 18 in start cube **[layout]**. Motors 4 and servo 1 within the brief.
 
 **Verdict:** fix
 
-**Most likely failure:** the exit-speed map is unknown (efficiency could be anywhere from 0.3 to 0.8 by the concept's own range, a 2.7× spread in wheel rpm), so at the planned 236 in/s the shot misses until the map is measured, and even then only about 6 in 10 mid-case shots go in.
+**Most likely failure:** the grip wheel feeds faster than the lift takes, so the first hand-over bunches or drops balls, and the lift runs with more than 4 on it.
 
-**Cheapest test:** weigh the six am-5851 balls. Then fire 10 at each of three wheel setpoints into a mock CELL at about 3 ft, filming exit speed. Compute efficiency and count landings in the opening. Separately, hand-feed 10 balls from the pickup point through a printed chute section at the layout's Y, to see whether the hand-over works at all.
+**Cheapest test:** 20 balls from a mock FLOWER (3.55 in opening) through the grip wheel onto the lift at 72 rpm: count clean hand-overs, bunches and drops. Then fill the robot to full with the intake on and count the balls held (G407); ask the coach/rules inspector to confirm the count rule.
