@@ -1,0 +1,9 @@
+{"weights": {"C1": 30, "C2": 16, "C3": 10, "C4": 14, "C5": 16, "C6": 14},
+ "scores": {
+  "hive-tips":    {"C1": 3.5, "C2": 3,   "C3": 3, "C4": 2.5, "C5": 0, "C6": 3},
+  "residue-park": {"C1": 3,   "C2": 3.5, "C3": 3, "C4": 3,   "C5": 0, "C6": 3}},
+ "what_if": {
+  "C5: the first reader's build time for residue-park": {"residue-park": {"C5": 3}},
+  "C3: only field scoring counts as a second mode": {"hive-tips": {"C3": 0}, "residue-park": {"C3": 0}},
+  "C4: hive-tips' lift jams can be cleared in a match": {"hive-tips": {"C4": 3}},
+  "C2: flight.py's bad-day hit rate instead of 0.5": {"residue-park": {"C2": 3}}}}
