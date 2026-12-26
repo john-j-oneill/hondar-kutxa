@@ -6,13 +6,13 @@
    "group": "frame",
    "shape": "box",
    "at": [
-    0,
+    -0.375,
     5.75,
     2.5
    ],
    "basis": "computed",
    "size": [
-    13.0,
+    13.75,
     0.5,
     3.0
    ]
@@ -22,13 +22,13 @@
    "group": "frame",
    "shape": "box",
    "at": [
-    0,
+    -0.375,
     -5.75,
     2.5
    ],
    "basis": "computed",
    "size": [
-    13.0,
+    13.75,
     0.5,
     3.0
    ]
@@ -38,13 +38,13 @@
    "group": "frame",
    "shape": "box",
    "at": [
-    0,
+    -0.375,
     0,
     3.9
    ],
    "basis": "computed",
    "size": [
-    13.0,
+    13.75,
     11.0,
     0.2
    ]
@@ -71,7 +71,7 @@
    "shape": "box",
    "at": [
     0,
-    0,
+    4.5,
     5.625
    ],
    "basis": "sourced",
@@ -79,27 +79,10 @@
     0.59,
     0.59,
     3.25
-   ]
-  },
-  {
-   "name": "shoulder bracket",
-   "group": "frame",
-   "shape": "box",
-   "at": [
-    0,
-    0.665,
-    6.625
-   ],
-   "basis": "assumed",
-   "size": [
-    0.59,
-    0.73,
-    1.25
    ],
    "ok_with": {
-    "shoulder axle": "axle sits on bracket top",
-    "upper arm link L": "link bolted to bracket",
-    "upper arm link R": "link bolted to bracket"
+    "shoulder axle": "axle through post top",
+    "upper arm link L": "link pivots on post top"
    }
   },
   {
@@ -167,7 +150,7 @@
    "group": "drive",
    "shape": "cyl",
    "at": [
-    -6.0,
+    -7.0,
     6.3,
     1.77
    ],
@@ -181,7 +164,7 @@
    "group": "drive",
    "shape": "cyl",
    "at": [
-    -6.0,
+    -7.0,
     -6.3,
     1.77
    ],
@@ -195,19 +178,17 @@
    "group": "drive",
    "shape": "cyl",
    "at": [
-    -6.0,
-    0,
+    -7.0,
+    5.55,
     1.77
    ],
    "basis": "computed",
    "d": 0.2,
-   "len": 13.5,
+   "len": 2.1,
    "axis": "y",
    "ok_with": {
     "left rail": "axle through rail bearing",
-    "right rail": "axle through rail bearing",
-    "rear wheel L": "axle through wheel bore",
-    "rear wheel R": "axle through wheel bore"
+    "rear wheel L": "axle through hub"
    }
   },
   {
@@ -282,8 +263,8 @@
    "shape": "box",
    "at": [
     0,
-    3.0,
-    7.25
+    0,
+    8.6
    ],
    "basis": "sourced",
    "size": [
@@ -345,8 +326,8 @@
    "group": "drive",
    "shape": "cyl",
    "at": [
-    1.8,
-    1.2,
+    -1.6,
+    2.3,
     6.0
    ],
    "basis": "sourced",
@@ -359,8 +340,8 @@
    "group": "drive",
    "shape": "cyl",
    "at": [
-    1.8,
-    1.2,
+    -1.6,
+    2.3,
     7.33
    ],
    "basis": "sourced",
@@ -373,9 +354,9 @@
    "group": "drive",
    "shape": "cyl",
    "at": [
-    1.8,
-    1.5,
-    6.0
+    -1.6,
+    2.8,
+    7.33
    ],
    "basis": "sourced",
    "d": 0.97,
@@ -387,22 +368,25 @@
    "group": "drive",
    "shape": "cyl",
    "at": [
-    1.8,
-    1.5,
-    7.33
+    0,
+    2.8,
+    7.25
    ],
    "basis": "sourced",
    "d": 1.85,
    "len": 0.2,
-   "axis": "y"
+   "axis": "y",
+   "moves": [
+    "shoulder"
+   ]
   },
   {
    "name": "ball B rack",
    "group": "ball",
    "shape": "sphere",
    "at": [
-    -2.2,
-    0,
+    -6.6,
+    5.1,
     5.4
    ],
    "basis": "sourced",
@@ -414,8 +398,8 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    -5.0,
-    0,
+    -6.6,
+    -5.1,
     5.4
    ],
    "basis": "sourced",
@@ -427,8 +411,8 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    -3.6,
-    2.8,
+    -6.6,
+    0,
     5.4
    ],
    "basis": "sourced",
@@ -440,19 +424,19 @@
    "group": "lift",
    "shape": "box",
    "at": [
-    3.7114,
-    0.85,
-    11.6418
+    -3.9646,
+    4.5,
+    11.4146
    ],
    "basis": "assumed",
    "size": [
-    0.8,
+    11.5,
     0.3,
-    11.5
+    0.8
    ],
    "rot": [
     0,
-    40.2,
+    -133.5907,
     0
    ],
    "moves": [
@@ -469,19 +453,19 @@
    "group": "lift",
    "shape": "box",
    "at": [
-    5.8186,
-    0.85,
-    10.512
+    -3.7646,
+    4.5,
+    11.6146
    ],
    "basis": "assumed",
    "size": [
-    0.8,
+    11.5,
     0.3,
-    11.5
+    0.8
    ],
    "rot": [
     0,
-    -163.8,
+    43.5907,
     0
    ],
    "moves": [
@@ -501,19 +485,19 @@
    "group": "lift",
    "shape": "box",
    "at": [
-    3.7114,
-    -0.85,
-    11.6418
+    -3.9646,
+    -4.5,
+    11.4146
    ],
    "basis": "assumed",
    "size": [
-    0.8,
+    11.5,
     0.3,
-    11.5
+    0.8
    ],
    "rot": [
     0,
-    40.2,
+    -133.5907,
     0
    ],
    "moves": [
@@ -530,19 +514,19 @@
    "group": "lift",
    "shape": "box",
    "at": [
-    5.8186,
-    -0.85,
-    10.512
+    -3.7646,
+    -4.5,
+    11.6146
    ],
    "basis": "assumed",
    "size": [
-    0.8,
+    11.5,
     0.3,
-    11.5
+    0.8
    ],
    "rot": [
     0,
-    -163.8,
+    43.5907,
     0
    ],
    "moves": [
@@ -568,16 +552,16 @@
    ],
    "basis": "sourced",
    "d": 0.2,
-   "len": 2.4,
+   "len": 9.6,
    "axis": "y",
    "moves": [
     "shoulder"
    ],
    "ok_with": {
-    "shoulder tower": "axle through tower top",
+    "shoulder tower": "axle through post top",
+    "shoulder tower R": "axle through post top",
     "upper arm link L": "axle through link",
-    "upper arm link R": "axle through link",
-    "shoulder motor": "gearbox output shaft"
+    "upper arm link R": "axle through link"
    }
   },
   {
@@ -585,9 +569,9 @@
    "group": "motor",
    "shape": "box",
    "at": [
-    7.423,
-    3.0,
-    16.034
+    -7.9293,
+    0,
+    15.5793
    ],
    "basis": "sourced",
    "size": [
@@ -600,41 +584,17 @@
    ]
   },
   {
-   "name": "elbow bracket",
-   "group": "lift",
-   "shape": "box",
-   "at": [
-    7.423,
-    0.665,
-    16.034
-   ],
-   "basis": "assumed",
-   "size": [
-    0.59,
-    0.73,
-    1.25
-   ],
-   "moves": [
-    "shoulder"
-   ],
-   "ok_with": {
-    "upper arm link L": "bracket bolted to link",
-    "upper arm link R": "bracket bolted to link",
-    "elbow motor": "motor bolted to bracket"
-   }
-  },
-  {
    "name": "elbow pin",
    "group": "drive",
    "shape": "cyl",
    "at": [
-    7.423,
+    -7.9293,
     0,
-    16.034
+    15.5793
    ],
    "basis": "sourced",
    "d": 0.2,
-   "len": 2.4,
+   "len": 9.6,
    "axis": "y",
    "moves": [
     "elbow",
@@ -645,7 +605,7 @@
     "upper arm link R": "pin through link",
     "forearm link L": "pin through link",
     "forearm link R": "pin through link",
-    "elbow bracket": "pin through bracket"
+    "elbow motor": "motor shaft drives the pin"
    }
   },
   {
@@ -653,9 +613,9 @@
    "group": "drive",
    "shape": "cyl",
    "at": [
-    6.923,
-    -1.2,
-    15.364
+    -8.6293,
+    2.6,
+    15.1793
    ],
    "basis": "sourced",
    "d": 0.97,
@@ -670,43 +630,9 @@
    "group": "drive",
    "shape": "cyl",
    "at": [
-    6.923,
-    -1.2,
-    16.704
-   ],
-   "basis": "sourced",
-   "d": 1.85,
-   "len": 0.2,
-   "axis": "y",
-   "moves": [
-    "shoulder"
-   ]
-  },
-  {
-   "name": "elbow pinion 30T b",
-   "group": "drive",
-   "shape": "cyl",
-   "at": [
-    6.923,
-    -1.5,
-    15.364
-   ],
-   "basis": "sourced",
-   "d": 0.97,
-   "len": 0.2,
-   "axis": "y",
-   "moves": [
-    "shoulder"
-   ]
-  },
-  {
-   "name": "elbow gear 60T b",
-   "group": "drive",
-   "shape": "cyl",
-   "at": [
-    6.923,
-    -1.5,
-    16.704
+    -7.2293,
+    2.6,
+    15.1793
    ],
    "basis": "sourced",
    "d": 1.85,
@@ -721,9 +647,9 @@
    "group": "servo",
    "shape": "box",
    "at": [
-    4.214,
-    0,
-    4.99
+    0.4,
+    5.2,
+    7.65
    ],
    "basis": "sourced",
    "size": [
@@ -741,9 +667,9 @@
    "group": "servo",
    "shape": "box",
    "at": [
-    4.214,
-    0,
-    5.9
+    0.4,
+    5.2,
+    8.56
    ],
    "basis": "assumed",
    "size": [
@@ -754,20 +680,21 @@
    "moves": [
     "elbow",
     "shoulder"
-   ]
+   ],
+   "ok_with": {}
   },
   {
    "name": "wrist pin",
    "group": "drive",
    "shape": "cyl",
    "at": [
-    4.214,
+    0.4,
     0,
-    4.99
+    7.65
    ],
    "basis": "sourced",
    "d": 0.2,
-   "len": 2.4,
+   "len": 9.6,
    "axis": "y",
    "moves": [
     "wrist",
@@ -775,10 +702,10 @@
     "shoulder"
    ],
    "ok_with": {
-    "wrist fork": "pin through fork",
+    "wrist fork L": "pin through fork",
+    "wrist fork R": "pin through fork",
     "forearm link L": "pin through link",
-    "forearm link R": "pin through link",
-    "wrist servo": "servo horn on pin"
+    "forearm link R": "pin through link"
    }
   },
   {
@@ -786,15 +713,15 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    4.214,
-    1.2,
-    3.4
+    1.6,
+    4.5,
+    5.85
    ],
    "basis": "assumed",
    "size": [
     0.4,
     0.3,
-    3.18
+    3.6
    ],
    "moves": [
     "wrist",
@@ -807,15 +734,15 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    4.214,
-    -1.2,
-    3.4
+    1.6,
+    -4.5,
+    5.85
    ],
    "basis": "assumed",
    "size": [
     0.4,
     0.3,
-    3.18
+    3.6
    ],
    "moves": [
     "wrist",
@@ -828,9 +755,9 @@
    "group": "intake",
    "shape": "box",
    "at": [
-    1.8644,
+    -1.9496,
     0,
-    1.6103
+    4.2703
    ],
    "basis": "assumed",
    "size": [
@@ -849,9 +776,9 @@
    "group": "intake",
    "shape": "box",
    "at": [
-    6.0394,
+    2.2254,
     3.075,
-    1.6103
+    4.2703
    ],
    "basis": "assumed",
    "size": [
@@ -870,9 +797,9 @@
    "group": "intake",
    "shape": "box",
    "at": [
-    6.0394,
+    2.2254,
     -3.075,
-    1.6103
+    4.2703
    ],
    "basis": "assumed",
    "size": [
@@ -891,9 +818,9 @@
    "group": "intake",
    "shape": "box",
    "at": [
-    6.0394,
+    2.2254,
     0.975,
-    1.6103
+    4.2703
    ],
    "basis": "sourced",
    "size": [
@@ -916,9 +843,9 @@
    "group": "intake",
    "shape": "box",
    "at": [
-    6.0394,
+    2.2254,
     -0.975,
-    1.6103
+    4.2703
    ],
    "basis": "sourced",
    "size": [
@@ -941,9 +868,9 @@
    "group": "intake",
    "shape": "box",
    "at": [
-    7.9444,
+    4.1304,
     0,
-    2.5603
+    5.2203
    ],
    "basis": "sourced",
    "size": [
@@ -966,9 +893,9 @@
    "group": "intake",
    "shape": "box",
    "at": [
-    -1.0606,
+    -4.8746,
     0,
-    1.5853
+    4.2453
    ],
    "basis": "computed",
    "size": [
@@ -987,9 +914,9 @@
    "group": "intake",
    "shape": "box",
    "at": [
-    -0.2106,
+    -4.0246,
     0,
-    2.4103
+    5.0703
    ],
    "basis": "sourced",
    "size": [
@@ -1009,9 +936,9 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    2.0894,
+    -1.7246,
     4.05,
-    2.4103
+    5.0703
    ],
    "basis": "sourced",
    "size": [
@@ -1033,9 +960,9 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    2.0894,
+    -1.7246,
     -4.05,
-    2.4103
+    5.0703
    ],
    "basis": "sourced",
    "size": [
@@ -1057,14 +984,14 @@
    "group": "servo",
    "shape": "box",
    "at": [
-    -1.5106,
+    -4.8,
     2.8,
-    2.6703
+    5.3303
    ],
    "basis": "sourced",
    "size": [
-    1.58,
     0.79,
+    1.58,
     1.72
    ],
    "moves": [
@@ -1078,14 +1005,14 @@
    "group": "servo",
    "shape": "box",
    "at": [
-    -1.5106,
+    -4.8,
     2.8,
-    3.5803
+    6.2403
    ],
    "basis": "assumed",
    "size": [
-    2.15,
     0.79,
+    2.15,
     0.1
    ],
    "moves": [
@@ -1099,14 +1026,14 @@
    "group": "servo",
    "shape": "box",
    "at": [
-    -1.5106,
+    -4.8,
     -2.8,
-    2.6703
+    5.3303
    ],
    "basis": "sourced",
    "size": [
-    1.58,
     0.79,
+    1.58,
     1.72
    ],
    "moves": [
@@ -1120,14 +1047,14 @@
    "group": "servo",
    "shape": "box",
    "at": [
-    -1.5106,
+    -4.8,
     -2.8,
-    3.5803
+    6.2403
    ],
    "basis": "assumed",
    "size": [
-    2.15,
     0.79,
+    2.15,
     0.1
    ],
    "moves": [
@@ -1141,9 +1068,9 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    6.0394,
+    2.2254,
     0,
-    3.6103
+    6.2703
    ],
    "basis": "sourced",
    "d": 3.6,
@@ -1159,9 +1086,9 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    2.2894,
+    -1.5246,
     0,
-    3.6103
+    6.2703
    ],
    "basis": "sourced",
    "d": 3.6,
@@ -1177,9 +1104,9 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    6.0394,
+    2.2254,
     0,
-    3.2103
+    5.8703
    ],
    "basis": "sourced",
    "d": 2.8,
@@ -1208,7 +1135,7 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    -9.65,
+    -18.2,
     0,
     1.8
    ],
@@ -1221,7 +1148,7 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    -13.45,
+    -21.8,
     0,
     1.8
    ],
@@ -1312,6 +1239,44 @@
    "d": 4.8,
    "len": 0.4,
    "hole": 2.79
+  },
+  {
+   "name": "shoulder tower R",
+   "group": "frame",
+   "shape": "box",
+   "at": [
+    0,
+    -4.5,
+    5.625
+   ],
+   "basis": "sourced",
+   "size": [
+    0.59,
+    0.59,
+    3.25
+   ],
+   "ok_with": {
+    "shoulder axle": "axle through post top",
+    "upper arm link R": "link pivots on post top"
+   }
+  },
+  {
+   "name": "rear axle R",
+   "group": "drive",
+   "shape": "cyl",
+   "at": [
+    -7.0,
+    -5.55,
+    1.77
+   ],
+   "basis": "computed",
+   "d": 0.2,
+   "len": 2.1,
+   "axis": "y",
+   "ok_with": {
+    "right rail": "axle through rail bearing",
+    "rear wheel R": "axle through hub"
+   }
   }
  ],
  "poses": {
@@ -1335,7 +1300,7 @@
     "shoulder": {
      "rot": [
       0,
-      -21.569,
+      56.5171,
       0
      ],
      "about": [
@@ -1347,25 +1312,25 @@
     "elbow": {
      "rot": [
       0,
-      -8.857,
+      -30.0771,
       0
      ],
      "about": [
-      7.423,
+      -7.9293,
       0,
-      16.034
+      15.5793
      ]
     },
     "wrist": {
      "rot": [
       0,
-      30.426,
+      -26.44,
       0
      ],
      "about": [
-      4.214,
+      0.4,
       0,
-      4.99
+      7.65
      ]
     },
     "trapL": {
@@ -1402,7 +1367,7 @@
     "shoulder": {
      "rot": [
       0,
-      -39.8,
+      44.4156,
       0
      ],
      "about": [
@@ -1414,25 +1379,25 @@
     "elbow": {
      "rot": [
       0,
-      -0.0,
+      -34.4689,
       0
      ],
      "about": [
-      7.423,
+      -7.9293,
       0,
-      16.034
+      15.5793
      ]
     },
     "wrist": {
      "rot": [
       0,
-      39.8,
+      -9.9467,
       0
      ],
      "about": [
-      4.214,
+      0.4,
       0,
-      4.99
+      7.65
      ]
     }
    },
@@ -1456,7 +1421,7 @@
     "shoulder": {
      "rot": [
       0,
-      -112.522,
+      -3.9024,
       0
      ],
      "about": [
@@ -1468,25 +1433,25 @@
     "elbow": {
      "rot": [
       0,
-      44.525,
+      58.9248,
       0
      ],
      "about": [
-      7.423,
+      -7.9293,
       0,
-      16.034
+      15.5793
      ]
     },
     "wrist": {
      "rot": [
       0,
-      67.997,
+      -55.0224,
       0
      ],
      "about": [
-      4.214,
+      0.4,
       0,
-      4.99
+      7.65
      ]
     }
    },
@@ -1509,7 +1474,7 @@
     "shoulder": {
      "rot": [
       0,
-      -39.8,
+      43.5324,
       0
      ],
      "about": [
@@ -1521,25 +1486,25 @@
     "elbow": {
      "rot": [
       0,
-      -112.0,
+      -132.9626,
       0
      ],
      "about": [
-      7.423,
+      -7.9293,
       0,
-      16.034
+      15.5793
      ]
     },
     "wrist": {
      "rot": [
       0,
-      151.8,
+      89.4302,
       0
      ],
      "about": [
-      4.214,
+      0.4,
       0,
-      4.99
+      7.65
      ]
     }
    },
@@ -1558,7 +1523,7 @@
     "shoulder": {
      "rot": [
       0,
-      -39.8,
+      43.5324,
       0
      ],
      "about": [
@@ -1570,25 +1535,25 @@
     "elbow": {
      "rot": [
       0,
-      -112.0,
+      -132.9626,
       0
      ],
      "about": [
-      7.423,
+      -7.9293,
       0,
-      16.034
+      15.5793
      ]
     },
     "wrist": {
      "rot": [
       0,
-      151.8,
+      89.4302,
       0
      ],
      "about": [
-      4.214,
+      0.4,
       0,
-      4.99
+      7.65
      ]
     },
     "trapL": {

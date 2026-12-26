@@ -333,12 +333,12 @@
    "basis": "computed",
    "at": [
     1.7,
-    4.575,
+    4.7,
     2.85
    ],
    "size": [
     5.8,
-    1.35,
+    1.2,
     0.3
    ],
    "moves": [
@@ -352,12 +352,12 @@
    "basis": "computed",
    "at": [
     1.7,
-    -4.575,
+    -4.7,
     2.85
    ],
    "size": [
     5.8,
-    1.35,
+    1.2,
     0.3
    ],
    "moves": [
@@ -567,14 +567,14 @@
    "shape": "box",
    "basis": "assumed",
    "at": [
-    -2.25,
-    1.08,
-    3.4825
+    -1.6360000000000001,
+    -0.16,
+    3.55
    ],
    "size": [
     1.58,
     1.72,
-    0.965
+    1.1
    ],
    "moves": [
     "chassis"
@@ -586,7 +586,7 @@
    "shape": "box",
    "basis": "sourced",
    "at": [
-    -5.4,
+    -4.9,
     3.0,
     3.455
    ],
@@ -626,7 +626,7 @@
    "at": [
     -7.45,
     0,
-    4.35
+    4.45
    ],
    "size": [
     0.1,
@@ -662,9 +662,9 @@
    "shape": "box",
    "basis": "sourced",
    "at": [
-    -2.25,
-    1.08,
-    4.36
+    -1.6360000000000001,
+    -0.16,
+    4.5
    ],
    "size": [
     1.58,
@@ -681,9 +681,9 @@
    "shape": "cyl",
    "basis": "sourced",
    "at": [
-    -2.25,
-    0,
-    4.36
+    -1.6360000000000001,
+    0.92,
+    4.5
    ],
    "axis": "y",
    "d": 0.44,
@@ -698,12 +698,12 @@
    "shape": "box",
    "basis": "computed",
    "at": [
-    0.09802500000000003,
+    0.8204844146007706,
     1.55,
-    11.466225
+    10.288288576938555
    ],
    "size": [
-    10.9,
+    10.0,
     0.15,
     3.1
    ],
@@ -723,12 +723,12 @@
    "shape": "box",
    "basis": "computed",
    "at": [
-    0.09802500000000003,
+    0.8204844146007706,
     -1.55,
-    11.466225
+    10.288288576938555
    ],
    "size": [
-    10.9,
+    10.0,
     0.15,
     3.1
    ],
@@ -748,12 +748,12 @@
    "shape": "box",
    "basis": "computed",
    "at": [
-    -1.2168400000000001,
-    0.0,
-    10.645809999999999
+    -0.4939901344416897,
+    0,
+    9.466913717377087
    ],
    "size": [
-    10.9,
+    10.0,
     2.8,
     0.15
    ],
@@ -773,12 +773,12 @@
    "shape": "box",
    "basis": "computed",
    "at": [
-    1.4128900000000002,
-    0.0,
-    12.28664
+    2.134958963643231,
+    0,
+    11.109663436500023
    ],
    "size": [
-    10.9,
+    10.0,
     2.8,
     0.15
    ],
@@ -798,9 +798,9 @@
    "shape": "box",
    "basis": "assumed",
    "at": [
-    -2.866055,
-    0.0,
-    16.216705
+    -1.9085997962002352,
+    0,
+    14.65573627214415
    ],
    "size": [
     0.3,
@@ -920,7 +920,7 @@
    "basis": "sourced",
    "at": [
     0.9,
-    -1.08,
+    -0.25,
     4.4
    ],
    "size": [
@@ -939,9 +939,9 @@
    "shape": "cyl",
    "basis": "sourced",
    "at": [
-    3.15868,
+    3.1579366828138475,
     2.0,
-    2.888338
+    2.886450050279992
    ],
    "d": 3.54,
    "len": 0.59,
@@ -961,9 +961,9 @@
    "shape": "cyl",
    "basis": "sourced",
    "at": [
-    3.15868,
+    3.1579366828138475,
     -2.0,
-    2.888338
+    2.886450050279992
    ],
    "d": 3.54,
    "len": 0.59,
@@ -978,57 +978,35 @@
    ]
   },
   {
-   "name": "gear 60T left (pitch d, front of axle)",
-   "group": "launcher",
-   "shape": "cyl",
-   "basis": "sourced",
-   "at": [
-    4.00441,
-    2.0,
-    2.580538
-   ],
-   "d": 1.77,
-   "len": 0.34,
-   "rot": [
-    0,
-    -70,
-    0
-   ],
-   "moves": [
-    "launcher",
-    "chassis"
-   ]
-  },
-  {
-   "name": "gear 60T right (pitch d, back of axle)",
-   "group": "launcher",
-   "shape": "cyl",
-   "basis": "sourced",
-   "at": [
-    2.31295,
-    -2.0,
-    3.196138
-   ],
-   "d": 1.77,
-   "len": 0.34,
-   "rot": [
-    0,
-    -70,
-    0
-   ],
-   "moves": [
-    "launcher",
-    "chassis"
-   ]
-  },
-  {
-   "name": "launcher motor (HD Hex + 1 cartridge)",
+   "name": "launcher motor left (HD Hex + 1 cartridge)",
    "group": "motor",
    "shape": "cyl",
    "basis": "sourced",
    "at": [
     0.800033,
     2.0,
+    3.746758
+   ],
+   "d": 1.72,
+   "len": 3.94,
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "launcher motor right (HD Hex + 1 cartridge)",
+   "group": "motor",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    0.800033,
+    -2.0,
     3.746758
    ],
    "d": 1.72,
@@ -1114,9 +1092,9 @@
    "shape": "cyl",
    "basis": "sourced",
    "at": [
-    -2.25,
-    0,
-    5.25
+    -0.75,
+    0.92,
+    4.5
    ],
    "axis": "y",
    "d": 1.33,
@@ -1124,7 +1102,420 @@
    "moves": [
     "launcher",
     "chassis"
+   ],
+   "ok_with": {}
+  },
+  {
+   "name": "caster block rear",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    1.2,
+    1.2,
+    1.0
+   ],
+   "at": [
+    -5.6,
+    0,
+    2.2
+   ],
+   "basis": "assumed",
+   "moves": [
+    "chassis"
+   ],
+   "ok_with": {
+    "caster rear (90 mm omni)": "axle through the block's bore"
+   }
+  },
+  {
+   "name": "caster block front",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    1.2,
+    1.2,
+    1.0
+   ],
+   "at": [
+    5.6,
+    0,
+    2.2
+   ],
+   "basis": "assumed",
+   "moves": [
+    "chassis"
+   ],
+   "ok_with": {
+    "caster front (90 mm omni)": "axle through the block's bore"
+   }
+  },
+  {
+   "name": "caster axle rear",
+   "group": "frame",
+   "shape": "cyl",
+   "d": 0.2,
+   "len": 2.8,
+   "axis": "y",
+   "at": [
+    -5.6,
+    0,
+    1.77
+   ],
+   "basis": "sourced",
+   "moves": [
+    "chassis"
+   ],
+   "ok_with": {
+    "caster rear (90 mm omni)": "axle in its wheel",
+    "caster block rear": "axle in its bore"
+   }
+  },
+  {
+   "name": "caster axle front",
+   "group": "frame",
+   "shape": "cyl",
+   "d": 0.2,
+   "len": 2.8,
+   "axis": "y",
+   "at": [
+    5.6,
+    0,
+    1.77
+   ],
+   "basis": "sourced",
+   "moves": [
+    "chassis"
+   ],
+   "ok_with": {
+    "caster front (90 mm omni)": "axle in its wheel",
+    "caster block front": "axle in its bore"
+   }
+  },
+  {
+   "name": "standoff hub FL",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    0.25,
+    0.25,
+    0.6
+   ],
+   "at": [
+    -6.85,
+    -4.9,
+    3.3
+   ],
+   "basis": "assumed",
+   "moves": [
+    "chassis"
    ]
+  },
+  {
+   "name": "standoff hub FR",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    0.25,
+    0.25,
+    0.6
+   ],
+   "at": [
+    -3.45,
+    -4.9,
+    3.3
+   ],
+   "basis": "assumed",
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "standoff hub RL",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    0.25,
+    0.25,
+    0.6
+   ],
+   "at": [
+    -6.85,
+    0.5,
+    3.3
+   ],
+   "basis": "assumed",
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "standoff hub RR",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    0.25,
+    0.25,
+    0.6
+   ],
+   "at": [
+    -3.45,
+    0.5,
+    3.3
+   ],
+   "basis": "assumed",
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "fuse holder (20 A in-line)",
+   "group": "electronics",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.6,
+    0.5
+   ],
+   "at": [
+    -2.5,
+    2.6,
+    3.25
+   ],
+   "basis": "assumed",
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "sign rear bracket",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    0.6,
+    3.0,
+    0.2
+   ],
+   "at": [
+    -7.2,
+    0,
+    3.1
+   ],
+   "basis": "assumed",
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "sign left post rear",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    0.8,
+    1.5,
+    0.6
+   ],
+   "at": [
+    -2.5,
+    5.75,
+    3.3
+   ],
+   "basis": "assumed",
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "sign left post front",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    0.8,
+    1.5,
+    0.6
+   ],
+   "at": [
+    2.5,
+    5.75,
+    3.3
+   ],
+   "basis": "assumed",
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "pivot bracket left",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.8,
+    2.5
+   ],
+   "at": [
+    -0.75,
+    4.6,
+    4.25
+   ],
+   "basis": "assumed",
+   "moves": [
+    "chassis"
+   ],
+   "ok_with": {
+    "pivot stub left": "stub through the bracket bore"
+   }
+  },
+  {
+   "name": "pivot bracket right",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.8,
+    2.5
+   ],
+   "at": [
+    -0.75,
+    -4.6,
+    4.25
+   ],
+   "basis": "assumed",
+   "moves": [
+    "chassis"
+   ],
+   "ok_with": {
+    "pivot stub right": "stub through the bracket bore"
+   }
+  },
+  {
+   "name": "pivot stub right",
+   "group": "frame",
+   "shape": "cyl",
+   "d": 0.2,
+   "len": 1.4,
+   "axis": "y",
+   "at": [
+    -0.75,
+    -4.6,
+    4.5
+   ],
+   "basis": "sourced",
+   "moves": [
+    "chassis"
+   ],
+   "ok_with": {
+    "pivot bracket right": "stub through the bracket bore",
+    "pivot bearing right": "stub in its bearing",
+    "carriage side plate right": "stub through the bearing in the plate",
+    "pivot collar right": "collar on the stub"
+   }
+  },
+  {
+   "name": "pivot bearing left",
+   "group": "frame",
+   "shape": "cyl",
+   "d": 0.63,
+   "len": 0.35,
+   "axis": "y",
+   "at": [
+    -0.75,
+    4.0,
+    4.5
+   ],
+   "basis": "sourced",
+   "moves": [
+    "launcher",
+    "chassis"
+   ],
+   "ok_with": {
+    "carriage side plate left": "bearing pressed into the plate",
+    "pivot stub left": "stub in its bearing"
+   }
+  },
+  {
+   "name": "pivot bearing right",
+   "group": "frame",
+   "shape": "cyl",
+   "d": 0.63,
+   "len": 0.35,
+   "axis": "y",
+   "at": [
+    -0.75,
+    -4.0,
+    4.5
+   ],
+   "basis": "sourced",
+   "moves": [
+    "launcher",
+    "chassis"
+   ],
+   "ok_with": {
+    "carriage side plate right": "bearing pressed into the plate",
+    "pivot stub right": "stub in its bearing"
+   }
+  },
+  {
+   "name": "pivot collar left",
+   "group": "frame",
+   "shape": "cyl",
+   "d": 0.5,
+   "len": 0.3,
+   "axis": "y",
+   "at": [
+    -0.75,
+    5.15,
+    4.5
+   ],
+   "basis": "sourced",
+   "moves": [
+    "chassis"
+   ],
+   "ok_with": {
+    "pivot stub left": "collar on the stub"
+   }
+  },
+  {
+   "name": "pivot collar right",
+   "group": "frame",
+   "shape": "cyl",
+   "d": 0.5,
+   "len": 0.3,
+   "axis": "y",
+   "at": [
+    -0.75,
+    -5.15,
+    4.5
+   ],
+   "basis": "sourced",
+   "moves": [
+    "chassis"
+   ],
+   "ok_with": {
+    "pivot stub right": "collar on the stub"
+   }
+  },
+  {
+   "name": "carriage web (gear plane)",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    4.0,
+    0.44,
+    2.2
+   ],
+   "at": [
+    0.6,
+    0.92,
+    4.6
+   ],
+   "basis": "assumed",
+   "moves": [
+    "launcher",
+    "chassis"
+   ],
+   "ok_with": {
+    "pivot gear 45T": "gear bolted to the web"
+   }
   }
  ],
  "poses": {
@@ -1138,9 +1529,9 @@
       0
      ],
      "about": [
-      -2.25,
+      -0.75,
       0,
-      5.25
+      4.5
      ]
     }
    }
@@ -1154,9 +1545,9 @@
       0
      ],
      "about": [
-      -2.25,
+      -0.75,
       0,
-      5.25
+      4.5
      ]
     }
    }
@@ -1170,9 +1561,9 @@
       0
      ],
      "about": [
-      -2.25,
+      -0.75,
       0,
-      5.25
+      4.5
      ]
     }
    }
@@ -1186,9 +1577,9 @@
       0
      ],
      "about": [
-      -2.25,
+      -0.75,
       0,
-      5.25
+      4.5
      ]
     }
    }
@@ -1202,9 +1593,9 @@
       0
      ],
      "about": [
-      -2.25,
+      -0.75,
       0,
-      5.25
+      4.5
      ]
     }
    }
@@ -1214,7 +1605,7 @@
     "chassis": {
      "move": [
       50.0,
-      26.375,
+      26.125,
       0
      ]
     }
@@ -1225,7 +1616,7 @@
     "chassis": {
      "move": [
       100.0,
-      52.75,
+      52.25,
       0
      ]
     }

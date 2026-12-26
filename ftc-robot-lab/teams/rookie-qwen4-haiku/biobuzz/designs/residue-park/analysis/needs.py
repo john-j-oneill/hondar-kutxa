@@ -37,6 +37,8 @@ CART_3 = 84 / 29               # [S] 3:1 cartridge, exact ratio (inventory/place
 CART_5 = 68 / 13               # [S] 5:1 cartridge, ratio 68/13 (inventory/dimensions.csv, REV-41-1603)
 RATIO_DRIVE = CART_3 * CART_5  # [C] two cartridges in each drive motor: 15.15 : 1
 RATIO_LAUNCH = CART_3          # [C] one cartridge: 2.90 : 1 (68/13 alone gives 1147 rpm, too slow)
+# rev 4: each flywheel has its own motor (no gear mesh: a 60T pair at 4.0 in centres cannot mesh, and
+# two gears in a chain give the same sense of rotation); two launcher motors, opposite directions.
 RATIO_ELEV = 3.0               # [A] 15 T pinion on the servo spline -> 45 T gear on the pivot (kit gears)
 RATIO_GATE = 1.0               # [C] pawl direct on the servo spline
 
@@ -59,15 +61,16 @@ V_MUZZLE_IN_S = 236.0          # [C] flight.py (mid drag): the 70 deg window is 
 TRACTION_R_IN = 90 / 2 / 25.4  # [S] 90 mm Traction Wheel, r 1.772 in
 RIM_RPM = V_MUZZLE_IN_S / (2 * math.pi * TRACTION_R_IN) * 60             # [C] no-slip rim speed
 WHEEL_MASS = 0.10              # [A] one 90 mm traction wheel, rim plus hub (no weight in the workspace)
-WHEEL_J = 0.5 * WHEEL_MASS * (TRACTION_R_IN * IN) ** 2 * 1.2            # [C] disk, +20 % hub and shaft
+WHEEL_J = 0.5 * WHEEL_MASS * (TRACTION_R_IN * IN) ** 2 * 1.2            # [C] disk, +20 % hub and boss
 ROTOR_J = 2e-6                 # [A] HD Hex rotor inertia (not in the workspace)
-I_FLY = 2 * WHEEL_J + ROTOR_J * RATIO_LAUNCH ** 2                         # [C] both wheels plus rotor, at the flywheel
+I_FLY = WHEEL_J + ROTOR_J * RATIO_LAUNCH ** 2                             # [C] one wheel plus its rotor, at the flywheel
+# (rev 4: one wheel per motor; the ball's energy is shared between the two wheels)
 SPIN_T = 0.5                   # [A] spin-up dwell from rest to full speed
 RECOVER_T = 0.5                # [A] time allowed to win back the speed a ball takes
 w_fly = RIM_RPM * 2 * math.pi / 60
 tau_spin = I_FLY * w_fly / SPIN_T                                          # [C]
-E_ball = 0.5 * BALL_MASS_KG * (V_MUZZLE_IN_S * IN) ** 2                    # [C] J
-dw = E_ball / (I_FLY * w_fly)                                             # [C] speed lost per ball
+E_ball = 0.5 * BALL_MASS_KG * (V_MUZZLE_IN_S * IN) ** 2 / 2                # [C] J taken from one wheel (half the ball)
+dw = E_ball / (I_FLY * w_fly)                                             # [C] speed lost per ball, one wheel
 tau_recover = I_FLY * dw / RECOVER_T                                      # [C]
 launch_nm = tau_spin + tau_recover
 launch_free = HD_FREE / RATIO_LAUNCH
@@ -82,22 +85,29 @@ N = (4.0, 5.2)
 P = (-2.25, 5.25)
 ALPHA = math.radians(58.0)
 U = (-math.cos(ALPHA), math.sin(ALPHA))               # up-and-back along the channel
-CHAN_AXIS = 12.8                                      # [C] 4 balls + clearance, geometry_check.py
-S_TOP = (N[0] + CHAN_AXIS * U[0], N[1] + CHAN_AXIS * U[1])
-MAG_C = (N[0] + CHAN_AXIS / 2 * U[0], N[1] + CHAN_AXIS / 2 * U[1])
-BEAR = (1.745, 6.021)    # flywheel motor body centre: N - 2.4 along the axle (back-up side), 1 cartridge 100 mm
+S_TOP = (N[0] + 10.95 * U[0], N[1] + 10.95 * U[1])     # [C] cap centre, just past the channel top (s = 10.8)
+CHAN_LEN = 12.4                                       # [C] internal length for 4 balls (concept text, one value)
+MAG_C = (N[0] + 4.6 * U[0], N[1] + 4.6 * U[1])        # [C] magazine centre: channel from s = -1.6 to 10.8
+BALL_C = (N[0] + 4.2 * U[0], N[1] + 4.2 * U[1])       # [C] four balls, s = 0 .. 8.4, centroid 4.2
+# rev 4: wheel centres are 2.46 in BEHIND the nip along the exit (ball tangent to both wheels):
+# W = N - sqrt((R_wheel + R_ball)^2 - (CENTRES/2)^2) * e, e = (cos 70, sin 70)
+W_BACK = math.sqrt((TRACTION_R_IN + 2.8 / 2) ** 2 - (4.0 / 2) ** 2)     # [C] 2.46 in
+W = (N[0] - W_BACK * math.cos(math.radians(70)), N[1] - W_BACK * math.sin(math.radians(70)))  # [C] (3.16, 2.89)
+BEAR = (0.8, 3.75)       # [S: layout.json] flywheel motor body centre, back-up side along the axle, 1 cartridge
 # (name, mass kg, position (Y, Z) at the design pose)
 CARRIAGE = [
-    ("flywheel motor UltraPlanetary + HD Hex, 1 cartridge [A 0.35 kg]", 0.35, BEAR),
-    ("two traction wheels [A 0.10 kg each]", 0.20, N),
-    ("flywheel guard shroud, 2 x 55 g [printed list]", 0.110, N),
-    ("bearing blocks and flywheel hubs, 6 x 25 g [printed list]", 0.150, N),
+    ("flywheel motor left, UltraPlanetary + HD Hex, 1 cartridge [A 0.35 kg]", 0.35, BEAR),
+    ("flywheel motor right, same", 0.35, BEAR),
+    ("traction wheel left [A 0.10 kg]", 0.10, W),
+    ("traction wheel right [A 0.10 kg]", 0.10, W),
+    ("flywheel guard shroud, 2 x 55 g [printed list]", 0.110, W),
+    ("flywheel hubs, 2 x 25 g [printed list]", 0.050, W),
     ("carriage and servo mount, 2 x 90 g [printed list]", 0.180, (0.9, 5.2)),
     ("magazine halves, 2 x 67 g [printed list]", 0.134, MAG_C),
-    ("four pre-loaded balls, 4 x 30 g worst [flight_shared high]", 4 * BALL_MASS_KG, MAG_C),
+    ("four pre-loaded balls, 4 x 30 g worst [flight_shared high]", 4 * BALL_MASS_KG, BALL_C),
     ("captive flip cap, 75 g [printed list]", 0.075, (S_TOP[0], S_TOP[1])),
     ("gate pawl and arm, 2 x 25 g [printed list]", 0.050, N),
-    ("gate servo REV-41-3334 [A 0.10 kg]", 0.10, N),
+    ("gate servo REV-41-3334 [A 0.10 kg]", 0.10, (0.9, 4.4)),
 ]
 SWEEP = [70.0 + d for d in (-5.5, -2.75, 0.0, 2.75, 5.5)]             # presets 64.5 .. 75.5 deg [geometry_check]
 

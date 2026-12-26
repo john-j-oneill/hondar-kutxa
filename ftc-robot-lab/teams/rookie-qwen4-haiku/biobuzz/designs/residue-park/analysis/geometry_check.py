@@ -69,7 +69,10 @@ CENTRES     = 4.0                  # [A] flywheel axle centre distance (gear pai
 WHEEL_R     = 90.0 / 2 / 25.4      # [S] REV-41-1354 90 mm Traction Wheel -> r = 1.772 in [C]
 WHEEL_T     = 0.8                  # [A] wheel thickness; day-one measure fixes the X corridor
 RIM_GAP     = CENTRES - 2 * WHEEL_R    # [C] 0.456 in < min ball 2.65 [S gaps #5]: double feed blocked
-MODULE_HALF = 2.6                  # [A] conservative square half-extent of the wheel+guard+motor
+W_BACK      = math.sqrt((WHEEL_R + 2.8 / 2) ** 2 - (CENTRES / 2) ** 2)   # [C] 2.46 in: wheel centre behind the nip
+WHEEL_C     = (MUZZLE_FWD - W_BACK * math.cos(math.radians(THETA_D)), MUZZLE_Z - W_BACK * math.sin(math.radians(THETA_D)))  # [C] (3.16, 2.89)
+MOD_Y0, MOD_Y1, MOD_Z0, MOD_Z1 = -0.1, 5.2, 0.85, 5.0   # [C/A] module box: wheels + guard + motors, Y-Z
+MODULE_HALF = 2.6                  # [A] (old square half-extent, kept for reference only) of the wheel+guard+motor
                                    #     envelope around the nip in the Y-Z plane (side view);
                                    #     covers disk 1.97 and a Core Hex body extending along its
                                    #     axle in either direction; CAD (stage 4/5) refines
@@ -170,8 +173,9 @@ def carriage_points():
            (s_top[0] + hh * n[0], s_top[1] + hh * n[1]),   # top ceiling corner
            (s_top[0] - hh * n[0], s_top[1] - hh * n[1]),   # top floor corner
            (s_top[0] - 0.7, CAP_CROWN)]                  # cap crown point
-    mod = [(N[0] - MODULE_HALF, N[1] - MODULE_HALF), (N[0] + MODULE_HALF, N[1] - MODULE_HALF),
-           (N[0] + MODULE_HALF, N[1] + MODULE_HALF), (N[0] - MODULE_HALF, N[1] + MODULE_HALF)]
+    # rev 4: the wheels are centred 2.46 in BEHIND the nip (the ball rests tangent to both on top),
+    # and the motors sit behind the wheels; the module box covers both (Y-Z rectangle)
+    mod = [(MOD_Y0, MOD_Z0), (MOD_Y1, MOD_Z0), (MOD_Y1, MOD_Z1), (MOD_Y0, MOD_Z1)]
     return mag, mod, s_top
 
 
@@ -367,13 +371,13 @@ def main():
     print("rev2: the muzzle CANNOT pass the front face (robot-23 physical containment); what must clear")
     print("      is the ball PATH. Module layout fixed: wheels side by side along X, module tilted so the")
     print("      exit is theta_D in the Y-Z plane; side view shows one wheel circle at the nip.")
-    reach = MODULE_HALF                                   # [A] conservative square envelope
+    reach = MOD_Y1 - MUZZLE_FWD                           # [C] module box front face past the nip
     limit = ENV_Y - MARGIN_REQ - reach
-    print(f"module box front face at local Y = {MUZZLE_FWD + reach:.1f} (containment limit for the nip "
+    print(f"module box front face at local Y = {MOD_Y1:.1f} (containment limit for the nip "
           f"{limit:.1f}); chosen MUZZLE_FWD = {MUZZLE_FWD} [A] -> margin to front face "
-          f"{ENV_Y - MUZZLE_FWD - reach:.1f} in at design")
+          f"{ENV_Y - MOD_Y1:.1f} in at design")
     front_plane = ENV_Y - MUZZLE_FWD       # horizontal run from muzzle to the front face plane [C]
-    mod_top = MUZZLE_Z + MODULE_HALF       # highest point of the forward module envelope [C]
+    mod_top = MOD_Z1                       # highest point of the module envelope [C]
     for th in (win_lo, THETA_D, win_hi):
         t_f = front_plane / (v_d * math.cos(math.radians(th)))
         z_c = MUZZLE_Z + v_d * math.sin(math.radians(th)) * t_f - 0.5 * G * t_f * t_f
@@ -396,9 +400,10 @@ def main():
           f"[S gaps #5] -> geometrically blocked; wheel inner-face corridor >= {corr:.1f} in vs worst-case "
           f"ball {BALL_D + BALL_TOL:.2f} -> {((corr - (BALL_D + BALL_TOL)) / 2):.2f} in per side [C, A thickness]; "
           "channel one ball wide; the gate meters single balls")
-    wbot = MUZZLE_Z - (WHEEL_R * math.sin(math.radians(THETA_D)) + WHEEL_T / 2 * math.cos(math.radians(THETA_D)) + GUARD)
-    print(f"wheel+guard envelope bottom Z = {wbot:.2f} vs deck top {DECK_Z}: margin {wbot - DECK_Z:.2f} in "
-          f"[C] (why MUZZLE_Z moved 5.0 -> 5.2)")
+    wbot = WHEEL_C[1] - (WHEEL_R + GUARD)
+    print(f"wheel centre Z {WHEEL_C[1]:.2f} (behind the nip by {W_BACK:.2f} in, [C]); wheel+guard bottom Z {wbot:.2f} "
+          f"is BELOW deck top {DECK_Z}: the deck is opened around the wheels (a well, Y {WHEEL_C[0] - 1.97:.2f} to "
+          f"{WHEEL_C[0] + 1.97:.2f}, lateral clear of the side panels) [C]")
 
     print("\n=== 6. ALIGNMENT REFERENCES VISIBLE AT THE EVENT (driving review obj. 2) ===")
     y_wall = WALL_Y + START_IN[1] / 2

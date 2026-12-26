@@ -1,239 +1,276 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2040" height="780" viewBox="0 0 2040 780" font-family="Helvetica,Arial,sans-serif">
-  <rect width="2040" height="780" fill="#ffffff"/>
-  <style>
-    .dim { stroke:#444; stroke-width:0.8; }
-    .dash { stroke-dasharray:6 4; }
-    .path { stroke:#c0392b; stroke-width:2; stroke-dasharray:7 5; fill:none; }
-    .lead { stroke:#888; stroke-width:0.8; fill:none; }
-    text { fill:#111; }
-    .lbl { font-size:10px; } .sm { font-size:9px; } .cap { font-size:10.5px; }
-  </style>
-  <defs>
-    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c0392b"/>
-    </marker>
-    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2980b9"/>
-    </marker>
-    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
-    </marker>
-  </defs>
-
-  <!-- ================================================================ -->
-  <!-- SIDE VIEW.  Mapping: px = 90 + (wx+86)*10 ; py = 620 - wz*10.   -->
-  <!-- 10 px/in in both views.  Robot faces -X (screen-left) at PLACE. -->
-  <!-- ================================================================ -->
-  <text x="90" y="34" font-size="15" font-weight="bold">flower-claim v2.2 — SIDE VIEW at PLACE (left FLOWER), 10 px/in</text>
-  <text x="90" y="50" class="sm">screen-right = world +X; up = +Z (tiles z = 0 [C]); robot faces −X (screen-left); flower sectioned through its centre; one scale, both views</text>
-
-  <!-- envelope reference lines at true heights -->
-  <line x1="90" y1="330" x2="700" y2="330" stroke="#c0392b" stroke-width="1.2" class="dash"/>
-  <text x="698" y="322" text-anchor="end" class="sm" fill="#c0392b">post-start envelope height 29 in [S robot-20/21/22]</text>
-  <line x1="90" y1="360" x2="700" y2="360" stroke="#7f8c8d" stroke-width="1.2" class="dash"/>
-  <text x="698" y="354" text-anchor="end" class="sm">max_in h 26.0 [C] = structure (crown 25.8 + 0.2); cargo tops ~27.5 &lt; 29</text>
-
-  <!-- ground -->
-  <line x1="90" y1="620" x2="700" y2="620" class="dim" stroke-width="1.5"/>
-  <text x="92" y="634" class="sm">tiles z = 0 [C]</text>
-
-  <!-- ===== FLOWER at true heights (centre wx -69 -> px 260) ===== -->
-  <rect x="240" y="405" width="40" height="179.5" fill="#fdf3d0" stroke="none"/>
-  <line x1="236" y1="405" x2="240" y2="405" stroke="#333" stroke-width="3"/>
-  <line x1="280" y1="405" x2="284" y2="405" stroke="#333" stroke-width="3"/>
-  <rect x="238.1" y="392.5" width="3" height="12.5" fill="#666"/>
-  <line x1="241.1" y1="392.5" x2="241.1" y2="405" stroke="#c0392b" stroke-width="0.8" class="dash"/>
-  <rect x="236" y="580.5" width="10.05" height="4" fill="#666"/>
-  <rect x="273.95" y="580.5" width="10.05" height="4" fill="#666"/>
-
-  <!-- ===== ARM (tower, shoulder stages, links) ===== -->
-  <rect x="353" y="551" width="14" height="29" fill="#b0bec5" stroke="#333"/>
-  <line x1="338" y1="577" x2="357" y2="487" stroke="#7f8c8d" stroke-width="3"/>
-  <polyline points="360,547.5 359.2,432.5 279.1,350" fill="none" stroke="#2c3e50" stroke-width="4"/>
-  <circle cx="360" cy="547.5" r="4" fill="#2c3e50"/>
-  <circle cx="359.2" cy="432.5" r="3" fill="#2c3e50"/>
-
-  <!-- ===== CHASSIS / DRIVE / DECK RACK ===== -->
-  <rect x="295" y="580" width="130" height="30" fill="#eef2f7" stroke="#333"/>
-  <text x="360" y="601" text-anchor="middle" class="sm">chassis 13.0 [A]</text>
-  <circle cx="300" cy="602.3" r="17.7" fill="#ddd" stroke="#333"/>
-  <circle cx="425" cy="602.3" r="17.7" fill="#ddd" stroke="#333"/>
-  <circle cx="382" cy="566" r="14" fill="#fff" stroke="#666"/>
-  <text x="382" y="569.5" text-anchor="middle" class="sm">B</text>
-  <circle cx="410" cy="566" r="14" fill="#fff" stroke="#666"/>
-  <text x="410" y="569.5" text-anchor="middle" class="sm">C</text>
-
-  <!-- ===== CARGO HEAD at PLACE (bore-relative +s = screen-left) ===== -->
-  <rect x="241.5" y="382" width="83.5" height="4" fill="#cfd8dc" stroke="#333"/>
-  <rect x="239.3" y="362" width="2.5" height="20" fill="#90a4ae" stroke="#333"/>
-  <rect x="241.8" y="382" width="38.2" height="4" fill="#7e57c2" opacity="0.55"/>
-  <line x1="279.1" y1="354" x2="269" y2="382" stroke="#2c3e50" stroke-width="2"/>
-  <line x1="279.1" y1="354" x2="289" y2="382" stroke="#2c3e50" stroke-width="2"/>
-
-  <!-- ===== CARRIED CHAIN (after head: the fork straddles it) ===== -->
-  <circle cx="260.5" cy="364" r="18" fill="#f5b7b1" stroke="#c0392b"/>
-  <text x="260.5" y="368" text-anchor="middle" class="sm">N1</text>
-  <circle cx="298" cy="364" r="18" fill="#f5b7b1" stroke="#c0392b"/>
-  <text x="298" y="368" text-anchor="middle" class="sm">N2</text>
-  <rect x="320" y="358" width="4" height="24" fill="#333"/>
-  <circle cx="279.1" cy="350" r="3.5" fill="#2c3e50"/>
-
-  <!-- ===== LANDED STACK + PIECE PATH (dashed) ===== -->
-  <circle cx="260" cy="574" r="18" fill="#f5b7b1" stroke="#c0392b"/>
-  <text x="260" y="578" text-anchor="middle" class="sm">N1</text>
-  <circle cx="260" cy="538" r="18" fill="#f5b7b1" stroke="#c0392b"/>
-  <text x="260" y="542" text-anchor="middle" class="sm">N2</text>
-  <line x1="260" y1="388" x2="260" y2="554" class="path" marker-end="url(#arrR)"/>
-  <line x1="308" y1="336" x2="262" y2="336" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arrR)"/>
-  <text x="312" y="326" class="sm">blade push 3.71 in [C]</text>
-
-  <!-- ===== MARKERS 1-7 ===== -->
-  <circle cx="300" cy="602" r="8" fill="#fff" stroke="#111"/><text x="300" y="605.5" text-anchor="middle" class="sm">1</text>
-  <circle cx="360" cy="547.5" r="8" fill="#fff" stroke="#111"/><text x="360" y="551" text-anchor="middle" class="sm">2</text>
-  <circle cx="359.2" cy="432.5" r="8" fill="#fff" stroke="#111"/><text x="359.2" y="436" text-anchor="middle" class="sm">3</text>
-  <circle cx="279" cy="318" r="8" fill="#fff" stroke="#111"/><line x1="279" y1="326" x2="279" y2="345" class="lead"/><text x="279" y="321.5" text-anchor="middle" class="sm">4</text>
-  <circle cx="302" cy="398" r="8" fill="#fff" stroke="#111"/><line x1="295" y1="392" x2="272" y2="387" class="lead"/><text x="302" y="401.5" text-anchor="middle" class="sm">5</text>
-  <circle cx="342" cy="372" r="8" fill="#fff" stroke="#111"/><line x1="334" y1="372" x2="325" y2="372" class="lead"/><text x="342" y="375.5" text-anchor="middle" class="sm">6</text>
-  <circle cx="396" cy="538" r="8" fill="#fff" stroke="#111"/><line x1="396" y1="546" x2="396" y2="551" class="lead"/><text x="396" y="541.5" text-anchor="middle" class="sm">7</text>
-
-  <!-- ===== LEFT-COLUMN FLOWER LABELS + BORE DIMENSION ===== -->
-  <text x="92" y="388" class="sm">backstop plate 1.25 tall,</text>
-  <text x="92" y="400" class="sm">top 22.75 [S field-54/62]</text>
-  <line x1="185" y1="385" x2="236" y2="396" class="lead"/>
-  <text x="92" y="414" class="sm">top ring face 21.5</text>
-  <text x="92" y="426" class="sm">[S field-53/61]</text>
-  <line x1="192" y1="418" x2="234" y2="407" class="lead"/>
-  <line x1="240" y1="430" x2="280" y2="430" class="dim"/>
-  <line x1="240" y1="424" x2="240" y2="436" class="dim"/>
-  <line x1="280" y1="424" x2="280" y2="436" class="dim"/>
-  <text x="286" y="433" class="sm">Ø4.0 bore [S field-52/59]</text>
-  <text x="92" y="466" class="sm">scoring volume between</text>
-  <text x="92" y="478" class="sm">the rings [S score-35]</text>
-  <line x1="185" y1="472" x2="238" y2="468" class="lead"/>
-  <text x="92" y="510" class="sm">N-on-N stack top</text>
-  <text x="92" y="522" class="sm">≤ 11.43 [C] fig-read</text>
-  <line x1="168" y1="517" x2="238" y2="532" class="lead"/>
-  <text x="92" y="545" class="sm">middle ring top 3.95 nom /</text>
-  <text x="92" y="557" class="sm">5.37 fig-read; underside</text>
-  <text x="92" y="569" class="sm">3.55 [S field-55/63]</text>
-  <line x1="218" y1="556" x2="234" y2="578" class="lead"/>
-
-  <!-- ===== STOW INSET (same 10 px/in; inset_x = 555 - robot_x*10) ===== -->
-  <text x="460" y="70" font-size="12.5" font-weight="bold">STOW pose — inset, same 10 px/in</text>
-  <text x="460" y="84" class="sm">start_in [13.2, 15.7, 16.5] fits inside the 18³ cube [S robot-13/14/15; C]</text>
-  <rect x="460" y="100" width="180" height="180" fill="none" stroke="#27ae60" stroke-width="1.5" class="dash"/>
-  <line x1="460" y1="280" x2="640" y2="280" class="dim"/>
-  <rect x="490" y="240" width="130" height="30" fill="#eef2f7" stroke="#333" stroke-dasharray="4 3"/>
-  <circle cx="495" cy="262.3" r="17.7" fill="none" stroke="#333" stroke-dasharray="4 3"/>
-  <circle cx="615" cy="262.3" r="17.7" fill="none" stroke="#333" stroke-dasharray="4 3"/>
-  <polyline points="555,207.5 480.9,119.6 513,230" fill="none" stroke="#2c3e50" stroke-width="2.5" stroke-dasharray="5 3"/>
-  <rect x="472.3" y="242" width="85.7" height="24" fill="none" stroke="#2c3e50" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <rect x="472.3" y="242" width="2.5" height="20" fill="#90a4ae" stroke="none"/>
-  <line x1="513" y1="230" x2="505" y2="242" stroke="#2c3e50" stroke-width="1.5"/>
-  <line x1="513" y1="230" x2="521" y2="242" stroke="#2c3e50" stroke-width="1.5"/>
-  <circle cx="513" cy="230" r="3" fill="#2c3e50"/>
-  <text x="466" y="296" class="sm">folded arm + head nested in deck cradle; wall crown z 3.8 [C]</text>
-  <text x="466" y="308" class="sm">elbow z 16.04, bend 156.1° [C]</text>
-  <text x="646" y="106" class="sm">18.0³ start cube [S robot-13/14/15]</text>
-  <text x="646" y="120" class="sm">STOW box 13.2 × 15.7 × 16.5 [C] — fits with margin</text>
-
-  <!-- ===== LEGEND (starts below the max_in line at py 360) ===== -->
-  <text x="460" y="376" font-size="12.5" font-weight="bold">Main mechanisms</text>
-  <text x="460" y="394" class="sm">1 drive — 2× Core HEX front axle; passive rear [S robot-77]</text>
-  <text x="460" y="408" class="sm">2 shoulder — Core HEX 72:1 + two printed 2:1 stages (4:1) + hard stops</text>
-  <text x="472" y="420" class="sm">(worst 5.76 N·m [C]; 4:1 gives 12.8 N·m at the arm [S×C]; no spring)</text>
-  <text x="460" y="434" class="sm">3 elbow — Core HEX + printed 2:1 (30T/60T) [S dims]</text>
-  <text x="460" y="448" class="sm">4 wrist servo — head static 0.10 N·m [C]; spec in motor_specs.csv [S]</text>
-  <text x="460" y="462" class="sm">5 cargo head — flat lane; stop wall holds a constant 0.07 in</text>
-  <text x="472" y="474" class="sm">to the backstop plane, every ball size [C]; panels CLOSED here</text>
-  <text x="460" y="488" class="sm">6 blade pusher — rest s −4.0; one stroke 4.04 in [C] vs 5.0 envelope</text>
-  <text x="460" y="502" class="sm">7 deck rack — pockets hold preloads B, C; never placed [A]</text>
-  <text x="460" y="524" class="sm">balls drawn at nominal Ø3.6 NECTAR / Ø2.8 POLLEN [S field-70/71]</text>
-  <text x="460" y="538" class="sm">PLACE: centre 10.0 in field-side of bore [A D=10.0]; head floor plane</text>
-  <text x="460" y="550" class="sm">z 23.80 clears worst single-extreme backstop top 23.75 by 0.05 in [C]</text>
-  <text x="460" y="562" class="sm">chassis 12.0 wide × 13.0 long, deck top z 4.0 [A]; overall width 13.2 [A]</text>
-  <text x="460" y="574" class="sm">max_in length 23.0 = SCOOP pose (not drawn); PLACE extent 18.7 in [C]</text>
-
-  <!-- ===== SIDE-VIEW CAPTION BLOCK ===== -->
-  <text x="90" y="660" class="cap">Piece path (dashed red): N1 falls 19.85 in through the Ø4.0 bore onto the middle ring; the blade pushes N2 4.04 in (3.71 in of push [C])</text>
-  <text x="90" y="674" class="cap">and it falls 17.39 in onto N1 — N-on-N, stack top ≤ 11.43 in at the fig-read middle ring [C]. Impacts 124 / 116 in/s,</text>
-  <text x="90" y="688" class="cap">drift ≤ 0.15 in vs bore slack 0.25 [C/A] — no speed claims; the match model books points. Jam clearing per concept.md steps 1–8:</text>
-  <text x="90" y="702" class="cap">never pry or force [S match-73]; contact while scoring is legal [S match-72].</text>
-
-  <!-- ================================================================ -->
-  <!-- TOP VIEW.  Mapping: sx = 1010 + (wy+40)*10 ; sy = 70 + (wx+80)*10. -->
-  <!-- ================================================================ -->
-  <text x="1010" y="34" font-size="15" font-weight="bold">TOP VIEW — rotated: world +Y → screen right, world +X → screen down; 10 px/in (same scale as side view)</text>
-  <text x="1010" y="50" class="sm">window X [−80,−40] × Y [−40,+48]; dashed blue = robot route, red = game piece; one scale, both views</text>
-
-  <!-- field edges -->
-  <line x1="1010" y1="150" x2="1890" y2="150" stroke="#333" stroke-width="2.5"/>
-  <text x="1928" y="142" text-anchor="end" class="sm">perimeter wall X=−72 [S match-35]</text>
-  <line x1="1010" y1="390" x2="1890" y2="390" stroke="#333" stroke-width="1.5"/>
-  <text x="1928" y="382" text-anchor="end" class="sm">column A|B seam X=−48 [S field.md]</text>
-  <line x1="1010" y1="70" x2="1010" y2="470" stroke="#999" stroke-width="1" class="dash"/>
-  <line x1="1890" y1="70" x2="1890" y2="470" stroke="#999" stroke-width="1" class="dash"/>
-  <line x1="1010" y1="470" x2="1890" y2="470" stroke="#999" stroke-width="1" class="dash"/>
-  <text x="1014" y="484" class="sm">view window edge X=−40 [crop]</text>
-  <text x="1022" y="452" class="sm">our side: column A [S match-34]</text>
-
-  <!-- axis arrows -->
-  <line x1="1040" y1="505" x2="1130" y2="505" stroke="#555" stroke-width="1.2" marker-end="url(#arrG)"/>
-  <text x="1136" y="509" class="sm">+Y</text>
-  <line x1="1040" y1="505" x2="1040" y2="545" stroke="#555" stroke-width="1.2" marker-end="url(#arrG)"/>
-  <text x="1046" y="552" class="sm">+X</text>
-
-  <!-- FLOWER left (-69,-24) -> (1170,180) -->
-  <circle cx="1170" cy="180" r="24" fill="#fdf3d0" stroke="#333" stroke-width="2"/>
-  <circle cx="1170" cy="180" r="20" fill="#fff" stroke="#555"/>
-  <circle cx="1170" cy="180" r="2" fill="#333"/>
-  <line x1="1163.4" y1="161.1" x2="1176.6" y2="161.1" stroke="#666" stroke-width="3"/>
-
-  <!-- park / PLACE pose -->
-  <rect x="1110" y="215" width="120" height="130" fill="none" stroke="#2980b9" stroke-width="1.5" class="dash"/>
-  <line x1="1170" y1="280" x2="1170" y2="200" stroke="#2c3e50" stroke-width="2"/>
-  <rect x="1128" y="159.3" width="84" height="85.7" fill="#cfd8dc" fill-opacity="0.75" stroke="#2c3e50" stroke-width="1.2"/>
-  <rect x="1150.5" y="161.8" width="39" height="38.2" fill="none" stroke="#7e57c2" stroke-width="1.2" class="dash"/>
-  <text x="1340" y="248" text-anchor="middle" class="sm">park = PLACE pose: centre 10.0 in</text>
-  <text x="1340" y="260" text-anchor="middle" class="sm">field-side of bore [A]; aperture over the bore [C]</text>
-  <line x1="1232" y1="254" x2="1266" y2="252" class="lead"/>
-
-  <!-- abandoned D at (-66, 1.59) -> (1426,210) -->
-  <circle cx="1426" cy="210" r="14" fill="#f9e79f" stroke="#b7950b"/>
-  <text x="1426" y="214" text-anchor="middle" class="sm">D</text>
-  <text x="1320" y="162" text-anchor="middle" class="sm">D lands here at staging (−66, 1.59)</text>
-  <text x="1320" y="174" text-anchor="middle" class="sm">resting ⇒ NOT controlled [S match-98]</text>
-  <line x1="1360" y1="180" x2="1418" y2="200" class="lead"/>
-
-  <!-- start pose (-66,10): chassis long axis along Y, faces -Y -->
-  <rect x="1445" y="150" width="130" height="120" fill="none" stroke="#27ae60" stroke-width="1.5" class="dash"/>
-  <line x1="1540" y1="230" x2="1480" y2="230" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arrB)"/>
-  <text x="1510" y="246" text-anchor="middle" class="sm">faces −Y</text>
-
-  <!-- LOADING ZONE tile -->
-  <rect x="1655" y="150" width="230" height="110" fill="#fdecea" fill-opacity="0.4" stroke="#c0392b" stroke-width="1.5" class="dash"/>
-  <text x="1662" y="166" class="sm">LOADING ZONE tile [S field.md]</text>
-  <text x="1662" y="178" class="sm">X [−72,−61] × Y [+24.5,+47.5]</text>
-  <circle cx="1700" cy="210" r="18" fill="#f5b7b1" stroke="#c0392b"/>
-  <text x="1700" y="214" text-anchor="middle" class="sm">N1</text>
-  <circle cx="1780" cy="210" r="18" fill="#f5b7b1" stroke="#c0392b"/>
-  <text x="1780" y="214" text-anchor="middle" class="sm">N2</text>
-  <text x="1878" y="248" text-anchor="end" class="sm">placed by the human pre-chime [S match-90]</text>
-
-  <!-- scoop deploy band (world Y [16.5,25.1], wedge tip 26.4) -->
-  <rect x="1575.5" y="168" width="85.7" height="84" fill="none" stroke="#7f8c8d" stroke-width="1" class="dash"/>
-
-  <!-- route -->
-  <polyline points="1510,210 1620,210" fill="none" stroke="#2980b9" stroke-width="1.5" class="dash"/>
-  <polyline points="1620,210 1470,310 1170,280" fill="none" stroke="#2980b9" stroke-width="1.5" class="dash"/>
-  <text x="1620" y="264" text-anchor="middle" class="sm">(−66,21)</text>
-  <text x="1440" y="326" text-anchor="middle" class="sm">(−56,6)</text>
-  <text x="1580" y="346" text-anchor="middle" class="sm">min chassis-to-D clearance 0.80 in [C]</text>
-  <line x1="1472" y1="344" x2="1502" y2="290" class="lead"/>
-
-  <!-- top-view caption block -->
-  <text x="1010" y="586" class="cap">Capture: reverse legs ~5.1 + ~6.2 ≈ 11.3 in ≈ 2.3 s [A]; deploy band Y [16.5,25.1], wedge tip 26.4 clears N1 by 0.78 [C]; seats roll ≈ 0.7 / ≈ 3.6 in [A approx].</text>
-  <text x="1010" y="600" class="cap">Forward run via (−56,6): min chassis-to-D clearance 0.80 in at (−58.2,9.3); worst-yaw corner sweep +0.68 [C]; drive leg start → bore 34.1 in [C].</text>
-  <text x="1010" y="614" class="cap">PLACE: aperture parked over the bore (head drawn transparent); D abandoned behind the route — touching it would re-herd = control again [S match-98].</text>
-  <text x="1010" y="628" class="cap">Envelopes: start box 18³ [S robot-13/14/15]; post-start 18×24×29 [S robot-20/21/22]; declared max_in [13.2, 23.0, 26.0] [C] — 23.0 = SCOOP pose (not drawn).</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1500" height="1000" fill="#fff"/>
+<text x="30" y="28" font-size="16" font-weight="bold">flower-claim v2.3 — sketch from layout.json and analysis/poses.py (10 px per inch, one scale)</text>
+<line x1="80.0" y1="430.0" x2="360.0" y2="430.0" stroke="#333" stroke-width="1.2"/>
+<text x="70" y="100" font-size="13" font-weight="bold">SIDE VIEW at PLACE (main)</text>
+<rect x="147.5" y="390.0" width="137.5" height="30.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="147.5" y="390.0" width="137.5" height="30.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="147.5" y="390.0" width="137.5" height="2.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="157.5" y="413.5" width="5.0" height="5.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="217.1" y="357.5" width="5.9" height="32.5" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="187.5" y="390.0" width="65.0" height="25.0" fill="#ddd" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="187.5" y="390.0" width="65.0" height="25.0" fill="#ddd" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="262.3" y="394.6" width="35.4" height="35.4" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="262.3" y="394.6" width="35.4" height="35.4" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="132.3" y="394.6" width="35.4" height="35.4" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="132.3" y="394.6" width="35.4" height="35.4" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="149.0" y="411.3" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="279.0" y="411.3" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="279.0" y="411.3" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="272.8" y="405.5" width="14.4" height="13.6" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="272.8" y="405.5" width="14.4" height="13.6" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="212.8" y="337.2" width="14.4" height="13.6" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="198.0" y="408.9" width="44.7" height="9.1" fill="#38a89d" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="157.8" y="392.4" width="56.3" height="11.6" fill="#38a89d" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="247.5" y="392.6" width="15.0" height="12.4" fill="#38a89d" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="199.2" y="365.1" width="9.7" height="9.7" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="194.8" y="347.4" width="18.5" height="18.5" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="199.2" y="351.9" width="9.7" height="9.7" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="210.8" y="348.2" width="18.5" height="18.5" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<circle cx="154.0" cy="376.0" r="14.0" fill="#fff" stroke="#333" stroke-width="0.6"/>
+<circle cx="154.0" cy="376.0" r="14.0" fill="#fff" stroke="#333" stroke-width="0.6"/>
+<rect x="219.0" y="356.5" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="210.0" y="232.6" width="19.8" height="19.8" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="218.9" y="241.5" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="207.2" y="235.7" width="9.7" height="9.7" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="213.0" y="241.0" width="18.5" height="18.5" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="291.3" y="152.0" width="17.4" height="16.0" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="290.3" y="149.2" width="1.2" height="21.5" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="299.0" y="159.0" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="310.0" y="160.0" width="4.0" height="36.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="310.0" y="160.0" width="4.0" height="36.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="253.8" y="191.8" width="45.5" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="299.3" y="191.8" width="38.0" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="299.3" y="191.8" width="38.0" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="299.3" y="191.8" width="38.0" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="299.3" y="191.8" width="38.0" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="337.0" y="176.8" width="0.7" height="15.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="240.8" y="191.8" width="13.0" height="4.5" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="253.8" y="179.8" width="4.0" height="12.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="253.8" y="179.8" width="50.0" height="12.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="253.8" y="179.8" width="50.0" height="12.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="244.1" y="174.6" width="7.9" height="17.2" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="244.1" y="173.6" width="7.9" height="1.0" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="244.1" y="174.6" width="7.9" height="17.2" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="244.1" y="173.6" width="7.9" height="1.0" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<circle cx="318.3" cy="173.8" r="18.0" fill="#f9c74f" stroke="#333" stroke-width="0.6"/>
+<circle cx="280.8" cy="173.8" r="18.0" fill="#f9c74f" stroke="#333" stroke-width="0.6"/>
+<rect x="217.1" y="357.5" width="5.9" height="32.5" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="149.0" y="411.3" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<line x1="220.0" y1="357.5" x2="219.9" y2="242.5" stroke="#2c3e50" stroke-width="8.0" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="219.9" y1="242.5" x2="300.0" y2="160.0" stroke="#2c3e50" stroke-width="8.0" stroke-linecap="round" stroke-opacity="0.85"/>
+<circle cx="220.0" cy="357.5" r="3" fill="#111"/>
+<text x="225.0" y="352.5" font-size="11" fill="#111">S (0.0, 7.2)</text>
+<circle cx="219.9" cy="242.5" r="3" fill="#111"/>
+<text x="224.9" y="237.5" font-size="11" fill="#111">E (-0.0, 18.7)</text>
+<circle cx="300.0" cy="160.0" r="3" fill="#111"/>
+<text x="305.0" y="155.0" font-size="11" fill="#111">W (8.0, 27.0)</text>
+<rect x="338.9" y="202.5" width="11.1" height="12.5" fill="none" stroke="#c0392b" stroke-width="1"/>
+<rect x="296.0" y="215.0" width="48.0" height="5.0" fill="none" stroke="#c0392b" stroke-width="1"/>
+<rect x="296.0" y="390.5" width="48.0" height="4.0" fill="none" stroke="#c0392b" stroke-width="1"/>
+<rect x="296.0" y="426.0" width="48.0" height="4.0" fill="none" stroke="#c0392b" stroke-width="1"/>
+<line x1="319.0" y1="174.0" x2="319.0" y2="372.5" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="281.0" y1="174.0" x2="321.0" y2="174.0" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="321.0" y1="174.0" x2="321.0" y2="336.5" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="90.0" y="446.0" font-size="11">tiles z 0; robot origin x 0 at the chassis centre</text>
+<line x1="500.0" y1="430.0" x2="780.0" y2="430.0" stroke="#333" stroke-width="1.2"/>
+<text x="490" y="100" font-size="13" font-weight="bold">SIDE VIEW at STOW (start box)</text>
+<rect x="567.5" y="390.0" width="137.5" height="30.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="567.5" y="390.0" width="137.5" height="30.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="567.5" y="390.0" width="137.5" height="2.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="577.5" y="413.5" width="5.0" height="5.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="637.0" y="357.5" width="5.9" height="32.5" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="607.5" y="390.0" width="65.0" height="25.0" fill="#ddd" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="607.5" y="390.0" width="65.0" height="25.0" fill="#ddd" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="682.3" y="394.6" width="35.4" height="35.4" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="682.3" y="394.6" width="35.4" height="35.4" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="552.3" y="394.6" width="35.4" height="35.4" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="552.3" y="394.6" width="35.4" height="35.4" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="569.0" y="411.3" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="699.0" y="411.3" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="699.0" y="411.3" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="692.8" y="405.5" width="14.4" height="13.6" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="692.8" y="405.5" width="14.4" height="13.6" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="632.8" y="337.2" width="14.4" height="13.6" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="618.0" y="408.9" width="44.7" height="9.1" fill="#38a89d" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="577.9" y="392.4" width="56.3" height="11.6" fill="#38a89d" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="667.5" y="392.6" width="15.0" height="12.4" fill="#38a89d" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="619.1" y="365.1" width="9.7" height="9.7" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="614.8" y="347.4" width="18.5" height="18.5" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="619.1" y="351.9" width="9.7" height="9.7" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="630.8" y="348.2" width="18.5" height="18.5" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<circle cx="574.0" cy="376.0" r="14.0" fill="#fff" stroke="#333" stroke-width="0.6"/>
+<circle cx="574.0" cy="376.0" r="14.0" fill="#fff" stroke="#333" stroke-width="0.6"/>
+<circle cx="574.0" cy="376.0" r="14.0" fill="#fff" stroke="#333" stroke-width="0.6"/>
+<rect x="639.0" y="356.5" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="553.5" y="267.4" width="14.4" height="13.6" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="559.7" y="273.2" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="548.9" y="273.4" width="9.7" height="9.7" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="558.5" y="269.0" width="18.5" height="18.5" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="636.1" y="344.9" width="15.8" height="17.2" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="633.2" y="343.9" width="21.5" height="1.0" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="643.0" y="352.5" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="654.0" y="353.5" width="4.0" height="36.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="654.0" y="353.5" width="4.0" height="36.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="597.8" y="385.3" width="45.5" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="643.3" y="385.3" width="38.0" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="643.3" y="385.3" width="38.0" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="643.3" y="385.3" width="38.0" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="643.3" y="385.3" width="38.0" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="681.0" y="370.3" width="0.7" height="15.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="584.8" y="385.3" width="13.0" height="4.5" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="597.8" y="373.3" width="4.0" height="12.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="597.8" y="373.3" width="50.0" height="12.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="597.8" y="373.3" width="50.0" height="12.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="588.0" y="368.1" width="7.9" height="17.2" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="588.0" y="367.1" width="7.9" height="1.0" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="588.0" y="368.1" width="7.9" height="17.2" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="588.0" y="367.1" width="7.9" height="1.0" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<circle cx="662.3" cy="371.3" r="14.0" fill="#e0e0e0" stroke="#333" stroke-width="0.6"/>
+<rect x="637.0" y="357.5" width="5.9" height="32.5" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="569.0" y="411.3" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<line x1="640.0" y1="357.5" x2="560.7" y2="274.2" stroke="#2c3e50" stroke-width="8.0" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="560.7" y1="274.2" x2="644.0" y2="353.5" stroke="#2c3e50" stroke-width="8.0" stroke-linecap="round" stroke-opacity="0.85"/>
+<circle cx="640.0" cy="357.5" r="3" fill="#111"/>
+<text x="645.0" y="352.5" font-size="11" fill="#111">S (0.0, 7.2)</text>
+<circle cx="560.7" cy="274.2" r="3" fill="#111"/>
+<text x="565.7" y="269.2" font-size="11" fill="#111">E (-7.9, 15.6)</text>
+<circle cx="644.0" cy="353.5" r="3" fill="#111"/>
+<text x="649.0" y="348.5" font-size="11" fill="#111">W (0.4, 7.7)</text>
+<line x1="860.0" y1="430.0" x2="1200.0" y2="430.0" stroke="#333" stroke-width="1.2"/>
+<text x="910" y="100" font-size="13" font-weight="bold">SIDE VIEW at SCOOP (folded back)</text>
+<rect x="987.5" y="390.0" width="137.5" height="30.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="987.5" y="390.0" width="137.5" height="30.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="987.5" y="390.0" width="137.5" height="2.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="997.5" y="413.5" width="5.0" height="5.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1057.0" y="357.5" width="5.9" height="32.5" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1027.5" y="390.0" width="65.0" height="25.0" fill="#ddd" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1027.5" y="390.0" width="65.0" height="25.0" fill="#ddd" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1102.3" y="394.6" width="35.4" height="35.4" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1102.3" y="394.6" width="35.4" height="35.4" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="972.3" y="394.6" width="35.4" height="35.4" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="972.3" y="394.6" width="35.4" height="35.4" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="989.0" y="411.3" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1119.0" y="411.3" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1119.0" y="411.3" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1112.8" y="405.5" width="14.4" height="13.6" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1112.8" y="405.5" width="14.4" height="13.6" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1052.8" y="337.2" width="14.4" height="13.6" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1038.0" y="408.9" width="44.7" height="9.1" fill="#38a89d" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="997.9" y="392.4" width="56.3" height="11.6" fill="#38a89d" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1087.5" y="392.6" width="15.0" height="12.4" fill="#38a89d" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1039.2" y="365.1" width="9.7" height="9.7" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1034.8" y="347.4" width="18.5" height="18.5" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1039.2" y="351.9" width="9.7" height="9.7" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="1050.8" y="348.2" width="18.5" height="18.5" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<circle cx="994.0" cy="376.0" r="14.0" fill="#fff" stroke="#333" stroke-width="0.6"/>
+<circle cx="994.0" cy="376.0" r="14.0" fill="#fff" stroke="#333" stroke-width="0.6"/>
+<rect x="1059.0" y="356.5" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="967.6" y="272.5" width="15.3" height="14.5" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="974.2" y="278.8" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="963.7" y="279.4" width="9.7" height="9.7" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="973.2" y="274.1" width="18.5" height="18.5" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="946.4" y="382.1" width="23.2" height="22.8" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="958.9" y="379.2" width="13.1" height="18.2" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="957.0" y="392.5" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="968.0" y="393.5" width="4.0" height="36.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="968.0" y="393.5" width="4.0" height="36.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="911.8" y="425.3" width="45.5" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="957.3" y="425.3" width="38.0" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="957.3" y="425.3" width="38.0" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="957.3" y="425.3" width="38.0" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="957.3" y="425.3" width="38.0" height="4.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="995.0" y="410.3" width="0.7" height="15.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="898.8" y="425.3" width="13.0" height="4.5" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="911.8" y="413.3" width="4.0" height="12.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="911.8" y="413.3" width="50.0" height="12.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="911.8" y="413.3" width="50.0" height="12.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="902.0" y="408.1" width="7.9" height="17.2" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="902.0" y="407.1" width="7.9" height="1.0" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="902.0" y="408.1" width="7.9" height="17.2" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="902.0" y="407.1" width="7.9" height="1.0" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<circle cx="878.0" cy="412.0" r="18.0" fill="#f9c74f" stroke="#333" stroke-width="0.6"/>
+<circle cx="842.0" cy="412.0" r="18.0" fill="#f9c74f" stroke="#333" stroke-width="0.6"/>
+<rect x="1057.0" y="357.5" width="5.9" height="32.5" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="989.0" y="411.3" width="2.0" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<line x1="1060.0" y1="357.5" x2="975.2" y2="279.8" stroke="#2c3e50" stroke-width="8.0" stroke-linecap="round" stroke-opacity="0.85"/>
+<line x1="975.2" y1="279.8" x2="958.0" y2="393.5" stroke="#2c3e50" stroke-width="8.0" stroke-linecap="round" stroke-opacity="0.85"/>
+<circle cx="1060.0" cy="357.5" r="3" fill="#111"/>
+<text x="1065.0" y="352.5" font-size="11" fill="#111">S (0.0, 7.2)</text>
+<circle cx="975.2" cy="279.8" r="3" fill="#111"/>
+<text x="980.2" y="274.8" font-size="11" fill="#111">E (-8.5, 15.0)</text>
+<circle cx="958.0" cy="393.5" r="3" fill="#111"/>
+<text x="963.0" y="388.5" font-size="11" fill="#111">W (-10.2, 3.6)</text>
+<text x="854.0" y="444.0" font-size="10">-20</text>
+<text x="954.0" y="444.0" font-size="10">-10</text>
+<text x="1054.0" y="444.0" font-size="10">0</text>
+<text x="1154.0" y="444.0" font-size="10">10</text>
+<text x="70" y="790" font-size="13" font-weight="bold">TOP VIEW at PLACE (x right, y up)</text>
+<rect x="147.5" y="820.0" width="137.5" height="5.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="147.5" y="935.0" width="137.5" height="5.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="147.5" y="825.0" width="137.5" height="110.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="157.5" y="825.0" width="5.0" height="110.0" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="217.1" y="832.0" width="5.9" height="5.9" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="187.5" y="819.5" width="65.0" height="0.5" fill="#ddd" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="187.5" y="940.0" width="65.0" height="0.5" fill="#ddd" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="262.3" y="814.0" width="35.4" height="5.9" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="262.3" y="940.0" width="35.4" height="5.9" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="132.3" y="814.0" width="35.4" height="5.9" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="132.3" y="940.0" width="35.4" height="5.9" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="149.0" y="814.0" width="2.0" height="21.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="279.0" y="820.0" width="2.0" height="5.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="279.0" y="935.0" width="2.0" height="5.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="272.8" y="825.0" width="14.4" height="39.4" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="272.8" y="895.6" width="14.4" height="39.4" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="212.8" y="860.3" width="14.4" height="39.4" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="198.0" y="862.2" width="44.7" height="35.6" fill="#38a89d" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="157.8" y="859.7" width="56.3" height="40.6" fill="#38a89d" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="247.5" y="871.1" width="15.0" height="17.7" fill="#38a89d" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="199.2" y="856.0" width="9.7" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="194.8" y="856.0" width="18.5" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="199.2" y="851.0" width="9.7" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="210.8" y="851.0" width="18.5" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<circle cx="154.0" cy="829.0" r="14.0" fill="#fff" stroke="#333" stroke-width="0.6"/>
+<circle cx="154.0" cy="931.0" r="14.0" fill="#fff" stroke="#333" stroke-width="0.6"/>
+<rect x="219.0" y="832.0" width="2.0" height="96.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="210.0" y="860.3" width="19.8" height="39.4" fill="#5c7cfa" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="218.9" y="832.0" width="2.0" height="96.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="207.2" y="853.0" width="9.7" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="213.0" y="853.0" width="18.5" height="2.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="291.3" y="824.0" width="17.4" height="7.9" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="290.3" y="824.0" width="1.2" height="7.9" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="299.0" y="832.0" width="2.0" height="96.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="310.0" y="833.5" width="4.0" height="3.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="310.0" y="923.5" width="4.0" height="3.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="253.8" y="838.0" width="45.5" height="84.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="299.3" y="838.0" width="38.0" height="22.5" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="299.3" y="899.5" width="38.0" height="22.5" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="299.3" y="860.5" width="38.0" height="19.5" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="299.3" y="880.0" width="38.0" height="19.5" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="337.0" y="838.0" width="0.7" height="84.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="240.8" y="840.0" width="13.0" height="80.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="253.8" y="843.0" width="4.0" height="74.0" fill="#f6bd60" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="253.8" y="838.0" width="50.0" height="3.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="253.8" y="919.0" width="50.0" height="3.0" fill="#f4a261" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="244.1" y="844.1" width="7.9" height="15.8" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="244.1" y="841.2" width="7.9" height="21.5" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="244.1" y="900.1" width="7.9" height="15.8" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="244.1" y="897.2" width="7.9" height="21.5" fill="#9c36b5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<circle cx="318.3" cy="880.0" r="18.0" fill="#f9c74f" stroke="#333" stroke-width="0.6"/>
+<circle cx="280.8" cy="880.0" r="18.0" fill="#f9c74f" stroke="#333" stroke-width="0.6"/>
+<rect x="217.1" y="922.0" width="5.9" height="5.9" fill="#b0bec5" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<rect x="149.0" y="925.0" width="2.0" height="21.0" fill="#78909c" fill-opacity="0.75" stroke="#333" stroke-width="0.5"/>
+<line x1="220.0" y1="835.0" x2="219.9" y2="835.0" stroke="#2c3e50" stroke-width="3" stroke-opacity="0.85"/>
+<line x1="219.9" y1="835.0" x2="300.0" y2="835.0" stroke="#2c3e50" stroke-width="3" stroke-opacity="0.85"/>
+<line x1="220.0" y1="925.0" x2="219.9" y2="925.0" stroke="#2c3e50" stroke-width="3" stroke-opacity="0.85"/>
+<line x1="219.9" y1="925.0" x2="300.0" y2="925.0" stroke="#2c3e50" stroke-width="3" stroke-opacity="0.85"/>
+<line x1="90.0" y1="880.0" x2="360.0" y2="880.0" stroke="#bbb" stroke-dasharray="4 3"/>
+<text x="220" y="892" font-size="10"></text>
+<text x="640" y="640" font-size="12">1 drive: 2 x Core HEX on the front axle, passive rear axle as two stubs at y +/-5.55, wheels at x 6.0 and -7.0</text>
+<text x="640" y="658" font-size="12">2 shoulder: Core HEX + two 30T:60T stages (4:1) on posts at y +/-4.5; 3 elbow: Core HEX + one stage (2:1)</text>
+<text x="640" y="676" font-size="12">4 arm: two links at y +/-4.5 (outside the 8.4 in head); wrist pin across them; forks at the wrist front</text>
+<text x="640" y="694" font-size="12">5 wrist servo outside each fork (y +/-5.2); 6 head: flat lane, twin panels, stop wall, blade rail</text>
+<text x="640" y="712" font-size="12">7 trap servo and blade servo (y +/-2.8, rotated, rear of the head); 8 rack balls on the deck at the rear</text>
+<text x="640" y="730" font-size="12">dashed red: piece path. N1 falls through the 4.0 in bore; N2 is pushed over the aperture and falls onto N1.</text>
+<text x="640" y="748" font-size="12">Angles and points: the table in concept.md (Poses); all positions from analysis/poses.py and layout.json.</text>
 </svg>

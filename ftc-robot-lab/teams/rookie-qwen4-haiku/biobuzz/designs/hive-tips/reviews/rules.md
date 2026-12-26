@@ -2,13 +2,13 @@
 
 Scope: `concept.md`, `concept.json`, `layout.md`, `layout.json` and `inventory/motor_specs.csv` and `inventory/dimensions.csv` checked against the manual (TU12, `games/biobuzz/manual/text/`, pages cited as printed) and the game facts in `games/biobuzz/facts/` (fact IDs in brackets). The manual's rule text was read directly for every rule cited below. Nothing comes from memory of another game. The official Q&A and the Inspection Quick Reference are not in the workspace.
 
-Summary: nothing in the design is proven illegal as described. Size, counts, battery, switch, controller, port loads, banned-mechanism rules and field-element rules pass. The open items are the servo operating range against the 5 V hub (R502), the S2 jam-sweep and in-match door envelope (R105.B), team-made wiring (R609), the sign panel height (R403), and three in-match risks the changes introduced or left open: the INIT servo zeroing (G403), the sustained fifth ball on a full column (G407), and drive power after TELEOP (G404).
+Summary: nothing in the design is proven illegal as described. Size, counts, battery, switch, controller, port loads, banned-mechanism rules and field-element rules pass. The open items are the S2 jam-sweep and in-match door envelope (R105.B), team-made wiring (R609), the sign panel height (R403), and three in-match risks the changes introduced or left open: the INIT servo zeroing (G403), the sustained fifth ball on a full column (G407), and drive power after TELEOP (G404).
 
 ## Earlier findings: status now
 
 | Earlier finding | Status now |
 |---|---|
-| R502: REV-41-3334 "not among the example servos, likely inspection failure" | **Corrected.** Table 12-2 lists examples "including, but not limited to", so absence is not a failure. With the 6 V figures now in `motor_specs.csv`, output power and stall current pass. **Still open:** 5 V hub compatibility (can't tell). |
+| R502: REV-41-3334 "not among the example servos, likely inspection failure" | **Corrected.** Table 12-2 lists examples "including, but not limited to", so absence is not a failure. With the figures now in `motor_specs.csv`, output power, stall current and 5 V compatibility all pass. **Closed.** |
 | R501: REV-41-1600 motor vendor confirmation missing | **Resolved on the workspace's own evidence.** `inventory/motor_specs.csv` describes REV-41-1600 as an HD Hex motor with an UltraPlanetary gearbox kit, and R501 allows any compatible gearbox [robot-83]. Confirm the motor at inspection. |
 | R603: switch placement unspecified | **Fixed.** Rear panel, away from wheels, intake and flywheel. |
 | R605-R613: wiring plan absent | **Partly fixed.** Isolation, bus colours, inspection visibility and battery power are now stated. The COTS-wire exemption is overstated, and team-made leads have no gauge stated (see R609 row). |
@@ -28,7 +28,7 @@ Summary: nothing in the design is proven illegal as described. Size, counts, bat
 | R503 [robot-93, 94] | 131 | At most 8 motors and 8 servos across all configurations. | 4 motors, 2 servos. | **pass** |
 | R501, Table 12-1 [robot-76, 77, 83] | 129 | Only listed motors. Any compatible gearbox is allowed with a listed motor. | Drive and launcher: REV-41-1600 (HD Hex, per `motor_specs.csv`) with REV-41-1603 cartridges. Intake: REV-41-1300, listed. | **pass** on the inventory evidence; confirm the REV-41-1600 motor at inspection |
 | R501, Table 12-8 [robot-140] | 135 | Core Hex is listed as REV-41-1300 in Table 12-1, and as REV-14-1300 in Table 12-8. | Concept uses REV-41-1300. | **risk (low)**: confirm in Q&A |
-| R502, Table 12-2 [robot-86, 87, 91] | 130 | Each servo: mechanical output power at most 8 W at 6 V, where power = 0.25 x stall torque (N m) x no-load speed (rad/s); stall current at most 4 A at 6 V. Must be compatible with its regulator. Hub supplies 5 V; servos with a 6-8.4 V range may not run on 5 V. | 2x REV-41-3334 (S1, S2). `inventory/motor_specs.csv` (vendor page, 6 V): stall torque 1.324 N m, no-load 71.4 rpm = 7.48 rad/s, stall current 2.1 A. Output power = 0.25 x 1.324 x 7.48 = **2.47 W** (limit 8 W). Stall current 2.1 A (limit 4 A). The file's vendor 7.4 V figures (83.3 rpm, 1.638 N m) give 3.6 W, but the rule uses 6 V data. Operating voltage range is not in the file. | **pass** on output power (2.5 W of 8 W) and stall current (2.1 A of 4 A). **can't tell** on 5 V compatibility: need the servo's operating voltage range |
+| R502, Table 12-2 [robot-86, 87, 91] | 130 | Each servo: mechanical output power at most 8 W at 6 V, where power = 0.25 x stall torque (N m) x no-load speed (rad/s); stall current at most 4 A at 6 V. Must be compatible with its regulator. Hub supplies 5 V; servos with a 6-8.4 V range may not run on 5 V. | 2x REV-41-3334 (S1, S2). `inventory/motor_specs.csv` (vendor page, 6 V): stall torque 1.324 N m, no-load 71.4 rpm = 7.48 rad/s, stall current 2.1 A. Output power = 0.25 x 1.324 x 7.48 = **2.47 W** (limit 8 W). Stall current 2.1 A (limit 4 A). The file's vendor 7.4 V figures (83.3 rpm, 1.638 N m) give 3.6 W, but the rule uses 6 V data. The file gives a rated range of 4.8 to 7.4 V, which includes the hub's 5 V. | **pass**: output power (2.5 W of 8 W), stall current (2.1 A of 4 A) and 5 V compatibility (inside the 4.8-7.4 V range) |
 | R505, Table 12-3 [robot-98, 99] | 131 | Control Hub: 2 motors per motor port, 2 servos per servo port. | Drive pair on one motor port pair; S1 and S2 on one servo port (at the limit). | **pass** |
 | R601 [robot-105, 106, 111] | 132 | One approved 12 V NiMH battery (REV-31-1302 listed). The stock fuse may be swapped for a 20 A in-line fuse. | REV-31-1302 into hub XT30. Fuse not mentioned. | **pass** (battery); fuse is a missing detail |
 | R603, Table 12-5 [robot-119, 122] | 132-133 | Exactly one approved main switch (REV-31-1387 listed). | One REV-31-1387. | **pass** |
@@ -62,12 +62,11 @@ Summary: nothing in the design is proven illegal as described. Size, counts, bat
 
 ## Verdict
 
-**Verdict:** fixable. Nothing is proven illegal as described. The sign panel height is a fixable arithmetic issue. The servo 5 V compatibility and the S2 and door envelopes need data or a drawing before a build. The servo output power and stall current now pass.
+**Verdict:** fixable. Nothing is proven illegal as described. The sign panel height is a fixable arithmetic issue. The S2 and door envelopes need a drawing before a build. The servo checks (output power, stall current, 5 V range) now pass.
 
 **Most likely inspection failure or penalty:** Sustained control of a fifth POLLEN on a full column with intake running (G407, match-51/52; glossary CONTROL, p.167), which draws a VERBAL WARNING and then scrutiny if repeated.
 
 **Missing information:**
-- REV-41-3334 operating voltage range, to test against the hub's 5 V supply (R502, robot-91). Output power and stall current are now checked from `motor_specs.csv`.
 - S2 sweep plane, direction and stop, plus the clear door's hinge side and open angle, each shown within 18 x 24 x 29 in (R105.B, R105 p.121).
 - Gauges and colours for team-made battery, switch and bus leads, and the fuse plan (R601, R609, R610).
 - Sign panel height (at least 2.75 in for the stated numerals and margin) (R403).

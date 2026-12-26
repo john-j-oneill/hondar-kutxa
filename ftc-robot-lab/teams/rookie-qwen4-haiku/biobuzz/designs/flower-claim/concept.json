@@ -2,13 +2,13 @@
  "strategy": "flower-claim",
  "start_in": [
   13.2,
-  15.7,
-  16.5
+  16.9,
+  16.3
  ],
  "max_in": [
   13.2,
-  23.0,
-  26.0
+  23.9,
+  28.1
  ],
  "holds": 2,
  "motors": [
@@ -19,25 +19,25 @@
    "spec": "REV-41-1300",
    "ratio": 1,
    "needs_rpm": 65,
-   "needs_nm": 0.88
+   "needs_nm": 0.72
   },
   {
-   "job": "shoulder pitch (two printed 2:1 stages, no spring credit)",
+   "job": "shoulder pitch (two 30T:60T stages in series, 4:1; no spring)",
    "qty": 1,
-   "part": "REV-41-1300 Core HEX motor + two printed 30T:60T stages (4:1 after its 72:1 gearbox) [S inventory/dimensions.csv]; the gas spring is dropped, nothing is credited to it",
+   "part": "REV-41-1300 Core HEX motor + two printed 30T:60T stages (4:1 after its 72:1 gearbox) [S inventory/dimensions.csv]",
    "spec": "REV-41-1300",
    "ratio": 4,
    "needs_rpm": 15.0,
-   "needs_nm": 7.12
+   "needs_nm": 8.28
   },
   {
-   "job": "elbow pitch via printed 2:1 gear pair",
+   "job": "elbow pitch via one printed 30T:60T stage (2:1)",
    "qty": 1,
-   "part": "REV-41-1300 Core HEX motor + REV-41-1332 30T : REV-41-1335 60T [S inventory/dimensions.csv]",
+   "part": "REV-41-1300 Core HEX motor + one printed 30T:60T pair (REV-41-1332/1335) [S inventory/dimensions.csv]",
    "spec": "REV-41-1300",
    "ratio": 2,
    "needs_rpm": 15.0,
-   "needs_nm": 6.27
+   "needs_nm": 4.47
   }
  ],
  "servos": [
@@ -48,7 +48,7 @@
    "spec": "REV-41-3334",
    "ratio": 1,
    "needs_rpm": 15.0,
-   "needs_nm": 0.2
+   "needs_nm": 0.19
   },
   {
    "job": "twin-panel trap over the head-lane aperture (one servo drives both leaves symmetrically)",
@@ -60,7 +60,7 @@
    "needs_nm": 0.018
   },
   {
-   "job": "blade pusher: 4.04 in stroke [C geometry_check sec 2] along the printed rail",
+   "job": "blade pusher: 4.04 in stroke [C geometry_check sec 2] along the printed rail; 1.0 in radius, 231 deg of servo travel",
    "qty": 1,
    "part": "candidate REV-41-3334 Smart Robot Servo V2 - same spec line; REQUIRED linear travel is 4.04 in + margin vs a 5.0 in printed rail envelope [C/A]; if the servo stroke falls short (datasheet needed), drive it through a printed crank-slider or buy a linear actuator - re-run geometry if the envelope grows",
    "spec": "REV-41-3334",
@@ -117,22 +117,16 @@
    "source": "inventory/dimensions.csv row REV-41-1327; needs price"
   },
   {
-   "what": "gear 30T module 0.75 5 hex (elbow pinion)",
+   "what": "gear 30T module 0.75 5 hex (shoulder stages a and b, elbow pinion): 3",
    "part": "REV-41-1332",
-   "qty": 1,
+   "qty": 3,
    "source": "inventory/dimensions.csv row REV-41-1332; needs price"
   },
   {
-   "what": "gear 60T module 0.75 5 hex (elbow wheel gear)",
+   "what": "gear 60T module 0.75 5 hex (shoulder stages a and b, elbow wheel): 3",
    "part": "REV-41-1335",
-   "qty": 1,
+   "qty": 3,
    "source": "inventory/dimensions.csv row REV-41-1335; needs price"
-  },
-  {
-   "what": "second 30T/60T pair for the shoulder (4:1 with the first pair; REQUIRED, not conditional)",
-   "part": "REV-41-1332 + REV-41-1335",
-   "qty": 1,
-   "source": "inventory/dimensions.csv rows REV-41-1332/1335; needs price"
   },
   {
    "what": "15 mm extrusion 420 mm (chassis rails)",
@@ -209,17 +203,17 @@
    "grams": 40
   },
   {
-   "what": "arm link halves (2-piece bolted links, 4 halves)",
+   "what": "arm links: 4 (upper arm and forearm, both sides), 11.5 x 0.3 x 0.8 in section",
    "qty": 4,
    "grams": 55
   },
   {
-   "what": "shoulder bracket + gear housing for the two shoulder stages (4:1); replaces the gas-spring lug",
+   "what": "two shoulder posts at y +/-4.5 (outside the head), with the shoulder gear housing",
    "qty": 1,
-   "grams": 150
+   "grams": 120
   },
   {
-   "what": "elbow gear housing (2:1 pair, 33.75 mm centres)",
+   "what": "elbow gear housing (one 2:1 pair, 33.75 mm centres)",
    "qty": 1,
    "grams": 130
   },
@@ -237,6 +231,11 @@
    "what": "printed hard-stop blocks (shoulder, elbow, wrist, drop-pose stop)",
    "qty": 5,
    "grams": 10
+  },
+  {
+   "what": "wrist forks (2, 3.6 in long, at the wrist front, outside the head)",
+   "qty": 2,
+   "grams": 20
   }
  ],
  "software": [
@@ -244,9 +243,9 @@
   "pose state machine STOW / DROP / SCOOP / CARRY / PLACE: driver-commanded targets for shoulder and elbow (motors) plus wrist pitch (servo); all bounded by printed hard stops so gravity loads sit on stops, not motor current [S robot-18]",
   "trap sequencing: panels CLOSED at t0 (D rides on the closed leaves as continuous floor), OPEN only at the drop pose (after the wrist lift) and at PLACE; CLOSED again for staging and capture so a seated NECTAR always rests on solid floor",
   "blade sequencing: rest face at s = -4.0 in head-local; single push stroke of 4.04 in at PLACE after N1 has released; return to rest",
-  "drop-pose guard: software interlock refuses to retract the arm from the drop pose unless wrist z >= 7.0 (plate underside clears the dropped ball by 0.75 in [C])",
   "calibration constants measured on the match-day flower (task T405): backstop face position and top height (single-extreme worst 23.75 vs double-extreme window 24.75), pipe outer diameter (park distance D = 10.0 in nominal, 10.5 in sensitivity case), LZ tile placement line for the human",
-  "no autonomous scoring and no claimed speeds, success rates or point totals - the driver times every maneuver; the match model books the points"
+  "no autonomous scoring and no claimed speeds, success rates or point totals - the driver times every maneuver; the match model books the points",
+  "drop-pose guard: DROP is at wrist z 7.65 (floor 4.45 over the deck front edge), so the head cannot fold back until the wrist is back at z 7.65 or higher"
  ],
  "airborne": true
 }
