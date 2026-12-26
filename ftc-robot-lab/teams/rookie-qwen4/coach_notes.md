@@ -1,0 +1,7 @@
+- We own no parts.
+- The motor and servo limits are for this one robot.
+- Any field scoring counts as meaningful, not one particular kind.
+- The number of practices is a wish, not a gate.
+- Assume rookie drivers.
+- Match points only, no ranking points.
+- We can't test on a real field, so keep the assumed ranges.

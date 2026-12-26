@@ -87,6 +87,7 @@ The manual is read once per game, and each team adds four more agent runs. Chang
 |---|---|
 | `rookie` | Example brief: a first-year team with tight limits. Copy it to run it |
 | `rookie-claude` | The finished BIOBUZZ run of that brief, with Claude |
+| `rookie-qwen4` | The same brief with Qwen4 on a laptop, stopped in stage 3 |
 | `competitive` | Example: a team aiming for state playoffs |
 | `home` | The coach's own shop |
 

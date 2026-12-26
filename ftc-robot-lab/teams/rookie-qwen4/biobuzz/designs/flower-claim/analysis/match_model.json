@@ -1,0 +1,84 @@
+{
+ "note": "flower-claim concept model (v2.1, after the kill round). Plan: in AUTO leave the wall as usual [strategies.md Play 3] - but first, during staging, drop preload D straight ahead at the start pose (head extends to the drop pose, panels open, D falls 1.80 in onto tiles and is no longer controlled [match-98]), then back off the wall; the driver also hand-places one rack preload A onto a tile beside the robot - LEGALITY FLAG, no fact covers post-start handling of preloads, ask coach (match-90 is the NECTAR analogue). An own-colour driver places N1 and N2 on the LOADING ZONE tile before any robot contact [match-90]; at the chime the robot reverses ~11 in and captures BOTH NECTARs into the 2-ball head-lane chain (controlled count peaks at exactly 4 = the match-51 cap - a stray ball would be a 5th control); it then runs forward clear of the abandoned D, parks 10.0 in field-side of one chosen FLOWER's bore on its own half, opens the trap panels so N1 falls in FIRST (bottom-most qualifying NECTAR of our colour), and blade-pushes N2 onto N1 as an N-on-N stack [Figure 10-5 release order: first element in, second element after]. Two elements are placed, each scores 2 in an owned FLOWER [score-55] = flat 4. Preloads B and C stay on the robot unplaced (rack = match-39 contact insurance, not a carry queue) - the v1 plan's POLLEN-carry step is abandoned: the control cap forces a preload off the robot before any NECTAR capture, and the rack-ejection mechanism did not survive review. The N-on-N stack relies on the gaps #3 assumption that the middle-ring hole blocks a low NECTAR; Figure 10-5 does not depict N-on-N - bench item. Fallback plan (skip the A offload and the second capture): flat 2. Nothing enters any FLOWER before the last 60 s (score-36 per G410; gaps.md instruction kept). collect_s is dropped and stated: no FLOWER-bottom collection in this plan. Ownership stays binary, not probabilised (action_values.md decision 1); the contest is the top unmodelled risk (gaps #4 - nothing protects a FLOWER). Partner robot does nothing. Totals are averages over many matches; here every case is the same because no uncertain parameter reaches points. Free points not credited: own GARDEN 4 POLLEN = 4 (untouched); CELL nectar 6 (untouched - no launches at any CELL).",
+ "periods": {
+  "auto": 30,
+  "driver": 120
+ },
+ "parameters": {
+  "auto_leave_pts": {
+   "value": 3,
+   "status": "sourced",
+   "origin": "kept from stage 1 match_model.json and match_model_simple.json",
+   "source": "score-48 (Table 10-2, p.89): LEAVE is worth 3 points, AUTO column only; condition: no longer contacting the perimeter wall (score-46, match-108), assessed at end of AUTO (score-27)"
+  },
+  "leave_s": {
+   "low": 8,
+   "mid": 5,
+   "high": 3,
+   "status": "assumed",
+   "origin": "kept from stage 1 match_model.json and match_model_simple.json (same value in both)",
+   "why": "v2.1: backing off the perimeter wall during staging - the robot first drops preload D in place at its start pose (those few seconds are inside the AUTO margin, not this parameter), then moves clear of the wall; LEAVE only needs no wall contact at end of AUTO [score-46]. Pessimistic 8 s (slow start, wall scrape), middle 5 s, optimistic 3 s for rookie drivers (brief-01)"
+  },
+  "stage_s": {
+   "low": 6,
+   "mid": 4,
+   "high": 2,
+   "status": "assumed",
+   "origin": "new in the v2.1 model (the old model priced a staging DRIVE leg; v2.1 stages in place)",
+   "why": "in-place staging maneuvers before the chime: drop D at the start pose (head extend, panels open, wrist lift, retract ~2-3 s), driver lifts preload A from the rack onto a tile beside the robot (~1-2 s), re-align to the capture line when the human has placed N1/N2 on the LZ tile and the chime sounds (~1-2 s). Unpriced by any shared parameter - rehearsal item; geometry_check.py sec 6 checks the drop landing and the capture geometry. Must fit the pre-chime window with margin (>=54 s at pessimistic values)"
+  },
+  "drive_s": {
+   "low": 10,
+   "mid": 7,
+   "high": 5,
+   "status": "assumed",
+   "origin": "kept from stage 1 match_model.json",
+   "why": "collection spot to launch spot leg. Distances worked out from field.md: the up CELL opening's lower edge sits ~19 in from Y=0 at Z=53.5 and the hive centre is X=+/-12.75, so a launch spot ~4 ft beyond the opening puts collection sources 3-12 ft away (nearest FLOWER ~3 ft, farthest combination ~12 ft; figure-read positions +/-2 in per gaps.md #9). Rookie drivers with error-prone paths and turns: pessimistic 10 s, middle 7 s, optimistic 5 s. v2.1 leg: capture area to the left FLOWER bore is 34.1 in [C geometry_check sec 6]"
+  },
+  "place_s": {
+   "low": 20,
+   "mid": 12,
+   "high": 6,
+   "status": "assumed",
+   "origin": "kept from stage 1 match_model.json; why updated for v2.1",
+   "why": "rookie-calibrated (brief-01; coach: assume rookie drivers, no real-field testing). The placing motion of one FLOWER-claim trip: getting TWO NECTARs into a 4.0 in top opening whose face is 21.5 in above the tiles [field-52/53/59/61], clearing a 1.25 in backstop [field-54/62], with only about 0.07-0.22 in of corridor slack for a max 3.75 in NECTAR (computed from nominals, geometry_check sec 2; gaps #7). A ball that bounces off the ring or perches above the volume does not count [score-42]; an N-on-N stack depends on the gaps #3 assumption. Pessimistic 20 s (missed drops, re-positioning), middle 12 s, optimistic 6 s"
+  },
+  "flower_capacity": {
+   "low": 5,
+   "mid": 7,
+   "high": 9,
+   "status": "assumed",
+   "origin": "new in shared values; from gaps.md #7 'Until then', identically for every team",
+   "why": "gaps.md #7 (top of a FLOWER: placing and capacity): 'Capacity 5 to 9 balls (assumed, read from Figure 10-5)', a mix of sizes drawn in the scoring volume. Low (pessimistic) 5, mid 7, high 9. Bounds how many elements one FLOWER can hold; the v2.1 trip places only 2, so the cap never binds in this plan"
+  },
+  "flower_pts": {
+   "value": 2,
+   "status": "sourced",
+   "origin": "new in shared values (FLOWER elements were left out of both stage 1 models)",
+   "source": "score-55 (Table 10-2, p.89): each POLLEN or NECTAR in an OWNED FLOWER is worth 2 points. Owner = the alliance with the top-most qualifying NECTAR of its color [score-39; Figure 10-5 marks one TOP per FLOWER, score-40/41]. Elements must be at least partly between the top and middle rings [score-35, field-69] and may only be entered into the top [score-37, match-70/G418]. FLOWER scoring may not begin until 1:00 remains [score-36 note per G410; chime at 1:00 on the field timer, match-02]; gaps.md instructs every model's main case to put nothing into a FLOWER before the last 60 s. Ownership is binary and NOT multiplied by a probability here - see action_values.md 'Decisions recorded'"
+  }
+ },
+ "plan": [
+  {
+   "period": "auto",
+   "action": "leave_wall",
+   "seconds": "leave_s",
+   "points": "auto_leave_pts",
+   "note": "drop preload D in place at the start pose first (staging; those seconds fit the AUTO margin: 30 - 8 = 22 s pessimistic), then leave the wall only; no PARK in AUTO - dropped-list #2 keeps it to plays 2/4 (strategies.md). Margin at pessimistic times: 22 s of the 30 s AUTO"
+  },
+  {
+   "period": "driver",
+   "action": "stage_in_place",
+   "seconds": "stage_s",
+   "points": "0",
+   "note": "pre-chime staging in place: driver lifts preload A onto a tile beside the robot (LEGALITY FLAG - ask coach; fallback plan skips it), human places N1/N2 on the LZ tile before any robot contact [match-90], re-align to the capture line at the chime. Fits the 60 s pre-chime window with >=54 s margin at pessimistic values; nothing enters any FLOWER before 1:00 remains [score-36]"
+  },
+  {
+   "period": "driver",
+   "action": "claim_trip",
+   "seconds": "drive_s + place_s",
+   "points": "min(2, flower_capacity)*flower_pts",
+   "note": "post-chime trip = drive_s + place_s plus an UNPRICED maneuver allowance of 8 s [A] (reverse double-capture ~2.3 s at 5 in/s + N1 drop + blade push + forward arc): low case 10 + 20 + 8 = 38 s of the 60 s window (margin 22; geometry_check sec 6 checks all three cases). Carries exactly 2 elements (N1 + N2 in the head-lane chain; controlled count peaks at 4 = match-51 cap during capture); N1 drops in FIRST so it is the bottom-most qualifying NECTAR of our colour, N2 stacks on it (N-on-N - gaps #3 assumption, bench item). Points = elements placed x flower_pts, capped by the gaps #7 FLOWER capacity (never binds at 2). Flat 4. UNPRICED: the reverse capture itself has no shared parameter (rehearsal required); a ball that bounces off the ring or perches above the volume does not count [score-42] and is lost supply. Bottom NECTAR Bonus NOT counted in the main case - see match_model_alt_bottom_bonus.json"
+  }
+ ]
+}

@@ -1,0 +1,410 @@
+[
+ {
+  "parts": [
+   "chassis plate",
+   "drive wheel left"
+  ],
+  "poses": {
+   "start": 0.34,
+   "full": 0.34,
+   "score": 0.34,
+   "gate_mid": 0.34,
+   "sweep_mid": 0.34,
+   "pickup": 0.34,
+   "repark_mid": 0.34,
+   "score_b": 0.34
+  }
+ },
+ {
+  "parts": [
+   "chassis plate",
+   "drive wheel right"
+  ],
+  "poses": {
+   "start": 0.34,
+   "full": 0.34,
+   "score": 0.34,
+   "gate_mid": 0.34,
+   "sweep_mid": 0.34,
+   "pickup": 0.34,
+   "repark_mid": 0.34,
+   "score_b": 0.34
+  }
+ },
+ {
+  "parts": [
+   "chassis plate",
+   "funnel side left"
+  ],
+  "poses": {
+   "start": 0.21,
+   "full": 0.21,
+   "score": 0.21,
+   "gate_mid": 0.21,
+   "sweep_mid": 0.21,
+   "pickup": 0.21,
+   "repark_mid": 0.21,
+   "score_b": 0.21
+  }
+ },
+ {
+  "parts": [
+   "chassis plate",
+   "funnel side right"
+  ],
+  "poses": {
+   "start": 0.21,
+   "full": 0.21,
+   "score": 0.21,
+   "gate_mid": 0.21,
+   "sweep_mid": 0.21,
+   "pickup": 0.21,
+   "repark_mid": 0.21,
+   "score_b": 0.21
+  }
+ },
+ {
+  "parts": [
+   "chassis plate",
+   "grip ramp"
+  ],
+  "poses": {
+   "start": 0.31,
+   "full": 0.31,
+   "score": 0.31,
+   "gate_mid": 0.31,
+   "sweep_mid": 0.31,
+   "pickup": 0.31,
+   "repark_mid": 0.31,
+   "score_b": 0.31
+  }
+ },
+ {
+  "parts": [
+   "chassis plate",
+   "control hub"
+  ],
+  "poses": {
+   "start": 1.18,
+   "full": 1.18,
+   "score": 1.18,
+   "gate_mid": 1.18,
+   "sweep_mid": 1.18,
+   "pickup": 1.18,
+   "repark_mid": 1.18,
+   "score_b": 1.18
+  }
+ },
+ {
+  "parts": [
+   "nose wing left",
+   "team sign side"
+  ],
+  "poses": {
+   "start": 0.03,
+   "full": 0.03,
+   "score": 0.03,
+   "gate_mid": 0.03,
+   "sweep_mid": 0.03,
+   "pickup": 0.03,
+   "repark_mid": 0.03,
+   "score_b": 0.03
+  }
+ },
+ {
+  "parts": [
+   "funnel top plate",
+   "flywheel"
+  ],
+  "poses": {
+   "start": 0.09,
+   "full": 0.09,
+   "score": 0.09,
+   "gate_mid": 0.09,
+   "sweep_mid": 0.09,
+   "pickup": 0.09,
+   "repark_mid": 0.09,
+   "score_b": 0.09
+  }
+ },
+ {
+  "parts": [
+   "intake motor",
+   "flywheel"
+  ],
+  "poses": {
+   "start": 0.38,
+   "full": 0.38,
+   "score": 0.38,
+   "gate_mid": 0.38,
+   "sweep_mid": 0.38,
+   "pickup": 0.38,
+   "repark_mid": 0.38,
+   "score_b": 0.38
+  }
+ },
+ {
+  "parts": [
+   "intake motor",
+   "launcher hood"
+  ],
+  "poses": {
+   "start": 4.92,
+   "full": 4.92,
+   "score": 4.92,
+   "gate_mid": 4.92,
+   "sweep_mid": 4.92,
+   "pickup": 4.92,
+   "repark_mid": 4.92,
+   "score_b": 4.92
+  }
+ },
+ {
+  "parts": [
+   "intake grip wheel",
+   "chute section 1"
+  ],
+  "poses": {
+   "start": 0.11,
+   "full": 0.11,
+   "score": 0.11,
+   "gate_mid": 0.11,
+   "sweep_mid": 0.11,
+   "pickup": 0.11,
+   "repark_mid": 0.11,
+   "score_b": 0.11
+  }
+ },
+ {
+  "parts": [
+   "S1 gate servo",
+   "launcher hood"
+  ],
+  "poses": {
+   "start": 0.12,
+   "full": 0.12,
+   "score": 0.12,
+   "gate_mid": 0.12,
+   "sweep_mid": 0.12,
+   "pickup": 0.12,
+   "repark_mid": 0.12,
+   "score_b": 0.12
+  }
+ },
+ {
+  "parts": [
+   "flywheel",
+   "launcher hood"
+  ],
+  "poses": {
+   "start": 0.02,
+   "full": 0.02,
+   "score": 0.02,
+   "gate_mid": 0.02,
+   "sweep_mid": 0.02,
+   "pickup": 0.02,
+   "repark_mid": 0.02,
+   "score_b": 0.02
+  }
+ },
+ {
+  "parts": [
+   "control hub",
+   "field tiles"
+  ],
+  "poses": {
+   "start": 1.01,
+   "full": 1.01,
+   "score": 1.01,
+   "gate_mid": 1.01,
+   "sweep_mid": 1.01,
+   "pickup": 1.01,
+   "repark_mid": 1.01,
+   "score_b": 1.01
+  }
+ },
+ {
+  "parts": [
+   "intake motor",
+   "S1 gate blade"
+  ],
+  "poses": {
+   "score": 0.16
+  }
+ },
+ {
+  "parts": [
+   "intake motor",
+   "ball on flywheel"
+  ],
+  "poses": {
+   "score": 1.29,
+   "score_b": 1.29
+  }
+ },
+ {
+  "parts": [
+   "magazine floor",
+   "S1 gate blade"
+  ],
+  "poses": {
+   "score": 0.25,
+   "gate_mid": 0.47
+  }
+ },
+ {
+  "parts": [
+   "magazine floor",
+   "ball on flywheel"
+  ],
+  "poses": {
+   "score": 0.36,
+   "score_b": 0.36
+  }
+ },
+ {
+  "parts": [
+   "S1 gate servo",
+   "ball on flywheel"
+  ],
+  "poses": {
+   "score": 3.65,
+   "score_b": 3.65
+  }
+ },
+ {
+  "parts": [
+   "S1 gate blade",
+   "launcher hood"
+  ],
+  "poses": {
+   "score": 0.24
+  }
+ },
+ {
+  "parts": [
+   "S1 gate blade",
+   "ball on flywheel"
+  ],
+  "poses": {
+   "score": 1.11
+  }
+ },
+ {
+  "parts": [
+   "S1 gate blade",
+   "flywheel"
+  ],
+  "poses": {
+   "gate_mid": 0.02
+  }
+ },
+ {
+  "parts": [
+   "grip ramp",
+   "flower aud lower ring"
+  ],
+  "poses": {
+   "pickup": 0.08
+  }
+ },
+ {
+  "parts": [
+   "intake motor",
+   "flower aud tube"
+  ],
+  "poses": {
+   "pickup": 8.16
+  }
+ },
+ {
+  "parts": [
+   "intake grip wheel",
+   "flower aud tube"
+  ],
+  "poses": {
+   "pickup": 0.43
+  }
+ },
+ {
+  "parts": [
+   "chute section 1",
+   "flower aud tube"
+  ],
+  "poses": {
+   "pickup": 5.18
+  }
+ },
+ {
+  "parts": [
+   "chute section 2",
+   "flower aud tube"
+  ],
+  "poses": {
+   "pickup": 2.65
+  }
+ },
+ {
+  "parts": [
+   "magazine side wall left",
+   "flower aud tube"
+  ],
+  "poses": {
+   "pickup": 0.05
+  }
+ },
+ {
+  "parts": [
+   "magazine side wall right",
+   "flower aud tube"
+  ],
+  "poses": {
+   "pickup": 0.05
+  }
+ },
+ {
+  "parts": [
+   "magazine floor",
+   "flower aud tube"
+  ],
+  "poses": {
+   "pickup": 1.48
+  }
+ },
+ {
+  "parts": [
+   "S1 gate servo",
+   "flower aud tube"
+  ],
+  "poses": {
+   "pickup": 4.59
+  }
+ },
+ {
+  "parts": [
+   "S1 gate blade",
+   "flower aud tube"
+  ],
+  "poses": {
+   "pickup": 1.11
+  }
+ },
+ {
+  "parts": [
+   "flywheel",
+   "flower aud tube"
+  ],
+  "poses": {
+   "pickup": 0.23
+  }
+ },
+ {
+  "parts": [
+   "launcher hood",
+   "flower aud tube"
+  ],
+  "poses": {
+   "pickup": 10.55
+  }
+ }
+]

@@ -1,0 +1,60 @@
+{
+  "note": "Simplest robot that can score at all: drive-only chassis, no mechanisms, 4 pre-load POLLEN never used for scoring. Every later concept has to beat this total. Totals are averages over many matches; 'low' is the pessimistic case. The alliance's free points (own GARDEN 4, CELL nectar 6 = 10) are NOT given up by this plan and are not credited here; they are listed separately in match_model.md.",
+  "periods": {"auto": 30, "driver": 120},
+  "parameters": {
+    "auto_leave_pts": {
+      "value": 3,
+      "status": "sourced",
+      "source": "score-48 (Table 10-2, p.89): LEAVE is worth 3 points, AUTO column only"
+    },
+    "teleop_park_pts": {
+      "value": 5,
+      "status": "sourced",
+      "source": "score-50 (Table 10-2, p.89): PARK in TELEOP is worth 5 points; PARK means being at least partially in the LOADING ZONE (score-47), assessed at end of MATCH (score-28). The robot starts outside the LOADING ZONE (match-37), so entering it during TELEOP earns this once"
+    },
+    "leave_s": {
+      "low": 8,
+      "mid": 5,
+      "high": 3,
+      "status": "assumed",
+      "why": "rookie drivers (brief-01, coach: assume rookie drivers): driving off the perimeter wall at match start. Pessimistic 8 s (slow start, wall scrape), middle 5 s, optimistic 3 s. LEAVE only needs the robot to no longer contact the wall (score-46)"
+    },
+    "park_s": {
+      "low": 20,
+      "mid": 14,
+      "high": 8,
+      "status": "assumed",
+      "why": "rookie drivers finding and entering the LOADING ZONE (23 in. wide x 11 in. deep against the wall, match-110/111) near mid-match and staying in it until the end. Pessimistic 20 s (missed entry, re-approach), middle 14 s, optimistic 8 s"
+    },
+    "hold_s": {
+      "low": 10,
+      "mid": 5,
+      "high": 2,
+      "status": "assumed",
+      "why": "rookie drivers idling near the LOADING ZONE so the robot is still partially inside it when TELEOP PARK is assessed at end of MATCH (score-28). Pessimistic 10 s of drift/adjustment, middle 5 s, optimistic 2 s"
+    }
+  },
+  "plan": [
+    {
+      "period": "auto",
+      "action": "leave_wall",
+      "seconds": "leave_s",
+      "points": "auto_leave_pts",
+      "note": "drive off the perimeter wall early in AUTO; LEAVE is assessed at end of AUTO (score-27, score-46). No mechanisms, no scoring elements touched"
+    },
+    {
+      "period": "driver",
+      "action": "park_loading_zone",
+      "seconds": "park_s",
+      "points": "teleop_park_pts",
+      "note": "drive into the LOADING ZONE during TELEOP and be at least partially inside it at the end (score-47, score-50, assessed at end of MATCH per score-28). The 4 pre-load POLLEN stay with the robot and earn nothing; the alliance keeps its free GARDEN and CELL points because nothing is taken"
+    },
+    {
+      "period": "driver",
+      "action": "hold_in_zone",
+      "seconds": "hold_s",
+      "points": "0",
+      "note": "wait near the zone so the robot is still partially inside it when the match ends; no points of its own"
+    }
+  ]
+}
