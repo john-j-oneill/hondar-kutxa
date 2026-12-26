@@ -40,7 +40,7 @@ to live. Full reasoning and rejected drive variants: `notes.md`.
 | Intake | pull POLLEN out of the FLOWER bottom | 1-in grip wheel on a Core Hex shaft presses the ball against a printed ramp; compliant funnel wraps the opening, a printed hard depth stop caps insertion | mouth 3.3 in tall vs cubby 3.55 (0.25 clear), insertion 3.4 deep; worst-case tolerance math and the T405 measurement plan: geometry checks + unproven #4 **[computed vs sourced field-01/02/55/56/63/64]**; surface speed 6.5 in/s **[computed from sourced 125 rpm, 3.2 Nm]**; opening **width unknown** (gaps #6) | REV-41-1300 Core Hex **[sourced kit CSV; Table 12-1 robot-77 legal — but see unproven #2: Table 12-8 shows REV-14-1300, robot-76/83]** |
 | Magazine | hold ≤4, feed one at a time | tilted column, balls drop from a top feed port, stack under a cap; servo blade gate at the bottom opens one pulse per fire | internal width 3.15 in vs ball 2.8±0.15 **[assumed gaps #5]**; column axis **12.0 in at 45°**, gate Z=7.0, cap top ≈15.8 in **[design K2-corrected; numbers: geometry checks]** — leftover axis ≪ one ball so a 5th cannot seat: match-51 by physical constraint (robot-23) | S1 = REV-41-3334 (kit **[sourced]**); legality spec-based (robot-86/87): **needs datasheet**; hub gives 5 V (robot-91); gate torque demand ≈0.04–0.33 N·m → bench **[computed from assumed friction]** |
 | Jam sweep | clear chute/column hangs | printed arm sweeps the chute mouth; combined with intake reverse; primary jam access is a printed **side clear door** with painted datum lines and one fastener type (driving review) | ~4 in arm from a Z≈8 in pivot → highest sweep point ≈12 in ≤ 17 envelope; max_in = start_in so nothing extends past it at any time **[computed/assumed vs sourced robot-20–23]** | S2 = REV-41-3334 (same datasheet risk; fallback: delete, clear by hand through the clear door) |
-| Launcher | throw through the opening | direct-drive 90 mm grip wheel under a printed hood, fixed 68° throw | setpoint exit 222 in/s; window **[209, 235]** in/s = ±6 %, width 11.8 % of setpoint **[computed, point-mass no drag]**; needed wheel speeds 1496–3989 rpm for ball efficiencies 0.8–0.3, all under 6000 free **[computed from sourced dimensions.csv]** | REV-41-1600 direct (encoder socket **[sourced]**) — closed-loop RPM via HD Hex encoder |
+| Launcher | throw through the opening | direct-drive 90 mm grip wheel under a printed hood, fixed 68° throw | setpoint exit **236 in/s** (chosen with `scripts/flight.py`, was 222); point-mass window **[209, 235]** in/s with no drag **[computed]**; with drag the planned speed is in for least and middle drag at both stands, and misses at most drag **[flight.py]**; wheel speed at the setpoint **4241 rpm** for ball efficiency 0.3, under 6000 free **[computed]** | REV-41-1600 direct (encoder socket **[sourced]**) — closed-loop RPM via HD Hex encoder |
 | Electronics | power/control | Control Hub + battery + main switch | hub REV-31-1595 **[sourced robot-150 legal; not in kit CSV → buy]**; battery REV-31-1302 (kit CSV line 36 → buy list, was missing); switch REV-31-1387 on the **rear panel**, accessible and away from wheels/intake/flywheel and pinch hazards **[robot-126]**; wiring isolated from the frame **[robot-129]**, buses colour-coded full length (pos red/yellow/white/brown/black-striped, neg black/blue) **[robot-142/143]**, COTS wires gauge-exempt **[robot-137/138]**, battery per maker instructions **[robot-136]**, power devices/fuses/hub lights visible for inspection **[robot-134]** | — |
 
 Motor count 4 ≤ 4 **[sourced brief-05]**; servos 2 ≤ 4 **[brief-06]**; holds 4 ≤ 4 **[match-51]**.
@@ -124,12 +124,30 @@ concept books no PARK points.
 - **Park vs wall:** wall at Y=−72; a 17-in robot cannot centre on the model spot (−12.75, −67). Real park is
   tail-to-wall: nose 35.5 in (2.96 ft) to the opening's lower edge, 39.0 to its midpoint **[computed]**.
   The strategy/match_model "~4 ft" needs re-deriving at stage 3; the computed window holds at both distances.
-- **Launch window:** fixed 68° hood needs ≈222 in/s exit at the wall park (≈225 at a 3-in gap). Window
-  **[209, 235]** in/s → ±6 %, width **11.8 % of setpoint** — this is the number gaps #8 asks for; entry ≈87 in/s
-  at ≈47° from the plane normal; lateral aim tolerance ≈ ±14°. (The script's "min velocity @ optimal angle"
-  diagnostic (~216 in/s) does not reproduce across point-mass variants; kept as a commented diagnostic only,
-  nothing depends on it — unproven #3.)
-- **Launcher rpm:** 1496 / 2393 / 3989 rpm for ball efficiencies 0.8 / 0.5 / 0.3 — all under 6000 free **[computed]**.
+- **Launch window (point mass, no drag):** fixed 68° hood, exit window **[209, 235]** in/s from the wall park, the
+  concept's old setpoint was its midpoint 222. At 236 in/s the point-mass model puts the shot just over the upper
+  edge **[computed]**, so the drag model below governs the setpoint. Entry ≈94 in/s at ≈50° from the plane normal;
+  lateral aim tolerance ≈ ±14° **[computed]**.
+- **Launch window (flight.py, drag and errors, `flight.json`):** POLLEN is 2.65–2.95 in, 8–30 g → 20–60 g
+  **[assumed, flight_shared.json]**, drag 0.35–0.7 **[assumed]**; errors 5 % speed, 2.5° angle and heading, 1.5 in
+  distance (typical) **[assumed]**. Speeds that go in, least / middle / most drag:
+  tail to wall (release x = 17.5, nose 17.5 in from the audience wall): **218–236 / 226–246 / 248–276 in/s**;
+  3-in gap (x = 20): **220–238 / 228–248 / 248–276 in/s**. 236 in/s is in for least and middle at both stands and
+  misses at most drag. **Fault left standing:** no single speed is in for all three drag cases at 68°, and a scan of
+  55–85° (scratch script, not kept) found no angle where the three windows overlap either, so the most-drag case
+  depends on the real ball's drag. Hit rate, speed tuned to the piece (low / mid / high error and drag): tail to
+  wall **0.27 / 0.59 / 0.99**; 3-in gap **0.25 / 0.49 / 0.95** (flight.py). The bench test in unproven #3 decides
+  the setpoint; the drag range is what has to shrink. Entry angle and highest point: `flight.json` output.
+- **Chosen shot:** `flight.json` — pollen into cell, 236 in/s at 68° from 5.5 in (hood lip), stands at x = 17.5
+  and 20 **[computed]**. The lateral aim tolerance and the entry window are still set by the point-mass numbers above.
+- **Motor and servo needs** (`analysis/needs.py`; the script shows each job's basis): drive 155 rpm and 1.99 N·m
+  per motor at the wheel (12 ft leg in 5 s, 9 kg, grip μ 1.0 — **assumed**; wheel mass 88 g **sourced**);
+  launcher 4241 rpm and 0.04 N·m (spin-up in 1 s, recovery between balls in 0.25 s, heaviest ball **assumed**);
+  intake 76 rpm and 0.13 N·m (4 in/s chute speed, 10 N pull-out — **assumed**, gaps #6); S1 gate 40 rpm and 0.26 N·m
+  (60° in 0.25 s, four 60 g balls on the gate with friction and a 2 in arm — **assumed**); S2 sweep 30 rpm and
+  0.21 N·m (2 N jam at 4 in — **assumed**). All fit their spec at the gearing in `concept.json`; the servo spec is
+  at 6 V, and the hub gives 5 V (unproven #1).
+- **Launcher rpm:** at 236 in/s the wheel needs 1496 / 2393 / 4241 rpm for ball efficiencies 0.8 / 0.5 / 0.3 — all under 6000 free **[computed]**.
 
 ## How it's built
 
@@ -165,7 +183,7 @@ flywheel, RPM tune on the bench, then ~20 launches into a mock CELL at the true 
 2. **Gearmotor legality + part-number mismatch** — Table 12-1 vs Table 12-8's REV-14-1300 Core Hex vs the kit's
    REV-41-1300 **[robot-76/77/83]**. Test: vendor pages, then Q&A **before** buying cartridges; if illegal the
    drive swaps to single-cartridge (unproven #8) or a legal kit motor.
-3. **Launch window vs reality** — ±6 % is a point-mass, no-drag model; break mass under load unmeasured. Test:
+3. **Launch window vs reality** — the speed that works depends on the ball's drag: no single speed is in for all of 0.35–0.7 at 68°, and flight.py misses at most drag. Break mass under load unmeasured. Test:
    bench rpm→exit-speed map with am-5851 balls, then ~20 launches from ~3 ft into a mock CELL at true
    opening size/lean and count landings (gaps #8). The script's "min velocity @ optimal angle" diagnostic does
    not reproduce and nothing here cites it.
@@ -215,3 +233,10 @@ flywheel, RPM tune on the bench, then ~20 launches into a mock CELL at the true 
 - Pair-drop → unproven #7 (separator only if >1 jam in 5 trials).
 - One fastener type + datum lines for field repair.
 - Driver station shows RPM-at-setpoint and gate state.
+
+**Airborne and motor needs (update round):**
+- `airborne` set to true; POLLEN is thrown from the hood, so `flight.json` (one shot) and the flight results are in Geometry checks **[flight.py]**.
+- Launch setpoint 222 → 236 in/s (flight.py: in for least and middle drag at both stands); point-mass window now shown as a no-drag check only. Setpoint change moved `analysis/geometry_checks.py` (`V_SET` pinned to 236) and the sketch's trajectory and labels.
+- Spec, ratio, needs_rpm and needs_nm added for all 4 motors and 2 servos; computed by `analysis/needs.py`; the check (`scripts/check_concept.py`) passes with 0 problems.
+- **Left standing:** flight.py exits 1 on the most-drag case at both stands (no speed works for all drag cases; see Geometry checks and unproven #3).
+

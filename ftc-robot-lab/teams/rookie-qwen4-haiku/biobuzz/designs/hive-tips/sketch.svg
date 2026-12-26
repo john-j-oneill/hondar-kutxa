@@ -70,11 +70,11 @@
   <!-- ball path inside robot (schematic) -->
   <polyline points="100,321 99,316 52,270 88,302 82,312 96,300" fill="none" stroke="#c0392b" stroke-width="1" stroke-dasharray="3,2"/>
 
-  <!-- computed trajectory (setpoint 222 in/s at 68 deg, point-mass no drag) -->
-  <polyline points="102.0,308.0 107.2,295.3 112.4,283.0 117.6,271.1 122.8,259.6 128.0,248.4 133.2,237.6 138.4,227.2 143.6,217.1 148.8,207.5 154.0,198.2 159.2,189.3 164.4,180.8 169.6,172.6 174.8,164.8 180.0,157.4 185.2,150.4 190.4,143.8 195.6,137.5 200.8,131.6 206.0,126.2 211.2,121.0 216.4,116.3 221.6,111.9 226.8,107.9 232.0,104.3 237.2,101.0 242.4,98.2 247.6,95.7 252.8,93.6 258.0,91.8"
+  <!-- computed trajectory (setpoint 236 in/s at 68 deg, point-mass no drag) -->
+  <polyline points="102.0,308.0 107.7,294.1 113.4,280.6 119.1,267.4 124.8,254.7 130.6,242.4 136.2,230.4 142.0,219.0 147.7,207.8 153.4,197.1 159.1,186.8 164.8,176.9 170.5,167.4 176.2,158.3 181.9,149.6 187.6,141.4 193.4,133.4 199.1,126.0 204.8,118.9 210.5,112.2 216.2,106.0 221.9,100.1 227.6,94.6 233.3,89.5 239.0,84.9 244.8,80.6 250.4,76.8 256.2,73.3 261.9,70.2 267.6,67.6 273.3,65.4"
     fill="none" stroke="#e07000" stroke-width="1.6" stroke-dasharray="6,3" marker-end="url(#ao)"/>
   <text x="112" y="280" font-size="8">launch: 35.5 in to opening lower edge</text>
-  <text x="112" y="292" font-size="8">window [209,235] in/s ±6% [computed]</text>
+  <text x="112" y="292" font-size="8">point-mass window [209,235] in/s, setpoint 236 [computed]</text>
 
   <!-- mechanism label block -->
   <line x1="88" y1="325" x2="112" y2="341" stroke="#999" stroke-width="0.7"/>
@@ -96,7 +96,7 @@
 
   <!-- legend -->
   <line x1="8" y1="449" x2="38" y2="449" stroke="#e07000" stroke-width="1.6" stroke-dasharray="6,3"/>
-  <text x="42" y="452" font-size="8">ball path — computed point-mass trajectory (no drag), setpoint 222 in/s</text>
+  <text x="42" y="452" font-size="8">ball path — computed point-mass trajectory (no drag), setpoint 236 in/s</text>
   <line x1="8" y1="464" x2="38" y2="464" stroke="#c0392b" stroke-width="1" stroke-dasharray="3,2"/>
   <text x="42" y="467" font-size="8">path inside the robot (schematic): scoop → chute → column → gate → flywheel → hood</text>
 

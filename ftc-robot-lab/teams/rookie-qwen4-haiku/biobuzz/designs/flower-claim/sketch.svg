@@ -24,7 +24,7 @@
   <!-- SIDE VIEW.  Mapping: px = 90 + (wx+86)*10 ; py = 620 - wz*10.   -->
   <!-- 10 px/in in both views.  Robot faces -X (screen-left) at PLACE. -->
   <!-- ================================================================ -->
-  <text x="90" y="34" font-size="15" font-weight="bold">flower-claim v2.1 — SIDE VIEW at PLACE (left FLOWER), 10 px/in</text>
+  <text x="90" y="34" font-size="15" font-weight="bold">flower-claim v2.2 — SIDE VIEW at PLACE (left FLOWER), 10 px/in</text>
   <text x="90" y="50" class="sm">screen-right = world +X; up = +Z (tiles z = 0 [C]); robot faces −X (screen-left); flower sectioned through its centre; one scale, both views</text>
 
   <!-- envelope reference lines at true heights -->
@@ -46,7 +46,7 @@
   <rect x="236" y="580.5" width="10.05" height="4" fill="#666"/>
   <rect x="273.95" y="580.5" width="10.05" height="4" fill="#666"/>
 
-  <!-- ===== ARM (tower, gas spring, links) ===== -->
+  <!-- ===== ARM (tower, shoulder stages, links) ===== -->
   <rect x="353" y="551" width="14" height="29" fill="#b0bec5" stroke="#333"/>
   <line x1="338" y1="577" x2="357" y2="487" stroke="#7f8c8d" stroke-width="3"/>
   <polyline points="360,547.5 359.2,432.5 279.1,350" fill="none" stroke="#2c3e50" stroke-width="4"/>
@@ -140,10 +140,10 @@
   <!-- ===== LEGEND (starts below the max_in line at py 360) ===== -->
   <text x="460" y="376" font-size="12.5" font-weight="bold">Main mechanisms</text>
   <text x="460" y="394" class="sm">1 drive — 2× Core HEX front axle; passive rear [S robot-77]</text>
-  <text x="460" y="408" class="sm">2 shoulder — Core HEX + sealed gas spring + hard stops</text>
-  <text x="472" y="420" class="sm">(worst 5.76 N·m [C] vs 3.2 stall [S] — bench #1)</text>
+  <text x="460" y="408" class="sm">2 shoulder — Core HEX 72:1 + two printed 2:1 stages (4:1) + hard stops</text>
+  <text x="472" y="420" class="sm">(worst 5.76 N·m [C]; 4:1 gives 12.8 N·m at the arm [S×C]; no spring)</text>
   <text x="460" y="434" class="sm">3 elbow — Core HEX + printed 2:1 (30T/60T) [S dims]</text>
-  <text x="460" y="448" class="sm">4 wrist servo — head static 0.10 N·m [C]; spec needs datasheet</text>
+  <text x="460" y="448" class="sm">4 wrist servo — head static 0.10 N·m [C]; spec in motor_specs.csv [S]</text>
   <text x="460" y="462" class="sm">5 cargo head — flat lane; stop wall holds a constant 0.07 in</text>
   <text x="472" y="474" class="sm">to the backstop plane, every ball size [C]; panels CLOSED here</text>
   <text x="460" y="488" class="sm">6 blade pusher — rest s −4.0; one stroke 4.04 in [C] vs 5.0 envelope</text>

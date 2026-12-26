@@ -182,7 +182,7 @@ for nose in (NOSE_Y, -52.0):        # wall park and 3-in-gap park
 print("\n== 5. SHOOTING WINDOW (point-mass, no drag; gaps #8) ==")
 v_lo = v_for_crossing(EDGE_LO_Y, HOOD_ANG, HOOD_Y, HOOD_Z)   # crosses lower edge
 v_hi = v_for_crossing(EDGE_HI_Y, HOOD_ANG, HOOD_Y, HOOD_Z)   # crosses upper edge
-V_SET = round((v_lo + v_hi) / 2)
+V_SET = 236     # chosen with scripts/flight.py (flight.json): in for least and middle drag at both stands; the point-mass window midpoint was 222
 print(f"at fixed {HOOD_ANG:.0f} deg from nose {NOSE_Y}: exit speed window for a centreline shot "
       f"[{v_lo:.0f}, {v_hi:.0f}] in/s; setpoint {V_SET} (mid-window)")
 for nose in (-52.0,):

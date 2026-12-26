@@ -195,3 +195,10 @@ every other bought line still has no price → brief-04/09/11 wishes remain unve
   ~2300). Everything the reviewers demanded lives in the body (sign spec, wiring rules, transition, triage
   order, re-park, interlock, changes list). If the coach wants strict two pages: first cuts are the sign-spec
   paragraph and the Changes list — move both here and leave fact ids in concept.md.
+
+## Update round: airborne, needs, flight (K3 pass)
+
+- POLLEN is thrown, so airborne = true and flight.json holds one shot (68°, 236 in/s, from the hood lip 5.5 in, stands at x 17.5 and 20).
+- Setpoint moved 222 → 236 in/s because flight.py with drag puts 222 out at mid drag and 236 in at least and mid drag. The point-mass window [209,235] (no drag) does not include 236; I kept it as a no-drag check only. The geometry script's V_SET is now pinned to 236 with that reason in a comment.
+- No single speed works for all drag cases at 68°. A scan of 55–85° (scratch script, not kept) found no angle where least, mid and most drag windows overlap at either stand. The most-drag fault is left standing as the brief allows; the bench test should measure the real ball's drag before choosing the preset.
+- Needs come from `analysis/needs.py`. Most inputs are assumed (robot mass 9 kg, grip μ 1.0, leg 12 ft in 5 s, gate and sweep loads, pull-out force); the wheel mass 88 g is sourced. The servo spec is at 6 V and the hub gives 5 V, so the S1/S2 torque margin is unverified (unproven #1).

@@ -1,0 +1,5 @@
+{"shots": [
+  {"name": "CELL at the hood angle", "piece": "pollen", "target": "cell", "height_in": 5.5, "angle_deg": 68, "speed_in_s": 236,
+   "ahead_in": 0, "behind_in": 17.5,
+   "stands": [{"name": "tail to wall", "x": 17.5}, {"name": "3-in gap", "x": 20}]}
+]}

@@ -230,3 +230,31 @@ concept.md and the sketch.
   unilaterally, since deleting corrections would undo the point of this fix pass.
 - Team number unknown (not in brief.jsonl): signage and `<team>-RC/-DS` naming are stage-5 items;
   the reviewer's sign FAIL stands until then.
+
+## Update round (v2.1 → v2.2), designer's notes
+
+- Asked for: `airborne`, every motor/servo's spec, ratio, needs_rpm and needs_nm, and flight.json.
+  Needs come from `analysis/needs.py` (it writes concept.json with `--write`). Speeds are assumed
+  (2 s for a full-range move; 12 in/s top drive speed). Torques use the worst loads from
+  geometry_output.txt, with 0.9 efficiency per printed stage, folded into the torque needed because
+  check_concept.py does not model efficiency.
+- Shoulder: the v2.1 gas spring was a sizing guess that carried nothing in the numbers. I dropped it
+  and went to 4:1 (two printed 2:1 stages). That is the simpler fix, and it makes the second pair
+  required, not conditional. Kept the spring out of the BOM rather than leave an unsized part.
+- Elbow: 6.27 needed vs 6.4 at 2:1. It passes, but only with 0.02 to spare. Left as is, flagged.
+  A 4:1 elbow would need another stage the BOM doesn't carry, and the drive has no room for it.
+- Servo specs: motor_specs.csv now has REV-41-3334 torque and speed (6 V conversion of the vendor
+  7.4 V figures). The v2.1 "needs datasheet" note is out of date. Its rotation range is not in the file,
+  so the 231° blade travel is assumed to fit a 270° range. That is the one gate left.
+- Flight: both shots are vertical drops, so the angle is −90 and the speed 0. The one shot that
+  works is the PLACE drop. The shared file's `nearest_x` of 142 is exceeded by the head front
+  (2.16 in past the release point, at x 143.07). I looked for a fix. The stop wall has to hold a
+  seated 3.6 in ball whose far face sits about +1.8 in from the bore, so the wall reaches about +2.0 in.
+  The geometry doesn't allow a shorter head with this capture, so I left the fault standing. Whether
+  `nearest_x` is a rule is the coach's call. It is an assumption in the shared file.
+- The stands 1 and 2 in field-side are in flight.json on purpose. They show the release window of
+  about ±0.2 in: the ball edge clips the 139 in opening edge at 1 in off. They are not a plan.
+- Not checked: the POLLEN staging drop onto the tiles. flight_shared.json has no tiles target, and I
+  can't add one. geometry_check §5 covers its landing.
+- Untested, all of it: ball masses (assumed), the 1.0 N blade force, the trap friction (μ 0.3),
+  the drive μ 0.8, and the 2 s move time. Bench before stage 4 or 5 is the only test.

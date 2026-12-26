@@ -1,68 +1,252 @@
 {
-  "strategy": "flower-claim",
-  "start_in": [13.2, 15.7, 16.5],
-  "max_in": [13.2, 23.0, 26.0],
-  "holds": 2,
-  "motors": [
-    {"job": "drive front axle (left+right)", "qty": 2, "part": "REV-41-1300 Core HEX motor [S inventory/dimensions.csv; legal robot-77 / Table 12-1]"},
-    {"job": "shoulder pitch, assisted by sealed COTS gas spring", "qty": 1, "part": "REV-41-1300 Core HEX motor; worst static hold moment 5.76 N.m [C geometry_check sec 7] vs 3.2 N.m stall [S dimensions.csv] - spring must carry >= 2.56 N.m or a 2:1 reduction is added; bench item #1; printed hard stops, OpMode hold legal [S robot-18]"},
-    {"job": "elbow pitch via printed 2:1 gear pair", "qty": 1, "part": "REV-41-1300 Core HEX motor + REV-41-1332 30T : REV-41-1335 60T [S inventory/dimensions.csv]"}
-  ],
-  "servos": [
-    {"job": "wrist pitch (head angle: STOW / drop pose / SCOOP / PLACE)", "qty": 1, "part": "candidate REV-41-3334 Smart Robot Servo V2 - dimensions only in inventory/dimensions.csv; torque/speed NEED DATASHEET; legality spec-based robot-86/87 (<=8 W and <=4 A stall @6 V)"},
-    {"job": "twin-panel trap over the head-lane aperture (one servo drives both leaves symmetrically)", "qty": 1, "part": "candidate REV-41-3334 Smart Robot Servo V2 - same caveat; two servos may share one hub port [S robot-99]; hub supplies 5 V to servo ports [S robot-91]"},
-    {"job": "blade pusher: 4.04 in stroke [C geometry_check sec 2] along the printed rail", "qty": 1, "part": "candidate REV-41-3334 Smart Robot Servo V2 - same caveat; REQUIRED linear travel is 4.04 in + margin vs a 5.0 in printed rail envelope [C/A]; if the servo stroke falls short (datasheet needed), drive it through a printed crank-slider or buy a linear actuator - re-run geometry if the envelope grows"}
-  ],
-  "path": [
-    "setup (t0): four preloads on the robot - A,B,C in the printed deck rack pockets, D lying in the head lane under the CLOSED trap panels = exactly 4 contacts with own-side preloads on our side [S score-10/11, match-39, field-78]; controlled count is 4, at the match-51 cap [S match-51/98]. Nothing rests on a tile, so no field ball is controlled.",
-    "staging drop (field piece D leaves control): head extends to the drop pose (wrist x 6.5 in robot frame), panels open; D falls 1.80 in from the floor plane at ~37 in/s [C] onto tiles ahead of the chassis, landing centred (x -66, y 1.59) with 0.51 in clearance to the chassis front face [C]; resting on tiles it is NOT controlled any more [S match-98]; wrist lifts to z 7.0 (plate underside 0.75 in above ball top [C]) before retracting to STOW.",
-    "staging offload: the driver hand-places preload A from the rack onto a tile beside the robot - LEGALITY FLAG (no fact covers post-start handling of preloads; match-90 is the NECTAR analogue); controlled count falls to 2 so the two NECTAR captures cannot exceed the cap. Fallback plan skips this and the second capture: flat 2 scored instead of 4.",
-    "chime -> capture (field to robot): an own-colour driver places N1 at (-66,29) and N2 at (-66,37) on the LOADING ZONE tile before any robot contact [S match-90]; the robot deploys the scoop and reverses ~11.3 in total: N1 climbs the 19.1-deg printed wedge ramp and seats against the stop wall (centre bore-relative +1.82, upper margin to the backstop plane a constant 0.07 in for every ball size [C]); N2 climbs behind it - the carry chain [wall][N1][N2][blade at rest] fits inside the 8.4-in head [C geometry_check sec 2]; controlled = 4, at cap.",
-    "forward run to the FLOWER: route (-66,21) -> (-56,6) -> park clears the abandoned D by >= 0.80 in (chassis AABB, sampled every 0.25 in [C]); at PLACE the robot centre stands 10.0 in field-side of the left FLOWER bore [S field-66 + A], head floor plane z 23.80 clears the worst single-extreme backstop top 23.75 by 0.05 in [C].",
-    "score element 1 (robot to field): trap panels open; N1 falls ~19.9 in at ~124 in/s [C] through the 4.0-in bore [S field-52/59] and comes to rest at least partly between the top (21.5) and middle rings [S score-35, field-69] - the FIRST element in, so it is the bottom-most qualifying NECTAR of our colour in that flower (Fig 10-5 release order).",
-    "score element 2: the blade pushes N2 forward 4.04 in (0.32 in air gap + 3.71 in push [C]) until it lies fully over the aperture; N2 then falls ~17.4 in onto N1 - an N-on-N stack whose top stays 10+ in below the 21.5-in top ring [C geometry_check sec 3]; both elements are at least partly between the rings, so both score in the owned FLOWER [S score-39/55]; points are booked by the match model, not claimed here.",
-    "end of match: B and C remain in the rack (controlled = 2); they are never placed - the rack is preload insurance for match-39 contacts, not a carry queue."
-  ],
-  "bought": [
-    {"what": "Core HEX motor (4x: 2 drive, shoulder, elbow) - itemised in the motors key", "part": "REV-41-1300", "qty": 4, "source": "inventory/dimensions.csv row REV-41-1300; vendor page needs price"},
-    {"what": "90 mm traction wheel (drive + passive axle)", "part": "REV-41-1354", "qty": 4, "source": "inventory/dimensions.csv row REV-41-1354; needs price"},
-    {"what": "5 mm hex shaft, 400 mm - rear passive axle, trimmed to ~13.5 in (cutting COTS legal [S robot-46/R302])", "part": "REV-41-1362", "qty": 1, "source": "inventory/dimensions.csv row REV-41-1362; needs price"},
-    {"what": "flanged bushing, short (rear axle seats)", "part": "REV-41-1326", "qty": 4, "source": "inventory/dimensions.csv row REV-41-1326; needs price"},
-    {"what": "flanged bushing, long (arm pivot seats)", "part": "REV-41-1329", "qty": 2, "source": "inventory/dimensions.csv row REV-41-1329; needs price"},
-    {"what": "shaft collar (axle retention)", "part": "REV-41-1327", "qty": 4, "source": "inventory/dimensions.csv row REV-41-1327; needs price"},
-    {"what": "gear 30T module 0.75 5 hex (elbow pinion)", "part": "REV-41-1332", "qty": 1, "source": "inventory/dimensions.csv row REV-41-1332; needs price"},
-    {"what": "gear 60T module 0.75 5 hex (elbow wheel gear)", "part": "REV-41-1335", "qty": 1, "source": "inventory/dimensions.csv row REV-41-1335; needs price"},
-    {"what": "CONDITIONAL: second 30T/60T pair for a 2:1 shoulder reduction - buy only if bench item #1 (hang-weight test at PLACE) shows sag with the gas spring", "part": "REV-41-1332 + REV-41-1335", "qty": 1, "source": "inventory/dimensions.csv rows REV-41-1332/1335; needs price"},
-    {"what": "15 mm extrusion 420 mm (chassis rails)", "part": "REV-41-1432", "qty": 2, "source": "inventory/dimensions.csv row REV-41-1432; needs price"},
-    {"what": "15 mm extrusion 225 mm (chassis cross members)", "part": "REV-41-1431", "qty": 2, "source": "inventory/dimensions.csv row REV-41-1431; needs price"},
-    {"what": "15 mm extrusion 120 mm (shoulder tower, deck cradle braces)", "part": "REV-41-1568", "qty": 4, "source": "inventory/dimensions.csv row REV-41-1568; needs price"},
-    {"what": "Control Hub (4 motor ports, 6 servo ports - we use 4 motors + 3 servos)", "part": "REV-31-1595", "qty": 1, "source": "inventory/dimensions.csv row REV-31-1595; needs price"},
-    {"what": "12 V slim battery - exactly one approved battery [S robot-105/R601]", "part": "REV-31-1302", "qty": 1, "source": "inventory/dimensions.csv row REV-31-1302; needs price"},
-    {"what": "main switch and bracket - exactly one approved [S robot-119/R603]", "part": "REV-31-1387", "qty": 1, "source": "inventory/dimensions.csv row REV-31-1387; needs price"},
-    {"what": "sealed COTS gas spring for shoulder counterbalance (non-adjustable, legal [S robot-165/166]); must carry >= 2.56 N.m at the arm lever - sizing unproven, bench item #1", "part": "needs part number", "qty": 1, "source": "needs part number"},
-    {"what": "fasteners M3/M4 screws and washers (team parts.csv is empty - everything must be bought)", "part": "needs part number", "qty": 1, "source": "teams/rookie-qwen4-haiku/parts.csv (header-only); needs price"}
-  ],
-  "printed": [
-    {"what": "head floor plate with aperture, panel pockets and blade rail bosses (8.57 x 8.40 in, largest single print)", "qty": 1, "grams": 180},
-    {"what": "sliding trap panels (3.82 x 1.95 in each, symmetric leaves)", "qty": 2, "grams": 30},
-    {"what": "blade pusher (1.20 x 7.40 in face)", "qty": 1, "grams": 25},
-    {"what": "blade pusher rail (5.0 x 1.2 in envelope)", "qty": 1, "grams": 30},
-    {"what": "mouth wedge with 19.1-deg ramp (1.70 x 7.80 in)", "qty": 1, "grams": 60},
-    {"what": "deck rack pocket ring (3 pocket seats for preloads A,B,C)", "qty": 1, "grams": 40},
-    {"what": "arm link halves (2-piece bolted links, 4 halves)", "qty": 4, "grams": 55},
-    {"what": "shoulder bracket + gas-spring anchor lug", "qty": 1, "grams": 110},
-    {"what": "elbow gear housing (2:1 pair, 33.75 mm centres)", "qty": 1, "grams": 130},
-    {"what": "deck cradle + shelf posts (STOW nest for the head; verifies head-vs-deck clearance in CAD)", "qty": 1, "grams": 140},
-    {"what": "chassis plates / extrusion brackets", "qty": 6, "grams": 30},
-    {"what": "printed hard-stop blocks (shoulder, elbow, wrist, drop-pose stop)", "qty": 5, "grams": 10}
-  ],
-  "software": [
-    "arcade drive for the two front-axle motors; rear axle passive",
-    "pose state machine STOW / DROP / SCOOP / CARRY / PLACE: driver-commanded targets for shoulder and elbow (motors) plus wrist pitch (servo); all bounded by printed hard stops so gravity loads sit on stops, not motor current [S robot-18]",
-    "trap sequencing: panels CLOSED at t0 (D rides on the closed leaves as continuous floor), OPEN only at the drop pose (after the wrist lift) and at PLACE; CLOSED again for staging and capture so a seated NECTAR always rests on solid floor",
-    "blade sequencing: rest face at s = -4.0 in head-local; single push stroke of 4.04 in at PLACE after N1 has released; return to rest",
-    "drop-pose guard: software interlock refuses to retract the arm from the drop pose unless wrist z >= 7.0 (plate underside clears the dropped ball by 0.75 in [C])",
-    "calibration constants measured on the match-day flower (task T405): backstop face position and top height (single-extreme worst 23.75 vs double-extreme window 24.75), pipe outer diameter (park distance D = 10.0 in nominal, 10.5 in sensitivity case), LZ tile placement line for the human",
-    "no autonomous scoring and no claimed speeds, success rates or point totals - the driver times every maneuver; the match model books the points"
-  ]
+ "strategy": "flower-claim",
+ "start_in": [
+  13.2,
+  15.7,
+  16.5
+ ],
+ "max_in": [
+  13.2,
+  23.0,
+  26.0
+ ],
+ "holds": 2,
+ "motors": [
+  {
+   "job": "drive front axle (left+right)",
+   "qty": 2,
+   "part": "REV-41-1300 Core HEX motor [S inventory/dimensions.csv; legal robot-77 / Table 12-1]",
+   "spec": "REV-41-1300",
+   "ratio": 1,
+   "needs_rpm": 65,
+   "needs_nm": 0.88
+  },
+  {
+   "job": "shoulder pitch (two printed 2:1 stages, no spring credit)",
+   "qty": 1,
+   "part": "REV-41-1300 Core HEX motor + two printed 30T:60T stages (4:1 after its 72:1 gearbox) [S inventory/dimensions.csv]; the gas spring is dropped, nothing is credited to it",
+   "spec": "REV-41-1300",
+   "ratio": 4,
+   "needs_rpm": 15.0,
+   "needs_nm": 7.12
+  },
+  {
+   "job": "elbow pitch via printed 2:1 gear pair",
+   "qty": 1,
+   "part": "REV-41-1300 Core HEX motor + REV-41-1332 30T : REV-41-1335 60T [S inventory/dimensions.csv]",
+   "spec": "REV-41-1300",
+   "ratio": 2,
+   "needs_rpm": 15.0,
+   "needs_nm": 6.27
+  }
+ ],
+ "servos": [
+  {
+   "job": "wrist pitch (head angle: STOW / drop pose / SCOOP / PLACE)",
+   "qty": 1,
+   "part": "candidate REV-41-3334 Smart Robot Servo V2 - speed/torque from inventory/motor_specs.csv (6 V conversion of the vendor 7.4 V figures, sourced); legality spec-based robot-86/87 (<=8 W and <=4 A stall @6 V)",
+   "spec": "REV-41-3334",
+   "ratio": 1,
+   "needs_rpm": 15.0,
+   "needs_nm": 0.2
+  },
+  {
+   "job": "twin-panel trap over the head-lane aperture (one servo drives both leaves symmetrically)",
+   "qty": 1,
+   "part": "candidate REV-41-3334 Smart Robot Servo V2 - same spec line; two servos may share one hub port [S robot-99]; hub supplies 5 V to servo ports [S robot-91]",
+   "spec": "REV-41-3334",
+   "ratio": 1,
+   "needs_rpm": 9.4,
+   "needs_nm": 0.018
+  },
+  {
+   "job": "blade pusher: 4.04 in stroke [C geometry_check sec 2] along the printed rail",
+   "qty": 1,
+   "part": "candidate REV-41-3334 Smart Robot Servo V2 - same spec line; REQUIRED linear travel is 4.04 in + margin vs a 5.0 in printed rail envelope [C/A]; if the servo stroke falls short (datasheet needed), drive it through a printed crank-slider or buy a linear actuator - re-run geometry if the envelope grows",
+   "spec": "REV-41-3334",
+   "ratio": 1,
+   "needs_rpm": 19.3,
+   "needs_nm": 0.026
+  }
+ ],
+ "path": [
+  "setup (t0): four preloads on the robot - A,B,C in the printed deck rack pockets, D lying in the head lane under the CLOSED trap panels = exactly 4 contacts with own-side preloads on our side [S score-10/11, match-39, field-78]; controlled count is 4, at the match-51 cap [S match-51/98]. Nothing rests on a tile, so no field ball is controlled.",
+  "staging drop (field piece D leaves control): head extends to the drop pose (wrist x 6.5 in robot frame), panels open; D falls 1.80 in from the floor plane at ~37 in/s [C] onto tiles ahead of the chassis, landing centred (x -66, y 1.59) with 0.51 in clearance to the chassis front face [C]; resting on tiles it is NOT controlled any more [S match-98]; wrist lifts to z 7.0 (plate underside 0.75 in above ball top [C]) before retracting to STOW.",
+  "staging offload: the driver hand-places preload A from the rack onto a tile beside the robot - LEGALITY FLAG (no fact covers post-start handling of preloads; match-90 is the NECTAR analogue); controlled count falls to 2 so the two NECTAR captures cannot exceed the cap. Fallback plan skips this and the second capture: flat 2 scored instead of 4.",
+  "chime -> capture (field to robot): an own-colour driver places N1 at (-66,29) and N2 at (-66,37) on the LOADING ZONE tile before any robot contact [S match-90]; the robot deploys the scoop and reverses ~11.3 in total: N1 climbs the 19.1-deg printed wedge ramp and seats against the stop wall (centre bore-relative +1.82, upper margin to the backstop plane a constant 0.07 in for every ball size [C]); N2 climbs behind it - the carry chain [wall][N1][N2][blade at rest] fits inside the 8.4-in head [C geometry_check sec 2]; controlled = 4, at cap.",
+  "forward run to the FLOWER: route (-66,21) -> (-56,6) -> park clears the abandoned D by >= 0.80 in (chassis AABB, sampled every 0.25 in [C]); at PLACE the robot centre stands 10.0 in field-side of the left FLOWER bore [S field-66 + A], head floor plane z 23.80 clears the worst single-extreme backstop top 23.75 by 0.05 in [C].",
+  "score element 1 (robot to field): trap panels open; N1 falls ~19.9 in at ~124 in/s [C] through the 4.0-in bore [S field-52/59] and comes to rest at least partly between the top (21.5) and middle rings [S score-35, field-69] - the FIRST element in, so it is the bottom-most qualifying NECTAR of our colour in that flower (Fig 10-5 release order).",
+  "score element 2: the blade pushes N2 forward 4.04 in (0.32 in air gap + 3.71 in push [C]) until it lies fully over the aperture; N2 then falls ~17.4 in onto N1 - an N-on-N stack whose top stays 10+ in below the 21.5-in top ring [C geometry_check sec 3]; both elements are at least partly between the rings, so both score in the owned FLOWER [S score-39/55]; points are booked by the match model, not claimed here.",
+  "end of match: B and C remain in the rack (controlled = 2); they are never placed - the rack is preload insurance for match-39 contacts, not a carry queue."
+ ],
+ "bought": [
+  {
+   "what": "Core HEX motor (4x: 2 drive, shoulder, elbow) - itemised in the motors key",
+   "part": "REV-41-1300",
+   "qty": 4,
+   "source": "inventory/dimensions.csv row REV-41-1300; vendor page needs price"
+  },
+  {
+   "what": "90 mm traction wheel (drive + passive axle)",
+   "part": "REV-41-1354",
+   "qty": 4,
+   "source": "inventory/dimensions.csv row REV-41-1354; needs price"
+  },
+  {
+   "what": "5 mm hex shaft, 400 mm - rear passive axle, trimmed to ~13.5 in (cutting COTS legal [S robot-46/R302])",
+   "part": "REV-41-1362",
+   "qty": 1,
+   "source": "inventory/dimensions.csv row REV-41-1362; needs price"
+  },
+  {
+   "what": "flanged bushing, short (rear axle seats)",
+   "part": "REV-41-1326",
+   "qty": 4,
+   "source": "inventory/dimensions.csv row REV-41-1326; needs price"
+  },
+  {
+   "what": "flanged bushing, long (arm pivot seats)",
+   "part": "REV-41-1329",
+   "qty": 2,
+   "source": "inventory/dimensions.csv row REV-41-1329; needs price"
+  },
+  {
+   "what": "shaft collar (axle retention)",
+   "part": "REV-41-1327",
+   "qty": 4,
+   "source": "inventory/dimensions.csv row REV-41-1327; needs price"
+  },
+  {
+   "what": "gear 30T module 0.75 5 hex (elbow pinion)",
+   "part": "REV-41-1332",
+   "qty": 1,
+   "source": "inventory/dimensions.csv row REV-41-1332; needs price"
+  },
+  {
+   "what": "gear 60T module 0.75 5 hex (elbow wheel gear)",
+   "part": "REV-41-1335",
+   "qty": 1,
+   "source": "inventory/dimensions.csv row REV-41-1335; needs price"
+  },
+  {
+   "what": "second 30T/60T pair for the shoulder (4:1 with the first pair; REQUIRED, not conditional)",
+   "part": "REV-41-1332 + REV-41-1335",
+   "qty": 1,
+   "source": "inventory/dimensions.csv rows REV-41-1332/1335; needs price"
+  },
+  {
+   "what": "15 mm extrusion 420 mm (chassis rails)",
+   "part": "REV-41-1432",
+   "qty": 2,
+   "source": "inventory/dimensions.csv row REV-41-1432; needs price"
+  },
+  {
+   "what": "15 mm extrusion 225 mm (chassis cross members)",
+   "part": "REV-41-1431",
+   "qty": 2,
+   "source": "inventory/dimensions.csv row REV-41-1431; needs price"
+  },
+  {
+   "what": "15 mm extrusion 120 mm (shoulder tower, deck cradle braces)",
+   "part": "REV-41-1568",
+   "qty": 4,
+   "source": "inventory/dimensions.csv row REV-41-1568; needs price"
+  },
+  {
+   "what": "Control Hub (4 motor ports, 6 servo ports - we use 4 motors + 3 servos)",
+   "part": "REV-31-1595",
+   "qty": 1,
+   "source": "inventory/dimensions.csv row REV-31-1595; needs price"
+  },
+  {
+   "what": "12 V slim battery - exactly one approved battery [S robot-105/R601]",
+   "part": "REV-31-1302",
+   "qty": 1,
+   "source": "inventory/dimensions.csv row REV-31-1302; needs price"
+  },
+  {
+   "what": "main switch and bracket - exactly one approved [S robot-119/R603]",
+   "part": "REV-31-1387",
+   "qty": 1,
+   "source": "inventory/dimensions.csv row REV-31-1387; needs price"
+  },
+  {
+   "what": "fasteners M3/M4 screws and washers (team parts.csv is empty - everything must be bought)",
+   "part": "needs part number",
+   "qty": 1,
+   "source": "teams/rookie-qwen4-haiku/parts.csv (header-only); needs price"
+  }
+ ],
+ "printed": [
+  {
+   "what": "head floor plate with aperture, panel pockets and blade rail bosses (8.57 x 8.40 in, largest single print)",
+   "qty": 1,
+   "grams": 180
+  },
+  {
+   "what": "sliding trap panels (3.82 x 1.95 in each, symmetric leaves)",
+   "qty": 2,
+   "grams": 30
+  },
+  {
+   "what": "blade pusher (1.20 x 7.40 in face)",
+   "qty": 1,
+   "grams": 25
+  },
+  {
+   "what": "blade pusher rail (5.0 x 1.2 in envelope)",
+   "qty": 1,
+   "grams": 30
+  },
+  {
+   "what": "mouth wedge with 19.1-deg ramp (1.70 x 7.80 in)",
+   "qty": 1,
+   "grams": 60
+  },
+  {
+   "what": "deck rack pocket ring (3 pocket seats for preloads A,B,C)",
+   "qty": 1,
+   "grams": 40
+  },
+  {
+   "what": "arm link halves (2-piece bolted links, 4 halves)",
+   "qty": 4,
+   "grams": 55
+  },
+  {
+   "what": "shoulder bracket + gear housing for the two shoulder stages (4:1); replaces the gas-spring lug",
+   "qty": 1,
+   "grams": 150
+  },
+  {
+   "what": "elbow gear housing (2:1 pair, 33.75 mm centres)",
+   "qty": 1,
+   "grams": 130
+  },
+  {
+   "what": "deck cradle + shelf posts (STOW nest for the head; verifies head-vs-deck clearance in CAD)",
+   "qty": 1,
+   "grams": 140
+  },
+  {
+   "what": "chassis plates / extrusion brackets",
+   "qty": 6,
+   "grams": 30
+  },
+  {
+   "what": "printed hard-stop blocks (shoulder, elbow, wrist, drop-pose stop)",
+   "qty": 5,
+   "grams": 10
+  }
+ ],
+ "software": [
+  "arcade drive for the two front-axle motors; rear axle passive",
+  "pose state machine STOW / DROP / SCOOP / CARRY / PLACE: driver-commanded targets for shoulder and elbow (motors) plus wrist pitch (servo); all bounded by printed hard stops so gravity loads sit on stops, not motor current [S robot-18]",
+  "trap sequencing: panels CLOSED at t0 (D rides on the closed leaves as continuous floor), OPEN only at the drop pose (after the wrist lift) and at PLACE; CLOSED again for staging and capture so a seated NECTAR always rests on solid floor",
+  "blade sequencing: rest face at s = -4.0 in head-local; single push stroke of 4.04 in at PLACE after N1 has released; return to rest",
+  "drop-pose guard: software interlock refuses to retract the arm from the drop pose unless wrist z >= 7.0 (plate underside clears the dropped ball by 0.75 in [C])",
+  "calibration constants measured on the match-day flower (task T405): backstop face position and top height (single-extreme worst 23.75 vs double-extreme window 24.75), pipe outer diameter (park distance D = 10.0 in nominal, 10.5 in sensitivity case), LZ tile placement line for the human",
+  "no autonomous scoring and no claimed speeds, success rates or point totals - the driver times every maneuver; the match model books the points"
+ ],
+ "airborne": true
 }
