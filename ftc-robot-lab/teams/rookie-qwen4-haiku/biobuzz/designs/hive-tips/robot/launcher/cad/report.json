@@ -1,12 +1,14 @@
 {
  "printer": "Bambu P2S",
  "total": {
-  "printed_parts": 1,
-  "grams": 22,
-  "hours": 0.7
+  "printed_parts": 6,
+  "grams": 83,
+  "hours": 4.1
  },
  "problems": [],
- "notes": [],
+ "notes": [
+  "supports: launcher hood (floor and guides) has 573 mm2 of flat underside in the air"
+ ],
  "printed": [
   {
    "name": "launcher base plate",
@@ -21,6 +23,76 @@
    "file": "launcher-base-plate.stl",
    "grams": 21.7,
    "minutes": 40
+  },
+  {
+   "name": "launcher hood (floor and guides)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    82.0,
+    52.0,
+    42.6
+   ],
+   "overhang_mm2": 573,
+   "file": "launcher-hood-floor-and-guides.stl",
+   "grams": 28.8,
+   "minutes": 66
+  },
+  {
+   "name": "launcher post right (on the motor top)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    8.0,
+    8.0,
+    24.0
+   ],
+   "overhang_mm2": 0,
+   "file": "launcher-post-right-on-the-motor-top.stl",
+   "grams": 1.9,
+   "minutes": 11
+  },
+  {
+   "name": "launcher post left (on the drive floor)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    8.0,
+    8.0,
+    131.3
+   ],
+   "overhang_mm2": 0,
+   "file": "launcher-post-left-on-the-drive-floor.stl",
+   "grams": 10.8,
+   "minutes": 62
+  },
+  {
+   "name": "launcher sensor plate",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    7.9,
+    43.0,
+    20.0
+   ],
+   "overhang_mm2": 16,
+   "file": "launcher-sensor-plate.stl",
+   "grams": 5.8,
+   "minutes": 12
+  },
+  {
+   "name": "launcher sensor post (on the drive floor)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    7.9,
+    13.0,
+    107.2
+   ],
+   "overhang_mm2": 0,
+   "file": "launcher-sensor-post-on-the-drive-floor.stl",
+   "grams": 14.3,
+   "minutes": 55
   }
  ],
  "bought": [
@@ -45,8 +117,63 @@
    "basis": "sourced"
   },
   {
+   "name": "launcher collar REV-41-1327 (wheel stop)",
+   "part": "REV-41-1327-PK10 shaft collar",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw collar",
+   "part": "M3 x 6 set screw (not yet priced)",
+   "basis": "assumed"
+  },
+  {
    "name": "M3 x 6 grub screw wheel hub",
    "part": "M3 x 6 set screw (not yet priced)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 hood to right post",
+   "part": "94459A140 M3 brass heat-set insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 hood to right post",
+   "part": "FIT0224 M3 x 8 truss (assumed fit)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 hood to left post",
+   "part": "94459A140 M3 brass heat-set insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 10 hood to left post",
+   "part": "G5339582 M3 x 16 socket head (cut to 10, assumed)",
+   "basis": "assumed"
+  },
+  {
+   "name": "hood colour sensor REV-31-1557",
+   "part": "REV-31-1557 Color Sensor V3",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert M3 sensor plate at Y 187",
+   "part": "94459A140 M3 brass heat-set insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 sensor to plate at Y 187",
+   "part": "FIT0224 M3 x 8 truss (assumed fit)",
+   "basis": "assumed"
+  },
+  {
+   "name": "insert M3 sensor plate at Y 219",
+   "part": "94459A140 M3 brass heat-set insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 sensor to plate at Y 219",
+   "part": "FIT0224 M3 x 8 truss (assumed fit)",
    "basis": "assumed"
   }
  ]
