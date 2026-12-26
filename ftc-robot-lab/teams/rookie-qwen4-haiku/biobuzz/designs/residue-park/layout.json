@@ -1,0 +1,1235 @@
+{
+ "concept": "residue-park",
+ "parts": [
+  {
+   "name": "tiles",
+   "group": "field",
+   "shape": "box",
+   "basis": "sourced",
+   "at": [
+    64,
+    -12.75,
+    -0.295
+   ],
+   "size": [
+    144,
+    144,
+    0.59
+   ],
+   "color": "#cccccc"
+  },
+  {
+   "name": "perimeter wall, audience side",
+   "group": "field",
+   "shape": "box",
+   "basis": "assumed",
+   "at": [
+    -8.5,
+    -12.75,
+    6.0
+   ],
+   "size": [
+    1.0,
+    146,
+    12.0
+   ],
+   "color": "#888888"
+  },
+  {
+   "name": "perimeter wall, red side",
+   "group": "field",
+   "shape": "box",
+   "basis": "assumed",
+   "at": [
+    64,
+    59.75,
+    6.0
+   ],
+   "size": [
+    146,
+    1.0,
+    12.0
+   ],
+   "color": "#888888"
+  },
+  {
+   "name": "hive pivot axle",
+   "group": "field",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    64.0,
+    0.0,
+    43.95
+   ],
+   "axis": "y",
+   "d": 0.5,
+   "len": 22.0,
+   "color": "#555555"
+  },
+  {
+   "name": "hive rocker arm",
+   "group": "field",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    63.5,
+    0.0,
+    43.08397459621556
+   ],
+   "size": [
+    42.91,
+    3.0,
+    0.4
+   ],
+   "color": "#666666",
+   "rot": [
+    0,
+    30,
+    0
+   ]
+  },
+  {
+   "name": "hive pivot web",
+   "group": "field",
+   "shape": "box",
+   "basis": "assumed",
+   "at": [
+    63.7,
+    0.0,
+    43.43038475772934
+   ],
+   "size": [
+    1.0,
+    3.0,
+    1.2
+   ],
+   "color": "#666666",
+   "rot": [
+    0,
+    30,
+    0
+   ]
+  },
+  {
+   "name": "up CELL floor (red)",
+   "group": "field",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    50.12856776556826,
+    0.0,
+    50.80397459621556
+   ],
+   "size": [
+    12.040000000000001,
+    20.0,
+    0.4
+   ],
+   "color": "#cc3333",
+   "rot": [
+    0,
+    30,
+    0
+   ]
+  },
+  {
+   "name": "up CELL back wall (red)",
+   "group": "field",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    56.9688356155937,
+    0.0,
+    51.01166604983955
+   ],
+   "size": [
+    0.4,
+    20.0,
+    7.6
+   ],
+   "color": "#cc3333",
+   "rot": [
+    0,
+    30,
+    0
+   ]
+  },
+  {
+   "name": "up CELL side wall left (red)",
+   "group": "field",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    51.92856776556826,
+    10.2,
+    53.921666049839544
+   ],
+   "size": [
+    12.040000000000001,
+    0.4,
+    7.6
+   ],
+   "color": "#cc3333",
+   "rot": [
+    0,
+    30,
+    0
+   ]
+  },
+  {
+   "name": "up CELL side wall right (red)",
+   "group": "field",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    51.92856776556826,
+    -10.2,
+    53.921666049839544
+   ],
+   "size": [
+    12.040000000000001,
+    0.4,
+    7.6
+   ],
+   "color": "#cc3333",
+   "rot": [
+    0,
+    30,
+    0
+   ]
+  },
+  {
+   "name": "up CELL roof left (red)",
+   "group": "field",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    55.42856776556826,
+    5.0,
+    59.98384387633061
+   ],
+   "size": [
+    12.040000000000001,
+    11.87,
+    0.4
+   ],
+   "color": "#cc3333",
+   "rot": [
+    147.4,
+    30,
+    0
+   ]
+  },
+  {
+   "name": "up CELL roof right (red)",
+   "group": "field",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    55.42856776556826,
+    -5.0,
+    59.98384387633061
+   ],
+   "size": [
+    12.040000000000001,
+    11.87,
+    0.4
+   ],
+   "color": "#cc3333",
+   "rot": [
+    32.6,
+    30,
+    0
+   ]
+  },
+  {
+   "name": "nectar 1 (red, in up CELL)",
+   "group": "ball",
+   "shape": "sphere",
+   "basis": "sourced",
+   "at": [
+    47.8376712311874,
+    0.0,
+    54.43602540378444
+   ],
+   "d": 3.6,
+   "color": "#cc0000"
+  },
+  {
+   "name": "nectar 2 (red, in up CELL)",
+   "group": "ball",
+   "shape": "sphere",
+   "basis": "sourced",
+   "at": [
+    50.95536268481138,
+    0.0,
+    52.636025403784444
+   ],
+   "d": 3.6,
+   "color": "#cc0000"
+  },
+  {
+   "name": "nectar 3 (red, in up CELL)",
+   "group": "ball",
+   "shape": "sphere",
+   "basis": "sourced",
+   "at": [
+    54.07305413843536,
+    0.0,
+    50.83602540378444
+   ],
+   "d": 3.6,
+   "color": "#cc0000"
+  },
+  {
+   "name": "deck rear",
+   "group": "printed",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    -4.35,
+    0,
+    2.85
+   ],
+   "size": [
+    6.3,
+    10.5,
+    0.3
+   ],
+   "moves": [
+    "chassis"
+   ],
+   "ok_with": {
+    "caster rear (90 mm omni)": "caster wheel passes up through a cutout in the deck"
+   }
+  },
+  {
+   "name": "deck front",
+   "group": "printed",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    6.05,
+    0,
+    2.85
+   ],
+   "size": [
+    2.9,
+    10.5,
+    0.3
+   ],
+   "moves": [
+    "chassis"
+   ],
+   "ok_with": {
+    "caster front (90 mm omni)": "caster wheel passes up through a cutout in the deck"
+   }
+  },
+  {
+   "name": "deck side left",
+   "group": "printed",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    1.7,
+    4.575,
+    2.85
+   ],
+   "size": [
+    5.8,
+    1.35,
+    0.3
+   ],
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "deck side right",
+   "group": "printed",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    1.7,
+    -4.575,
+    2.85
+   ],
+   "size": [
+    5.8,
+    1.35,
+    0.3
+   ],
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "motor plate left",
+   "group": "printed",
+   "shape": "box",
+   "basis": "sourced",
+   "at": [
+    0,
+    0.82,
+    1.45
+   ],
+   "size": [
+    2.4,
+    0.22,
+    2.4
+   ],
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "drive motor left (HD Hex + 2 cartridges)",
+   "group": "motor",
+   "shape": "box",
+   "basis": "sourced",
+   "at": [
+    0,
+    3.095,
+    1.77
+   ],
+   "size": [
+    1.5,
+    4.33,
+    1.5
+   ],
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "drive motor left output boss",
+   "group": "drive",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    0,
+    5.38,
+    1.77
+   ],
+   "axis": "y",
+   "d": 0.87,
+   "len": 0.24,
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "drive wheel left (90 mm grip)",
+   "group": "drive",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    0,
+    6.0,
+    1.77
+   ],
+   "axis": "y",
+   "d": 3.54,
+   "len": 0.98,
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "motor plate right",
+   "group": "printed",
+   "shape": "box",
+   "basis": "sourced",
+   "at": [
+    0,
+    -0.82,
+    1.45
+   ],
+   "size": [
+    2.4,
+    0.22,
+    2.4
+   ],
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "drive motor right (HD Hex + 2 cartridges)",
+   "group": "motor",
+   "shape": "box",
+   "basis": "sourced",
+   "at": [
+    0,
+    -3.095,
+    1.77
+   ],
+   "size": [
+    1.5,
+    4.33,
+    1.5
+   ],
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "drive motor right output boss",
+   "group": "drive",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    0,
+    -5.38,
+    1.77
+   ],
+   "axis": "y",
+   "d": 0.87,
+   "len": 0.24,
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "drive wheel right (90 mm grip)",
+   "group": "drive",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    0,
+    -6.0,
+    1.77
+   ],
+   "axis": "y",
+   "d": 3.54,
+   "len": 0.98,
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "caster front (90 mm omni)",
+   "group": "drive",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    5.6,
+    0,
+    1.77
+   ],
+   "axis": "y",
+   "d": 3.54,
+   "len": 0.59,
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "caster rear (90 mm omni)",
+   "group": "drive",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    -5.6,
+    0,
+    1.77
+   ],
+   "axis": "y",
+   "d": 3.54,
+   "len": 0.59,
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "control hub (on standoffs over rear caster)",
+   "group": "electronics",
+   "shape": "box",
+   "basis": "sourced",
+   "at": [
+    -5.15,
+    -2.2,
+    4.18
+   ],
+   "size": [
+    4.06,
+    5.63,
+    1.16
+   ],
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "servo mount block",
+   "group": "printed",
+   "shape": "box",
+   "basis": "assumed",
+   "at": [
+    -2.25,
+    1.08,
+    3.4825
+   ],
+   "size": [
+    1.58,
+    1.72,
+    0.965
+   ],
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "battery 12V",
+   "group": "electronics",
+   "shape": "box",
+   "basis": "sourced",
+   "at": [
+    -5.4,
+    3.0,
+    3.455
+   ],
+   "size": [
+    3.56,
+    4.47,
+    0.91
+   ],
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "main switch",
+   "group": "electronics",
+   "shape": "box",
+   "basis": "sourced",
+   "at": [
+    6.0,
+    -4.0,
+    3.62
+   ],
+   "size": [
+    1.5,
+    1.77,
+    1.24
+   ],
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "sign plate rear",
+   "group": "sign",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    -7.45,
+    0,
+    4.35
+   ],
+   "size": [
+    0.1,
+    6.5,
+    2.5
+   ],
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "sign plate left side",
+   "group": "sign",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    0,
+    6.45,
+    4.85
+   ],
+   "size": [
+    6.5,
+    0.1,
+    2.5
+   ],
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "elevation servo REV-41-3334",
+   "group": "servo",
+   "shape": "box",
+   "basis": "sourced",
+   "at": [
+    -2.25,
+    1.08,
+    4.36
+   ],
+   "size": [
+    1.58,
+    1.72,
+    0.79
+   ],
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "elevation pinion 15T",
+   "group": "electronics",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    -2.25,
+    0,
+    4.36
+   ],
+   "axis": "y",
+   "d": 0.44,
+   "len": 0.43,
+   "moves": [
+    "chassis"
+   ]
+  },
+  {
+   "name": "magazine wall left",
+   "group": "printed",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    0.09802500000000003,
+    1.55,
+    11.466225
+   ],
+   "size": [
+    10.9,
+    0.15,
+    3.1
+   ],
+   "rot": [
+    0,
+    -122,
+    0
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "magazine wall right",
+   "group": "printed",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    0.09802500000000003,
+    -1.55,
+    11.466225
+   ],
+   "size": [
+    10.9,
+    0.15,
+    3.1
+   ],
+   "rot": [
+    0,
+    -122,
+    0
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "magazine floor",
+   "group": "printed",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    -1.2168400000000001,
+    0.0,
+    10.645809999999999
+   ],
+   "size": [
+    10.9,
+    2.8,
+    0.15
+   ],
+   "rot": [
+    0,
+    -122,
+    0
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "magazine ceiling",
+   "group": "printed",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    1.4128900000000002,
+    0.0,
+    12.28664
+   ],
+   "size": [
+    10.9,
+    2.8,
+    0.15
+   ],
+   "rot": [
+    0,
+    -122,
+    0
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "captive flip cap",
+   "group": "printed",
+   "shape": "box",
+   "basis": "assumed",
+   "at": [
+    -2.866055,
+    0.0,
+    16.216705
+   ],
+   "size": [
+    0.3,
+    3.1,
+    3.1
+   ],
+   "rot": [
+    0,
+    -122,
+    0
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "pre-load 1 (nip)",
+   "group": "ball",
+   "shape": "sphere",
+   "basis": "sourced",
+   "at": [
+    3.98838,
+    0.0,
+    5.23122
+   ],
+   "d": 2.8,
+   "color": "#e6c200",
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "pre-load 2",
+   "group": "ball",
+   "shape": "sphere",
+   "basis": "sourced",
+   "at": [
+    2.50634,
+    0.0,
+    7.60646
+   ],
+   "d": 2.8,
+   "color": "#e6c200",
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "pre-load 3",
+   "group": "ball",
+   "shape": "sphere",
+   "basis": "sourced",
+   "at": [
+    1.0243,
+    0.0,
+    9.9817
+   ],
+   "d": 2.8,
+   "color": "#e6c200",
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "pre-load 4",
+   "group": "ball",
+   "shape": "sphere",
+   "basis": "sourced",
+   "at": [
+    -0.45774000000000004,
+    0.0,
+    12.35694
+   ],
+   "d": 2.8,
+   "color": "#e6c200",
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "gate pawl",
+   "group": "launcher",
+   "shape": "box",
+   "basis": "assumed",
+   "at": [
+    2.8863,
+    0.0,
+    5.48642
+   ],
+   "size": [
+    0.6,
+    1.6,
+    0.8
+   ],
+   "rot": [
+    0,
+    -122,
+    0
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ],
+   "ok_with": {
+    "pre-load 1 (nip)": "pawl tip holds the nip ball (the designed contact)"
+   }
+  },
+  {
+   "name": "gate servo REV-41-3334",
+   "group": "servo",
+   "shape": "box",
+   "basis": "sourced",
+   "at": [
+    0.9,
+    -1.08,
+    4.4
+   ],
+   "size": [
+    1.58,
+    1.72,
+    0.79
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "flywheel left (90 mm traction)",
+   "group": "launcher",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    3.15868,
+    2.0,
+    2.888338
+   ],
+   "d": 3.54,
+   "len": 0.59,
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "flywheel right (90 mm traction)",
+   "group": "launcher",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    3.15868,
+    -2.0,
+    2.888338
+   ],
+   "d": 3.54,
+   "len": 0.59,
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "gear 60T left (pitch d, front of axle)",
+   "group": "launcher",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    4.00441,
+    2.0,
+    2.580538
+   ],
+   "d": 1.77,
+   "len": 0.34,
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "gear 60T right (pitch d, back of axle)",
+   "group": "launcher",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    2.31295,
+    -2.0,
+    3.196138
+   ],
+   "d": 1.77,
+   "len": 0.34,
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "launcher motor (HD Hex + 1 cartridge)",
+   "group": "motor",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    0.800033,
+    2.0,
+    3.746758
+   ],
+   "d": 1.72,
+   "len": 3.94,
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "carriage side plate left",
+   "group": "printed",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    0.9,
+    4.0,
+    5.2
+   ],
+   "size": [
+    6.5,
+    0.2,
+    1.5
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "carriage side plate right",
+   "group": "printed",
+   "shape": "box",
+   "basis": "computed",
+   "at": [
+    0.9,
+    -4.0,
+    5.2
+   ],
+   "size": [
+    6.5,
+    0.2,
+    1.5
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "flywheel guard back plate",
+   "group": "printed",
+   "shape": "box",
+   "basis": "assumed",
+   "at": [
+    2.4746799999999998,
+    0,
+    1.0089380000000001
+   ],
+   "size": [
+    1.0,
+    4.5,
+    0.2
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ],
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "pivot gear 45T",
+   "group": "launcher",
+   "shape": "cyl",
+   "basis": "sourced",
+   "at": [
+    -2.25,
+    0,
+    5.25
+   ],
+   "axis": "y",
+   "d": 1.33,
+   "len": 0.44,
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  }
+ ],
+ "poses": {
+  "start": {},
+  "score_low": {
+   "moves": {
+    "launcher": {
+     "rot": [
+      0,
+      5.5,
+      0
+     ],
+     "about": [
+      -2.25,
+      0,
+      5.25
+     ]
+    }
+   }
+  },
+  "score_high": {
+   "moves": {
+    "launcher": {
+     "rot": [
+      0,
+      -5.5,
+      0
+     ],
+     "about": [
+      -2.25,
+      0,
+      5.25
+     ]
+    }
+   }
+  },
+  "full": {
+   "moves": {
+    "launcher": {
+     "rot": [
+      0,
+      -5.5,
+      0
+     ],
+     "about": [
+      -2.25,
+      0,
+      5.25
+     ]
+    }
+   }
+  },
+  "score_half_low": {
+   "moves": {
+    "launcher": {
+     "rot": [
+      0,
+      2.75,
+      0
+     ],
+     "about": [
+      -2.25,
+      0,
+      5.25
+     ]
+    }
+   }
+  },
+  "score_half_high": {
+   "moves": {
+    "launcher": {
+     "rot": [
+      0,
+      -2.75,
+      0
+     ],
+     "about": [
+      -2.25,
+      0,
+      5.25
+     ]
+    }
+   }
+  },
+  "park_half": {
+   "moves": {
+    "chassis": {
+     "move": [
+      50.0,
+      26.375,
+      0
+     ]
+    }
+   }
+  },
+  "park": {
+   "moves": {
+    "chassis": {
+     "move": [
+      100.0,
+      52.75,
+      0
+     ]
+    }
+   }
+  }
+ }
+}
