@@ -2,12 +2,12 @@
  "strategy": "hive-tips",
  "start_in": [
   17.6,
-  17.0,
+  16.9,
   17.3
  ],
  "max_in": [
   17.6,
-  17.0,
+  16.9,
   17.3
  ],
  "holds": 4,
@@ -31,13 +31,13 @@
    "needs_nm": 0.025
   },
   {
-   "job": "intake feed wheel",
+   "job": "intake: 1-in grip wheel and chain lift (one Core Hex, 10T -> 15T chain)",
    "qty": 1,
    "part": "REV-41-1300 Core Hex (Table 12-1 robot-77 legal; Table 12-8 misprint REV-14-1300 = inventory_check unknown 6)",
    "spec": "REV-41-1300",
    "ratio": 1,
-   "needs_rpm": 76,
-   "needs_nm": 0.13
+   "needs_rpm": 72,
+   "needs_nm": 0.05
   }
  ],
  "servos": [
@@ -52,12 +52,15 @@
   }
  ],
  "path": [
-  "SETUP: drive team hand-loads exactly 4 pre-load POLLEN into the magazine column (score-10/11 in or on ROBOT; match-39; robot-17 lets pre-loads extend outside the start cube - column top ~17.2 in (3D layout) stays inside the 18-in cube anyway)",
-  "FLOWER bottom -> intake scoop: 1-in grip wheel against a printed ramp pulls staged POLLEN out of the retrieval opening (match-71: POLLEN only, from the bottom only; match-72: driving in and touching contents is legal); pull-out force unproven (gaps #6)",
-  "intake -> magazine column: a printed chute 15 in long, parallel to the column at 45 deg and 4 in to the side of it (Y +4, beside the launcher wheel), carries each ball from the scoop up to a side feed port at the TOP of the column (layout; hand-over from the intake wheel to the chute mouth is NOT resolved: the mouth is 4 in higher and 4 in to the side of the grip wheel, concept.md); the column axis is 12.0 in at 45 deg from vertical [computed] (walls 12.0 in after the layout round), so the worst-case 4-ball band 4 x (2.8+0.15) = 11.8 in fits with 0.2 in to spare and the leftover axis (0.2-0.8 in) is far less than one ball - a 5th cannot seat under the top cap, so match-51/G407 (<=4 controlled) is enforced by geometry, not software (robot-23 requires physical constraint)",
-  "magazine -> flywheel pocket: on a fire command software confirms wheel RPM at setpoint via the HD Hex encoder, inhibits the intake, then S1 slides the blade out for one pulse and one ball drops onto the wheel; after the pulse the gate stays closed until encoder RPM returns to the setpoint band so no second ball is dropped while one sits on the wheel (momentary-5th risk, G407/match-51); residual double-feed bridging is a bench test item",
-  "flywheel -> CELL opening: hood throws at ~68 deg from a tail-to-wall park ~3.0 ft from the opening lower edge; computed exit-speed setpoint 236 in/s (flight.py: in for least and middle drag; point-mass window [209,235]) crosses the 20 x 14 in plane; launching into the upward-facing CELL is the only permitted way to move the hive (match-67/G417)",
-  "CELL -> score: landed POLLEN counts toward the TIP threshold (action_values first_tip_pollen/later_tip_pollen ranges kept verbatim); a TIP is 20 pts (score-51/52 via action_values tip_pts source); the up CELL swaps sides at every TIP (gaps #2) so the robot re-parks tail-to-wall on the other side; untipped residue is assessed at rest (score-22/24)"
+  "SETUP: drive team hand-loads exactly 4 pre-load POLLEN into the magazine column (match-39; score-10/11). Robot starts with its tail on the own-side perimeter wall, S1 blade set closed by hand (G304, G403). Jam: none by definition; a ball that will not pass the cap is the wrong size (gaps #5).",
+  "FLOWER bottom -> grip wheel (hand-over 1): drive nose-in to the retrieval opening (match-72 allows touching contents; match-71: POLLEN only from the bottom). The 1-in grip wheel, on the chute's centre plane (Y +4), takes the ball at contact (1.9 in from its axle). Pull-out force unproven (gaps #6). Jam: intake reverse, back out and re-approach; never shake the FLOWER (match-73).",
+  "grip wheel -> lift flight (hand-over 2): the grip wheel rolls the ball over its top (about 3.4 in centre height) onto the first chain flight, which wraps the lift's bottom sprocket 2.83 in from the grip axle. The flight sweep (radius 2.1 in) clears the grip wheel by 0.23 in. Roll-over untested (unproven #1). Jam: reverse; the lift runs with the intake, so a stall shows as a stopped flight.",
+  "lift (carry): a 15-tooth #25 chain with 1.5 in flights at 4 in pitch carries each ball up the 55 deg lift, 13.0 in between sprocket centres, in a 3.6 in wide channel with 1.8 in walls (positive drive, held by the flight face and the walls). The intake Core Hex drives it through a 10T -> 15T chain, so the chain runs at 0.8 of the grip surface speed (3.0 vs 3.8 in/s; unproven #1). Jam: reverse, then the side clear door (the outer wall) and hand-clear.",
+  "lift top -> transfer ramp (hand-over 3): the top flight pushes the ball off the top sprocket. It falls 2.1 in clear of the sprocket axle (drop check, 2.0 in needed) onto a printed transfer ramp (26.6 deg, 2.4 in along the magazine) and rolls off its low edge into the magazine's side feed port (t 9 to 12). Jam: the ball sits on the ramp; reverse, then clear door.",
+  "magazine (gravity): the ball drops inside the column onto the stack; the column holds 4 by length (cap). The column is the same as before.",
+  "magazine -> flywheel pocket (hand-over 4): on a fire command software confirms wheel RPM at setpoint via the HD Hex encoder, inhibits the intake, then S1 slides the blade out for one pulse and one ball drops onto the wheel; after the pulse the gate stays closed until encoder RPM returns to the setpoint band (G407/match-51 risk). Residual double-feed bridging goes to the bench test.",
+  "flywheel -> CELL opening (flight): the hood throws at 68 deg from a tail-to-wall park. Release at the hood lip, X 7.2 in from the robot centre, Z 7.2 in, 228 in/s (flight.py: fails at most drag; unchanged from the first design).",
+  "CELL -> score: landed POLLEN counts toward the TIP threshold (action_values first_tip_pollen/later_tip_pollen ranges kept verbatim); a TIP is 20 pts (score-51/52); the up CELL swaps sides at every TIP (gaps #2) so the robot re-parks tail-to-wall on the other side; untipped residue is assessed at rest (score-22/24)."
  ],
  "bought": [
   {
@@ -121,9 +124,15 @@
    "source": "needs price"
   },
   {
-   "what": "kit consumables lot: extrusions 420/225/120 mm, C-channel, 5 mm hex shafts, hex hubs, through-bore bearings, pillow blocks, collars, #25 chain+sprockets, 1-in grip wheels (intake + spares), omni/traction wheels (spares)",
+   "what": "kit consumables lot: extrusions, C-channel, 5 mm hex shafts (intake shaft 6.3 in cut from REV-41-1362 400 mm), hex hubs, through-bore bearings, pillow blocks, collars, #25 roller chain (REV-41-1365, 10 ft; the lift loop is about 30 in), 1-in grip wheels (REV-41-2150-PK4), flap and omni/traction wheels (spares)",
    "part": "see kit CSV rows",
    "qty": 1,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv; needs price"
+  },
+  {
+   "what": "#25 sprockets for the lift: 3 x 15-tooth (bottom, top, lift shaft drive) and 1 x 10-tooth (intake shaft)",
+   "part": "REV-41-1339-PK4 (15T, kit qty 4); REV-41-1338-PK4 (10T, kit qty 8)",
+   "qty": 4,
    "source": "inventory/kits/rev-ftc-starter-v3.1.csv; needs price"
   }
  ],
@@ -139,16 +148,6 @@
    "grams": 60
   },
   {
-   "what": "intake scoop body halves (compliant funnel + printed hard depth stop; final sizes after measuring a real FLOWER opening at T405 - worst case with the \u00b11 in field tolerance is 2.55 x 2.57 in vs a 2.8\u00b10.15 ball)",
-   "qty": 2,
-   "grams": 90
-  },
-  {
-   "what": "feed chute - two sections with a 1-in printed lap joint (one piece measured 282 mm > 256 mm bed, printer.json); datum line painted across the joint, one fastener type",
-   "qty": 2,
-   "grams": 55
-  },
-  {
    "what": "magazine side-wall sections (two ~6 in sections per side; column axis 12.0 in at 45 deg)",
    "qty": 4,
    "grams": 70
@@ -159,17 +158,7 @@
    "grams": 90
   },
   {
-   "what": "side clear door over chute/column with painted datum lines - primary jam-clear access (driving review)",
-   "qty": 1,
-   "grams": 40
-  },
-  {
    "what": "S1 sliding blade (runs in printed guides on the floor)",
-   "qty": 1,
-   "grams": 30
-  },
-  {
-   "what": "S2 jam-sweep arm",
    "qty": 1,
    "grams": 30
   },
@@ -207,6 +196,31 @@
    "what": "team signs (required R401-R403)",
    "qty": 2,
    "grams": 40
+  },
+  {
+   "what": "lift floor rails (two per side, printed in 2 sections each; 13 in long, 1.5 in wide, 0.2 in thick, 0.6 in slot for the chain and flights)",
+   "qty": 2,
+   "grams": 30
+  },
+  {
+   "what": "lift walls: inner wall (fixed) and the side clear door (removable, two fasteners, painted datum lines), 8 in long, 1.8 in tall",
+   "qty": 2,
+   "grams": 25
+  },
+  {
+   "what": "chain flights (1.5 x 0.9 x 0.15 in): 3 carry, 2 return, 1 wrap (assumed; snapshot of a loop with flights at 4 in pitch)",
+   "qty": 6,
+   "grams": 4
+  },
+  {
+   "what": "lift sprocket shaft blocks with a slot for chain tension (bottom and top); the tensioner slot is not in the layout",
+   "qty": 2,
+   "grams": 20
+  },
+  {
+   "what": "transfer ramp (2.4 x 2.1 x 0.2 in, 26.6 deg, from the lift top to the magazine side port)",
+   "qty": 1,
+   "grams": 15
   }
  ],
  "airborne": true,
@@ -221,6 +235,7 @@
   "all thresholds, times and the launch window live in one tunable constants block taken from action_values.json and gaps.md kept verbatim; no vision processing on this robot",
   "INIT: software reads and holds the current servo positions and sends no servo command at start (G403); the S1 blade is set closed by hand at setup",
   "end of match: software cuts drive power at TELEOP end as well as launcher and feed (G404)",
-  "full column: software inhibits intake while armed or pulsing only; a full-column count is NOT in the design (no sensor in the kit, G407 open)"
+  "full column: software inhibits intake while armed or pulsing only; a full-column count is NOT in the design (no sensor in the kit, G407 open)",
+  "lift: the intake motor drives the grip wheel and the chain together; there is no separate lift control. Software cannot tell how many balls are on the lift (no sensor), so a full magazine with the intake on keeps feeding the lift (G407 risk, unproven #7)."
  ]
 }

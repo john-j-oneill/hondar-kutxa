@@ -536,203 +536,6 @@
    ]
   },
   {
-   "name": "intake shaft",
-   "group": "intake",
-   "shape": "cyl",
-   "at": [
-    7.6,
-    -0.95,
-    1.5
-   ],
-   "basis": "assumed",
-   "color": "#e76f51",
-   "d": 0.4,
-   "len": 1.3,
-   "axis": "y",
-   "moves": [
-    "body"
-   ],
-   "ok_with": {
-    "scoop half L": "shaft passes through the funnel wall",
-    "intake grip wheel": "shaft runs into the wheel hub"
-   }
-  },
-  {
-   "name": "intake grip wheel",
-   "group": "intake",
-   "shape": "cyl",
-   "at": [
-    7.6,
-    0,
-    1.5
-   ],
-   "basis": "assumed",
-   "color": "#e76f51",
-   "d": 1.0,
-   "len": 0.6,
-   "axis": "y",
-   "moves": [
-    "body"
-   ]
-  },
-  {
-   "name": "scoop half L",
-   "group": "printed",
-   "shape": "box",
-   "at": [
-    8.0,
-    1.9,
-    2.6
-   ],
-   "basis": "assumed",
-   "color": "#e9a23b",
-   "size": [
-    1.0,
-    0.8,
-    0.8
-   ],
-   "moves": [
-    "body"
-   ]
-  },
-  {
-   "name": "scoop half R",
-   "group": "printed",
-   "shape": "box",
-   "at": [
-    8.0,
-    -1.9,
-    2.6
-   ],
-   "basis": "assumed",
-   "color": "#e9a23b",
-   "size": [
-    1.0,
-    0.8,
-    0.8
-   ],
-   "moves": [
-    "body"
-   ]
-  },
-  {
-   "name": "pollen in grip",
-   "group": "ball",
-   "shape": "sphere",
-   "at": [
-    9.5,
-    0.0,
-    1.5
-   ],
-   "basis": "sourced",
-   "color": "#ffd60a",
-   "d": 2.8,
-   "moves": [
-    "body"
-   ],
-   "ok_with": {}
-  },
-  {
-   "name": "chute floor",
-   "group": "printed",
-   "shape": "box",
-   "at": [
-    1.588,
-    4.0,
-    9.771
-   ],
-   "basis": "computed",
-   "color": "#e9a23b",
-   "size": [
-    14.977,
-    4.0,
-    0.2
-   ],
-   "rot": [
-    0,
-    -135,
-    0
-   ],
-   "moves": [
-    "body"
-   ]
-  },
-  {
-   "name": "chute wall (inner)",
-   "group": "printed",
-   "shape": "box",
-   "at": [
-    2.083,
-    2.1,
-    10.265
-   ],
-   "basis": "computed",
-   "color": "#e9a23b",
-   "size": [
-    14.977,
-    0.2,
-    1.2
-   ],
-   "rot": [
-    0,
-    -135,
-    0
-   ],
-   "moves": [
-    "body"
-   ]
-  },
-  {
-   "name": "side clear door",
-   "group": "printed",
-   "shape": "box",
-   "at": [
-    2.083,
-    5.9,
-    10.265
-   ],
-   "basis": "computed",
-   "color": "#e9a23b",
-   "size": [
-    14.977,
-    0.2,
-    1.2
-   ],
-   "rot": [
-    0,
-    -135,
-    0
-   ],
-   "moves": [
-    "body"
-   ]
-  },
-  {
-   "name": "magazine wall (side) L",
-   "group": "printed",
-   "shape": "box",
-   "at": [
-    0.888,
-    1.675,
-    10.612
-   ],
-   "basis": "computed",
-   "color": "#e9a23b",
-   "size": [
-    9.0,
-    0.2,
-    3.55
-   ],
-   "rot": [
-    0,
-    -135,
-    0
-   ],
-   "moves": [
-    "body"
-   ]
-  },
-  {
    "name": "magazine wall (side) R",
    "group": "printed",
    "shape": "box",
@@ -962,38 +765,6 @@
    "basis": "sourced",
    "color": "#ffd60a",
    "d": 2.8,
-   "moves": [
-    "body"
-   ]
-  },
-  {
-   "name": "ball at chute mouth",
-   "group": "ball",
-   "shape": "sphere",
-   "d": 2.8,
-   "at": [
-    8.016,
-    4.0,
-    5.606
-   ],
-   "basis": "sourced",
-   "color": "#ffd60a",
-   "moves": [
-    "body"
-   ]
-  },
-  {
-   "name": "ball at feed port",
-   "group": "ball",
-   "shape": "sphere",
-   "d": 2.8,
-   "at": [
-    -3.355,
-    0.5,
-    14.855
-   ],
-   "basis": "sourced",
-   "color": "#ffd60a",
    "moves": [
     "body"
    ]
@@ -1418,6 +1189,640 @@
    "len": 17.95,
    "axis": "z",
    "hole": 4.0
+  },
+  {
+   "name": "magazine wall (side) L",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    0.888,
+    1.675,
+    10.612
+   ],
+   "basis": "computed",
+   "color": "#e9a23b",
+   "size": [
+    9.0,
+    0.2,
+    3.55
+   ],
+   "rot": [
+    0,
+    -135,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "intake shaft",
+   "group": "intake",
+   "shape": "cyl",
+   "at": [
+    7.6,
+    1.55,
+    1.5
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "d": 0.4,
+   "len": 6.3,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "intake grip wheel": "shaft runs into the wheel hub",
+    "intake chain sprocket": "sprocket on the shaft",
+    "intake motor (Core Hex)": "shaft leaves the motor's output face"
+   }
+  },
+  {
+   "name": "intake grip wheel",
+   "group": "intake",
+   "shape": "cyl",
+   "at": [
+    7.6,
+    4.0,
+    1.5
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "d": 1.0,
+   "len": 0.5,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "intake shaft": "shaft runs into the wheel hub"
+   }
+  },
+  {
+   "name": "intake chain sprocket",
+   "group": "intake",
+   "shape": "cyl",
+   "at": [
+    7.6,
+    4.6,
+    1.5
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "d": 0.85,
+   "len": 0.2,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "intake shaft": "sprocket on the shaft"
+   }
+  },
+  {
+   "name": "lift bottom shaft",
+   "group": "intake",
+   "shape": "cyl",
+   "at": [
+    5.2,
+    4.1,
+    3.0
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "d": 0.3,
+   "len": 1.2,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "lift bottom sprocket": "sprocket on the shaft",
+    "lift chain 2 sprocket": "sprocket on the shaft"
+   }
+  },
+  {
+   "name": "lift bottom sprocket",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    5.2,
+    4.0,
+    3.0
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "d": 1.25,
+   "len": 0.3,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "lift bottom shaft": "sprocket on the shaft",
+    "lift carry strand": "chain wraps the sprocket",
+    "lift return strand": "chain wraps the sprocket"
+   }
+  },
+  {
+   "name": "lift chain 2 sprocket",
+   "group": "intake",
+   "shape": "cyl",
+   "at": [
+    5.2,
+    4.6,
+    3.0
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "d": 1.25,
+   "len": 0.2,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "lift bottom shaft": "sprocket on the shaft",
+    "chain 2": "chain wraps the sprocket"
+   }
+  },
+  {
+   "name": "lift top shaft",
+   "group": "intake",
+   "shape": "cyl",
+   "at": [
+    -2.2565,
+    4.1,
+    13.649
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "d": 0.3,
+   "len": 1.2,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "lift top sprocket": "sprocket on the shaft"
+   }
+  },
+  {
+   "name": "lift top sprocket",
+   "group": "lift",
+   "shape": "cyl",
+   "at": [
+    -2.2565,
+    4.0,
+    13.649
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "d": 1.25,
+   "len": 0.3,
+   "axis": "y",
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "lift top shaft": "sprocket on the shaft",
+    "lift carry strand": "chain wraps the sprocket"
+   }
+  },
+  {
+   "name": "chain 2",
+   "group": "intake",
+   "shape": "box",
+   "at": [
+    6.4,
+    4.6,
+    2.25
+   ],
+   "basis": "computed",
+   "color": "#444444",
+   "size": [
+    1.8302,
+    0.2,
+    0.25
+   ],
+   "rot": [
+    0,
+    -147.995,
+    0
+   ],
+   "moves": [
+    "body"
+   ],
+   "ok_with": {
+    "intake chain sprocket": "chain wraps the sprocket",
+    "lift chain 2 sprocket": "chain wraps the sprocket"
+   }
+  },
+  {
+   "name": "lift carry strand",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    1.8957,
+    4.0,
+    8.5908
+   ],
+   "basis": "computed",
+   "color": "#444444",
+   "size": [
+    12.05,
+    0.25,
+    0.2
+   ],
+   "rot": [
+    0,
+    -125.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "lift return strand",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    0.9946,
+    4.0,
+    7.9599
+   ],
+   "basis": "computed",
+   "color": "#444444",
+   "size": [
+    12.05,
+    0.25,
+    0.2
+   ],
+   "rot": [
+    0,
+    -125.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "lift rail L",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    2.1394,
+    2.95,
+    8.2427
+   ],
+   "basis": "computed",
+   "color": "#e9a23b",
+   "size": [
+    10.9,
+    1.5,
+    0.2
+   ],
+   "rot": [
+    0,
+    -125.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "lift rail R",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    2.1394,
+    5.05,
+    8.2427
+   ],
+   "basis": "computed",
+   "color": "#e9a23b",
+   "size": [
+    10.9,
+    1.5,
+    0.2
+   ],
+   "rot": [
+    0,
+    -125.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "chute wall (inner)",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    2.25,
+    2.1,
+    8.2591
+   ],
+   "basis": "computed",
+   "color": "#e9a23b",
+   "size": [
+    8.0,
+    0.2,
+    1.8
+   ],
+   "rot": [
+    0,
+    -125.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "side clear door",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    2.25,
+    5.9,
+    8.2591
+   ],
+   "basis": "computed",
+   "color": "#e9a23b",
+   "size": [
+    8.0,
+    0.2,
+    1.8
+   ],
+   "rot": [
+    0,
+    -125.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "lift paddle 1",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    5.4455,
+    4.0,
+    5.0031
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "size": [
+    0.15,
+    0.9,
+    1.5
+   ],
+   "rot": [
+    0,
+    -125.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "lift paddle 2",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    3.1512,
+    4.0,
+    8.2797
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "size": [
+    0.15,
+    0.9,
+    1.5
+   ],
+   "rot": [
+    0,
+    -125.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "lift paddle 3",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    0.8569,
+    4.0,
+    11.5563
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "size": [
+    0.15,
+    0.9,
+    1.5
+   ],
+   "rot": [
+    0,
+    -125.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "return flight 1",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    2.0866,
+    4.0,
+    5.0927
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "size": [
+    0.15,
+    0.9,
+    1.5
+   ],
+   "rot": [
+    0,
+    -125.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "return flight 2",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    -0.2077,
+    4.0,
+    8.3693
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "size": [
+    0.15,
+    0.9,
+    1.5
+   ],
+   "rot": [
+    0,
+    -125.0,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "lift wrap paddle",
+   "group": "lift",
+   "shape": "box",
+   "at": [
+    6.4235,
+    4.0,
+    2.4295
+   ],
+   "basis": "assumed",
+   "color": "#e76f51",
+   "size": [
+    1.5,
+    0.9,
+    0.15
+   ],
+   "rot": [
+    0,
+    25,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "transfer ramp",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    -4.2841,
+    2.5947,
+    14.0666
+   ],
+   "basis": "assumed",
+   "color": "#e9a23b",
+   "size": [
+    2.4,
+    2.1,
+    0.2
+   ],
+   "rot": [
+    153.43,
+    -135,
+    0
+   ],
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "pollen in grip",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    9.5,
+    4.0,
+    1.5
+   ],
+   "basis": "sourced",
+   "color": "#ffd60a",
+   "d": 2.8,
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "ball at bucket",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    7.0469,
+    4.0,
+    3.7663
+   ],
+   "basis": "sourced",
+   "color": "#ffd60a",
+   "d": 2.8,
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "ball on lift",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    2.8376,
+    4.0,
+    9.8607
+   ],
+   "basis": "sourced",
+   "color": "#ffd60a",
+   "d": 2.8,
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "ball on transfer ramp",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -3.3177,
+    1.9739,
+    15.033
+   ],
+   "basis": "sourced",
+   "color": "#ffd60a",
+   "d": 2.8,
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "ball at feed port",
+   "group": "ball",
+   "shape": "sphere",
+   "at": [
+    -3.3546,
+    0.9,
+    14.8546
+   ],
+   "basis": "sourced",
+   "color": "#ffd60a",
+   "d": 2.8,
+   "moves": [
+    "body"
+   ]
   }
  ],
  "poses": {
@@ -1425,9 +1830,12 @@
    "moves": {},
    "hide": [
     "pollen in grip",
+    "ball at bucket",
+    "ball on lift",
+    "ball on transfer ramp",
+    "ball at feed port",
     "ball on wheel",
-    "ball at chute mouth",
-    "ball at feed port"
+    "lift wrap paddle"
    ]
   },
   "full": {
@@ -1453,8 +1861,11 @@
    "hide": [
     "ball 1",
     "pollen in grip",
-    "ball at chute mouth",
-    "ball at feed port"
+    "ball at bucket",
+    "ball on lift",
+    "ball on transfer ramp",
+    "ball at feed port",
+    "lift wrap paddle"
    ]
   },
   "pickup_halfway": {
@@ -1479,9 +1890,12 @@
    },
    "hide": [
     "ball 4",
-    "ball on wheel",
+    "ball at bucket",
+    "ball on lift",
+    "ball on transfer ramp",
     "ball at feed port",
-    "ball at chute mouth"
+    "ball on wheel",
+    "lift wrap paddle"
    ]
   },
   "pickup": {
@@ -1506,9 +1920,12 @@
    },
    "hide": [
     "ball 4",
-    "ball on wheel",
+    "ball at bucket",
+    "ball on lift",
+    "ball on transfer ramp",
     "ball at feed port",
-    "ball at chute mouth"
+    "ball on wheel",
+    "lift wrap paddle"
    ]
   },
   "repark_halfway": {
@@ -1534,9 +1951,12 @@
    "hide": [
     "ball 1",
     "pollen in grip",
+    "ball at bucket",
+    "ball on lift",
+    "ball on transfer ramp",
     "ball on wheel",
-    "ball at chute mouth",
-    "ball at feed port"
+    "ball at feed port",
+    "lift wrap paddle"
    ]
   },
   "spot_B": {
@@ -1562,12 +1982,15 @@
    "hide": [
     "ball 1",
     "pollen in grip",
+    "ball at bucket",
+    "ball on lift",
+    "ball on transfer ramp",
     "ball on wheel",
-    "ball at chute mouth",
-    "ball at feed port"
+    "ball at feed port",
+    "lift wrap paddle"
    ]
   },
-  "handover_mouth": {
+  "handover_lift_entry": {
    "moves": {},
    "hide": [
     "ball 1",
@@ -1575,8 +1998,40 @@
     "ball 3",
     "ball 4",
     "pollen in grip",
+    "ball on lift",
+    "ball on transfer ramp",
     "ball on wheel",
     "ball at feed port"
+   ]
+  },
+  "lift": {
+   "moves": {},
+   "hide": [
+    "ball 1",
+    "ball 2",
+    "ball 3",
+    "ball 4",
+    "pollen in grip",
+    "ball at bucket",
+    "ball on transfer ramp",
+    "ball on wheel",
+    "ball at feed port",
+    "lift wrap paddle"
+   ]
+  },
+  "top_transfer": {
+   "moves": {},
+   "hide": [
+    "ball 1",
+    "ball 2",
+    "ball 3",
+    "ball 4",
+    "pollen in grip",
+    "ball at bucket",
+    "ball on lift",
+    "ball on wheel",
+    "ball at feed port",
+    "lift wrap paddle"
    ]
   },
   "handover_port": {
@@ -1587,8 +2042,11 @@
     "ball 3",
     "ball 4",
     "pollen in grip",
+    "ball at bucket",
+    "ball on lift",
+    "ball on transfer ramp",
     "ball on wheel",
-    "ball at chute mouth"
+    "lift wrap paddle"
    ]
   }
  }
