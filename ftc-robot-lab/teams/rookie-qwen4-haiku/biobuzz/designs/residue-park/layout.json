@@ -605,8 +605,8 @@
    "shape": "box",
    "basis": "sourced",
    "at": [
-    6.0,
-    -4.0,
+    6.6,
+    3.9,
     3.62
    ],
    "size": [
@@ -626,12 +626,12 @@
    "at": [
     -7.45,
     0,
-    4.45
+    4.7
    ],
    "size": [
     0.1,
     6.5,
-    2.5
+    3.0
    ],
    "moves": [
     "chassis"
@@ -645,12 +645,12 @@
    "at": [
     0,
     6.45,
-    4.85
+    5.1
    ],
    "size": [
     6.5,
     0.1,
-    2.5
+    3.0
    ],
    "moves": [
     "chassis"
@@ -748,12 +748,12 @@
    "shape": "box",
    "basis": "computed",
    "at": [
-    -0.4939901344416897,
-    0,
-    9.466913717377087
+    -0.8912250000000004,
+    0.0,
+    10.1025
    ],
    "size": [
-    10.0,
+    8.5,
     2.8,
     0.15
    ],
@@ -773,12 +773,12 @@
    "shape": "box",
    "basis": "computed",
    "at": [
-    2.134958963643231,
-    0,
-    11.109663436500023
+    1.7375749999999996,
+    0.0,
+    11.7455
    ],
    "size": [
-    10.0,
+    8.5,
     2.8,
     0.15
    ],
@@ -906,11 +906,13 @@
     0
    ],
    "moves": [
+    "gate",
     "launcher",
     "chassis"
    ],
    "ok_with": {
-    "pre-load 1 (nip)": "pawl tip holds the nip ball (the designed contact)"
+    "pre-load 1 (nip)": "pawl tip holds the nip ball (the designed contact)",
+    "path ball (one ball, every step of its path)": "pawl tip holds the ball in the channel (the designed contact)"
    }
   },
   {
@@ -1028,7 +1030,7 @@
    "basis": "computed",
    "at": [
     0.9,
-    4.0,
+    4.25,
     5.2
    ],
    "size": [
@@ -1048,7 +1050,7 @@
    "basis": "computed",
    "at": [
     0.9,
-    -4.0,
+    -4.25,
     5.2
    ],
    "size": [
@@ -1062,23 +1064,23 @@
    ]
   },
   {
-   "name": "flywheel guard back plate",
+   "name": "flywheel guard rear plate (removable, 2 thumb screws)",
    "group": "printed",
    "shape": "box",
    "basis": "assumed",
    "at": [
-    2.4746799999999998,
-    0,
-    1.0089380000000001
+    2.4520600000000004,
+    0.0,
+    0.9442000000000004
    ],
    "size": [
-    1.0,
-    4.5,
-    0.2
+    0.2,
+    7.9,
+    2.2
    ],
    "rot": [
     0,
-    20,
+    -70,
     0
    ],
    "moves": [
@@ -1354,7 +1356,7 @@
    ],
    "at": [
     -0.75,
-    4.6,
+    4.85,
     4.25
    ],
    "basis": "assumed",
@@ -1376,7 +1378,7 @@
    ],
    "at": [
     -0.75,
-    -4.6,
+    -4.85,
     4.25
    ],
    "basis": "assumed",
@@ -1392,11 +1394,11 @@
    "group": "frame",
    "shape": "cyl",
    "d": 0.2,
-   "len": 1.4,
+   "len": 1.5,
    "axis": "y",
    "at": [
     -0.75,
-    -4.6,
+    -5.0,
     4.5
    ],
    "basis": "sourced",
@@ -1419,7 +1421,7 @@
    "axis": "y",
    "at": [
     -0.75,
-    4.0,
+    4.25,
     4.5
    ],
    "basis": "sourced",
@@ -1441,7 +1443,7 @@
    "axis": "y",
    "at": [
     -0.75,
-    -4.0,
+    -4.25,
     4.5
    ],
    "basis": "sourced",
@@ -1463,7 +1465,7 @@
    "axis": "y",
    "at": [
     -0.75,
-    5.15,
+    5.85,
     4.5
    ],
    "basis": "sourced",
@@ -1483,7 +1485,7 @@
    "axis": "y",
    "at": [
     -0.75,
-    -5.15,
+    -5.85,
     4.5
    ],
    "basis": "sourced",
@@ -1566,10 +1568,153 @@
    "ok_with": {
     "flywheel right (90 mm traction)": "hub pressed into the wheel bore"
    }
+  },
+  {
+   "name": "pivot stub left",
+   "group": "frame",
+   "shape": "cyl",
+   "d": 0.2,
+   "len": 1.5,
+   "axis": "y",
+   "at": [
+    -0.75,
+    5.0,
+    4.5
+   ],
+   "basis": "sourced",
+   "moves": [
+    "chassis"
+   ],
+   "ok_with": {
+    "pivot bracket left": "stub through the bracket bore",
+    "pivot bearing left": "stub in its bearing",
+    "carriage side plate left": "stub through the bearing in the plate",
+    "pivot collar left": "collar on the stub"
+   }
+  },
+  {
+   "name": "flywheel guard side left",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    3.6,
+    0.2,
+    2.2
+   ],
+   "at": [
+    3.16,
+    3.87,
+    2.89
+   ],
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "basis": "assumed",
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "flywheel guard side right",
+   "group": "printed",
+   "shape": "box",
+   "size": [
+    3.6,
+    0.2,
+    2.2
+   ],
+   "at": [
+    3.16,
+    -3.87,
+    2.89
+   ],
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "basis": "assumed",
+   "moves": [
+    "launcher",
+    "chassis"
+   ]
+  },
+  {
+   "name": "flywheel rim ring left (printed, 40 g)",
+   "group": "printed",
+   "shape": "cyl",
+   "d": 3.54,
+   "len": 0.6,
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "at": [
+    3.9026,
+    2.0,
+    2.6198200000000003
+   ],
+   "basis": "assumed",
+   "moves": [
+    "launcher",
+    "chassis"
+   ],
+   "ok_with": {
+    "flywheel left (90 mm traction)": "ring bolted to the wheel face"
+   }
+  },
+  {
+   "name": "flywheel rim ring right (printed, 40 g)",
+   "group": "printed",
+   "shape": "cyl",
+   "d": 3.54,
+   "len": 0.6,
+   "rot": [
+    0,
+    -70,
+    0
+   ],
+   "at": [
+    3.9026,
+    -2.0,
+    2.6198200000000003
+   ],
+   "basis": "assumed",
+   "moves": [
+    "launcher",
+    "chassis"
+   ],
+   "ok_with": {
+    "flywheel right (90 mm traction)": "ring bolted to the wheel face"
+   }
+  },
+  {
+   "name": "path ball (one ball, every step of its path)",
+   "group": "ball",
+   "shape": "sphere",
+   "d": 2.8,
+   "at": [
+    -0.45116000000000067,
+    0.0,
+    12.3232
+   ],
+   "basis": "sourced",
+   "moves": [
+    "path"
+   ],
+   "color": "#ffaa00"
   }
  ],
  "poses": {
-  "start": {},
+  "start": {
+   "hide": [
+    "path ball (one ball, every step of its path)"
+   ]
+  },
   "score_low": {
    "moves": {
     "launcher": {
@@ -1584,7 +1729,10 @@
       4.5
      ]
     }
-   }
+   },
+   "hide": [
+    "path ball (one ball, every step of its path)"
+   ]
   },
   "score_high": {
    "moves": {
@@ -1600,7 +1748,10 @@
       4.5
      ]
     }
-   }
+   },
+   "hide": [
+    "path ball (one ball, every step of its path)"
+   ]
   },
   "full": {
    "moves": {
@@ -1616,7 +1767,10 @@
       4.5
      ]
     }
-   }
+   },
+   "hide": [
+    "path ball (one ball, every step of its path)"
+   ]
   },
   "score_half_low": {
    "moves": {
@@ -1632,7 +1786,10 @@
       4.5
      ]
     }
-   }
+   },
+   "hide": [
+    "path ball (one ball, every step of its path)"
+   ]
   },
   "score_half_high": {
    "moves": {
@@ -1648,7 +1805,10 @@
       4.5
      ]
     }
-   }
+   },
+   "hide": [
+    "path ball (one ball, every step of its path)"
+   ]
   },
   "park_half": {
    "moves": {
@@ -1659,7 +1819,10 @@
       0
      ]
     }
-   }
+   },
+   "hide": [
+    "path ball (one ball, every step of its path)"
+   ]
   },
   "park": {
    "moves": {
@@ -1670,7 +1833,115 @@
       0
      ]
     }
-   }
+   },
+   "hide": [
+    "path ball (one ball, every step of its path)"
+   ]
+  },
+  "path_1_top": {
+   "moves": {
+    "path": {
+     "move": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "hide": [
+    "pre-load 4"
+   ]
+  },
+  "path_2_channel": {
+   "moves": {
+    "path": {
+     "move": [
+      2.2255800000000003,
+      0,
+      -3.5616
+     ]
+    }
+   },
+   "hide": [
+    "pre-load 2",
+    "pre-load 3",
+    "pre-load 4"
+   ]
+  },
+  "path_3_gate": {
+   "moves": {
+    "path": {
+     "move": [
+      3.3913600000000006,
+      0,
+      -5.4272
+     ]
+    }
+   },
+   "hide": [
+    "pre-load 1 (nip)",
+    "pre-load 2",
+    "pre-load 3",
+    "pre-load 4"
+   ]
+  },
+  "path_4_nip": {
+   "moves": {
+    "path": {
+     "move": [
+      4.451160000000001,
+      0,
+      -7.1232
+     ]
+    },
+    "gate": {
+     "rot": [
+      0,
+      -35,
+      0
+     ],
+     "about": [
+      0.9,
+      0,
+      4.4
+     ]
+    }
+   },
+   "hide": [
+    "pre-load 1 (nip)",
+    "pre-load 2",
+    "pre-load 3",
+    "pre-load 4"
+   ]
+  },
+  "path_5_exit": {
+   "moves": {
+    "path": {
+     "move": [
+      9.81916,
+      0,
+      1.836800000000001
+     ]
+    },
+    "gate": {
+     "rot": [
+      0,
+      -35,
+      0
+     ],
+     "about": [
+      0.9,
+      0,
+      4.4
+     ]
+    }
+   },
+   "hide": [
+    "pre-load 1 (nip)",
+    "pre-load 2",
+    "pre-load 3",
+    "pre-load 4"
+   ]
   }
  }
 }

@@ -37,7 +37,7 @@
    "spec": "REV-41-1600",
    "ratio": 2.897,
    "needs_rpm": 1272,
-   "needs_nm": 0.041
+   "needs_nm": 0.054
   }
  ],
  "servos": [
@@ -48,7 +48,7 @@
    "spec": "REV-41-3334",
    "ratio": 3,
    "needs_rpm": 2,
-   "needs_nm": 0.93
+   "needs_nm": 1.0
   },
   {
    "job": "magazine escapement gate — single-ball release onto the flywheel nip; holds position between shots",
@@ -217,9 +217,9 @@
    "grams": 25
   },
   {
-   "what": "flywheel guard shroud halves (R202.I nip guard: covers both rims except the exit throat)",
-   "qty": 2,
-   "grams": 55
+   "what": "flywheel guard: one removable rear plate (2 thumb screws) and two side covers, assumed; the nip and the front stay open by design (R202.I risk)",
+   "qty": 3,
+   "grams": 37
   },
   {
    "what": "robot sign plates (R401: >=6.5 x 2.5 in, on adjacent faces >=90 deg apart)",
@@ -265,6 +265,11 @@
    "what": "fuse holder (20 A in-line, rear deck)",
    "qty": 1,
    "grams": 5
+  },
+  {
+   "what": "flywheel rim rings (printed PETG, bolted to each wheel's front face; raise the rim mass about 1.8x, see needs.py)",
+   "qty": 2,
+   "grams": 40
   }
  ],
  "software": [
@@ -274,11 +279,13 @@
   "end-of-match: all outputs zeroed at 0:00 (match-47 — no powered movement after TELEOP); the parked robot holds position by static friction with brakes released [A]",
   "ARMED gating: the gate may open only when the spin-up dwell is complete AND elevation is at the shoot preset AND battery voltage is above a bench-set threshold (hub ADC [A]); per-shot duty-compensation table for feed sag (bench-tuned); upgrade to measured RPM if the launcher motors' encoders prove SDK-accessible (not in the workspace — day-one probe)",
   "elevation presets as servo angles (shoot 70 deg [C]; recovery window at fixed design speed 64.5..75.5 deg [C/A]) plus driver trim",
-  "single-ball gate: pawl opens only while ARMED; per-shot open timing tuned on the bench; jam clears on DS buttons — gate cycle with wheels off, and a 0.5 s wheel purge with the gate closed (driving review #3)",
+  "single-ball gate: pawl opens only while ARMED; per-shot open timing tuned on the bench; jam clears on DS buttons: cycle-gate (wheels off, frees a ball hanging at the pawl) and purge (0.5 s wheel run with the gate closed). A purged ball is not counted: PURGED shows on the DS and the driver checks the tiles and the well after each jam. No software reverse is designed (no trigger). Power-off clearing of a ball between the wheels: the rear guard plate comes off with two thumb screws, and the exit throat is open to the hand with the switch off",
   "FIRED counter (auto-increments on gate open) vs CONFIRMED count (driver presses a DS button after visually seeing the ball enter the CELL); magazine fill is NOT sensed; counters capped at 4 (match-51), launcher and gate disabled after the last shot and during park driving; all indicators, counters and the voltage readout live on the DS app only (robot-157)",
-  "driver 'hive moved' button: locks the launcher out for the rest of the match (procedure: stop firing, drive to the zone, park and hold); residue already in the CELL still scores at match end (score-24) — our own 4 shots can tip a low-threshold hive (gaps #1/#2)",
+  "driver 'HIVE MOVED' button: locks the launcher out for the rest of the match and shows LOCKED on the DS; the one procedure is stop firing, drive to the zone, park and hold (no realign-and-resume: the up CELL can switch sides and the launch spot moves, gaps #2). Residue already in the CELL still scores at match end (score-24); our own 4 shots can tip a low-threshold hive (gaps #1/#2)",
   "end-of-match cutoff: no launches after a computed time so residue can come to rest before 0:00 (score-24); cutoff tuned in practice",
-  "no vision: aim by event-visible references — back onto the -Y wall inner face (centre lands 0.5 in aft of the design spot) and the midpoint of seams X=-24 & 0 (0.75 in off the hive centreline, absorbed by the +/-8.6 in lateral mouth margin); secondary check seam Y=-48; gym floor marks are practice-only (AprilTags move with the hive, gaps #11)"
+  "no vision: aim by event-visible references — back onto the -Y wall inner face (centre lands 0.5 in aft of the design spot) and the midpoint of seams X=-24 & 0 (0.75 in off the hive centreline, absorbed by the +/-8.6 in lateral mouth margin); secondary check seam Y=-48; gym floor marks are practice-only (AprilTags move with the hive, gaps #11)",
+  "DS READY light (rev 5): green only when the flywheels have had the spin-up dwell, the elevation is at the 70 deg preset, the gate is ARMED and the battery is above the bench threshold; otherwise a red reason on the DS (SPIN, PRESET, VOLTS or LOCKED). Encoder-free: spin-up is a timed dwell, so READY is a timer and a voltage check, not a measured speed",
+  "launch speed trim on the DS (rev 5): ±2 % steps, up to ±8 % from the bench-tuned speed, chosen per ball by the driver after each shot's CONFIRMED result; the trim moves the per-shot duty table only; the flight table is the reference for the range (see flight.json). Trim is the answer to the ball-to-ball and drag spread that the bench cannot remove"
  ],
  "airborne": true
 }

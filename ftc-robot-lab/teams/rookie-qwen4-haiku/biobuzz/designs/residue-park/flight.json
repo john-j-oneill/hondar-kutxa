@@ -1,27 +1,27 @@
 {
  "shots": [
   {
-   "name": "preset 64.5 deg",
+   "name": "preset 70, trim -2 % (231 in/s)",
    "piece": "pollen",
    "target": "cell",
-   "height_in": 4.6,
-   "angle_deg": 64.5,
-   "speed_in_s": 236.0,
+   "height_in": 5.2,
+   "angle_deg": 70,
+   "speed_in_s": 231.3,
    "ahead_in": 3.5,
-   "behind_in": 11.47,
+   "behind_in": 11.5,
    "stands": [
     {
      "name": "design spot, rear 0.5 in off the wall",
-     "x": 11.97
+     "x": 12.0
     },
     {
      "name": "1 in toward the hive",
-     "x": 12.97
+     "x": 13.0
     }
    ]
   },
   {
-   "name": "preset 70 deg",
+   "name": "preset 70, trim 0 (236 in/s)",
    "piece": "pollen",
    "target": "cell",
    "height_in": 5.2,
@@ -41,7 +41,47 @@
    ]
   },
   {
-   "name": "preset 75.5 deg",
+   "name": "preset 70, trim +2 % (241 in/s)",
+   "piece": "pollen",
+   "target": "cell",
+   "height_in": 5.2,
+   "angle_deg": 70,
+   "speed_in_s": 240.7,
+   "ahead_in": 3.5,
+   "behind_in": 11.5,
+   "stands": [
+    {
+     "name": "design spot, rear 0.5 in off the wall",
+     "x": 12.0
+    },
+    {
+     "name": "1 in toward the hive",
+     "x": 13.0
+    }
+   ]
+  },
+  {
+   "name": "preset 64.5 (236 in/s)",
+   "piece": "pollen",
+   "target": "cell",
+   "height_in": 4.6,
+   "angle_deg": 64.5,
+   "speed_in_s": 236.0,
+   "ahead_in": 3.5,
+   "behind_in": 11.47,
+   "stands": [
+    {
+     "name": "design spot, rear 0.5 in off the wall",
+     "x": 11.97
+    },
+    {
+     "name": "1 in toward the hive",
+     "x": 12.97
+    }
+   ]
+  },
+  {
+   "name": "preset 75.5 (236 in/s)",
    "piece": "pollen",
    "target": "cell",
    "height_in": 5.8,

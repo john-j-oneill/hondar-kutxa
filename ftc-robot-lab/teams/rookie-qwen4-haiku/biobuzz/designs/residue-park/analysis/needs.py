@@ -61,7 +61,9 @@ V_MUZZLE_IN_S = 236.0          # [C] flight.py (mid drag): the 70 deg window is 
 TRACTION_R_IN = 90 / 2 / 25.4  # [S] 90 mm Traction Wheel, r 1.772 in
 RIM_RPM = V_MUZZLE_IN_S / (2 * math.pi * TRACTION_R_IN) * 60             # [C] no-slip rim speed
 WHEEL_MASS = 0.10              # [A] one 90 mm traction wheel, rim plus hub (no weight in the workspace)
-WHEEL_J = 0.5 * WHEEL_MASS * (TRACTION_R_IN * IN) ** 2 * 1.2            # [C] disk, +20 % hub and boss
+RING_MASS = 0.04               # [A] printed rim ring on each wheel's front face (rev 5; PETG, ~40 g)
+WHEEL_MASS_TOTAL = WHEEL_MASS + RING_MASS
+WHEEL_J = 0.5 * WHEEL_MASS_TOTAL * (TRACTION_R_IN * IN) ** 2 * 1.2        # [C] disk with its ring, +20 % hub and boss
 ROTOR_J = 2e-6                 # [A] HD Hex rotor inertia (not in the workspace)
 I_FLY = WHEEL_J + ROTOR_J * RATIO_LAUNCH ** 2                             # [C] one wheel plus its rotor, at the flywheel
 # (rev 4: one wheel per motor; the ball's energy is shared between the two wheels)
@@ -99,7 +101,9 @@ CARRIAGE = [
     ("flywheel motor left, UltraPlanetary + HD Hex, 1 cartridge [A 0.35 kg]", 0.35, BEAR),
     ("flywheel motor right, same", 0.35, BEAR),
     ("traction wheel left [A 0.10 kg]", 0.10, W),
+    ("flywheel rim ring left [A 0.04 kg]", RING_MASS, W),
     ("traction wheel right [A 0.10 kg]", 0.10, W),
+    ("flywheel rim ring right [A 0.04 kg]", RING_MASS, W),
     ("flywheel guard shroud, 2 x 55 g [printed list]", 0.110, W),
     ("flywheel hubs, 2 x 25 g [printed list]", 0.050, W),
     ("carriage and servo mount, 2 x 90 g [printed list]", 0.180, (0.9, 5.2)),

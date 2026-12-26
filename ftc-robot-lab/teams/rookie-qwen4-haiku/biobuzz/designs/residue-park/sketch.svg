@@ -129,7 +129,7 @@
 <text x="516.0" y="398.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">elevation servo REV-41-3334 [S], 3:1 gear, turns the whole</text>
 <text x="516.0" y="411.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">carriage about pivot P; shoot preset 70°,</text>
 <text x="516.0" y="424.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">trim window 64.5..75.5° [C/A]; dashed =</text>
-<text x="516.0" y="437.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">extreme poses; tilt floor 52.5° ≥ 45° [C]</text>
+<text x="516.0" y="437.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">extreme poses; NO hard stop yet [open]</text>
 <line x1="514.0" y1="428.0" x2="565.0" y2="412.0" stroke="#888" stroke-width="0.8"/>
 <text x="516.0" y="450.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">module box Y −0.1..5.2, Z 0.85..5.0 [C/A]; the</text>
 <text x="516.0" y="463.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#111">ball crosses front face at Z 12.3 / 14.4 /</text>
@@ -163,7 +163,7 @@
 <line x1="532.0" y1="633.0" x2="560.0" y2="633.0" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
 <text x="568.0" y="636.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">carriage sweep extremes + muzzle arc; pivot crosshair [C/A]</text>
 <rect x="532.0" y="642.0" width="28.0" height="10.0" fill="none" stroke="#060" stroke-width="1" stroke-dasharray="4,3"/>
-<text x="568.0" y="651.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">module box [C/A]; blue dashed circle = wheel guard [A]</text>
+<text x="568.0" y="651.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">module box [C/A]; blue dashed circle = wheel + guard [A]</text>
 <circle cx="546.0" cy="662.0" r="5.6" fill="#ffd" stroke="#a80" stroke-width="1"/>
 <text x="568.0" y="666.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">POLLEN Ø2.8 nominal ±0.15 [gaps #5] — drawn true size</text>
 <text x="532.0" y="683.0" font-family="sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#111">side view: magazine at true 58° design tilt; flywheels side by side along X̂</text>

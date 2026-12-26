@@ -298,7 +298,7 @@ label(516, 312, ["magazine: 4 pre-loads [S]; true-58° channel,",
 label(516, 398, ["elevation servo REV-41-3334 [S], 3:1 gear, turns the whole",
                  "carriage about pivot P; shoot preset 70°,",
                  "trim window 64.5..75.5° [C/A]; dashed =",
-                 "extreme poses; tilt floor 52.5° ≥ 45° [C]"],
+                 "extreme poses; NO hard stop yet [open]"],
       anchor="end", lead=(514, 428, LX(PIVOT[0]), LZ(PIVOT[1])))
 label(516, 450, ["module box Y −0.1..5.2, Z 0.85..5.0 [C/A]; the",
                  "ball crosses front face at Z 12.3 / 14.4 /",
@@ -334,7 +334,7 @@ rect(lx + 12, lyy - 9, 28, 10, "#8b0000", "#500", 1); label(lx + 48, lyy, ["up C
 lyy += 15
 line(lx + 12, lyy - 3, lx + 40, lyy - 3, "#999", 1, dash="4,3"); label(lx + 48, lyy, ["carriage sweep extremes + muzzle arc; pivot crosshair [C/A]"], size=9)
 lyy += 15
-rect(lx + 12, lyy - 9, 28, 10, "none", "#060", 1, dash="4,3"); label(lx + 48, lyy, ["module box [C/A]; blue dashed circle = wheel guard [A]"], size=9)
+rect(lx + 12, lyy - 9, 28, 10, "none", "#060", 1, dash="4,3"); label(lx + 48, lyy, ["module box [C/A]; blue dashed circle = wheel + guard [A]"], size=9)
 lyy += 15
 circle(lx + 26, lyy - 4, BALL_R_PX, "#ffd", "#a80", 1); label(lx + 48, lyy, ["POLLEN Ø2.8 nominal ±0.15 [gaps #5] — drawn true size"], size=9)
 lyy += 17
