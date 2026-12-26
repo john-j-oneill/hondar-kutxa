@@ -1,23 +1,35 @@
 # hive-tips: layout (blocky model)
 
 Source: `layout.json`, checked with `python3 scripts/layout.py teams/rookie-qwen4-haiku/biobuzz/designs/hive-tips games/biobuzz`
-(**0 problems**; `clashes.json` is empty). Poses: start, full (S1 gate open), pickup_halfway, pickup, repark_halfway, spot_B.
-Field placed as in `games/biobuzz/field.md`; the robot's origin is its start centre, with its tail touching the audience wall at the start.
+(**0 problems**; `clashes.json` empty). Frame: x forward, y left, z up; origin at the start centre, tail on the audience wall.
+Poses: start, full (S1 blade open), pickup_halfway, pickup, repark_halfway, spot_B, handover_mouth, handover_port.
 
-## What fits
+## Size
 
-- Start box: 17.00 long, 17.59 wide, 16.89 high in, against the 18 in cube. Closest: width, 0.41 in spare. The concept declares 17.6 × 17.0 × 17.0. Size sources: `concept.json` (sourced via robot-13 to 15).
-- Max envelope (18 × 24 × 29): every pose fits, with the same bounding box as start.
-- Four POLLEN in the magazine: 2.8 in ball spacing, column walls 11.6 in long, balls clear the walls by 0.175 in per side. Leftover above the fourth ball is about 0.3 in, so a fifth cannot seat.
-- Park: tail on the audience wall, nose 36 in from the up-CELL lower edge (concept 35.5 in). No overlap with the hive.
-- Pickup: the ball sits at its contact with the grip wheel (1.9 in from the axle = 1.4 ball + 0.5 wheel), and clears the intake shaft and the funnel halves.
+- Start: 17.00 long, 17.59 wide, 17.17 high in (declared 17.6 × 17.0 × 17.3). Inside the 18 in start cube.
+- Every pose fits the 18 × 24 × 29 envelope.
 
-## Faults found in the first layout and how each was fixed
+## Magazine, chute and hand-overs (K5)
 
-1. **Gate swing into the launcher (full pose).** A hinged blade at the column outlet swings either into the launcher (outside) or into the column (where the balls sit); no hinge placement avoids both. **Fixed:** S1 is a sliding blade across the column outlet, moved 3.6 in to the −Y side for a pulse (`full` pose). Servo moved to (2.5, −7.2, 7.0) on the −Y side, horn at its output. The 2.3 in crank and pushrod are **not modelled**.
-2. **Nose sign inside the FLOWER at pickup (0.72 cu in).** **Fixed:** the sign is now on the top face (2.5 × 6.5 × 0.1 in at X −7.2, Z 16.65) on a 0.6 in post standing on the deck plate. The left side sign is unchanged. Both faces are adjacent and 90° apart.
-3. **Graze: magazine front wall on the ball on the flywheel (0.03 cu in, full pose).** **Fixed:** the whole column (walls, cap, blade, balls 1–4) moved 0.4 in up-back along its axis. The cap top rises to 16.9 in (bounding box), still under 17 in.
-4. **Graze: intake shaft on the picked-up ball (0.03 cu in, pickup poses).** The ball had penetrated the grip wheel (centre 1.3 in from the axle, contact is 1.9 in). **Fixed:** the ball is at contact, X 9.5. The `ok_with` key for the shaft named a part that does not exist (`intake wheel`); corrected to `intake grip wheel`. No allowance was added to hide a clash.
+- Column: walls 12.0 in along a 45° axis; four balls at 2.8 in pitch (worst-case band 11.8 in) inside 12.0; cap top 17.2 in.
+- Feed: the chute is a 4 in wide channel, 15 in long, parallel to the column, at Y +4 — beside the launcher wheel (Y ±0.5) and backplate (Y ±1.5), and outside the column's side walls. Its top end sits over a side feed port (column wall L cut at column t 9–12).
+- Balls at each hand-over (group `ball`, shown only in their pose):
+  1. **FLOWER → intake:** `pollen in grip` at contact with the grip wheel (X 9.5, 1.9 in from the axle), pose `pickup`.
+  2. **Intake wheel → chute mouth: NOT RESOLVED.** `ball at chute mouth` (X 8.0, Y 4.0, Z 5.6), pose `handover_mouth`. The mouth is 4 in to the side and about 4 in above the grip wheel axle (ball centres about 5.7 in apart). No printed jog fits between the wheel, backplate, funnel halves and the pickup ball. This is the open fault; the layout shows no clash because no part bridges the gap.
+  3. **Chute → column:** `ball at feed port` (column t 10.5, offset −0.3, Y 0.5), pose `handover_port`.
+  4. **Column → flywheel:** `ball on wheel` (X 6.0, Z 7.17), pose `full` after the blade opens.
+  5. **Flywheel → CELL:** flight, see `flight.json` (release at the hood lip, X 7.2, Z 7.2 in).
+
+## Fault fixes this round
+
+- **Gate crank:** 2.55 in crank gives 3.6 in of slide at 90° (chord 2 × 2.55 × sin 45°); the blade slides 3.6 in to −Y in `full`.
+- **Release point:** hood lip X 7.2 in from the robot centre, Z 7.2 in. Setpoint 228 in/s (flight.py, `flight.json`).
+- **Sign panel:** top sign 3.0 × 6.5 × 0.1 in at X −6.9, Z 16.65, on a 0.6 in post at (−7.5, 3.5, 9.9) standing on the deck plate; side sign 6.5 × 0.1 × 3.0 in (R403 margin).
+- **Switch:** REV-31-1387 on the rear panel at Z 7.5 in (plate Z 5–10), above the 4 in audience wall.
+- **S2 servo and arm: removed** (driving review). The clear door is the jam access.
+- **Clear door:** removable side panel on the chute's outer side (Y 5.9), two fasteners; nothing hinges.
+- **Pickup ball:** at contact (earlier fix).
+- **Closed blade:** at the outlet bottom (t −0.11), 0.1 in below the walls.
 
 ## Joints allowed by `ok_with` (real joints, not clashes)
 
@@ -25,26 +37,22 @@ Field placed as in `games/biobuzz/field.md`; the robot's origin is its start cen
 - Intake shaft into the intake grip wheel hub, and through the funnel wall (scoop half L).
 - S1 horn on the S1 servo output.
 
-## Parts the layout placed for the concept (positions decided in concept.md, "Positions for the parts the layout placed")
+## Parts placed for the concept (positions decided in concept.md, "Positions for the parts the layout placed")
 
-- Omni wheels ×4 with brackets and axles: accepted at X ±5.2, Y ±8.4. Bracket fixing to the chassis is not modelled.
-- Side rails, drive mounts, drive motors and grip wheels: accepted.
-- Flywheel backplate (ball rest) at X 4.0, Z 4.2: accepted.
-- S1 position: changed (see fault 1).
-- S2 servo and sweep arm at Z 8: accepted.
-- Intake ramp folded into the funnel halves: accepted (no separate part).
-- Gate housing: not modelled; the blade and the magazine floor make the outlet.
-- Top-sign post: new, at (−7.5, 3.5, 9.9), standing on the deck plate. The switch plate and hub are unchanged.
+- Omni wheels ×4, brackets and axles; side rails; drive mounts; flywheel backplate: accepted as placed.
+- S1: sliding blade on −Y (changed; pushrod not modelled). Gate housing: none.
+- Intake ramp: folded into the funnel halves (funnel halves now at Y ±1.9, outboard of the ball path).
+- Top-sign post: new. Switch plate: moved to Z 5–10.
 
-## Turn between park and pickup (not in the first concept text)
+## Turn between park and pickup
 
-The park faces the field with the launcher at the nose. To reach the FLOWER the robot turns 180° on the way (`pickup_halfway` at 90°, `pickup` at 180°), and turns back 180° for the next launch (`repark_halfway` at 0°). Cycle-time effect: about 2.6 s per collect-and-launch trip (assumed; 0.64 s per 180° turn at no load, computed). It is now in concept.md.
+`pickup_halfway` at 90° and `pickup` at 180°; `repark_halfway` back to 0°. About 2.6 s per collect-and-launch trip (assumed). In concept.md.
 
 ## Depends on placeholders
 
-- FLOWER position is approximate (±1 to 2 in, gaps #9); the pickup poses depend on it.
-- Field walls: height 4 in and thickness 0.5 in are assumed (not in the field notes).
-- Servo ears (2.15 in tip to tip), intake wheel (1 in), magazine wall thickness (0.2 in), 2.8 in ball, and the sign post and servo positions are assumed or ball-variable.
-- The S1 pushrod, S1 slide guides and the omni bracket fixing are not modelled.
+- FLOWER position is approximate (±1 to 2 in, gaps #9).
+- Field walls: height 4 in and thickness 0.5 in are assumed.
+- Servo ears, intake wheel (1 in), magazine wall thickness (0.2 in), 2.8 in ball, the sign post, the S1 servo position, and the pushrod (not modelled) are assumed.
+- The omni bracket fixing to the chassis and the S1 slide guides are not modelled.
 
-A clean result is not a proof that the mechanism works. Nothing here tests gate force, pull-out, launch speed or the turn time.
+A clean result is not a proof that the mechanism works. Nothing here tests the intake-to-chute hand-over, gate force, pull-out, launch speed or turn time.

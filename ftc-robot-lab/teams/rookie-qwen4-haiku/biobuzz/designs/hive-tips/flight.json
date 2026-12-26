@@ -1,5 +1,5 @@
 {"shots": [
-  {"name": "CELL at the hood angle", "piece": "pollen", "target": "cell", "height_in": 5.5, "angle_deg": 68, "speed_in_s": 236,
-   "ahead_in": 0, "behind_in": 17.5,
-   "stands": [{"name": "tail to wall", "x": 17.5}, {"name": "3-in gap", "x": 20}]}
+  {"name": "CELL at the hood angle", "piece": "pollen", "target": "cell", "height_in": 7.2, "angle_deg": 68, "speed_in_s": 228,
+   "ahead_in": 0.6, "behind_in": 15.7,
+   "stands": [{"name": "tail to wall", "x": 15.7}, {"name": "3-in gap", "x": 18.7}]}
 ]}

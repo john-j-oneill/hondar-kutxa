@@ -581,7 +581,7 @@
    "shape": "box",
    "at": [
     8.0,
-    0.75,
+    1.9,
     2.6
    ],
    "basis": "assumed",
@@ -601,7 +601,7 @@
    "shape": "box",
    "at": [
     8.0,
-    -0.75,
+    -1.9,
     2.6
    ],
    "basis": "assumed",
@@ -637,20 +637,20 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    2.3,
-    3.6,
-    8.1
+    1.588,
+    4.0,
+    9.771
    ],
    "basis": "computed",
    "color": "#e9a23b",
    "size": [
     14.977,
-    3.2,
+    4.0,
     0.2
    ],
    "rot": [
     0,
-    -124.11,
+    -135,
     0
    ],
    "moves": [
@@ -662,9 +662,9 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    2.797,
-    1.9,
-    8.437
+    2.083,
+    2.1,
+    10.265
    ],
    "basis": "computed",
    "color": "#e9a23b",
@@ -675,7 +675,7 @@
    ],
    "rot": [
     0,
-    -124.11,
+    -135,
     0
    ],
    "moves": [
@@ -687,9 +687,9 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    2.797,
-    5.3,
-    8.437
+    2.083,
+    5.9,
+    10.265
    ],
    "basis": "computed",
    "color": "#e9a23b",
@@ -700,7 +700,7 @@
    ],
    "rot": [
     0,
-    -124.11,
+    -135,
     0
    ],
    "moves": [
@@ -712,20 +712,20 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    -0.033,
+    0.888,
     1.675,
-    11.533
+    10.612
    ],
    "basis": "computed",
    "color": "#e9a23b",
    "size": [
-    11.6,
+    9.0,
     0.2,
     3.55
    ],
    "rot": [
     0,
-    -135.0,
+    -135,
     0
    ],
    "moves": [
@@ -737,20 +737,20 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    -0.033,
+    -0.173,
     -1.675,
-    11.533
+    11.673
    ],
    "basis": "computed",
    "color": "#e9a23b",
    "size": [
-    11.6,
+    12.0,
     0.2,
     3.55
    ],
    "rot": [
     0,
-    -135.0,
+    -135,
     0
    ],
    "moves": [
@@ -762,20 +762,20 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    1.151,
+    1.012,
     0.0,
-    12.717
+    12.857
    ],
    "basis": "computed",
    "color": "#e9a23b",
    "size": [
-    11.6,
+    12.0,
     3.15,
     0.2
    ],
    "rot": [
     0,
-    -135.0,
+    -135,
     0
    ],
    "moves": [
@@ -787,20 +787,20 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    -1.217,
+    -0.296,
     0.0,
-    10.349
+    9.428
    ],
    "basis": "computed",
    "color": "#e9a23b",
    "size": [
-    11.6,
+    9.0,
     3.15,
     0.2
    ],
    "rot": [
     0,
-    -135.0,
+    -135,
     0
    ],
    "moves": [
@@ -812,9 +812,9 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    -4.205,
+    -4.486,
     0.0,
-    15.705
+    15.986
    ],
    "basis": "computed",
    "color": "#e9a23b",
@@ -825,7 +825,7 @@
    ],
    "rot": [
     0,
-    -135.0,
+    -135,
     0
    ],
    "moves": [
@@ -837,9 +837,9 @@
    "group": "printed",
    "shape": "box",
    "at": [
-    4.139,
+    4.148,
     0.0,
-    7.361
+    7.352
    ],
    "basis": "assumed",
    "color": "#e9a23b",
@@ -907,9 +907,9 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    3.008,
+    2.939,
     0.0,
-    8.492
+    8.561
    ],
    "basis": "sourced",
    "color": "#ffd60a",
@@ -923,9 +923,9 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    1.028,
+    0.959,
     0.0,
-    10.472
+    10.541
    ],
    "basis": "sourced",
    "color": "#ffd60a",
@@ -939,9 +939,9 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    -0.952,
+    -1.021,
     0.0,
-    12.452
+    12.521
    ],
    "basis": "sourced",
    "color": "#ffd60a",
@@ -955,13 +955,45 @@
    "group": "ball",
    "shape": "sphere",
    "at": [
-    -2.932,
+    -3.001,
     0.0,
-    14.432
+    14.501
    ],
    "basis": "sourced",
    "color": "#ffd60a",
    "d": 2.8,
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "ball at chute mouth",
+   "group": "ball",
+   "shape": "sphere",
+   "d": 2.8,
+   "at": [
+    8.016,
+    4.0,
+    5.606
+   ],
+   "basis": "sourced",
+   "color": "#ffd60a",
+   "moves": [
+    "body"
+   ]
+  },
+  {
+   "name": "ball at feed port",
+   "group": "ball",
+   "shape": "sphere",
+   "d": 2.8,
+   "at": [
+    -3.355,
+    0.5,
+    14.855
+   ],
+   "basis": "sourced",
+   "color": "#ffd60a",
    "moves": [
     "body"
    ]
@@ -983,53 +1015,13 @@
    ]
   },
   {
-   "name": "S2 jam servo",
-   "group": "servo",
-   "shape": "box",
-   "at": [
-    0.5,
-    5.8,
-    8.0
-   ],
-   "basis": "assumed",
-   "color": "#2255aa",
-   "size": [
-    2.15,
-    0.79,
-    1.72
-   ],
-   "moves": [
-    "body"
-   ]
-  },
-  {
-   "name": "S2 sweep arm",
-   "group": "printed",
-   "shape": "box",
-   "at": [
-    3.6,
-    5.8,
-    8.0
-   ],
-   "basis": "assumed",
-   "color": "#e9a23b",
-   "size": [
-    4.0,
-    0.2,
-    0.4
-   ],
-   "moves": [
-    "body"
-   ]
-  },
-  {
    "name": "switch plate (rear panel)",
    "group": "printed",
    "shape": "box",
    "at": [
     -8.375,
     0,
-    5.7
+    7.5
    ],
    "basis": "assumed",
    "color": "#e9a23b",
@@ -1049,7 +1041,7 @@
    "at": [
     -7.5,
     0,
-    3.82
+    7.5
    ],
    "basis": "sourced",
    "color": "#2a9d8f",
@@ -1127,14 +1119,14 @@
    "group": "sign",
    "shape": "box",
    "at": [
-    -7.2,
-    0.0,
+    -6.9,
+    0,
     16.65
    ],
    "basis": "assumed",
    "color": "#ffffff",
    "size": [
-    2.5,
+    3.0,
     6.5,
     0.1
    ],
@@ -1156,7 +1148,7 @@
    "size": [
     6.5,
     0.1,
-    2.5
+    3.0
    ],
    "moves": [
     "body"
@@ -1433,7 +1425,9 @@
    "moves": {},
    "hide": [
     "pollen in grip",
-    "ball on wheel"
+    "ball on wheel",
+    "ball at chute mouth",
+    "ball at feed port"
    ]
   },
   "full": {
@@ -1458,7 +1452,9 @@
    },
    "hide": [
     "ball 1",
-    "pollen in grip"
+    "pollen in grip",
+    "ball at chute mouth",
+    "ball at feed port"
    ]
   },
   "pickup_halfway": {
@@ -1483,7 +1479,9 @@
    },
    "hide": [
     "ball 4",
-    "ball on wheel"
+    "ball on wheel",
+    "ball at feed port",
+    "ball at chute mouth"
    ]
   },
   "pickup": {
@@ -1508,7 +1506,9 @@
    },
    "hide": [
     "ball 4",
-    "ball on wheel"
+    "ball on wheel",
+    "ball at feed port",
+    "ball at chute mouth"
    ]
   },
   "repark_halfway": {
@@ -1534,7 +1534,9 @@
    "hide": [
     "ball 1",
     "pollen in grip",
-    "ball on wheel"
+    "ball on wheel",
+    "ball at chute mouth",
+    "ball at feed port"
    ]
   },
   "spot_B": {
@@ -1560,7 +1562,33 @@
    "hide": [
     "ball 1",
     "pollen in grip",
-    "ball on wheel"
+    "ball on wheel",
+    "ball at chute mouth",
+    "ball at feed port"
+   ]
+  },
+  "handover_mouth": {
+   "moves": {},
+   "hide": [
+    "ball 1",
+    "ball 2",
+    "ball 3",
+    "ball 4",
+    "pollen in grip",
+    "ball on wheel",
+    "ball at feed port"
+   ]
+  },
+  "handover_port": {
+   "moves": {},
+   "hide": [
+    "ball 1",
+    "ball 2",
+    "ball 3",
+    "ball 4",
+    "pollen in grip",
+    "ball on wheel",
+    "ball at chute mouth"
    ]
   }
  }

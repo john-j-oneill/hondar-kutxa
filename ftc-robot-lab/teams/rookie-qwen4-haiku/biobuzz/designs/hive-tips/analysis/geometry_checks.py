@@ -45,10 +45,10 @@ CAP_TOP = 0.3                           # [assumed] printed cap thickness above 
 BED_MM = 256.0                          # [sourced] printer.json, Bambu P2S bed
 GATE_Z = 7.0                            # [assumed] magazine gate exit height above tiles
 HOOD_ANG = 68.0                         # [assumed] fixed hood exit elevation, deg
-HOOD_Z = 5.5                            # [assumed] hood exit lip height (flywheel axle Z=3.5)
+HOOD_Z = 7.2                            # [computed] release height: ball centre at the hood lip (layout.json, K5)
 PARK_CY = -63.0                         # [computed] robot centre Y when tail touches wall
 NOSE_Y = PARK_CY + ROBOT_L / 2          # [computed] hood/nose Y at that park
-HOOD_Y = NOSE_Y                         # [assumed] conservative: exit measured at nose
+HOOD_Y = -56.3                          # [computed] hood lip: robot X 7.2 in from centre + 8.5 to the wall (layout.json, K5)
 
 def plane_z(y):                         # opening plane through both sourced edges
     return EDGE_LO_Z + (EDGE_HI_Z - EDGE_LO_Z) / (EDGE_HI_Y - EDGE_LO_Y) * (y - EDGE_LO_Y)
@@ -182,7 +182,7 @@ for nose in (NOSE_Y, -52.0):        # wall park and 3-in-gap park
 print("\n== 5. SHOOTING WINDOW (point-mass, no drag; gaps #8) ==")
 v_lo = v_for_crossing(EDGE_LO_Y, HOOD_ANG, HOOD_Y, HOOD_Z)   # crosses lower edge
 v_hi = v_for_crossing(EDGE_HI_Y, HOOD_ANG, HOOD_Y, HOOD_Z)   # crosses upper edge
-V_SET = 236     # chosen with scripts/flight.py (flight.json): in for least and middle drag at both stands; the point-mass window midpoint was 222
+V_SET = 228     # chosen with scripts/flight.py (flight.json, K5 release): in for least and middle drag at both stands
 print(f"at fixed {HOOD_ANG:.0f} deg from nose {NOSE_Y}: exit speed window for a centreline shot "
       f"[{v_lo:.0f}, {v_hi:.0f}] in/s; setpoint {V_SET} (mid-window)")
 for nose in (-52.0,):

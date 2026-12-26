@@ -22,7 +22,7 @@ COREHEX_RPM_OUT = 125.0                     # [sourced] REV-41-1300 output, moto
 # ---- shared job values (from concept.md and flight_shared.json) ----
 BALL_KG_HEAVY = 0.060                       # [assumed] flight_shared POLLEN high 30 g; NECTAR high 60 g is the larger piece; worst ball used
 BALL_D_IN = 2.8                             # [assumed] POLLEN nominal (gaps #5)
-SETPOINT_IN_S = 236.0                       # [computed] launch setpoint, flight.py: in for least and middle drag at both stands
+SETPOINT_IN_S = 228.0                       # [computed] launch setpoint from flight.py with layout release (hood lip X 7.2, Z 7.2): in for least and middle drag at both stands
 WORST_EFF = 0.3                             # [assumed] ball-to-wheel efficiency, worst case (geometry_checks.py §6)
 
 # ---- drive ----
@@ -32,8 +32,8 @@ MU = 1.0                                    # [assumed] grip-wheel friction on t
 DRIVE_RATIO = CART ** 2                     # [computed] two cartridges per motor, 27.36:1
 
 # ---- launcher ----
-SPINUP_S = 1.0                              # [assumed] time to reach setpoint from rest
-RECOVER_S = 0.25                            # [assumed] time to regain setpoint between balls
+SPINUP_S = 1.5                              # [assumed] time to reach setpoint from rest (1.0 s needs more torque than the motor has at speed)
+RECOVER_S = 0.36                            # [assumed] time to regain setpoint between balls (mechanism review: 0.36 s at the heavy ball)
 WHEEL_I = 0.5 * WHEEL_MASS * WHEEL_R ** 2   # [computed] solid disc, sourced mass; hub is off centre, so a little low
 
 # ---- intake ----
@@ -42,12 +42,10 @@ PULL_N = 10.0                               # [assumed] worst pull-out force fro
 
 # ---- servos ----
 GATE_TRAVEL_IN, GATE_S = 3.6, 0.3           # [assumed] S1 blade slide out of the column outlet (3.15 in outlet + clearance), time for one pulse
-GATE_CRANK_IN = 2.3                         # [assumed] servo horn crank to the pushrod, until stage-4 CAD
+GATE_CRANK_IN = 2.55                        # [computed] crank radius giving 3.6 in of travel at 90 deg (2 r sin 45 deg)
 COLUMN_BALLS = 4                            # [sourced] match-51 hold limit
 GATE_MU = 0.5                               # [assumed] sliding friction of the blade under the balls
 GATE_GEOM = 2.0                             # [assumed] margin for unknown geometry
-SWEEP_N, SWEEP_ARM_IN = 2.0, 4.0            # [assumed] jam force on the sweep arm, arm from concept geometry
-SWEEP_DEG, SWEEP_S = 90.0, 0.5              # [assumed] sweep across the chute mouth
 
 
 def rpm_of(surface_in_s, dia_in):
@@ -72,12 +70,14 @@ def main():
     # intake: wheel speed, and the worst pull-out force at the 1-in wheel
     out["intake"] = dict(rpm=rpm_of(CHUTE_IN_S, 1.0), nm=PULL_N * 0.5 * IN, ratio=1)
     # S1 gate: crank swing for the slide travel, and the normal load of a full column on the blade
-    swing = GATE_TRAVEL_IN / GATE_CRANK_IN                            # radians
+    swing = 2 * math.asin(GATE_TRAVEL_IN / (2 * GATE_CRANK_IN))       # chord: crank angle giving the travel
     normal = COLUMN_BALLS * BALL_KG_HEAVY * G * math.sin(math.radians(45))
     out["gate"] = dict(rpm=math.degrees(swing) / GATE_S / 6, nm=normal * GATE_MU * GATE_CRANK_IN * IN * GATE_GEOM, ratio=1,
                        detail=f"swing {math.degrees(swing):.0f} deg, normal {normal:.2f} N")
-    # S2 sweep: swing speed, and the jam force at the arm end
-    out["sweep"] = dict(rpm=SWEEP_DEG / SWEEP_S / 6, nm=SWEEP_N * SWEEP_ARM_IN * IN, ratio=1)
+    # torque the launcher motor still has at the speed it must run (linear motor curve, 12 V, stall 0.105 N m)
+    rpm_top = out['launcher']['rpm']
+    avail = 0.105 * (1 - rpm_top / HDHEX_RPM)
+    print(f'launcher torque left at {rpm_top:.0f} rpm: {avail:.3f} N m (needs {out["launcher"]["nm"]:.3f})')
     for k, v in out.items():
         print(f"{k:9s} needs {v['rpm']:7.1f} rpm, {v['nm']:.3f} N m, ratio {v['ratio']}" + (f"  ({v['detail']})" if 'detail' in v else ""))
     return out
