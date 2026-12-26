@@ -17,7 +17,8 @@ First, sketch at least two ways to do the hardest job, and pick one. Then write 
 
 ```json
 {"strategy":"...","start_in":[w,l,h],"max_in":[w,l,h],"holds":3,
- "motors":[{"job":"drive","qty":2,"part":"..."}],"servos":[{"job":"...","qty":1,"part":"..."}],
+ "motors":[{"job":"drive","qty":2,"part":"...","spec":"REV-...","ratio":20,"needs_rpm":180,"needs_nm":1.1}],
+ "servos":[{"job":"...","qty":1,"part":"...","spec":"REV-...","ratio":1,"needs_rpm":20,"needs_nm":0.2}],
  "path":["floor to intake","intake to ..."],
  "bought":[{"what":"...","part":"...","qty":2,"source":"parts.csv"}],
  "printed":[{"what":"...","qty":2,"grams":120}],
@@ -25,7 +26,7 @@ First, sketch at least two ways to do the hardest job, and pick one. Then write 
  "software":["..."]}
 ```
 
-Sizes are in inches. `path` lists every hand-over of a game piece from the field to scored. `source` is a file or a vendor page: use `"needs price"` or `"needs part number"` rather than guessing. `grams` are assumed. `airborne` is true if a game piece is ever in the air between the robot and where it's going: thrown, launched, dropped or passed.
+Sizes are in inches. `path` lists every hand-over of a game piece from the field to scored. `source` is a file or a vendor page: use `"needs price"` or `"needs part number"` rather than guessing. `grams` are assumed. Every motor and servo says what its job needs at the mechanism: the speed, and the most torque with its worst load. Work both out with a script. `spec` is its line in `inventory/motor_specs.csv`, and `ratio` the gearing after the output that line describes. If a part isn't in that file, choose one that is, or say in your reply that it has to be looked up. `airborne` is true if a game piece is ever in the air between the robot and where it's going: thrown, launched, dropped or passed.
 
 **`concept.md`**, at most two pages, for reviewers. Facts about the design, no sales pitch:
 

@@ -1,0 +1,133 @@
+{
+  "note": "Diagnostic family harness for action_values.json (shared values), stage 2 SHARED-VALUES mode: the FLOWER-claim + GARDEN-herding family that neither stage 1 model priced. Proves those actions' seconds/points expressions run through scripts/match_model.py within the periods and leave no parameter unused. bottom_bonus is booked unconditionally here as a diagnostic; concept models must book it only on trips that actually leave a qualifying bottom NECTAR (score-54/score-38). Not a plan any concept must follow.",
+  "game": "biobuzz",
+  "team": "rookie",
+  "mode": "shared-values-harness",
+  "periods": {
+    "auto": 30,
+    "driver": 120
+  },
+  "parameters": {
+    "leave_s": {
+      "low": 8,
+      "mid": 5,
+      "high": 3,
+      "status": "assumed",
+      "origin": "kept from stage 1 match_model.json and match_model_simple.json (same value in both)",
+      "why": "rookie drivers (brief-01, coach notes: assume rookie drivers): driving off the perimeter wall at match start. Pessimistic 8 s (slow start, wall scrape), middle 5 s, optimistic 3 s. LEAVE only needs the robot to no longer contact the wall (score-46)"
+    },
+    "auto_leave_pts": {
+      "value": 3,
+      "status": "sourced",
+      "origin": "kept from stage 1 match_model.json and match_model_simple.json",
+      "source": "score-48 (Table 10-2, p.89): LEAVE is worth 3 points, AUTO column only; condition: no longer contacting the perimeter wall (score-46, match-108), assessed at end of AUTO (score-27)"
+    },
+    "collect_s": {
+      "low": 16,
+      "mid": 10,
+      "high": 6,
+      "status": "assumed",
+      "origin": "kept from stage 1 match_model.json",
+      "why": "rookie team (brief-01), no field testing possible (coach notes: keep assumed ranges); the brief describes no driving or cycle times, so all times are rookie-calibrated assumptions. Scooping up to 4 balls from a FLOWER bottom opening with an intake: pessimistic 16 s (fumbled scoops, re-attempts), middle 10 s, optimistic 6 s. Flower pull-out itself is the gaps.md #6 assumption. 'low' is the pessimistic case, so it holds the LARGEST times"
+    },
+    "drive_s": {
+      "low": 10,
+      "mid": 7,
+      "high": 5,
+      "status": "assumed",
+      "origin": "kept from stage 1 match_model.json",
+      "why": "collection spot to launch spot leg. Distances worked out from field.md: the up CELL opening's lower edge sits ~19 in from Y=0 at Z=53.5 and the hive centre is X=+/-12.75, so a launch spot ~4 ft beyond the opening puts collection sources 3-12 ft away (nearest FLOWER ~3 ft, farthest combination ~12 ft; figure-read positions +/-2 in per gaps.md #9). Rookie drivers with error-prone paths and turns: pessimistic 10 s, middle 7 s, optimistic 5 s"
+    },
+    "place_s": {
+      "low": 20,
+      "mid": 12,
+      "high": 6,
+      "status": "assumed",
+      "origin": "new in shared values (FLOWER claim was left out of both stage 1 models)",
+      "why": "rookie-calibrated (brief-01; coach: assume rookie drivers, no real-field testing). The placing motion of one FLOWER-claim trip: getting up to 4 balls (match-51) into a 4.0 in top opening whose face is 21.5 in above the tiles (field-52/53/59/61), clearing a 1.25 in backstop (field-54/62), with only about 0.2 in a side for a 3.6 in NECTAR (computed from nominals, gaps #7). A ball that bounces off the ring or perches above the volume does not count (score-42; gaps #7: unknown whether a ball dropped with some error rolls in). Pessimistic 20 s (missed drops, re-positioning), middle 12 s, optimistic 6 s"
+    },
+    "max_control": {
+      "value": 4,
+      "status": "sourced",
+      "origin": "kept from stage 1 match_model.json",
+      "source": "match-51 (G407): a robot may not simultaneously CONTROL more than 4 SCORING ELEMENTS; match-98 defines control as fully supported, stuck in/on/under, or intentionally pushed (herding counts). The plan loads exactly this many per trip and never exceeds it; match-53 warns repeated over-limit control is likely strategic even with a sorter"
+    },
+    "flower_capacity": {
+      "low": 5,
+      "mid": 7,
+      "high": 9,
+      "status": "assumed",
+      "origin": "new in shared values; from gaps.md #7 'Until then', identically for every team",
+      "why": "gaps.md #7 (top of a FLOWER: placing and capacity): 'Capacity 5 to 9 balls (assumed, read from Figure 10-5)', a mix of sizes drawn in the scoring volume. Low (pessimistic) 5, mid 7, high 9. Bounds how many elements one FLOWER can hold, so it caps what repeated FLOWER trips can bank"
+    },
+    "flower_pts": {
+      "value": 2,
+      "status": "sourced",
+      "origin": "new in shared values (FLOWER elements were left out of both stage 1 models)",
+      "source": "score-55 (Table 10-2, p.89): each POLLEN or NECTAR in an OWNED FLOWER is worth 2 points. Owner = the alliance with the top-most qualifying NECTAR of its color (score-39; Figure 10-5 marks one TOP per FLOWER, score-40/41). Elements must be at least partially between the top and middle rings (score-35, field-69) and may only be entered into the top (score-37, match-70/G418). FLOWER scoring may not begin until 1:00 remains (score-36 note per G410; chime at 1:00 on the field timer, match-02); gaps.md instructs every model's main case to put nothing into a FLOWER before the last 60 s. Ownership is binary and NOT multiplied by a probability here - see action_values.md 'Decisions recorded'"
+    },
+    "bottom_bonus_pts": {
+      "value": 5,
+      "status": "sourced",
+      "origin": "new in shared values (Bottom NECTAR Bonus was left out of both stage 1 models)",
+      "source": "score-54 (Table 10-2, p.89): the Bottom NECTAR Bonus is worth 5 points. Earned by the alliance with the bottom-most scoring NECTAR of its color (score-38); Figure 10-5 marks one BOTTOM per FLOWER even when both colors are present (score-40/41), and a lone NECTAR is labelled both TOP and BOTTOM (score-41). gaps #3: until the Q&A says otherwise, assume a bottom NECTAR blocks the POLLEN above it - the bonus trades against that FLOWER's POLLEN supply for both alliances"
+    },
+    "herd_s": {
+      "low": 30,
+      "mid": 20,
+      "high": 12,
+      "status": "assumed",
+      "origin": "new in shared values (GARDEN herding was left out of both stage 1 models)",
+      "why": "rookie-calibrated (brief-01; coach: assume rookie drivers). One herd pass: taking control of up to 4 POLLEN (match-51/G407 caps control at 4, and herding counts as control, match-98) and pushing them along the tiles towards a GARDEN strip only 2 in deep (score-103/104). Legs are long: the red GARDEN centre is 4.0-12.2 ft from the hive launch spots (match_model.md distance table) and start positions are not given numerically (field.md 'Not given'; Figure 11-1 draws legal starts on all four walls of own half). Pushing is unreliable - that is why gaps.md hands out the garden_share range. Pessimistic 30 s (balls escape control, re-approach), middle 20 s, optimistic 12 s"
+    },
+    "garden_share": {
+      "low": 0.4,
+      "mid": 0.7,
+      "high": 0.9,
+      "status": "assumed",
+      "origin": "new in shared values; gaps.md range used exactly as given, identically for every team",
+      "why": "gaps.md 'Ranges to use in every match model': share of balls pushed towards a GARDEN that end up scoring (the strip is 2 in. deep). Low (pessimistic) 0.4, mid 0.7, high 0.9. Stage 1 kept this range deliberately unused because neither stage 1 plan pushes any ball; it is added here so GARDEN-herding concepts are priced with the same numbers every team must use"
+    },
+    "garden_pts": {
+      "value": 1,
+      "status": "sourced",
+      "origin": "new in shared values (GARDEN herding was left out of both stage 1 models)",
+      "source": "score-56 (Table 10-2, p.89): each POLLEN or NECTAR in the GARDEN is worth 1 point. Elements must be at least partially in the GARDEN (score-43); points go to the ALLIANCE of the GARDEN's color, whoever placed them (score-44), so pushing towards the opponent's GARDEN hands them points; assessed at end of TELEOP after rest (score-26). GARDENs are not protected and either alliance may remove elements from either (score-45)"
+    }
+  },
+  "plan": [
+    {
+      "period": "auto",
+      "action": "leave_wall",
+      "seconds": "leave_s",
+      "points": "auto_leave_pts"
+    },
+    {
+      "period": "driver",
+      "action": "place_in_flower",
+      "seconds": "collect_s + drive_s + place_s",
+      "points": "min(max_control, flower_capacity)*flower_pts",
+      "note": "One FLOWER-claim trip after the 1:00 chime (score-36): collect staged POLLEN, deliver up to max_control into the top"
+    },
+    {
+      "period": "driver",
+      "action": "bottom_bonus",
+      "seconds": "0",
+      "points": "bottom_bonus_pts",
+      "note": "Diagnostic unconditional booking of the end-state bonus"
+    },
+    {
+      "period": "driver",
+      "action": "garden_pass_1",
+      "seconds": "herd_s",
+      "points": "garden_share*max_control*garden_pts",
+      "note": "One herd pass: push up to max_control balls towards own GARDEN; garden_share is the gaps.md range as given"
+    },
+    {
+      "period": "driver",
+      "action": "garden_pass_2",
+      "seconds": "herd_s",
+      "points": "garden_share*max_control*garden_pts"
+    }
+  ]
+}

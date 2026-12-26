@@ -36,7 +36,8 @@ with tempfile.TemporaryDirectory() as t:
     shutil.copytree(ROOT, work, ignore=shutil.ignore_patterns("layout", ".git", ".opencode", "*_3d.html"))
     print("python", sys.version.split()[0], "| build123d", version("build123d"), "| node", run("node", "--version").stdout.strip())
 
-    concepts = sorted(p.parent.relative_to(work) for p in work.glob("teams/*/*/designs/*/layout.json"))
+    concepts = sorted(p.parent.relative_to(work) for p in work.glob("teams/*/*/designs/*/layout.json")
+                      if (p.parents[1] / "stage3.md").exists())      # a run that stopped halfway has unfinished layouts
     robots = sorted(work.glob("teams/*/*/designs/*/cad/report.json"))[-1:]
     if not concepts and not robots:
         sys.exit("no saved CAD to compare with")

@@ -10,7 +10,11 @@
    "goal_pts": {"value": 3, "status": "sourced", "source": "score-04"}},
  "plan": [
    {"period": "driver", "action": "cycles", "seconds": "6*cycle_s",
-    "points": "6*goal_pts"}]
+    "points": "6*goal_pts"}],
+ "pieces": [
+   {"name": "ball", "used": "6", "from": [
+     {"what": "pre-loaded", "count": "1", "status": "sourced", "source": "score-10"},
+     {"what": "staged on our side", "count": "5", "status": "sourced", "source": "score-06"}]}]
 }
 
 Points may include success chances, so a total is the average over many matches
@@ -19,8 +23,12 @@ played that way, not a score one match could have.
 "low" is the pessimistic case, even if the number is bigger. "seconds" and
 "points" may use parameter names, + - * / // %, min, max, floor and ceil.
 A step may give "let": {"name": "expression"} to name a result for later steps.
+"pieces" says where every game piece the plan uses comes from: "used" is how many it picks up, holds at the start
+or sends, each time counted, and "from" lists where they are. A piece used again after scoring or a miss is its own
+line, "assumed". "used" and "count" may use names from the plan. A plan that needs no pieces has "pieces": [].
 Prints each case, then how far each uncertain parameter moves the middle case.
-Exits 1 if a case runs over time, or a parameter never reaches the seconds or points.
+Exits 1 if a case runs over time, a parameter never reaches the seconds or points,
+or the plan uses more pieces than it says where to find.
 """
 import ast, json, math, operator as op, sys
 
@@ -61,7 +69,7 @@ def run(model, values):
             sys.exit(f"{step['action']}: negative time")
         used[step["period"]] += s
         rows.append((step["period"], step["action"], s, p))
-    return rows, used, sum(r[3] for r in rows)
+    return rows, used, sum(r[3] for r in rows), names
 
 
 def unused(model):
@@ -72,6 +80,9 @@ def unused(model):
         live |= names(step["seconds"]) | names(step["points"])
         for k, e in step.get("let", {}).items():
             lets.setdefault(k, set()).update(names(e))
+    for x in model.get("pieces", []):
+        for e in (x["used"], *(f["count"] for f in x["from"])):
+            live |= names(e)
     todo = list(live)
     while todo:
         new = lets.get(todo.pop(), set()) - live
@@ -91,10 +102,16 @@ def main(path):
             sys.exit(f"{k}: say why it's assumed, or give its source")
         if "value" not in v and not {"low", "mid", "high"} <= v.keys():
             sys.exit(f"{k}: needs value, or low, mid and high")
+    if "pieces" not in model:
+        sys.exit('no "pieces" list: say where every game piece the plan uses comes from')
+    for x in model["pieces"]:
+        for f in x["from"]:
+            if f.get("status") not in ("measured", "sourced", "assumed") or not f.get("why" if f["status"] == "assumed" else "source"):
+                sys.exit(f"{x['name']}, {f['what']}: needs a status, and a source or why")
     case = lambda c: {k: v["value"] if "value" in v else v[c] for k, v in P.items()}
-    over = False
+    over = short = False
     for c in ("low", "mid", "high"):
-        rows, used, total = run(model, case(c))
+        rows, used, total, names = run(model, case(c))
         print(f"\n## {c}: {total:.1f} points on average\n")
         print("| Period | Action | Seconds | Points | Points/s |\n|---|---|---|---|---|")
         for per, act, s, p in rows:
@@ -103,6 +120,14 @@ def main(path):
             late = s > model["periods"][per] + 1e-9
             over |= late
             print(f"\n{per}: {s:.1f} of {model['periods'][per]} s used" + (" **OVER TIME**" if late else ""))
+        for x in model["pieces"]:
+            n = calc(x["used"], names)
+            have = [(calc(f["count"], names), f) for f in x["from"]]
+            sure, all_ = sum(h for h, f in have if f["status"] != "assumed"), sum(h for h, f in have)
+            print(f"\n{x['name']}: uses {n:g}, from " + ", ".join(f"{h:g} {f['what']} ({f['status']})" for h, f in have)
+                  + (f". **{n - all_:g} FROM NOWHERE**" if n > all_ + 1e-9 else
+                     f". {n - sure:g} of them rest on assumed supply" if n > sure + 1e-9 else ""))
+            short |= n > all_ + 1e-9
     mid, base = case("mid"), run(model, case("mid"))[2]
     swings = []
     for k, v in P.items():
@@ -117,7 +142,7 @@ def main(path):
     if idle:
         print(f"\n**NOT USED:** {', '.join(idle)}. The plan ignores these, so the totals do too. Put each one "
               "in the plan. Remove one only if it can't change the time or points.")
-    return over or bool(idle)
+    return over or short or bool(idle)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,52 @@
+{
+  "strategy": "garden-herd",
+  "start_in": [13.0, 15.6, 9.5],
+  "max_in": [13.0, 15.6, 9.5],
+  "holds": 4,
+  "motors": [
+    {"job": "drive, left rear wheel", "qty": 1, "part": "goBILDA Yellow Jacket 520x series 12 V DC (allowed family, inventory_check.md 1.1 / robot-72); exact model and ratio: needs part number"},
+    {"job": "drive, right rear wheel", "qty": 1, "part": "goBILDA Yellow Jacket 520x series 12 V DC (allowed family, inventory_check.md 1.1 / robot-72); exact model and ratio: needs part number"}
+  ],
+  "servos": [
+    {"job": "gate flap: hangs from a top hinge onto a stop ledge (closed with no power); one servo pulse swings it up-back ~110 deg to open the magazine mouth", "qty": 1, "part": "any rotary servo legal at 6 V per robot-86/87; needs datasheet; check hub 5 V servo rail vs 6 V servo power device before purchase"}
+  ],
+  "path": [
+    "setup: volunteers load 4 preloads into the 4 magazine lanes (preloads may start in or on the ROBOT, score-11/12)",
+    "magazine lane -> chute floor: each ball rolls down the 12-degree printed floor when the gate flap swings open",
+    "chute mouth -> tile: balls leave the mouth edge at Y=-70.4, Z=3.2 above tile (HIGH lip) and fall ~3.2 in onto tiles against the wall, at least partially inside the GARDEN band (score-43); the lip underside clears placed-ball tops (<=2.95 in) by >=0.25 in so the robot can reverse over them",
+    "tile at rest in GARDEN -> scored element at the end-of-TELEOP assessment (score-26/56)",
+    "recovery only, magazine empty or <=3: a loose ball outside the band is nudged back with the low front bumper strip, never the high lip (herding counts as control, match-98; never more than 4 at once, match-51)"
+  ],
+  "bought": [
+    {"what": "drive motors, one per rear wheel", "part": "goBILDA Yellow Jacket 520x series 12 V DC; exact ratio/part number: needs part number", "qty": 2, "source": "teams/rookie-qwen4-haiku/biobuzz/inventory_check.md sec 1.1 (Table 12-1 via robot-70..82)", "price": "needs price"},
+    {"what": "traction drive wheels", "part": "needs part number (must fit the chosen motor shaft; any FTC-style rubber traction wheel)", "qty": 2, "source": "needs part number", "price": "needs price"},
+    {"what": "gate servo", "part": "rotary servo meeting robot-86/87 limits at 6 V; needs datasheet before purchase; check it runs on the hub's 5 V servo rail (robot-91/92) or add a 6 V servo power device", "qty": 1, "source": "teams/rookie-qwen4-haiku/biobuzz/inventory_check.md sec 1.2", "price": "needs price"},
+    {"what": "gate shaft, 8 mm steel rod, length >= 358 mm (computed, analysis/geometry.py sec 10)", "part": "needs part number (generic 8 mm rod, cut to length)", "qty": 1, "source": "analysis/geometry.py; teams/rookie-qwen4-haiku/brief.jsonl brief-10", "price": "needs price"},
+    {"what": "skateboard bearings 608 ZZ for the gate shaft supports (brief-10 prefers cheap skateboard bearings)", "part": "608 ZZ", "qty": 4, "source": "teams/rookie-qwen4-haiku/brief.jsonl brief-10", "price": "needs price"},
+    {"what": "skateboard wheels as front caster rollers (608 bearings built in)", "part": "needs part number", "qty": 2, "source": "teams/rookie-qwen4-haiku/brief.jsonl brief-10", "price": "needs price"},
+    {"what": "robot controller (exactly 1)", "part": "REV Control Hub REV-31-1595 [sourced robot-150]", "qty": 1, "source": "games/biobuzz/facts/robot.jsonl robot-150", "price": "needs price"},
+    {"what": "main battery (exactly 1)", "part": "any one of Table 12-4 [robot-108..114]; which one: needs price", "qty": 1, "source": "teams/rookie-qwen4-haiku/biobuzz/inventory_check.md sec 1.3", "price": "needs price"},
+    {"what": "main power switch (exactly 1)", "part": "any one of Table 12-5 [robot-120..125]; needs part number", "qty": 1, "source": "teams/rookie-qwen4-haiku/biobuzz/inventory_check.md sec 1.4", "price": "needs price"},
+    {"what": "fastener assortment: M3 machine screws and nyloc nuts for printed joints, motor/servo hardware", "part": "needs part number", "qty": 1, "source": "teams/rookie-qwen4-haiku/brief.jsonl brief-07 (print everything else; fasteners are bought)", "price": "needs price"},
+    {"what": "20 A ATM mini blade fuse + Powerpole/XT30 connectors", "part": "needs part number", "qty": 1, "source": "teams/rookie-qwen4-haiku/biobuzz/inventory_check.md sec 1.3 (robot-106/107)", "price": "needs price"},
+    {"what": "practice POLLEN for gym tests only (not on the robot)", "part": "am-5851 [sourced gaps.md #5; manual p72]", "qty": 4, "source": "games/biobuzz/gaps.md #5", "price": "needs price"}
+  ],
+  "printed": [
+    {"what": "deck plate (chassis grid, 165x89x12 mm)", "qty": 8, "grams": 45},
+    {"what": "chassis rail segment (178x30x25 mm)", "qty": 4, "grams": 60},
+    {"what": "magazine trough half incl. 2 lanes, dividers and mouth stop ledge (165x120x95 mm)", "qty": 2, "grams": 185},
+    {"what": "gate flap half, top-hinged, hangs onto the stop ledge (163x90x8 mm)", "qty": 2, "grams": 55},
+    {"what": "servo crank/hub (40x40x20 mm)", "qty": 2, "grams": 15},
+    {"what": "shaft hub clamp (45x30x25 mm)", "qty": 2, "grams": 20},
+    {"what": "caster fork (70x50x60 mm)", "qty": 2, "grams": 35},
+    {"what": "motor mount (80x60x25 mm)", "qty": 2, "grams": 40},
+    {"what": "bearing block for 608 (45x30x20 mm)", "qty": 4, "grams": 15},
+    {"what": "bumper strip segment, low front recovery nudge (165x30x20 mm)", "qty": 2, "grams": 30}
+  ],
+  "software": [
+    "teleop tank drive with a speed cap so rookie drivers can make the ~29 in approach and the park stop repeatably (no speed claimed here)",
+    "gate: one driver control swings the flap open for about 1 s, then returns it; the flap hangs back onto its stop ledge with no power held",
+    "AUTO: plain driving off the perimeter wall; no autonomous logic",
+    "match end: gate closed (flap on its stop), drive neutral; no powered movement in the transition (match-45/G403)"
+  ]
+}

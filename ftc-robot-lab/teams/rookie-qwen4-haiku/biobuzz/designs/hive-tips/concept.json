@@ -1,0 +1,64 @@
+{
+ "strategy": "hive-tips",
+ "start_in": [17.6, 17.0, 17.0],
+ "max_in": [17.6, 17.0, 17.0],
+ "holds": 4,
+ "motors": [
+  {"job": "drive, tank (left+right)", "qty": 2, "part": "REV-41-1600 UltraPlanetary+HD Hex, 2x REV-41-1603 cartridges each (68/13 sourced; = 27.4:1, 41 in/s no-load computed)"},
+  {"job": "launcher flywheel, direct drive", "qty": 1, "part": "REV-41-1600 UltraPlanetary+HD Hex, 0 cartridges (encoder socket sourced)"},
+  {"job": "intake feed wheel", "qty": 1, "part": "REV-41-1300 Core Hex (Table 12-1 robot-77 legal; Table 12-8 misprint REV-14-1300 = inventory_check unknown 6)"}
+ ],
+ "servos": [
+   {"job": "S1 magazine feed gate: meters one ball per fire pulse, blocks the column otherwise", "qty": 1, "part": "REV-41-3334 Smart Robot Servo V2 (kit qty 3; legality is spec-based robot-86/87 - 6 V power/stall-current not in workspace, needs datasheet; hub gives servos 5V, robot-91)"},
+   {"job": "S2 jam sweep: printed arm clears chute/column hangs; used with intake reverse", "qty": 1, "part": "REV-41-3334 Smart Robot Servo V2 (same datasheet risk as S1; fallback = delete S2 and clear jams by hand)"}
+ ],
+ "path": [
+   "SETUP: drive team hand-loads exactly 4 pre-load POLLEN into the magazine column (score-10/11 in or on ROBOT; match-39; robot-17 lets pre-loads extend outside the start cube - column top ~15.8 in stays inside the 18-in cube anyway)",
+  "FLOWER bottom -> intake scoop: 1-in grip wheel against a printed ramp pulls staged POLLEN out of the retrieval opening (match-71: POLLEN only, from the bottom only; match-72: driving in and touching contents is legal); pull-out force unproven (gaps #6)",
+   "intake -> magazine column: a printed chute (two ~211 mm sections with a 1-in lap joint - one piece measured 282 mm exceeds the 256 mm bed, printer.json) carries each ball from the scoop up and over the frame and drops it through a feed port at the TOP of the tilted column; the column axis is 12.0 in at 45 deg from vertical [computed], so the worst-case 4-ball band 4 x (2.8+0.15) = 11.8 in fits with 0.2 in to spare and the leftover axis (0.2-0.8 in) is far less than one ball - a 5th cannot seat under the top cap, so match-51/G407 (<=4 controlled) is enforced by geometry, not software (robot-23 requires physical constraint)",
+   "magazine -> flywheel pocket: on a fire command software confirms wheel RPM at setpoint via the HD Hex encoder, inhibits the intake, then S1 opens one pulse and one ball drops onto the wheel; after the pulse the gate stays closed until encoder RPM returns to the setpoint band so no second ball is dropped while one sits on the wheel (momentary-5th risk, G407/match-51); residual double-feed bridging is a bench test item",
+  "flywheel -> CELL opening: hood throws at ~68 deg from a tail-to-wall park ~3.0 ft from the opening lower edge; computed exit-speed window [209,235] in/s (setpoint 222) crosses the 20 x 14 in plane; launching into the upward-facing CELL is the only permitted way to move the hive (match-67/G417)",
+  "CELL -> score: landed POLLEN counts toward the TIP threshold (action_values first_tip_pollen/later_tip_pollen ranges kept verbatim); a TIP is 20 pts (score-51/52 via action_values tip_pts source); the up CELL swaps sides at every TIP (gaps #2) so the robot re-parks tail-to-wall on the other side; untipped residue is assessed at rest (score-22/24)"
+ ],
+ "bought": [
+  {"what": "UltraPlanetary+HD Hex gearmotors: 2 drive + 1 launcher", "part": "REV-41-1600", "qty": 3, "source": "inventory/kits/rev-ftc-starter-v3.1.csv (kit qty 3); https://www.revrobotics.com/rev-45-3529/; needs price"},
+  {"what": "UltraPlanetary 5:1 cartridges, 2 per drive motor (68/13 ratio sourced)", "part": "REV-41-1603", "qty": 4, "source": "inventory/dimensions.csv REV-41-1603 row; not listed in kit CSV; needs price"},
+  {"what": "Core Hex intake motor (kit qty 1)", "part": "REV-41-1300", "qty": 1, "source": "inventory/kits/rev-ftc-starter-v3.1.csv; needs price"},
+  {"what": "Smart Robot Servo V2 for S1 gate + S2 sweep (kit qty 3; 1 spare)", "part": "REV-41-3334", "qty": 2, "source": "inventory/kits/rev-ftc-starter-v3.1.csv; inventory/dimensions.csv REV-41-3334 row; needs datasheet + price"},
+  {"what": "extra 90 mm grip wheel for the launcher flywheel (kit's 4 go to drive)", "part": "REV-41-1267", "qty": 1, "source": "inventory/dimensions.csv REV-41-1267 row; https://www.revrobotics.com/rev-45-3529/; needs price"},
+  {"what": "Control Hub (robot-150 legal; four motor ports + encoder ports match the four motors)", "part": "REV-31-1595", "qty": 1, "source": "games/biobuzz/facts/robot.jsonl robot-150; inventory/dimensions.csv REV-31-1595 row; not in kit CSV; needs price"},
+  {"what": "main power switch (Table 12-5 legal)", "part": "REV-31-1387", "qty": 1, "source": "teams/rookie-qwen4-haiku/biobuzz/inventory_check.md legal-switch list (robot-120-125); inventory/dimensions.csv cutout note; needs price"},
+  {"what": "12V Slim Battery - main power, into the hub XT30 per maker instructions (robot-136)", "part": "REV-31-1302", "qty": 1, "source": "inventory/kits/rev-ftc-starter-v3.1.csv line 36; needs price"},
+  {"what": "test POLLEN balls for pull-out rig and bench-launch trials (also the weigh-in for gaps #5 ball mass)", "part": "am-5851", "qty": 6, "source": "games/biobuzz/gaps.md #5 (part numbers am-5851/am-5852 given); needs price"},
+  {"what": "filament ~3 kg incl. waste and test prints (brief-11 wish $50-100 cannot be verified: no price source in workspace)", "part": "Bambu P2S-compatible PLA or PETG", "qty": 3, "source": "needs price"},
+  {"what": "kit consumables lot: extrusions 420/225/120 mm, C-channel, 5 mm hex shafts, hex hubs, through-bore bearings, pillow blocks, collars, #25 chain+sprockets, 1-in grip wheels (intake + spares), omni/traction wheels (spares)", "part": "see kit CSV rows", "qty": 1, "source": "inventory/kits/rev-ftc-starter-v3.1.csv; needs price"}
+ ],
+ "printed": [
+  {"what": "chassis plate quadrants (256 mm bed: robot splits into four)", "qty": 4, "grams": 180},
+  {"what": "drive motor mounts + axle brackets", "qty": 4, "grams": 60},
+  {"what": "intake scoop body halves (compliant funnel + printed hard depth stop; final sizes after measuring a real FLOWER opening at T405 - worst case with the ±1 in field tolerance is 2.55 x 2.57 in vs a 2.8±0.15 ball)", "qty": 2, "grams": 90},
+  {"what": "feed chute - two sections with a 1-in printed lap joint (one piece measured 282 mm > 256 mm bed, printer.json); datum line painted across the joint, one fastener type", "qty": 2, "grams": 55},
+  {"what": "magazine side-wall sections (two ~6 in sections per side; column axis 12.0 in at 45 deg)", "qty": 4, "grams": 70},
+  {"what": "magazine floor + gate housing + top cap (cap = the 5th-ball block, match-51 by geometry)", "qty": 1, "grams": 90},
+  {"what": "side clear door over chute/column with painted datum lines - primary jam-clear access (driving review)", "qty": 1, "grams": 40},
+  {"what": "S1 feed-gate blade", "qty": 1, "grams": 30},
+  {"what": "S2 jam-sweep arm", "qty": 1, "grams": 30},
+  {"what": "flywheel hood halves (bed split)", "qty": 2, "grams": 110},
+  {"what": "flywheel backplate / ball rest", "qty": 1, "grams": 50},
+  {"what": "Control Hub + battery tray (88 x 128 mm hole pattern sourced)", "qty": 1, "grams": 80},
+  {"what": "switch mount plate - rear panel, accessible and away from wheels/intake/flywheel and pinch hazards (robot-126)", "qty": 1, "grams": 25},
+  {"what": "switch cutout test coupon (print before the panel, per dimensions.csv note)", "qty": 1, "grams": 10},
+  {"what": "team signs (required R401-R403)", "qty": 2, "grams": 40}
+ ],
+ "software": [
+  "tank drive with ramped curves; setup: reverse to the perimeter wall and stay touching it (match-35), no overhang",
+  "AUTO: timed straight exit off the wall, stop clear of the hive footprint and out of wall contact -> LEAVE (auto_leave_pts=3 from action_values.json, score-48 source); no PARK attempt (the play skips it)",
+  "transition: stop AUTO and initialize/start TELEOP on the driver station only if INIT causes no actuator movement; powered movement of robot or mechanisms is prohibited during the transition (match-45/46, G403)",
+  "launcher: HD Hex encoder closed-loop RPM to a driver-selected preset; presets bracket the computed window [209,235] in/s exit speed (setpoint 222, analysis/geometry_checks.py); feed gated until at setpoint",
+  "feed sequencer: S1 gate open-pulse meters one ball per fire command; intake inhibited while arming/pulsing and the gate stays closed after a pulse until encoder RPM returns to the setpoint band, so no second ball is dropped while one sits on the flywheel (momentary-5th risk, G407/match-51); pulse width and inter-fire delay are tuned parameters; residual double-feed bridging goes to the bench test",
+  "intake: on/off plus momentary reverse for jam clearing; software never commands shaking the robot or the FLOWER (match-73: grabbing/shaking a FLOWER is likely strategic)",
+   "S2 jam sweep on a driver button: extend sweep arm + reverse intake + retract, to clear chute and column hangs; used with the printed side clear door open, following the documented driver triage order (driving review)",
+  "end of match: inhibit launcher and feed at a T-minus parameter (assumed 12-15 s) so TIPs and residue are assessed with everything at rest (score-22/24)",
+  "all thresholds, times and the launch window live in one tunable constants block taken from action_values.json and gaps.md kept verbatim; no vision processing on this robot"
+ ]
+}

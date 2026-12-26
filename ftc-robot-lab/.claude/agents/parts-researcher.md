@@ -1,6 +1,6 @@
 ---
 name: parts-researcher
-description: Finds a vendor's published contents for one kit and saves it as a parts list, or, in price mode, prices the parts a team's concepts need.
+description: Finds a vendor's published contents for one kit and saves it as a parts list, or, in price mode, prices the parts a team's concepts need, or, in spec mode, finds what motors and servos can do.
 tools: WebSearch, WebFetch, Read, Glob, Write
 model: sonnet
 ---
@@ -30,3 +30,15 @@ If you're told price mode, you price parts instead. You'll be given a team folde
 - For filament, give a price per kg and the density for each material, with sources.
 
 Reply with the number of parts, the ones without a price, and any part that looks hard to buy.
+
+## Spec mode
+
+If you're told spec mode, you look up what motors and servos can do. You'll be given their part numbers. Add one line each to `inventory/motor_specs.csv`:
+
+`part_number,description,free_rpm,stall_nm,volts,source,seen`
+
+- The figures are for the part's own output shaft, with any gearbox that's built in. Say in `description` which output that is.
+- For a servo, turn the vendor's speed into rpm and its torque into N m, and give the figures at the voltage the robot supplies. Say so if they're only published at another voltage.
+- Use the vendor's own page or datasheet, and open it. If the vendor doesn't publish a figure, leave it empty and say so. Never fill it from memory.
+
+Reply with the lines you added and any figure you couldn't find.

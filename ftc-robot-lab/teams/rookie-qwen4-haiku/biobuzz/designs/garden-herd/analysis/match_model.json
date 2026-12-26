@@ -1,0 +1,67 @@
+{
+ "note": "garden-herd concept model (stage 2). Shared action_values.json entries copied verbatim. Plan: drive off the wall in AUTO (LEAVE), carry all 4 pre-loads through the transition untouched (control = 4, exactly the cap), then in TELEOP make one pass that puts those 4 POLLEN into our own GARDEN strip; points are priced with the shared herd_to_garden expression verbatim (garden_share x max_control x garden_pts, gaps range used exactly as given). The concept replaces pushing with a deterministic drop and claims garden_share is not consumed by these 4 balls - that is a designer accuracy claim about its own mechanism (drop scatter unmeasured, X-park tolerance unverified), so it does NOT enter the main case (scorecard rule 1); it is saved as a labelled alternative in match_model_alt_deterministic_drop.json. Recovery nudges of loose balls are priced by garden_share too but are not scheduled: they happen only if needed, and no count is guaranteed. Partner robot does nothing. Every total is an average over many matches ('low' pessimistic). Free points not credited: CELL nectar 6 (untouched); own GARDEN staged 4 POLLEN = 4 - kept in principle, but herding near the strip can knock them out (score-45); that give-up has no shared rate and is booked as a risk here, not parameterised (action_values.md decision 2). Balls that miss the band end on tiles worth nothing and are counted nowhere.",
+ "periods": {
+  "auto": 30,
+  "driver": 120
+ },
+ "parameters": {
+  "auto_leave_pts": {
+   "value": 3,
+   "status": "sourced",
+   "origin": "kept from stage 1 match_model.json and match_model_simple.json",
+   "source": "score-48 (Table 10-2, p.89): LEAVE is worth 3 points, AUTO column only; condition: no longer contacting the perimeter wall (score-46, match-108), assessed at end of AUTO (score-27)"
+  },
+  "leave_s": {
+   "low": 8,
+   "mid": 5,
+   "high": 3,
+   "status": "assumed",
+   "origin": "kept from stage 1 match_model.json and match_model_simple.json (same value in both)",
+   "why": "rookie drivers (brief-01, coach notes: assume rookie drivers): driving off the perimeter wall at match start. Pessimistic 8 s (slow start, wall scrape), middle 5 s, optimistic 3 s. LEAVE only needs the robot to no longer contact the wall (score-46)"
+  },
+  "herd_s": {
+   "low": 30,
+   "mid": 20,
+   "high": 12,
+   "status": "assumed",
+   "origin": "new in shared values (GARDEN herding was left out of both stage 1 models)",
+   "why": "rookie-calibrated (brief-01; coach: assume rookie drivers). One herd pass: taking control of up to 4 POLLEN (match-51/G407 caps control at 4, and herding counts as control, match-98) and pushing them along the tiles towards a GARDEN strip only 2 in deep (score-103/104). Legs are long: the red GARDEN centre is 4.0-12.2 ft from the hive launch spots (match_model.md distance table) and start positions are not given numerically (field.md 'Not given'; Figure 11-1 draws legal starts on all four walls of own half). Pushing is unreliable - that is why gaps.md hands out the garden_share range. Pessimistic 30 s (balls escape control, re-approach), middle 20 s, optimistic 12 s"
+  },
+  "garden_share": {
+   "low": 0.4,
+   "mid": 0.7,
+   "high": 0.9,
+   "status": "assumed",
+   "origin": "new in shared values; gaps.md range used exactly as given, identically for every team",
+   "why": "gaps.md 'Ranges to use in every match model': share of balls pushed towards a GARDEN that end up scoring (the strip is 2 in. deep). Low (pessimistic) 0.4, mid 0.7, high 0.9. Stage 1 kept this range deliberately unused because neither stage 1 plan pushes any ball; it is added here so GARDEN-herding concepts are priced with the same numbers every team must use"
+  },
+  "max_control": {
+   "value": 4,
+   "status": "sourced",
+   "origin": "kept from stage 1 match_model.json",
+   "source": "match-51 (G407): a robot may not simultaneously CONTROL more than 4 SCORING ELEMENTS; match-98 defines control as fully supported, stuck in/on/under, or intentionally pushed (herding counts). The plan loads exactly this many per trip and never exceeds it; match-53 warns repeated over-limit control is likely strategic even with a sorter"
+  },
+  "garden_pts": {
+   "value": 1,
+   "status": "sourced",
+   "origin": "new in shared values (GARDEN herding was left out of both stage 1 models)",
+   "source": "score-56 (Table 10-2, p.89): each POLLEN or NECTAR in the GARDEN is worth 1 point. Elements must be at least partially in the GARDEN (score-43); points go to the ALLIANCE of the GARDEN's color, whoever placed them (score-44), so pushing towards the opponent's GARDEN hands them points; assessed at end of TELEOP after rest (score-26). GARDENs are not protected and either alliance may remove elements from either (score-45)"
+  }
+ },
+ "plan": [
+  {
+   "period": "auto",
+   "action": "leave_wall",
+   "seconds": "leave_s",
+   "points": "auto_leave_pts",
+   "note": "drive off the perimeter wall in AUTO (score-48/46); carry all 4 through the transition untouched. Optional repositioning of the remaining AUTO seconds is not modelled (no points, no shared time parameter for it)"
+  },
+  {
+   "period": "driver",
+   "action": "garden_pass",
+   "seconds": "herd_s",
+   "points": "garden_share*max_control*garden_pts",
+   "note": "shared herd_to_garden expression verbatim: one full pass of max_control = 4 balls (match-51/G407 cap; herding counts as control, match-98), garden_share is the gaps range used exactly as given (0.4/0.7/0.9) multiplied into points, so the total is an average over many matches. Supply is the 4 pre-loads (score-10); the opponent's GARDEN is never touched (score-44: points go to the GARDEN's own alliance). Stops early enough for everything to rest before the end-of-TELEOP assessment (score-26/22)"
+  }
+ ]
+}
