@@ -64,6 +64,26 @@ def loose_inserts(parts):
     return bad
 
 
+def floating(shown):
+    """Parts nothing holds: groups that touch each other (within CLOSE) but not the biggest group. Neighbours count as holders."""
+    ps = [(p["name"], p["kind"], s, s.bounding_box()) for p, s in shown if p["kind"] != "ball"]
+    top = list(range(len(ps)))
+
+    def root(i):
+        while top[i] != i:
+            i = top[i]
+        return i
+    for i, j in combinations(range(len(ps)), 2):
+        a, b = root(i), root(j)
+        if a != b and not apart(ps[i][3], ps[j][3], CLOSE) and ps[i][2].distance_to(ps[j][2]) <= CLOSE:
+            top[b] = a
+    groups = {}
+    for i, (name, kind, _, _) in enumerate(ps):
+        groups.setdefault(root(i), []).append((name, kind))
+    main = max(groups.values(), key=len, default=[])
+    return [[n for n, k in g if k != "field"] for g in groups.values() if g is not main and any(k != "field" for _, k in g)]
+
+
 def matrix(loc):
     t = loc.wrapped.Transformation()
     return [round(t.Value(r, c), 6) for r in (1, 2, 3) for c in (1, 2, 3, 4)]
@@ -192,6 +212,11 @@ def main(folder, fast=False, only=None, steps=False, m=None):
         export_step(Compound(label=f"{folder.name} {name}", children=kids), str(cad / "step" / f"{slug(name)}.step"))
 
     bad += loose_inserts(parts)
+    if not getattr(m, "ROBOT", False):
+        first = next(iter(poses))
+        if sum(p["kind"] == "printed" for p in parts) > 1 and not any(p["kind"] == "bought" and re.search("screw|bolt", p["name"], re.I) for p in parts):
+            bad.append("no screws or bolts in the model")
+        bad += [f"nothing holds: {', '.join(g)}" for g in floating([(p, place(p, poses[first])) for p in cut if first in p.get("poses", poses)])]
     report, jobs = [], []
     for p in (p for p in parts if p["kind"] == "printed"):
         s = Rotation(*p.get("up", (0, 0, 0))) * p["solid"]

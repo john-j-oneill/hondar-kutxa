@@ -1,0 +1,491 @@
+{
+ "printer": "Bambu P2S",
+ "total": {},
+ "problems": [
+  "no screws or bolts in the model",
+  "nothing holds: lift flight return flight 1",
+  "nothing holds: lift flight return flight 2",
+  "nothing holds: transfer ramp",
+  "nothing holds: magazine side wall R (1 of 2, notched for the S1 tab), magazine side wall R (2 of 2), magazine side wall L (feed port cut t 9.1-12.1), magazine rear wall, magazine front wall (1 of 2), magazine front wall (2 of 2, port-side relief), magazine top cap (port-side relief), S1 blade and side tab, S1 servo REV-41-3334 body, S1 horn REV-41-1820, S1 crank arm (closed)",
+  "nothing holds: nose colour sensor REV-31-1557, nose sensor bracket"
+ ],
+ "notes": [
+  "close: magazine side wall L (feed port cut t 9.1-12.1) to S1 blade and side tab, 0.0 mm",
+  "close: magazine rear wall to S1 blade and side tab, 0.0 mm",
+  "close: magazine front wall (1 of 2) to S1 blade and side tab, 0.25 mm"
+ ],
+ "printed": [
+  {
+   "name": "intake bearing block",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    15.2,
+    30.5,
+    30.5
+   ],
+   "overhang_mm2": 70,
+   "file": "intake-bearing-block.stl"
+  },
+  {
+   "name": "lift shaft block bottom inner",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    15.2,
+    30.5,
+    30.5
+   ],
+   "overhang_mm2": 70,
+   "file": "lift-shaft-block-bottom-inner.stl"
+  },
+  {
+   "name": "lift shaft block bottom outer",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    15.2,
+    30.5,
+    30.5
+   ],
+   "overhang_mm2": 70,
+   "file": "lift-shaft-block-bottom-outer.stl"
+  },
+  {
+   "name": "lift shaft block top (two bearing seats)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    30.5,
+    30.5,
+    30.5
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-shaft-block-top-two-bearing-seats.stl"
+  },
+  {
+   "name": "lift flight carry flight 1",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    22.9,
+    42.5,
+    29.5
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-flight-carry-flight-1.stl"
+  },
+  {
+   "name": "lift flight carry flight 2",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    22.9,
+    42.5,
+    29.5
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-flight-carry-flight-2.stl"
+  },
+  {
+   "name": "lift flight carry flight 3",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    22.9,
+    42.5,
+    29.5
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-flight-carry-flight-3.stl"
+  },
+  {
+   "name": "lift flight return flight 1",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    22.9,
+    34.0,
+    24.0
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-flight-return-flight-1.stl"
+  },
+  {
+   "name": "lift flight return flight 2",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    22.9,
+    34.0,
+    24.0
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-flight-return-flight-2.stl"
+  },
+  {
+   "name": "lift flight wrap",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    22.9,
+    41.7,
+    30.8
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-flight-wrap.stl"
+  },
+  {
+   "name": "lift floor rail L lower",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    38.1,
+    79.7,
+    118.5
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-floor-rail-l-lower.stl"
+  },
+  {
+   "name": "lift floor rail L upper",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    38.1,
+    79.7,
+    118.5
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-floor-rail-l-upper.stl"
+  },
+  {
+   "name": "lift floor rail R lower",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    38.1,
+    79.7,
+    118.5
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-floor-rail-r-lower.stl"
+  },
+  {
+   "name": "lift floor rail R upper",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    38.1,
+    79.7,
+    118.5
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-floor-rail-r-upper.stl"
+  },
+  {
+   "name": "lift inner wall",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    5.1,
+    149.3,
+    195.2
+   ],
+   "overhang_mm2": 0,
+   "file": "lift-inner-wall.stl"
+  },
+  {
+   "name": "side door (closed)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    7.6,
+    152.7,
+    200.5
+   ],
+   "overhang_mm2": 0,
+   "file": "side-door-closed.stl"
+  },
+  {
+   "name": "side door (open 90 deg)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    45.8,
+    124.2,
+    185.1
+   ],
+   "overhang_mm2": 0,
+   "file": "side-door-open-90-deg.stl"
+  },
+  {
+   "name": "side door stop (open at 90 deg)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    40.6,
+    121.8,
+    182.2
+   ],
+   "overhang_mm2": 0,
+   "file": "side-door-stop-open-at-90-deg.stl"
+  },
+  {
+   "name": "transfer ramp",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    70.1,
+    74.6,
+    15.8
+   ],
+   "overhang_mm2": 0,
+   "file": "transfer-ramp.stl"
+  },
+  {
+   "name": "magazine side wall R (1 of 2, notched for the S1 tab)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    5.1,
+    151.4,
+    151.4
+   ],
+   "overhang_mm2": 0,
+   "file": "magazine-side-wall-r-1-of-2-notched-for-the-s1-tab.stl"
+  },
+  {
+   "name": "magazine side wall R (2 of 2)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    5.1,
+    171.5,
+    171.5
+   ],
+   "overhang_mm2": 0,
+   "file": "magazine-side-wall-r-2-of-2.stl"
+  },
+  {
+   "name": "magazine side wall L (feed port cut t 9.1-12.1)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    5.1,
+    225.4,
+    225.4
+   ],
+   "overhang_mm2": 0,
+   "file": "magazine-side-wall-l-feed-port-cut-t-9-1-12-1.stl"
+  },
+  {
+   "name": "magazine rear wall",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    80.0,
+    165.2,
+    165.2
+   ],
+   "overhang_mm2": 0,
+   "file": "magazine-rear-wall.stl"
+  },
+  {
+   "name": "magazine front wall (1 of 2)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    80.0,
+    111.0,
+    111.0
+   ],
+   "overhang_mm2": 0,
+   "file": "magazine-front-wall-1-of-2.stl"
+  },
+  {
+   "name": "magazine front wall (2 of 2, port-side relief)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    80.0,
+    111.0,
+    111.0
+   ],
+   "overhang_mm2": 0,
+   "file": "magazine-front-wall-2-of-2-port-side-relief.stl"
+  },
+  {
+   "name": "magazine top cap (port-side relief)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    50.2,
+    60.2,
+    60.2
+   ],
+   "overhang_mm2": 0,
+   "file": "magazine-top-cap-port-side-relief.stl"
+  },
+  {
+   "name": "S1 blade and side tab",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    104.2,
+    117.7,
+    63.7
+   ],
+   "overhang_mm2": 0,
+   "file": "s1-blade-and-side-tab.stl"
+  },
+  {
+   "name": "S1 crank arm (closed)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    47.0,
+    69.4,
+    22.6
+   ],
+   "overhang_mm2": 0,
+   "file": "s1-crank-arm-closed.stl"
+  },
+  {
+   "name": "S1 crank arm (open)",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    50.2,
+    26.3,
+    67.0
+   ],
+   "overhang_mm2": 3,
+   "file": "s1-crank-arm-open.stl"
+  },
+  {
+   "name": "nose sensor bracket",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    7.4,
+    48.3,
+    22.9
+   ],
+   "overhang_mm2": 0,
+   "file": "nose-sensor-bracket.stl"
+  }
+ ],
+ "bought": [
+  {
+   "name": "intake Core Hex motor (REV-41-1300)",
+   "part": "REV-41-1300 Core Hex",
+   "basis": "sourced"
+  },
+  {
+   "name": "intake shaft",
+   "part": "REV-41-1362 cut 7.7 in",
+   "basis": "sourced"
+  },
+  {
+   "name": "intake grip wheel",
+   "part": "REV-41-2150 1 in grip wheel",
+   "basis": "sourced"
+  },
+  {
+   "name": "intake sprocket 15T",
+   "part": "REV-41-1339 15T",
+   "basis": "sourced"
+  },
+  {
+   "name": "intake bearing",
+   "part": "REV-41-1326 through-bore (bore assumed)",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift bottom sprocket 15T",
+   "part": "REV-41-1339 15T",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift chain 2 sprocket 15T",
+   "part": "REV-41-1339 15T",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift top sprocket 15T",
+   "part": "REV-41-1339 15T",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift bottom shaft",
+   "part": "REV-41-1362 cut 5.9 in",
+   "basis": "sourced"
+  },
+  {
+   "name": "lift top shaft",
+   "part": "REV-41-1362 cut 3.7 in",
+   "basis": "sourced"
+  },
+  {
+   "name": "bearing lift bottom inner",
+   "part": "REV-41-1326 through-bore (bore assumed)",
+   "basis": "assumed"
+  },
+  {
+   "name": "bearing lift bottom outer",
+   "part": "REV-41-1326 through-bore (bore assumed)",
+   "basis": "assumed"
+  },
+  {
+   "name": "bearing lift top 6.45",
+   "part": "REV-41-1326 through-bore (bore assumed)",
+   "basis": "assumed"
+  },
+  {
+   "name": "bearing lift top 7.05",
+   "part": "REV-41-1326 through-bore (bore assumed)",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift carry strand (#25 chain)",
+   "part": "REV-41-1365 #25 chain",
+   "basis": "assumed"
+  },
+  {
+   "name": "lift return strand (#25 chain)",
+   "part": "REV-41-1365 #25 chain",
+   "basis": "assumed"
+  },
+  {
+   "name": "chain 2 (intake to lift)",
+   "part": "REV-41-1365 #25 chain",
+   "basis": "assumed"
+  },
+  {
+   "name": "hinge pin 1",
+   "part": "REV-41-1347 75 mm 5 mm hex, cut to 1.2 in",
+   "basis": "sourced"
+  },
+  {
+   "name": "hinge pin 2",
+   "part": "REV-41-1347 75 mm 5 mm hex, cut to 1.2 in",
+   "basis": "sourced"
+  },
+  {
+   "name": "S1 servo REV-41-3334 body",
+   "part": "REV-41-3334 Smart Servo V2",
+   "basis": "sourced"
+  },
+  {
+   "name": "S1 horn REV-41-1820",
+   "part": "REV-41-1820 25T double arm",
+   "basis": "sourced"
+  },
+  {
+   "name": "nose colour sensor REV-31-1557",
+   "part": "REV-31-1557 Color Sensor V3",
+   "basis": "sourced"
+  }
+ ]
+}
