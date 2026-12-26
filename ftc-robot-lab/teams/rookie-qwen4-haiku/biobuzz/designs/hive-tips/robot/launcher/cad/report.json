@@ -1,0 +1,53 @@
+{
+ "printer": "Bambu P2S",
+ "total": {
+  "printed_parts": 1,
+  "grams": 22,
+  "hours": 0.7
+ },
+ "problems": [],
+ "notes": [],
+ "printed": [
+  {
+   "name": "launcher base plate",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    89.5,
+    80.0,
+    4.0
+   ],
+   "overhang_mm2": 0,
+   "file": "launcher-base-plate.stl",
+   "grams": 21.7,
+   "minutes": 40
+  }
+ ],
+ "bought": [
+  {
+   "name": "launcher motor REV-41-1600 (output shaft in the wheel)",
+   "part": "REV-41-1600 UltraPlanetary, 0 cartridges",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 motor to base at X 40",
+   "part": "FIT0224 M3 x 8 truss (assumed fit)",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw M3 x 8 motor to base at X 90",
+   "part": "FIT0224 M3 x 8 truss (assumed fit)",
+   "basis": "assumed"
+  },
+  {
+   "name": "launcher grip wheel",
+   "part": "REV-41-1267 90 mm grip wheel, 5 mm bore",
+   "basis": "sourced"
+  },
+  {
+   "name": "M3 x 6 grub screw wheel hub",
+   "part": "M3 x 6 set screw (not yet priced)",
+   "basis": "assumed"
+  }
+ ]
+}
