@@ -2,12 +2,12 @@
  "strategy": "hive-tips",
  "start_in": [
   17.6,
-  16.9,
+  17.4,
   17.3
  ],
  "max_in": [
   17.6,
-  16.9,
+  17.4,
   17.3
  ],
  "holds": 4,
@@ -31,7 +31,7 @@
    "needs_nm": 0.025
   },
   {
-   "job": "intake: 1-in grip wheel and chain lift (one Core Hex, 10T -> 15T chain)",
+   "job": "intake: 1-in grip wheel and chain lift (one Core Hex; 15T -> 15T chain, lift 1.2x grip speed)",
    "qty": 1,
    "part": "REV-41-1300 Core Hex (Table 12-1 robot-77 legal; Table 12-8 misprint REV-14-1300 = inventory_check unknown 6)",
    "spec": "REV-41-1300",
@@ -42,25 +42,27 @@
  ],
  "servos": [
   {
-   "job": "S1 magazine feed gate: sliding blade (servo crank + pushrod), slides out for one ball per fire pulse, blocks the column otherwise",
+   "job": "S1 magazine feed gate: sliding blade (servo crank + pushrod), 90 deg in a 0.45 s pulse at the hub's 5 V (33 rpm), blocks the column otherwise",
    "qty": 1,
    "part": "REV-41-3334 Smart Robot Servo V2 (kit qty 3; legality is spec-based robot-86/87 - 6 V power/stall-current not in workspace, needs datasheet; hub gives servos 5V, robot-91)",
    "spec": "REV-41-3334",
    "ratio": 1,
-   "needs_rpm": 50,
+   "needs_rpm": 33,
    "needs_nm": 0.11
   }
  ],
  "path": [
-  "SETUP: drive team hand-loads exactly 4 pre-load POLLEN into the magazine column (match-39; score-10/11). Robot starts with its tail on the own-side perimeter wall, S1 blade set closed by hand (G304, G403). Jam: none by definition; a ball that will not pass the cap is the wrong size (gaps #5).",
-  "FLOWER bottom -> grip wheel (hand-over 1): drive nose-in to the retrieval opening (match-72 allows touching contents; match-71: POLLEN only from the bottom). The 1-in grip wheel, on the chute's centre plane (Y +4), takes the ball at contact (1.9 in from its axle). Pull-out force unproven (gaps #6). Jam: intake reverse, back out and re-approach; never shake the FLOWER (match-73).",
-  "grip wheel -> lift flight (hand-over 2): the grip wheel rolls the ball over its top (about 3.4 in centre height) onto the first chain flight, which wraps the lift's bottom sprocket 2.83 in from the grip axle. The flight sweep (radius 2.1 in) clears the grip wheel by 0.23 in. Roll-over untested (unproven #1). Jam: reverse; the lift runs with the intake, so a stall shows as a stopped flight.",
-  "lift (carry): a 15-tooth #25 chain with 1.5 in flights at 4 in pitch carries each ball up the 55 deg lift, 13.0 in between sprocket centres, in a 3.6 in wide channel with 1.8 in walls (positive drive, held by the flight face and the walls). The intake Core Hex drives it through a 10T -> 15T chain, so the chain runs at 0.8 of the grip surface speed (3.0 vs 3.8 in/s; unproven #1). Jam: reverse, then the side clear door (the outer wall) and hand-clear.",
-  "lift top -> transfer ramp (hand-over 3): the top flight pushes the ball off the top sprocket. It falls 2.1 in clear of the sprocket axle (drop check, 2.0 in needed) onto a printed transfer ramp (26.6 deg, 2.4 in along the magazine) and rolls off its low edge into the magazine's side feed port (t 9 to 12). Jam: the ball sits on the ramp; reverse, then clear door.",
-  "magazine (gravity): the ball drops inside the column onto the stack; the column holds 4 by length (cap). The column is the same as before.",
-  "magazine -> flywheel pocket (hand-over 4): on a fire command software confirms wheel RPM at setpoint via the HD Hex encoder, inhibits the intake, then S1 slides the blade out for one pulse and one ball drops onto the wheel; after the pulse the gate stays closed until encoder RPM returns to the setpoint band (G407/match-51 risk). Residual double-feed bridging goes to the bench test.",
-  "flywheel -> CELL opening (flight): the hood throws at 68 deg from a tail-to-wall park. Release at the hood lip, X 7.2 in from the robot centre, Z 7.2 in, 228 in/s (flight.py: fails at most drag; unchanged from the first design).",
-  "CELL -> score: landed POLLEN counts toward the TIP threshold (action_values first_tip_pollen/later_tip_pollen ranges kept verbatim); a TIP is 20 pts (score-51/52); the up CELL swaps sides at every TIP (gaps #2) so the robot re-parks tail-to-wall on the other side; untipped residue is assessed at rest (score-22/24)."
+  "SETUP: drive team hand-loads exactly 4 pre-load POLLEN into the magazine column (match-39; score-10/11). The lift and ramp must be empty at setup (G304): the software checks both sensors at INIT and sets the count to 4 (the column). Robot starts with its tail on the own-side perimeter wall, S1 blade set closed by hand (G304, G403).",
+  "FLOWER bottom -> grip wheel (hand-over 1): drive nose-in to the retrieval opening (match-72; match-71: POLLEN only from the bottom). The 1-in grip wheel, on the chute's centre plane (Y +4), takes the ball at contact (1.9 in from its axle, at ring height 1.83 in). The nose colour sensor sees the ball and the software counts it in (count +1). Pull-out force unproven (gaps #6).",
+  "grip wheel -> lift flight (hand-over 2): the ball rests on the grip wheel top (Z 3.4 in); the bottom flight (1.9 in tall) is driven through the sweep behind it and pushes the ball's back (positive, not friction). The flight sweep (2.5 in) clears the grip wheel by 0.18 in. Roll-over untested (unproven #1).",
+  "lift (carry): 15-tooth #25 chain with 1.9 in flights at 4 in pitch carries each ball up the 56.9 deg lift, 12.8 in between sprocket centres, in a 3.6 in channel with 1.8 in walls. The lift runs at 1.2 x the grip surface speed (4.5 vs 3.8 in/s), so balls spread out and do not bunch. Jam: reverse, then the hinged side door (opens on its hinge, no fasteners), then hand-clear.",
+  "lift top -> transfer ramp (hand-over 3): the top flight pushes the ball off the top sprocket. It falls 2.1 in-plus clear of the sprocket axle (drop check: 2.13 in on the path, 2.0 needed) onto the printed ramp at magazine t 11.5, rolls down the 26.6 deg tilt and off its low edge into the side feed port (t 9 to 12). Jam: a ball on the ramp that does not reach the port: reverse, then the side door.",
+  "magazine (gravity): the ball drops inside the column onto the stack; the cap holds 4 by length. Same as before.",
+  "magazine -> flywheel pocket (hand-over 4): on FIRE, software confirms wheel RPM at setpoint, then S1 slides the blade out for one 0.45 s pulse and one ball drops onto the wheel. The pocket colour sensor sees the ball leave: count -1 (only a sensed release counts). The gate stays closed until RPM returns to band.",
+  "COUNT (G407 / match-51): total held = 4 + nose entries - pocket releases. The intake runs only while the total is 3 or less, and stops at 4. A ball is never pulled in when the total is 4, so the robot holds at most 4 at any time. Sensor loss (no count change for 2 s while the intake runs) stops the intake and shows on the display. Test: unproven #2.",
+  "flywheel -> CELL opening (flight): hood at 68 deg from a tail-to-wall park; release at the hood lip (X 7.2 in, Z 7.2 in), 228 in/s. flight.py fails at most drag (unchanged).",
+  "CELL -> score: landed POLLEN counts toward the TIP threshold (action_values first_tip_pollen/later_tip_pollen kept verbatim); a TIP is 20 pts (score-51/52). After every TIP the robot re-parks on the other wall; untipped residue is assessed at rest (score-22/24).",
+  "PARK (match-109/110, score-47): AUTO: after LEAVE, drive into the own LOADING ZONE (23 in wide, 11 in deep, against the wall), ending at least partly inside it (AUTO PARK, 5 pts, score-27/49). TELEOP: after the last TIP, enter the zone and stay until the end (TELEOP PARK, 5 pts, score-28/50). Check: see Geometry checks (route not measured)."
  ],
  "bought": [
   {
@@ -124,14 +126,32 @@
    "source": "needs price"
   },
   {
-   "what": "kit consumables lot: extrusions, C-channel, 5 mm hex shafts (intake shaft 6.3 in cut from REV-41-1362 400 mm), hex hubs, through-bore bearings, pillow blocks, collars, #25 roller chain (REV-41-1365, 10 ft; the lift loop is about 30 in), 1-in grip wheels (REV-41-2150-PK4), flap and omni/traction wheels (spares)",
+   "what": "#25 sprockets for the lift: 3 x 15-tooth (bottom, top, lift shaft drive) and 1 x 10-tooth (intake shaft)",
+   "part": "REV-41-1339-PK4 (15T, kit qty 4); REV-41-1338-PK4 (10T, kit qty 8)",
+   "qty": 4,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv; needs price"
+  },
+  {
+   "what": "REV Color Sensor V3 x2: POLLEN count at the nose (entries) and at the flywheel pocket (releases); I2C to the Control Hub",
+   "part": "REV-31-1557",
+   "qty": 2,
+   "source": "inventory/library.csv REV-31-1557 (vendor drawing https://www.revrobotics.com/content/docs/REV-31-1557-DR.pdf; 41.5 x 15 x 16.8 mm per inventory/dimensions.csv); needs price"
+  },
+  {
+   "what": "side door hinge pins (captive 5 mm hex pin through the two knuckles)",
+   "part": "REV-41-1347-PK4 (75 mm hex shaft, kit qty 8)",
+   "qty": 2,
+   "source": "inventory/kits/rev-ftc-starter-v3.1.csv; needs price"
+  },
+  {
+   "what": "kit consumables lot: extrusions, C-channel, 5 mm hex shafts (intake shaft 6.3 in cut from REV-41-1362 400 mm), hex hubs, through-bore bearings, pillow blocks, collars, #25 roller chain (REV-41-1365, 10 ft; loop about 30 in), 1-in grip wheels (REV-41-2150-PK4), flap and omni/traction wheels (spares)",
    "part": "see kit CSV rows",
    "qty": 1,
    "source": "inventory/kits/rev-ftc-starter-v3.1.csv; needs price"
   },
   {
-   "what": "#25 sprockets for the lift: 3 x 15-tooth (bottom, top, lift shaft drive) and 1 x 10-tooth (intake shaft)",
-   "part": "REV-41-1339-PK4 (15T, kit qty 4); REV-41-1338-PK4 (10T, kit qty 8)",
+   "what": "#25 sprockets for the lift: 15-tooth x4 (bottom, top, lift shaft, intake shaft: all 15T, ratio 1)",
+   "part": "REV-41-1339-PK4 (15T, kit qty 4)",
    "qty": 4,
    "source": "inventory/kits/rev-ftc-starter-v3.1.csv; needs price"
   }
@@ -143,19 +163,79 @@
    "grams": 180
   },
   {
-   "what": "drive motor mounts + axle brackets",
+   "what": "drive motor mounts and axle brackets",
    "qty": 4,
    "grams": 60
   },
   {
-   "what": "magazine side-wall sections (two ~6 in sections per side; column axis 12.0 in at 45 deg)",
+   "what": "hub and battery tray (deck plate, 11.75 x 8.4 in): printed in 2 halves, 5.9 in each, with a 0.6 in lap joint and 2 fasteners (bed 10.04 in)",
+   "qty": 2,
+   "grams": 45
+  },
+  {
+   "what": "lift floor rails (10.9 in long, 1.5 in wide): 2 per side, each printed in 2 sections of 5.5 in",
+   "qty": 4,
+   "grams": 15
+  },
+  {
+   "what": "lift inner wall (8 in long, 1.8 in tall, fixed)",
+   "qty": 1,
+   "grams": 25
+  },
+  {
+   "what": "side door (hinged, 8 in long, 1.8 in tall) with 2 printed hinge knuckles (0.5 in each) on its bottom edge and the 2 hinge pins",
+   "qty": 1,
+   "grams": 25
+  },
+  {
+   "what": "side door hinge knuckles (0.5 x 0.3 x 0.3 in)",
+   "qty": 2,
+   "grams": 4
+  },
+  {
+   "what": "chain flights (1.9 x 0.9 x 0.15 in): 3 carry, 2 return, 1 wrap (snapshot of a loop with flights at 4 in pitch)",
+   "qty": 6,
+   "grams": 5
+  },
+  {
+   "what": "lift sprocket shaft blocks with a tension slot (bottom and top); chain guard over the return run and the sprockets (R202)",
+   "qty": 3,
+   "grams": 20
+  },
+  {
+   "what": "chain guard (covers the return run and the sprockets, 2 pieces of 6.5 in and 1 of 3 in)",
+   "qty": 1,
+   "grams": 30
+  },
+  {
+   "what": "transfer ramp (2.4 x 2.1 x 0.2 in, 26.6 deg, lift top to magazine side port)",
+   "qty": 1,
+   "grams": 15
+  },
+  {
+   "what": "colour sensor brackets (nose and pocket)",
+   "qty": 2,
+   "grams": 8
+  },
+  {
+   "what": "magazine side-wall sections (12.0 in long walls, each printed as two ~6 in sections; side wall L cut for the feed port)",
    "qty": 4,
    "grams": 70
   },
   {
-   "what": "magazine floor + gate housing + top cap (cap = the 5th-ball block, match-51 by geometry)",
+   "what": "magazine front (ceiling) wall, 12.0 in long: printed in 2 sections of 6.0 in with a 0.6 in lap joint",
+   "qty": 2,
+   "grams": 30
+  },
+  {
+   "what": "magazine rear wall (9.0 in) and gate guide floor",
    "qty": 1,
-   "grams": 90
+   "grams": 45
+  },
+  {
+   "what": "magazine top cap (cap = the 5th-ball block for the column)",
+   "qty": 1,
+   "grams": 15
   },
   {
    "what": "S1 sliding blade (runs in printed guides on the floor)",
@@ -173,12 +253,7 @@
    "grams": 50
   },
   {
-   "what": "Control Hub + battery tray (88 x 128 mm hole pattern sourced)",
-   "qty": 1,
-   "grams": 80
-  },
-  {
-   "what": "switch mount plate - rear panel, accessible and away from wheels/intake/flywheel and pinch hazards (robot-126)",
+   "what": "switch mount plate (rear panel, Z 9 to 14 in, 8.0 in long: below the 10.04 in bed limit)",
    "qty": 1,
    "grams": 25
   },
@@ -188,39 +263,14 @@
    "grams": 10
   },
   {
-   "what": "top-sign post (13.4 in, on the deck plate; carries the top sign)",
-   "qty": 1,
-   "grams": 25
+   "what": "top-sign post (13.4 in): 2 sections of 6.7 in, each under the bed, with a 0.6 in pin joint and a 2-fastener clamp",
+   "qty": 2,
+   "grams": 14
   },
   {
    "what": "team signs (required R401-R403)",
    "qty": 2,
    "grams": 40
-  },
-  {
-   "what": "lift floor rails (two per side, printed in 2 sections each; 13 in long, 1.5 in wide, 0.2 in thick, 0.6 in slot for the chain and flights)",
-   "qty": 2,
-   "grams": 30
-  },
-  {
-   "what": "lift walls: inner wall (fixed) and the side clear door (removable, two fasteners, painted datum lines), 8 in long, 1.8 in tall",
-   "qty": 2,
-   "grams": 25
-  },
-  {
-   "what": "chain flights (1.5 x 0.9 x 0.15 in): 3 carry, 2 return, 1 wrap (assumed; snapshot of a loop with flights at 4 in pitch)",
-   "qty": 6,
-   "grams": 4
-  },
-  {
-   "what": "lift sprocket shaft blocks with a slot for chain tension (bottom and top); the tensioner slot is not in the layout",
-   "qty": 2,
-   "grams": 20
-  },
-  {
-   "what": "transfer ramp (2.4 x 2.1 x 0.2 in, 26.6 deg, from the lift top to the magazine side port)",
-   "qty": 1,
-   "grams": 15
   }
  ],
  "airborne": true,
@@ -235,7 +285,9 @@
   "all thresholds, times and the launch window live in one tunable constants block taken from action_values.json and gaps.md kept verbatim; no vision processing on this robot",
   "INIT: software reads and holds the current servo positions and sends no servo command at start (G403); the S1 blade is set closed by hand at setup",
   "end of match: software cuts drive power at TELEOP end as well as launcher and feed (G404)",
-  "full column: software inhibits intake while armed or pulsing only; a full-column count is NOT in the design (no sensor in the kit, G407 open)",
-  "lift: the intake motor drives the grip wheel and the chain together; there is no separate lift control. Software cannot tell how many balls are on the lift (no sensor), so a full magazine with the intake on keeps feeding the lift (G407 risk, unproven #7)."
+  "COUNT: the nose sensor counts POLLEN in; the pocket sensor counts POLLEN out. Total = 4 + in - out. Intake runs only while total <= 3; stops at 4. Count and total shown on the driver station (driving objection 1).",
+  "lift and intake: one Core Hex drives the grip wheel and the chain; a stall (no count change for 2 s while the intake runs) stops the intake and shows on the driver station.",
+  "PARK: AUTO after LEAVE drives into the own LOADING ZONE by timed route (no sensor-based position); TELEOP PARK after the last TIP, held until the end (match model: park_s and hold).",
+  "S1 gate: 0.45 s pulse at the 5 V hub rail (33 rpm for 90 deg)."
  ]
 }
