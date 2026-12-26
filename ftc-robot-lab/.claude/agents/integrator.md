@@ -24,7 +24,7 @@ Write in the concept's `robot/` folder:
 
 **`interfaces.md`**, at most two pages, in millimetres:
 
-1. **Modules.** For each: its job, every part of the robot it owns, and the space it may use as X, Y and Z ranges. Every part the concept needs belongs to exactly one module, including braces, mounts, trays, guards, signs, the switch, cable ties and covers.
+1. **Modules.** For each: its job, every part of the robot it owns, and the space it may use as X, Y and Z ranges. Set the outer edges so that the whole robot, shaft ends and switch included, stays 3 mm inside the starting size, and write that limit down for each module: a modeler sees only their own. Every part the concept needs belongs to exactly one module, including braces, mounts, trays, guards, signs, the switch, cable ties and covers.
 2. **Joints.** Where two modules bolt together: which part, how many screws, their size, exact centres and direction, and which side has the insert. Every module that carries load needs a real path to the wheels.
 3. **Changes to finished CAD.** Small cuts and adds a new module makes for itself. Bigger changes go in a list for the owner.
 4. **Cables.** From each motor, servo and sensor to its port, and from battery to switch to hub: the path, and what it must stay clear of.
