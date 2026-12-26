@@ -16,7 +16,7 @@ Read:
 - `inventory/dimensions.csv` and `inventory/placeholders.md`
 - the game's `limits.json`, and the size, sign, switch and safety facts in `facts/robot.jsonl`
 
-Measure from the CAD with short scripts. Don't copy a position from the layout until you've checked it against the CAD.
+Measure from the CAD with short scripts. Don't copy a position from the layout until you've checked it against the CAD. Before you finish, draw every space, plate and big bought part you've given a position as a plain box or cylinder, and overlap them with the finished CAD in every pose, moving parts included. List what still touches.
 
 Write in the concept's `robot/` folder:
 
