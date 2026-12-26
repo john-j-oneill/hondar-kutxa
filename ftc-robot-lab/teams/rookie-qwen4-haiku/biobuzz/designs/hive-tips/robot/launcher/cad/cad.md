@@ -1,13 +1,36 @@
-# launcher: stage 5, R3 (revision: hood, guides, carriers, sensor, wheel hold)
+# launcher: stage 5, R3
 
-**What it is.** A POLLEN rests on the 90 mm grip wheel, is carried up a printed hood that bends it to 68 deg, and leaves
-towards the CELL. The REV-41-1600 drives the wheel directly (1:1). The hood is one printed part: a floor under the ball
-and a guide on each side. It stands on two posts: one on the motor top (right) and one on the drive floor (left). The hood
-colour sensor (REV-31-1557) sits on a plate, on a post that stands on the intake's inboard bearing block.
+**Status: the drawn launcher cannot throw.** It passes `scripts/cad.py` (0 problems), but its hood launches from a ball
+resting on the wheel top, where the surface moves level. It cannot give a 68 deg exit from there (see below). The
+pinch-channel layout that could give 68 deg is below: it is blocked by the feed, and the blocker is measured here.
+Nothing in the drawn model is changed for it. The concept's flight.json still holds this drawn hood's exit (7.67 in).
 
-**Check:** `python3 scripts/cad.py .../robot/launcher` gives 98 parts, 13 poses, **0 problems**, 34 s. Printed: 6 parts,
-83 g, 4.1 h (PETG). One note: the hood has 573 mm2 of underside in the air (see Open). The fast check is the same run
-without slicing, 32 s. The intake's parts near the launcher are imported once and copied only where they are close.
+## Pinch layout: the numbers (scratch: scratchpad/qh/m_launcher/pinch.py)
+
+- **Exit point.** A 68 deg exit needs the wheel surface moving at 68 deg. That is the front-lower quadrant at -22 deg
+  from the axle's front horizontal, for a CCW wheel (front moving up). Ball centre radius R + r. Exit (wheel at
+  Y 152.4, Z 101.6): nominal Y 227.1 (8.94 in), Z 71.4 (**2.81 in**). Smallest 2.65 in ball Z 72.1, largest 2.95 in Z 70.7.
+- **Entry and arc.** The ball must enter the channel below the axle, moving up-forward. The floor (Z 16.15) stops the ball
+  centre at -35.6 deg for the largest ball. The arc from there to the exit is 13.6 deg = **19 mm**. Raising the wheel to the
+  closed gate's underside (Zc 108) gains only about 6 deg.
+- **Speed and motor.** A fixed backing halves the ball's speed, so the rim must run at 2 x 228 in/s = 11.6 m/s = **2458 rpm**.
+  The REV-41-1600 has 6000 rpm free and 0.105 N m stall: 0.062 N m left at 2458 rpm. Enough for the wheel to run; the
+  motor supplies about 16 W during the shot.
+- **Energy.** Ball at exit 0.59 J (translation and spin; ball mass 25 g from dimensions.csv). The wheel holds 2.95 J at
+  that speed (88 g disc, uniform; assumed). One shot takes 20 % of it: the wheel slows 10.5 %. The wheel must be pre-spun to
+  compensate, and recovers in about 0.04 s.
+- **Squeeze.** Tangential force over 19 mm = 31 N. With wheel friction 0.8 and backing friction 0.1 (both **assumed**), the
+  normal squeeze is **44 N**. With a spring-loaded backing at 10 N/mm (assumed) the squeeze is 4.4 mm; the spring preload
+  makes it adjustable. A POLLEN's stiffness is not in the files; the squeeze number above assumes it is rigid.
+- **Feed (the blocker).** The ball enters at the front-bottom, so it must come round the front from the gate. A path
+  outside the channel needs radius R + 2r + 3 = 119 mm from the axle, which reaches **Y 272 (10.7 in)**. The launcher front
+  is Y 216: **56 mm short**. The gate's pocket is at Y 152.4, Z 102 above the wheel top, and the straight drop to the entry
+  crosses the wheel. The rear route fails: below -38 deg the ball centre meets the floor (Z 53.6 limit).
+- **Smallest changes that would make room (choose one):** (a) move the gate's drop point and the wheel axle back by 56 mm
+  (to Y 96), which puts the wheel over the drive's front bar (Y 94 to 103): the bar must move too; (b) extend the robot's
+  front by 56 mm, into the start-size limit (check the game limits); (c) a smaller wheel does not help, because 2r alone is 71 mm.
+- **Flight at the pinch exit** (scratch copy, height 2.81 in, 68 deg, 228 in/s): tail to wall, least drag in; middle and
+  most miss. 3-in gap: least in; middle and most miss. Speeds that go in: middle 232 to 252, most 256 to 284 (tail to wall).
 
 ## How it goes together
 
