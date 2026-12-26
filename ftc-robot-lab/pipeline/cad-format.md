@@ -16,7 +16,7 @@ OK = [("608 bearing *", "left side plate", "press fit, 0.05 each side")]
 ```
 
 - **solid:** one build123d solid in its place on the robot. Two printed copies are two entries.
-- **kind:** `printed`, `bought`, `ball` or `field`. Include every motor, bearing, shaft, screw, nut and insert the mechanism needs. Screws can be plain cylinders with heads.
+- **kind:** `printed`, `bought`, `ball` or `field`. Include every motor, bearing, shaft, screw, nut and insert the mechanism needs. Screws can be plain cylinders with heads. Put the size in the name (`screw M3 x 12 lid`): the script checks the drawn length, and that every bearing has a shaft through it.
 - **soft:** add `"soft": True` to parts meant to bend, such as TPU flaps. Overlap with a ball is then reported as squeeze, not as a fault.
 - **up:** rotation in degrees that turns the part from its place on the robot to how it prints. The script drops it onto the bed.
 - **print settings:** `material` PLA, PETG or TPU, `walls`, `infill` in percent. `qty` is how many extra-identical parts to print, normally 1; use more only for spares.

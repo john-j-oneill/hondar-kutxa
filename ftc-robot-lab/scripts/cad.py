@@ -64,6 +64,38 @@ def loose_inserts(parts):
     return bad
 
 
+def wrong_screws(parts):
+    """Screws named "... M3 x 12 ..." whose drawn shank isn't that long."""
+    bad = []
+    for p in parts:
+        own = p["name"].split(": ")[-1]
+        size = re.search(r"\bM(\d+(?:\.\d+)?) ?x ?(\d+(?:\.\d+)?)\b", own)
+        if p["kind"] != "bought" or not size or not re.search("screw|bolt", own, re.I) or re.match("(insert|(m[0-9.]+ )?(lock ?)?nut|washer)", own, re.I):
+            continue
+        shank = [f for f in p["solid"].faces().filter_by(GeomType.CYLINDER) if abs(f.radius * 2 - float(size[1])) < 0.3]
+        if not shank:
+            continue
+        d = shank[0].axis_of_rotation.direction
+        ends = [e.position_at(t).dot(d) for f in shank for e in f.edges() for t in (0, 0.5)]
+        long = max(ends) - min(ends)
+        if abs(long - float(size[2])) > 1.5:
+            bad.append(f"{p['name']}: drawn {long:.0f} mm long")
+    return bad
+
+
+def empty_bearings(shown):
+    """Bearings with nothing through the middle."""
+    solids = [(p["name"], s, s.bounding_box()) for p, s in shown if p["kind"] != "ball"]
+    bad = []
+    for p, s in shown:
+        if p["kind"] != "bought" or not re.search("bearing", p["name"].split(": ")[-1], re.I):
+            continue
+        b = s.bounding_box()
+        if not any(n != p["name"] and not apart(b, c) and t.is_inside(b.center()) for n, t, c in solids):
+            bad.append(f"{p['name']}: no shaft or screw through it")
+    return bad
+
+
 def floating(shown):
     """Parts nothing holds: groups that touch each other (within CLOSE) but not the biggest group. Neighbours count as holders."""
     ps = [(p["name"], p["kind"], s, s.bounding_box()) for p, s in shown if p["kind"] != "ball"]
@@ -214,6 +246,7 @@ def main(folder, fast=False, only=None, steps=False, m=None):
     bad += loose_inserts(parts)
     if not getattr(m, "ROBOT", False):
         first = next(iter(poses))
+        bad += wrong_screws(parts) + empty_bearings([(p, place(p, poses[first])) for p in cut if first in p.get("poses", poses)])
         if sum(p["kind"] == "printed" for p in parts) > 1 and not any(p["kind"] == "bought" and re.search("screw|bolt", p["name"], re.I) for p in parts):
             bad.append("no screws or bolts in the model")
         bad += [f"nothing holds: {', '.join(g)}" for g in floating([(p, place(p, poses[first])) for p in cut if first in p.get("poses", poses)])]
