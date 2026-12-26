@@ -1,0 +1,85 @@
+<h1>Rookie team, BIOBUZZ: hive-tips, stopped in stage 5</h1>
+<p class="lead"><b>Hive-tips can't score as designed, so don't print or build it.</b> The run stopped in stage 5: its launcher can't throw a ball into the CELL, and its lift drops balls beside the magazine. What came out is a checked, partly modelled design and the reasons it fails, not a working robot.</p>
+
+<h2>The robot</h2>
+<div class="top">
+<div><img src="hive-tips-robot.jpg" alt="Hive-tips: a tank robot with a chain lift, a tilted magazine and a launcher at the nose"><p class="small"><b>Do not print or build.</b> Modelled only. The launcher can't throw, and the lift misses its ramp.</p></div>
+<table>
+<tr><th>Scores<td><b>It can't score as designed.</b> The estimate before the faults were found was about 23 points a match typical (13 on a bad day, 57 on a good one). Averages from assumed success rates.</tr>
+<tr><th>Size<td>17.8 x 17.8 x 17.2 in as modelled, inside the 18 in start cube. About 7.5 kg, partly guessed.</tr>
+<tr><th>Motors, servos<td>4 motors, 1 servo (the brief allowed 4 and 4).</tr>
+<tr><th>Cost<td>$1,054 for priced parts, electronics included, plus about $60 of filament (estimate at $20/kg). The brief wished for about $450. Some small items have no price.</tr>
+<tr><th>Printing<td>3.1 kg, about 102 h, bench stand not counted.</tr>
+<tr><th>Build<td>6 to 9 two-hour practices (estimate). The team asked for 4 to 5.</tr>
+<tr><th>Programs<td>None. The run stopped before the code.</tr>
+</table>
+</div>
+<p><b>How one match goes.</b> As designed, a 30-second AUTO with no driver has the robot leave its wall (3 points) and park in its LOADING ZONE (5). In TELEOP it collects POLLEN from a FLOWER, lifts up to four balls, fires them one at a time into the raised CELL until the HIVE tips (20 points), and ends parked (5). It breaks at the two faults below: the launcher leaves at about 35 in/s where a shot needs 228, so no ball reaches the CELL, and the lift drops balls beside its ramp, so they miss the magazine.</p>
+
+<h2>How it was chosen</h2>
+<table>
+<tr><th>Stage<th>What was done<th>What came out</tr>
+<tr><td>1. Game and scorecard<td>Read the manual into checked facts. Built a match model and a six-criterion scorecard.<td>A strong rookie match averages 19 points (11 to 57). Move and park alone scores 8, the floor every concept must beat.</tr>
+<tr><td>2. Concepts<td>One designer per strategy. Sizes, motors and servos checked by script.<td>hive-tips 19.0, residue-park 14.0, flower-claim 11.0, garden-herd 5.8 (stage 2 figures).</tr>
+<tr><td>3. Kill round<td>Rules, mechanism and driving reviews, then scoring.<td>flower-claim and garden-herd cut. hive-tips and residue-park tie at 52.0; hive-tips wins on expected points. Recommended to the coach.</tr>
+<tr><td>4. Riskiest part: intake and lift<td>Modelled in CAD and reviewed, with fix rounds.<td>56 printed parts, 0 problems in 37 positions. Balls still miss the ramp, and four attempts did not fix it.</tr>
+<tr><td>5. Full robot<td>Joined all modules and checked overlaps and size.<td>454 parts, no overlaps, fits the 18 in cube. The launcher can't throw. Stopped before reviews, guide and code.</tr>
+</table>
+
+<h2>Designs that were cut</h2>
+<div class="cuts">
+<div><img src="flower-claim.jpg" alt="Flower-claim: two long arms on a chassis, holding a NECTAR tray"><h3>Claim the Flowers</h3><p>Claim one wall FLOWER: four balls go in after the chime, with NECTAR last, so the FLOWER counts for us.</p><p><b>Why cut:</b> its arm can swing out to about 30 in with no physical stop, and the limit is 24 in. Points were not the reason: the later estimate is 18.7 in a typical match.</p></div>
+<div><img src="garden-herd.jpg" alt="Garden-herd: a low chassis with a flat tray and a pusher"><h3>Fill the Garden</h3><p>Drive the four pre-loaded balls about 29 in to our GARDEN band and drop them onto the tiles.</p><p><b>Why cut:</b> expected 5.8 points, below the 8 that move and park alone gets.</p></div>
+<div><img src="residue-park.jpg" alt="Residue-park: a tall tilted magazine above two launcher wheels"><h3>Residue Park</h3><p>Fire the four pre-loaded balls into the raised CELL from one spot, then park in the LOADING ZONE.</p><p><b>Why cut:</b> it lost the scorecard tie-break with hive-tips. Its launcher motor was too slow, at 125 rpm against about 1,270 needed; that is fixed. It still can't work: the ball rests on two wheels 0.46 in apart, and it can't go between them.</p></div>
+</div>
+<p><b>Why hive-tips won.</b> It tied residue-park at 52.0, and expected points (23.0 to 18.4) broke the tie. A build-time score of 3 for residue-park would have won it, 61.6 to 52.0. Counting its 20-shot mock-CELL test toward the field-trial criterion would also have given it the win, 56.0 to 52.0.</p>
+
+<h2>Problems found on the way</h2>
+<table>
+<tr><th>Problem<th>Found by<th>What changed</tr>
+<tr><td>The launcher can't throw. The ball rests on the wheel by its own weight, so it leaves at about 35 in/s, not 228. That 35 is a calculation from assumed friction (0.8 to 1.0) and contact length (30 to 50 mm), giving 27 to 39 in/s. The wheel's top also moves level, not up at 68 degrees.<td>The main session, checking the launcher's CAD in stage 5. The launcher modeller then showed there was no room for a layout that throws.<td>Not fixed. The layout that throws needs 56 mm more room at the front than the robot has.</tr>
+<tr><td>The lift drops balls beside its ramp, not onto it.<td>CAD review, stage 4. Four attempts by three agents did not fix it.<td>Not fixed. Widening the ramp hits the paddles.</tr>
+<tr><td>Bearings drawn pressed in, but the real part is a flanged plastic bush that turns with its shaft.<td>Comparing the CAD with measured part sizes, stage 5.<td>Every seat redrawn with clearance and room for the flange.</tr>
+<tr><td>The first CAD draft passed with parts floating and no screws. Later, 44 screws had the wrong length.<td>The main session, in the pictures, after the CAD check had passed them. The wrong screw lengths were found by the assembly review.<td>The check now also finds unheld parts and wrong screw lengths.</tr>
+<tr><td>Residue-park's launcher motor was too slow for its job.<td>The new motor check, against the vendor's figures.<td>Motor fixed. The launcher still can't work, as above.</tr>
+</table>
+
+<h2>Not proven yet</h2>
+<p>Nothing has been built, printed or run. Still open:</p>
+<ul>
+<li>The launcher. No layout that throws fits yet; speed and grip are modelled, not measured.</li>
+<li>Ball size and mass. The manual gives POLLEN as about 2.8 in. One listing says 2.9 in and 25 g, not confirmed.</li>
+<li>A jam at full motor power could bend the lift's bottom shaft. The 1 N·m current cap that would stop it is not coded.</li>
+<li>How many balls tip a HIVE. The manual does not say, and the points depend on it.</li>
+</ul>
+<p><b>First tests, none needing a printer:</b> 20 balls through a cardboard ramp and paddle, counting landings (pass mark 18, the planner's own). Measure a ball, the chain and the insert.</p>
+
+<h2>Compared with the earlier rookie run</h2>
+<table>
+<tr><th><th>This run: hive-tips<th>Earlier run: Tip the Hive</tr>
+<tr><td>Result<td>Stopped in stage 5. Can't score as designed.<td>One robot through all stages, to a report. Code compiles and passes 160 tests in a simulator. Never built or run.</tr>
+<tr><td>Points expected<td>Can't score as designed. Before the faults were found: about 23 typical (13 to 57)<td>48.8 average for the launcher, on different assumptions</tr>
+<tr><td>Size<td>17.8 x 17.8 x 17.2 in, about 7.5 kg<td>15.7 x 17.2 x 12.8 in, about 5.5 kg (estimate)</tr>
+<tr><td>Printing<td>3.1 kg, about 102 h<td>68 parts, 2.0 kg, about 72 h (estimate)</tr>
+<tr><td>Cost<td>$1,054 priced, electronics included, plus about $60 filament. The brief wished for about $450.<td>$395.77 priced, plus $448 for the Control Hub, battery and switch. Filament about $43 used.</tr>
+<tr><td>How far<td>Stage 5 of 7<td>Through stage 7, with a report</tr>
+<tr><td>Tokens<td>436M, Haiku and main session<td>About 121M of its own. Not counting 175M shared by every team, main session included.</tr>
+</table>
+
+<h2>What the small models did well and badly</h2>
+<p>Qwen4, on a laptop, did stages 1 and 2 and the start of stage 3. Haiku did the rest. A larger model ran the main session.</p>
+<p><b>Well.</b></p>
+<ul>
+<li>Game facts: 513, each marked measured, sourced or assumed, and the quote and rule-coverage checks passed.</li>
+<li>CAD reviews found the gate arm hitting the gate and the paddles hitting the frame. A new modeller took the 31 open problems to zero in one try.</li>
+<li>Stage 5: the launcher modeller worked out a layout that would throw, and showed it doesn't fit. The four modules, drawn by separate agents, joined with no overlaps and inside 18 in, after two had first come out too big.</li>
+</ul>
+<p><b>Badly.</b></p>
+<ul>
+<li>The launcher's throw speed went unchecked until stage 5. Residue-park's motor, about ten times too slow, was missed by its designer and reviewer.</li>
+<li>The lift's ramp fault survived four attempts.</li>
+</ul>
+
+<h2>Tokens</h2>
+<p>Haiku's 38 agents and the main session. Mostly rereading, billed far lower. Qwen4 not recorded.</p>
+<!--TOKENS-->
