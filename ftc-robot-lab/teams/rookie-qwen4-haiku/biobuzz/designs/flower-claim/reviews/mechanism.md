@@ -1,37 +1,39 @@
-# Mechanism review — flower-claim v2.4 (recheck after the v2.4 round)
+# Mechanism review — flower-claim v2.5 (recheck after the registration and stops round)
 
-Units inches and degrees unless noted. Tags: **[S]** sourced, **[C]** computed here, **[A]** assumed. I re-derived the registration geometry, the hit rates (my own Gaussian check and `flight.py` on the new `flight.json`), the wall ride-over, the bore window, the reach and the gear and hold torques. I did not re-derive the arm moments (6.70 and 4.02 N·m): `layout.json` has no part masses. I did not open `sketch.svg`.
+Units inches and degrees unless noted. Tags: **[S]** sourced, **[C]** computed here (my runs of `analysis/registration.py`, `contacts.py`, `excess.py`, `scripts/flight.py` and `scripts/layout.py`), **[A]** assumed. I did not re-derive the arm moments from masses (`layout.json` has none). I did not open `sketch.svg`.
 
 ## Numbers still missing (not in `inventory/`)
 
-1. **Rated torque or tooth strength of REV-41-1332 (30T) and REV-41-1335 (60T).** The vendor publishes none (coach). The 30T pinion on the Core HEX output carries 2.07 N·m (shoulder hold) and 2.23 N·m (elbow hold at PLACE) [C]: 184 and 199 N tangential on a 22.5 mm pitch circle. Fails if the rating is below about 2.1 or 2.3 N·m. The concept's acetal Lewis figures (30 MPa allowable) are assumed and unsourced.
-2. **Core HEX continuous torque and thermal limit.** `motor_specs.csv` lists stall only. The elbow holds 2.23 N·m, 70 % of stall, for the whole scoring time at PLACE, and the shoulder holds 1.24 N·m at PLACE [C]. Fails if continuous torque at that load is below the holding need.
-3. **Ball masses** (gaps #5). Every moment scales with cargo. The design uses 60 g per NECTAR [A].
+1. **Rated torque or tooth strength of REV-41-1332 (30T) and REV-41-1335 (60T).** The vendor publishes none (coach). At hold the 30T carries 1.24 N·m (shoulder at PLACE; the SCOOP stop carries that hold) and 2.2 N·m (elbow at STOW and PLACE, motor-side) [C]. The designer's 5.06 N·m elbow need gives 2.8 N·m motor-side. Fails if the rating is below about 2.8 N·m.
+2. **Core HEX continuous torque and thermal limit.** Only stall is listed. The elbow holds 3.93 N·m at STOW, about 2.2 N·m motor-side, roughly 68 % of stall, and the shoulder holds 1.24 N·m at PLACE [C]. Every power-on hold heats the motor. Fails if continuous torque is below these holds.
+3. **Ball masses** (gaps #5). Moments scale with cargo; the design uses 60 g NECTAR [A].
 
-Resolved since the last review: the REV-41-3334 rotation is 270° by default [S `motor_specs.csv`, vendor note]. The blade is gone, so its 231° need no longer applies, and the trap panel needs about 112° [C].
+Resolved: the REV-41-3334 rotation is 270° by default [S `motor_specs.csv`]. The trap panel needs about 112° [C].
 
 ## Earlier findings, now
 
-1. **NECTAR dump misses the bore:** fixed in mechanism (vertical release, no tilt). The accuracy problem is still the main failure. See new finding 1.
-2. **SCOOP capture needs 37 to 44 in/s:** fixed (closed panels form the floor; reverse capture at about 5 in/s). Reversing one ball is still untested (bench #3).
-3. **POLLEN queue:** moot (no queue; POLLEN not scored).
-4. **Blade hangs in the scoring volume:** moot (blade removed).
-5. **Actuator specs missing:** partly fixed. Shoulder 4:1 (share 0.65), elbow 2:1 (share 0.70), wrist servo sourced. Gear rating and continuous torque still missing (numbers 1 and 2).
-6. **Tongue tolerance stack:** moot (tongue gone). The head's front edge (1.85 bore-relative) stays field-side of the backstop face (1.89), so the plate never overlaps the backstop in x [C].
+1. **NECTAR dump misses the bore:** fixed in mechanism (vertical release, no tilt).
+2. **SCOOP capture needs 37 to 44 in/s:** fixed (closed panels form the floor; reverse capture at about 5 in/s). Reversing one ball is still untested.
+3. **POLLEN queue, blade in the scoring volume:** moot.
+4. **Actuator specs:** partly fixed. Gear rating and continuous torque are still missing (numbers 1 and 2).
+5. **Tongue tolerance:** moot.
+6. **Stop wall ride-over:** fixed. The wall is 2.1 tall, above the seated max NECTAR centre (1.88) [C].
+7. **Registration did not touch the backstop (v2.4, 0.71):** fixed in geometry. `contacts.py` gives 0.00 between each lug fin and the backstop face, and between the front plate and the backstop at |y| 1.95 to 2.0 [C]. See finding 1 for what the contact buys.
+8. **nearest_x:** an assumption (coach). The real limits are the backstop face (142.89) and the perimeter (144) [S, C].
 
 ## Findings, worst first
 
-1. **The registration stop does not touch the backstop at nominal height.** The v2.4 claim is a 0.71 hit rate with the head front "registered on the backstop", assumed 0.1 in repeatable. The stop wall is a vertical face 2.1 tall with its bottom at the lane floor, 23.80 at PLACE [S layout.json; floor = lane top, per the flight model]. The backstop top is 22.75 nominal, 23.75 at the single +1 extreme [S field-54/62]. The wall's bottom is therefore 1.05 above the nominal top and 0.05 above the single-extreme top. The wall reaches the backstop face only if the backstop top is at about +1.05 or higher, which is past the single extreme. So the head does not register at nominal or single-extreme heights, and the 0.71 has no contact to act on [C]. The by-eye drop stays at 4 to 20 percent (`flight.py`: 0.04 low, 0.07 mid, 0.20 high). My Gaussian check at 0.1 in gives 0.52 (max NECTAR), 0.85 (mid), 0.97 (min) for a registration that worked. Fix: a front lip hanging about 0.7 in below the head's lane floor, at bore-relative x 1.70 to 1.89, reaching down to about 22.7, so its front face meets the backstop face when the head is pushed in. That is a small change, but it has to be drawn and checked against the scoring volume (z 21.5 to 22.75) and the rules on contact (the designer cites match-72). Until then, treat the scoring as the by-eye numbers.
-2. **Stop wall ride-over:** fixed. The wall is now 2.1 tall, above the seated max NECTAR centre (1.88) [S layout.json, C]. The blade is gone, so the 52 N servo push no longer applies.
-3. **Head reach past the flight limit `nearest_x`:** `nearest_x` is an assumption, not a rule (coach). The real limits are the backstop face at x 142.89 and the perimeter at 144. The head front is 1.1 in clear of 144 [C]. The flight script still exits 1 on the 142 assumption only (by-eye 1.1 in over, registered 0.9 in over). Keep the 142 as a shared assumption to revisit, not a mechanism fault.
-4. **Gear strength:** open. The 30T pinion carries 2.07 to 2.23 N·m at hold, with no rated figure (missing number 1). If the rating is short, add a hard stop at PLACE, which the concept rules out for the sweep, or use a stronger pinion.
-5. **Hold at PLACE is motor-held for the whole scoring time:** the elbow at 70 % of stall, the shoulder at 1.24 N·m (about 40 % of its 3.2 N·m stall at the motor) [C]. Missing number 2. Power-off back-drive through the 72:1 gearboxes is untested.
-6. **Rear shelf:** the rack shelf is 1.0 past the rear deck edge, bolted with a 0.2 in overlap [A]. The bolt pull-out is not sized; the balls sit inside the shelf edge (POLLEN reaches −8.0, shelf edge −8.25) [C]. Minor, but the shelf bolt is the only support.
+1. **The head seats on a rookie's first try only 8 to 26 % of the time, unless a lead-in chamfer is added.** `registration.py` gives seat rates of 0.26, 0.16 and 0.08 at lateral aim sigma 0.3, 0.5 and 1.0 in, with the layout's prong clearance of 0.10 and no chamfer [C]. The 0.68 the designer quotes needs a 45° chamfer with a 0.5 in capture that is **not drawn in `layout.json`** (`contacts.py` shows no chamfer, and the designer labels it assumed). The aim sigma of 0.3 to 1.0 in is assumed, not measured. Once seated, the hit rate per release is 0.91 (my Monte Carlo, 400 000 tries, x sigma 0.066 [C]). `flight.py` uses 0.82 for the same stand, which is also fine. So the per-release hit is 0.91 only after seating, and the chance of a first-try seat decides the rate: 0.14 at σ 0.5 without a chamfer, 0.62 with one [C]. The by-eye drop was 0.07. **Fix:** draw a 45° lead-in chamfer on the prongs or fins, capture 0.5 in, and check it in `contacts.py`. That is a small change; its rules check on contact stays with the coach (match-65/57).
+2. **Arm length at SCOOP and forward reach, if the arm over-travels.** Length at SCOOP is 23.89 at zero over-travel, 23.99 at 0.5°, 24.29 at 2° [C, `excess.py`]. The 24 limit is crossed at about 0.55° of elbow over-travel. There is no elbow stop at SCOOP. Forward reach is 26.65 if the shoulder goes below its DROP angle (77.07) with the elbow at its PLACE stop [C]. That needs no stop at DROP, only over-travel. Smallest fixes, untested: an elbow block at SCOOP, and a shoulder stop on each post at about 77°. Check each with `excess.py` before drawing. If neither is mountable, a software limit on shoulder and elbow is the fallback, and the rules question stays with the coach.
+3. **The head's lower edge sits below the backstop top.** Plate underside 22.22, backstop top 22.75 [S layout, C]. The front edge is at the registration plane beside the aperture (|y| 1.95 to 2.0). A max NECTAR (radius 1.875) leaves about 0.035 of lateral room in the 3.82 aperture on each side [C]. A seated ball's y offset is ±0.15 (rails) [C]. Contact with the plate edge during the drop is not checked by `flight.py`. Test: a drop through the printed head at the rails' extremes.
+4. **Holds now sit on the motors.** The shoulder stop moved from STOW to SCOOP. STOW is now motor-held by the elbow at 3.93 N·m (68 % of stall motor-side) and the shoulder at 1.19 N·m [C]. Power-off back-drive through the 72:1 gearboxes is untested. Missing number 2.
+5. **Elbow share rose to 0.79** (designer: 5.06 N·m needed of 6.4 at 2:1). The margin is small, and a failure here drops the cargo at PLACE. Test: hang the design cargo at PLACE on the bench.
+6. **Rear shelf:** 1.0 past the deck edge, bolted with a 0.2 in overlap [A]. The bolt pull-out is not sized.
 
-Not checked: the route under the HIVE frame (PLACE head 28.08 high vs the 28 in pass-under line, gaps #10); field geometry was not re-read.
+Not checked: the route under the HIVE frame (PLACE head 28.44 high against 29 is fine, but the 28 in pass-under line in gaps #10 is not checked against the field).
 
 **Verdict:** fix
 
-**Most likely failure:** the by-eye drop still misses the bore about 9 times in 10, and the registration the v2.4 hit rate depends on never engages at nominal heights, so the 0.71 does not stand.
+**Most likely failure:** the head does not seat on a rookie's first try (about 84 % of first approaches without a chamfer), so the release happens off the backstop and misses the bore.
 
-**Cheapest test that would settle it:** measure the backstop top on the match-day flower (T405), then print the front lip and drop 50 max NECTARs through a rig with the lip registered against a printed backstop face at nominal height. Ask the coach to rule on the lip's contact with the FLOWER before the rig is built.
+**Cheapest test that would settle it:** a printed head and backstop on the bench. Fifty rookie approaches, with and without a 45° lead-in chamfer, recording the seat rate and the drop landing. Also hang the design cargo at PLACE to measure the elbow hold.
