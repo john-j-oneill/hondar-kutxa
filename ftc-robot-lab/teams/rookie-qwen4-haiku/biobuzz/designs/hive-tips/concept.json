@@ -58,8 +58,8 @@
   "lift (carry): 15-tooth #25 chain with 1.9 in flights at 4 in pitch carries each ball up the 56.9 deg lift, 12.8 in between sprocket centres, in a 3.6 in channel with 1.8 in walls. The lift runs at 1.2 x the grip surface speed (4.5 vs 3.8 in/s), so balls spread out and do not bunch. Jam: reverse, then the hinged side door (opens on its hinge, no fasteners), then hand-clear.",
   "lift top -> transfer ramp (hand-over 3): the top flight pushes the ball off the top sprocket. It falls 2.1 in-plus clear of the sprocket axle (drop check: 2.13 in on the path, 2.0 needed) onto the printed ramp at magazine t 11.5, rolls down the 26.6 deg tilt and off its low edge into the side feed port (t 9 to 12). Jam: a ball on the ramp that does not reach the port: reverse, then the side door.",
   "magazine (gravity): the ball drops inside the column onto the stack; the cap holds 4 by length. Same as before.",
-  "magazine -> flywheel pocket (hand-over 4): on FIRE, software confirms wheel RPM at setpoint, then S1 slides the blade out for one 0.45 s pulse and one ball drops onto the wheel. The pocket colour sensor sees the ball leave: count -1 (only a sensed release counts). The gate stays closed until RPM returns to band.",
-  "COUNT (G407 / match-51): total held = 4 + nose entries - pocket releases. The intake runs only while the total is 3 or less, and stops at 4. A ball is never pulled in when the total is 4, so the robot holds at most 4 at any time. Sensor loss (no count change for 2 s while the intake runs) stops the intake and shows on the display. Test: unproven #2.",
+  "magazine -> flywheel pocket (hand-over 4): on FIRE, software confirms wheel RPM at setpoint, then S1 slides the blade out for one 0.45 s pulse and one ball drops onto the wheel. The ball stays counted while on the wheel and in flight; the hood sensor counts it out only when its trailing edge has passed it (after it has left). The gate stays closed until RPM returns to band.",
+  "COUNT (G407 / match-51): total held = 4 + nose entries - hood exits (trailing-edge rule). The intake runs only while the total is 3 or less, and stops at 4. Errors fall to overcount (early intake stop); undercount is limited by the nose present latch and a PAIR CHECK stop. The driver may raise the count any time and lower it only with the door open and the eye count below the display; every change is logged. Test: unproven #2.",
   "flywheel -> CELL opening (flight): hood at 68 deg from a tail-to-wall park; release at the hood lip (X 7.2 in, Z 7.2 in), 228 in/s. flight.py fails at most drag (unchanged).",
   "CELL -> score: landed POLLEN counts toward the TIP threshold (action_values first_tip_pollen/later_tip_pollen kept verbatim); a TIP is 20 pts (score-51/52). After every TIP the robot re-parks on the other wall; untipped residue is assessed at rest (score-22/24).",
   "PARK (match-109/110, score-47): AUTO: after LEAVE, drive into the own LOADING ZONE (23 in wide, 11 in deep, against the wall), ending at least partly inside it (AUTO PARK, 5 pts, score-27/49). TELEOP: after the last TIP, enter the zone and stay until the end (TELEOP PARK, 5 pts, score-28/50). Check: see Geometry checks (route not measured)."
@@ -132,7 +132,7 @@
    "source": "inventory/kits/rev-ftc-starter-v3.1.csv; needs price"
   },
   {
-   "what": "REV Color Sensor V3 x2: POLLEN count at the nose (entries) and at the flywheel pocket (releases); I2C to the Control Hub",
+   "what": "REV Color Sensor V3 x2: POLLEN count at the nose (in) and beside the hood (out); each on its own Control Hub I2C port, powered only from that hub's own 5 V (R602, R613)",
    "part": "REV-31-1557",
    "qty": 2,
    "source": "inventory/library.csv REV-31-1557 (vendor drawing https://www.revrobotics.com/content/docs/REV-31-1557-DR.pdf; 41.5 x 15 x 16.8 mm per inventory/dimensions.csv); needs price"
@@ -213,7 +213,7 @@
    "grams": 15
   },
   {
-   "what": "colour sensor brackets (nose and pocket)",
+   "what": "colour sensor brackets (nose, and hood side)",
    "qty": 2,
    "grams": 8
   },
@@ -285,7 +285,7 @@
   "all thresholds, times and the launch window live in one tunable constants block taken from action_values.json and gaps.md kept verbatim; no vision processing on this robot",
   "INIT: software reads and holds the current servo positions and sends no servo command at start (G403); the S1 blade is set closed by hand at setup",
   "end of match: software cuts drive power at TELEOP end as well as launcher and feed (G404)",
-  "COUNT: the nose sensor counts POLLEN in; the pocket sensor counts POLLEN out. Total = 4 + in - out. Intake runs only while total <= 3; stops at 4. Count and total shown on the driver station (driving objection 1).",
+  "COUNT: the nose sensor counts POLLEN in; the hood sensor counts POLLEN out on its trailing edge. Total = 4 + in - out. Intake runs only while total <= 3; stops at 4. PAIR CHECK stop if the nose reads present longer than one ball transit. Count and total shown on the driver station; every driver change logged.",
   "lift and intake: one Core Hex drives the grip wheel and the chain; a stall (no count change for 2 s while the intake runs) stops the intake and shows on the driver station.",
   "PARK: AUTO after LEAVE drives into the own LOADING ZONE by timed route (no sensor-based position); TELEOP PARK after the last TIP, held until the end (match model: park_s and hold).",
   "S1 gate: 0.45 s pulse at the 5 V hub rail (33 rpm for 90 deg)."

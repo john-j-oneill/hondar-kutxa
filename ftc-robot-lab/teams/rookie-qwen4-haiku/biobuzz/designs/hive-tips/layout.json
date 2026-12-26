@@ -1640,13 +1640,13 @@
    ]
   },
   {
-   "name": "release sensor (pocket)",
+   "name": "release sensor (hood)",
    "group": "sensor",
    "shape": "box",
    "at": [
-    4.3,
-    0.0,
-    5.85
+    8.0,
+    2.4,
+    6.6
    ],
    "basis": "sourced",
    "color": "#2255aa",

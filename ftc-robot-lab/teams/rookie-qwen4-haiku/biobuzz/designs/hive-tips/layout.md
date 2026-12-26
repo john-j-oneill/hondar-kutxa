@@ -16,7 +16,7 @@ Poses: start, full (S1 blade open), pickup_halfway, pickup, repark_halfway, spot
 4. **Lift top → transfer ramp (hand-over 3):** `ball on transfer ramp` at rest on the ramp (X −3.32, Y 1.97, Z 15.03; magazine t 10.6, n 0.15). The top flight drops the ball onto the ramp's high side at magazine t 11.5 (drop path ≥2.13 in from the top sprocket axle). Pose `top_transfer`.
 5. **Ramp → magazine port:** `ball at feed port` inside the column at the port (X −3.355, Y 0.9, Z 14.855; t 10.5, n 0.0). Pose `handover_port`.
 6. **Magazine:** `ball 1` to `ball 4` on the stack. Poses `start`, `full`.
-7. **Magazine → flywheel:** `ball on wheel` on the launcher wheel (X 6.0, Z 7.17). Pose `full` (gate open). The pocket colour sensor (`release sensor (pocket)`, X 4.3, Z 5.85) counts it out when it leaves.
+7. **Magazine → flywheel:** `ball on wheel` on the launcher wheel (X 6.0, Z 7.17). Pose `full` (gate open). The hood colour sensor (`release sensor (hood)`, X 8.0, Y 2.4, Z 6.6) counts it out on its trailing edge, after it has left.
 8. **Flywheel → CELL:** flight, see `flight.json` (release at the hood lip, X 7.2, Z 7.2 in). Not a pose.
 
 ## Intake and lift
@@ -26,7 +26,7 @@ Poses: start, full (S1 blade open), pickup_halfway, pickup, repark_halfway, spot
 - **Flights:** 1.9 in tall, 0.9 in wide, 0.15 in thick: three on the carry run (s 1.5, 5.5, 9.5), two on the return (3.5, 7.5), one on the bottom wrap at −35° (shown in the hand-over poses). Four-inch pitch around the loop; the layout is a snapshot.
 - **Chain 2:** 15-tooth on the intake shaft (Y 4.6) → 15-tooth on the lift's bottom shaft (Y 4.6), centre distance 3.18 in. Lift speed 1.2× the grip surface.
 - **Transfer ramp:** 2.4 × 2.1 × 0.2 in, tilted 26.6° (surface rises 0.5 in per inch of Y), centred at magazine t 10.6, Y 2.6; the drop lands at t 11.5.
-- **Colour sensors (REV-31-1557, 1.63 × 0.59 × 0.66 in):** nose (X 8.0, Y 6.25, Z 2.6), outboard, looking across the contact; pocket (X 4.3, Y 0, Z 5.85) on the flywheel backplate's top.
+- **Colour sensors (REV-31-1557, 1.63 × 0.59 × 0.66 in):** nose (X 8.0, Y 6.25, Z 2.6), outboard, looking across the contact; hood (X 8.0, Y 2.4, Z 6.6), beside the hood outside the ball path (Y 2.1–2.7).
 
 ## Magazine (unchanged)
 
@@ -45,7 +45,7 @@ Poses: start, full (S1 blade open), pickup_halfway, pickup, repark_halfway, spot
 - Top sweep (radius 2.5) clears the magazine cap (3.1 in from the top axle) and the ramp.
 - Drop: ball released 2.5 in from the top axle, landing at magazine t 11.5 (2.66 in from the axle); path ≥2.13 in from the axle; 2.0 in needed.
 - Ball at the port: 0.18 in to the ceiling (port pose). Ball at the ramp rest: 0.03 in (ramp pose), tight.
-- Nose sensor: 0.5 in clear of the contact ball. Pocket sensor: ≈0.2 in from the ball on the wheel.
+- Nose sensor: 0.5 in clear of the contact ball. Hood sensor: 0.7 in from the ball's side at the exit.
 - Hinged door open at 90°: far edge at Y ≈7.8, inside the 8.8 in half-width.
 
 ## Joints allowed by `ok_with` (real joints, not clashes)
