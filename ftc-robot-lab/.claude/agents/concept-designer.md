@@ -45,6 +45,8 @@ Sizes are in inches. `path` lists every hand-over of a game piece from the field
 
 **`flight.json`**, only if `airborne` is true. The format is at the top of `scripts/flight.py`. List every kind of flight, and every place the robot would do it from. Run `python3 scripts/flight.py` on it with the team's `flight_shared.json`, try other angles, heights and places, and choose from its results. Give the chosen ones in `concept.md` under Geometry checks, with the range of speeds and places that work. Don't change `flight_shared.json`.
 
+**`launch.json`**, if any flight has a speed above 0. The format is at the top of `scripts/launch.py`. It holds where the wheels, the backing and the piece's path really are, worked out by a script. Run `python3 scripts/launch.py designs/<concept> flight_shared.json` with the team's paths and fix the design, not the file, until it passes. A wheel's rpm must be the one its motor's `needs_rpm` stands for. The positions must match the sketch and `concept.md`.
+
 **`notes.md`**: your reasoning, what you rejected and what worries you. Reviewers never see it.
 
 Rules:

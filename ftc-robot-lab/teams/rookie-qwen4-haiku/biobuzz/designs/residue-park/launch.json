@@ -1,0 +1,207 @@
+{
+ "launchers": [
+  {
+   "name": "two wheels at 70 degrees",
+   "shots": [
+    "preset 70, trim -2 % (231 in/s)",
+    "preset 70, trim 0 (236 in/s)",
+    "preset 70, trim +2 % (241 in/s)"
+   ],
+   "path": [
+    [
+     0,
+     3.983,
+     5.153
+    ],
+    [
+     0,
+     4.0,
+     5.2
+    ]
+   ],
+   "wheels": [
+    {
+     "name": "left",
+     "centre": [
+      -2.0,
+      3.159,
+      2.888
+     ],
+     "axis": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "diameter_in": 3.543,
+     "width_in": 0.591,
+     "rpm": -1272
+    },
+    {
+     "name": "right",
+     "centre": [
+      2.0,
+      3.159,
+      2.888
+     ],
+     "axis": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "diameter_in": 3.543,
+     "width_in": 0.591,
+     "rpm": 1272
+    }
+   ],
+   "backing": [],
+   "friction": {
+    "low": 0.6,
+    "mid": 0.8,
+    "high": 1.0,
+    "status": "assumed",
+    "why": "rubber on hard plastic; not measured"
+   },
+   "press_n": {
+    "low": 20,
+    "mid": 44,
+    "high": 60,
+    "status": "assumed",
+    "why": "nobody has measured POLLEN's stiffness; 44 N is the launcher modeler's estimate for a pinch"
+   }
+  },
+  {
+   "name": "two wheels at 64.5 degrees",
+   "shots": [
+    "preset 64.5 (236 in/s)"
+   ],
+   "path": [
+    [
+     0,
+     3.978,
+     4.555
+    ],
+    [
+     0,
+     4.0,
+     4.6
+    ]
+   ],
+   "wheels": [
+    {
+     "name": "left",
+     "centre": [
+      -2.0,
+      2.941,
+      2.38
+     ],
+     "axis": [
+      0,
+      0.9026,
+      -0.4305
+     ],
+     "diameter_in": 3.543,
+     "width_in": 0.591,
+     "rpm": -1272
+    },
+    {
+     "name": "right",
+     "centre": [
+      2.0,
+      2.941,
+      2.38
+     ],
+     "axis": [
+      0,
+      0.9026,
+      -0.4305
+     ],
+     "diameter_in": 3.543,
+     "width_in": 0.591,
+     "rpm": 1272
+    }
+   ],
+   "backing": [],
+   "friction": {
+    "low": 0.6,
+    "mid": 0.8,
+    "high": 1.0,
+    "status": "assumed",
+    "why": "rubber on hard plastic; not measured"
+   },
+   "press_n": {
+    "low": 20,
+    "mid": 44,
+    "high": 60,
+    "status": "assumed",
+    "why": "nobody has measured POLLEN's stiffness; 44 N is the launcher modeler's estimate for a pinch"
+   }
+  },
+  {
+   "name": "two wheels at 75.5 degrees",
+   "shots": [
+    "preset 75.5 (236 in/s)"
+   ],
+   "path": [
+    [
+     0,
+     3.987,
+     5.752
+    ],
+    [
+     0,
+     4.0,
+     5.8
+    ]
+   ],
+   "wheels": [
+    {
+     "name": "left",
+     "centre": [
+      -2.0,
+      3.384,
+      3.418
+     ],
+     "axis": [
+      0,
+      0.9681,
+      -0.2504
+     ],
+     "diameter_in": 3.543,
+     "width_in": 0.591,
+     "rpm": -1272
+    },
+    {
+     "name": "right",
+     "centre": [
+      2.0,
+      3.384,
+      3.418
+     ],
+     "axis": [
+      0,
+      0.9681,
+      -0.2504
+     ],
+     "diameter_in": 3.543,
+     "width_in": 0.591,
+     "rpm": 1272
+    }
+   ],
+   "backing": [],
+   "friction": {
+    "low": 0.6,
+    "mid": 0.8,
+    "high": 1.0,
+    "status": "assumed",
+    "why": "rubber on hard plastic; not measured"
+   },
+   "press_n": {
+    "low": 20,
+    "mid": 44,
+    "high": 60,
+    "status": "assumed",
+    "why": "nobody has measured POLLEN's stiffness; 44 N is the launcher modeler's estimate for a pinch"
+   }
+  }
+ ]
+}

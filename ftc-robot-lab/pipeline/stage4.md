@@ -20,7 +20,7 @@ That is six agent runs per mechanism, and one per team to measure parts. M3's th
 - The rules in the earlier stage files still apply.
 - Tell the modeler exactly where the mechanism starts and stops, and nothing about what you expect.
 - Run `scripts/cad.py` yourself after every modeler run, and look at the pictures. "0 problems" means the solids fit. It doesn't mean the mechanism works.
-- If the mechanism throws or drops a piece, put the CAD's real exit height and angle in the concept's `flight.json` and run `scripts/flight.py`. After the tests, put the measured mass, speed and angle in, marked **measured**.
+- If the mechanism throws or drops a piece, put the CAD's real exit height and angle in the concept's `flight.json` and run `scripts/flight.py`. If wheels launch it, put the CAD's wheel, backing and path positions in `launch.json` and run `scripts/launch.py`. After the tests, put the measured mass, speed and angle in, marked **measured**.
 - Read every `OK` entry in `model.py`. Each must be a real joint.
 - Check a serious finding against the CAD or the numbers before sending it back.
 - If two reviewers contradict each other, work out the case yourself before the modeler changes anything. Both can be right, at different moments.

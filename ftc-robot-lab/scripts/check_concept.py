@@ -53,6 +53,9 @@ def main(folder, game):
         bad.append("max_in is smaller than start_in")
     if c["airborne"] and not (folder / "flight.json").exists():
         bad.append("a game piece flies, so flight.json is needed: see scripts/flight.py")
+    if (folder / "flight.json").exists() and not (folder / "launch.json").exists():
+        if any(s["speed_in_s"] > 0 for s in json.loads((folder / "flight.json").read_text())["shots"]):
+            bad.append("a game piece is launched, so launch.json is needed: see scripts/launch.py")
     for x in c["bought"]:
         if not x.get("source"):
             bad.append(f"bought part with no source: {x.get('what')}")

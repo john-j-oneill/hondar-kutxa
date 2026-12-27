@@ -83,6 +83,10 @@ with tempfile.TemporaryDirectory() as t:
         r = script("flight", "--test")
         report("flight   matches sums done by hand", r.returncode == 0, r.stdout.strip()[-300:] if r.returncode else "")
 
+    def launch():
+        r = script("launch", "--test")
+        report("launch   good and bad launchers are told apart", r.returncode == 0, r.stdout.strip()[-300:] if r.returncode else "")
+
     def pdf():
         r = run("pdftotext", "-v")
         report("PDF      pdftotext runs", r.returncode == 0, r.stderr.splitlines()[0] if r.stderr else "")
@@ -93,7 +97,7 @@ with tempfile.TemporaryDirectory() as t:
         report(f"facts    {g.name} quotes match the manual", r.returncode == 0, r.stdout.strip()[-200:] if r.returncode else "")
 
     with ThreadPoolExecutor(4) as pool:
-        jobs = [pool.submit(pdf), pool.submit(flight), pool.submit(code), pool.submit(strength)] + ([pool.submit(cad)] if concepts else [])
+        jobs = [pool.submit(pdf), pool.submit(flight), pool.submit(launch), pool.submit(code), pool.submit(strength)] + ([pool.submit(cad)] if concepts else [])
         jobs += [pool.submit(mechanism, p.parent) for p in robots]
         jobs += [pool.submit(numbers, p) for p in concepts]
         jobs += [pool.submit(facts, p) for p in sorted(work.glob("games/*/manual/text"))]
