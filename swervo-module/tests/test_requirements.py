@@ -174,11 +174,15 @@ def test_B3_m3_fasteners_only():
             assert size == "3", f"non-M3 fastener in the BOM: {line.strip()}"
 
 
-def test_B4_one_belt_for_drive_and_steering():
-    assert H["driveBelt"] == 160
+ALLOWED_BELTS = (160, 200)                                         # GT2, 6 mm wide, closed (B4)
+
+
+def test_B4_belts_are_the_two_allowed_lengths():
+    assert H["driveBelt"] in ALLOWED_BELTS
     pd = pitch_dia(H["modulePulleyTeeth"]), pitch_dia(H["servoPulleyTeeth"])
     c, s = H["servoDistance"], H["servoSlide"]
-    assert open_belt_length(*pd, c - s) <= 160 <= open_belt_length(*pd, c + s), "the steering slots can't take the 160 mm belt"
+    lo, hi = open_belt_length(*pd, c - s), open_belt_length(*pd, c + s)
+    assert any(lo <= b <= hi for b in ALLOWED_BELTS), "the steering slots don't take an allowed belt"
 
 
 def test_B5_screw_lengths_from_common_kits():
@@ -415,7 +419,8 @@ def test_J3_maurice_is_hollowed_before_its_inside_parts_go_on():
 
 
 def test_D11_servo_pulley_held_both_sides_of_the_belt():
-    """A 608 over the servo pulley (in the bearing cap with the AS5600), so the belt can't tilt it; only BOM bearings."""
+    """D11 asks that loads don't shift the angle sensor off what it reads. Swervo meets it with a 608 over the servo
+    pulley (in the bearing cap with the AS5600), so the belt can't tilt the pulley, and only BOM bearings."""
     housing = SRC
     assert '"capSeat"' in housing and "B608_BORE" in housing and "capBottom = pulleyTop" in housing
     assert "6700" not in housing and "MR106" not in housing

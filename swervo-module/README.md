@@ -681,7 +681,7 @@ Printed parts (PETG unless noted):
   posts leave room for a servo pulley up to 38T (`maxServoPulleyTeeth`), so a
   future 37T:37T on a 164 mm belt (the servo at 45 mm) fits the same bracket.
   `servoPulleyTeeth` in `HOUSING_FIXED` sets the pulley. Any other ratio must
-  be 1:N with N whole (REQUIREMENTS.md D6).
+  be 1:N with N whole (so one AS5600 reading gives one wheel angle: REQUIREMENTS.md D4).
 - **Drive shaft axial hold**: the hex shaft hangs from the drive pulley's
   clamp, and the pulley rests on the top plate's 608 inner ring; nothing
   holds it down from above. The bevel's push on the pinion goes into the

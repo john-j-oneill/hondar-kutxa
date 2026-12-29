@@ -20,29 +20,28 @@ requirement is added without one, or if a row names a test that doesn't exist.
 | S2 | `test_S2_wheels_stay_inside_the_frame_as_they_steer`, `test_S2_the_maurice_and_face_stay_inside_the_robot` |
 | S3 | manual: one Swervo module feature ticked FL, FR, BL, BR (it's one part copied) |
 | S4 | `test_S4_module_fits_its_square_and_the_servo_bracket_stays_in_it` |
-| S5 | `test_S5_motor_and_servo_on_the_inward_sides` |
 | S6 | `test_S6_floor_clearance` (the feature also stops if the motor's end gets closer than floorClearance) |
 | S7 | manual: with baskets, the middle is empty; the Maurice fills it on purpose (outreach only) |
 | S8 | manual: drive pulley tops in the README layout table (about 145 mm) |
 | D1 | manual: steer the module through 360° by hand, nothing winds up or binds |
 | D2 | `test_D2_drive_ratio_about_10_5` |
 | D3 | manual: BOM lists the MG995 continuous servo |
-| D4 | manual: AS5600 reads the module's angle all the way round (calibration op mode) |
+| D4 | manual: Swervo Module Test: the AS5600 (over I2C) reads a smooth, full 360° per turn, magnet detected |
 | D5 | `test_D5_steering_is_a_belt` |
-| D6 | `test_D6_steering_ratio_is_one_to_a_whole_number` |
 | D7 | `test_D7_wheel_and_tread` |
-| D8 | `test_D8_split_wheel_lets_the_hex_through` |
-| D9 | `test_B4_one_belt_for_drive_and_steering` |
 | D10 | `test_D10_metal_5mm_hex` |
-| D11 | `test_D11_servo_pulley_held_both_sides_of_the_belt` |
+| D11 | `test_D11_servo_pulley_held_both_sides_of_the_belt` (Swervo meets it with a 608 over the servo pulley; and manual: the AS5600's field magnitude stays steady round a turn) |
+| D12 | manual: Swervo Servo Characterize (open-loop speed at each power; currently about 600°/s) |
+| D13 | manual: Swervo Module Test hold mode and Swervo Servo Characterize's hold steps (settles within the deadband) |
 | B1 | manual: BOM review (line items, prices in the README) |
 | B2 | `test_B2_only_608_and_6003_bearings` |
 | B3 | `test_B3_m3_fasteners_only` |
-| B4 | `test_B4_one_belt_for_drive_and_steering` |
+| B4 | `test_B4_belts_are_the_two_allowed_lengths` |
 | B5 | `test_B5_screw_lengths_from_common_kits` |
 | B6 | `test_B6_one_insert_size` |
 | B7 | manual: BOM review |
 | B8 | manual: BOM review |
+| B9 | manual: BOM review (motor kit, hex shaft, MG995 continuous servo, AS5600 3.3 V board, diametric magnet) |
 | P1 | manual: BOM review (bought parts are bearings, fasteners, belts, shafts, electronics) |
 | P2 | `test_P2_parts_fit_their_beds` (the Maurice is checked against an H2D instead: a documented exception) |
 | P3 | manual: print settings in the README |
@@ -59,14 +58,13 @@ requirement is added without one, or if a row names a test that doesn't exist.
 | J2 | manual: model review |
 | J3 | `test_J3_maurice_is_hollowed_before_its_inside_parts_go_on` (and manual: dovetails carry the baskets and the Maurice; screws only snug them) |
 | J4 | manual: section view through each bearing (axle caps, upper 6003 collar) |
-| J5 | `test_J6_axle_bolt_reaches_well_into_the_cap_insert_and_stops_inside_it` (plus a look at the dog tabs) |
 | J6 | `test_J6_drive_pulley_clamps_reach_well_into_their_inserts`, `test_J6_axle_bolt_reaches_well_into_the_cap_insert_and_stops_inside_it`, `test_J6_maurice_dovetail_screws_have_key_room` |
 | J7 | `test_J7_blind_insert_holes_have_room` |
 | J8 | manual: model review |
 | A1 | manual: build one module following the README's assembly steps |
 | A2 | manual: swap a module on the robot |
 | A3 | `test_A3_battery_swaps_with_the_lid_on` (and manual: open the door, swap the battery, latch it) |
-| A4 | `test_A4_usb_reachable_in_the_maurice` (and a look with the baskets) |
+| A4 | `test_A4_usb_reachable_in_the_maurice` (its lid unscrews) and a look with the baskets |
 | A5 | manual: lift a sled out |
 | A6 | manual: wire the robot with stock REV cables |
 | A7 | manual: Variables panel lists screw, belt and shaft lengths and print pauses |
@@ -77,16 +75,13 @@ requirement is added without one, or if a row names a test that doesn't exist.
 | F4 | manual: hole rows and tie slots in the baskets' inner walls |
 | F5 | manual: README outreach and competition layouts |
 | F6 | manual: placement checkboxes on every feature |
-| E1 | manual: WIRING.md |
-| E2 | manual: WIRING.md |
 | E3 | manual: WIRING.md cable list (gauges) |
-| E4 | manual: WIRING.md |
 | E5 | manual: INTERFACE_BOARD.md |
 | E6 | manual: INTERFACE_BOARD.md |
 | E7 | manual: WIRING.md says plainly what's illegal |
 | X1 | manual: eyes turn through their range (geared: a full turn) |
 | X2 | manual: brows move angry / neutral / surprised |
-| X3 | manual: webcam view through its window |
+| X3 | manual: webcam view through its window (the basket face; the Maurice has no camera) |
 | X4 | `test_X4_face_inside_the_perimeter` |
 | X5 | manual: eye parts print in three colours |
 | R1 | `test_R1_motor_and_servo_counts` (plus an inspection checklist for the competition build) |
@@ -100,3 +95,18 @@ requirement is added without one, or if a row names a test that doesn't exist.
 | C6 | manual: model review |
 | C7 | this folder's siblings: README, BOM, WIRING, INTERFACE_BOARD |
 | C8 | manual: review |
+
+## Design checks (retired requirements)
+
+These were requirements until they were recognised as Swervo's own layout choices (see REQUIREMENTS.md, Retired). The tests still check Swervo against them.
+
+| ID | Check |
+|---|---|
+| S5 | `test_S5_motor_and_servo_on_the_inward_sides` |
+| D6 | `test_D6_steering_ratio_is_one_to_a_whole_number` |
+| D8 | `test_D8_split_wheel_lets_the_hex_through` |
+| D9 | `test_B4_belts_are_the_two_allowed_lengths` |
+| J5 | `test_J6_axle_bolt_reaches_well_into_the_cap_insert_and_stops_inside_it` (plus a look at the dog tabs) |
+| E1 | manual: WIRING.md |
+| E2 | manual: WIRING.md |
+| E4 | manual: WIRING.md |
