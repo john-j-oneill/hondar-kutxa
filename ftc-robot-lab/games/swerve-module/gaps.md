@@ -13,6 +13,7 @@ These settle the questions below, and beat any "until then" line that disagrees.
 - **Sensor wiring (A6):** soldering the angle sensor to a cut REV cable is fine: one small job per module.
 - **Shaft (B9, D10):** stainless 5 mm hex is fine in place of aluminium.
 - **Servo (D3, B9):** fixed. The coach's build uses the MG995 continuous, so design and judge with that. The REV Smart Robot Servo (REV-41-3334) is the only alternative.
+- **Sideways hit:** a module must survive 250 N sideways on the wheel at the floor, along the axle, from either side, with the wheel pointing any way: nothing breaks and no joint opens. Harder hits are for a bumper on the chassis. (Added after stage 2's first look, for every design.)
 - **Steering ratio (D12, D5):** anything from 1:1 to 1:2 (the wheel turning up to twice as fast as the servo) is fine. The coach's 600 deg/s isn't a measurement: use the published 62 to 77 rpm.
   - So D12's "about 0.3 s" passes at 1:1 with a typical MG995 and no drive load, about 0.35 s. (Main session's reading; the coach confirms it with the scorecard.)
   - So D5's 2 deg covers the play the design adds between servo and wheel. The servo's own play, times the ratio, is reported beside it and not gated. (Same.)

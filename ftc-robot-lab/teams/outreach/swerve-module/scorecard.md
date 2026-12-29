@@ -19,7 +19,7 @@ For concepts in words, 3D layouts and CAD. **Approved by the coach and frozen on
 | Steering: D4, D5, D12 | Reading error (root-sum-square) 2.0 deg or less, one angle per reading; play **added by the design** 2.0 deg or less; 90 deg with no drive load in 0.36 s or less; wheel:servo 1:1 to 2:1 | words | `match-modeler` |
 | Modules: S3, A2 | Four identical; a module comes off whole | words | `rules-inspector` |
 | Size: S1, S2, S4, S6, S9 | 100 mm square at the corner holds everything, plugs with 15 mm straight out; steering axis within 0.5 mm of equal distance from both outer edges; floor gap 10 mm (frame 15) | layout | script (words: `match-modeler`) |
-| Knocks and sensor: D11, coach | Holds 2,000 N at the corner and 660 N up through the wheel; magnet stays within 1 mm, nothing rubs | layout | `mechanism-skeptic` |
+| Knocks and sensor: D11, coach | Holds 2,000 N at the corner, 660 N up through the wheel and 250 N sideways on the wheel at the floor (added by the coach after the first look, before any scoring); magnet stays within 1 mm, nothing rubs | layout | `mechanism-skeptic` |
 | Build: A1, A6, E3, F1 (joint) | Goes together in order with plain tools; stock REV cables (one soldered sensor lead OK); legal gauges, one port per sensor; stated frame joint | layout, then CAD | `assembly` |
 | CAD: B3, B5, B6, J1, J3, J4, J6, P2, P4, P5, P10, C1 to C4 | As written in `requirements.md` | CAD | scripts, then `assembly` |
 | Bench: D4, D5, D7, D11, D12, D13, F1 | Measured on a built module | bench | coach |
