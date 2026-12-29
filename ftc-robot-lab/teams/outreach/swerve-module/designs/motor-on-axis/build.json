@@ -1,0 +1,1076 @@
+{
+"build": [
+{
+"step": "cut drive shaft from the 135 hex and deburr",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "cut axle from the 135 hex and deburr",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "cut side shaft from the 135 hex and deburr",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "cut a REV sensor cable and solder it to the AS5600 board",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "pull the tread on the wheel",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "press 608 into the wheel, -y side",
+"moves": [
+"wheel bearing -y"
+],
+"from": "-y",
+"dist": 20,
+"into": "wheel",
+"screw": null
+},
+{
+"step": "press 608 into the wheel, +y side (crown bore 22)",
+"moves": [
+"wheel bearing +y"
+],
+"from": "+y",
+"dist": 20,
+"into": "wheel",
+"screw": null
+},
+{
+"step": "push bushing into the -y 608",
+"moves": [
+"axle bushing -y",
+"axle flange -y"
+],
+"from": "-y",
+"dist": 20,
+"into": "wheel",
+"screw": null
+},
+{
+"step": "push bushing into the +y 608",
+"moves": [
+"axle bushing +y",
+"axle flange +y"
+],
+"from": "+y",
+"dist": 20,
+"into": "wheel",
+"screw": null
+},
+{
+"step": "push the axle through both bushings",
+"moves": [
+"axle"
+],
+"from": "+y",
+"dist": 45,
+"into": "wheel",
+"screw": null
+},
+{
+"step": "push the side shaft into the crown pinion's blind bore",
+"moves": [
+"side shaft"
+],
+"from": "+z",
+"dist": 35,
+"into": "side",
+"screw": null
+},
+{
+"step": "slide a 608 down onto the pinion shoulder",
+"moves": [
+"side bearing low"
+],
+"from": "+z",
+"dist": 40,
+"into": "side",
+"screw": null
+},
+{
+"step": "push spur gear onto the side shaft",
+"moves": [
+"side spur",
+"side spur boss",
+"side spur sleeve"
+],
+"from": "+z",
+"dist": 25,
+"into": "side",
+"screw": null
+},
+{
+"step": "slide a 608 onto the spur sleeve",
+"moves": [
+"side bearing top"
+],
+"from": "+z",
+"dist": 25,
+"into": "side",
+"screw": null
+},
+{
+"step": "slide a 608 onto the second spur's sleeve",
+"moves": [
+"axis bearing"
+],
+"from": "+z",
+"dist": 25,
+"into": "axis",
+"screw": null
+},
+{
+"step": "set fork half -x on the bench, split face up",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "set insert in fork half -x: fork 0",
+"moves": [
+"fork 0 insert"
+],
+"from": "+x",
+"dist": 10,
+"into": "fork",
+"screw": null
+},
+{
+"step": "set insert in fork half -x: fork 1",
+"moves": [
+"fork 1 insert"
+],
+"from": "+x",
+"dist": 10,
+"into": "fork",
+"screw": null
+},
+{
+"step": "set insert in fork half -x: fork 2",
+"moves": [
+"fork 2 insert"
+],
+"from": "+x",
+"dist": 10,
+"into": "fork",
+"screw": null
+},
+{
+"step": "set insert in fork half -x: fork 3",
+"moves": [
+"fork 3 insert"
+],
+"from": "+x",
+"dist": 10,
+"into": "fork",
+"screw": null
+},
+{
+"step": "lay wheel and axle into half -x",
+"moves": [
+"@wheel"
+],
+"from": "+x",
+"dist": 45,
+"into": "fork",
+"screw": null
+},
+{
+"step": "lay the side shaft stack into half -x, rolling the crown to mesh",
+"moves": [
+"@side"
+],
+"from": "+x",
+"dist": 45,
+"into": "fork",
+"screw": null
+},
+{
+"step": "lay the axis spur and its 608 into half -x",
+"moves": [
+"@axis"
+],
+"from": "+x",
+"dist": 45,
+"into": "fork",
+"screw": null
+},
+{
+"step": "close with half +x",
+"moves": [
+"fork+",
+"neck+"
+],
+"from": "+x",
+"dist": 45,
+"into": "fork",
+"screw": null
+},
+{
+"step": "drive M3x10: fork 0",
+"moves": [
+"fork 0 screw",
+"fork 0 head"
+],
+"from": "+x",
+"dist": 25,
+"into": "fork",
+"screw": "fork 0"
+},
+{
+"step": "drive M3x10: fork 1",
+"moves": [
+"fork 1 screw",
+"fork 1 head"
+],
+"from": "+x",
+"dist": 25,
+"into": "fork",
+"screw": "fork 1"
+},
+{
+"step": "drive M3x10: fork 2",
+"moves": [
+"fork 2 screw",
+"fork 2 head"
+],
+"from": "+x",
+"dist": 25,
+"into": "fork",
+"screw": "fork 2"
+},
+{
+"step": "drive M3x10: fork 3",
+"moves": [
+"fork 3 screw",
+"fork 3 head"
+],
+"from": "+x",
+"dist": 25,
+"into": "fork",
+"screw": "fork 3"
+},
+{
+"step": "set insert in a deck standoff: top 0",
+"moves": [
+"top 0 insert"
+],
+"from": "+z",
+"dist": 10,
+"into": "deck",
+"screw": null
+},
+{
+"step": "set insert in a deck standoff: top 1",
+"moves": [
+"top 1 insert"
+],
+"from": "+z",
+"dist": 10,
+"into": "deck",
+"screw": null
+},
+{
+"step": "set insert in a deck standoff: top 2",
+"moves": [
+"top 2 insert"
+],
+"from": "+z",
+"dist": 10,
+"into": "deck",
+"screw": null
+},
+{
+"step": "set insert in deck flange x0",
+"moves": [
+"frame insert x0"
+],
+"from": "+x",
+"dist": 10,
+"into": "deck",
+"screw": null
+},
+{
+"step": "set insert in deck flange x1",
+"moves": [
+"frame insert x1"
+],
+"from": "+x",
+"dist": 10,
+"into": "deck",
+"screw": null
+},
+{
+"step": "set insert in deck flange y0",
+"moves": [
+"frame insert y0"
+],
+"from": "+y",
+"dist": 10,
+"into": "deck",
+"screw": null
+},
+{
+"step": "set insert in deck flange y1",
+"moves": [
+"frame insert y1"
+],
+"from": "+y",
+"dist": 10,
+"into": "deck",
+"screw": null
+},
+{
+"step": "set insert in the sensor gear stub",
+"moves": [
+"sensor axle insert"
+],
+"from": "-z",
+"dist": 10,
+"into": "sgear",
+"screw": null
+},
+{
+"step": "press the lower 6003 into the deck from below",
+"moves": [
+"bearing 6003 low"
+],
+"from": "-z",
+"dist": 25,
+"into": "deck",
+"screw": null
+},
+{
+"step": "lay the inner spacer on it",
+"moves": [
+"inner spacer"
+],
+"from": "+z",
+"dist": 25,
+"into": "deck",
+"screw": null
+},
+{
+"step": "press the upper 6003 into the deck from above",
+"moves": [
+"bearing 6003 high"
+],
+"from": "+z",
+"dist": 25,
+"into": "deck",
+"screw": null
+},
+{
+"step": "drop a 608 into the sensor seat",
+"moves": [
+"sensor bearing"
+],
+"from": "+z",
+"dist": 25,
+"into": "deck",
+"screw": null
+},
+{
+"step": "push the sensor gear stub into that 608",
+"moves": [
+"sensor gear",
+"sensor stub",
+"sensor axle insert"
+],
+"from": "+z",
+"dist": 25,
+"into": "deck",
+"screw": null
+},
+{
+"step": "hold the washer under the stub",
+"moves": [
+"sensor washer"
+],
+"from": "-z",
+"dist": 25,
+"into": "deck",
+"screw": null
+},
+{
+"step": "drive M3x6: sensor axle",
+"moves": [
+"sensor axle screw",
+"sensor axle head"
+],
+"from": "-z",
+"dist": 25,
+"into": "deck",
+"screw": "sensor axle"
+},
+{
+"step": "press the magnet into the sensor gear (check it is diametric)",
+"moves": [
+"magnet"
+],
+"from": "+z",
+"dist": 15,
+"into": "deck",
+"screw": null
+},
+{
+"step": "slide deck and bearings down over the neck",
+"moves": [
+"@deck"
+],
+"from": "+z",
+"dist": 45,
+"into": "fork",
+"screw": null
+},
+{
+"step": "set insert in the neck gear",
+"moves": [
+"wedge insert"
+],
+"from": "+z",
+"dist": 10,
+"into": "ngear",
+"screw": null
+},
+{
+"step": "slide the neck gear onto the neck, flat to flat, meshing the sensor gear",
+"moves": [
+"neck gear",
+"neck gear:hub",
+"wedge insert"
+],
+"from": "+z",
+"dist": 25,
+"into": "fork",
+"screw": null
+},
+{
+"step": "drive M3x8 countersunk until its cone takes up the play: wedge",
+"moves": [
+"wedge screw",
+"wedge head"
+],
+"from": "+z",
+"dist": 25,
+"into": "fork",
+"screw": "wedge"
+},
+{
+"step": "set insert in a servo boss: servo 0",
+"moves": [
+"servo 0 insert"
+],
+"from": "+z",
+"dist": 10,
+"into": "top",
+"screw": null
+},
+{
+"step": "set insert in a servo boss: servo 1",
+"moves": [
+"servo 1 insert"
+],
+"from": "+z",
+"dist": 10,
+"into": "top",
+"screw": null
+},
+{
+"step": "set insert in a servo boss: servo 2",
+"moves": [
+"servo 2 insert"
+],
+"from": "+z",
+"dist": 10,
+"into": "top",
+"screw": null
+},
+{
+"step": "set insert in a servo boss: servo 3",
+"moves": [
+"servo 3 insert"
+],
+"from": "+z",
+"dist": 10,
+"into": "top",
+"screw": null
+},
+{
+"step": "set insert in a sensor boss: board 0",
+"moves": [
+"board 0 insert"
+],
+"from": "-z",
+"dist": 10,
+"into": "top",
+"screw": null
+},
+{
+"step": "set insert in a sensor boss: board 1",
+"moves": [
+"board 1 insert"
+],
+"from": "-z",
+"dist": 10,
+"into": "top",
+"screw": null
+},
+{
+"step": "seat the motor boss in the top plate, set screw toward the key hole",
+"moves": [
+"motor",
+"motor boss"
+],
+"from": "+z",
+"dist": 25,
+"into": "top",
+"screw": null
+},
+{
+"step": "drive M3x8 from below: motor 0",
+"moves": [
+"motor 0 screw",
+"motor 0 head"
+],
+"from": "-z",
+"dist": 25,
+"into": "top",
+"screw": "motor 0"
+},
+{
+"step": "drive M3x8 from below: motor 1",
+"moves": [
+"motor 1 screw",
+"motor 1 head"
+],
+"from": "-z",
+"dist": 25,
+"into": "top",
+"screw": "motor 1"
+},
+{
+"step": "drive M3x8 from below: motor 2",
+"moves": [
+"motor 2 screw",
+"motor 2 head"
+],
+"from": "-z",
+"dist": 25,
+"into": "top",
+"screw": "motor 2"
+},
+{
+"step": "lower the servo, shaft down, through its window",
+"moves": [
+"servo case",
+"servo boss",
+"servo spline",
+"servo ear a",
+"servo ear b"
+],
+"from": "+z",
+"dist": 60,
+"into": "top",
+"screw": null
+},
+{
+"step": "drive M3x8 through the ear: servo 0",
+"moves": [
+"servo 0 screw",
+"servo 0 head"
+],
+"from": "+z",
+"dist": 25,
+"into": "top",
+"screw": "servo 0"
+},
+{
+"step": "drive M3x8 through the ear: servo 1",
+"moves": [
+"servo 1 screw",
+"servo 1 head"
+],
+"from": "+z",
+"dist": 25,
+"into": "top",
+"screw": "servo 1"
+},
+{
+"step": "drive M3x8 through the ear: servo 2",
+"moves": [
+"servo 2 screw",
+"servo 2 head"
+],
+"from": "+z",
+"dist": 25,
+"into": "top",
+"screw": "servo 2"
+},
+{
+"step": "drive M3x8 through the ear: servo 3",
+"moves": [
+"servo 3 screw",
+"servo 3 head"
+],
+"from": "+z",
+"dist": 25,
+"into": "top",
+"screw": "servo 3"
+},
+{
+"step": "push the servo's horn onto the spline",
+"moves": [
+"servo horn"
+],
+"from": "-z",
+"dist": 20,
+"into": "top",
+"screw": null
+},
+{
+"step": "push the pinion onto the horn",
+"moves": [
+"servo pinion"
+],
+"from": "-z",
+"dist": 20,
+"into": "top",
+"screw": null
+},
+{
+"step": "drive M3x8 countersunk: horn",
+"moves": [
+"horn screw",
+"horn head"
+],
+"from": "-z",
+"dist": 25,
+"into": "top",
+"screw": "horn"
+},
+{
+"step": "hold the AS5600 board in its pocket",
+"moves": [
+"as5600 board",
+"as5600 chip"
+],
+"from": "-z",
+"dist": 20,
+"into": "top",
+"screw": null
+},
+{
+"step": "drive M3x6 from below: board 0",
+"moves": [
+"board 0 screw",
+"board 0 head"
+],
+"from": "-z",
+"dist": 25,
+"into": "top",
+"screw": "board 0"
+},
+{
+"step": "drive M3x6 from below: board 1",
+"moves": [
+"board 1 screw",
+"board 1 head"
+],
+"from": "-z",
+"dist": 25,
+"into": "top",
+"screw": "board 1"
+},
+{
+"step": "slide the drive shaft down the neck into the axis spur",
+"moves": [
+"drive shaft"
+],
+"from": "+z",
+"dist": 70,
+"into": "fork",
+"screw": null
+},
+{
+"step": "lower the top plate onto the standoffs: shaft into the motor, gears meshing",
+"moves": [
+"@top"
+],
+"from": "+z",
+"dist": 45,
+"into": "fork",
+"screw": null
+},
+{
+"step": "drive M3x10: top 0",
+"moves": [
+"top 0 screw",
+"top 0 head"
+],
+"from": "+z",
+"dist": 25,
+"into": "fork",
+"screw": "top 0"
+},
+{
+"step": "drive M3x10: top 1",
+"moves": [
+"top 1 screw",
+"top 1 head"
+],
+"from": "+z",
+"dist": 25,
+"into": "fork",
+"screw": "top 1"
+},
+{
+"step": "drive M3x10: top 2",
+"moves": [
+"top 2 screw",
+"top 2 head"
+],
+"from": "+z",
+"dist": 25,
+"into": "fork",
+"screw": "top 2"
+},
+{
+"step": "adjust: tighten the motor's shaft set screw through the key hole",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "plug in the motor power lead",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "plug in the encoder lead",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "plug in the sensor lead",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "plug in the servo lead",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "fit frame screw M3x8 from the frame side into insert x0",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "fit frame screw M3x8 from the frame side into insert x1",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "fit frame screw M3x8 from the frame side into insert y0",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "fit frame screw M3x8 from the frame side into insert y1",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+},
+{
+"step": "adjust: set the sensor zero in software",
+"moves": [],
+"from": null,
+"dist": 40,
+"into": null,
+"screw": null
+}
+],
+"screws": {
+"fork 0": {
+"at": [
+42.5,
+20.5,
+72
+],
+"dir": "-x",
+"head": [
+"fork 0 screw",
+"fork 0 head"
+]
+},
+"fork 1": {
+"at": [
+42.5,
+20.5,
+42
+],
+"dir": "-x",
+"head": [
+"fork 1 screw",
+"fork 1 head"
+]
+},
+"fork 2": {
+"at": [
+42.5,
+65.5,
+27
+],
+"dir": "-x",
+"head": [
+"fork 2 screw",
+"fork 2 head"
+]
+},
+"fork 3": {
+"at": [
+42.5,
+65.5,
+41
+],
+"dir": "-x",
+"head": [
+"fork 3 screw",
+"fork 3 head"
+]
+},
+"wedge": {
+"at": [
+27.2,
+37.5,
+108.5
+],
+"dir": "-z",
+"head": [
+"wedge screw",
+"wedge head"
+]
+},
+"sensor axle": {
+"at": [
+71.3289343482927,
+25.187274840275926,
+92.0
+],
+"dir": "+z",
+"head": [
+"sensor axle screw",
+"sensor axle head"
+]
+},
+"board 0": {
+"at": [
+80.02893434829271,
+16.187274840275926,
+111.75
+],
+"dir": "+z",
+"head": [
+"board 0 screw",
+"board 0 head"
+]
+},
+"board 1": {
+"at": [
+80.02893434829271,
+34.187274840275926,
+111.75
+],
+"dir": "+z",
+"head": [
+"board 1 screw",
+"board 1 head"
+]
+},
+"top 0": {
+"at": [
+12,
+12,
+115.0
+],
+"dir": "-z",
+"head": [
+"top 0 screw",
+"top 0 head"
+]
+},
+"top 1": {
+"at": [
+12,
+62,
+115.0
+],
+"dir": "-z",
+"head": [
+"top 1 screw",
+"top 1 head"
+]
+},
+"top 2": {
+"at": [
+90,
+46,
+115.0
+],
+"dir": "-z",
+"head": [
+"top 2 screw",
+"top 2 head"
+]
+},
+"motor 0": {
+"at": [
+37.5,
+53.5,
+112.0
+],
+"dir": "+z",
+"head": [
+"motor 0 screw",
+"motor 0 head"
+]
+},
+"motor 1": {
+"at": [
+23.643593539448982,
+29.5,
+112.0
+],
+"dir": "+z",
+"head": [
+"motor 1 screw",
+"motor 1 head"
+]
+},
+"motor 2": {
+"at": [
+51.356406460551014,
+29.499999999999993,
+112.0
+],
+"dir": "+z",
+"head": [
+"motor 2 screw",
+"motor 2 head"
+]
+},
+"horn": {
+"at": [
+61.59021032674394,
+71.90438586013767,
+101.0
+],
+"dir": "+z",
+"head": [
+"horn screw",
+"horn head"
+]
+},
+"servo 0": {
+"at": [
+26.790210326743946,
+66.90438586013767,
+121.39999999999999
+],
+"dir": "-z",
+"head": [
+"servo 0 screw",
+"servo 0 head"
+]
+},
+"servo 1": {
+"at": [
+26.790210326743946,
+76.90438586013767,
+121.39999999999999
+],
+"dir": "-z",
+"head": [
+"servo 1 screw",
+"servo 1 head"
+]
+},
+"servo 2": {
+"at": [
+76.29021032674395,
+66.90438586013767,
+121.39999999999999
+],
+"dir": "-z",
+"head": [
+"servo 2 screw",
+"servo 2 head"
+]
+},
+"servo 3": {
+"at": [
+76.29021032674395,
+76.90438586013767,
+121.39999999999999
+],
+"dir": "-z",
+"head": [
+"servo 3 screw",
+"servo 3 head"
+]
+}
+}
+}

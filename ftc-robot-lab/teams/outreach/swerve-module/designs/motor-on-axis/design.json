@@ -18,8 +18,8 @@
 "side": "after"
 },
 {
-"what": "pinion 12 on crown 30, m1.25",
-"ratio": 2.5,
+"what": "pinion 12 on crown 28, m1.25",
+"ratio": 2.3333,
 "side": "after"
 }
 ],
@@ -58,7 +58,11 @@
 "len": 25,
 "axis": "y",
 "steers": true,
-"ok_with": {}
+"ok_with": {
+"crown gear": "printed in one piece with the wheel",
+"wheel bearing -y": "bearing pressed into its seat in the wheel",
+"wheel bearing +y": "bearing pressed into its seat in the wheel"
+}
 },
 {
 "name": "crown gear",
@@ -70,14 +74,13 @@
 30.0
 ],
 "d": 40,
-"hole": 16,
+"hole": 22,
 "len": 5.25,
 "axis": "y",
 "steers": true,
 "ok_with": {
-"wheel": "joint",
-"crown pinion": "joint",
-"wheel bearing +y": "joint"
+"crown pinion": "gear teeth in mesh",
+"wheel bearing +y": "bearing sits inside the crown's 22 bore"
 }
 },
 {
@@ -94,10 +97,7 @@
 "len": 7.0,
 "axis": "y",
 "steers": true,
-"ok_with": {
-"wheel": "joint",
-"crown gear": "joint"
-}
+"ok_with": {}
 },
 {
 "name": "wheel bearing +y",
@@ -105,7 +105,7 @@
 "shape": "tube",
 "at": [
 37.5,
-49.5,
+51.5,
 30.0
 ],
 "d": 22,
@@ -113,10 +113,7 @@
 "len": 7.0,
 "axis": "y",
 "steers": true,
-"ok_with": {
-"wheel": "joint",
-"crown gear": "joint"
-}
+"ok_with": {}
 },
 {
 "name": "axle bushing -y",
@@ -124,18 +121,37 @@
 "shape": "tube",
 "at": [
 37.5,
-28.0,
+28.5,
 30.0
 ],
 "d": 8,
 "hole": 5.9,
-"len": 8.0,
+"len": 7.0,
 "axis": "y",
 "steers": true,
 "ok_with": {
-"wheel bearing -y": "joint",
-"wheel": "joint",
-"axle": "joint"
+"wheel": "runs inside the wheel's hollow hub",
+"axle": "hex bore on the hex axle",
+"axle flange -y": "printed in one piece with the wheel"
+}
+},
+{
+"name": "axle flange -y",
+"group": "printed",
+"shape": "tube",
+"at": [
+37.5,
+24.75,
+30.0
+],
+"d": 11,
+"hole": 5.9,
+"len": 0.5,
+"axis": "y",
+"steers": true,
+"ok_with": {
+"axle": "hex bore on the hex axle",
+"crown gear": "inside the crown's bore"
 }
 },
 {
@@ -144,19 +160,37 @@
 "shape": "tube",
 "at": [
 37.5,
-51.0,
+51.5,
 30.0
 ],
 "d": 8,
 "hole": 5.9,
-"len": 10.0,
+"len": 7.0,
 "axis": "y",
 "steers": true,
 "ok_with": {
-"wheel bearing +y": "joint",
-"wheel": "joint",
-"crown gear": "joint",
-"axle": "joint"
+"wheel": "runs inside the wheel's hollow hub",
+"axle": "hex bore on the hex axle",
+"axle flange +y": "printed in one piece with the wheel"
+}
+},
+{
+"name": "axle flange +y",
+"group": "printed",
+"shape": "tube",
+"at": [
+37.5,
+55.25,
+30.0
+],
+"d": 11,
+"hole": 5.9,
+"len": 0.5,
+"axis": "y",
+"steers": true,
+"ok_with": {
+"axle": "hex bore on the hex axle",
+"crown gear": "inside the crown's bore"
 }
 },
 {
@@ -165,428 +199,2322 @@
 "shape": "hex",
 "at": [
 37.5,
-44.0,
+40.0,
 30.0
 ],
 "flats": 5,
-"len": 45,
+"len": 39,
 "axis": "y",
 "steers": true,
 "ok_with": {
-"wheel": "joint",
-"crown gear": "joint",
-"leg -y": "joint",
-"leg+y:boss": "joint"
+"wheel": "passes through the wheel's hollow hub",
+"crown gear": "passes through the crown's bore"
 }
 },
 {
-"name": "leg -y",
+"name": "fork-:0",
 "group": "printed",
 "shape": "box",
 "at": [
+21.25,
+46.25,
+65.0
+],
+"size": [
+5.5,
+44.5,
+6.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:1",
+"group": "printed",
+"shape": "box",
+"at": [
+21.25,
+58.25,
+61.875
+],
+"size": [
+5.5,
+20.5,
+0.25
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:2",
+"group": "printed",
+"shape": "box",
+"at": [
+22.5,
 37.5,
-22.25,
-45.0
+71.5
 ],
 "size": [
-40.0,
-3.5,
-46.0
+8.0,
+22.0,
+7.0
 ],
 "steers": true,
-"ok_with": {
-"axle": "joint",
-"leg -y tongue l": "joint",
-"leg -y tongue r": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "leg -y tongue l",
+"name": "fork-:3",
 "group": "printed",
 "shape": "box",
 "at": [
-21.0,
-25.25,
-62.0
+22.5,
+59.5,
+61.375
 ],
 "size": [
-5.0,
-2.5,
-2
+8.0,
+18.0,
+0.75
 ],
 "steers": true,
-"ok_with": {
-"leg -y": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "leg -y tongue r",
+"name": "fork-:4",
 "group": "printed",
 "shape": "box",
 "at": [
-54.0,
-25.25,
-62.0
+22.5,
+59.5,
+71.5
 ],
 "size": [
-5.0,
-2.5,
-2
+8.0,
+18.0,
+7.0
 ],
 "steers": true,
-"ok_with": {
-"leg -y": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "leg+y:boss",
-"group": "printed",
-"shape": "cyl",
-"at": [
-37.5,
-62.25,
-30.0
-],
-"d": 14,
-"len": 12.5,
-"axis": "y",
-"steers": true,
-"ok_with": {
-"axle": "joint"
-}
-},
-{
-"name": "leg+y:foot",
+"name": "fork-:5",
 "group": "printed",
 "shape": "box",
 "at": [
-37.5,
-66.5,
-31.0
-],
-"size": [
-34.0,
-4.0,
-18
-],
-"steers": true,
-"ok_with": {
-"leg+y:boss": "joint",
-"axle": "joint"
-}
-},
-{
-"name": "leg+y:strut l",
-"group": "printed",
-"shape": "box",
-"at": [
-22.25,
-66.5,
-50.5
-],
-"size": [
-4.5,
-4.0,
-21
-],
-"steers": true,
-"ok_with": {
-"leg+y:foot": "joint"
-}
-},
-{
-"name": "leg+y:strut r",
-"group": "printed",
-"shape": "box",
-"at": [
-52.75,
-66.5,
-50.5
-],
-"size": [
-4.5,
-4.0,
-21
-],
-"steers": true,
-"ok_with": {
-"leg+y:foot": "joint"
-}
-},
-{
-"name": "body:floor",
-"group": "printed",
-"shape": "box",
-"at": [
-37.5,
+25.125,
 37.5,
 61.5
 ],
 "size": [
-28.0,
-22.0,
+13.25,
+11.5,
 1
 ],
 "steers": true,
 "ok_with": {}
 },
 {
-"name": "body:wall l",
+"name": "fork-:6",
 "group": "printed",
 "shape": "box",
 "at": [
-21.0,
-47.5,
-64.5
+25.15,
+20.5,
+72.0
 ],
 "size": [
-5.0,
-42.0,
-7.0
-],
-"steers": true,
-"ok_with": {
-"body:floor": "joint",
-"body:boss l": "joint",
-"body:wall top l": "joint",
-"body:ridge l": "joint"
-}
-},
-{
-"name": "body:wall top l",
-"group": "printed",
-"shape": "box",
-"at": [
-21.0,
-25.25,
-65.5
-],
-"size": [
-5.0,
-2.5,
-5.0
+13.3,
+4.6,
+4.6
 ],
 "steers": true,
 "ok_with": {}
 },
 {
-"name": "body:ridge l",
+"name": "fork-:7",
 "group": "printed",
 "shape": "box",
 "at": [
-21.25,
-58.5,
-68.75
+26.3,
+37.5,
+76.5
 ],
 "size": [
-3.5,
+15.6,
+6.8,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:8",
+"group": "printed",
+"shape": "box",
+"at": [
+28.0,
+17.85,
+72.0
+],
+"size": [
+19.0,
+0.7,
+4.6
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:9",
+"group": "printed",
+"shape": "box",
+"at": [
+28.0,
+20.75,
+65.0
+],
+"size": [
+19.0,
+6.5,
+6.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:10",
+"group": "printed",
+"shape": "box",
+"at": [
+28.0,
+22.0,
+68.85
+],
+"size": [
+19.0,
+9.0,
+1.7
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:11",
+"group": "printed",
+"shape": "box",
+"at": [
+28.0,
+22.0,
+74.65
+],
+"size": [
+19.0,
+9.0,
+0.7
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:12",
+"group": "printed",
+"shape": "box",
+"at": [
+28.0,
+24.625,
+61.5
+],
+"size": [
+19.0,
+14.25,
+1
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:13",
+"group": "printed",
+"shape": "box",
+"at": [
+28.0,
+25.8,
+76.5
+],
+"size": [
+19.0,
+16.6,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:14",
+"group": "printed",
+"shape": "box",
+"at": [
+28.0,
+24.65,
+72.0
+],
+"size": [
+19.0,
+3.7,
+4.6
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:15",
+"group": "printed",
+"shape": "box",
+"at": [
+28.0,
+54.7,
+76.5
+],
+"size": [
+19.0,
+27.6,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:16",
+"group": "printed",
+"shape": "box",
+"at": [
+28.0,
+45.625,
+61.875
+],
+"size": [
+19.0,
+4.75,
+0.25
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:17",
+"group": "printed",
+"shape": "box",
+"at": [
+28.0,
+46.875,
+61.375
+],
+"size": [
+19.0,
+7.25,
+0.75
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:18",
+"group": "printed",
+"shape": "box",
+"at": [
+28.0,
+49.5,
+71.5
+],
+"size": [
+19.0,
+2.0,
+7.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:19",
+"group": "printed",
+"shape": "box",
+"at": [
+25.65,
+20.5,
+42.0
+],
+"size": [
+12.3,
+4.6,
+4.6
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:20",
+"group": "printed",
+"shape": "box",
+"at": [
+27.025,
+22.5,
+30.0
+],
+"size": [
+15.05,
+4.0,
+5.9
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:21",
+"group": "printed",
+"shape": "box",
+"at": [
+28.5,
+17.85,
+42.0
+],
+"size": [
+18.0,
+0.7,
+4.6
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:22",
+"group": "printed",
+"shape": "box",
+"at": [
+28.5,
+19.0,
+30.0
+],
+"size": [
+18.0,
+3.0,
+5.9
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:23",
+"group": "printed",
+"shape": "box",
+"at": [
+28.5,
+21.0,
+24.525
+],
+"size": [
+18.0,
+7.0,
+5.05
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:24",
+"group": "printed",
+"shape": "box",
+"at": [
+28.5,
+21.0,
+36.325
+],
+"size": [
+18.0,
+7.0,
+6.75
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:25",
+"group": "printed",
+"shape": "box",
+"at": [
+28.5,
+21.0,
+52.65
+],
+"size": [
+18.0,
+7.0,
+16.7
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:26",
+"group": "printed",
+"shape": "box",
+"at": [
+28.5,
+23.65,
+42.0
+],
+"size": [
+18.0,
+1.7,
+4.6
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:27",
+"group": "printed",
+"shape": "box",
+"at": [
+23.5,
+60.5,
+57.875
+],
+"size": [
+6.0,
+20.0,
+6.25
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:28",
+"group": "printed",
+"shape": "box",
+"at": [
+26.125,
+61.5,
+53.25
+],
+"size": [
+11.25,
+11.5,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:29",
+"group": "printed",
+"shape": "box",
+"at": [
+29.0,
+53.125,
+53.25
+],
+"size": [
+17.0,
+5.25,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:30",
+"group": "printed",
+"shape": "box",
+"at": [
+29.0,
+68.875,
+53.25
+],
+"size": [
+17.0,
+3.25,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:31",
+"group": "printed",
+"shape": "box",
+"at": [
+25.125,
+65.5,
+48.0
+],
+"size": [
+6.25,
 12.0,
-1.5
-],
-"steers": true,
-"ok_with": {
-"cap:wall l": "joint",
-"cap:seat side": "joint",
-"cap:lid side": "joint"
-}
-},
-{
-"name": "body:boss l",
-"group": "printed",
-"shape": "box",
-"at": [
-22.25,
-57.5,
-56.375
-],
-"size": [
-8.5,
-14.0,
-9.25
-],
-"steers": true,
-"ok_with": {
-"body:wall l": "joint",
-"body:back": "joint"
-}
-},
-{
-"name": "body:lip l",
-"group": "printed",
-"shape": "box",
-"at": [
-27.75,
-59.5,
-52.375
-],
-"size": [
-2.5,
-10.0,
-1.25
-],
-"steers": true,
-"ok_with": {
-"body:boss l": "joint",
-"side bearing low": "joint"
-}
-},
-{
-"name": "body:wall r",
-"group": "printed",
-"shape": "box",
-"at": [
-54.0,
-47.5,
-64.5
-],
-"size": [
-5.0,
-42.0,
-7.0
-],
-"steers": true,
-"ok_with": {
-"body:floor": "joint",
-"body:boss r": "joint",
-"body:wall top r": "joint",
-"body:ridge r": "joint"
-}
-},
-{
-"name": "body:wall top r",
-"group": "printed",
-"shape": "box",
-"at": [
-54.0,
-25.25,
-65.5
-],
-"size": [
-5.0,
-2.5,
-5.0
+7.5
 ],
 "steers": true,
 "ok_with": {}
 },
 {
-"name": "body:ridge r",
+"name": "fork-:32",
+"group": "printed",
+"shape": "box",
+"at": [
+26.9,
+65.5,
+27.0
+],
+"size": [
+9.8,
+4.6,
+4.6
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:33",
+"group": "printed",
+"shape": "box",
+"at": [
+26.9,
+65.5,
+41.0
+],
+"size": [
+9.8,
+4.6,
+4.6
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:34",
+"group": "printed",
+"shape": "box",
+"at": [
+28.275,
+57.5,
+30.0
+],
+"size": [
+12.55,
+4.0,
+5.9
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:35",
+"group": "printed",
+"shape": "box",
+"at": [
+29.75,
+59.35,
+25.875
+],
+"size": [
+15.5,
+7.7,
+2.35
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:36",
+"group": "printed",
+"shape": "box",
+"at": [
+29.75,
+63.5,
+23.35
+],
+"size": [
+15.5,
+16.0,
+2.7
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:37",
+"group": "printed",
+"shape": "box",
+"at": [
+29.75,
+63.5,
+35.475
+],
+"size": [
+15.5,
+16.0,
+5.05
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:38",
+"group": "printed",
+"shape": "box",
+"at": [
+29.75,
+61.35,
+28.175
+],
+"size": [
+15.5,
+3.7,
+2.25
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:39",
+"group": "printed",
+"shape": "box",
+"at": [
+29.75,
+61.35,
+41.0
+],
+"size": [
+15.5,
+3.7,
+4.6
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:40",
+"group": "printed",
+"shape": "box",
+"at": [
+29.75,
+65.5,
+31.125
+],
+"size": [
+15.5,
+12.0,
+3.65
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:41",
+"group": "printed",
+"shape": "box",
+"at": [
+29.75,
+65.5,
+38.35
+],
+"size": [
+15.5,
+12.0,
+0.7
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:42",
+"group": "printed",
+"shape": "box",
+"at": [
+29.75,
+65.5,
+43.775
+],
+"size": [
+15.5,
+12.0,
+0.95
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:43",
+"group": "printed",
+"shape": "box",
+"at": [
+29.75,
+69.65,
+27.0
+],
+"size": [
+15.5,
+3.7,
+4.6
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:44",
+"group": "printed",
+"shape": "box",
+"at": [
+29.75,
+69.65,
+41.0
+],
+"size": [
+15.5,
+3.7,
+4.6
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:45",
+"group": "printed",
+"shape": "box",
+"at": [
+32.5,
+71.0,
+76.5
+],
+"size": [
+10.0,
+5.0,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:46",
+"group": "printed",
+"shape": "box",
+"at": [
+32.5,
+72.0,
+53.25
+],
+"size": [
+10.0,
+3.0,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:47",
+"group": "printed",
+"shape": "box",
+"at": [
+32.5,
+73.0,
+58.25
+],
+"size": [
+10.0,
+1.0,
+7.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:48",
+"group": "printed",
+"shape": "box",
+"at": [
+32.5,
+73.0,
+71.5
+],
+"size": [
+10.0,
+1.0,
+7.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:49",
+"group": "printed",
+"shape": "box",
+"at": [
+32.875,
+58.0,
+41.125
+],
+"size": [
+9.25,
+3.0,
+6.25
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:0",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+18.15,
+42.0
+],
+"size": [
+5.0,
+1.3,
+3.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:1",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+18.15,
+72.0
+],
+"size": [
+5.0,
+1.3,
+3.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:2",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+20.55,
+39.6
+],
+"size": [
+5.0,
+6.1,
+1.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:3",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+20.55,
+44.4
+],
+"size": [
+5.0,
+6.1,
+1.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:4",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+20.55,
+69.6
+],
+"size": [
+5.0,
+6.1,
+1.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:5",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+20.55,
+74.4
+],
+"size": [
+5.0,
+6.1,
+1.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:6",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+22.9,
+42.0
+],
+"size": [
+5.0,
+1.4,
+3.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:7",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+22.9,
+72.0
+],
+"size": [
+5.0,
+1.4,
+3.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:8",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+63.1,
+27.0
+],
+"size": [
+5.0,
+1.4,
+3.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:9",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+63.1,
+41.0
+],
+"size": [
+5.0,
+1.4,
+3.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:10",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+65.5,
+24.6
+],
+"size": [
+5.0,
+6.2,
+1.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:11",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+65.5,
+29.4
+],
+"size": [
+5.0,
+6.2,
+1.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:12",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+65.5,
+38.6
+],
+"size": [
+5.0,
+6.2,
+1.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:13",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+65.5,
+43.4
+],
+"size": [
+5.0,
+6.2,
+1.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:14",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+67.9,
+27.0
+],
+"size": [
+5.0,
+1.4,
+3.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:15",
+"group": "printed",
+"shape": "box",
+"at": [
+40.0,
+67.9,
+41.0
+],
+"size": [
+5.0,
+1.4,
+3.4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:16",
+"group": "printed",
+"shape": "box",
+"at": [
+42.125,
+58.0,
+41.125
+],
+"size": [
+9.25,
+3.0,
+6.25
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:17",
+"group": "printed",
+"shape": "box",
+"at": [
+42.5,
+71.0,
+76.5
+],
+"size": [
+10.0,
+5.0,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:18",
+"group": "printed",
+"shape": "box",
+"at": [
+42.5,
+72.0,
+53.25
+],
+"size": [
+10.0,
+3.0,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:19",
+"group": "printed",
+"shape": "box",
+"at": [
+42.5,
+73.0,
+58.25
+],
+"size": [
+10.0,
+1.0,
+7.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:20",
+"group": "printed",
+"shape": "box",
+"at": [
+42.5,
+73.0,
+71.5
+],
+"size": [
+10.0,
+1.0,
+7.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:21",
+"group": "printed",
+"shape": "box",
+"at": [
+45.25,
+58.95,
+25.475
+],
+"size": [
+15.5,
+6.9,
+3.15
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:22",
+"group": "printed",
+"shape": "box",
+"at": [
+45.25,
+58.95,
+37.95
+],
+"size": [
+15.5,
+6.9,
+0.1
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:23",
+"group": "printed",
+"shape": "box",
+"at": [
+45.25,
+63.5,
+22.95
+],
+"size": [
+15.5,
+16.0,
+1.9
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:24",
+"group": "printed",
+"shape": "box",
+"at": [
+45.25,
+63.5,
+35.425
+],
+"size": [
+15.5,
+16.0,
+4.95
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:25",
+"group": "printed",
+"shape": "box",
+"at": [
+45.25,
+60.95,
+28.575
+],
+"size": [
+15.5,
+2.9,
+3.05
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:26",
+"group": "printed",
+"shape": "box",
+"at": [
+45.25,
+60.95,
+41.05
+],
+"size": [
+15.5,
+2.9,
+6.1
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:27",
+"group": "printed",
+"shape": "box",
+"at": [
+45.25,
+65.5,
+31.525
+],
+"size": [
+15.5,
+12.0,
+2.85
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:28",
+"group": "printed",
+"shape": "box",
+"at": [
+45.25,
+65.5,
+44.175
+],
+"size": [
+15.5,
+12.0,
+0.15
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:29",
+"group": "printed",
+"shape": "box",
+"at": [
+45.25,
+70.05,
+27.0
+],
+"size": [
+15.5,
+2.9,
+6.2
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:30",
+"group": "printed",
+"shape": "box",
+"at": [
+45.25,
+70.05,
+41.0
+],
+"size": [
+15.5,
+2.9,
+6.2
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:31",
+"group": "printed",
+"shape": "box",
+"at": [
+46.0,
+53.125,
+53.25
+],
+"size": [
+17.0,
+5.25,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:32",
+"group": "printed",
+"shape": "box",
+"at": [
+46.0,
+68.875,
+53.25
+],
+"size": [
+17.0,
+3.25,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:33",
+"group": "printed",
+"shape": "box",
+"at": [
+46.5,
+19.0,
+30.0
+],
+"size": [
+18.0,
+3.0,
+5.9
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:34",
+"group": "printed",
+"shape": "box",
+"at": [
+46.5,
+21.0,
+24.525
+],
+"size": [
+18.0,
+7.0,
+5.05
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:35",
+"group": "printed",
+"shape": "box",
+"at": [
+46.5,
+21.0,
+35.925
+],
+"size": [
+18.0,
+7.0,
+5.95
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:36",
+"group": "printed",
+"shape": "box",
+"at": [
+46.5,
+21.0,
+53.05
+],
+"size": [
+18.0,
+7.0,
+15.9
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:37",
+"group": "printed",
+"shape": "box",
+"at": [
+46.5,
+24.05,
+42.0
+],
+"size": [
+18.0,
+0.9,
+6.2
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:38",
+"group": "printed",
+"shape": "box",
+"at": [
+47.0,
+20.75,
+65.0
+],
+"size": [
+19.0,
+6.5,
+6.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:39",
+"group": "printed",
+"shape": "box",
+"at": [
+47.0,
+22.0,
+68.45
+],
+"size": [
+19.0,
+9.0,
+0.9
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:40",
+"group": "printed",
+"shape": "box",
+"at": [
+47.0,
+24.625,
+61.5
+],
+"size": [
+19.0,
+14.25,
+1
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:41",
+"group": "printed",
+"shape": "box",
+"at": [
+47.0,
+25.8,
+76.55
+],
+"size": [
+19.0,
+16.6,
+2.9
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:42",
+"group": "printed",
+"shape": "box",
+"at": [
+47.0,
+25.05,
+71.95
+],
+"size": [
+19.0,
+2.9,
+6.1
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:43",
+"group": "printed",
+"shape": "box",
+"at": [
+47.0,
+28.85,
+75.05
+],
+"size": [
+19.0,
+10.5,
+0.1
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:44",
+"group": "printed",
+"shape": "box",
+"at": [
+47.0,
+54.7,
+76.5
+],
+"size": [
+19.0,
+27.6,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:45",
+"group": "printed",
+"shape": "box",
+"at": [
+47.0,
+45.625,
+61.875
+],
+"size": [
+19.0,
+4.75,
+0.25
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:46",
+"group": "printed",
+"shape": "box",
+"at": [
+47.0,
+46.875,
+61.375
+],
+"size": [
+19.0,
+7.25,
+0.75
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:47",
+"group": "printed",
+"shape": "box",
+"at": [
+47.0,
+49.5,
+71.5
+],
+"size": [
+19.0,
+2.0,
+7.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:48",
+"group": "printed",
+"shape": "box",
+"at": [
+46.725,
+57.5,
+30.0
+],
+"size": [
+12.55,
+4.0,
+5.9
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:49",
+"group": "printed",
+"shape": "box",
+"at": [
+47.975,
+22.5,
+30.0
+],
+"size": [
+15.05,
+4.0,
+5.9
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:50",
+"group": "printed",
+"shape": "box",
+"at": [
+48.7,
+37.5,
+76.5
+],
+"size": [
+15.6,
+6.8,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:51",
+"group": "printed",
+"shape": "box",
+"at": [
+48.875,
+61.5,
+53.25
+],
+"size": [
+11.25,
+11.5,
+3.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:52",
+"group": "printed",
+"shape": "box",
+"at": [
+49.875,
+37.5,
+61.5
+],
+"size": [
+13.25,
+11.5,
+1
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:53",
+"group": "printed",
+"shape": "box",
+"at": [
+49.875,
+65.5,
+48.0
+],
+"size": [
+6.25,
+12.0,
+7.5
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:54",
+"group": "printed",
+"shape": "box",
+"at": [
+51.5,
+60.5,
+57.875
+],
+"size": [
+6.0,
+20.0,
+6.25
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:55",
+"group": "printed",
+"shape": "box",
+"at": [
+52.5,
+37.5,
+71.5
+],
+"size": [
+8.0,
+22.0,
+7.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:56",
+"group": "printed",
+"shape": "box",
+"at": [
+52.5,
+59.5,
+61.375
+],
+"size": [
+8.0,
+18.0,
+0.75
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:57",
+"group": "printed",
+"shape": "box",
+"at": [
+52.5,
+59.5,
+71.5
+],
+"size": [
+8.0,
+18.0,
+7.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:58",
 "group": "printed",
 "shape": "box",
 "at": [
 53.75,
-58.5,
-68.75
+46.25,
+65.0
 ],
 "size": [
-3.5,
-12.0,
-1.5
+5.5,
+44.5,
+6.0
 ],
 "steers": true,
-"ok_with": {
-"cap:wall r": "joint",
-"cap:seat side": "joint",
-"cap:lid side": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "body:boss r",
+"name": "fork+:59",
 "group": "printed",
 "shape": "box",
 "at": [
-52.75,
-57.5,
-56.375
+53.75,
+58.25,
+61.875
 ],
 "size": [
-8.5,
-14.0,
-9.25
+5.5,
+20.5,
+0.25
 ],
 "steers": true,
-"ok_with": {
-"body:wall r": "joint",
-"body:back": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "body:lip r",
-"group": "printed",
-"shape": "box",
-"at": [
-47.25,
-59.5,
-52.375
-],
-"size": [
-2.5,
-10.0,
-1.25
-],
-"steers": true,
-"ok_with": {
-"body:boss r": "joint",
-"side bearing low": "joint"
-}
-},
-{
-"name": "body:back",
-"group": "printed",
-"shape": "box",
+"name": "fork 0 screw",
+"group": "fastener",
+"shape": "cyl",
 "at": [
 37.5,
-72.95,
-56.375
+20.5,
+72
 ],
-"size": [
-21.4,
-0.9,
-9.25
-],
+"d": 3,
+"len": 10.0,
+"axis": "x",
 "steers": true,
 "ok_with": {
-"side bearing low": "joint"
+"fork 0 insert": "screw threads into its heat-set insert"
 }
 },
 {
-"name": "body:back bridge l",
-"group": "printed",
-"shape": "box",
+"name": "fork 0 head",
+"group": "fastener",
+"shape": "cyl",
 "at": [
-26.0,
-68.7,
-56.375
+44.0,
+20.5,
+72
 ],
-"size": [
-1.6,
-8.4,
-9.25
-],
+"d": 5.5,
+"len": 3.0,
+"axis": "x",
 "steers": true,
 "ok_with": {
-"body:boss l": "joint",
-"body:back": "joint"
+"fork 0 screw": "head and shank are one screw"
 }
 },
 {
-"name": "body:back bridge r",
-"group": "printed",
-"shape": "box",
+"name": "fork 0 insert",
+"group": "fastener",
+"shape": "tube",
 "at": [
-49.0,
-68.7,
-56.375
+34.65,
+20.5,
+72
 ],
-"size": [
-1.6,
-8.4,
-9.25
-],
+"d": 4.6,
+"len": 5.7,
+"axis": "x",
+"hole": 3,
 "steers": true,
 "ok_with": {
-"body:boss r": "joint",
-"body:back": "joint"
+"fork-": "heat-set insert melted into this printed part"
+}
+},
+{
+"name": "fork 1 screw",
+"group": "fastener",
+"shape": "cyl",
+"at": [
+37.5,
+20.5,
+42
+],
+"d": 3,
+"len": 10.0,
+"axis": "x",
+"steers": true,
+"ok_with": {
+"fork 1 insert": "screw threads into its heat-set insert"
+}
+},
+{
+"name": "fork 1 head",
+"group": "fastener",
+"shape": "cyl",
+"at": [
+44.0,
+20.5,
+42
+],
+"d": 5.5,
+"len": 3.0,
+"axis": "x",
+"steers": true,
+"ok_with": {
+"fork 1 screw": "head and shank are one screw"
+}
+},
+{
+"name": "fork 1 insert",
+"group": "fastener",
+"shape": "tube",
+"at": [
+34.65,
+20.5,
+42
+],
+"d": 4.6,
+"len": 5.7,
+"axis": "x",
+"hole": 3,
+"steers": true,
+"ok_with": {
+"fork-": "heat-set insert melted into this printed part"
+}
+},
+{
+"name": "fork 2 screw",
+"group": "fastener",
+"shape": "cyl",
+"at": [
+37.5,
+65.5,
+27
+],
+"d": 3,
+"len": 10.0,
+"axis": "x",
+"steers": true,
+"ok_with": {
+"fork 2 insert": "screw threads into its heat-set insert"
+}
+},
+{
+"name": "fork 2 head",
+"group": "fastener",
+"shape": "cyl",
+"at": [
+44.0,
+65.5,
+27
+],
+"d": 5.5,
+"len": 3.0,
+"axis": "x",
+"steers": true,
+"ok_with": {
+"fork 2 screw": "head and shank are one screw"
+}
+},
+{
+"name": "fork 2 insert",
+"group": "fastener",
+"shape": "tube",
+"at": [
+34.65,
+65.5,
+27
+],
+"d": 4.6,
+"len": 5.7,
+"axis": "x",
+"hole": 3,
+"steers": true,
+"ok_with": {
+"fork-": "heat-set insert melted into this printed part"
+}
+},
+{
+"name": "fork 3 screw",
+"group": "fastener",
+"shape": "cyl",
+"at": [
+37.5,
+65.5,
+41
+],
+"d": 3,
+"len": 10.0,
+"axis": "x",
+"steers": true,
+"ok_with": {
+"fork 3 insert": "screw threads into its heat-set insert"
+}
+},
+{
+"name": "fork 3 head",
+"group": "fastener",
+"shape": "cyl",
+"at": [
+44.0,
+65.5,
+41
+],
+"d": 5.5,
+"len": 3.0,
+"axis": "x",
+"steers": true,
+"ok_with": {
+"fork 3 screw": "head and shank are one screw"
+}
+},
+{
+"name": "fork 3 insert",
+"group": "fastener",
+"shape": "tube",
+"at": [
+34.65,
+65.5,
+41
+],
+"d": 4.6,
+"len": 5.7,
+"axis": "x",
+"hole": 3,
+"steers": true,
+"ok_with": {
+"fork-": "heat-set insert melted into this printed part"
+}
+},
+{
+"name": "neck boss",
+"group": "printed",
+"shape": "tube",
+"at": [
+37.5,
+37.5,
+78.5
+],
+"d": 22,
+"hole": 6.8,
+"len": 1.0,
+"axis": "z",
+"steers": true,
+"ok_with": {
+"neck": "one print with the neck",
+"bearing 6003 low": "shoulder under the inner ring"
+}
+},
+{
+"name": "neck",
+"group": "printed",
+"shape": "tube",
+"at": [
+37.5,
+37.5,
+93.25
+],
+"d": 17,
+"hole": 6.8,
+"len": 30.5,
+"axis": "z",
+"steers": true,
+"ok_with": {
+"neck boss": "one print with the boss",
+"wedge screw": "the cone head presses into a flat with a chamfer on the neck: this is the clamp",
+"wedge head": "the cone head presses into a flat with a chamfer on the neck: this is the clamp"
+}
+},
+{
+"name": "crown pinion",
+"group": "gear",
+"shape": "cyl",
+"at": [
+37.5,
+61.5,
+47.5
+],
+"d": 17.5,
+"len": 5.5,
+"axis": "z",
+"steers": true,
+"ok_with": {
+"crown gear": "gear teeth in mesh",
+"side shaft": "shaft in the pinion's blind hex bore",
+"crown pinion shoulder": "printed in one piece with the wheel"
+}
+},
+{
+"name": "crown pinion shoulder",
+"group": "gear",
+"shape": "tube",
+"at": [
+37.5,
+61.5,
+52.5
+],
+"d": 11,
+"hole": 5.9,
+"len": 4.5,
+"axis": "z",
+"steers": true,
+"ok_with": {
+"side shaft": "hex bore on the hex shaft",
+"crown pinion sleeve": "printed in one piece with the wheel"
+}
+},
+{
+"name": "crown pinion sleeve",
+"group": "gear",
+"shape": "tube",
+"at": [
+37.5,
+61.5,
+58.25
+],
+"d": 8,
+"hole": 5.9,
+"len": 7.0,
+"axis": "z",
+"steers": true,
+"ok_with": {
+"side shaft": "hex bore on the hex shaft"
+}
+},
+{
+"name": "side shaft",
+"group": "shaft",
+"shape": "hex",
+"at": [
+37.5,
+61.5,
+60.25
+],
+"flats": 5,
+"len": 29.5,
+"steers": true,
+"ok_with": {
+"side spur": "shaft in the spur's hex bore",
+"side spur boss": "shaft in the spur's hex bore",
+"side spur sleeve": "shaft in the spur's hex bore"
+}
+},
+{
+"name": "side spur boss",
+"group": "gear",
+"shape": "tube",
+"at": [
+37.5,
+61.5,
+62.125
+],
+"d": 11,
+"hole": 5.9,
+"len": 0.75,
+"axis": "z",
+"steers": true,
+"ok_with": {
+"side spur": "printed in one piece with the wheel",
+"side shaft": "hex bore on the hex shaft",
+"drive shaft": "hex bore on the hex shaft"
+}
+},
+{
+"name": "side spur",
+"group": "gear",
+"shape": "cyl",
+"at": [
+37.5,
+61.5,
+65.0
+],
+"d": 26,
+"len": 5.0,
+"axis": "z",
+"steers": true,
+"ok_with": {
+"side spur": "gear teeth in mesh",
+"axis spur": "gear teeth in mesh",
+"drive shaft": "hex bore on the hex shaft",
+"side spur sleeve": "printed in one piece with the wheel"
+}
+},
+{
+"name": "side spur sleeve",
+"group": "gear",
+"shape": "tube",
+"at": [
+37.5,
+61.5,
+71.25
+],
+"d": 8,
+"hole": 5.9,
+"len": 7.5,
+"axis": "z",
+"steers": true,
+"ok_with": {
+"drive shaft": "hex bore on the hex shaft",
+"side bearing top": "sleeve pressed into the bearing bore"
+}
+},
+{
+"name": "axis spur boss",
+"group": "gear",
+"shape": "tube",
+"at": [
+37.5,
+37.5,
+62.125
+],
+"d": 11,
+"hole": 5.9,
+"len": 0.75,
+"axis": "z",
+"ok_with": {
+"axis spur": "printed in one piece with the wheel",
+"side shaft": "hex bore on the hex shaft",
+"drive shaft": "hex bore on the hex shaft"
+}
+},
+{
+"name": "axis spur",
+"group": "gear",
+"shape": "cyl",
+"at": [
+37.5,
+37.5,
+65.0
+],
+"d": 26,
+"len": 5.0,
+"axis": "z",
+"ok_with": {
+"side spur": "gear teeth in mesh",
+"axis spur": "gear teeth in mesh",
+"drive shaft": "hex bore on the hex shaft",
+"axis spur sleeve": "printed in one piece with the wheel"
+}
+},
+{
+"name": "axis spur sleeve",
+"group": "gear",
+"shape": "tube",
+"at": [
+37.5,
+37.5,
+71.25
+],
+"d": 8,
+"hole": 5.9,
+"len": 7.5,
+"axis": "z",
+"ok_with": {
+"drive shaft": "hex bore on the hex shaft",
+"axis bearing": "sleeve pressed into the bearing bore"
 }
 },
 {
@@ -596,190 +2524,7 @@
 "at": [
 37.5,
 61.5,
-56.5
-],
-"d": 22,
-"hole": 8,
-"len": 7,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"body:boss l": "joint",
-"body:boss r": "joint"
-}
-},
-{
-"name": "body:pad cap l",
-"group": "printed",
-"shape": "box",
-"at": [
-19.75,
-44.5,
-64.5
-],
-"size": [
-7.5,
-10.0,
-7.0
-],
-"steers": true,
-"ok_with": {
-"body:wall l": "joint"
-}
-},
-{
-"name": "body:pad leg l",
-"group": "printed",
-"shape": "box",
-"at": [
-20.0,
-26.85,
-65.5
-],
-"size": [
-7.0,
-5.7,
-5.0
-],
-"steers": true,
-"ok_with": {
-"body:wall l": "joint",
-"body:wall top l": "joint"
-}
-},
-{
-"name": "body:pad cap r",
-"group": "printed",
-"shape": "box",
-"at": [
-55.25,
-44.5,
-64.5
-],
-"size": [
-7.5,
-10.0,
-7.0
-],
-"steers": true,
-"ok_with": {
-"body:wall r": "joint"
-}
-},
-{
-"name": "body:pad leg r",
-"group": "printed",
-"shape": "box",
-"at": [
-55.0,
-26.85,
-65.5
-],
-"size": [
-7.0,
-5.7,
-5.0
-],
-"steers": true,
-"ok_with": {
-"body:wall r": "joint",
-"body:wall top r": "joint"
-}
-},
-{
-"name": "cap:wall l",
-"group": "printed",
-"shape": "box",
-"at": [
-22.0,
-46.25,
-72.25
-],
-"size": [
-7.0,
-44.5,
-8.5
-],
-"steers": true,
-"ok_with": {
-"cap:seat axis": "joint",
-"cap:seat side": "joint",
-"cap:lid axis": "joint",
-"cap:lid side": "joint"
-}
-},
-{
-"name": "cap:wall r",
-"group": "printed",
-"shape": "box",
-"at": [
-53.0,
-46.25,
-72.25
-],
-"size": [
-7.0,
-44.5,
-8.5
-],
-"steers": true,
-"ok_with": {
-"cap:seat axis": "joint",
-"cap:seat side": "joint",
-"cap:lid axis": "joint",
-"cap:lid side": "joint"
-}
-},
-{
-"name": "cap:seat axis",
-"group": "printed",
-"shape": "tube",
-"at": [
-37.5,
-37.5,
-71.5
-],
-"d": 25,
-"hole": 22,
-"len": 7.0,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"cap:seat axis": "joint",
-"cap:seat side": "joint",
-"cap:lid axis": "joint",
-"cap:lid side": "joint",
-"axis bearing top": "joint"
-}
-},
-{
-"name": "cap:lid axis",
-"group": "printed",
-"shape": "tube",
-"at": [
-37.5,
-37.5,
-75.75
-],
-"d": 25,
-"hole": 17,
-"len": 1.5,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"cap:lid axis": "joint",
-"cap:lid side": "joint",
-"cap:neck boss": "joint"
-}
-},
-{
-"name": "axis bearing top",
-"group": "bearing",
-"shape": "tube",
-"at": [
-37.5,
-37.5,
-71.5
+58.25
 ],
 "d": 22,
 "hole": 8,
@@ -787,48 +2532,6 @@
 "axis": "z",
 "steers": true,
 "ok_with": {}
-},
-{
-"name": "cap:seat side",
-"group": "printed",
-"shape": "tube",
-"at": [
-37.5,
-61.5,
-71.5
-],
-"d": 25,
-"hole": 22,
-"len": 7.0,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"cap:seat axis": "joint",
-"cap:seat side": "joint",
-"cap:lid axis": "joint",
-"cap:lid side": "joint",
-"side bearing top": "joint"
-}
-},
-{
-"name": "cap:lid side",
-"group": "printed",
-"shape": "tube",
-"at": [
-37.5,
-61.5,
-75.75
-],
-"d": 25,
-"hole": 17,
-"len": 1.5,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"cap:lid axis": "joint",
-"cap:lid side": "joint",
-"cap:neck boss": "joint"
-}
 },
 {
 "name": "side bearing top",
@@ -847,219 +2550,20 @@
 "ok_with": {}
 },
 {
-"name": "cap:neck boss",
-"group": "printed",
+"name": "axis bearing",
+"group": "bearing",
 "shape": "tube",
 "at": [
 37.5,
 37.5,
-76.9
+71.5
 ],
-"d": 20,
-"hole": 7.8,
-"len": 1.2,
+"d": 22,
+"hole": 8,
+"len": 7.0,
 "axis": "z",
 "steers": true,
-"ok_with": {
-"cap:neck": "joint",
-"bearing 6003 low": "joint"
-}
-},
-{
-"name": "cap:neck",
-"group": "printed",
-"shape": "tube",
-"at": [
-37.5,
-37.5,
-91.0
-],
-"d": 17,
-"hole": 7.8,
-"len": 29.0,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"neck gear": "joint",
-"bearing 6003 low": "joint",
-"bearing 6003 high": "joint",
-"inner spacer": "joint",
-"cap:lid axis": "joint"
-}
-},
-{
-"name": "crown pinion",
-"group": "gear",
-"shape": "cyl",
-"at": [
-37.5,
-61.5,
-48.75
-],
-"d": 17.5,
-"len": 5.0,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"crown gear": "joint",
-"side shaft": "joint"
-}
-},
-{
-"name": "crown pinion sleeve",
-"group": "gear",
-"shape": "tube",
-"at": [
-37.5,
-61.5,
-56.875
-],
-"d": 8,
-"hole": 5.9,
-"len": 11.25,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"side bearing low": "joint",
-"side shaft": "joint",
-"crown pinion": "joint",
-"side spur": "joint"
-}
-},
-{
-"name": "side shaft",
-"group": "shaft",
-"shape": "hex",
-"at": [
-37.5,
-61.5,
-61.0
-],
-"flats": 5,
-"len": 28.0,
-"steers": true,
-"ok_with": {
-"side spur": "joint",
-"side spur sleeve": "joint",
-"side bearing low": "joint"
-}
-},
-{
-"name": "crown pinion collar",
-"group": "gear",
-"shape": "tube",
-"at": [
-37.5,
-61.5,
-52.125
-],
-"d": 11,
-"hole": 5.9,
-"len": 1.75,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"crown pinion": "joint",
-"crown pinion sleeve": "joint",
-"side shaft": "joint",
-"side bearing low": "joint",
-"body:lip l": "joint",
-"body:lip r": "joint"
-}
-},
-{
-"name": "side spur collar",
-"group": "gear",
-"shape": "tube",
-"at": [
-37.5,
-61.5,
-61.25
-],
-"d": 11,
-"hole": 5.9,
-"len": 2.5,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"side spur": "joint",
-"crown pinion sleeve": "joint",
-"side shaft": "joint",
-"side bearing low": "joint",
-"body:boss l": "joint",
-"body:boss r": "joint"
-}
-},
-{
-"name": "side spur",
-"group": "gear",
-"shape": "cyl",
-"at": [
-37.5,
-61.5,
-65.0
-],
-"d": 26,
-"len": 5.0,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"axis spur": "joint"
-}
-},
-{
-"name": "side spur sleeve",
-"group": "gear",
-"shape": "tube",
-"at": [
-37.5,
-61.5,
-71.25
-],
-"d": 8,
-"hole": 5.9,
-"len": 7.5,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"side bearing top": "joint",
-"side spur": "joint"
-}
-},
-{
-"name": "axis spur",
-"group": "gear",
-"shape": "cyl",
-"at": [
-37.5,
-37.5,
-65.0
-],
-"d": 26,
-"len": 5.0,
-"axis": "z",
-"ok_with": {
-"drive shaft": "joint"
-}
-},
-{
-"name": "axis spur sleeve",
-"group": "gear",
-"shape": "tube",
-"at": [
-37.5,
-37.5,
-71.25
-],
-"d": 8,
-"hole": 5.9,
-"len": 7.5,
-"axis": "z",
-"ok_with": {
-"axis bearing top": "joint",
-"drive shaft": "joint",
-"axis spur": "joint"
-}
+"ok_with": {}
 },
 {
 "name": "drive shaft",
@@ -1068,14 +2572,13 @@
 "at": [
 37.5,
 37.5,
-89.25
+90.75
 ],
 "flats": 5,
-"len": 53.5,
+"len": 56.5,
 "ok_with": {
-"axis spur": "joint",
-"motor": "joint",
-"motor boss": "joint"
+"motor": "shaft in the motor's female hex socket",
+"motor boss": "shaft in the motor's female hex socket"
 }
 },
 {
@@ -1085,15 +2588,13 @@
 "at": [
 37.5,
 37.5,
-82.5
+84.0
 ],
 "d": 35,
 "hole": 17,
 "len": 10.0,
 "axis": "z",
-"ok_with": {
-"deck:ring": "joint"
-}
+"ok_with": {}
 },
 {
 "name": "bearing 6003 high",
@@ -1102,15 +2603,13 @@
 "at": [
 37.5,
 37.5,
-94.0
+95.5
 ],
 "d": 35,
 "hole": 17,
 "len": 10.0,
 "axis": "z",
-"ok_with": {
-"deck:ring": "joint"
-}
+"ok_with": {}
 },
 {
 "name": "inner spacer",
@@ -1119,17 +2618,14 @@
 "at": [
 37.5,
 37.5,
-88.25
+89.75
 ],
 "d": 21,
 "hole": 17,
 "len": 1.5,
 "axis": "z",
 "steers": true,
-"ok_with": {
-"bearing 6003 low": "joint",
-"bearing 6003 high": "joint"
-}
+"ok_with": {}
 },
 {
 "name": "neck gear:hub",
@@ -1138,7 +2634,7 @@
 "at": [
 37.5,
 37.5,
-99.25
+100.75
 ],
 "d": 21,
 "hole": 17,
@@ -1146,8 +2642,7 @@
 "axis": "z",
 "steers": true,
 "ok_with": {
-"neck gear": "joint",
-"bearing 6003 high": "joint"
+"neck gear": "printed in one piece with the wheel"
 }
 },
 {
@@ -1157,236 +2652,67 @@
 "at": [
 37.5,
 37.5,
-102.5
+104.75
 ],
 "d": 39.0,
 "hole": 17,
-"len": 6.0,
+"len": 7.5,
 "axis": "z",
 "steers": true,
 "ok_with": {
-"sensor gear": "joint",
-"servo pinion": "joint",
-"clamp bolt": "joint",
-"clamp nut": "joint",
-"clamp head": "joint"
+"sensor gear": "gear teeth in mesh",
+"servo pinion": "gear teeth in mesh",
+"wedge screw": "countersunk screw through the gear beside its bore",
+"wedge head": "countersunk screw head sunk into the gear"
 }
 },
 {
-"name": "clamp bolt",
+"name": "wedge screw",
 "group": "fastener",
 "shape": "cyl",
 "at": [
-48.5,
-38.5,
-102.6
+27.2,
+37.5,
+104.5
 ],
 "d": 3,
-"len": 12.0,
-"axis": "y",
+"len": 8.0,
+"axis": "z",
 "steers": true,
 "ok_with": {
-"neck gear": "joint",
-"clamp nut": "joint",
-"clamp head": "joint"
+"neck gear": "countersunk screw through the gear",
+"neck": "cone head bears on the neck's chamfered flat",
+"wedge insert": "screw threads into its heat-set insert"
 }
 },
 {
-"name": "clamp head",
+"name": "wedge head",
 "group": "fastener",
 "shape": "cyl",
 "at": [
-48.5,
-31.0,
-102.6
-],
-"d": 5.5,
-"len": 3.0,
-"axis": "y",
-"steers": true,
-"ok_with": {
-"neck gear": "joint"
-}
-},
-{
-"name": "clamp nut",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-48.5,
-42.5,
-102.6
+27.2,
+37.5,
+107.6
 ],
 "d": 5.8,
-"len": 4.0,
-"axis": "y",
-"steers": true,
-"ok_with": {
-"neck gear": "joint"
-}
-},
-{
-"name": "leg-y l screw",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-21.0,
-24.5,
-65
-],
-"d": 3,
-"len": 8.0,
-"axis": "y",
-"steers": true,
-"ok_with": {
-"leg-y l insert": "joint",
-"body:wall l": "joint",
-"body:wall top l": "joint",
-"body:pad leg l": "joint",
-"leg -y": "joint"
-}
-},
-{
-"name": "leg-y l head",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-21.0,
-19.0,
-65
-],
-"d": 5.5,
-"len": 3.0,
-"axis": "y",
-"steers": true,
-"ok_with": {
-"leg-y l screw": "joint",
-"leg -y": "joint"
-}
-},
-{
-"name": "leg-y l insert",
-"group": "fastener",
-"shape": "tube",
-"at": [
-21.0,
-26.85,
-65
-],
-"d": 4.6,
-"len": 5.7,
-"axis": "y",
-"hole": 3,
-"steers": true,
-"ok_with": {
-"leg-y l screw": "joint",
-"body:wall l": "joint",
-"body:wall top l": "joint",
-"body:pad leg l": "joint"
-}
-},
-{
-"name": "leg+y l screw",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-22.5,
-63.5,
-56
-],
-"d": 3,
-"len": 8.0,
-"axis": "y",
-"steers": true,
-"ok_with": {
-"leg+y l insert": "joint",
-"body:boss l": "joint",
-"leg+y:strut l": "joint"
-}
-},
-{
-"name": "leg+y l head",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-22.5,
-69.0,
-56
-],
-"d": 5.5,
-"len": 3.0,
-"axis": "y",
-"steers": true,
-"ok_with": {
-"leg+y l screw": "joint",
-"leg+y:strut l": "joint"
-}
-},
-{
-"name": "leg+y l insert",
-"group": "fastener",
-"shape": "tube",
-"at": [
-22.5,
-61.65,
-56
-],
-"d": 4.6,
-"len": 5.7,
-"axis": "y",
-"hole": 3,
-"steers": true,
-"ok_with": {
-"leg+y l screw": "joint",
-"body:boss l": "joint"
-}
-},
-{
-"name": "cap l screw",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-21.5,
-44.5,
-68.5
-],
-"d": 3,
-"len": 10.0,
+"len": 1.8,
 "axis": "z",
 "steers": true,
 "ok_with": {
-"cap l insert": "joint",
-"body:wall l": "joint",
-"body:pad cap l": "joint",
-"cap:wall l": "joint"
+"neck gear": "countersunk screw through the gear",
+"neck": "cone head bears on the neck's chamfered flat",
+"wedge insert": "screw threads into its heat-set insert",
+"wedge screw": "head and shank are one screw"
 }
 },
 {
-"name": "cap l head",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-21.5,
-44.5,
-75.0
-],
-"d": 5.5,
-"len": 3.0,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"cap l screw": "joint",
-"cap:wall l": "joint"
-}
-},
-{
-"name": "cap l insert",
+"name": "wedge insert",
 "group": "fastener",
 "shape": "tube",
 "at": [
-21.5,
-44.5,
-65.15
+27.2,
+37.5,
+103.85
 ],
 "d": 4.6,
 "len": 5.7,
@@ -1394,183 +2720,8 @@
 "hole": 3,
 "steers": true,
 "ok_with": {
-"cap l screw": "joint",
-"body:wall l": "joint",
-"body:pad cap l": "joint"
-}
-},
-{
-"name": "leg-y r screw",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-54.0,
-24.5,
-65
-],
-"d": 3,
-"len": 8.0,
-"axis": "y",
-"steers": true,
-"ok_with": {
-"leg-y r insert": "joint",
-"body:wall r": "joint",
-"body:wall top r": "joint",
-"body:pad leg r": "joint",
-"leg -y": "joint"
-}
-},
-{
-"name": "leg-y r head",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-54.0,
-19.0,
-65
-],
-"d": 5.5,
-"len": 3.0,
-"axis": "y",
-"steers": true,
-"ok_with": {
-"leg-y r screw": "joint",
-"leg -y": "joint"
-}
-},
-{
-"name": "leg-y r insert",
-"group": "fastener",
-"shape": "tube",
-"at": [
-54.0,
-26.85,
-65
-],
-"d": 4.6,
-"len": 5.7,
-"axis": "y",
-"hole": 3,
-"steers": true,
-"ok_with": {
-"leg-y r screw": "joint",
-"body:wall r": "joint",
-"body:wall top r": "joint",
-"body:pad leg r": "joint"
-}
-},
-{
-"name": "leg+y r screw",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-52.5,
-63.5,
-56
-],
-"d": 3,
-"len": 8.0,
-"axis": "y",
-"steers": true,
-"ok_with": {
-"leg+y r insert": "joint",
-"body:boss r": "joint",
-"leg+y:strut r": "joint"
-}
-},
-{
-"name": "leg+y r head",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-52.5,
-69.0,
-56
-],
-"d": 5.5,
-"len": 3.0,
-"axis": "y",
-"steers": true,
-"ok_with": {
-"leg+y r screw": "joint",
-"leg+y:strut r": "joint"
-}
-},
-{
-"name": "leg+y r insert",
-"group": "fastener",
-"shape": "tube",
-"at": [
-52.5,
-61.65,
-56
-],
-"d": 4.6,
-"len": 5.7,
-"axis": "y",
-"hole": 3,
-"steers": true,
-"ok_with": {
-"leg+y r screw": "joint",
-"body:boss r": "joint"
-}
-},
-{
-"name": "cap r screw",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-53.5,
-44.5,
-68.5
-],
-"d": 3,
-"len": 10.0,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"cap r insert": "joint",
-"body:wall r": "joint",
-"body:pad cap r": "joint",
-"cap:wall r": "joint"
-}
-},
-{
-"name": "cap r head",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-53.5,
-44.5,
-75.0
-],
-"d": 5.5,
-"len": 3.0,
-"axis": "z",
-"steers": true,
-"ok_with": {
-"cap r screw": "joint",
-"cap:wall r": "joint"
-}
-},
-{
-"name": "cap r insert",
-"group": "fastener",
-"shape": "tube",
-"at": [
-53.5,
-44.5,
-65.15
-],
-"d": 4.6,
-"len": 5.7,
-"axis": "z",
-"hole": 3,
-"steers": true,
-"ok_with": {
-"cap r screw": "joint",
-"body:wall r": "joint",
-"body:pad cap r": "joint"
+"neck gear": "heat-set insert melted into this printed part",
+"neck": "insert sits beside the neck's flat (r 7.5), which is not drawn on the round neck"
 }
 },
 {
@@ -1580,14 +2731,14 @@
 "at": [
 37.5,
 37.5,
-88.25
+89.75
 ],
-"d": 41,
+"d": 43,
 "hole": 35.05,
 "len": 21.5,
 "axis": "z",
 "ok_with": {
-"deck:lip": "joint"
+"deck:lip": "printed in one piece with the wheel"
 }
 },
 {
@@ -1597,7 +2748,7 @@
 "at": [
 37.5,
 37.5,
-88.25
+89.75
 ],
 "d": 36,
 "hole": 31,
@@ -1612,14 +2763,14 @@
 "at": [
 71.329,
 25.187,
-95.0
+96.5
 ],
 "d": 27,
 "hole": 22.05,
 "len": 7.0,
 "axis": "z",
 "ok_with": {
-"sensor bearing": "joint"
+"deck:sensor lip": "printed in one piece with the wheel"
 }
 },
 {
@@ -1629,64 +2780,62 @@
 "at": [
 71.329,
 25.187,
-91.0
+92.5
 ],
 "d": 27,
 "hole": 19,
 "len": 1.0,
 "axis": "z",
-"ok_with": {
-"deck:sensor seat": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "deck:slab:0",
+"name": "deck:0",
 "group": "printed",
 "shape": "box",
 "at": [
-50.0,
-6.344,
-95.5
+9.0,
+37.5,
+97.0
 ],
 "size": [
-100,
-12.687,
+18.0,
+39.0,
 7.0
 ],
 "ok_with": {
-"deck:ring": "joint",
-"deck:sensor seat": "joint",
-"deck:sensor lip": "joint",
-"deck:slab:0": "joint",
-"deck:slab:1": "joint",
-"deck:slab:2": "joint",
-"deck:slab:3": "joint",
-"deck:slab:4": "joint",
-"deck:slab:5": "joint",
-"deck:slab:6": "joint",
-"deck:slab:7": "joint",
-"deck:slab:8": "joint",
-"deck:slab:9": "joint",
-"deck:slab:10": "joint",
-"deck:slab:11": "joint",
-"deck:slab:12": "joint",
-"deck:slab:13": "joint",
-"deck:slab:14": "joint",
-"deck:slab:15": "joint",
-"deck:slab:16": "joint",
-"deck:slab:17": "joint",
-"deck:slab:18": "joint",
-"deck:slab:19": "joint"
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
 }
 },
 {
-"name": "deck:slab:1",
+"name": "deck:1",
 "group": "printed",
 "shape": "box",
 "at": [
-29.414,
-15.344,
-95.5
+11.35,
+97.15,
+86.0
+],
+"size": [
+22.7,
+5.7,
+4.6
+],
+"ok_with": {
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
+}
+},
+{
+"name": "deck:2",
+"group": "printed",
+"shape": "box",
+"at": [
+29.415,
+15.343,
+97.0
 ],
 "size": [
 58.829,
@@ -1694,119 +2843,159 @@
 7.0
 ],
 "ok_with": {
-"deck:ring": "joint",
-"deck:sensor seat": "joint",
-"deck:sensor lip": "joint",
-"deck:slab:0": "joint",
-"deck:slab:1": "joint",
-"deck:slab:2": "joint",
-"deck:slab:3": "joint",
-"deck:slab:4": "joint",
-"deck:slab:5": "joint",
-"deck:slab:6": "joint",
-"deck:slab:7": "joint",
-"deck:slab:8": "joint",
-"deck:slab:9": "joint",
-"deck:slab:10": "joint",
-"deck:slab:11": "joint",
-"deck:slab:12": "joint",
-"deck:slab:13": "joint",
-"deck:slab:14": "joint",
-"deck:slab:15": "joint",
-"deck:slab:16": "joint",
-"deck:slab:17": "joint",
-"deck:slab:18": "joint",
-"deck:slab:19": "joint"
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
 }
 },
 {
-"name": "deck:slab:2",
+"name": "deck:3",
 "group": "printed",
 "shape": "box",
 "at": [
-91.914,
-15.344,
-95.5
+48.5,
+94.5,
+80.5
 ],
 "size": [
-16.171,
-5.313,
+97,
+5,
+3.0
+],
+"ok_with": {
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
+}
+},
+{
+"name": "deck:4",
+"group": "printed",
+"shape": "box",
+"at": [
+50.0,
+6.343,
+97.0
+],
+"size": [
+100,
+12.687,
 7.0
 ],
 "ok_with": {
-"deck:ring": "joint",
-"deck:sensor seat": "joint",
-"deck:sensor lip": "joint",
-"deck:slab:0": "joint",
-"deck:slab:1": "joint",
-"deck:slab:2": "joint",
-"deck:slab:3": "joint",
-"deck:slab:4": "joint",
-"deck:slab:5": "joint",
-"deck:slab:6": "joint",
-"deck:slab:7": "joint",
-"deck:slab:8": "joint",
-"deck:slab:9": "joint",
-"deck:slab:10": "joint",
-"deck:slab:11": "joint",
-"deck:slab:12": "joint",
-"deck:slab:13": "joint",
-"deck:slab:14": "joint",
-"deck:slab:15": "joint",
-"deck:slab:16": "joint",
-"deck:slab:17": "joint",
-"deck:slab:18": "joint",
-"deck:slab:19": "joint"
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
 }
 },
 {
-"name": "deck:slab:3",
+"name": "deck:5",
 "group": "printed",
 "shape": "box",
 "at": [
-9.0,
-27.844,
-95.5
+50.0,
+78.5,
+97.0
 ],
 "size": [
-18.0,
-19.687,
+100,
+43.0,
 7.0
 ],
 "ok_with": {
-"deck:ring": "joint",
-"deck:sensor seat": "joint",
-"deck:sensor lip": "joint",
-"deck:slab:0": "joint",
-"deck:slab:1": "joint",
-"deck:slab:2": "joint",
-"deck:slab:3": "joint",
-"deck:slab:4": "joint",
-"deck:slab:5": "joint",
-"deck:slab:6": "joint",
-"deck:slab:7": "joint",
-"deck:slab:8": "joint",
-"deck:slab:9": "joint",
-"deck:slab:10": "joint",
-"deck:slab:11": "joint",
-"deck:slab:12": "joint",
-"deck:slab:13": "joint",
-"deck:slab:14": "joint",
-"deck:slab:15": "joint",
-"deck:slab:16": "joint",
-"deck:slab:17": "joint",
-"deck:slab:18": "joint",
-"deck:slab:19": "joint"
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
 }
 },
 {
-"name": "deck:slab:4",
+"name": "deck:6",
 "group": "printed",
 "shape": "box",
 "at": [
-57.914,
-27.844,
-95.5
+50.0,
+93.15,
+86.0
+],
+"size": [
+100,
+2.3,
+4.6
+],
+"ok_with": {
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
+}
+},
+{
+"name": "deck:7",
+"group": "printed",
+"shape": "box",
+"at": [
+50.0,
+96.0,
+82.85
+],
+"size": [
+100,
+8,
+1.7
+],
+"ok_with": {
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
+}
+},
+{
+"name": "deck:8",
+"group": "printed",
+"shape": "box",
+"at": [
+50.0,
+96.0,
+90.9
+],
+"size": [
+100,
+8,
+5.2
+],
+"ok_with": {
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
+}
+},
+{
+"name": "deck:9",
+"group": "printed",
+"shape": "box",
+"at": [
+50.0,
+97.15,
+86.0
+],
+"size": [
+45.4,
+5.7,
+4.6
+],
+"ok_with": {
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
+}
+},
+{
+"name": "deck:10",
+"group": "printed",
+"shape": "box",
+"at": [
+57.915,
+27.843,
+97.0
 ],
 "size": [
 1.829,
@@ -1814,301 +3003,229 @@
 7.0
 ],
 "ok_with": {
-"deck:ring": "joint",
-"deck:sensor seat": "joint",
-"deck:sensor lip": "joint",
-"deck:slab:0": "joint",
-"deck:slab:1": "joint",
-"deck:slab:2": "joint",
-"deck:slab:3": "joint",
-"deck:slab:4": "joint",
-"deck:slab:5": "joint",
-"deck:slab:6": "joint",
-"deck:slab:7": "joint",
-"deck:slab:8": "joint",
-"deck:slab:9": "joint",
-"deck:slab:10": "joint",
-"deck:slab:11": "joint",
-"deck:slab:12": "joint",
-"deck:slab:13": "joint",
-"deck:slab:14": "joint",
-"deck:slab:15": "joint",
-"deck:slab:16": "joint",
-"deck:slab:17": "joint",
-"deck:slab:18": "joint",
-"deck:slab:19": "joint"
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
 }
 },
 {
-"name": "deck:slab:5",
+"name": "deck:11",
 "group": "printed",
 "shape": "box",
 "at": [
-91.914,
-27.844,
-95.5
+78.5,
+47.343,
+97.0
+],
+"size": [
+43.0,
+19.313,
+7.0
+],
+"ok_with": {
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
+}
+},
+{
+"name": "deck:12",
+"group": "printed",
+"shape": "box",
+"at": [
+88.65,
+97.15,
+86.0
+],
+"size": [
+22.7,
+5.7,
+4.6
+],
+"ok_with": {
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
+}
+},
+{
+"name": "deck:13",
+"group": "printed",
+"shape": "box",
+"at": [
+91.915,
+25.187,
+97.0
 ],
 "size": [
 16.171,
-19.687,
+25.0,
 7.0
 ],
 "ok_with": {
-"deck:ring": "joint",
-"deck:sensor seat": "joint",
-"deck:sensor lip": "joint",
-"deck:slab:0": "joint",
-"deck:slab:1": "joint",
-"deck:slab:2": "joint",
-"deck:slab:3": "joint",
-"deck:slab:4": "joint",
-"deck:slab:5": "joint",
-"deck:slab:6": "joint",
-"deck:slab:7": "joint",
-"deck:slab:8": "joint",
-"deck:slab:9": "joint",
-"deck:slab:10": "joint",
-"deck:slab:11": "joint",
-"deck:slab:12": "joint",
-"deck:slab:13": "joint",
-"deck:slab:14": "joint",
-"deck:slab:15": "joint",
-"deck:slab:16": "joint",
-"deck:slab:17": "joint",
-"deck:slab:18": "joint",
-"deck:slab:19": "joint"
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
 }
 },
 {
-"name": "deck:slab:6",
+"name": "deck:14",
 "group": "printed",
 "shape": "box",
 "at": [
-9.0,
-47.344,
-95.5
+93.15,
+25.0,
+86.0
 ],
 "size": [
-18.0,
-19.313,
-7.0
+2.3,
+4.6,
+4.6
 ],
 "ok_with": {
-"deck:ring": "joint",
-"deck:sensor seat": "joint",
-"deck:sensor lip": "joint",
-"deck:slab:0": "joint",
-"deck:slab:1": "joint",
-"deck:slab:2": "joint",
-"deck:slab:3": "joint",
-"deck:slab:4": "joint",
-"deck:slab:5": "joint",
-"deck:slab:6": "joint",
-"deck:slab:7": "joint",
-"deck:slab:8": "joint",
-"deck:slab:9": "joint",
-"deck:slab:10": "joint",
-"deck:slab:11": "joint",
-"deck:slab:12": "joint",
-"deck:slab:13": "joint",
-"deck:slab:14": "joint",
-"deck:slab:15": "joint",
-"deck:slab:16": "joint",
-"deck:slab:17": "joint",
-"deck:slab:18": "joint",
-"deck:slab:19": "joint"
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
 }
 },
 {
-"name": "deck:slab:7",
+"name": "deck:15",
 "group": "printed",
 "shape": "box",
 "at": [
-78.5,
-47.344,
-95.5
+93.15,
+75.0,
+86.0
 ],
 "size": [
-43.0,
-19.313,
-7.0
+2.3,
+4.6,
+4.6
 ],
 "ok_with": {
-"deck:ring": "joint",
-"deck:sensor seat": "joint",
-"deck:sensor lip": "joint",
-"deck:slab:0": "joint",
-"deck:slab:1": "joint",
-"deck:slab:2": "joint",
-"deck:slab:3": "joint",
-"deck:slab:4": "joint",
-"deck:slab:5": "joint",
-"deck:slab:6": "joint",
-"deck:slab:7": "joint",
-"deck:slab:8": "joint",
-"deck:slab:9": "joint",
-"deck:slab:10": "joint",
-"deck:slab:11": "joint",
-"deck:slab:12": "joint",
-"deck:slab:13": "joint",
-"deck:slab:14": "joint",
-"deck:slab:15": "joint",
-"deck:slab:16": "joint",
-"deck:slab:17": "joint",
-"deck:slab:18": "joint",
-"deck:slab:19": "joint"
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
 }
 },
 {
-"name": "deck:slab:8",
-"group": "printed",
-"shape": "box",
-"at": [
-50.0,
-78.5,
-95.5
-],
-"size": [
-100,
-43.0,
-7.0
-],
-"ok_with": {
-"deck:ring": "joint",
-"deck:sensor seat": "joint",
-"deck:sensor lip": "joint",
-"deck:slab:0": "joint",
-"deck:slab:1": "joint",
-"deck:slab:2": "joint",
-"deck:slab:3": "joint",
-"deck:slab:4": "joint",
-"deck:slab:5": "joint",
-"deck:slab:6": "joint",
-"deck:slab:7": "joint",
-"deck:slab:8": "joint",
-"deck:slab:9": "joint",
-"deck:slab:10": "joint",
-"deck:slab:11": "joint",
-"deck:slab:12": "joint",
-"deck:slab:13": "joint",
-"deck:slab:14": "joint",
-"deck:slab:15": "joint",
-"deck:slab:16": "joint",
-"deck:slab:17": "joint",
-"deck:slab:18": "joint",
-"deck:slab:19": "joint"
-}
-},
-{
-"name": "deck:flange x",
+"name": "deck:16",
 "group": "printed",
 "shape": "box",
 "at": [
 94.5,
-50.0,
-84.75
-],
-"size": [
-5,
-100,
-14.5
-],
-"ok_with": {
-"deck:flange y": "joint",
-"deck:flange y lo": "joint",
-"deck:flange y hi": "joint"
-}
-},
-{
-"name": "deck:flange x lo",
-"group": "printed",
-"shape": "box",
-"at": [
-98.5,
-50.0,
-78.25
-],
-"size": [
-3,
-100,
-1.5
-],
-"ok_with": {
-"deck:flange y": "joint",
-"deck:flange y lo": "joint",
-"deck:flange x": "joint"
-}
-},
-{
-"name": "deck:flange x hi",
-"group": "printed",
-"shape": "box",
-"at": [
-98.5,
-50.0,
-87.0
-],
-"size": [
-3,
-100,
-10.0
-],
-"ok_with": {
-"deck:flange y": "joint",
-"deck:flange y hi": "joint",
-"deck:flange x": "joint"
-}
-},
-{
-"name": "deck:flange y",
-"group": "printed",
-"shape": "box",
-"at": [
 46.0,
-94.5,
-84.75
+80.5
 ],
 "size": [
-92,
 5,
-14.5
-],
-"ok_with": {}
-},
-{
-"name": "deck:flange y lo",
-"group": "printed",
-"shape": "box",
-"at": [
-48.5,
-98.5,
-78.25
-],
-"size": [
-97,
-3,
-1.5
+92,
+3.0
 ],
 "ok_with": {
-"deck:flange y": "joint"
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
 }
 },
 {
-"name": "deck:flange y hi",
+"name": "deck:17",
 "group": "printed",
 "shape": "box",
 "at": [
-48.5,
-98.5,
-87.0
+96.0,
+11.35,
+86.0
 ],
 "size": [
-97,
-3,
-10.0
+8,
+22.7,
+4.6
 ],
 "ok_with": {
-"deck:flange y": "joint"
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
+}
+},
+{
+"name": "deck:18",
+"group": "printed",
+"shape": "box",
+"at": [
+96.0,
+46.0,
+82.85
+],
+"size": [
+8,
+92,
+1.7
+],
+"ok_with": {
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
+}
+},
+{
+"name": "deck:19",
+"group": "printed",
+"shape": "box",
+"at": [
+96.0,
+46.0,
+90.9
+],
+"size": [
+8,
+92,
+5.2
+],
+"ok_with": {
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
+}
+},
+{
+"name": "deck:20",
+"group": "printed",
+"shape": "box",
+"at": [
+96.0,
+50.0,
+86.0
+],
+"size": [
+8,
+45.4,
+4.6
+],
+"ok_with": {
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
+}
+},
+{
+"name": "deck:21",
+"group": "printed",
+"shape": "box",
+"at": [
+96.0,
+84.65,
+86.0
+],
+"size": [
+8,
+14.7,
+4.6
+],
+"ok_with": {
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel"
 }
 },
 {
@@ -2124,28 +3241,7 @@
 "hole": 3,
 "len": 5.7,
 "axis": "x",
-"ok_with": {
-"deck:flange x": "joint",
-"deck:flange x hi": "joint"
-}
-},
-{
-"name": "frame insert x1",
-"group": "fastener",
-"shape": "tube",
-"at": [
-97.15,
-75,
-86
-],
-"d": 4.6,
-"hole": 3,
-"len": 5.7,
-"axis": "x",
-"ok_with": {
-"deck:flange x": "joint",
-"deck:flange x hi": "joint"
-}
+"ok_with": {}
 },
 {
 "name": "frame insert y0",
@@ -2160,10 +3256,22 @@
 "hole": 3,
 "len": 5.7,
 "axis": "y",
-"ok_with": {
-"deck:flange y": "joint",
-"deck:flange y hi": "joint"
-}
+"ok_with": {}
+},
+{
+"name": "frame insert x1",
+"group": "fastener",
+"shape": "tube",
+"at": [
+97.15,
+75,
+86
+],
+"d": 4.6,
+"hole": 3,
+"len": 5.7,
+"axis": "x",
+"ok_with": {}
 },
 {
 "name": "frame insert y1",
@@ -2178,10 +3286,7 @@
 "hole": 3,
 "len": 5.7,
 "axis": "y",
-"ok_with": {
-"deck:flange y": "joint",
-"deck:flange y hi": "joint"
-}
+"ok_with": {}
 },
 {
 "name": "deck:standoff 0",
@@ -2190,62 +3295,13 @@
 "at": [
 12,
 12,
-103.25
+105.5
 ],
 "d": 9,
-"len": 8.5,
+"len": 10.0,
 "axis": "z",
 "ok_with": {
-"deck:slab:0": "joint",
-"deck:slab:1": "joint",
-"deck:slab:2": "joint",
-"deck:slab:3": "joint",
-"deck:slab:4": "joint",
-"deck:slab:5": "joint",
-"deck:slab:6": "joint",
-"deck:slab:7": "joint",
-"deck:slab:8": "joint",
-"deck:slab:9": "joint",
-"deck:slab:10": "joint",
-"deck:slab:11": "joint",
-"deck:slab:12": "joint",
-"deck:slab:13": "joint",
-"deck:slab:14": "joint",
-"deck:slab:15": "joint",
-"deck:slab:16": "joint",
-"deck:slab:17": "joint",
-"deck:slab:18": "joint",
-"deck:slab:19": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"deck": "printed in one piece with the wheel"
 }
 },
 {
@@ -2255,62 +3311,13 @@
 "at": [
 12,
 62,
-103.25
+105.5
 ],
 "d": 9,
-"len": 8.5,
+"len": 10.0,
 "axis": "z",
 "ok_with": {
-"deck:slab:0": "joint",
-"deck:slab:1": "joint",
-"deck:slab:2": "joint",
-"deck:slab:3": "joint",
-"deck:slab:4": "joint",
-"deck:slab:5": "joint",
-"deck:slab:6": "joint",
-"deck:slab:7": "joint",
-"deck:slab:8": "joint",
-"deck:slab:9": "joint",
-"deck:slab:10": "joint",
-"deck:slab:11": "joint",
-"deck:slab:12": "joint",
-"deck:slab:13": "joint",
-"deck:slab:14": "joint",
-"deck:slab:15": "joint",
-"deck:slab:16": "joint",
-"deck:slab:17": "joint",
-"deck:slab:18": "joint",
-"deck:slab:19": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"deck": "printed in one piece with the wheel"
 }
 },
 {
@@ -2320,62 +3327,13 @@
 "at": [
 90,
 46,
-103.25
+105.5
 ],
 "d": 9,
-"len": 8.5,
+"len": 10.0,
 "axis": "z",
 "ok_with": {
-"deck:slab:0": "joint",
-"deck:slab:1": "joint",
-"deck:slab:2": "joint",
-"deck:slab:3": "joint",
-"deck:slab:4": "joint",
-"deck:slab:5": "joint",
-"deck:slab:6": "joint",
-"deck:slab:7": "joint",
-"deck:slab:8": "joint",
-"deck:slab:9": "joint",
-"deck:slab:10": "joint",
-"deck:slab:11": "joint",
-"deck:slab:12": "joint",
-"deck:slab:13": "joint",
-"deck:slab:14": "joint",
-"deck:slab:15": "joint",
-"deck:slab:16": "joint",
-"deck:slab:17": "joint",
-"deck:slab:18": "joint",
-"deck:slab:19": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"deck": "printed in one piece with the wheel"
 }
 },
 {
@@ -2385,15 +3343,14 @@
 "at": [
 71.329,
 25.187,
-102.5
+104.75
 ],
 "d": 39.0,
-"len": 6.0,
+"len": 7.5,
 "axis": "z",
 "ok_with": {
-"neck gear": "joint",
-"magnet": "joint",
-"sensor stub": "joint"
+"magnet": "magnet pressed into the gear's pocket",
+"sensor stub": "printed in one piece with the wheel"
 }
 },
 {
@@ -2403,15 +3360,12 @@
 "at": [
 71.329,
 25.187,
-95.5
+97.0
 ],
 "d": 8,
 "len": 8.0,
 "axis": "z",
-"ok_with": {
-"sensor bearing": "joint",
-"sensor gear": "joint"
-}
+"ok_with": {}
 },
 {
 "name": "sensor bearing",
@@ -2420,7 +3374,7 @@
 "at": [
 71.329,
 25.187,
-95.0
+96.5
 ],
 "d": 22,
 "hole": 8,
@@ -2435,15 +3389,13 @@
 "at": [
 71.329,
 25.187,
-91.0
+92.5
 ],
 "d": 11,
 "hole": 3.4,
 "len": 1.0,
 "axis": "z",
-"ok_with": {
-"sensor bearing": "joint"
-}
+"ok_with": {}
 },
 {
 "name": "sensor axle screw",
@@ -2452,16 +3404,15 @@
 "at": [
 71.329,
 25.187,
-93.5
+95.0
 ],
 "d": 3,
 "len": 6.0,
 "axis": "z",
 "ok_with": {
-"sensor axle insert": "joint",
-"sensor stub": "joint",
-"sensor gear": "joint",
-"sensor washer": "joint"
+"sensor stub": "insert hole in the gear's stub",
+"sensor gear": "insert hole in the gear's stub",
+"sensor axle insert": "screw threads into its heat-set insert"
 }
 },
 {
@@ -2471,14 +3422,13 @@
 "at": [
 71.329,
 25.187,
-89.0
+90.5
 ],
 "d": 5.5,
 "len": 3.0,
 "axis": "z",
 "ok_with": {
-"sensor axle screw": "joint",
-"sensor washer": "joint"
+"sensor axle screw": "head and shank are one screw"
 }
 },
 {
@@ -2488,16 +3438,14 @@
 "at": [
 71.329,
 25.187,
-94.35
+95.85
 ],
 "d": 4.6,
 "len": 5.7,
 "axis": "z",
 "hole": 3,
 "ok_with": {
-"sensor axle screw": "joint",
-"sensor stub": "joint",
-"sensor gear": "joint"
+"sensor stub": "heat-set insert melted into this printed part"
 }
 },
 {
@@ -2507,7 +3455,7 @@
 "at": [
 71.329,
 25.187,
-104.25
+107.25
 ],
 "d": 6,
 "len": 2.5,
@@ -2521,7 +3469,7 @@
 "at": [
 71.329,
 25.187,
-107.875
+110.875
 ],
 "size": [
 5.0,
@@ -2529,7 +3477,7 @@
 1.75
 ],
 "ok_with": {
-"as5600 board": "joint"
+"as5600 board": "chip soldered on its board"
 }
 },
 {
@@ -2539,14 +3487,16 @@
 "at": [
 71.329,
 25.187,
-109.55
+112.55
 ],
 "size": [
 23.0,
 23.0,
 1.6
 ],
-"ok_with": {}
+"ok_with": {
+"sensor plug": "the lead is soldered to the board's pads"
+}
 },
 {
 "name": "sensor plug",
@@ -2555,436 +3505,1758 @@
 "at": [
 90.329,
 25.187,
-108.05
+111.05
 ],
 "size": [
 15.0,
 10.0,
 4.6
 ],
-"ok_with": {
-"as5600 board": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:motor ring",
-"group": "printed",
-"shape": "tube",
-"at": [
-37.5,
-37.5,
-109.0
-],
-"d": 44,
-"hole": 23,
-"len": 6.0,
-"axis": "z",
-"ok_with": {
-"motor boss": "joint"
-}
-},
-{
-"name": "top:plate:0",
+"name": "top:0",
 "group": "printed",
 "shape": "box",
 "at": [
-51.0,
-9.744,
-109.0
+6.7,
+12.0,
+109.75
 ],
 "size": [
-90,
-7.487,
-6.0
+1.4,
+9.2,
+1.5
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:1",
+"name": "top:1",
 "group": "printed",
 "shape": "box",
 "at": [
-32.814,
-15.494,
-109.0
+6.7,
+62.0,
+109.75
 ],
 "size": [
-53.629,
-4.013,
-6.0
+1.4,
+9.2,
+1.5
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:2",
+"name": "top:2",
 "group": "printed",
 "shape": "box",
 "at": [
-89.514,
-15.494,
-109.0
+8.15,
+12.0,
+112.75
 ],
 "size": [
-12.971,
-4.013,
-6.0
+4.3,
+3.4,
+4.5
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:3",
+"name": "top:3",
 "group": "printed",
 "shape": "box",
 "at": [
-11.75,
-18.694,
-109.0
+8.15,
+62.0,
+112.75
 ],
 "size": [
-11.5,
-2.387,
-6.0
+4.3,
+3.4,
+4.5
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:4",
+"name": "top:4",
 "group": "printed",
 "shape": "box",
 "at": [
-58.564,
-18.694,
-109.0
+13.272,
+29.5,
+110.5
 ],
 "size": [
-2.129,
-2.387,
-6.0
+14.544,
+6.2,
+3.0
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:5",
+"name": "top:5",
 "group": "printed",
 "shape": "box",
 "at": [
-89.514,
-18.694,
-109.0
+13.972,
+29.5,
+113.5
 ],
 "size": [
-12.971,
-2.387,
-6.0
+15.944,
+3.4,
+3.0
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:6",
+"name": "top:6",
 "group": "printed",
 "shape": "box",
 "at": [
-11.75,
-25.187,
-109.0
+15.245,
+66.904,
+113.95
 ],
 "size": [
-11.5,
-10.6,
-6.0
+18.49,
+4.6,
+2.1
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:7",
+"name": "top:7",
 "group": "printed",
 "shape": "box",
 "at": [
-58.564,
-25.187,
-109.0
+15.245,
+76.904,
+113.95
 ],
 "size": [
-2.129,
-10.6,
-6.0
+18.49,
+4.6,
+2.1
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:8",
+"name": "top:8",
 "group": "printed",
 "shape": "box",
 "at": [
-11.75,
-33.687,
-109.0
+16.15,
+26.35,
+110.5
 ],
 "size": [
-11.5,
-6.4,
-6.0
+20.3,
+0.1,
+3.0
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:9",
+"name": "top:9",
 "group": "printed",
 "shape": "box",
 "at": [
-58.564,
-33.687,
-109.0
+16.15,
+27.05,
+113.5
 ],
 "size": [
-2.129,
-6.4,
-6.0
+20.3,
+1.5,
+3.0
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:10",
+"name": "top:10",
 "group": "printed",
 "shape": "box",
 "at": [
-89.514,
-33.687,
-109.0
+16.15,
+39.95,
+113.5
 ],
 "size": [
-12.971,
-6.4,
-6.0
+20.3,
+17.5,
+3.0
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:11",
+"name": "top:11",
 "group": "printed",
 "shape": "box",
 "at": [
-11.75,
-47.194,
-109.0
+16.15,
+40.65,
+110.5
 ],
 "size": [
-11.5,
-20.613,
-6.0
+20.3,
+16.1,
+3.0
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:12",
+"name": "top:12",
 "group": "printed",
 "shape": "box",
 "at": [
-76.75,
-47.194,
-109.0
+18.645,
+64.152,
+113.95
 ],
 "size": [
-38.5,
-20.613,
-6.0
+25.29,
+0.904,
+2.1
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:13",
+"name": "top:13",
 "group": "printed",
 "shape": "box",
 "at": [
-51.0,
-59.552,
-109.0
+18.645,
+72.952,
+111.7
 ],
 "size": [
-90,
-4.104,
-6.0
+25.29,
+18.504,
+2.4
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:14",
+"name": "top:14",
+"group": "printed",
+"shape": "box",
+"at": [
+18.645,
+74.402,
+109.75
+],
+"size": [
+25.29,
+15.604,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:15",
 "group": "printed",
 "shape": "box",
 "at": [
 18.645,
 71.904,
-109.0
+113.95
 ],
 "size": [
 25.29,
-20.6,
-6.0
+5.4,
+2.1
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:15",
+"name": "top:16",
 "group": "printed",
 "shape": "box",
 "at": [
-83.945,
-71.904,
-109.0
+18.645,
+80.704,
+113.95
 ],
 "size": [
-24.11,
-20.6,
-6.0
+25.29,
+3.0,
+2.1
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:plate:16",
+"name": "top:17",
+"group": "printed",
+"shape": "box",
+"at": [
+20.2,
+53.5,
+110.5
+],
+"size": [
+28.4,
+6.2,
+3.0
+],
+"ok_with": {}
+},
+{
+"name": "top:18",
+"group": "printed",
+"shape": "box",
+"at": [
+20.9,
+53.5,
+113.5
+],
+"size": [
+29.8,
+3.4,
+3.0
+],
+"ok_with": {}
+},
+{
+"name": "top:19",
+"group": "printed",
+"shape": "box",
+"at": [
+20.95,
+8.15,
+113.3
+],
+"size": [
+29.9,
+4.3,
+3.2
+],
+"ok_with": {}
+},
+{
+"name": "top:20",
+"group": "printed",
+"shape": "box",
+"at": [
+20.95,
+20.0,
+113.3
+],
+"size": [
+29.9,
+12.6,
+3.2
+],
+"ok_with": {}
+},
+{
+"name": "top:21",
+"group": "printed",
+"shape": "box",
+"at": [
+32.814,
+20.0,
+111.1
+],
+"size": [
+53.629,
+12.6,
+1.2
+],
+"ok_with": {}
+},
+{
+"name": "top:22",
+"group": "printed",
+"shape": "box",
+"at": [
+32.814,
+21.45,
+109.75
+],
+"size": [
+53.629,
+9.7,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:23",
+"group": "printed",
+"shape": "box",
+"at": [
+41.864,
+16.187,
+114.95
+],
+"size": [
+71.729,
+4.6,
+0.1
+],
+"ok_with": {}
+},
+{
+"name": "top:24",
+"group": "printed",
+"shape": "box",
+"at": [
+45.7,
+49.55,
+109.75
+],
+"size": [
+79.4,
+1.7,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:25",
+"group": "printed",
+"shape": "box",
+"at": [
+51.0,
+6.7,
+109.75
+],
+"size": [
+90,
+1.4,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:26",
+"group": "printed",
+"shape": "box",
+"at": [
+51.0,
+8.15,
+111.1
+],
+"size": [
+90,
+4.3,
+1.2
+],
+"ok_with": {}
+},
+{
+"name": "top:27",
+"group": "printed",
+"shape": "box",
+"at": [
+51.0,
+8.15,
+114.95
+],
+"size": [
+90,
+4.3,
+0.1
+],
+"ok_with": {}
+},
+{
+"name": "top:28",
+"group": "printed",
+"shape": "box",
+"at": [
+51.0,
+13.793,
+114.95
+],
+"size": [
+90,
+0.187,
+0.1
+],
+"ok_with": {}
+},
+{
+"name": "top:29",
+"group": "printed",
+"shape": "box",
+"at": [
+51.0,
+22.393,
+114.95
+],
+"size": [
+90,
+7.813,
+0.1
+],
+"ok_with": {}
+},
+{
+"name": "top:30",
+"group": "printed",
+"shape": "box",
+"at": [
+51.0,
+49.55,
+111.25
+],
+"size": [
+90,
+1.7,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:31",
+"group": "printed",
+"shape": "box",
+"at": [
+51.0,
+50.25,
+113.5
+],
+"size": [
+90,
+3.1,
+3.0
+],
+"ok_with": {}
+},
+{
+"name": "top:32",
+"group": "printed",
+"shape": "box",
+"at": [
+51.0,
+57.75,
+113.5
+],
+"size": [
+90,
+5.1,
+3.0
+],
+"ok_with": {}
+},
+{
+"name": "top:33",
+"group": "printed",
+"shape": "box",
+"at": [
+51.0,
+57.0,
+109.75
+],
+"size": [
+90,
+0.8,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:34",
+"group": "printed",
+"shape": "box",
+"at": [
+51.0,
+58.45,
+111.25
+],
+"size": [
+90,
+3.7,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:35",
 "group": "printed",
 "shape": "box",
 "at": [
 51.0,
 87.102,
-109.0
+112.0
 ],
 "size": [
 90,
 9.796,
 6.0
 ],
-"ok_with": {
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:sensor roof",
+"name": "top:36",
 "group": "printed",
 "shape": "box",
 "at": [
-71.329,
-25.187,
-111.175
+22.495,
+62.652,
+112.75
 ],
 "size": [
-23.4,
-23.4,
-1.65
+17.59,
+2.096,
+4.5
 ],
-"ok_with": {
-"as5600 board": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint",
-"top:motor ring": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "top:sensor boss 0",
+"name": "top:37",
+"group": "printed",
+"shape": "box",
+"at": [
+24.8,
+12.0,
+113.3
+],
+"size": [
+22.2,
+3.4,
+3.2
+],
+"ok_with": {}
+},
+{
+"name": "top:38",
+"group": "printed",
+"shape": "box",
+"at": [
+36.664,
+13.593,
+111.1
+],
+"size": [
+45.929,
+0.213,
+1.2
+],
+"ok_with": {}
+},
+{
+"name": "top:39",
+"group": "printed",
+"shape": "box",
+"at": [
+54.85,
+11.893,
+111.1
+],
+"size": [
+82.3,
+3.187,
+1.2
+],
+"ok_with": {}
+},
+{
+"name": "top:40",
+"group": "printed",
+"shape": "box",
+"at": [
+54.85,
+12.0,
+114.95
+],
+"size": [
+82.3,
+3.4,
+0.1
+],
+"ok_with": {}
+},
+{
+"name": "top:41",
+"group": "printed",
+"shape": "box",
+"at": [
+54.85,
+60.952,
+112.75
+],
+"size": [
+82.3,
+1.304,
+4.5
+],
+"ok_with": {}
+},
+{
+"name": "top:42",
+"group": "printed",
+"shape": "box",
+"at": [
+23.945,
+64.102,
+109.75
+],
+"size": [
+14.69,
+4.996,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:43",
+"group": "printed",
+"shape": "box",
+"at": [
+38.114,
+15.044,
+109.75
+],
+"size": [
+43.029,
+3.113,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:44",
+"group": "printed",
+"shape": "box",
+"at": [
+56.3,
+10.444,
+109.75
+],
+"size": [
+79.4,
+6.087,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:45",
+"group": "printed",
+"shape": "box",
+"at": [
+56.3,
+59.502,
+109.75
+],
+"size": [
+79.4,
+4.204,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:46",
+"group": "printed",
+"shape": "box",
+"at": [
+23.79,
+66.904,
+116.8
+],
+"size": [
+1.4,
+4.6,
+3.6
+],
+"ok_with": {}
+},
+{
+"name": "top:47",
+"group": "printed",
+"shape": "box",
+"at": [
+23.79,
+76.904,
+116.8
+],
+"size": [
+1.4,
+4.6,
+3.6
+],
+"ok_with": {}
+},
+{
+"name": "top:48",
+"group": "printed",
+"shape": "box",
+"at": [
+27.19,
+63.254,
+116.8
+],
+"size": [
+8.2,
+2.7,
+3.6
+],
+"ok_with": {}
+},
+{
+"name": "top:49",
+"group": "printed",
+"shape": "box",
+"at": [
+27.19,
+71.904,
+116.8
+],
+"size": [
+8.2,
+5.4,
+3.6
+],
+"ok_with": {}
+},
+{
+"name": "top:50",
+"group": "printed",
+"shape": "box",
+"at": [
+27.19,
+80.554,
+116.8
+],
+"size": [
+8.2,
+2.7,
+3.6
+],
+"ok_with": {}
+},
+{
+"name": "top:51",
+"group": "printed",
+"shape": "box",
+"at": [
+25.822,
+29.5,
+113.5
+],
+"size": [
+0.956,
+3.4,
+3.0
+],
+"ok_with": {}
+},
+{
+"name": "top:52",
+"group": "printed",
+"shape": "box",
+"at": [
+30.19,
+66.904,
+115.75
+],
+"size": [
+2.2,
+4.6,
+5.7
+],
+"ok_with": {}
+},
+{
+"name": "top:53",
+"group": "printed",
+"shape": "box",
+"at": [
+30.19,
+76.904,
+115.75
+],
+"size": [
+2.2,
+4.6,
+5.7
+],
+"ok_with": {}
+},
+{
+"name": "top:54",
+"group": "printed",
+"shape": "box",
+"at": [
+49.364,
+19.893,
+112.525
+],
+"size": [
+20.529,
+12.813,
+1.65
+],
+"ok_with": {}
+},
+{
+"name": "top:55",
+"group": "printed",
+"shape": "box",
+"at": [
+58.415,
+16.187,
+114.125
+],
+"size": [
+38.629,
+4.6,
+1.55
+],
+"ok_with": {}
+},
+{
+"name": "top:56",
+"group": "printed",
+"shape": "box",
+"at": [
+67.55,
+9.744,
+112.525
+],
+"size": [
+56.9,
+7.487,
+1.65
+],
+"ok_with": {}
+},
+{
+"name": "top:57",
+"group": "printed",
+"shape": "box",
+"at": [
+67.55,
+9.944,
+114.125
+],
+"size": [
+56.9,
+7.887,
+1.55
+],
+"ok_with": {}
+},
+{
+"name": "top:58",
+"group": "printed",
+"shape": "box",
+"at": [
+67.55,
+22.393,
+114.125
+],
+"size": [
+56.9,
+7.813,
+1.55
+],
+"ok_with": {}
+},
+{
+"name": "top:59",
+"group": "printed",
+"shape": "box",
+"at": [
+67.6,
+53.5,
+113.5
+],
+"size": [
+56.8,
+3.4,
+3.0
+],
+"ok_with": {}
+},
+{
+"name": "top:60",
+"group": "printed",
+"shape": "box",
+"at": [
+63.0,
+50.5,
+109.75
+],
+"size": [
+44.8,
+0.2,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:61",
+"group": "printed",
+"shape": "box",
+"at": [
+68.3,
+53.5,
+111.25
+],
+"size": [
+55.4,
+6.2,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:62",
+"group": "printed",
+"shape": "box",
+"at": [
+68.3,
+53.6,
+109.75
+],
+"size": [
+55.4,
+6.0,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:63",
+"group": "printed",
+"shape": "box",
+"at": [
+49.178,
+29.5,
+113.5
+],
+"size": [
+0.956,
+3.4,
+3.0
+],
+"ok_with": {}
+},
+{
+"name": "top:64",
+"group": "printed",
+"shape": "box",
+"at": [
+54.165,
+26.35,
+110.5
+],
+"size": [
+10.929,
+0.1,
+3.0
+],
+"ok_with": {}
+},
+{
+"name": "top:65",
+"group": "printed",
+"shape": "box",
+"at": [
+54.165,
+27.05,
+112.675
+],
+"size": [
+10.929,
+1.5,
+1.35
+],
+"ok_with": {}
+},
+{
+"name": "top:66",
+"group": "printed",
+"shape": "box",
+"at": [
+54.165,
+34.044,
+112.675
+],
+"size": [
+10.929,
+5.687,
+1.35
+],
+"ok_with": {}
+},
+{
+"name": "top:67",
+"group": "printed",
+"shape": "box",
+"at": [
+54.165,
+34.743,
+110.5
+],
+"size": [
+10.929,
+4.287,
+3.0
+],
+"ok_with": {}
+},
+{
+"name": "top:68",
+"group": "printed",
+"shape": "box",
+"at": [
+63.215,
+34.187,
+114.175
+],
+"size": [
+29.029,
+4.6,
+1.65
+],
+"ok_with": {}
+},
+{
+"name": "top:69",
+"group": "printed",
+"shape": "box",
+"at": [
+67.05,
+45.05,
+109.75
+],
+"size": [
+36.7,
+7.3,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:70",
+"group": "printed",
+"shape": "box",
+"at": [
+68.5,
+46.0,
+112.75
+],
+"size": [
+39.6,
+3.4,
+4.5
+],
+"ok_with": {}
+},
+{
+"name": "top:71",
+"group": "printed",
+"shape": "box",
+"at": [
+72.35,
+27.05,
+114.175
+],
+"size": [
+47.3,
+1.5,
+1.65
+],
+"ok_with": {}
+},
+{
+"name": "top:72",
+"group": "printed",
+"shape": "box",
+"at": [
+72.35,
+31.544,
+114.175
+],
+"size": [
+47.3,
+0.687,
+1.65
+],
+"ok_with": {}
+},
+{
+"name": "top:73",
+"group": "printed",
+"shape": "box",
+"at": [
+72.35,
+40.394,
+114.175
+],
+"size": [
+47.3,
+7.813,
+1.65
+],
+"ok_with": {}
+},
+{
+"name": "top:74",
+"group": "printed",
+"shape": "box",
+"at": [
+72.35,
+39.144,
+109.75
+],
+"size": [
+47.3,
+4.513,
+1.5
+],
+"ok_with": {}
+},
+{
+"name": "top:75",
+"group": "printed",
+"shape": "box",
+"at": [
+72.35,
+40.593,
+111.925
+],
+"size": [
+47.3,
+7.413,
+2.85
+],
+"ok_with": {}
+},
+{
+"name": "top:76",
+"group": "printed",
+"shape": "box",
+"at": [
+72.35,
+48.2,
+112.75
+],
+"size": [
+47.3,
+1.0,
+4.5
+],
+"ok_with": {}
+},
+{
+"name": "top:77",
+"group": "printed",
+"shape": "box",
+"at": [
+56.343,
+29.5,
+112.675
+],
+"size": [
+6.573,
+3.4,
+1.35
+],
+"ok_with": {}
+},
+{
+"name": "top:78",
+"group": "printed",
+"shape": "box",
+"at": [
+74.528,
+29.5,
+114.175
+],
+"size": [
+42.944,
+3.4,
+1.65
+],
+"ok_with": {}
+},
+{
+"name": "top:79",
+"group": "printed",
+"shape": "box",
+"at": [
+57.043,
+29.5,
+110.5
+],
+"size": [
+5.173,
+6.2,
+3.0
+],
+"ok_with": {}
+},
+{
+"name": "top:80",
+"group": "printed",
+"shape": "box",
+"at": [
+72.94,
+66.904,
+115.75
+],
+"size": [
+2.1,
+4.6,
+5.7
+],
+"ok_with": {}
+},
+{
+"name": "top:81",
+"group": "printed",
+"shape": "box",
+"at": [
+72.94,
+76.904,
+115.75
+],
+"size": [
+2.1,
+4.6,
+5.7
+],
+"ok_with": {}
+},
+{
+"name": "top:82",
+"group": "printed",
+"shape": "box",
+"at": [
+75.99,
+63.254,
+116.8
+],
+"size": [
+8.2,
+2.7,
+3.6
+],
+"ok_with": {}
+},
+{
+"name": "top:83",
+"group": "printed",
+"shape": "box",
+"at": [
+75.99,
+71.904,
+116.8
+],
+"size": [
+8.2,
+5.4,
+3.6
+],
+"ok_with": {}
+},
+{
+"name": "top:84",
+"group": "printed",
+"shape": "box",
+"at": [
+75.99,
+80.554,
+116.8
+],
+"size": [
+8.2,
+2.7,
+3.6
+],
+"ok_with": {}
+},
+{
+"name": "top:85",
+"group": "printed",
+"shape": "box",
+"at": [
+83.945,
+63.104,
+113.95
+],
+"size": [
+24.11,
+3.0,
+2.1
+],
+"ok_with": {}
+},
+{
+"name": "top:86",
+"group": "printed",
+"shape": "box",
+"at": [
+83.945,
+71.904,
+110.95
+],
+"size": [
+24.11,
+20.6,
+3.9
+],
+"ok_with": {}
+},
+{
+"name": "top:87",
+"group": "printed",
+"shape": "box",
+"at": [
+83.945,
+71.904,
+113.95
+],
+"size": [
+24.11,
+5.4,
+2.1
+],
+"ok_with": {}
+},
+{
+"name": "top:88",
+"group": "printed",
+"shape": "box",
+"at": [
+83.945,
+80.704,
+113.95
+],
+"size": [
+24.11,
+3.0,
+2.1
+],
+"ok_with": {}
+},
+{
+"name": "top:89",
+"group": "printed",
+"shape": "box",
+"at": [
+77.279,
+16.187,
+117.025
+],
+"size": [
+0.9,
+4.6,
+4.05
+],
+"ok_with": {}
+},
+{
+"name": "top:90",
+"group": "printed",
+"shape": "box",
+"at": [
+77.279,
+34.187,
+117.025
+],
+"size": [
+0.9,
+4.6,
+4.05
+],
+"ok_with": {}
+},
+{
+"name": "top:91",
+"group": "printed",
+"shape": "box",
+"at": [
+80.579,
+13.537,
+117.025
+],
+"size": [
+7.5,
+0.7,
+4.05
+],
+"ok_with": {}
+},
+{
+"name": "top:92",
 "group": "printed",
 "shape": "box",
 "at": [
 80.579,
 16.187,
-114.625
+119.65
 ],
 "size": [
 7.5,
 6.0,
-5.25
+1.2
 ],
-"ok_with": {
-"top:sensor roof": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
-}
+"ok_with": {}
+},
+{
+"name": "top:93",
+"group": "printed",
+"shape": "box",
+"at": [
+80.579,
+18.837,
+117.025
+],
+"size": [
+7.5,
+0.7,
+4.05
+],
+"ok_with": {}
+},
+{
+"name": "top:94",
+"group": "printed",
+"shape": "box",
+"at": [
+80.579,
+31.537,
+117.025
+],
+"size": [
+7.5,
+0.7,
+4.05
+],
+"ok_with": {}
+},
+{
+"name": "top:95",
+"group": "printed",
+"shape": "box",
+"at": [
+80.579,
+34.187,
+119.65
+],
+"size": [
+7.5,
+6.0,
+1.2
+],
+"ok_with": {}
+},
+{
+"name": "top:96",
+"group": "printed",
+"shape": "box",
+"at": [
+80.579,
+36.837,
+117.025
+],
+"size": [
+7.5,
+0.7,
+4.05
+],
+"ok_with": {}
+},
+{
+"name": "top:97",
+"group": "printed",
+"shape": "box",
+"at": [
+79.34,
+66.904,
+116.8
+],
+"size": [
+1.5,
+4.6,
+3.6
+],
+"ok_with": {}
+},
+{
+"name": "top:98",
+"group": "printed",
+"shape": "box",
+"at": [
+79.34,
+76.904,
+116.8
+],
+"size": [
+1.5,
+4.6,
+3.6
+],
+"ok_with": {}
+},
+{
+"name": "top:99",
+"group": "printed",
+"shape": "box",
+"at": [
+87.295,
+66.904,
+113.95
+],
+"size": [
+17.41,
+4.6,
+2.1
+],
+"ok_with": {}
+},
+{
+"name": "top:100",
+"group": "printed",
+"shape": "box",
+"at": [
+87.295,
+76.904,
+113.95
+],
+"size": [
+17.41,
+4.6,
+2.1
+],
+"ok_with": {}
+},
+{
+"name": "top:101",
+"group": "printed",
+"shape": "box",
+"at": [
+83.329,
+16.187,
+117.025
+],
+"size": [
+2.0,
+4.6,
+4.05
+],
+"ok_with": {}
+},
+{
+"name": "top:102",
+"group": "printed",
+"shape": "box",
+"at": [
+83.329,
+34.187,
+117.025
+],
+"size": [
+2.0,
+4.6,
+4.05
+],
+"ok_with": {}
+},
+{
+"name": "top:103",
+"group": "printed",
+"shape": "box",
+"at": [
+89.165,
+16.187,
+114.175
+],
+"size": [
+13.671,
+4.6,
+1.65
+],
+"ok_with": {}
+},
+{
+"name": "top:104",
+"group": "printed",
+"shape": "box",
+"at": [
+89.165,
+34.187,
+114.175
+],
+"size": [
+13.671,
+4.6,
+1.65
+],
+"ok_with": {}
+},
+{
+"name": "top:105",
+"group": "printed",
+"shape": "box",
+"at": [
+89.514,
+16.687,
+111.175
+],
+"size": [
+12.971,
+6.4,
+4.35
+],
+"ok_with": {}
+},
+{
+"name": "top:106",
+"group": "printed",
+"shape": "box",
+"at": [
+89.514,
+33.687,
+111.175
+],
+"size": [
+12.971,
+6.4,
+4.35
+],
+"ok_with": {}
+},
+{
+"name": "top:107",
+"group": "printed",
+"shape": "box",
+"at": [
+93.85,
+46.0,
+112.75
+],
+"size": [
+4.3,
+3.4,
+4.5
+],
+"ok_with": {}
+},
+{
+"name": "top:108",
+"group": "printed",
+"shape": "box",
+"at": [
+95.3,
+46.0,
+109.75
+],
+"size": [
+1.4,
+9.2,
+1.5
+],
+"ok_with": {}
 },
 {
 "name": "board 0 screw",
@@ -2993,17 +5265,15 @@
 "at": [
 80.029,
 16.187,
-111.75
+114.75
 ],
 "d": 3,
 "len": 6.0,
 "axis": "z",
 "ok_with": {
-"board 0 insert": "joint",
-"top:sensor boss 0": "joint",
-"top:sensor roof": "joint",
-"as5600 board": "joint",
-"sensor plug": "joint"
+"as5600 board": "through the board's mounting hole",
+"sensor plug": "screw beside the soldered lead",
+"board 0 insert": "screw threads into its heat-set insert"
 }
 },
 {
@@ -3013,15 +5283,13 @@
 "at": [
 80.029,
 16.187,
-107.25
+110.25
 ],
 "d": 5.5,
 "len": 3.0,
 "axis": "z",
 "ok_with": {
-"board 0 screw": "joint",
-"as5600 board": "joint",
-"sensor plug": "joint"
+"board 0 screw": "head and shank are one screw"
 }
 },
 {
@@ -3031,65 +5299,13 @@
 "at": [
 80.029,
 16.187,
-113.2
+116.2
 ],
 "d": 4.6,
 "len": 5.7,
 "axis": "z",
 "hole": 3,
-"ok_with": {
-"board 0 screw": "joint",
-"top:sensor boss 0": "joint",
-"top:sensor roof": "joint"
-}
-},
-{
-"name": "top:sensor boss 1",
-"group": "printed",
-"shape": "box",
-"at": [
-80.579,
-34.187,
-114.625
-],
-"size": [
-7.5,
-6.0,
-5.25
-],
-"ok_with": {
-"top:sensor roof": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
-}
+"ok_with": {}
 },
 {
 "name": "board 1 screw",
@@ -3098,17 +5314,15 @@
 "at": [
 80.029,
 34.187,
-111.75
+114.75
 ],
 "d": 3,
 "len": 6.0,
 "axis": "z",
 "ok_with": {
-"board 1 insert": "joint",
-"top:sensor boss 1": "joint",
-"top:sensor roof": "joint",
-"as5600 board": "joint",
-"sensor plug": "joint"
+"as5600 board": "through the board's mounting hole",
+"sensor plug": "screw beside the soldered lead",
+"board 1 insert": "screw threads into its heat-set insert"
 }
 },
 {
@@ -3118,15 +5332,13 @@
 "at": [
 80.029,
 34.187,
-107.25
+110.25
 ],
 "d": 5.5,
 "len": 3.0,
 "axis": "z",
 "ok_with": {
-"board 1 screw": "joint",
-"as5600 board": "joint",
-"sensor plug": "joint"
+"board 1 screw": "head and shank are one screw"
 }
 },
 {
@@ -3136,17 +5348,13 @@
 "at": [
 80.029,
 34.187,
-113.2
+116.2
 ],
 "d": 4.6,
 "len": 5.7,
 "axis": "z",
 "hole": 3,
-"ok_with": {
-"board 1 screw": "joint",
-"top:sensor boss 1": "joint",
-"top:sensor roof": "joint"
-}
+"ok_with": {}
 },
 {
 "name": "top 0 screw",
@@ -3155,44 +5363,14 @@
 "at": [
 12,
 12,
-107.0
+110.0
 ],
 "d": 3,
 "len": 10.0,
 "axis": "z",
 "ok_with": {
-"top 0 insert": "joint",
-"deck:standoff 0": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"deck:standoff 0": "screw hole in the standoff under the insert",
+"top 0 insert": "screw threads into its heat-set insert"
 }
 },
 {
@@ -3202,43 +5380,13 @@
 "at": [
 12,
 12,
-113.5
+116.5
 ],
 "d": 5.5,
 "len": 3.0,
 "axis": "z",
 "ok_with": {
-"top 0 screw": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"top 0 screw": "head and shank are one screw"
 }
 },
 {
@@ -3248,45 +5396,14 @@
 "at": [
 12,
 12,
-104.65
+107.65
 ],
 "d": 4.6,
 "len": 5.7,
 "axis": "z",
 "hole": 3,
 "ok_with": {
-"top 0 screw": "joint",
-"deck:standoff 0": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"deck:standoff 0": "heat-set insert melted into this printed part"
 }
 },
 {
@@ -3296,44 +5413,14 @@
 "at": [
 12,
 62,
-107.0
+110.0
 ],
 "d": 3,
 "len": 10.0,
 "axis": "z",
 "ok_with": {
-"top 1 insert": "joint",
-"deck:standoff 1": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"deck:standoff 1": "screw hole in the standoff under the insert",
+"top 1 insert": "screw threads into its heat-set insert"
 }
 },
 {
@@ -3343,43 +5430,13 @@
 "at": [
 12,
 62,
-113.5
+116.5
 ],
 "d": 5.5,
 "len": 3.0,
 "axis": "z",
 "ok_with": {
-"top 1 screw": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"top 1 screw": "head and shank are one screw"
 }
 },
 {
@@ -3389,45 +5446,14 @@
 "at": [
 12,
 62,
-104.65
+107.65
 ],
 "d": 4.6,
 "len": 5.7,
 "axis": "z",
 "hole": 3,
 "ok_with": {
-"top 1 screw": "joint",
-"deck:standoff 1": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"deck:standoff 1": "heat-set insert melted into this printed part"
 }
 },
 {
@@ -3437,44 +5463,14 @@
 "at": [
 90,
 46,
-107.0
+110.0
 ],
 "d": 3,
 "len": 10.0,
 "axis": "z",
 "ok_with": {
-"top 2 insert": "joint",
-"deck:standoff 2": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"deck:standoff 2": "screw hole in the standoff under the insert",
+"top 2 insert": "screw threads into its heat-set insert"
 }
 },
 {
@@ -3484,43 +5480,13 @@
 "at": [
 90,
 46,
-113.5
+116.5
 ],
 "d": 5.5,
 "len": 3.0,
 "axis": "z",
 "ok_with": {
-"top 2 screw": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"top 2 screw": "head and shank are one screw"
 }
 },
 {
@@ -3530,45 +5496,14 @@
 "at": [
 90,
 46,
-104.65
+107.65
 ],
 "d": 4.6,
 "len": 5.7,
 "axis": "z",
 "hole": 3,
 "ok_with": {
-"top 2 screw": "joint",
-"deck:standoff 2": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"deck:standoff 2": "heat-set insert melted into this printed part"
 }
 },
 {
@@ -3578,13 +5513,13 @@
 "at": [
 37.5,
 37.5,
-109.0
+112.0
 ],
 "d": 22,
 "len": 6.0,
 "axis": "z",
 "ok_with": {
-"motor": "joint"
+"motor": "the boss is part of the motor"
 },
 "hole": 5.06
 },
@@ -3595,7 +5530,7 @@
 "at": [
 37.5,
 37.5,
-162.0
+165.0
 ],
 "flats": 38,
 "len": 100,
@@ -3608,7 +5543,7 @@
 "at": [
 37.5,
 37.5,
-219.5
+222.5
 ],
 "size": [
 14.0,
@@ -3624,15 +5559,13 @@
 "at": [
 37.5,
 53.5,
-113.0
+116.0
 ],
 "d": 3,
 "len": 8.0,
 "axis": "z",
 "ok_with": {
-"motor 0 insert": "joint",
-"motor": "joint",
-"top:motor ring": "joint"
+"motor": "M3 into the motor's tapped face"
 }
 },
 {
@@ -3642,14 +5575,13 @@
 "at": [
 37.5,
 53.5,
-107.5
+110.5
 ],
 "d": 5.5,
 "len": 3.0,
 "axis": "z",
 "ok_with": {
-"motor 0 screw": "joint",
-"top:motor ring": "joint"
+"motor 0 screw": "head and shank are one screw"
 }
 },
 {
@@ -3659,15 +5591,13 @@
 "at": [
 23.644,
 29.5,
-113.0
+116.0
 ],
 "d": 3,
 "len": 8.0,
 "axis": "z",
 "ok_with": {
-"motor 1 insert": "joint",
-"motor": "joint",
-"top:motor ring": "joint"
+"motor": "M3 into the motor's tapped face"
 }
 },
 {
@@ -3677,14 +5607,13 @@
 "at": [
 23.644,
 29.5,
-107.5
+110.5
 ],
 "d": 5.5,
 "len": 3.0,
 "axis": "z",
 "ok_with": {
-"motor 1 screw": "joint",
-"top:motor ring": "joint"
+"motor 1 screw": "head and shank are one screw"
 }
 },
 {
@@ -3694,15 +5623,13 @@
 "at": [
 51.356,
 29.5,
-113.0
+116.0
 ],
 "d": 3,
 "len": 8.0,
 "axis": "z",
 "ok_with": {
-"motor 2 insert": "joint",
-"motor": "joint",
-"top:motor ring": "joint"
+"motor": "M3 into the motor's tapped face"
 }
 },
 {
@@ -3712,14 +5639,13 @@
 "at": [
 51.356,
 29.5,
-107.5
+110.5
 ],
 "d": 5.5,
 "len": 3.0,
 "axis": "z",
 "ok_with": {
-"motor 2 screw": "joint",
-"top:motor ring": "joint"
+"motor 2 screw": "head and shank are one screw"
 }
 },
 {
@@ -3729,14 +5655,15 @@
 "at": [
 61.59,
 71.904,
-104.1
+106.4
 ],
 "d": 6,
 "len": 4.2,
 "axis": "z",
 "ok_with": {
-"servo pinion": "joint",
-"servo boss": "joint"
+"servo pinion": "spline passes up into the horn",
+"servo horn": "horn pressed on the spline",
+"servo boss": "part of the servo"
 }
 },
 {
@@ -3746,14 +5673,13 @@
 "at": [
 61.59,
 71.904,
-106.95
+109.25
 ],
 "d": 12,
 "len": 1.5,
 "axis": "z",
 "ok_with": {
-"servo case": "joint",
-"servo pinion": "joint"
+"servo case": "part of the servo"
 }
 },
 {
@@ -3763,7 +5689,7 @@
 "at": [
 51.59,
 71.904,
-126.7
+129.0
 ],
 "size": [
 40.0,
@@ -3779,14 +5705,28 @@
 "at": [
 61.59,
 71.904,
-102.5
+104.75
 ],
 "d": 51.0,
-"len": 6.0,
+"len": 7.5,
 "axis": "z",
 "ok_with": {
-"neck gear": "joint"
+"servo horn": "horn sits in a pocket in the pinion's top face"
 }
+},
+{
+"name": "servo horn",
+"group": "shaft",
+"shape": "cyl",
+"at": [
+61.59,
+71.904,
+107.25
+],
+"d": 20,
+"len": 2.5,
+"axis": "z",
+"ok_with": {}
 },
 {
 "name": "horn screw",
@@ -3795,16 +5735,16 @@
 "at": [
 61.59,
 71.904,
-103.5
+105.0
 ],
 "d": 3,
 "len": 8.0,
 "axis": "z",
 "ok_with": {
-"horn insert": "joint",
-"servo pinion": "joint",
-"servo spline": "joint",
-"servo boss": "joint"
+"servo pinion": "countersunk into the pinion",
+"servo horn": "through the horn's centre hole",
+"servo spline": "screws into the output shaft's tapped hole",
+"servo boss": "screws into the output shaft's tapped hole"
 }
 },
 {
@@ -3814,16 +5754,17 @@
 "at": [
 61.59,
 71.904,
-100.4
+101.9
 ],
 "d": 5.8,
 "len": 1.8,
 "axis": "z",
 "ok_with": {
-"horn screw": "joint",
-"servo pinion": "joint",
-"servo spline": "joint",
-"servo boss": "joint"
+"servo pinion": "countersunk into the pinion",
+"servo horn": "through the horn's centre hole",
+"servo spline": "screws into the output shaft's tapped hole",
+"servo boss": "screws into the output shaft's tapped hole",
+"horn screw": "head and shank are one screw"
 }
 },
 {
@@ -3833,7 +5774,7 @@
 "at": [
 28.09,
 71.904,
-117.7
+120.0
 ],
 "size": [
 7.0,
@@ -3841,340 +5782,7 @@
 2.8
 ],
 "ok_with": {
-"servo case": "joint"
-}
-},
-{
-"name": "top:servo boss a",
-"group": "printed",
-"shape": "box",
-"at": [
-27.34,
-71.904,
-114.15
-],
-"size": [
-8.5,
-20.0,
-4.3
-],
-"ok_with": {
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
-}
-},
-{
-"name": "servo a0 screw",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-26.79,
-66.904,
-115.1
-],
-"d": 3,
-"len": 8.0,
-"axis": "z",
-"ok_with": {
-"servo a0 insert": "joint",
-"top:servo boss a": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint",
-"servo ear a": "joint"
-}
-},
-{
-"name": "servo a0 head",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-26.79,
-66.904,
-120.6
-],
-"d": 5.5,
-"len": 3.0,
-"axis": "z",
-"ok_with": {
-"servo a0 screw": "joint",
-"servo ear a": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
-}
-},
-{
-"name": "servo a0 insert",
-"group": "fastener",
-"shape": "tube",
-"at": [
-26.79,
-66.904,
-113.45
-],
-"d": 4.6,
-"len": 5.7,
-"axis": "z",
-"hole": 3,
-"ok_with": {
-"servo a0 screw": "joint",
-"top:servo boss a": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
-}
-},
-{
-"name": "servo a1 screw",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-26.79,
-76.904,
-115.1
-],
-"d": 3,
-"len": 8.0,
-"axis": "z",
-"ok_with": {
-"servo a1 insert": "joint",
-"top:servo boss a": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint",
-"servo ear a": "joint"
-}
-},
-{
-"name": "servo a1 head",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-26.79,
-76.904,
-120.6
-],
-"d": 5.5,
-"len": 3.0,
-"axis": "z",
-"ok_with": {
-"servo a1 screw": "joint",
-"servo ear a": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
-}
-},
-{
-"name": "servo a1 insert",
-"group": "fastener",
-"shape": "tube",
-"at": [
-26.79,
-76.904,
-113.45
-],
-"d": 4.6,
-"len": 5.7,
-"axis": "z",
-"hole": 3,
-"ok_with": {
-"servo a1 screw": "joint",
-"top:servo boss a": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"servo case": "ears are part of the servo"
 }
 },
 {
@@ -4184,7 +5792,7 @@
 "at": [
 75.09,
 71.904,
-117.7
+120.0
 ],
 "size": [
 7.0,
@@ -4192,341 +5800,200 @@
 2.8
 ],
 "ok_with": {
-"servo case": "joint"
+"servo case": "ears are part of the servo"
 }
 },
 {
-"name": "top:servo boss b",
-"group": "printed",
-"shape": "box",
-"at": [
-75.84,
-71.904,
-114.15
-],
-"size": [
-8.5,
-20.0,
-4.3
-],
-"ok_with": {
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
-}
-},
-{
-"name": "servo b0 screw",
+"name": "servo 0 screw",
 "group": "fastener",
 "shape": "cyl",
 "at": [
-76.29,
+26.79,
 66.904,
-115.1
+117.4
 ],
 "d": 3,
 "len": 8.0,
 "axis": "z",
 "ok_with": {
-"servo b0 insert": "joint",
-"top:servo boss b": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint",
-"servo ear b": "joint"
+"servo ear a": "through the ear's slot",
+"servo 0 insert": "screw threads into its heat-set insert"
 }
 },
 {
-"name": "servo b0 head",
+"name": "servo 0 head",
 "group": "fastener",
 "shape": "cyl",
 "at": [
-76.29,
+26.79,
 66.904,
-120.6
+122.9
 ],
 "d": 5.5,
 "len": 3.0,
 "axis": "z",
 "ok_with": {
-"servo b0 screw": "joint",
-"servo ear b": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"servo 0 screw": "head and shank are one screw"
 }
 },
 {
-"name": "servo b0 insert",
+"name": "servo 0 insert",
 "group": "fastener",
 "shape": "tube",
 "at": [
-76.29,
+26.79,
 66.904,
-113.45
+115.75
 ],
 "d": 4.6,
 "len": 5.7,
 "axis": "z",
 "hole": 3,
-"ok_with": {
-"servo b0 screw": "joint",
-"top:servo boss b": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
-}
+"ok_with": {}
 },
 {
-"name": "servo b1 screw",
+"name": "servo 1 screw",
 "group": "fastener",
 "shape": "cyl",
 "at": [
-76.29,
+26.79,
 76.904,
-115.1
+117.4
 ],
 "d": 3,
 "len": 8.0,
 "axis": "z",
 "ok_with": {
-"servo b1 insert": "joint",
-"top:servo boss b": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint",
-"servo ear b": "joint"
+"servo ear a": "through the ear's slot",
+"servo 1 insert": "screw threads into its heat-set insert"
 }
 },
 {
-"name": "servo b1 head",
+"name": "servo 1 head",
 "group": "fastener",
 "shape": "cyl",
 "at": [
-76.29,
+26.79,
 76.904,
-120.6
+122.9
 ],
 "d": 5.5,
 "len": 3.0,
 "axis": "z",
 "ok_with": {
-"servo b1 screw": "joint",
-"servo ear b": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"servo 1 screw": "head and shank are one screw"
 }
 },
 {
-"name": "servo b1 insert",
+"name": "servo 1 insert",
 "group": "fastener",
 "shape": "tube",
 "at": [
-76.29,
+26.79,
 76.904,
-113.45
+115.75
 ],
 "d": 4.6,
 "len": 5.7,
 "axis": "z",
 "hole": 3,
+"ok_with": {}
+},
+{
+"name": "servo 2 screw",
+"group": "fastener",
+"shape": "cyl",
+"at": [
+76.29,
+66.904,
+117.4
+],
+"d": 3,
+"len": 8.0,
+"axis": "z",
 "ok_with": {
-"servo b1 screw": "joint",
-"top:servo boss b": "joint",
-"top:plate:0": "joint",
-"top:plate:1": "joint",
-"top:plate:2": "joint",
-"top:plate:3": "joint",
-"top:plate:4": "joint",
-"top:plate:5": "joint",
-"top:plate:6": "joint",
-"top:plate:7": "joint",
-"top:plate:8": "joint",
-"top:plate:9": "joint",
-"top:plate:10": "joint",
-"top:plate:11": "joint",
-"top:plate:12": "joint",
-"top:plate:13": "joint",
-"top:plate:14": "joint",
-"top:plate:15": "joint",
-"top:plate:16": "joint",
-"top:plate:17": "joint",
-"top:plate:18": "joint",
-"top:plate:19": "joint",
-"top:plate:20": "joint",
-"top:plate:21": "joint",
-"top:plate:22": "joint",
-"top:plate:23": "joint",
-"top:plate:24": "joint",
-"top:plate:25": "joint",
-"top:plate:26": "joint",
-"top:plate:27": "joint",
-"top:plate:28": "joint",
-"top:plate:29": "joint"
+"servo ear b": "through the ear's slot",
+"servo 2 insert": "screw threads into its heat-set insert"
 }
+},
+{
+"name": "servo 2 head",
+"group": "fastener",
+"shape": "cyl",
+"at": [
+76.29,
+66.904,
+122.9
+],
+"d": 5.5,
+"len": 3.0,
+"axis": "z",
+"ok_with": {
+"servo 2 screw": "head and shank are one screw"
+}
+},
+{
+"name": "servo 2 insert",
+"group": "fastener",
+"shape": "tube",
+"at": [
+76.29,
+66.904,
+115.75
+],
+"d": 4.6,
+"len": 5.7,
+"axis": "z",
+"hole": 3,
+"ok_with": {}
+},
+{
+"name": "servo 3 screw",
+"group": "fastener",
+"shape": "cyl",
+"at": [
+76.29,
+76.904,
+117.4
+],
+"d": 3,
+"len": 8.0,
+"axis": "z",
+"ok_with": {
+"servo ear b": "through the ear's slot",
+"servo 3 insert": "screw threads into its heat-set insert"
+}
+},
+{
+"name": "servo 3 head",
+"group": "fastener",
+"shape": "cyl",
+"at": [
+76.29,
+76.904,
+122.9
+],
+"d": 5.5,
+"len": 3.0,
+"axis": "z",
+"ok_with": {
+"servo 3 screw": "head and shank are one screw"
+}
+},
+{
+"name": "servo 3 insert",
+"group": "fastener",
+"shape": "tube",
+"at": [
+76.29,
+76.904,
+115.75
+],
+"d": 4.6,
+"len": 5.7,
+"axis": "z",
+"hole": 3,
+"ok_with": {}
 },
 {
 "name": "servo plug",
@@ -4535,14 +6002,16 @@
 "at": [
 24.09,
 71.904,
-140.0
+142.3
 ],
 "size": [
 15.0,
 10.0,
 6.0
 ],
-"ok_with": {}
+"ok_with": {
+"servo case": "lead leaves the case"
+}
 }
 ],
 "pieces": [
@@ -4568,31 +6037,19 @@
 "what": "axle bushing +y",
 "kind": "printed",
 "qty": 1,
-"grams": 0.7
+"grams": 0.6
 },
 {
-"what": "leg -y",
+"what": "fork half -x (legs, gear housing, half neck)",
 "kind": "printed",
 "qty": 1,
-"grams": 8
+"grams": 28
 },
 {
-"what": "leg +y",
+"what": "fork half +x",
 "kind": "printed",
 "qty": 1,
-"grams": 11
-},
-{
-"what": "pod body",
-"kind": "printed",
-"qty": 1,
-"grams": 13
-},
-{
-"what": "pod cap with neck",
-"kind": "printed",
-"qty": 1,
-"grams": 17
+"grams": 27
 },
 {
 "what": "crown pinion with sleeve",
@@ -4601,7 +6058,7 @@
 "grams": 2
 },
 {
-"what": "spur gear with sleeve",
+"what": "spur gear with boss and sleeve",
 "kind": "printed",
 "qty": 2,
 "grams": 3
@@ -4613,10 +6070,10 @@
 "grams": 0.5
 },
 {
-"what": "neck gear clamp",
+"what": "neck gear",
 "kind": "printed",
 "qty": 1,
-"grams": 7
+"grams": 8
 },
 {
 "what": "deck",
@@ -4628,7 +6085,7 @@
 "what": "sensor gear with stub",
 "kind": "printed",
 "qty": 1,
-"grams": 8
+"grams": 9
 },
 {
 "what": "sensor washer",
@@ -4640,13 +6097,19 @@
 "what": "top plate",
 "kind": "printed",
 "qty": 1,
-"grams": 35
+"grams": 45
 },
 {
 "what": "servo pinion",
 "kind": "printed",
 "qty": 1,
-"grams": 12
+"grams": 13
+},
+{
+"what": "servo horn (in the servo bag)",
+"kind": "bought",
+"part": "MG995-360",
+"qty": 1
 },
 {
 "what": "drive motor with one 4:1 cartridge",
@@ -4655,7 +6118,7 @@
 "qty": 1
 },
 {
-"what": "steering servo",
+"what": "steering servo with its horn",
 "kind": "bought",
 "part": "MG995-360",
 "qty": 1
@@ -4685,22 +6148,40 @@
 "qty": 2
 },
 {
-"what": "hex shaft 135, cut in three",
+"what": "drive shaft, cut 56.5",
 "kind": "bought",
 "part": "REV-41-1349",
 "qty": 1
 },
 {
-"what": "sensor lead (cut REV cable)",
+"what": "axle, cut 39",
+"kind": "bought",
+"part": "REV-41-1349",
+"qty": 1
+},
+{
+"what": "side shaft, cut 29.5",
+"kind": "bought",
+"part": "REV-41-1349",
+"qty": 1
+},
+{
+"what": "sensor cable",
 "kind": "bought",
 "part": "REV-cables",
 "qty": 1
 },
 {
-"what": "motor power and encoder leads",
+"what": "motor power cable",
 "kind": "bought",
 "part": "REV-cables",
-"qty": 2
+"qty": 1
+},
+{
+"what": "encoder cable",
+"kind": "bought",
+"part": "REV-cables",
+"qty": 1
 },
 {
 "what": "M3x8-SHCS",
@@ -4712,7 +6193,7 @@
 "what": "M3x10-SHCS",
 "kind": "fastener",
 "part": "M3x10-SHCS",
-"qty": 5
+"qty": 7
 },
 {
 "what": "M3x6-SHCS",
@@ -4724,111 +6205,99 @@
 "what": "M3x8-CSK",
 "kind": "fastener",
 "part": "M3x8-CSK",
-"qty": 1
-},
-{
-"what": "M3x12-SHCS",
-"kind": "fastener",
-"part": "M3x12-SHCS",
-"qty": 1
+"qty": 2
 },
 {
 "what": "M3 insert",
 "kind": "insert",
 "part": "M3x5.7-insert",
-"qty": 20
-},
-{
-"what": "M3 nylock",
-"kind": "fastener",
-"part": "M3-nylock",
-"qty": 1
+"qty": 19
 }
 ],
 "steps": [
-"set insert in body (legs 4, cap 2) (1 of 6)",
-"set insert in body (legs 4, cap 2) (2 of 6)",
-"set insert in body (legs 4, cap 2) (3 of 6)",
-"set insert in body (legs 4, cap 2) (4 of 6)",
-"set insert in body (legs 4, cap 2) (5 of 6)",
-"set insert in body (legs 4, cap 2) (6 of 6)",
-"set insert in deck (standoffs 3, frame 4) (1 of 7)",
-"set insert in deck (standoffs 3, frame 4) (2 of 7)",
-"set insert in deck (standoffs 3, frame 4) (3 of 7)",
-"set insert in deck (standoffs 3, frame 4) (4 of 7)",
-"set insert in deck (standoffs 3, frame 4) (5 of 7)",
-"set insert in deck (standoffs 3, frame 4) (6 of 7)",
-"set insert in deck (standoffs 3, frame 4) (7 of 7)",
-"set insert in top plate (servo 4, board 2) (1 of 6)",
-"set insert in top plate (servo 4, board 2) (2 of 6)",
-"set insert in top plate (servo 4, board 2) (3 of 6)",
-"set insert in top plate (servo 4, board 2) (4 of 6)",
-"set insert in top plate (servo 4, board 2) (5 of 6)",
-"set insert in top plate (servo 4, board 2) (6 of 6)",
-"set insert in sensor stub",
-"cut hex shaft: drive 53, axle 45, side 28; deburr (1 of 3)",
-"cut hex shaft: drive 53, axle 45, side 28; deburr (2 of 3)",
-"cut hex shaft: drive 53, axle 45, side 28; deburr (3 of 3)",
-"solder the cut REV cable to the AS5600 board",
-"glue or pull on the tread over the wheel",
-"press 608 into wheel, -y side",
-"press 608 into wheel, +y side",
-"push axle into leg -y pocket",
-"slide bushing -y on the axle",
-"slide the wheel on the axle",
-"slide bushing +y on the axle",
-"fit leg +y over the axle end",
-"press lower side 608 into body",
-"put crown pinion with sleeve up through the lower 608",
-"push side shaft down into the pinion",
-"hang body between the legs, crown pinion meshing the crown",
-"screw leg -y to body, M3x8 (1 of 2)",
-"screw leg -y to body, M3x8 (2 of 2)",
-"screw leg +y to body, M3x8 (1 of 2)",
-"screw leg +y to body, M3x8 (2 of 2)",
-"slide spur gear on the side shaft",
-"set the second spur gear on the body floor",
-"press 608 into cap, axis seat",
-"press 608 into cap, side seat",
-"lower the cap over both gear sleeves",
-"screw cap to body, M3x10 (1 of 2)",
-"screw cap to body, M3x10 (2 of 2)",
-"press lower 6003 into deck from below",
+"cut drive shaft from the 135 hex and deburr",
+"cut axle from the 135 hex and deburr",
+"cut side shaft from the 135 hex and deburr",
+"cut a REV sensor cable and solder it to the AS5600 board",
+"pull the tread on the wheel",
+"press 608 into the wheel, -y side",
+"press 608 into the wheel, +y side (crown bore 22)",
+"push bushing into the -y 608",
+"push bushing into the +y 608",
+"push the axle through both bushings",
+"push the side shaft into the crown pinion's blind bore",
+"slide a 608 down onto the pinion shoulder",
+"push spur gear onto the side shaft",
+"slide a 608 onto the spur sleeve",
+"slide a 608 onto the second spur's sleeve",
+"set fork half -x on the bench, split face up",
+"set insert in fork half -x: fork 0",
+"set insert in fork half -x: fork 1",
+"set insert in fork half -x: fork 2",
+"set insert in fork half -x: fork 3",
+"lay wheel and axle into half -x",
+"lay the side shaft stack into half -x, rolling the crown to mesh",
+"lay the axis spur and its 608 into half -x",
+"close with half +x",
+"drive M3x10: fork 0",
+"drive M3x10: fork 1",
+"drive M3x10: fork 2",
+"drive M3x10: fork 3",
+"set insert in a deck standoff: top 0",
+"set insert in a deck standoff: top 1",
+"set insert in a deck standoff: top 2",
+"set insert in deck flange x0",
+"set insert in deck flange x1",
+"set insert in deck flange y0",
+"set insert in deck flange y1",
+"set insert in the sensor gear stub",
+"press the lower 6003 into the deck from below",
 "lay the inner spacer on it",
-"press upper 6003 into deck from above",
-"slide deck and bearings onto the neck",
-"push neck gear onto the neck flat",
-"place nylock in the clamp",
-"tighten clamp bolt M3x12",
-"drop sensor 608 into its seat",
-"drop sensor gear stub into the 608, meshing the neck gear",
-"add washer under the stub",
-"screw washer to stub, M3x6",
-"press magnet into sensor gear (check it is diametric)",
-"seat motor boss in the top plate",
-"screw motor to plate from below, M3x8 (head counterbored) (1 of 3)",
-"screw motor to plate from below, M3x8 (head counterbored) (2 of 3)",
-"screw motor to plate from below, M3x8 (head counterbored) (3 of 3)",
-"drop servo, shaft down, through the plate",
-"screw servo ear, M3x8 (1 of 4)",
-"screw servo ear, M3x8 (2 of 4)",
-"screw servo ear, M3x8 (3 of 4)",
-"screw servo ear, M3x8 (4 of 4)",
-"push servo pinion on the spline",
-"screw pinion to spline, M3x8 countersunk",
-"hold AS5600 board in its pocket",
-"screw board, M3x6 (1 of 2)",
-"screw board, M3x6 (2 of 2)",
-"slide drive shaft down through the neck into the axis spur",
-"lower the top plate onto the standoffs, shaft entering the motor socket, gears meshing",
-"screw top plate to deck, M3x10 (1 of 3)",
-"screw top plate to deck, M3x10 (2 of 3)",
-"screw top plate to deck, M3x10 (3 of 3)",
-"tighten the motor's shaft set screw through the plate slot",
-"plug motor power lead",
-"plug encoder lead",
-"plug servo lead",
-"plug sensor lead",
-"set sensor zero in software"
+"press the upper 6003 into the deck from above",
+"drop a 608 into the sensor seat",
+"push the sensor gear stub into that 608",
+"hold the washer under the stub",
+"drive M3x6: sensor axle",
+"press the magnet into the sensor gear (check it is diametric)",
+"slide deck and bearings down over the neck",
+"set insert in the neck gear",
+"slide the neck gear onto the neck, flat to flat, meshing the sensor gear",
+"drive M3x8 countersunk until its cone takes up the play: wedge",
+"set insert in a servo boss: servo 0",
+"set insert in a servo boss: servo 1",
+"set insert in a servo boss: servo 2",
+"set insert in a servo boss: servo 3",
+"set insert in a sensor boss: board 0",
+"set insert in a sensor boss: board 1",
+"seat the motor boss in the top plate, set screw toward the key hole",
+"drive M3x8 from below: motor 0",
+"drive M3x8 from below: motor 1",
+"drive M3x8 from below: motor 2",
+"lower the servo, shaft down, through its window",
+"drive M3x8 through the ear: servo 0",
+"drive M3x8 through the ear: servo 1",
+"drive M3x8 through the ear: servo 2",
+"drive M3x8 through the ear: servo 3",
+"push the servo's horn onto the spline",
+"push the pinion onto the horn",
+"drive M3x8 countersunk: horn",
+"hold the AS5600 board in its pocket",
+"drive M3x6 from below: board 0",
+"drive M3x6 from below: board 1",
+"slide the drive shaft down the neck into the axis spur",
+"lower the top plate onto the standoffs: shaft into the motor, gears meshing",
+"drive M3x10: top 0",
+"drive M3x10: top 1",
+"drive M3x10: top 2",
+"adjust: tighten the motor's shaft set screw through the key hole",
+"plug in the motor power lead",
+"plug in the encoder lead",
+"plug in the sensor lead",
+"plug in the servo lead",
+"fit frame screw M3x8 from the frame side into insert x0",
+"fit frame screw M3x8 from the frame side into insert x1",
+"fit frame screw M3x8 from the frame side into insert y0",
+"fit frame screw M3x8 from the frame side into insert y1",
+"adjust: set the sensor zero in software"
 ]
 }

@@ -21,13 +21,13 @@ X0,Z0=60,H-60
 def sx(v): return X0+v*S
 def sz(v): return Z0-v*S
 def cuts(p):
-    x0,x1,*_=bb(p); 
-    if p["name"].startswith(("cap screw","leg","body","cap","side","crown","axis","wheel","axle","drive","motor","neck","bearing","deck:ring","deck:lip","inner","clamp","top:motor")): return x0<A+17.6 and x1>A-17.6
-    return x0<=A+0.01<=x1
+    x0,x1,*_=bb(p)
+    if p["name"].startswith(("motor","servo case","servo pinion","neck","side","crown","axis","wheel","axle","drive","bearing","deck:ring","deck:lip","inner")): return x0<A+8 and x1>A-8
+    return x0<=A+0.3 and x1>=A-0.3 or p["name"].startswith("fork+") and x0<A+10
 for p in P:
     x0,x1,y0,y1,z0,z1=bb(p)
     xc=(x0+x1)/2
-    if not cuts(p) and p["name"] not in ("wheel",): continue
+    if not cuts(p): continue
     if p["shape"]=="tube" and p.get("axis","z")=="z":
         yc=p["at"][1]; R=p["d"]/2; r=p["hole"]/2
         for a,b in ((yc-R,yc-r),(yc+r,yc+R)): rect(sx(a),sz(z1),(b-a)*S,(z1-z0)*S,col[p["group"]])
@@ -38,8 +38,11 @@ for v in (0,100): o.append(f'<line x1="{sx(v)}" x2="{sx(v)}" y1="{sz(240)}" y2="
 def label(px,py,tx,ty,t):
     o.append(f'<line x1="{px}" y1="{py}" x2="{tx}" y2="{ty-4}" stroke="#000" stroke-width="0.5"/><text x="{tx}" y="{ty}">{t}</text>')
 lx=sx(68)
-for (py,pz,ty,t) in [(A,227,226,"top 227 (motor plug)"),(A+8,165,170,"HD Hex, 4:1 cartridge, shaft down"),(A+2,112,128,"motor face 112, top plate"),(A+14,103,116,"neck gear = clamp collar"),(A+12,94,104,"two 6003 in the deck"),(A+2,88,92,"hex drive shaft in the hollow neck"),(A+28,72,80,"608s + m1 24:24 spur pair"),(A+31,56,62,"side shaft, third 608"),(A+24,48,49,"12T pinion on 30T crown"),(A+10,25,28,"wheel 60 x 25"),(A+17,30,14,"dead axle, two 608 in wheel")]:
-    label(sx(py),sz(pz),lx+ 40,sz(ty),t)
+for (py,pz,ty,t) in [(A,230,229,"top 230 (motor plug)"),(A+8,170,175,"HD Hex, 4:1 cartridge, shaft down"),(A+2,115,134,"motor face 115, top plate"),
+        (A+14,104,121,"neck gear, wedge screw"),(A+12,96,108,"two 6003 in the deck"),(A+5,82,95,"neck, part of both fork halves"),
+        (A+28,71,82,"608s + m1 24:24 spur pair"),(A+31,58,62,"side shaft, third 608"),(A+29,47,49,"12T pinion on 28T crown, floor under it"),
+        (A+30,36,37,"+y struts, one print with the neck"),(A+10,25,25,"wheel 60 x 25"),(A+17,30,13,"dead axle, two 608 in wheel")]:
+    label(sx(py),sz(pz),lx+40,sz(ty),t)
 o.append(f'<text x="{sx(0)}" y="{H-25}">SIDE: section through the steering axis (red), looking along x. Dashed: 100 mm square. Floor at 0.</text>')
 # top view
 TX,TY=W//2+90, 100+100*S
@@ -48,7 +51,7 @@ def ty(v): return TY-v*S
 order=[p for p in P if p["group"] not in ("fastener",)]
 for p in sorted(order,key=lambda p:bb(p)[5]):
     n=p["name"]
-    if n.startswith(("deck:slab","deck:ring","deck:lip","deck:sensor","body","cap","bearing","inner","top:")) : continue
+    if n.startswith(("deck:","fork","bearing","inner","top:")): continue
     x0,x1,y0,y1,z0,z1=bb(p)
     f=col[p["group"]]
     if p["shape"] in ("cyl","tube") and p.get("axis","z")=="z": o.append(f'<circle cx="{tx((x0+x1)/2)}" cy="{ty((y0+y1)/2)}" r="{p["d"]/2*S}" fill="{f}" fill-opacity="0.35" stroke="#333"/>')
@@ -61,6 +64,6 @@ o.append(f'<circle cx="{tx(A)}" cy="{ty(A)}" r="{math.hypot(60,25)/2*S}" fill="n
 o.append(f'<text x="{tx(0)}" y="{ty(0)+18}">outer corner (0,0); red circle: wheel sweep r 32.5</text>')
 for (px,py,qx,qy,t) in [(A,A,-2,113,"motor on the steering axis"),(62,72,30,108,"servo, shaft down"),(72,24,60,-12,"sensor gear, AS5600 above"),(12,62,0,103,"3 standoffs")]:
     o.append(f'<line x1="{tx(px)}" y1="{ty(py)}" x2="{tx(qx)+10}" y2="{ty(qy)}" stroke="#000" stroke-width="0.5"/><text x="{tx(qx)}" y="{ty(qy)}">{t}</text>')
-o.append(f'<text x="{tx(0)}" y="{ty(-22)}">TOP: deck and pod structure left out. Same scale as the side view.</text>')
+o.append(f'<text x="{tx(0)}" y="{ty(-22)}">TOP: deck, top plate and fork left out. Same scale as the side view.</text>')
 o.append("</svg>")
 open(O+"sketch.svg","w").write("".join(o))

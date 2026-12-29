@@ -1,31 +1,31 @@
 {
  "figures": {
-  "gearing": 9.048,
-  "k": 2.5,
-  "speed_mps": 1.667,
+  "gearing": 8.444,
+  "k": 2.333,
+  "speed_mps": 1.786,
   "n": 1.333,
   "t90_idle_s": 0.295,
-  "t90_driving_s": 0.403,
+  "t90_driving_s": 0.414,
   "holds_full_push": true,
   "design_play_deg": 0.637,
   "reading_deg": 1.355,
   "pointing_error_deg": 2.673,
   "outside_corner_mm": 0.0,
-  "square_mm": 100.0,
+  "square_mm": 100.001,
   "wheel_sweep_r_mm": 32.5,
   "wheel_edge_gap_mm": 5.0,
-  "height_mm": 227.0,
+  "height_mm": 230.0,
   "floor_gap_mm": 10.0,
-  "closest_moving_gap_mm": 0.5,
-  "printed_pieces": 18,
-  "bought_pieces": 58,
-  "bought_lines": 15,
-  "filament_g": 272.9,
+  "closest_moving_gap_mm": 0.0,
+  "printed_pieces": 16,
+  "bought_pieces": 61,
+  "bought_lines": 13,
+  "filament_g": 291.8,
   "steps": 84
  },
  "problems": [],
  "warnings": [
-  "S8: 227 high, wanted about 150",
-  "only 0.50 mm between leg -y and axis spur at 210 degrees"
+  "S8: 230 high, wanted about 150",
+  "only 0.00 mm between bearing 6003 high and inner spacer at 0 degrees"
  ]
 }
