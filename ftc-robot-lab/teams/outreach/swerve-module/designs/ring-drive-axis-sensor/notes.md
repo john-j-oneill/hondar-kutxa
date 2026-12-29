@@ -1,20 +1,21 @@
 # Notes
 
+## Scripts (run in this order, from this folder)
+gen.py (writes design.json, bodies.json), check_design.py, build.py (insertion paths, key access, full-tip gear size, set screws as they turn, each print in one piece), loads.py, sketch.py.
+
 ## Reasoning
-- Ring as a compound gear: small lower teeth for the pod pinion (k above 1), large upper gear above the pod where its size is free. The jackshaft gear cannot sit at pod-pinion height because the pinion orbits through it.
-- A ring riding a 6003 around the neck at pinion height would need R >= 21, pushing the side shaft outside 37 mm. Hence the bearing sits in the upper gear.
-- No pod cap: the second side-shaft bearing is below the crown pinion, in the right arm. This removed a part and let the ring go on from above.
-- Pod pinion has no screw: it is captive under the ring.
+- Ring as a compound gear: the jackshaft gear cannot sit at pod-pinion height because the pinion orbits through it.
+- The ring's 6003 sits below the two frame bearings. That lets them come down to z 87, which shortens the neck's lever from 106 to 87; with a solid neck printed lying this takes it from 135 N to about 270 N.
+- Belt straight from motor to ring (review's suggestion) cannot work here: the ring is at z 70 to 86, below the neck bearings. An upright 100 long motor with 10 floor gap has its output at z 116 or higher; shaft down, its body would end at z 186 or higher. The jackshaft carries the drive down.
+- Right wheel bearing set out into the crown's bore: axle at 660 N drops to 160 MPa.
+- The jack gear, jack pulley and motor pulley use set screws; the pod and crown pinions are captive.
 
-## Rejected
-- 5:1 cartridge (1.18 m/s, too slow). 3:1 works (2.14) but little torque.
-- Servo 30T (1:1.0): 0.346 s, no margin; flange screw clash. 40T: 0.295 s but holds_full_push fails (needs k 1.53).
-- Wheel 60 or 62: crown below 10 mm floor gap. 65 passes.
-- Belt straight from motor to the ring would drop the jackshaft, its two 608s and two gears/pulleys, but it is a different layout. Worth the coach knowing.
-
-## Worries
-- Part count and assembly steps are high; four set screws; the mid-print bearing.
-- Height 151.6, a little over "about 150".
-- Plan is exactly 100. A real motor plate or plug bigger than modelled breaks it.
-- The checker samples clashes every 15 degrees; a corner of the right arm once passed it while overlapping the motor between samples. I checked every 4 degrees with my own script. It also does not sweep rotating set screws on gears; checked by radius by hand.
-- Generator script: scratch folder gen.py (not kept in the repo).
+## Open
+- Neck margin over 250 N is small. A 6003's 17 bore fixes the neck size; more margin needs a shorter lever (no room found) or a stronger print material.
+- Axle at a 1320 N springy peak: 321 MPa, above the low yield figure.
+- No give for a 2.5 Nm snag.
+- Frame ledge with 4 inserts is not designed; it must leave room under each flange and pass the dk_col columns.
+- Plan 99.98 and floor gap 10.0: any bigger real plug or motor plate breaks them.
+- Not modelled: gear teeth (build.py grows gear discs by a module), tension slots, horn screws, zip-tie points, wires past the plugs.
+- check_design.py: no fault found. Its one warning is the pulley's clamp face on the upper neck bearing.
+- build.py moves parts on straight legs and tries a straight 60 long key; hands and belt looping are not checked.

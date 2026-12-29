@@ -1,30 +1,30 @@
 {
  "figures": {
-  "gearing": 9.4,
-  "k": 1.429,
-  "speed_mps": 1.711,
+  "gearing": 9.358,
+  "k": 1.445,
+  "speed_mps": 1.611,
   "n": 1.2,
   "t90_idle_s": 0.311,
-  "t90_driving_s": 0.551,
+  "t90_driving_s": 0.527,
   "holds_full_push": true,
   "design_play_deg": 1.5,
   "reading_deg": 1.196,
   "pointing_error_deg": 2.846,
   "outside_corner_mm": 0,
-  "square_mm": 100.0,
-  "wheel_sweep_r_mm": 34.355,
-  "wheel_edge_gap_mm": 3.645,
-  "height_mm": 151.6,
+  "square_mm": 99.978,
+  "wheel_sweep_r_mm": 32.5,
+  "wheel_edge_gap_mm": 5.5,
+  "height_mm": 144.4,
   "floor_gap_mm": 10.0,
   "closest_moving_gap_mm": 0.0,
   "printed_pieces": 17,
-  "bought_pieces": 69,
-  "bought_lines": 19,
-  "filament_g": 196.3,
-  "steps": 95
+  "bought_pieces": 59,
+  "bought_lines": 18,
+  "filament_g": 191.6,
+  "steps": 92
  },
  "problems": [],
  "warnings": [
-  "only 0.00 mm between brg_neck_up and neck_pulley_hub at 0 degrees"
+  "only 0.00 mm between brg_neck_up and npu_hub at 0 degrees"
  ]
 }

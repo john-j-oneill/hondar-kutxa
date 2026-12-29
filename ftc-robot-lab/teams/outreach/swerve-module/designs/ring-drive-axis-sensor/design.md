@@ -1,78 +1,75 @@
 # ring-drive-axis-sensor
 
-Number marks: S sourced, C computed, A assumed. Sizes in mm.
+Number marks: S sourced, C computed, A assumed. Sizes in mm. Strengths as the review assumed them (A): PETG 50 MPa along the layers, 30 across; hex yield 205 MPa; M3 preload 500 N.
 
 ## How it works
 
-An upright HD Hex (one 4:1 cartridge) turns a jackshaft by a 160 belt, and the jackshaft's gear turns a ring gear that spins about the steering axis on the pod's neck. The ring drives a pod pinion, a 5 mm hex side shaft and a crown gear on the wheel's face. The pod's neck rises through the ring into two 6003s in the fixed deck and carries the steering pulley and the magnet, so the AS5600 reads the pod's own angle on the axis, and an MG995 turns that pulley through a second 160 belt.
+An upright HD Hex (one 4:1 cartridge) turns a metal jackshaft by a 200 belt, and the jackshaft's gear turns a ring gear that spins about the steering axis around the pod's neck. The ring drives a pod pinion, a 5 hex side shaft and a crown gear on the wheel's face. The neck rises through the ring into two 6003s in the fixed deck and ends in the steering pulley and magnet, so the AS5600 reads the pod's own angle on the axis, while an MG995 turns the pulley through a 160 belt.
 
 ## Drive path
 
 | Stage | Ratio (C) | Held by | Load taken by |
 |---|---|---|---|
-| Motor, 76:21 cartridge | 3.62 (S) | Deck top plate, 4 x M3x8, slotted | Motor's own bearings, including belt pull |
-| Belt 20T:20T, 60 centres | 1 | 5 hex stub in the motor socket, boss set screw | |
-| Jackshaft (metal, 51 mm) | - | Two 608s in the deck, inner races trapped between gear and pulley, both set-screwed | Lower 608: gear force. Upper: belt pull |
-| Jack 22T to ring 40T, m1.25 | 1.82 | | |
-| Ring (40T + 24T, one print) | - | One 6003 on the neck, dropped in mid-print, held by printed lips both ways | Ring's radial and tilting loads |
-| Ring 24T to pod pinion 15T | 0.625 | | |
-| Side shaft (metal, 51 mm) | - | 608 A in the pod deck, 608 C in the right fork arm, either side of the crown pinion | A and C share the pinion forces; pod pinion overhangs A by 9 mm |
-| Crown pinion 14T to crown 32T | 2.29 | Set screw on the shaft | Separating force into the wheel's 608s |
-| Wheel axle (5 hex, 40) | - | Blind sockets in both fork arms; two 608s in the wheel | Weight and knocks |
+| Motor, 76:21 cartridge | 3.62 (S) | Deck top plate, 4 x M3x8 in slots | Motor's own bearings |
+| Belt 200, 40T:40T | 1 | 5 hex stub in the motor socket, boss set screw | 30 N at stall |
+| Jackshaft (metal, 67) | - | Two 608s in the deck, both pulley and gear set-screwed | Lower: gear force. Upper: belt pull |
+| Jack 19T to ring 34T, m1.25 | 1.79 | | |
+| Ring, 34T + 23T, one print | - | One 6003 on the neck, pressed in from above | Ring's radial and tilting load; can sag 0.5 onto the pod pinion's cap |
+| Ring 23T to pod pinion 16T | 0.70 | | |
+| Side shaft (metal, 30) | - | Pod pinion in 608 A, crown pinion under 608 B, both in the fork deck | B takes about 120 N, A 70 N; no screws, both pinions are captive |
+| Crown pinion 13T to crown 27T, 6 face | 2.08 | Turns on a post of the right arm | Separating force into the wheel's 608s |
+| Wheel axle (5 hex, 48) | - | Sockets in both arms, set screw; two 608s in the wheel | The right 608 sits 4.5 further out, inside the crown, to shorten the axle's lever |
 
-Overall 9.4:1 (C); 1.71 m/s at 80 % of free speed (C). Reduction after the crossing k = 1.43 (C); holding a full push needs 1.38 at this steering ratio (C).
-
-Steering the pod with the motor held turns the wheel 0.70 rev per pod rev (C). Code must add 6.6 motor revs per pod rev.
+Overall 9.4:1; 1.61 m/s at 80 % of free speed (C). Reduction after the crossing k = 1.45; a full push needs 1.38 (C). Steering with the motor held turns the wheel 0.69 rev per pod rev: code adds 6.5 motor revs per pod rev (C).
 
 ## Steering path
 
-MG995 spline, horn, 36T pulley, 160 belt (47.0 centres), 30T pulley keyed to the neck (D flat) and clamped by one M3x50 that goes up the neck from below into an insert in the pulley. Ratio 1:1.2 (C). The neck runs in two 6003s 13.5 mm apart (C). Wheel load goes up: arms, pod deck, neck shoulder, ring-bearing inner race, printed spacer, lower 6003, deck lip. The servo screws to two deck ledges through slots (tension).
+MG995, horn (four screws), 36T pulley, 160 belt (47.0 centres), 30T pulley in which a 10 x 10 socket, 5 deep, sits on the neck's square. A set screw in a groove holds it down. Ratio 1:1.2 (C). The neck runs in two 6003s, 20 between centres. Upward wheel load: arms, fork deck, neck shoulder, ring bearing's inner race, spacer, lower 6003, deck lip. The pod's own weight hangs on the pulley's set screw. A printed bridge holds the AS5600 2.0 above the magnet.
 
-Sensor: a printed bridge on the deck holds the board over the magnet, gap 2.45 mm (C). Nothing geared sits between wheel fork and magnet.
+## Main sizes (C)
 
-## Main sizes
+- Wheel 60 x 25, sweep radius 32.5; axis 38 from both outer edges; edge gap 5.5.
+- Plan 99.98 x 99.98 (no spare), height 144.4, floor gap 10.0 (no spare).
+- Smallest running gap of a turning part to the motor: 1 or more.
 
-- Wheel 64 x 25 (PETG hub, TPU tyre), sweep radius 34.4; axis 38 from both outer edges; edge gap 3.6 (C).
-- Plan 100.0 x 100.0 (C), no spare: motor hex and its corner set it. Height 151.6 (C). Floor gap 10.0 (C), set by the crown teeth and motor plugs: no spare.
-- Turning parts stay within 36.4 of the axis; closest to a fixed part 0.93 mm (right arm to motor corner), swept every 4 degrees (C).
-- Belt tension travel: motor about +/-0.7, servo about +/-1 (A).
+## Assembly order (92 steps, listed in design.json; paths checked by build.py)
 
-## Assembly order
-
-1. Print. Pause the ring for its 6003. Set 13 inserts. Cut 4 shafts from three 75 mm (S). Solder the sensor lead.
-2. Right arm: 608 C, crown pinion. Press 608 A into the pod deck from below. Push the arm up into the deck (journal into A, lip under A), 2 screws. Drop the side shaft through, set screw the crown pinion, put the pod pinion on top.
-3. Slide the ring down the neck into the pod pinion; spacer.
-4. Deck: 6003s from below and above; jack 608s, jack gear, shaft, set screw. Lower the deck onto the neck (second spacer between the 6003s) and into the ring gear. Jack pulley. Neck pulley, then the M3x50 from below. Magnet.
-5. Wheel (two 608s, tyre) and axle onto the right arm; slide the left arm in; 2 screws from above at 29 mm radius (turn the pod so the driver misses the deck ribs).
-6. Motor stub and set screw first, then motor, pulley, servo, belts, tension, sensor bridge.
+1. Cut 4 shafts (from three 75), solder the sensor lead, set 13 inserts (4 in the frame ledge).
+2. Fork: 608 A from above, 608 B in from the right and up. Wheel (two 608s, sleeves, tyre) up between the arms, axle from the right, set screw.
+3. Crown pinion from the right onto its post, side shaft down through A and B into it, pod pinion on top. 6003 into the ring; ring down the neck into the pinion; thin spacer.
+4. Deck on the bench: 6003 from below, 10 spacer from above, 6003 from above, two jack 608s, jack gear and shaft, set screw. Lower the deck onto the neck and ring.
+5. Jack pulley, neck pulley, magnet. Motor (stub and boss screw first) up under the plate, pulley. Servo from above, both belts, tension, sensor bridge, plugs.
 
 ## Bolting to the frame
 
-Four flanges under the inner faces at (x, y) = (97.2, 3), (97, 57.2), (3, 97), (50, 97), tops at z 101. The module goes up into the frame from below; four M3x12 from below into inserts in a frame ledge over the flanges. Wheel loads push the flanges into the ledge, not against the screws. Pads on the x = 100 and y = 100 faces (z 107 to 129) bear on the frame for corner knocks.
+The module drops in from above. Four flanges, tops at z 126, sit on a frame ledge (top z 118) at (x, y) = (68, 6), (94.5, 58), (5, 94.9), (49, 94.9); four M3x12 go down into inserts in the ledge, so the top stays open. A 3 x 3 lug under each flange and face pads at x = 100 and y = 100 locate it. Walls round each hole are 2.2 or more. The ledge itself is not designed.
 
-## Knock loads (A: PETG 50 MPa in plane, 30 across layers; 303 hex yield 205 to 415)
+## Knock loads (loads.py; all on assumed strengths)
 
-| Case | Sum (C) | Result |
-|---|---|---|
-| 660 N up, axle, each side | 330 N x 4 mm = 1.3 Nm; hex Z 13 mm3 = 102 MPa, 204 at peak | Holds, little margin if the steel is soft |
-| 660 N, neck shoulder (19 on 16.9) | 59 mm2 = 11 MPa, 22 peak | Holds |
-| 660 N, lower 6003 axial | 1.3 kN peak against about 1.6 kN (A) | Holds |
-| 2000 N corner | diagonal rib 9 x 23.5 = 9.5 MPa; to the frame by the two face pads | Holds on paper if the frame bears on both pads |
-| Side force at the floor (not a coach load) | neck Z 473 mm3, arm 110 mm: 30 MPa at about 130 N | **A kick of 250 N on the wheel would break the neck** |
-| Snag, 2.5 Nm about the axis (duty.md) | 2.1 Nm at the servo against about 1 Nm stall | **No give or stop: servo takes it** |
+| Case | Result (C) |
+|---|---|
+| **250 N sideways, neck** (weakest) | 46 MPa just under the lower 6003 (z 87), 48 at its middle: **breaks at about 260 to 270 N**, printed lying down. Printed upright it would break at 164 N |
+| 250 N, axle / right arm / left arm | yield or break at about 500 / 425 / 550 N |
+| 250 N, bearings | neck 6003s 1.4 and 1.15 kN radial (static about 3.2); wheel 608s 0.33 kN radial, one takes 250 N axial (C0 1.37) |
+| 250 N, frame | worst screw 432 N of 500 preload: stays shut. Friction 600 N against 250 N shear. Flange columns up to 29 MPa |
+| 660 N up through the wheel | axle 160 MPa; screw 451 N; neck shoulder 10 MPa. At a 1320 N springy peak the axle sees 321 MPa (yield 205 to 415) |
+| 2000 N at the corner | walls 11 MPa, corner rib 7; the face pads bear on the frame. Ring squash of the bearing housing not analysed |
+| Gear teeth, motor stall | 10 to 30 MPa |
+| Snag, 2.5 Nm about the axis | 2.1 Nm at a servo that stalls near 1: **no give or stop** |
+
+## Print orientation
+
+Fork lying on its left side face, so the neck and arms have their layers along them. It needs supports under the neck, which is a bearing seat: clean it up. Deck top face down, supports under the servo ledges. Gears and pulleys flat. Overhangs are not checked.
 
 ## Unproven, worst first
 
-1. **Crown teeth.** 4 mm of contact, m1.25 PETG. At motor stall about 49 N, 39 MPa (Lewis, A); at wheel slip about 29 MPa. Test: print crown and pinion, run on the motor against a brake, 10 minutes at 8.5 A limit and at a lower limit.
-2. **Sensor centring.** D4 passes only with the magnet within 0.25 of the chip; it passes through pulley, neck, two bearings, deck, bridge and board (about 0.3 RSS, A). Test: log the AS5600 while turning the pod by hand against a printed protractor.
-3. **Ring on one 6003.** Its two meshes are 20 mm apart and can tilt it. Test: print ring, neck and both pinions; load by hand and look at the mesh.
-4. **Neck in bending**, printed upright across layers. Test: pull sideways at the axle with a spring scale to 100 N.
-5. **Belts.** Drive belt sees about 60 N at motor stall (C) against about 26 N working (S); short tensioner travel. Test: stall the wheel with the current limit set.
-6. **MG995.** Speed, play and slowest steady speed. Steering: 90 degrees in 0.31 s idle, 0.55 s against drive (C); design play 1.5 degrees plus servo play x 1.2.
-7. **Thin walls.** Right arm's C seat (1 mm), frame flanges (about 1 mm round the hole), motor corner gap 0.9, jack set-screw head 0.15 from a bearing: print and check before the full module.
+1. **Neck in sideways bending**, only 4 to 9 % over 250 N. Test: print the fork, hold the neck in two 6003s, pull at floor height with a luggage scale to 300 N.
+2. **Frame joint**, only 10 to 14 % under an assumed preload. Test: flange and ledge coupon, pull to 450 N, watch for lifting.
+3. **Gears and ring on one 6003**: tilt between two meshes. Test: print ring and both pinions, run against a brake.
+4. **Sensor centring** within 0.25 through pulley, neck, bearings, deck and bridge. Test: log the AS5600 while turning the pod by hand. Under 250 N the magnet shifts about 0.4, then returns.
+5. **Belts**: drive 30 N at stall against 26 working; tension travel about +/-1 (A, slots not modelled).
+6. **MG995**: speed, play, slowest speed. 90 degrees in 0.31 s idle, 0.53 s against drive (C).
 
-## Figures (check_design.py: 0 problems)
+## Figures (check_design.py: 0 problems; build.py: 0 problems)
 
-17 printed pieces (15 designs), 69 bought, 19 lines, 95 steps, about 196 g and 3.6 h of printing (A, volume at 12 mm3/s). Priced parts about $85 (S prices); sensor board, shafts, inserts, screws and cable unpriced. Reading error 1.2 degrees, pointing error 2.85 degrees (C from A inputs).
-
-Not modelled: gear teeth above pitch diameter, printed tongues and D flats, zip-tie points, wires beyond the plug stubs. Set screws run past the insert's end to the shaft flat. The deck prints top face down, with removable supports under the servo ledges.
+76 pieces (17 printed, 59 others, 18 lines), 92 steps, about 192 g and 3.5 h of printing (A). Priced parts about $85. Design play 1.5 deg, reading error 1.2, pointing error 2.85 (C from A inputs).
