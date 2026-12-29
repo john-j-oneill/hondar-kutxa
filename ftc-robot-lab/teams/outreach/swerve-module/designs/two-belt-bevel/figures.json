@@ -1,0 +1,30 @@
+{
+ "figures": {
+  "gearing": 9.655,
+  "k": 3.333,
+  "speed_mps": 1.562,
+  "n": 1.154,
+  "t90_idle_s": 0.318,
+  "t90_driving_s": 0.38,
+  "holds_full_push": true,
+  "design_play_deg": 1.385,
+  "reading_deg": 1.419,
+  "pointing_error_deg": 2.977,
+  "outside_corner_mm": 0,
+  "square_mm": 100.0,
+  "wheel_sweep_r_mm": 32.5,
+  "wheel_edge_gap_mm": 3.5,
+  "height_mm": 151.0,
+  "floor_gap_mm": 16.0,
+  "closest_moving_gap_mm": 0.0,
+  "printed_pieces": 18,
+  "bought_pieces": 77,
+  "bought_lines": 18,
+  "filament_g": 179,
+  "steps": 106
+ },
+ "problems": [],
+ "warnings": [
+  "only 0.00 mm between 608 deck and centre pulley collar at 0 degrees"
+ ]
+}
