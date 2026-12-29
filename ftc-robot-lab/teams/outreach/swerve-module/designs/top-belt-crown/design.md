@@ -1,81 +1,82 @@
 # top-belt-crown: swerve module
 
-An upright motor at the module's inner corner drives a 200 mm belt across the top, a hex shaft down the steering axis, a spur pair, a short side shaft and a pinion on a crown gear printed on the wheel's face. A servo, shaft down, turns a gear on the pod's neck, and an AS5600 reads a second gear the same size as that one. The pod hangs from one 6003 in a middle deck; everything goes together with M3 and plain tools.
+An upright motor at the module's inner corner drives a 200 mm belt across the top, a hex shaft down the steering axis, a spur pair, a short side shaft and a pinion on a crown gear printed on the wheel's face. A servo, shaft down above the steering gears, turns a 17T gear on the pod's neck, and an AS5600 reads a second 17T gear. The pod's neck runs in one 6003 printed into the middle deck, and two pads on the pod's lid bear on that deck when the wheel is hit sideways.
 
-All sizes in mm. Figures from `figures.json` are **computed**; other numbers are marked. `design.json` and `sketch.svg` come from one script.
+mm, N, Nm. Figures are **computed** (`figures.json`, `loads.py`); strengths and fits are **assumed**. `gen.py` writes `design.json`; `build.py` plays the build order.
 
 ## Drive path
 
-| Step | Ratio | Held by | Loads taken by |
-|---|---|---|---|
-| Motor (one 5.23 cartridge), 5 hex stub in its socket, 40T pulley | 5.23 | Motor face, 2 x M3x8, slotted top deck | Gearbox bearings take belt pull |
-| 200 GT2 belt, centres 60, to 40T pulley | 1:1 | Motor slides in its slots: 2 mm in, 0.6 mm out | |
-| Central hex shaft, 84 long, on the steering axis | | 608 in the top deck (under the pulley), 608 in the pod's fork | Belt pull: top 608 |
-| Spur 20T on it to 18T on the side shaft (module 1.23) | 0.9 | Side shaft 23.4 off axis, 40 long, between two 608s (fork below, lid above) | Both 608s |
-| 12T pinion to 24T crown (module 1.5, face 6) | 2 | Pinion rests on a fork shelf; crown is part of the wheel | Crown's end thrust: wheel, sleeve, fork cheek |
-| Wheel 62 x 25 on two 608s on a fixed 5 hex axle, 40 long | | Fork cheeks, one M3x8 set screw | Robot weight: two 608s, axle, cheeks |
+| Step | Ratio | Held by |
+|---|---|---|
+| Motor (one 5.23 cartridge), 19.5 hex stub in its socket with the motor's set screw, 40T pulley | 5.23 | Motor face, 2 x M3x8 in slots |
+| 200 belt, centres 60, to 40T pulley; motor slides 2 in, 0.6 out | 1 | |
+| Central hex shaft 76.5 on the steering axis | | 608 in the top deck, 608 in the fork; rests on the fork, capped by the pulley, held down by the guard |
+| Spur 20T to 18T (module 1.23) | 0.9 | Side shaft 23.4 off axis, 40 long, two 608s (fork and lid) |
+| 12T pinion to 24T crown (module 1.5) | 2 | Pinion sits on a fork shelf |
+| Wheel 62 x 25 on two 608s, fixed 39 hex axle | | Fork cheeks, one M3x8 set screw |
 
-Total 9.42:1, 1.66 m/s on tiles. The reduction after the steering axis is 1.8, so steering also turns the wheel 0.56 turn per turn: code adds that back on the motor. A full push puts about 0.6 Nm on the pod, which the steering must hold.
+Total 9.42:1, 1.66 m/s on tiles. Reduction after the axis 1.8, so steering turns the wheel 0.56 turn per turn (code corrects it).
 
 ## Steering and sensing
 
-- MG995 (body at 45 degrees beside the belt), horn let into a 27T gear, to the 22T pod gear, module 1.5. Ratio 1.23, so 90 degrees takes 0.31 s at 62 rpm with drive idle (0.37 s at 50, 0.26 s at 77) and 0.47 s cruising.
-- Neck, pod gear and 6003 seat are one print. Three M3x20 clamp the 6003's inner ring between neck and lid; flats on the neck carry torque. The lid sits on two posts with tongues and two M3x18 on the fork.
-- Weight goes floor, wheel, axle, fork, lid, 6003 inner ring, lip in the middle deck. The 6003 can drop 1 mm when lifted and is stopped by the pod gear.
-- Sensor gear: 22T, on its own 608, magnet on top, AS5600 board on a bridge above (gap 1.5). Two lugs on the bridge stop it lifting. One reading per wheel angle.
-- Design play 0.69 degrees (servo's own play not included: assumed 1.5, so 1.8 at the wheel). Reading error 1.38. Pointing error 2.65.
+- MG995, horn screwed into a 19T gear, to the 17T pod gear, module 2, face 8. Ratio 1.12: 90 degrees in 0.32 s idle at 62 rpm (0.39 s at 50), 0.46 s cruising.
+- Neck and pod gear are one print. Three M3x20 clamp the 6003's inner ring between neck and lid. The lid's four posts sit 1.5 deep in the fork deck, four M3x18.
+- The 6003 is dropped into the middle deck at a print pause (11.2 mm) and lipped both sides (1.2 and 1.5), so it is held both ways.
+- Sensor gear on its own 608 with the magnet in its top. The AS5600 board hangs from the top deck by two M3x6, gap 1.5; two pins from the top deck stop the gear lifting. One reading per wheel angle.
+- Design play 0.67 degrees (servo's own, assumed 1.5, adds 1.7). Reading error 1.37. Pointing error 2.55.
 
-## Main sizes
+## Sizes and counts
 
-Square 100.0; axis 35.75 from both outer edges; wheel sweep radius 33.4, pod reach 35.75. Height 151.5 (S8 "about 150"). Lowest non-wheel point 10.0 (motor plugs; the crown, part of the wheel, also reaches 10.0). Levels: fork 63 to 71, spurs 72 to 79, lid 80 to 89, middle deck 90 to 100, steering gears 101 to 108, top deck 125 to 132, belt 134 to 140.
+Square 100.0; axis 35.75 from both outer edges; wheel sweep 33.4; height 153.5 (S8 "about 150": the 43 servo sits above the gears; a 39 body gives 149.5). Lowest non-wheel point 10.0. Levels: fork 63 to 71, spurs 72 to 79, lid 80 to 88, middle deck 88.8 to 101.5, steering gears 102 to 110, top deck 125 to 132, belt 134 to 140, guard 143.5 to 146.5.
 
-16 printed parts (about 228 g, **assumed** fill; about 4 h at 12 mm3/s), 74 bought pieces counting screws and inserts, 99 steps.
-
-**Bought:** HD Hex with one cartridge, MG995-360, AS5600, 6 x 2.5 magnet, 7 x 608, 1 x 6003, 200 belt, 2 x REV 90 mm hex shaft (cut to 84; 40 + 40), cut REV cable, 26 inserts, 4 washers. The 25 mm motor stub comes from the motor kit's shaft. **Screws:** M3x6 x4, x8 x13, x10 x6 (frame), x18 x2, x20 x3.
+**90 pieces** (16 printed, about 253 g and 5 h, and 74 bought), **109 steps**. Bought: HD Hex with one cartridge, its stub, MG995, AS5600, magnet, 7 x 608, 6003, 200 belt, 3 cut shafts from two 90 bars, 3 cables, 26 inserts, screws M3x6 x2, x8 x9, x10 x8 (frame), x18 x4, x20 x5.
 
 ## Assembly
 
-Blind joints: insert plus threadlocker. The full list is `steps` in `design.json`.
+`design.json` lists all 109 steps. `build.py` moves 74 parts and screws along their paths, runs a 4 mm key 60 long onto each of the 20 module screws and slides the motor: no problems. Frame screws are not modelled.
 
-1. Cut shafts, set inserts, solder the sensor cable, glue the magnet, fit the tread.
-2. Wheel: two 608s, then the sleeve from the crown side. Fork: two 608s from above.
-3. Lift the wheel into the fork, push the axle in from the crown side, tighten its set screw.
-4. Slide the pinion in along the shelf into the crown teeth. Set the side spur, drop the side shaft through it into the pinion, set the central spur.
-5. Press the upper 608 into the lid, lower the lid on, two screws.
-6. Middle deck: sensor 608 and sensor gear; 6003 from below. Neck down through the 6003 into the lid, three screws.
-7. Sensor board to bridge, bridge to posts.
-8. Top deck on the bench: horn and gear on the servo, servo, top 608, motor.
-9. Central shaft down into the central spur; lower the top deck (servo gear meshes), four screws.
-10. Loop the belt over both pulleys and push them on, set screws, slide the motor out, tighten.
+1. Cut shafts, solder the sensor cable, glue the magnet, fit the tread.
+2. Wheel: two 608s and the sleeve. Fork: inserts, two 608s. Lift the wheel in, push the axle in, set screw.
+3. Pinion along the shelf, side spur, side shaft, central spur. Press the upper 608 into the lid; lid on, four screws.
+4. Print the middle deck, pause, drop in the 6003. Sensor 608 and gear. Bring the pod up underneath, put the neck down through the 6003, three screws.
+5. Top deck on the bench: AS5600, top 608, servo from below (two screws), **then** horn and gear onto the spline, then the motor.
+6. Central shaft down the neck; top deck on, four screws. Push on pulleys, belt, tension. Guard, two screws. Plugs.
+7. Adjust: pod turns free with no more than a paper's gap at the lid pads; store sensor zero.
 
-Insertion paths for the wheel, axle, pinion, side spur, lid and top deck were swept by script against the parts already in place: no overlap.
+**Print:** wheel crown up; fork deck top down; neck gear down; middle deck underside down; top deck top down; lid top down with open support under its plate (under 2 deep); side spur needs open support under its teeth. Chamfer small overhangs.
 
-**Print:** wheel crown up; fork deck top down (shelf is a bridge); neck gear down; lid top down with a little open support under its 1 mm centre step; middle deck flat; top deck and bridge top down; pinion and pulleys hub up; side spur needs open support under its teeth. No pauses. Chamfer the small overhangs (wall bosses, axle pad, wall groove).
+**Frame:** the two inner faces (x = 100, y = 100) each take 4 x M3x10 from the frame side into inserts at z 93 and 119, with a frame tongue 2 deep in a groove at z 103 to 107. The frame is not designed.
 
-## Frame joint
+## Loads
 
-The frame wraps the two inner faces (x = 100, y = 100). A frame tongue 2 deep sits in a groove in each module wall (z 103 to 107), and 3 x M3x10 per face, driven from the frame side, go into inserts at z 95 (two) and z 115 (one). The module comes off with 6 screws and three plugs. The frame is not designed.
+PETG 50 along layers, 30 across; hex yield 205; screw preload 500.
 
-## Knocks (computed by hand formulae; strengths assumed)
+**250 N sideways at the floor, either way, any wheel angle.** The force runs along the axle, so it only tips the pod and module about one axis. Capacities, lowest first:
 
-- **2,000 N at the corner:** the middle deck and walls are flush with both outer edges, so they take it, 2.3 mm before the wheel. About 550 mm2 of deck beside the 6003: under 4 MPa, bearing on the frame.
-- **660 N up through the wheel:** 608s 384 and 276 N (static rating 1,370, sourced). Axle 1.5 Nm, 115 MPa against 205 assumed minimum yield (230 at a 1,320 N peak: may bend). Lid bears straight on the 6003's inner ring (rating 3,250, sourced). Deck lip shear 6 MPa.
-- **Frame:** 42 Nm about one face with a 20 mm screw couple is 1,060 N on each lower insert if one face takes it all, 530 if both share (second-hand pull-out 1,170).
-- **Gear teeth:** crown 21 MPa at motor stall, spur 15. Steering teeth 44 MPa in a 2.5 Nm snag (about PETG's strength) and break at the 8 Nm high case; that snag also back-drives the servo at 3.1 Nm, over its stall.
-- **Current:** a wheel slipping at friction 0.9 needs about 7 A per motor, 28 A for four, against a 20 A fuse: limit current in code.
+| What gives | N |
+|---|---|
+| Frame joint opens (one face taking it all) | 387 |
+| Lid plate between pads and posts | 391 |
+| Axle yields (seats mid-hole; 685 if it bears at the faces) | 447 |
+| Neck-to-lid joint opens | 482 |
+| Fork legs, +y cheek | 501 |
+| 6003 axial, lid pad roots, lower lip, -y cheek | 522 to 546 |
+| Lid-to-fork joint opens | 648 |
+
+**This rests on the lid pads.** They sit 0.1 under the deck, 30.5 from the axis, and take the tipping as a push of 780 N at 250 N, leaving the 6003 to hold the pod central. If they did not touch, the neck-to-lid joint would open at about **180 N** (16.5 Nm): a 17 mm printed neck cannot do this alone. They touch after 11 arc minutes of tilt. The bearing's tilt stiffness is not known here, so this is the first thing to test.
+
+- **2,000 N corner:** deck and walls are flush with the outer edges, 2.3 outside the wheel; under 4 MPa in the deck.
+- **660 N up:** axle 103 to 166 MPa; at a 1,320 N peak 205 to 331, so it may bend. 6003 top lip 25 MPa at 1,320.
+- **2.5 Nm snag:** steering teeth 30 MPa; the servo sees 2.8 Nm, over its stall. At 8 Nm the teeth break (97 MPa).
+- **Current:** about 28 A for four motors at wheel slip against a 20 A fuse: limit in code.
 
 ## Unproven, worst first
 
-1. **Printed crown and pinion**, 10 to 20 mm above the floor at the bottom of the turn, carrying grit up to the mesh. Test: print the pair with the axle 0.3 off each way, run at 1 Nm with tile dust for 2 h.
-2. **One 6003 holds the whole pod's tilt.** A 30 N side force is about 2.8 Nm on it. Tilt shifts no sensor part but may wobble the wheel and load the gears. Test: print neck, lid, fork and deck; pull sideways at the floor and measure.
-3. **Steering gears and servo in a snag** (above). Test: clamp the servo, twist the pod with a spring scale until something gives.
-4. **Servo speed, play and creep** (62 rpm and 1.5 degrees assumed; D13 needs about 9 rpm creep). Test: MG995 on the Servo Hub, logged with the AS5600.
-5. **Thin printed walls:** 1.1 at the hex journals in 608s, 0.8 to 1.0 beside the neck screws. Test: coupons, torqued to 0.5 Nm and clamped.
-6. **Guessed sizes:** servo ears, horn and height; AS5600 holes. Measure before CAD.
+1. **Lid pads against the single 6003** (above). Test: print middle deck, neck, lid and fork; pull sideways at the floor to 250 N with a spring scale, watching the neck joint.
+2. **Printed crown and pinion** 10 to 20 above the floor, carrying grit. Test: axle 0.3 off each way, 1 Nm, tile dust, 2 h.
+3. **6003 caught mid-print**, and the lips over it. Test: coupon of the seat alone.
+4. **Servo speed, play, creep and snag.** Test: MG995 on the Servo Hub, logged with the AS5600.
+5. **Magnet centring** rides on two screwed joints (top deck to walls, board to deck) against 0.25 wanted. Test: log the reading over a full turn.
+6. **Guessed sizes:** servo ears, horn, height; AS5600 holes.
 
-## Left open
-
-- Floor clearance has no margin for tread squash (S6).
-- The belt and top gears are open to fingers; no guard.
-- Zip-tie points and wire openings (A6) and print coupons are not drawn.
-- The pulley and axle set screws run past the far end of their inserts (J6).
+**Open:** no floor margin for tread squash; no zip-tie points or print coupons; belt guarded on top only and steering gears open at the sides; the axle set screw runs past its insert (J6).
