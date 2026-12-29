@@ -1,0 +1,6437 @@
+{
+ "layout": "top-belt-crown",
+ "wheel": {
+  "d": 62.0,
+  "width": 25.0
+ },
+ "axis": [
+  35.75,
+  35.75
+ ],
+ "cartridges": [
+  5.23
+ ],
+ "drive": [
+  {
+   "what": "200 GT2 belt 40:40",
+   "ratio": 1,
+   "side": "before"
+  },
+  {
+   "what": "spur gears 20:18 module 1.230",
+   "ratio": 0.9,
+   "side": "after"
+  },
+  {
+   "what": "crown 24 and pinion 12 module 1.5",
+   "ratio": 2.0,
+   "side": "after"
+  }
+ ],
+ "steer": [
+  {
+   "what": "servo gear 27T to pod gear 22T module 1.5",
+   "ratio": 1.2272727272727273,
+   "radius": 16.5,
+   "play": 0.2
+  }
+ ],
+ "sensor": {
+  "wheel_turns": 1,
+  "centring": 0.25,
+  "stages": [
+   {
+    "what": "pod gear to sensor gear 1:1",
+    "ratio": 1,
+    "radius": 16.5,
+    "play": 0.2
+   }
+  ]
+ },
+ "belts": [
+  {
+   "length": 200,
+   "teeth": [
+    40,
+    40
+   ],
+   "centre": 60.0
+  }
+ ],
+ "parts": [
+  {
+   "name": "wheel",
+   "group": "wheel",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    31.0
+   ],
+   "d": 62.0,
+   "len": 25.0,
+   "axis": "y",
+   "hole": 22,
+   "steers": true,
+   "ok_with": {
+    "wheel mid lip": "one printed part",
+    "wheel crown-side hub": "one printed part",
+    "crown teeth": "one printed part"
+   }
+  },
+  {
+   "name": "wheel mid lip",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    37.5,
+    31.0
+   ],
+   "d": 22,
+   "len": 14.5,
+   "axis": "y",
+   "hole": 19,
+   "steers": true,
+   "ok_with": {
+    "wheel": "one printed part",
+    "wheel crown-side hub": "one printed part",
+    "crown teeth": "one printed part"
+   }
+  },
+  {
+   "name": "wheel crown-side hub",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    50.0,
+    31.0
+   ],
+   "d": 25,
+   "len": 3.5,
+   "axis": "y",
+   "hole": 22,
+   "steers": true,
+   "ok_with": {
+    "wheel": "one printed part",
+    "wheel mid lip": "one printed part",
+    "crown teeth": "one printed part"
+   }
+  },
+  {
+   "name": "crown teeth",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    35.75,
+    49.938,
+    31.0
+   ],
+   "d": 42.0,
+   "len": 3.375,
+   "axis": "y",
+   "hole": 30.0,
+   "steers": true,
+   "ok_with": {
+    "wheel": "one printed part",
+    "wheel mid lip": "one printed part",
+    "wheel crown-side hub": "one printed part",
+    "crown pinion": "gear mesh"
+   }
+  },
+  {
+   "name": "wheel 608 -y",
+   "group": "bearing",
+   "shape": "tube",
+   "at": [
+    35.75,
+    26.75,
+    31.0
+   ],
+   "d": 22,
+   "len": 7.0,
+   "axis": "y",
+   "hole": 8,
+   "steers": true
+  },
+  {
+   "name": "wheel 608 +y",
+   "group": "bearing",
+   "shape": "tube",
+   "at": [
+    35.75,
+    48.25,
+    31.0
+   ],
+   "d": 22,
+   "len": 7.0,
+   "axis": "y",
+   "hole": 8,
+   "steers": true
+  },
+  {
+   "name": "axle sleeve",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    37.25,
+    31.0
+   ],
+   "d": 8,
+   "len": 29.0,
+   "axis": "y",
+   "hole": 5.8,
+   "steers": true,
+   "ok_with": {
+    "axle sleeve flange": "one printed part",
+    "wheel 608 -y": "sleeve fits the bearing bore",
+    "wheel 608 +y": "sleeve fits the bearing bore"
+   }
+  },
+  {
+   "name": "axle sleeve flange",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    52.25,
+    31.0
+   ],
+   "d": 11,
+   "len": 1.0,
+   "axis": "y",
+   "hole": 5.8,
+   "steers": true,
+   "ok_with": {
+    "axle sleeve": "one printed part"
+   }
+  },
+  {
+   "name": "axle",
+   "group": "shaft",
+   "shape": "hex",
+   "at": [
+    35.75,
+    39.25,
+    31.0
+   ],
+   "flats": 5,
+   "len": 40,
+   "axis": "y",
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "axle sits in hex holes of the fork cheeks",
+    "fork +y cheek": "axle sits in hex holes of the fork cheeks",
+    "fork axle pad": "axle sits in hex holes of the fork cheeks",
+    "fork pinion shelf": "axle sits in hex holes of the fork cheeks",
+    "fork leg l": "axle sits in hex holes of the fork cheeks",
+    "fork leg top l": "axle sits in hex holes of the fork cheeks",
+    "fork boss l": "axle sits in hex holes of the fork cheeks",
+    "fork leg r": "axle sits in hex holes of the fork cheeks",
+    "fork leg top r": "axle sits in hex holes of the fork cheeks",
+    "fork boss r": "axle sits in hex holes of the fork cheeks",
+    "fork -y deck": "axle sits in hex holes of the fork cheeks",
+    "fork centre seat": "axle sits in hex holes of the fork cheeks",
+    "fork centre floor": "axle sits in hex holes of the fork cheeks",
+    "fork side seat": "axle sits in hex holes of the fork cheeks",
+    "fork side floor": "axle sits in hex holes of the fork cheeks"
+   }
+  },
+  {
+   "name": "fork -y cheek",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    35.75,
+    20.25,
+    42.5
+   ],
+   "size": [
+    28.0,
+    5.0,
+    41
+   ],
+   "steers": true,
+   "ok_with": {
+    "fork +y cheek": "one printed part",
+    "fork axle pad": "one printed part",
+    "fork pinion shelf": "one printed part",
+    "fork leg l": "one printed part",
+    "fork leg top l": "one printed part",
+    "fork boss l": "one printed part",
+    "fork leg r": "one printed part",
+    "fork leg top r": "one printed part",
+    "fork boss r": "one printed part",
+    "fork -y deck": "one printed part",
+    "fork centre seat": "one printed part",
+    "fork centre floor": "one printed part",
+    "fork side seat": "one printed part",
+    "fork side floor": "one printed part"
+   }
+  },
+  {
+   "name": "fork +y cheek",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    35.75,
+    54.5,
+    33.9
+   ],
+   "size": [
+    34.0,
+    3.5,
+    23.8
+   ],
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "one printed part",
+    "fork axle pad": "one printed part",
+    "fork pinion shelf": "one printed part",
+    "fork leg l": "one printed part",
+    "fork leg top l": "one printed part",
+    "fork boss l": "one printed part",
+    "fork leg r": "one printed part",
+    "fork leg top r": "one printed part",
+    "fork boss r": "one printed part",
+    "fork -y deck": "one printed part",
+    "fork centre seat": "one printed part",
+    "fork centre floor": "one printed part",
+    "fork side seat": "one printed part",
+    "fork side floor": "one printed part"
+   }
+  },
+  {
+   "name": "fork axle pad",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    35.75,
+    58.25,
+    31.0
+   ],
+   "size": [
+    34.0,
+    4.0,
+    14
+   ],
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "one printed part",
+    "fork +y cheek": "one printed part",
+    "fork pinion shelf": "one printed part",
+    "fork leg l": "one printed part",
+    "fork leg top l": "one printed part",
+    "fork boss l": "one printed part",
+    "fork leg r": "one printed part",
+    "fork leg top r": "one printed part",
+    "fork boss r": "one printed part",
+    "fork -y deck": "one printed part",
+    "fork centre seat": "one printed part",
+    "fork centre floor": "one printed part",
+    "fork side seat": "one printed part",
+    "fork side floor": "one printed part"
+   }
+  },
+  {
+   "name": "fork pinion shelf",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    35.75,
+    59.5,
+    44.55
+   ],
+   "size": [
+    23.0,
+    6.5,
+    2.5
+   ],
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "one printed part",
+    "fork +y cheek": "one printed part",
+    "fork axle pad": "one printed part",
+    "fork leg l": "one printed part",
+    "fork leg top l": "one printed part",
+    "fork boss l": "one printed part",
+    "fork leg r": "one printed part",
+    "fork leg top r": "one printed part",
+    "fork boss r": "one printed part",
+    "fork -y deck": "one printed part",
+    "fork centre seat": "one printed part",
+    "fork centre floor": "one printed part",
+    "fork side seat": "one printed part",
+    "fork side floor": "one printed part"
+   }
+  },
+  {
+   "name": "fork leg l",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    21.5,
+    57.75,
+    53.15
+   ],
+   "size": [
+    5.5,
+    10.0,
+    19.7
+   ],
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "one printed part",
+    "fork +y cheek": "one printed part",
+    "fork axle pad": "one printed part",
+    "fork pinion shelf": "one printed part",
+    "fork leg top l": "one printed part",
+    "fork boss l": "one printed part",
+    "fork leg r": "one printed part",
+    "fork leg top r": "one printed part",
+    "fork boss r": "one printed part",
+    "fork -y deck": "one printed part",
+    "fork centre seat": "one printed part",
+    "fork centre floor": "one printed part",
+    "fork side seat": "one printed part",
+    "fork side floor": "one printed part"
+   }
+  },
+  {
+   "name": "fork leg top l",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    21.5,
+    55.5,
+    67.0
+   ],
+   "size": [
+    5.5,
+    14.5,
+    8
+   ],
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "one printed part",
+    "fork +y cheek": "one printed part",
+    "fork axle pad": "one printed part",
+    "fork pinion shelf": "one printed part",
+    "fork leg l": "one printed part",
+    "fork boss l": "one printed part",
+    "fork leg r": "one printed part",
+    "fork leg top r": "one printed part",
+    "fork boss r": "one printed part",
+    "fork -y deck": "one printed part",
+    "fork centre seat": "one printed part",
+    "fork centre floor": "one printed part",
+    "fork side seat": "one printed part",
+    "fork side floor": "one printed part"
+   }
+  },
+  {
+   "name": "fork boss l",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    19.0,
+    38.0,
+    67.0
+   ],
+   "size": [
+    8.5,
+    20.5,
+    8
+   ],
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "one printed part",
+    "fork +y cheek": "one printed part",
+    "fork axle pad": "one printed part",
+    "fork pinion shelf": "one printed part",
+    "fork leg l": "one printed part",
+    "fork leg top l": "one printed part",
+    "fork leg r": "one printed part",
+    "fork leg top r": "one printed part",
+    "fork boss r": "one printed part",
+    "fork -y deck": "one printed part",
+    "fork centre seat": "one printed part",
+    "fork centre floor": "one printed part",
+    "fork side seat": "one printed part",
+    "fork side floor": "one printed part"
+   }
+  },
+  {
+   "name": "fork leg r",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    50.0,
+    57.75,
+    53.15
+   ],
+   "size": [
+    5.5,
+    10.0,
+    19.7
+   ],
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "one printed part",
+    "fork +y cheek": "one printed part",
+    "fork axle pad": "one printed part",
+    "fork pinion shelf": "one printed part",
+    "fork leg l": "one printed part",
+    "fork leg top l": "one printed part",
+    "fork boss l": "one printed part",
+    "fork leg top r": "one printed part",
+    "fork boss r": "one printed part",
+    "fork -y deck": "one printed part",
+    "fork centre seat": "one printed part",
+    "fork centre floor": "one printed part",
+    "fork side seat": "one printed part",
+    "fork side floor": "one printed part"
+   }
+  },
+  {
+   "name": "fork leg top r",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    50.0,
+    55.5,
+    67.0
+   ],
+   "size": [
+    5.5,
+    14.5,
+    8
+   ],
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "one printed part",
+    "fork +y cheek": "one printed part",
+    "fork axle pad": "one printed part",
+    "fork pinion shelf": "one printed part",
+    "fork leg l": "one printed part",
+    "fork leg top l": "one printed part",
+    "fork boss l": "one printed part",
+    "fork leg r": "one printed part",
+    "fork boss r": "one printed part",
+    "fork -y deck": "one printed part",
+    "fork centre seat": "one printed part",
+    "fork centre floor": "one printed part",
+    "fork side seat": "one printed part",
+    "fork side floor": "one printed part"
+   }
+  },
+  {
+   "name": "fork boss r",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    52.5,
+    38.0,
+    67.0
+   ],
+   "size": [
+    8.5,
+    20.5,
+    8
+   ],
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "one printed part",
+    "fork +y cheek": "one printed part",
+    "fork axle pad": "one printed part",
+    "fork pinion shelf": "one printed part",
+    "fork leg l": "one printed part",
+    "fork leg top l": "one printed part",
+    "fork boss l": "one printed part",
+    "fork leg r": "one printed part",
+    "fork leg top r": "one printed part",
+    "fork -y deck": "one printed part",
+    "fork centre seat": "one printed part",
+    "fork centre floor": "one printed part",
+    "fork side seat": "one printed part",
+    "fork side floor": "one printed part"
+   }
+  },
+  {
+   "name": "fork -y deck",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    35.75,
+    20.75,
+    67.0
+   ],
+   "size": [
+    28.0,
+    6.0,
+    8
+   ],
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "one printed part",
+    "fork +y cheek": "one printed part",
+    "fork axle pad": "one printed part",
+    "fork pinion shelf": "one printed part",
+    "fork leg l": "one printed part",
+    "fork leg top l": "one printed part",
+    "fork boss l": "one printed part",
+    "fork leg r": "one printed part",
+    "fork leg top r": "one printed part",
+    "fork boss r": "one printed part",
+    "fork centre seat": "one printed part",
+    "fork centre floor": "one printed part",
+    "fork side seat": "one printed part",
+    "fork side floor": "one printed part"
+   }
+  },
+  {
+   "name": "fork centre seat",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    67.5
+   ],
+   "d": 25,
+   "len": 7,
+   "hole": 22,
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "one printed part",
+    "fork +y cheek": "one printed part",
+    "fork axle pad": "one printed part",
+    "fork pinion shelf": "one printed part",
+    "fork leg l": "one printed part",
+    "fork leg top l": "one printed part",
+    "fork boss l": "one printed part",
+    "fork leg r": "one printed part",
+    "fork leg top r": "one printed part",
+    "fork boss r": "one printed part",
+    "fork -y deck": "one printed part",
+    "fork centre floor": "one printed part",
+    "fork side seat": "one printed part",
+    "fork side floor": "one printed part"
+   }
+  },
+  {
+   "name": "fork centre floor",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    63.5
+   ],
+   "d": 25,
+   "len": 1,
+   "hole": 11,
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "one printed part",
+    "fork +y cheek": "one printed part",
+    "fork axle pad": "one printed part",
+    "fork pinion shelf": "one printed part",
+    "fork leg l": "one printed part",
+    "fork leg top l": "one printed part",
+    "fork boss l": "one printed part",
+    "fork leg r": "one printed part",
+    "fork leg top r": "one printed part",
+    "fork boss r": "one printed part",
+    "fork -y deck": "one printed part",
+    "fork centre seat": "one printed part",
+    "fork side seat": "one printed part",
+    "fork side floor": "one printed part"
+   }
+  },
+  {
+   "name": "fork side seat",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    59.125,
+    67.5
+   ],
+   "d": 24.4,
+   "len": 7,
+   "hole": 22,
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "one printed part",
+    "fork +y cheek": "one printed part",
+    "fork axle pad": "one printed part",
+    "fork pinion shelf": "one printed part",
+    "fork leg l": "one printed part",
+    "fork leg top l": "one printed part",
+    "fork boss l": "one printed part",
+    "fork leg r": "one printed part",
+    "fork leg top r": "one printed part",
+    "fork boss r": "one printed part",
+    "fork -y deck": "one printed part",
+    "fork centre seat": "one printed part",
+    "fork centre floor": "one printed part",
+    "fork side floor": "one printed part"
+   }
+  },
+  {
+   "name": "fork side floor",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    59.125,
+    63.5
+   ],
+   "d": 24.4,
+   "len": 1,
+   "hole": 11,
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "one printed part",
+    "fork +y cheek": "one printed part",
+    "fork axle pad": "one printed part",
+    "fork pinion shelf": "one printed part",
+    "fork leg l": "one printed part",
+    "fork leg top l": "one printed part",
+    "fork boss l": "one printed part",
+    "fork leg r": "one printed part",
+    "fork leg top r": "one printed part",
+    "fork boss r": "one printed part",
+    "fork -y deck": "one printed part",
+    "fork centre seat": "one printed part",
+    "fork centre floor": "one printed part",
+    "fork side seat": "one printed part"
+   }
+  },
+  {
+   "name": "central 608 lower",
+   "group": "bearing",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    67.5
+   ],
+   "d": 22,
+   "len": 7,
+   "hole": 8,
+   "steers": true
+  },
+  {
+   "name": "side 608 lower",
+   "group": "bearing",
+   "shape": "tube",
+   "at": [
+    35.75,
+    59.125,
+    67.5
+   ],
+   "d": 22,
+   "len": 7,
+   "hole": 8,
+   "steers": true
+  },
+  {
+   "name": "side shaft",
+   "group": "shaft",
+   "shape": "hex",
+   "at": [
+    35.75,
+    59.125,
+    66.25
+   ],
+   "flats": 5,
+   "len": 40,
+   "steers": true,
+   "ok_with": {
+    "crown pinion": "hex shaft in hex bore",
+    "pinion hub": "hex shaft in hex bore",
+    "side spur lower journal": "hex shaft in hex bore",
+    "side spur": "hex shaft in hex bore",
+    "side spur hub": "hex shaft in hex bore",
+    "side spur boss": "hex shaft in hex bore",
+    "side spur journal": "hex shaft in hex bore"
+   }
+  },
+  {
+   "name": "crown pinion",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    35.75,
+    59.125,
+    49.0
+   ],
+   "d": 21.0,
+   "len": 6.0,
+   "hole": 5.8,
+   "steers": true,
+   "ok_with": {
+    "pinion hub": "one printed part"
+   }
+  },
+  {
+   "name": "pinion hub",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    35.75,
+    59.125,
+    57.4
+   ],
+   "d": 10,
+   "len": 10.8,
+   "hole": 5.8,
+   "steers": true,
+   "ok_with": {
+    "crown pinion": "one printed part"
+   }
+  },
+  {
+   "name": "side spur lower journal",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    35.75,
+    59.125,
+    67.5
+   ],
+   "d": 8,
+   "len": 7,
+   "hole": 5.8,
+   "steers": true,
+   "ok_with": {
+    "side spur": "one printed part",
+    "side spur hub": "one printed part",
+    "side spur boss": "one printed part",
+    "side spur journal": "one printed part",
+    "side 608 lower": "journal in bearing bore"
+   }
+  },
+  {
+   "name": "side spur",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    35.75,
+    59.125,
+    75.5
+   ],
+   "d": 24.605,
+   "len": 7,
+   "hole": 5.8,
+   "steers": true,
+   "ok_with": {
+    "side spur lower journal": "one printed part",
+    "side spur hub": "one printed part",
+    "side spur boss": "one printed part",
+    "side spur journal": "one printed part"
+   }
+  },
+  {
+   "name": "side spur hub",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    35.75,
+    59.125,
+    71.5
+   ],
+   "d": 10.5,
+   "len": 1,
+   "hole": 5.8,
+   "steers": true,
+   "ok_with": {
+    "side spur lower journal": "one printed part",
+    "side spur": "one printed part",
+    "side spur boss": "one printed part",
+    "side spur journal": "one printed part"
+   }
+  },
+  {
+   "name": "side spur boss",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    35.75,
+    59.125,
+    79.5
+   ],
+   "d": 10.5,
+   "len": 1,
+   "hole": 5.8,
+   "steers": true,
+   "ok_with": {
+    "side spur lower journal": "one printed part",
+    "side spur": "one printed part",
+    "side spur hub": "one printed part",
+    "side spur journal": "one printed part"
+   }
+  },
+  {
+   "name": "side spur journal",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    35.75,
+    59.125,
+    83.5
+   ],
+   "d": 8,
+   "len": 7,
+   "hole": 5.8,
+   "steers": true,
+   "ok_with": {
+    "side spur lower journal": "one printed part",
+    "side spur": "one printed part",
+    "side spur hub": "one printed part",
+    "side spur boss": "one printed part",
+    "side 608 upper": "journal in bearing bore"
+   }
+  },
+  {
+   "name": "side 608 upper",
+   "group": "bearing",
+   "shape": "tube",
+   "at": [
+    35.75,
+    59.125,
+    83.5
+   ],
+   "d": 22,
+   "len": 7,
+   "hole": 8,
+   "steers": true
+  },
+  {
+   "name": "central journal",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    67.5
+   ],
+   "d": 8,
+   "len": 7,
+   "hole": 5.8,
+   "ok_with": {
+    "central spur hub": "one printed part",
+    "central spur": "one printed part",
+    "central 608 lower": "journal in bearing bore"
+   }
+  },
+  {
+   "name": "central spur hub",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    71.5
+   ],
+   "d": 10.5,
+   "len": 1,
+   "hole": 5.8,
+   "ok_with": {
+    "central journal": "one printed part",
+    "central spur": "one printed part",
+    "central 608 lower": "hub rests on the inner ring"
+   }
+  },
+  {
+   "name": "central spur",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    75.5
+   ],
+   "d": 27.066,
+   "len": 7,
+   "hole": 5.8,
+   "ok_with": {
+    "central journal": "one printed part",
+    "central spur hub": "one printed part",
+    "side spur": "gear mesh"
+   }
+  },
+  {
+   "name": "lid side seat",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    59.125,
+    83.5
+   ],
+   "d": 24.4,
+   "len": 7,
+   "hole": 22,
+   "steers": true,
+   "ok_with": {
+    "lid side roof": "one printed part",
+    "lid centre": "one printed part",
+    "lid ear l": "one printed part",
+    "lid post l": "one printed part",
+    "lid side web l": "one printed part",
+    "lid ear r": "one printed part",
+    "lid post r": "one printed part",
+    "lid side web r": "one printed part",
+    "lid tongue l": "one printed part",
+    "lid tongue r": "one printed part"
+   }
+  },
+  {
+   "name": "lid side roof",
+   "group": "printed",
+   "shape": "cyl",
+   "at": [
+    35.75,
+    59.125,
+    87.5
+   ],
+   "d": 24.4,
+   "len": 1,
+   "steers": true,
+   "ok_with": {
+    "lid side seat": "one printed part",
+    "lid centre": "one printed part",
+    "lid ear l": "one printed part",
+    "lid post l": "one printed part",
+    "lid side web l": "one printed part",
+    "lid ear r": "one printed part",
+    "lid post r": "one printed part",
+    "lid side web r": "one printed part",
+    "lid tongue l": "one printed part",
+    "lid tongue r": "one printed part"
+   }
+  },
+  {
+   "name": "lid centre",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    84.5
+   ],
+   "d": 22,
+   "len": 9,
+   "hole": 7,
+   "steers": true,
+   "ok_with": {
+    "lid side seat": "one printed part",
+    "lid side roof": "one printed part",
+    "lid ear l": "one printed part",
+    "lid post l": "one printed part",
+    "lid side web l": "one printed part",
+    "lid ear r": "one printed part",
+    "lid post r": "one printed part",
+    "lid side web r": "one printed part",
+    "lid tongue l": "one printed part",
+    "lid tongue r": "one printed part",
+    "steering 6003": "inner ring clamped between lid and collar"
+   }
+  },
+  {
+   "name": "lid ear l",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    19.75,
+    35.75,
+    84.0
+   ],
+   "size": [
+    12.0,
+    16.0,
+    8
+   ],
+   "steers": true,
+   "ok_with": {
+    "lid side seat": "one printed part",
+    "lid side roof": "one printed part",
+    "lid centre": "one printed part",
+    "lid post l": "one printed part",
+    "lid side web l": "one printed part",
+    "lid ear r": "one printed part",
+    "lid post r": "one printed part",
+    "lid side web r": "one printed part",
+    "lid tongue l": "one printed part",
+    "lid tongue r": "one printed part"
+   }
+  },
+  {
+   "name": "lid post l",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    17.0,
+    35.75,
+    75.5
+   ],
+   "size": [
+    6.5,
+    16.0,
+    9
+   ],
+   "steers": true,
+   "ok_with": {
+    "lid side seat": "one printed part",
+    "lid side roof": "one printed part",
+    "lid centre": "one printed part",
+    "lid ear l": "one printed part",
+    "lid side web l": "one printed part",
+    "lid ear r": "one printed part",
+    "lid post r": "one printed part",
+    "lid side web r": "one printed part",
+    "lid tongue l": "one printed part",
+    "lid tongue r": "one printed part"
+   }
+  },
+  {
+   "name": "lid side web l",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    23.25,
+    48.75,
+    84.0
+   ],
+   "size": [
+    2.0,
+    10.0,
+    8
+   ],
+   "steers": true,
+   "ok_with": {
+    "lid side seat": "one printed part",
+    "lid side roof": "one printed part",
+    "lid centre": "one printed part",
+    "lid ear l": "one printed part",
+    "lid post l": "one printed part",
+    "lid ear r": "one printed part",
+    "lid post r": "one printed part",
+    "lid side web r": "one printed part",
+    "lid tongue l": "one printed part",
+    "lid tongue r": "one printed part"
+   }
+  },
+  {
+   "name": "lid ear r",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    51.75,
+    35.75,
+    84.0
+   ],
+   "size": [
+    12.0,
+    16.0,
+    8
+   ],
+   "steers": true,
+   "ok_with": {
+    "lid side seat": "one printed part",
+    "lid side roof": "one printed part",
+    "lid centre": "one printed part",
+    "lid ear l": "one printed part",
+    "lid post l": "one printed part",
+    "lid side web l": "one printed part",
+    "lid post r": "one printed part",
+    "lid side web r": "one printed part",
+    "lid tongue l": "one printed part",
+    "lid tongue r": "one printed part"
+   }
+  },
+  {
+   "name": "lid post r",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    54.5,
+    35.75,
+    75.5
+   ],
+   "size": [
+    6.5,
+    16.0,
+    9
+   ],
+   "steers": true,
+   "ok_with": {
+    "lid side seat": "one printed part",
+    "lid side roof": "one printed part",
+    "lid centre": "one printed part",
+    "lid ear l": "one printed part",
+    "lid post l": "one printed part",
+    "lid side web l": "one printed part",
+    "lid ear r": "one printed part",
+    "lid side web r": "one printed part",
+    "lid tongue l": "one printed part",
+    "lid tongue r": "one printed part"
+   }
+  },
+  {
+   "name": "lid side web r",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    48.25,
+    48.75,
+    84.0
+   ],
+   "size": [
+    2.0,
+    10.0,
+    8
+   ],
+   "steers": true,
+   "ok_with": {
+    "lid side seat": "one printed part",
+    "lid side roof": "one printed part",
+    "lid centre": "one printed part",
+    "lid ear l": "one printed part",
+    "lid post l": "one printed part",
+    "lid side web l": "one printed part",
+    "lid ear r": "one printed part",
+    "lid post r": "one printed part",
+    "lid tongue l": "one printed part",
+    "lid tongue r": "one printed part"
+   }
+  },
+  {
+   "name": "lid tongue l",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    17.25,
+    41.75,
+    70.0
+   ],
+   "size": [
+    5.0,
+    4.0,
+    2
+   ],
+   "steers": true,
+   "ok_with": {
+    "lid side seat": "one printed part",
+    "lid side roof": "one printed part",
+    "lid centre": "one printed part",
+    "lid ear l": "one printed part",
+    "lid post l": "one printed part",
+    "lid side web l": "one printed part",
+    "lid ear r": "one printed part",
+    "lid post r": "one printed part",
+    "lid side web r": "one printed part",
+    "lid tongue r": "one printed part",
+    "fork boss l": "tongue in its slot",
+    "fork boss r": "tongue in its slot"
+   }
+  },
+  {
+   "name": "lid tongue r",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    54.25,
+    41.75,
+    70.0
+   ],
+   "size": [
+    5.0,
+    4.0,
+    2
+   ],
+   "steers": true,
+   "ok_with": {
+    "lid side seat": "one printed part",
+    "lid side roof": "one printed part",
+    "lid centre": "one printed part",
+    "lid ear l": "one printed part",
+    "lid post l": "one printed part",
+    "lid side web l": "one printed part",
+    "lid ear r": "one printed part",
+    "lid post r": "one printed part",
+    "lid side web r": "one printed part",
+    "lid tongue l": "one printed part",
+    "fork boss l": "tongue in its slot",
+    "fork boss r": "tongue in its slot"
+   }
+  },
+  {
+   "name": "neck tube",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    93.5
+   ],
+   "d": 17,
+   "len": 15,
+   "hole": 7,
+   "steers": true,
+   "ok_with": {
+    "neck collar": "one printed part",
+    "pod gear": "one printed part",
+    "steering 6003": "neck fits the bearing bore",
+    "lid centre": "3 mm key of the neck in the lid"
+   }
+  },
+  {
+   "name": "neck collar",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    100.0
+   ],
+   "d": 21,
+   "len": 2,
+   "hole": 17,
+   "steers": true,
+   "ok_with": {
+    "neck tube": "one printed part",
+    "pod gear": "one printed part",
+    "steering 6003": "inner ring clamped between lid and collar"
+   }
+  },
+  {
+   "name": "pod gear",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    104.5
+   ],
+   "d": 36.0,
+   "len": 7,
+   "hole": 7,
+   "steers": true,
+   "ok_with": {
+    "neck tube": "one printed part",
+    "neck collar": "one printed part",
+    "servo gear": "gear mesh",
+    "sensor gear": "gear mesh"
+   }
+  },
+  {
+   "name": "steering 6003",
+   "group": "bearing",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    94.0
+   ],
+   "d": 35,
+   "len": 10,
+   "hole": 17
+  },
+  {
+   "name": "deck bearing ring",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    94.5
+   ],
+   "d": 42,
+   "len": 9,
+   "hole": 35,
+   "ok_with": {
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "deck bearing lip",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    99.5
+   ],
+   "d": 42,
+   "len": 1,
+   "hole": 32,
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "deck sensor ring",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    68.75,
+    96.5
+   ],
+   "d": 27,
+   "len": 7,
+   "hole": 22,
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "deck sensor lip",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    68.75,
+    92.5
+   ],
+   "d": 27,
+   "len": 1,
+   "hole": 19,
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "deck outer x",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    8.625,
+    48.0,
+    95.0
+   ],
+   "size": [
+    17.25,
+    96,
+    10
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "deck outer y",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    56.625,
+    8.625,
+    95.0
+   ],
+   "size": [
+    78.75,
+    17.25,
+    10
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "deck inner x",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    55.625,
+    56.625,
+    95.0
+   ],
+   "size": [
+    2.75,
+    78.75,
+    10
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "deck inner y",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    76.5,
+    36.625,
+    95.0
+   ],
+   "size": [
+    39,
+    38.75,
+    10
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "deck mid",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    35.75,
+    55.0,
+    95.0
+   ],
+   "size": [
+    37.0,
+    1.5,
+    10
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "deck far",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    35.75,
+    88.875,
+    95.0
+   ],
+   "size": [
+    37.0,
+    14.25,
+    10
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "wall x low",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    98.0,
+    28.0,
+    96.5
+   ],
+   "size": [
+    4,
+    56,
+    13
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "wall y low",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    28.0,
+    98.0,
+    96.5
+   ],
+   "size": [
+    56,
+    4,
+    13
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "wall x groove web",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    97.0,
+    28.0,
+    105.0
+   ],
+   "size": [
+    2,
+    56,
+    4
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "wall y groove web",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    28.0,
+    97.0,
+    105.0
+   ],
+   "size": [
+    56,
+    2,
+    4
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "wall x high",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    98.0,
+    28.0,
+    116.0
+   ],
+   "size": [
+    4,
+    56,
+    18
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "wall y high",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    28.0,
+    98.0,
+    116.0
+   ],
+   "size": [
+    56,
+    4,
+    18
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "deck edge x",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    98.0,
+    56.5,
+    95.0
+   ],
+   "size": [
+    4,
+    1,
+    10
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "wall boss x0",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    94.5,
+    6.0,
+    118.0
+   ],
+   "size": [
+    3,
+    8,
+    14
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "wall boss x1",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    94.5,
+    48.0,
+    118.0
+   ],
+   "size": [
+    3,
+    8,
+    14
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "wall boss y0",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    6.0,
+    94.5,
+    118.0
+   ],
+   "size": [
+    8,
+    3,
+    14
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "wall boss y1",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    51.0,
+    94.5,
+    118.0
+   ],
+   "size": [
+    8,
+    3,
+    14
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "sensor post 0": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "sensor post 0",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    16.0,
+    53.75,
+    106.8
+   ],
+   "size": [
+    8,
+    8.0,
+    13.6
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 1": "one printed part"
+   }
+  },
+  {
+   "name": "sensor post 1",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    16.0,
+    86.75,
+    106.8
+   ],
+   "size": [
+    8,
+    8.0,
+    13.6
+   ],
+   "ok_with": {
+    "deck bearing ring": "one printed part",
+    "deck bearing lip": "one printed part",
+    "deck sensor ring": "one printed part",
+    "deck sensor lip": "one printed part",
+    "deck outer x": "one printed part",
+    "deck outer y": "one printed part",
+    "deck inner x": "one printed part",
+    "deck inner y": "one printed part",
+    "deck mid": "one printed part",
+    "deck far": "one printed part",
+    "wall x low": "one printed part",
+    "wall y low": "one printed part",
+    "wall x groove web": "one printed part",
+    "wall y groove web": "one printed part",
+    "wall x high": "one printed part",
+    "wall y high": "one printed part",
+    "deck edge x": "one printed part",
+    "wall boss x0": "one printed part",
+    "wall boss x1": "one printed part",
+    "wall boss y0": "one printed part",
+    "wall boss y1": "one printed part",
+    "sensor post 0": "one printed part"
+   }
+  },
+  {
+   "name": "sensor gear",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    35.75,
+    68.75,
+    104.5
+   ],
+   "d": 36.0,
+   "len": 7,
+   "hole": 6,
+   "ok_with": {
+    "sensor gear floor": "one printed part",
+    "sensor gear collar": "one printed part",
+    "sensor journal": "one printed part"
+   }
+  },
+  {
+   "name": "sensor gear floor",
+   "group": "gear",
+   "shape": "cyl",
+   "at": [
+    35.75,
+    68.75,
+    103.25
+   ],
+   "d": 6,
+   "len": 4.5,
+   "ok_with": {
+    "sensor gear": "one printed part",
+    "sensor gear collar": "one printed part",
+    "sensor journal": "one printed part"
+   }
+  },
+  {
+   "name": "sensor gear collar",
+   "group": "gear",
+   "shape": "cyl",
+   "at": [
+    35.75,
+    68.75,
+    100.5
+   ],
+   "d": 11,
+   "len": 1,
+   "ok_with": {
+    "sensor gear": "one printed part",
+    "sensor gear floor": "one printed part",
+    "sensor journal": "one printed part"
+   }
+  },
+  {
+   "name": "sensor journal",
+   "group": "gear",
+   "shape": "cyl",
+   "at": [
+    35.75,
+    68.75,
+    96.5
+   ],
+   "d": 8,
+   "len": 7,
+   "ok_with": {
+    "sensor gear": "one printed part",
+    "sensor gear floor": "one printed part",
+    "sensor gear collar": "one printed part",
+    "sensor 608": "journal in bearing bore"
+   }
+  },
+  {
+   "name": "sensor 608",
+   "group": "bearing",
+   "shape": "tube",
+   "at": [
+    35.75,
+    68.75,
+    96.5
+   ],
+   "d": 22,
+   "len": 7,
+   "hole": 8
+  },
+  {
+   "name": "magnet",
+   "group": "magnet",
+   "shape": "cyl",
+   "at": [
+    35.75,
+    68.75,
+    106.75
+   ],
+   "d": 6,
+   "len": 2.5,
+   "ok_with": {
+    "sensor gear": "magnet glued in its pocket",
+    "sensor gear floor": "magnet glued in its pocket",
+    "sensor gear collar": "magnet glued in its pocket",
+    "sensor journal": "magnet glued in its pocket"
+   }
+  },
+  {
+   "name": "AS5600 chip",
+   "group": "sensor",
+   "shape": "cyl",
+   "at": [
+    35.75,
+    68.75,
+    110.75
+   ],
+   "d": 6,
+   "len": 2.5
+  },
+  {
+   "name": "AS5600 board",
+   "group": "sensor",
+   "shape": "box",
+   "at": [
+    35.75,
+    68.75,
+    112.8
+   ],
+   "size": [
+    23.0,
+    23.0,
+    1.6
+   ]
+  },
+  {
+   "name": "sensor plug",
+   "group": "plug",
+   "shape": "box",
+   "at": [
+    16.75,
+    68.75,
+    110.8
+   ],
+   "size": [
+    15.0,
+    10.0,
+    5.6
+   ]
+  },
+  {
+   "name": "bridge plate",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    37.25,
+    68.75,
+    117.1
+   ],
+   "size": [
+    29.0,
+    32.0,
+    7.0
+   ],
+   "ok_with": {
+    "bridge stop lug 0": "one printed part",
+    "bridge stop lug 1": "one printed part",
+    "bridge arm low": "one printed part",
+    "bridge arm high": "one printed part"
+   }
+  },
+  {
+   "name": "bridge stop lug 0",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    50.0,
+    68.75,
+    111.0
+   ],
+   "size": [
+    3.5,
+    6.0,
+    5.2
+   ],
+   "ok_with": {
+    "bridge plate": "one printed part",
+    "bridge stop lug 1": "one printed part",
+    "bridge arm low": "one printed part",
+    "bridge arm high": "one printed part"
+   }
+  },
+  {
+   "name": "bridge stop lug 1",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    35.75,
+    83.0,
+    111.0
+   ],
+   "size": [
+    6.0,
+    3.5,
+    5.2
+   ],
+   "ok_with": {
+    "bridge plate": "one printed part",
+    "bridge stop lug 0": "one printed part",
+    "bridge arm low": "one printed part",
+    "bridge arm high": "one printed part"
+   }
+  },
+  {
+   "name": "bridge arm low",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    17.375,
+    52.75,
+    117.1
+   ],
+   "size": [
+    10.75,
+    10.0,
+    7.0
+   ],
+   "ok_with": {
+    "bridge plate": "one printed part",
+    "bridge stop lug 0": "one printed part",
+    "bridge stop lug 1": "one printed part",
+    "bridge arm high": "one printed part"
+   }
+  },
+  {
+   "name": "bridge arm high",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    17.375,
+    84.5,
+    117.1
+   ],
+   "size": [
+    10.75,
+    9.5,
+    7.0
+   ],
+   "ok_with": {
+    "bridge plate": "one printed part",
+    "bridge stop lug 0": "one printed part",
+    "bridge stop lug 1": "one printed part",
+    "bridge arm low": "one printed part"
+   }
+  },
+  {
+   "name": "motor",
+   "group": "motor",
+   "shape": "hex",
+   "at": [
+    78.176,
+    78.176,
+    75
+   ],
+   "flats": 38,
+   "len": 100,
+   "rot": [
+    0,
+    0,
+    15
+   ]
+  },
+  {
+   "name": "motor boss",
+   "group": "shaft",
+   "shape": "cyl",
+   "at": [
+    78.176,
+    78.176,
+    128.0
+   ],
+   "d": 22,
+   "len": 6,
+   "ok_with": {
+    "motor mount": "boss in the mount's hole",
+    "motor": "boss in the mount's hole"
+   }
+  },
+  {
+   "name": "motor power plug",
+   "group": "plug",
+   "shape": "box",
+   "at": [
+    68.63,
+    87.722,
+    17.5
+   ],
+   "size": [
+    10.0,
+    10.0,
+    15
+   ]
+  },
+  {
+   "name": "motor encoder plug",
+   "group": "plug",
+   "shape": "box",
+   "at": [
+    87.722,
+    68.63,
+    17.5
+   ],
+   "size": [
+    10.0,
+    10.0,
+    15
+   ]
+  },
+  {
+   "name": "motor stub shaft",
+   "group": "shaft",
+   "shape": "hex",
+   "at": [
+    78.176,
+    78.176,
+    134.5
+   ],
+   "flats": 5,
+   "len": 25,
+   "ok_with": {
+    "motor pulley hub low": "hex shaft in hex bore",
+    "motor pulley": "hex shaft in hex bore",
+    "motor pulley hub": "hex shaft in hex bore",
+    "motor boss": "stub in the motor's hex socket",
+    "motor": "stub in the motor's hex socket",
+    "motor mount": "passes through the mount's boss hole"
+   }
+  },
+  {
+   "name": "top bearing ring",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    128.0
+   ],
+   "d": 27,
+   "len": 8,
+   "hole": 22,
+   "ok_with": {
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "top bearing lip",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    123.5
+   ],
+   "d": 27,
+   "len": 1,
+   "hole": 19,
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "central 608 top",
+   "group": "bearing",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    127.5
+   ],
+   "d": 22,
+   "len": 7,
+   "hole": 8
+  },
+  {
+   "name": "top corner",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    11.375,
+    11.375,
+    128.5
+   ],
+   "size": [
+    22.75,
+    22.75,
+    7
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "top west",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    11.375,
+    59.875,
+    128.5
+   ],
+   "size": [
+    22.75,
+    74.25,
+    7
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "top south",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    32.625,
+    11.375,
+    128.5
+   ],
+   "size": [
+    19.75,
+    22.75,
+    7
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "top north",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    39.375,
+    81.375,
+    128.5
+   ],
+   "size": [
+    33.25,
+    37.25,
+    7
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "top east rim",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    98.0,
+    28.0,
+    128.5
+   ],
+   "size": [
+    4,
+    56,
+    7
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "top south-east",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    91.25,
+    7.0,
+    128.5
+   ],
+   "size": [
+    9.5,
+    14,
+    7
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "top servo south",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    64.5,
+    3.0,
+    128.5
+   ],
+   "size": [
+    44.0,
+    6,
+    7
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "motor mount",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    78.0,
+    78.0,
+    128.5
+   ],
+   "size": [
+    44,
+    44,
+    7
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "top near bridge",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    91.0,
+    48.0,
+    128.5
+   ],
+   "size": [
+    10,
+    16,
+    7
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "top over boss x0",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    96.5,
+    6.0,
+    128.5
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "top over boss x1",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    96.5,
+    48.0,
+    128.5
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "top tongue x",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    98.0,
+    26.0,
+    124.0
+   ],
+   "size": [
+    2,
+    28,
+    2
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part",
+    "wall x high": "tongue in its slot"
+   }
+  },
+  {
+   "name": "top tongue y",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    28.0,
+    98.0,
+    124.0
+   ],
+   "size": [
+    28,
+    2,
+    2
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part",
+    "wall y high": "tongue in its slot"
+   }
+  },
+  {
+   "name": "servo",
+   "group": "servo",
+   "shape": "box",
+   "at": [
+    65.181,
+    28.412,
+    130.0
+   ],
+   "size": [
+    40.7,
+    20.0,
+    43.0
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "ok_with": {
+    "servo ears far": "servo's own ears",
+    "servo ears near": "servo's own ears"
+   }
+  },
+  {
+   "name": "servo ears far",
+   "group": "shaft",
+   "shape": "box",
+   "at": [
+    48.388,
+    11.618,
+    119.75
+   ],
+   "size": [
+    6.8,
+    20.0,
+    2.5
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "name": "servo ears near",
+   "group": "shaft",
+   "shape": "box",
+   "at": [
+    81.975,
+    45.206,
+    119.75
+   ],
+   "size": [
+    6.8,
+    20.0,
+    2.5
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "name": "servo lead plug",
+   "group": "plug",
+   "shape": "box",
+   "at": [
+    45.489,
+    8.719,
+    146.0
+   ],
+   "size": [
+    15,
+    8,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "name": "servo spline",
+   "group": "shaft",
+   "shape": "cyl",
+   "at": [
+    72.5,
+    35.73,
+    105.75
+   ],
+   "d": 6,
+   "len": 5.5,
+   "ok_with": {
+    "servo": "servo's own parts",
+    "servo horn": "servo's own parts"
+   }
+  },
+  {
+   "name": "servo horn",
+   "group": "shaft",
+   "shape": "cyl",
+   "at": [
+    72.5,
+    35.73,
+    105.25
+   ],
+   "d": 20,
+   "len": 2.5
+  },
+  {
+   "name": "servo gear",
+   "group": "gear",
+   "shape": "cyl",
+   "at": [
+    72.5,
+    35.73,
+    104.5
+   ],
+   "d": 43.5,
+   "len": 7,
+   "ok_with": {
+    "servo horn": "horn let into the gear",
+    "servo spline": "horn let into the gear"
+   }
+  },
+  {
+   "name": "top servo boss far",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    47.822,
+    11.052,
+    123.0
+   ],
+   "size": [
+    8,
+    20.0,
+    4
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "top servo land far",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    47.822,
+    11.052,
+    128.5
+   ],
+   "size": [
+    8,
+    20.0,
+    7
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo boss near": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "top servo boss near",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    82.541,
+    45.771,
+    123.0
+   ],
+   "size": [
+    8,
+    20.0,
+    4
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo land near": "one printed part"
+   }
+  },
+  {
+   "name": "top servo land near",
+   "group": "printed",
+   "shape": "box",
+   "at": [
+    82.541,
+    45.771,
+    128.5
+   ],
+   "size": [
+    8,
+    20.0,
+    7
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "ok_with": {
+    "top bearing ring": "one printed part",
+    "top bearing lip": "one printed part",
+    "top corner": "one printed part",
+    "top west": "one printed part",
+    "top south": "one printed part",
+    "top north": "one printed part",
+    "top east rim": "one printed part",
+    "top south-east": "one printed part",
+    "top servo south": "one printed part",
+    "motor mount": "one printed part",
+    "top near bridge": "one printed part",
+    "top over boss x0": "one printed part",
+    "top over boss x1": "one printed part",
+    "top tongue x": "one printed part",
+    "top tongue y": "one printed part",
+    "top servo boss far": "one printed part",
+    "top servo land far": "one printed part",
+    "top servo boss near": "one printed part"
+   }
+  },
+  {
+   "name": "central shaft",
+   "group": "shaft",
+   "shape": "hex",
+   "at": [
+    35.75,
+    35.75,
+    106
+   ],
+   "flats": 5,
+   "len": 84,
+   "ok_with": {
+    "central journal": "hex shaft in hex bore",
+    "central spur hub": "hex shaft in hex bore",
+    "central spur": "hex shaft in hex bore",
+    "central pulley hub low": "hex shaft in hex bore",
+    "central pulley": "hex shaft in hex bore",
+    "central pulley hub": "hex shaft in hex bore",
+    "central pulley journal": "hex shaft in hex bore"
+   }
+  },
+  {
+   "name": "central pulley hub low",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    132.0
+   ],
+   "d": 11,
+   "len": 2,
+   "hole": 5.8,
+   "ok_with": {
+    "central pulley": "one printed part",
+    "central pulley hub": "one printed part",
+    "central pulley journal": "one printed part"
+   }
+  },
+  {
+   "name": "central pulley",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    137.0
+   ],
+   "d": 28,
+   "len": 8,
+   "hole": 5.8,
+   "ok_with": {
+    "central pulley hub low": "one printed part",
+    "central pulley hub": "one printed part",
+    "central pulley journal": "one printed part"
+   }
+  },
+  {
+   "name": "central pulley hub",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    144.5
+   ],
+   "d": 23,
+   "len": 7,
+   "hole": 5.8,
+   "ok_with": {
+    "central pulley hub low": "one printed part",
+    "central pulley": "one printed part",
+    "central pulley journal": "one printed part"
+   }
+  },
+  {
+   "name": "motor pulley hub low",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    78.176,
+    78.176,
+    132.65
+   ],
+   "d": 11,
+   "len": 0.7,
+   "hole": 5.8,
+   "ok_with": {
+    "motor pulley": "one printed part",
+    "motor pulley hub": "one printed part"
+   }
+  },
+  {
+   "name": "motor pulley",
+   "group": "gear",
+   "shape": "tube",
+   "at": [
+    78.176,
+    78.176,
+    137.0
+   ],
+   "d": 28,
+   "len": 8,
+   "hole": 5.8,
+   "ok_with": {
+    "motor pulley hub low": "one printed part",
+    "motor pulley hub": "one printed part"
+   }
+  },
+  {
+   "name": "motor pulley hub",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    78.176,
+    78.176,
+    144.5
+   ],
+   "d": 23,
+   "len": 7,
+   "hole": 5.8,
+   "ok_with": {
+    "motor pulley hub low": "one printed part",
+    "motor pulley": "one printed part"
+   }
+  },
+  {
+   "name": "central pulley journal",
+   "group": "printed",
+   "shape": "tube",
+   "at": [
+    35.75,
+    35.75,
+    127.5
+   ],
+   "d": 8,
+   "len": 7,
+   "hole": 5.8,
+   "ok_with": {
+    "central pulley hub low": "one printed part",
+    "central pulley": "one printed part",
+    "central pulley hub": "one printed part",
+    "central 608 top": "journal in bearing bore"
+   }
+  },
+  {
+   "name": "belt run a",
+   "group": "belt",
+   "shape": "box",
+   "at": [
+    47.488,
+    66.438,
+    137
+   ],
+   "size": [
+    60.0,
+    1.3,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "ok_with": {
+    "central pulley hub low": "belt on pulley",
+    "central pulley": "belt on pulley",
+    "central pulley hub": "belt on pulley",
+    "central pulley journal": "belt on pulley",
+    "motor pulley hub low": "belt on pulley",
+    "motor pulley": "belt on pulley",
+    "motor pulley hub": "belt on pulley"
+   }
+  },
+  {
+   "name": "belt run b",
+   "group": "belt",
+   "shape": "box",
+   "at": [
+    66.438,
+    47.488,
+    137
+   ],
+   "size": [
+    60.0,
+    1.3,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "ok_with": {
+    "central pulley hub low": "belt on pulley",
+    "central pulley": "belt on pulley",
+    "central pulley hub": "belt on pulley",
+    "central pulley journal": "belt on pulley",
+    "motor pulley hub low": "belt on pulley",
+    "motor pulley": "belt on pulley",
+    "motor pulley hub": "belt on pulley"
+   }
+  },
+  {
+   "name": "screw 0",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    35.75,
+    41.85,
+    95.0
+   ],
+   "d": 3,
+   "len": 20,
+   "steers": true,
+   "ok_with": {
+    "head 0": "one screw",
+    "neck tube": "screw passes through or threads in",
+    "neck collar": "screw passes through or threads in",
+    "pod gear": "screw passes through or threads in",
+    "lid side seat": "screw passes through or threads in",
+    "lid side roof": "screw passes through or threads in",
+    "lid centre": "screw passes through or threads in",
+    "lid ear l": "screw passes through or threads in",
+    "lid post l": "screw passes through or threads in",
+    "lid side web l": "screw passes through or threads in",
+    "lid ear r": "screw passes through or threads in",
+    "lid post r": "screw passes through or threads in",
+    "lid side web r": "screw passes through or threads in",
+    "lid tongue l": "screw passes through or threads in",
+    "lid tongue r": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 0",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    35.75,
+    41.85,
+    106.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "steers": true,
+   "ok_with": {
+    "neck tube": "head sits in its counterbore",
+    "neck collar": "head sits in its counterbore",
+    "pod gear": "head sits in its counterbore",
+    "lid side seat": "head sits in its counterbore",
+    "lid side roof": "head sits in its counterbore",
+    "lid centre": "head sits in its counterbore",
+    "lid ear l": "head sits in its counterbore",
+    "lid post l": "head sits in its counterbore",
+    "lid side web l": "head sits in its counterbore",
+    "lid ear r": "head sits in its counterbore",
+    "lid post r": "head sits in its counterbore",
+    "lid side web r": "head sits in its counterbore",
+    "lid tongue l": "head sits in its counterbore",
+    "lid tongue r": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 0",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    35.75,
+    41.85,
+    86.15
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "steers": true,
+   "ok_with": {
+    "neck tube": "heat-set insert",
+    "neck collar": "heat-set insert",
+    "pod gear": "heat-set insert",
+    "lid side seat": "heat-set insert",
+    "lid side roof": "heat-set insert",
+    "lid centre": "heat-set insert",
+    "lid ear l": "heat-set insert",
+    "lid post l": "heat-set insert",
+    "lid side web l": "heat-set insert",
+    "lid ear r": "heat-set insert",
+    "lid post r": "heat-set insert",
+    "lid side web r": "heat-set insert",
+    "lid tongue l": "heat-set insert",
+    "lid tongue r": "heat-set insert",
+    "screw 0": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 1",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    30.467,
+    32.7,
+    95.0
+   ],
+   "d": 3,
+   "len": 20,
+   "steers": true,
+   "ok_with": {
+    "head 1": "one screw",
+    "neck tube": "screw passes through or threads in",
+    "neck collar": "screw passes through or threads in",
+    "pod gear": "screw passes through or threads in",
+    "lid side seat": "screw passes through or threads in",
+    "lid side roof": "screw passes through or threads in",
+    "lid centre": "screw passes through or threads in",
+    "lid ear l": "screw passes through or threads in",
+    "lid post l": "screw passes through or threads in",
+    "lid side web l": "screw passes through or threads in",
+    "lid ear r": "screw passes through or threads in",
+    "lid post r": "screw passes through or threads in",
+    "lid side web r": "screw passes through or threads in",
+    "lid tongue l": "screw passes through or threads in",
+    "lid tongue r": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 1",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    30.467,
+    32.7,
+    106.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "steers": true,
+   "ok_with": {
+    "neck tube": "head sits in its counterbore",
+    "neck collar": "head sits in its counterbore",
+    "pod gear": "head sits in its counterbore",
+    "lid side seat": "head sits in its counterbore",
+    "lid side roof": "head sits in its counterbore",
+    "lid centre": "head sits in its counterbore",
+    "lid ear l": "head sits in its counterbore",
+    "lid post l": "head sits in its counterbore",
+    "lid side web l": "head sits in its counterbore",
+    "lid ear r": "head sits in its counterbore",
+    "lid post r": "head sits in its counterbore",
+    "lid side web r": "head sits in its counterbore",
+    "lid tongue l": "head sits in its counterbore",
+    "lid tongue r": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 1",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    30.467,
+    32.7,
+    86.15
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "steers": true,
+   "ok_with": {
+    "neck tube": "heat-set insert",
+    "neck collar": "heat-set insert",
+    "pod gear": "heat-set insert",
+    "lid side seat": "heat-set insert",
+    "lid side roof": "heat-set insert",
+    "lid centre": "heat-set insert",
+    "lid ear l": "heat-set insert",
+    "lid post l": "heat-set insert",
+    "lid side web l": "heat-set insert",
+    "lid ear r": "heat-set insert",
+    "lid post r": "heat-set insert",
+    "lid side web r": "heat-set insert",
+    "lid tongue l": "heat-set insert",
+    "lid tongue r": "heat-set insert",
+    "screw 1": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 2",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    41.033,
+    32.7,
+    95.0
+   ],
+   "d": 3,
+   "len": 20,
+   "steers": true,
+   "ok_with": {
+    "head 2": "one screw",
+    "neck tube": "screw passes through or threads in",
+    "neck collar": "screw passes through or threads in",
+    "pod gear": "screw passes through or threads in",
+    "lid side seat": "screw passes through or threads in",
+    "lid side roof": "screw passes through or threads in",
+    "lid centre": "screw passes through or threads in",
+    "lid ear l": "screw passes through or threads in",
+    "lid post l": "screw passes through or threads in",
+    "lid side web l": "screw passes through or threads in",
+    "lid ear r": "screw passes through or threads in",
+    "lid post r": "screw passes through or threads in",
+    "lid side web r": "screw passes through or threads in",
+    "lid tongue l": "screw passes through or threads in",
+    "lid tongue r": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 2",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    41.033,
+    32.7,
+    106.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "steers": true,
+   "ok_with": {
+    "neck tube": "head sits in its counterbore",
+    "neck collar": "head sits in its counterbore",
+    "pod gear": "head sits in its counterbore",
+    "lid side seat": "head sits in its counterbore",
+    "lid side roof": "head sits in its counterbore",
+    "lid centre": "head sits in its counterbore",
+    "lid ear l": "head sits in its counterbore",
+    "lid post l": "head sits in its counterbore",
+    "lid side web l": "head sits in its counterbore",
+    "lid ear r": "head sits in its counterbore",
+    "lid post r": "head sits in its counterbore",
+    "lid side web r": "head sits in its counterbore",
+    "lid tongue l": "head sits in its counterbore",
+    "lid tongue r": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 2",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    41.033,
+    32.7,
+    86.15
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "steers": true,
+   "ok_with": {
+    "neck tube": "heat-set insert",
+    "neck collar": "heat-set insert",
+    "pod gear": "heat-set insert",
+    "lid side seat": "heat-set insert",
+    "lid side roof": "heat-set insert",
+    "lid centre": "heat-set insert",
+    "lid ear l": "heat-set insert",
+    "lid post l": "heat-set insert",
+    "lid side web l": "heat-set insert",
+    "lid ear r": "heat-set insert",
+    "lid post r": "heat-set insert",
+    "lid side web r": "heat-set insert",
+    "lid tongue l": "heat-set insert",
+    "lid tongue r": "heat-set insert",
+    "screw 2": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 3",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    16.95,
+    35.75,
+    76.0
+   ],
+   "d": 3,
+   "len": 18,
+   "steers": true,
+   "ok_with": {
+    "head 3": "one screw",
+    "lid side seat": "screw passes through or threads in",
+    "lid side roof": "screw passes through or threads in",
+    "lid centre": "screw passes through or threads in",
+    "lid ear l": "screw passes through or threads in",
+    "lid post l": "screw passes through or threads in",
+    "lid side web l": "screw passes through or threads in",
+    "lid ear r": "screw passes through or threads in",
+    "lid post r": "screw passes through or threads in",
+    "lid side web r": "screw passes through or threads in",
+    "lid tongue l": "screw passes through or threads in",
+    "lid tongue r": "screw passes through or threads in",
+    "fork -y cheek": "screw passes through or threads in",
+    "fork +y cheek": "screw passes through or threads in",
+    "fork axle pad": "screw passes through or threads in",
+    "fork pinion shelf": "screw passes through or threads in",
+    "fork leg l": "screw passes through or threads in",
+    "fork leg top l": "screw passes through or threads in",
+    "fork boss l": "screw passes through or threads in",
+    "fork leg r": "screw passes through or threads in",
+    "fork leg top r": "screw passes through or threads in",
+    "fork boss r": "screw passes through or threads in",
+    "fork -y deck": "screw passes through or threads in",
+    "fork centre seat": "screw passes through or threads in",
+    "fork centre floor": "screw passes through or threads in",
+    "fork side seat": "screw passes through or threads in",
+    "fork side floor": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 3",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    16.95,
+    35.75,
+    86.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "steers": true,
+   "ok_with": {
+    "lid side seat": "head sits in its counterbore",
+    "lid side roof": "head sits in its counterbore",
+    "lid centre": "head sits in its counterbore",
+    "lid ear l": "head sits in its counterbore",
+    "lid post l": "head sits in its counterbore",
+    "lid side web l": "head sits in its counterbore",
+    "lid ear r": "head sits in its counterbore",
+    "lid post r": "head sits in its counterbore",
+    "lid side web r": "head sits in its counterbore",
+    "lid tongue l": "head sits in its counterbore",
+    "lid tongue r": "head sits in its counterbore",
+    "fork -y cheek": "head sits in its counterbore",
+    "fork +y cheek": "head sits in its counterbore",
+    "fork axle pad": "head sits in its counterbore",
+    "fork pinion shelf": "head sits in its counterbore",
+    "fork leg l": "head sits in its counterbore",
+    "fork leg top l": "head sits in its counterbore",
+    "fork boss l": "head sits in its counterbore",
+    "fork leg r": "head sits in its counterbore",
+    "fork leg top r": "head sits in its counterbore",
+    "fork boss r": "head sits in its counterbore",
+    "fork -y deck": "head sits in its counterbore",
+    "fork centre seat": "head sits in its counterbore",
+    "fork centre floor": "head sits in its counterbore",
+    "fork side seat": "head sits in its counterbore",
+    "fork side floor": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 3",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    16.95,
+    35.75,
+    68.15
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "steers": true,
+   "ok_with": {
+    "lid side seat": "heat-set insert",
+    "lid side roof": "heat-set insert",
+    "lid centre": "heat-set insert",
+    "lid ear l": "heat-set insert",
+    "lid post l": "heat-set insert",
+    "lid side web l": "heat-set insert",
+    "lid ear r": "heat-set insert",
+    "lid post r": "heat-set insert",
+    "lid side web r": "heat-set insert",
+    "lid tongue l": "heat-set insert",
+    "lid tongue r": "heat-set insert",
+    "fork -y cheek": "heat-set insert",
+    "fork +y cheek": "heat-set insert",
+    "fork axle pad": "heat-set insert",
+    "fork pinion shelf": "heat-set insert",
+    "fork leg l": "heat-set insert",
+    "fork leg top l": "heat-set insert",
+    "fork boss l": "heat-set insert",
+    "fork leg r": "heat-set insert",
+    "fork leg top r": "heat-set insert",
+    "fork boss r": "heat-set insert",
+    "fork -y deck": "heat-set insert",
+    "fork centre seat": "heat-set insert",
+    "fork centre floor": "heat-set insert",
+    "fork side seat": "heat-set insert",
+    "fork side floor": "heat-set insert",
+    "screw 3": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 4",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    54.55,
+    35.75,
+    76.0
+   ],
+   "d": 3,
+   "len": 18,
+   "steers": true,
+   "ok_with": {
+    "head 4": "one screw",
+    "lid side seat": "screw passes through or threads in",
+    "lid side roof": "screw passes through or threads in",
+    "lid centre": "screw passes through or threads in",
+    "lid ear l": "screw passes through or threads in",
+    "lid post l": "screw passes through or threads in",
+    "lid side web l": "screw passes through or threads in",
+    "lid ear r": "screw passes through or threads in",
+    "lid post r": "screw passes through or threads in",
+    "lid side web r": "screw passes through or threads in",
+    "lid tongue l": "screw passes through or threads in",
+    "lid tongue r": "screw passes through or threads in",
+    "fork -y cheek": "screw passes through or threads in",
+    "fork +y cheek": "screw passes through or threads in",
+    "fork axle pad": "screw passes through or threads in",
+    "fork pinion shelf": "screw passes through or threads in",
+    "fork leg l": "screw passes through or threads in",
+    "fork leg top l": "screw passes through or threads in",
+    "fork boss l": "screw passes through or threads in",
+    "fork leg r": "screw passes through or threads in",
+    "fork leg top r": "screw passes through or threads in",
+    "fork boss r": "screw passes through or threads in",
+    "fork -y deck": "screw passes through or threads in",
+    "fork centre seat": "screw passes through or threads in",
+    "fork centre floor": "screw passes through or threads in",
+    "fork side seat": "screw passes through or threads in",
+    "fork side floor": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 4",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    54.55,
+    35.75,
+    86.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "steers": true,
+   "ok_with": {
+    "lid side seat": "head sits in its counterbore",
+    "lid side roof": "head sits in its counterbore",
+    "lid centre": "head sits in its counterbore",
+    "lid ear l": "head sits in its counterbore",
+    "lid post l": "head sits in its counterbore",
+    "lid side web l": "head sits in its counterbore",
+    "lid ear r": "head sits in its counterbore",
+    "lid post r": "head sits in its counterbore",
+    "lid side web r": "head sits in its counterbore",
+    "lid tongue l": "head sits in its counterbore",
+    "lid tongue r": "head sits in its counterbore",
+    "fork -y cheek": "head sits in its counterbore",
+    "fork +y cheek": "head sits in its counterbore",
+    "fork axle pad": "head sits in its counterbore",
+    "fork pinion shelf": "head sits in its counterbore",
+    "fork leg l": "head sits in its counterbore",
+    "fork leg top l": "head sits in its counterbore",
+    "fork boss l": "head sits in its counterbore",
+    "fork leg r": "head sits in its counterbore",
+    "fork leg top r": "head sits in its counterbore",
+    "fork boss r": "head sits in its counterbore",
+    "fork -y deck": "head sits in its counterbore",
+    "fork centre seat": "head sits in its counterbore",
+    "fork centre floor": "head sits in its counterbore",
+    "fork side seat": "head sits in its counterbore",
+    "fork side floor": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 4",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    54.55,
+    35.75,
+    68.15
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "steers": true,
+   "ok_with": {
+    "lid side seat": "heat-set insert",
+    "lid side roof": "heat-set insert",
+    "lid centre": "heat-set insert",
+    "lid ear l": "heat-set insert",
+    "lid post l": "heat-set insert",
+    "lid side web l": "heat-set insert",
+    "lid ear r": "heat-set insert",
+    "lid post r": "heat-set insert",
+    "lid side web r": "heat-set insert",
+    "lid tongue l": "heat-set insert",
+    "lid tongue r": "heat-set insert",
+    "fork -y cheek": "heat-set insert",
+    "fork +y cheek": "heat-set insert",
+    "fork axle pad": "heat-set insert",
+    "fork pinion shelf": "heat-set insert",
+    "fork leg l": "heat-set insert",
+    "fork leg top l": "heat-set insert",
+    "fork boss l": "heat-set insert",
+    "fork leg r": "heat-set insert",
+    "fork leg top r": "heat-set insert",
+    "fork boss r": "heat-set insert",
+    "fork -y deck": "heat-set insert",
+    "fork centre seat": "heat-set insert",
+    "fork centre floor": "heat-set insert",
+    "fork side seat": "heat-set insert",
+    "fork side floor": "heat-set insert",
+    "screw 4": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 5",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    42.25,
+    57.25,
+    31.0
+   ],
+   "d": 3,
+   "len": 8,
+   "axis": "x",
+   "steers": true,
+   "ok_with": {
+    "head 5": "one screw",
+    "fork -y cheek": "screw passes through or threads in",
+    "fork +y cheek": "screw passes through or threads in",
+    "fork axle pad": "screw passes through or threads in",
+    "fork pinion shelf": "screw passes through or threads in",
+    "fork leg l": "screw passes through or threads in",
+    "fork leg top l": "screw passes through or threads in",
+    "fork boss l": "screw passes through or threads in",
+    "fork leg r": "screw passes through or threads in",
+    "fork leg top r": "screw passes through or threads in",
+    "fork boss r": "screw passes through or threads in",
+    "fork -y deck": "screw passes through or threads in",
+    "fork centre seat": "screw passes through or threads in",
+    "fork centre floor": "screw passes through or threads in",
+    "fork side seat": "screw passes through or threads in",
+    "fork side floor": "screw passes through or threads in",
+    "axle": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 5",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    47.75,
+    57.25,
+    31.0
+   ],
+   "d": 5.5,
+   "len": 3,
+   "axis": "x",
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "head sits in its counterbore",
+    "fork +y cheek": "head sits in its counterbore",
+    "fork axle pad": "head sits in its counterbore",
+    "fork pinion shelf": "head sits in its counterbore",
+    "fork leg l": "head sits in its counterbore",
+    "fork leg top l": "head sits in its counterbore",
+    "fork boss l": "head sits in its counterbore",
+    "fork leg r": "head sits in its counterbore",
+    "fork leg top r": "head sits in its counterbore",
+    "fork boss r": "head sits in its counterbore",
+    "fork -y deck": "head sits in its counterbore",
+    "fork centre seat": "head sits in its counterbore",
+    "fork centre floor": "head sits in its counterbore",
+    "fork side seat": "head sits in its counterbore",
+    "fork side floor": "head sits in its counterbore",
+    "axle": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 5",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    41.9,
+    57.25,
+    31.0
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "axis": "x",
+   "steers": true,
+   "ok_with": {
+    "fork -y cheek": "heat-set insert",
+    "fork +y cheek": "heat-set insert",
+    "fork axle pad": "heat-set insert",
+    "fork pinion shelf": "heat-set insert",
+    "fork leg l": "heat-set insert",
+    "fork leg top l": "heat-set insert",
+    "fork boss l": "heat-set insert",
+    "fork leg r": "heat-set insert",
+    "fork leg top r": "heat-set insert",
+    "fork boss r": "heat-set insert",
+    "fork -y deck": "heat-set insert",
+    "fork centre seat": "heat-set insert",
+    "fork centre floor": "heat-set insert",
+    "fork side seat": "heat-set insert",
+    "fork side floor": "heat-set insert",
+    "axle": "heat-set insert",
+    "screw 5": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 6",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    30.25,
+    35.75,
+    144.5
+   ],
+   "d": 3,
+   "len": 6,
+   "axis": "x",
+   "ok_with": {
+    "head 6": "one screw",
+    "central pulley hub low": "screw passes through or threads in",
+    "central pulley": "screw passes through or threads in",
+    "central pulley hub": "screw passes through or threads in",
+    "central pulley journal": "screw passes through or threads in",
+    "central shaft": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 6",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    25.75,
+    35.75,
+    144.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "axis": "x",
+   "ok_with": {
+    "central pulley hub low": "head sits in its counterbore",
+    "central pulley": "head sits in its counterbore",
+    "central pulley hub": "head sits in its counterbore",
+    "central pulley journal": "head sits in its counterbore",
+    "central shaft": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 6",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    29.9,
+    35.75,
+    144.5
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "axis": "x",
+   "ok_with": {
+    "central pulley hub low": "heat-set insert",
+    "central pulley": "heat-set insert",
+    "central pulley hub": "heat-set insert",
+    "central pulley journal": "heat-set insert",
+    "central shaft": "heat-set insert",
+    "screw 6": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 7",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    72.676,
+    78.176,
+    144.5
+   ],
+   "d": 3,
+   "len": 6,
+   "axis": "x",
+   "ok_with": {
+    "head 7": "one screw",
+    "motor pulley hub low": "screw passes through or threads in",
+    "motor pulley": "screw passes through or threads in",
+    "motor pulley hub": "screw passes through or threads in",
+    "motor stub shaft": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 7",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    68.176,
+    78.176,
+    144.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "axis": "x",
+   "ok_with": {
+    "motor pulley hub low": "head sits in its counterbore",
+    "motor pulley": "head sits in its counterbore",
+    "motor pulley hub": "head sits in its counterbore",
+    "motor stub shaft": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 7",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    72.326,
+    78.176,
+    144.5
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "axis": "x",
+   "ok_with": {
+    "motor pulley hub low": "heat-set insert",
+    "motor pulley": "heat-set insert",
+    "motor pulley hub": "heat-set insert",
+    "motor stub shaft": "heat-set insert",
+    "screw 7": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 8",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    89.49,
+    89.49,
+    124.0
+   ],
+   "d": 3,
+   "len": 8,
+   "ok_with": {
+    "head 8": "one screw",
+    "motor mount": "screw passes through or threads in",
+    "motor": "screw passes through or threads in",
+    "motor boss": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 8",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    89.49,
+    89.49,
+    129.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "ok_with": {
+    "motor mount": "head sits in its counterbore",
+    "motor": "head sits in its counterbore",
+    "motor boss": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "screw 9",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    66.863,
+    66.863,
+    124.0
+   ],
+   "d": 3,
+   "len": 8,
+   "ok_with": {
+    "head 9": "one screw",
+    "motor mount": "screw passes through or threads in",
+    "motor": "screw passes through or threads in",
+    "motor boss": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 9",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    66.863,
+    66.863,
+    129.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "ok_with": {
+    "motor mount": "head sits in its counterbore",
+    "motor": "head sits in its counterbore",
+    "motor boss": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "screw 10",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    96.5,
+    6.0,
+    125.0
+   ],
+   "d": 3,
+   "len": 8,
+   "ok_with": {
+    "head 10": "one screw",
+    "top bearing ring": "screw passes through or threads in",
+    "top bearing lip": "screw passes through or threads in",
+    "top corner": "screw passes through or threads in",
+    "top west": "screw passes through or threads in",
+    "top south": "screw passes through or threads in",
+    "top north": "screw passes through or threads in",
+    "top east rim": "screw passes through or threads in",
+    "top south-east": "screw passes through or threads in",
+    "top servo south": "screw passes through or threads in",
+    "motor mount": "screw passes through or threads in",
+    "top near bridge": "screw passes through or threads in",
+    "top over boss x0": "screw passes through or threads in",
+    "top over boss x1": "screw passes through or threads in",
+    "top tongue x": "screw passes through or threads in",
+    "top tongue y": "screw passes through or threads in",
+    "top servo boss far": "screw passes through or threads in",
+    "top servo land far": "screw passes through or threads in",
+    "top servo boss near": "screw passes through or threads in",
+    "top servo land near": "screw passes through or threads in",
+    "deck bearing ring": "screw passes through or threads in",
+    "deck bearing lip": "screw passes through or threads in",
+    "deck sensor ring": "screw passes through or threads in",
+    "deck sensor lip": "screw passes through or threads in",
+    "deck outer x": "screw passes through or threads in",
+    "deck outer y": "screw passes through or threads in",
+    "deck inner x": "screw passes through or threads in",
+    "deck inner y": "screw passes through or threads in",
+    "deck mid": "screw passes through or threads in",
+    "deck far": "screw passes through or threads in",
+    "wall x low": "screw passes through or threads in",
+    "wall y low": "screw passes through or threads in",
+    "wall x groove web": "screw passes through or threads in",
+    "wall y groove web": "screw passes through or threads in",
+    "wall x high": "screw passes through or threads in",
+    "wall y high": "screw passes through or threads in",
+    "deck edge x": "screw passes through or threads in",
+    "wall boss x0": "screw passes through or threads in",
+    "wall boss x1": "screw passes through or threads in",
+    "wall boss y0": "screw passes through or threads in",
+    "wall boss y1": "screw passes through or threads in",
+    "sensor post 0": "screw passes through or threads in",
+    "sensor post 1": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 10",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    96.5,
+    6.0,
+    130.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "ok_with": {
+    "top bearing ring": "head sits in its counterbore",
+    "top bearing lip": "head sits in its counterbore",
+    "top corner": "head sits in its counterbore",
+    "top west": "head sits in its counterbore",
+    "top south": "head sits in its counterbore",
+    "top north": "head sits in its counterbore",
+    "top east rim": "head sits in its counterbore",
+    "top south-east": "head sits in its counterbore",
+    "top servo south": "head sits in its counterbore",
+    "motor mount": "head sits in its counterbore",
+    "top near bridge": "head sits in its counterbore",
+    "top over boss x0": "head sits in its counterbore",
+    "top over boss x1": "head sits in its counterbore",
+    "top tongue x": "head sits in its counterbore",
+    "top tongue y": "head sits in its counterbore",
+    "top servo boss far": "head sits in its counterbore",
+    "top servo land far": "head sits in its counterbore",
+    "top servo boss near": "head sits in its counterbore",
+    "top servo land near": "head sits in its counterbore",
+    "deck bearing ring": "head sits in its counterbore",
+    "deck bearing lip": "head sits in its counterbore",
+    "deck sensor ring": "head sits in its counterbore",
+    "deck sensor lip": "head sits in its counterbore",
+    "deck outer x": "head sits in its counterbore",
+    "deck outer y": "head sits in its counterbore",
+    "deck inner x": "head sits in its counterbore",
+    "deck inner y": "head sits in its counterbore",
+    "deck mid": "head sits in its counterbore",
+    "deck far": "head sits in its counterbore",
+    "wall x low": "head sits in its counterbore",
+    "wall y low": "head sits in its counterbore",
+    "wall x groove web": "head sits in its counterbore",
+    "wall y groove web": "head sits in its counterbore",
+    "wall x high": "head sits in its counterbore",
+    "wall y high": "head sits in its counterbore",
+    "deck edge x": "head sits in its counterbore",
+    "wall boss x0": "head sits in its counterbore",
+    "wall boss x1": "head sits in its counterbore",
+    "wall boss y0": "head sits in its counterbore",
+    "wall boss y1": "head sits in its counterbore",
+    "sensor post 0": "head sits in its counterbore",
+    "sensor post 1": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 8",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    96.5,
+    6.0,
+    122.15
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "ok_with": {
+    "top bearing ring": "heat-set insert",
+    "top bearing lip": "heat-set insert",
+    "top corner": "heat-set insert",
+    "top west": "heat-set insert",
+    "top south": "heat-set insert",
+    "top north": "heat-set insert",
+    "top east rim": "heat-set insert",
+    "top south-east": "heat-set insert",
+    "top servo south": "heat-set insert",
+    "motor mount": "heat-set insert",
+    "top near bridge": "heat-set insert",
+    "top over boss x0": "heat-set insert",
+    "top over boss x1": "heat-set insert",
+    "top tongue x": "heat-set insert",
+    "top tongue y": "heat-set insert",
+    "top servo boss far": "heat-set insert",
+    "top servo land far": "heat-set insert",
+    "top servo boss near": "heat-set insert",
+    "top servo land near": "heat-set insert",
+    "deck bearing ring": "heat-set insert",
+    "deck bearing lip": "heat-set insert",
+    "deck sensor ring": "heat-set insert",
+    "deck sensor lip": "heat-set insert",
+    "deck outer x": "heat-set insert",
+    "deck outer y": "heat-set insert",
+    "deck inner x": "heat-set insert",
+    "deck inner y": "heat-set insert",
+    "deck mid": "heat-set insert",
+    "deck far": "heat-set insert",
+    "wall x low": "heat-set insert",
+    "wall y low": "heat-set insert",
+    "wall x groove web": "heat-set insert",
+    "wall y groove web": "heat-set insert",
+    "wall x high": "heat-set insert",
+    "wall y high": "heat-set insert",
+    "deck edge x": "heat-set insert",
+    "wall boss x0": "heat-set insert",
+    "wall boss x1": "heat-set insert",
+    "wall boss y0": "heat-set insert",
+    "wall boss y1": "heat-set insert",
+    "sensor post 0": "heat-set insert",
+    "sensor post 1": "heat-set insert",
+    "screw 10": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 11",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    96.5,
+    48.0,
+    125.0
+   ],
+   "d": 3,
+   "len": 8,
+   "ok_with": {
+    "head 11": "one screw",
+    "top bearing ring": "screw passes through or threads in",
+    "top bearing lip": "screw passes through or threads in",
+    "top corner": "screw passes through or threads in",
+    "top west": "screw passes through or threads in",
+    "top south": "screw passes through or threads in",
+    "top north": "screw passes through or threads in",
+    "top east rim": "screw passes through or threads in",
+    "top south-east": "screw passes through or threads in",
+    "top servo south": "screw passes through or threads in",
+    "motor mount": "screw passes through or threads in",
+    "top near bridge": "screw passes through or threads in",
+    "top over boss x0": "screw passes through or threads in",
+    "top over boss x1": "screw passes through or threads in",
+    "top tongue x": "screw passes through or threads in",
+    "top tongue y": "screw passes through or threads in",
+    "top servo boss far": "screw passes through or threads in",
+    "top servo land far": "screw passes through or threads in",
+    "top servo boss near": "screw passes through or threads in",
+    "top servo land near": "screw passes through or threads in",
+    "deck bearing ring": "screw passes through or threads in",
+    "deck bearing lip": "screw passes through or threads in",
+    "deck sensor ring": "screw passes through or threads in",
+    "deck sensor lip": "screw passes through or threads in",
+    "deck outer x": "screw passes through or threads in",
+    "deck outer y": "screw passes through or threads in",
+    "deck inner x": "screw passes through or threads in",
+    "deck inner y": "screw passes through or threads in",
+    "deck mid": "screw passes through or threads in",
+    "deck far": "screw passes through or threads in",
+    "wall x low": "screw passes through or threads in",
+    "wall y low": "screw passes through or threads in",
+    "wall x groove web": "screw passes through or threads in",
+    "wall y groove web": "screw passes through or threads in",
+    "wall x high": "screw passes through or threads in",
+    "wall y high": "screw passes through or threads in",
+    "deck edge x": "screw passes through or threads in",
+    "wall boss x0": "screw passes through or threads in",
+    "wall boss x1": "screw passes through or threads in",
+    "wall boss y0": "screw passes through or threads in",
+    "wall boss y1": "screw passes through or threads in",
+    "sensor post 0": "screw passes through or threads in",
+    "sensor post 1": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 11",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    96.5,
+    48.0,
+    130.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "ok_with": {
+    "top bearing ring": "head sits in its counterbore",
+    "top bearing lip": "head sits in its counterbore",
+    "top corner": "head sits in its counterbore",
+    "top west": "head sits in its counterbore",
+    "top south": "head sits in its counterbore",
+    "top north": "head sits in its counterbore",
+    "top east rim": "head sits in its counterbore",
+    "top south-east": "head sits in its counterbore",
+    "top servo south": "head sits in its counterbore",
+    "motor mount": "head sits in its counterbore",
+    "top near bridge": "head sits in its counterbore",
+    "top over boss x0": "head sits in its counterbore",
+    "top over boss x1": "head sits in its counterbore",
+    "top tongue x": "head sits in its counterbore",
+    "top tongue y": "head sits in its counterbore",
+    "top servo boss far": "head sits in its counterbore",
+    "top servo land far": "head sits in its counterbore",
+    "top servo boss near": "head sits in its counterbore",
+    "top servo land near": "head sits in its counterbore",
+    "deck bearing ring": "head sits in its counterbore",
+    "deck bearing lip": "head sits in its counterbore",
+    "deck sensor ring": "head sits in its counterbore",
+    "deck sensor lip": "head sits in its counterbore",
+    "deck outer x": "head sits in its counterbore",
+    "deck outer y": "head sits in its counterbore",
+    "deck inner x": "head sits in its counterbore",
+    "deck inner y": "head sits in its counterbore",
+    "deck mid": "head sits in its counterbore",
+    "deck far": "head sits in its counterbore",
+    "wall x low": "head sits in its counterbore",
+    "wall y low": "head sits in its counterbore",
+    "wall x groove web": "head sits in its counterbore",
+    "wall y groove web": "head sits in its counterbore",
+    "wall x high": "head sits in its counterbore",
+    "wall y high": "head sits in its counterbore",
+    "deck edge x": "head sits in its counterbore",
+    "wall boss x0": "head sits in its counterbore",
+    "wall boss x1": "head sits in its counterbore",
+    "wall boss y0": "head sits in its counterbore",
+    "wall boss y1": "head sits in its counterbore",
+    "sensor post 0": "head sits in its counterbore",
+    "sensor post 1": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 9",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    96.5,
+    48.0,
+    122.15
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "ok_with": {
+    "top bearing ring": "heat-set insert",
+    "top bearing lip": "heat-set insert",
+    "top corner": "heat-set insert",
+    "top west": "heat-set insert",
+    "top south": "heat-set insert",
+    "top north": "heat-set insert",
+    "top east rim": "heat-set insert",
+    "top south-east": "heat-set insert",
+    "top servo south": "heat-set insert",
+    "motor mount": "heat-set insert",
+    "top near bridge": "heat-set insert",
+    "top over boss x0": "heat-set insert",
+    "top over boss x1": "heat-set insert",
+    "top tongue x": "heat-set insert",
+    "top tongue y": "heat-set insert",
+    "top servo boss far": "heat-set insert",
+    "top servo land far": "heat-set insert",
+    "top servo boss near": "heat-set insert",
+    "top servo land near": "heat-set insert",
+    "deck bearing ring": "heat-set insert",
+    "deck bearing lip": "heat-set insert",
+    "deck sensor ring": "heat-set insert",
+    "deck sensor lip": "heat-set insert",
+    "deck outer x": "heat-set insert",
+    "deck outer y": "heat-set insert",
+    "deck inner x": "heat-set insert",
+    "deck inner y": "heat-set insert",
+    "deck mid": "heat-set insert",
+    "deck far": "heat-set insert",
+    "wall x low": "heat-set insert",
+    "wall y low": "heat-set insert",
+    "wall x groove web": "heat-set insert",
+    "wall y groove web": "heat-set insert",
+    "wall x high": "heat-set insert",
+    "wall y high": "heat-set insert",
+    "deck edge x": "heat-set insert",
+    "wall boss x0": "heat-set insert",
+    "wall boss x1": "heat-set insert",
+    "wall boss y0": "heat-set insert",
+    "wall boss y1": "heat-set insert",
+    "sensor post 0": "heat-set insert",
+    "sensor post 1": "heat-set insert",
+    "screw 11": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 12",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    6.0,
+    96.5,
+    125.0
+   ],
+   "d": 3,
+   "len": 8,
+   "ok_with": {
+    "head 12": "one screw",
+    "top bearing ring": "screw passes through or threads in",
+    "top bearing lip": "screw passes through or threads in",
+    "top corner": "screw passes through or threads in",
+    "top west": "screw passes through or threads in",
+    "top south": "screw passes through or threads in",
+    "top north": "screw passes through or threads in",
+    "top east rim": "screw passes through or threads in",
+    "top south-east": "screw passes through or threads in",
+    "top servo south": "screw passes through or threads in",
+    "motor mount": "screw passes through or threads in",
+    "top near bridge": "screw passes through or threads in",
+    "top over boss x0": "screw passes through or threads in",
+    "top over boss x1": "screw passes through or threads in",
+    "top tongue x": "screw passes through or threads in",
+    "top tongue y": "screw passes through or threads in",
+    "top servo boss far": "screw passes through or threads in",
+    "top servo land far": "screw passes through or threads in",
+    "top servo boss near": "screw passes through or threads in",
+    "top servo land near": "screw passes through or threads in",
+    "deck bearing ring": "screw passes through or threads in",
+    "deck bearing lip": "screw passes through or threads in",
+    "deck sensor ring": "screw passes through or threads in",
+    "deck sensor lip": "screw passes through or threads in",
+    "deck outer x": "screw passes through or threads in",
+    "deck outer y": "screw passes through or threads in",
+    "deck inner x": "screw passes through or threads in",
+    "deck inner y": "screw passes through or threads in",
+    "deck mid": "screw passes through or threads in",
+    "deck far": "screw passes through or threads in",
+    "wall x low": "screw passes through or threads in",
+    "wall y low": "screw passes through or threads in",
+    "wall x groove web": "screw passes through or threads in",
+    "wall y groove web": "screw passes through or threads in",
+    "wall x high": "screw passes through or threads in",
+    "wall y high": "screw passes through or threads in",
+    "deck edge x": "screw passes through or threads in",
+    "wall boss x0": "screw passes through or threads in",
+    "wall boss x1": "screw passes through or threads in",
+    "wall boss y0": "screw passes through or threads in",
+    "wall boss y1": "screw passes through or threads in",
+    "sensor post 0": "screw passes through or threads in",
+    "sensor post 1": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 12",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    6.0,
+    96.5,
+    130.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "ok_with": {
+    "top bearing ring": "head sits in its counterbore",
+    "top bearing lip": "head sits in its counterbore",
+    "top corner": "head sits in its counterbore",
+    "top west": "head sits in its counterbore",
+    "top south": "head sits in its counterbore",
+    "top north": "head sits in its counterbore",
+    "top east rim": "head sits in its counterbore",
+    "top south-east": "head sits in its counterbore",
+    "top servo south": "head sits in its counterbore",
+    "motor mount": "head sits in its counterbore",
+    "top near bridge": "head sits in its counterbore",
+    "top over boss x0": "head sits in its counterbore",
+    "top over boss x1": "head sits in its counterbore",
+    "top tongue x": "head sits in its counterbore",
+    "top tongue y": "head sits in its counterbore",
+    "top servo boss far": "head sits in its counterbore",
+    "top servo land far": "head sits in its counterbore",
+    "top servo boss near": "head sits in its counterbore",
+    "top servo land near": "head sits in its counterbore",
+    "deck bearing ring": "head sits in its counterbore",
+    "deck bearing lip": "head sits in its counterbore",
+    "deck sensor ring": "head sits in its counterbore",
+    "deck sensor lip": "head sits in its counterbore",
+    "deck outer x": "head sits in its counterbore",
+    "deck outer y": "head sits in its counterbore",
+    "deck inner x": "head sits in its counterbore",
+    "deck inner y": "head sits in its counterbore",
+    "deck mid": "head sits in its counterbore",
+    "deck far": "head sits in its counterbore",
+    "wall x low": "head sits in its counterbore",
+    "wall y low": "head sits in its counterbore",
+    "wall x groove web": "head sits in its counterbore",
+    "wall y groove web": "head sits in its counterbore",
+    "wall x high": "head sits in its counterbore",
+    "wall y high": "head sits in its counterbore",
+    "deck edge x": "head sits in its counterbore",
+    "wall boss x0": "head sits in its counterbore",
+    "wall boss x1": "head sits in its counterbore",
+    "wall boss y0": "head sits in its counterbore",
+    "wall boss y1": "head sits in its counterbore",
+    "sensor post 0": "head sits in its counterbore",
+    "sensor post 1": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 10",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    6.0,
+    96.5,
+    122.15
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "ok_with": {
+    "top bearing ring": "heat-set insert",
+    "top bearing lip": "heat-set insert",
+    "top corner": "heat-set insert",
+    "top west": "heat-set insert",
+    "top south": "heat-set insert",
+    "top north": "heat-set insert",
+    "top east rim": "heat-set insert",
+    "top south-east": "heat-set insert",
+    "top servo south": "heat-set insert",
+    "motor mount": "heat-set insert",
+    "top near bridge": "heat-set insert",
+    "top over boss x0": "heat-set insert",
+    "top over boss x1": "heat-set insert",
+    "top tongue x": "heat-set insert",
+    "top tongue y": "heat-set insert",
+    "top servo boss far": "heat-set insert",
+    "top servo land far": "heat-set insert",
+    "top servo boss near": "heat-set insert",
+    "top servo land near": "heat-set insert",
+    "deck bearing ring": "heat-set insert",
+    "deck bearing lip": "heat-set insert",
+    "deck sensor ring": "heat-set insert",
+    "deck sensor lip": "heat-set insert",
+    "deck outer x": "heat-set insert",
+    "deck outer y": "heat-set insert",
+    "deck inner x": "heat-set insert",
+    "deck inner y": "heat-set insert",
+    "deck mid": "heat-set insert",
+    "deck far": "heat-set insert",
+    "wall x low": "heat-set insert",
+    "wall y low": "heat-set insert",
+    "wall x groove web": "heat-set insert",
+    "wall y groove web": "heat-set insert",
+    "wall x high": "heat-set insert",
+    "wall y high": "heat-set insert",
+    "deck edge x": "heat-set insert",
+    "wall boss x0": "heat-set insert",
+    "wall boss x1": "heat-set insert",
+    "wall boss y0": "heat-set insert",
+    "wall boss y1": "heat-set insert",
+    "sensor post 0": "heat-set insert",
+    "sensor post 1": "heat-set insert",
+    "screw 12": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 13",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    51.0,
+    96.5,
+    125.0
+   ],
+   "d": 3,
+   "len": 8,
+   "ok_with": {
+    "head 13": "one screw",
+    "top bearing ring": "screw passes through or threads in",
+    "top bearing lip": "screw passes through or threads in",
+    "top corner": "screw passes through or threads in",
+    "top west": "screw passes through or threads in",
+    "top south": "screw passes through or threads in",
+    "top north": "screw passes through or threads in",
+    "top east rim": "screw passes through or threads in",
+    "top south-east": "screw passes through or threads in",
+    "top servo south": "screw passes through or threads in",
+    "motor mount": "screw passes through or threads in",
+    "top near bridge": "screw passes through or threads in",
+    "top over boss x0": "screw passes through or threads in",
+    "top over boss x1": "screw passes through or threads in",
+    "top tongue x": "screw passes through or threads in",
+    "top tongue y": "screw passes through or threads in",
+    "top servo boss far": "screw passes through or threads in",
+    "top servo land far": "screw passes through or threads in",
+    "top servo boss near": "screw passes through or threads in",
+    "top servo land near": "screw passes through or threads in",
+    "deck bearing ring": "screw passes through or threads in",
+    "deck bearing lip": "screw passes through or threads in",
+    "deck sensor ring": "screw passes through or threads in",
+    "deck sensor lip": "screw passes through or threads in",
+    "deck outer x": "screw passes through or threads in",
+    "deck outer y": "screw passes through or threads in",
+    "deck inner x": "screw passes through or threads in",
+    "deck inner y": "screw passes through or threads in",
+    "deck mid": "screw passes through or threads in",
+    "deck far": "screw passes through or threads in",
+    "wall x low": "screw passes through or threads in",
+    "wall y low": "screw passes through or threads in",
+    "wall x groove web": "screw passes through or threads in",
+    "wall y groove web": "screw passes through or threads in",
+    "wall x high": "screw passes through or threads in",
+    "wall y high": "screw passes through or threads in",
+    "deck edge x": "screw passes through or threads in",
+    "wall boss x0": "screw passes through or threads in",
+    "wall boss x1": "screw passes through or threads in",
+    "wall boss y0": "screw passes through or threads in",
+    "wall boss y1": "screw passes through or threads in",
+    "sensor post 0": "screw passes through or threads in",
+    "sensor post 1": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 13",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    51.0,
+    96.5,
+    130.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "ok_with": {
+    "top bearing ring": "head sits in its counterbore",
+    "top bearing lip": "head sits in its counterbore",
+    "top corner": "head sits in its counterbore",
+    "top west": "head sits in its counterbore",
+    "top south": "head sits in its counterbore",
+    "top north": "head sits in its counterbore",
+    "top east rim": "head sits in its counterbore",
+    "top south-east": "head sits in its counterbore",
+    "top servo south": "head sits in its counterbore",
+    "motor mount": "head sits in its counterbore",
+    "top near bridge": "head sits in its counterbore",
+    "top over boss x0": "head sits in its counterbore",
+    "top over boss x1": "head sits in its counterbore",
+    "top tongue x": "head sits in its counterbore",
+    "top tongue y": "head sits in its counterbore",
+    "top servo boss far": "head sits in its counterbore",
+    "top servo land far": "head sits in its counterbore",
+    "top servo boss near": "head sits in its counterbore",
+    "top servo land near": "head sits in its counterbore",
+    "deck bearing ring": "head sits in its counterbore",
+    "deck bearing lip": "head sits in its counterbore",
+    "deck sensor ring": "head sits in its counterbore",
+    "deck sensor lip": "head sits in its counterbore",
+    "deck outer x": "head sits in its counterbore",
+    "deck outer y": "head sits in its counterbore",
+    "deck inner x": "head sits in its counterbore",
+    "deck inner y": "head sits in its counterbore",
+    "deck mid": "head sits in its counterbore",
+    "deck far": "head sits in its counterbore",
+    "wall x low": "head sits in its counterbore",
+    "wall y low": "head sits in its counterbore",
+    "wall x groove web": "head sits in its counterbore",
+    "wall y groove web": "head sits in its counterbore",
+    "wall x high": "head sits in its counterbore",
+    "wall y high": "head sits in its counterbore",
+    "deck edge x": "head sits in its counterbore",
+    "wall boss x0": "head sits in its counterbore",
+    "wall boss x1": "head sits in its counterbore",
+    "wall boss y0": "head sits in its counterbore",
+    "wall boss y1": "head sits in its counterbore",
+    "sensor post 0": "head sits in its counterbore",
+    "sensor post 1": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 11",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    51.0,
+    96.5,
+    122.15
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "ok_with": {
+    "top bearing ring": "heat-set insert",
+    "top bearing lip": "heat-set insert",
+    "top corner": "heat-set insert",
+    "top west": "heat-set insert",
+    "top south": "heat-set insert",
+    "top north": "heat-set insert",
+    "top east rim": "heat-set insert",
+    "top south-east": "heat-set insert",
+    "top servo south": "heat-set insert",
+    "motor mount": "heat-set insert",
+    "top near bridge": "heat-set insert",
+    "top over boss x0": "heat-set insert",
+    "top over boss x1": "heat-set insert",
+    "top tongue x": "heat-set insert",
+    "top tongue y": "heat-set insert",
+    "top servo boss far": "heat-set insert",
+    "top servo land far": "heat-set insert",
+    "top servo boss near": "heat-set insert",
+    "top servo land near": "heat-set insert",
+    "deck bearing ring": "heat-set insert",
+    "deck bearing lip": "heat-set insert",
+    "deck sensor ring": "heat-set insert",
+    "deck sensor lip": "heat-set insert",
+    "deck outer x": "heat-set insert",
+    "deck outer y": "heat-set insert",
+    "deck inner x": "heat-set insert",
+    "deck inner y": "heat-set insert",
+    "deck mid": "heat-set insert",
+    "deck far": "heat-set insert",
+    "wall x low": "heat-set insert",
+    "wall y low": "heat-set insert",
+    "wall x groove web": "heat-set insert",
+    "wall y groove web": "heat-set insert",
+    "wall x high": "heat-set insert",
+    "wall y high": "heat-set insert",
+    "deck edge x": "heat-set insert",
+    "wall boss x0": "heat-set insert",
+    "wall boss x1": "heat-set insert",
+    "wall boss y0": "heat-set insert",
+    "wall boss y1": "heat-set insert",
+    "sensor post 0": "heat-set insert",
+    "sensor post 1": "heat-set insert",
+    "screw 13": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 14",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    44.145,
+    14.447,
+    122.5
+   ],
+   "d": 3,
+   "len": 8,
+   "ok_with": {
+    "head 14": "one screw",
+    "top bearing ring": "screw passes through or threads in",
+    "top bearing lip": "screw passes through or threads in",
+    "top corner": "screw passes through or threads in",
+    "top west": "screw passes through or threads in",
+    "top south": "screw passes through or threads in",
+    "top north": "screw passes through or threads in",
+    "top east rim": "screw passes through or threads in",
+    "top south-east": "screw passes through or threads in",
+    "top servo south": "screw passes through or threads in",
+    "motor mount": "screw passes through or threads in",
+    "top near bridge": "screw passes through or threads in",
+    "top over boss x0": "screw passes through or threads in",
+    "top over boss x1": "screw passes through or threads in",
+    "top tongue x": "screw passes through or threads in",
+    "top tongue y": "screw passes through or threads in",
+    "top servo boss far": "screw passes through or threads in",
+    "top servo land far": "screw passes through or threads in",
+    "top servo boss near": "screw passes through or threads in",
+    "top servo land near": "screw passes through or threads in",
+    "servo ears far": "screw passes through or threads in",
+    "servo ears near": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 14",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    44.145,
+    14.447,
+    117.0
+   ],
+   "d": 5.5,
+   "len": 3,
+   "ok_with": {
+    "top bearing ring": "head sits in its counterbore",
+    "top bearing lip": "head sits in its counterbore",
+    "top corner": "head sits in its counterbore",
+    "top west": "head sits in its counterbore",
+    "top south": "head sits in its counterbore",
+    "top north": "head sits in its counterbore",
+    "top east rim": "head sits in its counterbore",
+    "top south-east": "head sits in its counterbore",
+    "top servo south": "head sits in its counterbore",
+    "motor mount": "head sits in its counterbore",
+    "top near bridge": "head sits in its counterbore",
+    "top over boss x0": "head sits in its counterbore",
+    "top over boss x1": "head sits in its counterbore",
+    "top tongue x": "head sits in its counterbore",
+    "top tongue y": "head sits in its counterbore",
+    "top servo boss far": "head sits in its counterbore",
+    "top servo land far": "head sits in its counterbore",
+    "top servo boss near": "head sits in its counterbore",
+    "top servo land near": "head sits in its counterbore",
+    "servo ears far": "head sits in its counterbore",
+    "servo ears near": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 12",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    44.145,
+    14.447,
+    123.85
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "ok_with": {
+    "top bearing ring": "heat-set insert",
+    "top bearing lip": "heat-set insert",
+    "top corner": "heat-set insert",
+    "top west": "heat-set insert",
+    "top south": "heat-set insert",
+    "top north": "heat-set insert",
+    "top east rim": "heat-set insert",
+    "top south-east": "heat-set insert",
+    "top servo south": "heat-set insert",
+    "motor mount": "heat-set insert",
+    "top near bridge": "heat-set insert",
+    "top over boss x0": "heat-set insert",
+    "top over boss x1": "heat-set insert",
+    "top tongue x": "heat-set insert",
+    "top tongue y": "heat-set insert",
+    "top servo boss far": "heat-set insert",
+    "top servo land far": "heat-set insert",
+    "top servo boss near": "heat-set insert",
+    "top servo land near": "heat-set insert",
+    "servo ears far": "heat-set insert",
+    "servo ears near": "heat-set insert",
+    "screw 14": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 15",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    51.216,
+    7.375,
+    122.5
+   ],
+   "d": 3,
+   "len": 8,
+   "ok_with": {
+    "head 15": "one screw",
+    "top bearing ring": "screw passes through or threads in",
+    "top bearing lip": "screw passes through or threads in",
+    "top corner": "screw passes through or threads in",
+    "top west": "screw passes through or threads in",
+    "top south": "screw passes through or threads in",
+    "top north": "screw passes through or threads in",
+    "top east rim": "screw passes through or threads in",
+    "top south-east": "screw passes through or threads in",
+    "top servo south": "screw passes through or threads in",
+    "motor mount": "screw passes through or threads in",
+    "top near bridge": "screw passes through or threads in",
+    "top over boss x0": "screw passes through or threads in",
+    "top over boss x1": "screw passes through or threads in",
+    "top tongue x": "screw passes through or threads in",
+    "top tongue y": "screw passes through or threads in",
+    "top servo boss far": "screw passes through or threads in",
+    "top servo land far": "screw passes through or threads in",
+    "top servo boss near": "screw passes through or threads in",
+    "top servo land near": "screw passes through or threads in",
+    "servo ears far": "screw passes through or threads in",
+    "servo ears near": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 15",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    51.216,
+    7.375,
+    117.0
+   ],
+   "d": 5.5,
+   "len": 3,
+   "ok_with": {
+    "top bearing ring": "head sits in its counterbore",
+    "top bearing lip": "head sits in its counterbore",
+    "top corner": "head sits in its counterbore",
+    "top west": "head sits in its counterbore",
+    "top south": "head sits in its counterbore",
+    "top north": "head sits in its counterbore",
+    "top east rim": "head sits in its counterbore",
+    "top south-east": "head sits in its counterbore",
+    "top servo south": "head sits in its counterbore",
+    "motor mount": "head sits in its counterbore",
+    "top near bridge": "head sits in its counterbore",
+    "top over boss x0": "head sits in its counterbore",
+    "top over boss x1": "head sits in its counterbore",
+    "top tongue x": "head sits in its counterbore",
+    "top tongue y": "head sits in its counterbore",
+    "top servo boss far": "head sits in its counterbore",
+    "top servo land far": "head sits in its counterbore",
+    "top servo boss near": "head sits in its counterbore",
+    "top servo land near": "head sits in its counterbore",
+    "servo ears far": "head sits in its counterbore",
+    "servo ears near": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 13",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    51.216,
+    7.375,
+    123.85
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "ok_with": {
+    "top bearing ring": "heat-set insert",
+    "top bearing lip": "heat-set insert",
+    "top corner": "heat-set insert",
+    "top west": "heat-set insert",
+    "top south": "heat-set insert",
+    "top north": "heat-set insert",
+    "top east rim": "heat-set insert",
+    "top south-east": "heat-set insert",
+    "top servo south": "heat-set insert",
+    "motor mount": "heat-set insert",
+    "top near bridge": "heat-set insert",
+    "top over boss x0": "heat-set insert",
+    "top over boss x1": "heat-set insert",
+    "top tongue x": "heat-set insert",
+    "top tongue y": "heat-set insert",
+    "top servo boss far": "heat-set insert",
+    "top servo land far": "heat-set insert",
+    "top servo boss near": "heat-set insert",
+    "top servo land near": "heat-set insert",
+    "servo ears far": "heat-set insert",
+    "servo ears near": "heat-set insert",
+    "screw 15": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 16",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    79.147,
+    49.448,
+    122.5
+   ],
+   "d": 3,
+   "len": 8,
+   "ok_with": {
+    "head 16": "one screw",
+    "top bearing ring": "screw passes through or threads in",
+    "top bearing lip": "screw passes through or threads in",
+    "top corner": "screw passes through or threads in",
+    "top west": "screw passes through or threads in",
+    "top south": "screw passes through or threads in",
+    "top north": "screw passes through or threads in",
+    "top east rim": "screw passes through or threads in",
+    "top south-east": "screw passes through or threads in",
+    "top servo south": "screw passes through or threads in",
+    "motor mount": "screw passes through or threads in",
+    "top near bridge": "screw passes through or threads in",
+    "top over boss x0": "screw passes through or threads in",
+    "top over boss x1": "screw passes through or threads in",
+    "top tongue x": "screw passes through or threads in",
+    "top tongue y": "screw passes through or threads in",
+    "top servo boss far": "screw passes through or threads in",
+    "top servo land far": "screw passes through or threads in",
+    "top servo boss near": "screw passes through or threads in",
+    "top servo land near": "screw passes through or threads in",
+    "servo ears far": "screw passes through or threads in",
+    "servo ears near": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 16",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    79.147,
+    49.448,
+    117.0
+   ],
+   "d": 5.5,
+   "len": 3,
+   "ok_with": {
+    "top bearing ring": "head sits in its counterbore",
+    "top bearing lip": "head sits in its counterbore",
+    "top corner": "head sits in its counterbore",
+    "top west": "head sits in its counterbore",
+    "top south": "head sits in its counterbore",
+    "top north": "head sits in its counterbore",
+    "top east rim": "head sits in its counterbore",
+    "top south-east": "head sits in its counterbore",
+    "top servo south": "head sits in its counterbore",
+    "motor mount": "head sits in its counterbore",
+    "top near bridge": "head sits in its counterbore",
+    "top over boss x0": "head sits in its counterbore",
+    "top over boss x1": "head sits in its counterbore",
+    "top tongue x": "head sits in its counterbore",
+    "top tongue y": "head sits in its counterbore",
+    "top servo boss far": "head sits in its counterbore",
+    "top servo land far": "head sits in its counterbore",
+    "top servo boss near": "head sits in its counterbore",
+    "top servo land near": "head sits in its counterbore",
+    "servo ears far": "head sits in its counterbore",
+    "servo ears near": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 14",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    79.147,
+    49.448,
+    123.85
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "ok_with": {
+    "top bearing ring": "heat-set insert",
+    "top bearing lip": "heat-set insert",
+    "top corner": "heat-set insert",
+    "top west": "heat-set insert",
+    "top south": "heat-set insert",
+    "top north": "heat-set insert",
+    "top east rim": "heat-set insert",
+    "top south-east": "heat-set insert",
+    "top servo south": "heat-set insert",
+    "motor mount": "heat-set insert",
+    "top near bridge": "heat-set insert",
+    "top over boss x0": "heat-set insert",
+    "top over boss x1": "heat-set insert",
+    "top tongue x": "heat-set insert",
+    "top tongue y": "heat-set insert",
+    "top servo boss far": "heat-set insert",
+    "top servo land far": "heat-set insert",
+    "top servo boss near": "heat-set insert",
+    "top servo land near": "heat-set insert",
+    "servo ears far": "heat-set insert",
+    "servo ears near": "heat-set insert",
+    "screw 16": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 17",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    86.218,
+    42.377,
+    122.5
+   ],
+   "d": 3,
+   "len": 8,
+   "ok_with": {
+    "head 17": "one screw",
+    "top bearing ring": "screw passes through or threads in",
+    "top bearing lip": "screw passes through or threads in",
+    "top corner": "screw passes through or threads in",
+    "top west": "screw passes through or threads in",
+    "top south": "screw passes through or threads in",
+    "top north": "screw passes through or threads in",
+    "top east rim": "screw passes through or threads in",
+    "top south-east": "screw passes through or threads in",
+    "top servo south": "screw passes through or threads in",
+    "motor mount": "screw passes through or threads in",
+    "top near bridge": "screw passes through or threads in",
+    "top over boss x0": "screw passes through or threads in",
+    "top over boss x1": "screw passes through or threads in",
+    "top tongue x": "screw passes through or threads in",
+    "top tongue y": "screw passes through or threads in",
+    "top servo boss far": "screw passes through or threads in",
+    "top servo land far": "screw passes through or threads in",
+    "top servo boss near": "screw passes through or threads in",
+    "top servo land near": "screw passes through or threads in",
+    "servo ears far": "screw passes through or threads in",
+    "servo ears near": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 17",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    86.218,
+    42.377,
+    117.0
+   ],
+   "d": 5.5,
+   "len": 3,
+   "ok_with": {
+    "top bearing ring": "head sits in its counterbore",
+    "top bearing lip": "head sits in its counterbore",
+    "top corner": "head sits in its counterbore",
+    "top west": "head sits in its counterbore",
+    "top south": "head sits in its counterbore",
+    "top north": "head sits in its counterbore",
+    "top east rim": "head sits in its counterbore",
+    "top south-east": "head sits in its counterbore",
+    "top servo south": "head sits in its counterbore",
+    "motor mount": "head sits in its counterbore",
+    "top near bridge": "head sits in its counterbore",
+    "top over boss x0": "head sits in its counterbore",
+    "top over boss x1": "head sits in its counterbore",
+    "top tongue x": "head sits in its counterbore",
+    "top tongue y": "head sits in its counterbore",
+    "top servo boss far": "head sits in its counterbore",
+    "top servo land far": "head sits in its counterbore",
+    "top servo boss near": "head sits in its counterbore",
+    "top servo land near": "head sits in its counterbore",
+    "servo ears far": "head sits in its counterbore",
+    "servo ears near": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 15",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    86.218,
+    42.377,
+    123.85
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "ok_with": {
+    "top bearing ring": "heat-set insert",
+    "top bearing lip": "heat-set insert",
+    "top corner": "heat-set insert",
+    "top west": "heat-set insert",
+    "top south": "heat-set insert",
+    "top north": "heat-set insert",
+    "top east rim": "heat-set insert",
+    "top south-east": "heat-set insert",
+    "top servo south": "heat-set insert",
+    "motor mount": "heat-set insert",
+    "top near bridge": "heat-set insert",
+    "top over boss x0": "heat-set insert",
+    "top over boss x1": "heat-set insert",
+    "top tongue x": "heat-set insert",
+    "top tongue y": "heat-set insert",
+    "top servo boss far": "heat-set insert",
+    "top servo land far": "heat-set insert",
+    "top servo boss near": "heat-set insert",
+    "top servo land near": "heat-set insert",
+    "servo ears far": "heat-set insert",
+    "servo ears near": "heat-set insert",
+    "screw 17": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 18",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    16.0,
+    53.75,
+    113.6
+   ],
+   "d": 3,
+   "len": 8,
+   "ok_with": {
+    "head 18": "one screw",
+    "bridge plate": "screw passes through or threads in",
+    "bridge stop lug 0": "screw passes through or threads in",
+    "bridge stop lug 1": "screw passes through or threads in",
+    "bridge arm low": "screw passes through or threads in",
+    "bridge arm high": "screw passes through or threads in",
+    "deck bearing ring": "screw passes through or threads in",
+    "deck bearing lip": "screw passes through or threads in",
+    "deck sensor ring": "screw passes through or threads in",
+    "deck sensor lip": "screw passes through or threads in",
+    "deck outer x": "screw passes through or threads in",
+    "deck outer y": "screw passes through or threads in",
+    "deck inner x": "screw passes through or threads in",
+    "deck inner y": "screw passes through or threads in",
+    "deck mid": "screw passes through or threads in",
+    "deck far": "screw passes through or threads in",
+    "wall x low": "screw passes through or threads in",
+    "wall y low": "screw passes through or threads in",
+    "wall x groove web": "screw passes through or threads in",
+    "wall y groove web": "screw passes through or threads in",
+    "wall x high": "screw passes through or threads in",
+    "wall y high": "screw passes through or threads in",
+    "deck edge x": "screw passes through or threads in",
+    "wall boss x0": "screw passes through or threads in",
+    "wall boss x1": "screw passes through or threads in",
+    "wall boss y0": "screw passes through or threads in",
+    "wall boss y1": "screw passes through or threads in",
+    "sensor post 0": "screw passes through or threads in",
+    "sensor post 1": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 18",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    16.0,
+    53.75,
+    119.1
+   ],
+   "d": 5.5,
+   "len": 3,
+   "ok_with": {
+    "bridge plate": "head sits in its counterbore",
+    "bridge stop lug 0": "head sits in its counterbore",
+    "bridge stop lug 1": "head sits in its counterbore",
+    "bridge arm low": "head sits in its counterbore",
+    "bridge arm high": "head sits in its counterbore",
+    "deck bearing ring": "head sits in its counterbore",
+    "deck bearing lip": "head sits in its counterbore",
+    "deck sensor ring": "head sits in its counterbore",
+    "deck sensor lip": "head sits in its counterbore",
+    "deck outer x": "head sits in its counterbore",
+    "deck outer y": "head sits in its counterbore",
+    "deck inner x": "head sits in its counterbore",
+    "deck inner y": "head sits in its counterbore",
+    "deck mid": "head sits in its counterbore",
+    "deck far": "head sits in its counterbore",
+    "wall x low": "head sits in its counterbore",
+    "wall y low": "head sits in its counterbore",
+    "wall x groove web": "head sits in its counterbore",
+    "wall y groove web": "head sits in its counterbore",
+    "wall x high": "head sits in its counterbore",
+    "wall y high": "head sits in its counterbore",
+    "deck edge x": "head sits in its counterbore",
+    "wall boss x0": "head sits in its counterbore",
+    "wall boss x1": "head sits in its counterbore",
+    "wall boss y0": "head sits in its counterbore",
+    "wall boss y1": "head sits in its counterbore",
+    "sensor post 0": "head sits in its counterbore",
+    "sensor post 1": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 16",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    16.0,
+    53.75,
+    110.75
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "ok_with": {
+    "bridge plate": "heat-set insert",
+    "bridge stop lug 0": "heat-set insert",
+    "bridge stop lug 1": "heat-set insert",
+    "bridge arm low": "heat-set insert",
+    "bridge arm high": "heat-set insert",
+    "deck bearing ring": "heat-set insert",
+    "deck bearing lip": "heat-set insert",
+    "deck sensor ring": "heat-set insert",
+    "deck sensor lip": "heat-set insert",
+    "deck outer x": "heat-set insert",
+    "deck outer y": "heat-set insert",
+    "deck inner x": "heat-set insert",
+    "deck inner y": "heat-set insert",
+    "deck mid": "heat-set insert",
+    "deck far": "heat-set insert",
+    "wall x low": "heat-set insert",
+    "wall y low": "heat-set insert",
+    "wall x groove web": "heat-set insert",
+    "wall y groove web": "heat-set insert",
+    "wall x high": "heat-set insert",
+    "wall y high": "heat-set insert",
+    "deck edge x": "heat-set insert",
+    "wall boss x0": "heat-set insert",
+    "wall boss x1": "heat-set insert",
+    "wall boss y0": "heat-set insert",
+    "wall boss y1": "heat-set insert",
+    "sensor post 0": "heat-set insert",
+    "sensor post 1": "heat-set insert",
+    "screw 18": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 19",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    16.0,
+    86.75,
+    113.6
+   ],
+   "d": 3,
+   "len": 8,
+   "ok_with": {
+    "head 19": "one screw",
+    "bridge plate": "screw passes through or threads in",
+    "bridge stop lug 0": "screw passes through or threads in",
+    "bridge stop lug 1": "screw passes through or threads in",
+    "bridge arm low": "screw passes through or threads in",
+    "bridge arm high": "screw passes through or threads in",
+    "deck bearing ring": "screw passes through or threads in",
+    "deck bearing lip": "screw passes through or threads in",
+    "deck sensor ring": "screw passes through or threads in",
+    "deck sensor lip": "screw passes through or threads in",
+    "deck outer x": "screw passes through or threads in",
+    "deck outer y": "screw passes through or threads in",
+    "deck inner x": "screw passes through or threads in",
+    "deck inner y": "screw passes through or threads in",
+    "deck mid": "screw passes through or threads in",
+    "deck far": "screw passes through or threads in",
+    "wall x low": "screw passes through or threads in",
+    "wall y low": "screw passes through or threads in",
+    "wall x groove web": "screw passes through or threads in",
+    "wall y groove web": "screw passes through or threads in",
+    "wall x high": "screw passes through or threads in",
+    "wall y high": "screw passes through or threads in",
+    "deck edge x": "screw passes through or threads in",
+    "wall boss x0": "screw passes through or threads in",
+    "wall boss x1": "screw passes through or threads in",
+    "wall boss y0": "screw passes through or threads in",
+    "wall boss y1": "screw passes through or threads in",
+    "sensor post 0": "screw passes through or threads in",
+    "sensor post 1": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 19",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    16.0,
+    86.75,
+    119.1
+   ],
+   "d": 5.5,
+   "len": 3,
+   "ok_with": {
+    "bridge plate": "head sits in its counterbore",
+    "bridge stop lug 0": "head sits in its counterbore",
+    "bridge stop lug 1": "head sits in its counterbore",
+    "bridge arm low": "head sits in its counterbore",
+    "bridge arm high": "head sits in its counterbore",
+    "deck bearing ring": "head sits in its counterbore",
+    "deck bearing lip": "head sits in its counterbore",
+    "deck sensor ring": "head sits in its counterbore",
+    "deck sensor lip": "head sits in its counterbore",
+    "deck outer x": "head sits in its counterbore",
+    "deck outer y": "head sits in its counterbore",
+    "deck inner x": "head sits in its counterbore",
+    "deck inner y": "head sits in its counterbore",
+    "deck mid": "head sits in its counterbore",
+    "deck far": "head sits in its counterbore",
+    "wall x low": "head sits in its counterbore",
+    "wall y low": "head sits in its counterbore",
+    "wall x groove web": "head sits in its counterbore",
+    "wall y groove web": "head sits in its counterbore",
+    "wall x high": "head sits in its counterbore",
+    "wall y high": "head sits in its counterbore",
+    "deck edge x": "head sits in its counterbore",
+    "wall boss x0": "head sits in its counterbore",
+    "wall boss x1": "head sits in its counterbore",
+    "wall boss y0": "head sits in its counterbore",
+    "wall boss y1": "head sits in its counterbore",
+    "sensor post 0": "head sits in its counterbore",
+    "sensor post 1": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 17",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    16.0,
+    86.75,
+    110.75
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "ok_with": {
+    "bridge plate": "heat-set insert",
+    "bridge stop lug 0": "heat-set insert",
+    "bridge stop lug 1": "heat-set insert",
+    "bridge arm low": "heat-set insert",
+    "bridge arm high": "heat-set insert",
+    "deck bearing ring": "heat-set insert",
+    "deck bearing lip": "heat-set insert",
+    "deck sensor ring": "heat-set insert",
+    "deck sensor lip": "heat-set insert",
+    "deck outer x": "heat-set insert",
+    "deck outer y": "heat-set insert",
+    "deck inner x": "heat-set insert",
+    "deck inner y": "heat-set insert",
+    "deck mid": "heat-set insert",
+    "deck far": "heat-set insert",
+    "wall x low": "heat-set insert",
+    "wall y low": "heat-set insert",
+    "wall x groove web": "heat-set insert",
+    "wall y groove web": "heat-set insert",
+    "wall x high": "heat-set insert",
+    "wall y high": "heat-set insert",
+    "deck edge x": "heat-set insert",
+    "wall boss x0": "heat-set insert",
+    "wall boss x1": "heat-set insert",
+    "wall boss y0": "heat-set insert",
+    "wall boss y1": "heat-set insert",
+    "sensor post 0": "heat-set insert",
+    "sensor post 1": "heat-set insert",
+    "screw 19": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 20",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    26.75,
+    59.75,
+    115.0
+   ],
+   "d": 3,
+   "len": 6,
+   "ok_with": {
+    "head 20": "one screw",
+    "bridge plate": "screw passes through or threads in",
+    "bridge stop lug 0": "screw passes through or threads in",
+    "bridge stop lug 1": "screw passes through or threads in",
+    "bridge arm low": "screw passes through or threads in",
+    "bridge arm high": "screw passes through or threads in",
+    "AS5600 board": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 20",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    26.75,
+    59.75,
+    110.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "ok_with": {
+    "bridge plate": "head sits in its counterbore",
+    "bridge stop lug 0": "head sits in its counterbore",
+    "bridge stop lug 1": "head sits in its counterbore",
+    "bridge arm low": "head sits in its counterbore",
+    "bridge arm high": "head sits in its counterbore",
+    "AS5600 board": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 18",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    26.75,
+    59.75,
+    116.45
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "ok_with": {
+    "bridge plate": "heat-set insert",
+    "bridge stop lug 0": "heat-set insert",
+    "bridge stop lug 1": "heat-set insert",
+    "bridge arm low": "heat-set insert",
+    "bridge arm high": "heat-set insert",
+    "AS5600 board": "heat-set insert",
+    "screw 20": "heat-set insert"
+   }
+  },
+  {
+   "name": "screw 21",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    44.75,
+    77.75,
+    115.0
+   ],
+   "d": 3,
+   "len": 6,
+   "ok_with": {
+    "head 21": "one screw",
+    "bridge plate": "screw passes through or threads in",
+    "bridge stop lug 0": "screw passes through or threads in",
+    "bridge stop lug 1": "screw passes through or threads in",
+    "bridge arm low": "screw passes through or threads in",
+    "bridge arm high": "screw passes through or threads in",
+    "AS5600 board": "screw passes through or threads in"
+   }
+  },
+  {
+   "name": "head 21",
+   "group": "fastener",
+   "shape": "cyl",
+   "at": [
+    44.75,
+    77.75,
+    110.5
+   ],
+   "d": 5.5,
+   "len": 3,
+   "ok_with": {
+    "bridge plate": "head sits in its counterbore",
+    "bridge stop lug 0": "head sits in its counterbore",
+    "bridge stop lug 1": "head sits in its counterbore",
+    "bridge arm low": "head sits in its counterbore",
+    "bridge arm high": "head sits in its counterbore",
+    "AS5600 board": "head sits in its counterbore"
+   }
+  },
+  {
+   "name": "insert 19",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    44.75,
+    77.75,
+    116.45
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "ok_with": {
+    "bridge plate": "heat-set insert",
+    "bridge stop lug 0": "heat-set insert",
+    "bridge stop lug 1": "heat-set insert",
+    "bridge arm low": "heat-set insert",
+    "bridge arm high": "heat-set insert",
+    "AS5600 board": "heat-set insert",
+    "screw 21": "heat-set insert"
+   }
+  },
+  {
+   "name": "insert frame 0",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    97.15,
+    6.0,
+    95.0
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "axis": "x",
+   "ok_with": {
+    "deck bearing ring": "heat-set insert",
+    "deck bearing lip": "heat-set insert",
+    "deck sensor ring": "heat-set insert",
+    "deck sensor lip": "heat-set insert",
+    "deck outer x": "heat-set insert",
+    "deck outer y": "heat-set insert",
+    "deck inner x": "heat-set insert",
+    "deck inner y": "heat-set insert",
+    "deck mid": "heat-set insert",
+    "deck far": "heat-set insert",
+    "wall x low": "heat-set insert",
+    "wall y low": "heat-set insert",
+    "wall x groove web": "heat-set insert",
+    "wall y groove web": "heat-set insert",
+    "wall x high": "heat-set insert",
+    "wall y high": "heat-set insert",
+    "deck edge x": "heat-set insert",
+    "wall boss x0": "heat-set insert",
+    "wall boss x1": "heat-set insert",
+    "wall boss y0": "heat-set insert",
+    "wall boss y1": "heat-set insert",
+    "sensor post 0": "heat-set insert",
+    "sensor post 1": "heat-set insert"
+   }
+  },
+  {
+   "name": "insert frame 1",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    97.15,
+    48.0,
+    95.0
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "axis": "x",
+   "ok_with": {
+    "deck bearing ring": "heat-set insert",
+    "deck bearing lip": "heat-set insert",
+    "deck sensor ring": "heat-set insert",
+    "deck sensor lip": "heat-set insert",
+    "deck outer x": "heat-set insert",
+    "deck outer y": "heat-set insert",
+    "deck inner x": "heat-set insert",
+    "deck inner y": "heat-set insert",
+    "deck mid": "heat-set insert",
+    "deck far": "heat-set insert",
+    "wall x low": "heat-set insert",
+    "wall y low": "heat-set insert",
+    "wall x groove web": "heat-set insert",
+    "wall y groove web": "heat-set insert",
+    "wall x high": "heat-set insert",
+    "wall y high": "heat-set insert",
+    "deck edge x": "heat-set insert",
+    "wall boss x0": "heat-set insert",
+    "wall boss x1": "heat-set insert",
+    "wall boss y0": "heat-set insert",
+    "wall boss y1": "heat-set insert",
+    "sensor post 0": "heat-set insert",
+    "sensor post 1": "heat-set insert"
+   }
+  },
+  {
+   "name": "insert frame 2",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    97.15,
+    48.0,
+    115.0
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "axis": "x",
+   "ok_with": {
+    "deck bearing ring": "heat-set insert",
+    "deck bearing lip": "heat-set insert",
+    "deck sensor ring": "heat-set insert",
+    "deck sensor lip": "heat-set insert",
+    "deck outer x": "heat-set insert",
+    "deck outer y": "heat-set insert",
+    "deck inner x": "heat-set insert",
+    "deck inner y": "heat-set insert",
+    "deck mid": "heat-set insert",
+    "deck far": "heat-set insert",
+    "wall x low": "heat-set insert",
+    "wall y low": "heat-set insert",
+    "wall x groove web": "heat-set insert",
+    "wall y groove web": "heat-set insert",
+    "wall x high": "heat-set insert",
+    "wall y high": "heat-set insert",
+    "deck edge x": "heat-set insert",
+    "wall boss x0": "heat-set insert",
+    "wall boss x1": "heat-set insert",
+    "wall boss y0": "heat-set insert",
+    "wall boss y1": "heat-set insert",
+    "sensor post 0": "heat-set insert",
+    "sensor post 1": "heat-set insert"
+   }
+  },
+  {
+   "name": "insert frame 3",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    6.0,
+    97.15,
+    95.0
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "axis": "y",
+   "ok_with": {
+    "deck bearing ring": "heat-set insert",
+    "deck bearing lip": "heat-set insert",
+    "deck sensor ring": "heat-set insert",
+    "deck sensor lip": "heat-set insert",
+    "deck outer x": "heat-set insert",
+    "deck outer y": "heat-set insert",
+    "deck inner x": "heat-set insert",
+    "deck inner y": "heat-set insert",
+    "deck mid": "heat-set insert",
+    "deck far": "heat-set insert",
+    "wall x low": "heat-set insert",
+    "wall y low": "heat-set insert",
+    "wall x groove web": "heat-set insert",
+    "wall y groove web": "heat-set insert",
+    "wall x high": "heat-set insert",
+    "wall y high": "heat-set insert",
+    "deck edge x": "heat-set insert",
+    "wall boss x0": "heat-set insert",
+    "wall boss x1": "heat-set insert",
+    "wall boss y0": "heat-set insert",
+    "wall boss y1": "heat-set insert",
+    "sensor post 0": "heat-set insert",
+    "sensor post 1": "heat-set insert"
+   }
+  },
+  {
+   "name": "insert frame 4",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    51.0,
+    97.15,
+    95.0
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "axis": "y",
+   "ok_with": {
+    "deck bearing ring": "heat-set insert",
+    "deck bearing lip": "heat-set insert",
+    "deck sensor ring": "heat-set insert",
+    "deck sensor lip": "heat-set insert",
+    "deck outer x": "heat-set insert",
+    "deck outer y": "heat-set insert",
+    "deck inner x": "heat-set insert",
+    "deck inner y": "heat-set insert",
+    "deck mid": "heat-set insert",
+    "deck far": "heat-set insert",
+    "wall x low": "heat-set insert",
+    "wall y low": "heat-set insert",
+    "wall x groove web": "heat-set insert",
+    "wall y groove web": "heat-set insert",
+    "wall x high": "heat-set insert",
+    "wall y high": "heat-set insert",
+    "deck edge x": "heat-set insert",
+    "wall boss x0": "heat-set insert",
+    "wall boss x1": "heat-set insert",
+    "wall boss y0": "heat-set insert",
+    "wall boss y1": "heat-set insert",
+    "sensor post 0": "heat-set insert",
+    "sensor post 1": "heat-set insert"
+   }
+  },
+  {
+   "name": "insert frame 5",
+   "group": "fastener",
+   "shape": "tube",
+   "at": [
+    51.0,
+    97.15,
+    115.0
+   ],
+   "d": 4.6,
+   "len": 5.7,
+   "hole": 3,
+   "axis": "y",
+   "ok_with": {
+    "deck bearing ring": "heat-set insert",
+    "deck bearing lip": "heat-set insert",
+    "deck sensor ring": "heat-set insert",
+    "deck sensor lip": "heat-set insert",
+    "deck outer x": "heat-set insert",
+    "deck outer y": "heat-set insert",
+    "deck inner x": "heat-set insert",
+    "deck inner y": "heat-set insert",
+    "deck mid": "heat-set insert",
+    "deck far": "heat-set insert",
+    "wall x low": "heat-set insert",
+    "wall y low": "heat-set insert",
+    "wall x groove web": "heat-set insert",
+    "wall y groove web": "heat-set insert",
+    "wall x high": "heat-set insert",
+    "wall y high": "heat-set insert",
+    "deck edge x": "heat-set insert",
+    "wall boss x0": "heat-set insert",
+    "wall boss x1": "heat-set insert",
+    "wall boss y0": "heat-set insert",
+    "wall boss y1": "heat-set insert",
+    "sensor post 0": "heat-set insert",
+    "sensor post 1": "heat-set insert"
+   }
+  }
+ ],
+ "pieces": [
+  {
+   "what": "wheel (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 44
+  },
+  {
+   "what": "sleeve (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 1
+  },
+  {
+   "what": "fork (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 20
+  },
+  {
+   "what": "lid (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 9
+  },
+  {
+   "what": "neck (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 9
+  },
+  {
+   "what": "pinion (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 2
+  },
+  {
+   "what": "side spur (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 3
+  },
+  {
+   "what": "central spur (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 4
+  },
+  {
+   "what": "middle deck (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 49
+  },
+  {
+   "what": "top deck (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 33
+  },
+  {
+   "what": "sensor bridge (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 8
+  },
+  {
+   "what": "sensor gear (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 7
+  },
+  {
+   "what": "servo gear (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 10
+  },
+  {
+   "what": "shaft pulley (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 7
+  },
+  {
+   "what": "motor pulley (PETG)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 7
+  },
+  {
+   "what": "tread (TPU)",
+   "kind": "printed",
+   "qty": 1,
+   "grams": 15
+  },
+  {
+   "what": "drive motor with one 5:1 cartridge",
+   "kind": "bought",
+   "part": "REV-41-1600",
+   "qty": 1
+  },
+  {
+   "what": "steering servo with horn and screws",
+   "kind": "bought",
+   "part": "MG995-360",
+   "qty": 1
+  },
+  {
+   "what": "angle sensor board",
+   "kind": "bought",
+   "part": "AS5600-board-23x23",
+   "qty": 1
+  },
+  {
+   "what": "magnet 6 x 2.5 diametric",
+   "kind": "bought",
+   "part": "magnet-6x2.5",
+   "qty": 1
+  },
+  {
+   "what": "608 bearing",
+   "kind": "bought",
+   "part": "608-2RS",
+   "qty": 7
+  },
+  {
+   "what": "6003 bearing",
+   "kind": "bought",
+   "part": "6003-2RS",
+   "qty": 1
+  },
+  {
+   "what": "GT2 200 belt",
+   "kind": "bought",
+   "part": "GT2-200-6",
+   "qty": 1
+  },
+  {
+   "what": "5 hex shaft 90 mm (cut to 84, and to 40 + 40)",
+   "kind": "bought",
+   "part": "REV-41-1348",
+   "qty": 2
+  },
+  {
+   "what": "sensor cable (cut REV cable, soldered)",
+   "kind": "bought",
+   "part": "REV-cables",
+   "qty": 1
+  },
+  {
+   "what": "M3x10-SHCS",
+   "kind": "fastener",
+   "part": "M3x10-SHCS",
+   "qty": 6
+  },
+  {
+   "what": "M3x18-SHCS",
+   "kind": "fastener",
+   "part": "M3x18-SHCS",
+   "qty": 2
+  },
+  {
+   "what": "M3x20-SHCS",
+   "kind": "fastener",
+   "part": "M3x20-SHCS",
+   "qty": 3
+  },
+  {
+   "what": "M3x6-SHCS",
+   "kind": "fastener",
+   "part": "M3x6-SHCS",
+   "qty": 4
+  },
+  {
+   "what": "M3x8-SHCS",
+   "kind": "fastener",
+   "part": "M3x8-SHCS",
+   "qty": 13
+  },
+  {
+   "what": "M3 washer (servo ears)",
+   "kind": "fastener",
+   "part": "M3-washer",
+   "qty": 4
+  },
+  {
+   "what": "M3 heat-set insert",
+   "kind": "insert",
+   "part": "M3x5.7-insert",
+   "qty": 26
+  }
+ ],
+ "steps": [
+  "cut hex bar 1 to 84 mm (central shaft)",
+  "cut 40 mm from hex bar 2 (side shaft)",
+  "cut 40 mm from hex bar 2 (axle)",
+  "cut 25 mm of the motor kit's hex shaft (motor stub)",
+  "solder the cut REV cable to the AS5600 board",
+  "glue the magnet into the sensor gear (check by compass)",
+  "press the TPU tread on the wheel core",
+  "set heat-set insert 1: pod: neck to lid",
+  "set heat-set insert 2: pod: neck to lid",
+  "set heat-set insert 3: pod: neck to lid",
+  "set heat-set insert 1: pod: lid to fork",
+  "set heat-set insert 2: pod: lid to fork",
+  "set heat-set insert 1: pod: axle set screw",
+  "set heat-set insert 1: central pulley set screw",
+  "set heat-set insert 1: motor pulley set screw",
+  "set heat-set insert 1: top deck to walls",
+  "set heat-set insert 2: top deck to walls",
+  "set heat-set insert 3: top deck to walls",
+  "set heat-set insert 4: top deck to walls",
+  "set heat-set insert 1: servo to top deck",
+  "set heat-set insert 2: servo to top deck",
+  "set heat-set insert 3: servo to top deck",
+  "set heat-set insert 4: servo to top deck",
+  "set heat-set insert 1: sensor bridge",
+  "set heat-set insert 2: sensor bridge",
+  "set heat-set insert 1: sensor board",
+  "set heat-set insert 2: sensor board",
+  "set heat-set insert 1: frame joint",
+  "set heat-set insert 2: frame joint",
+  "set heat-set insert 3: frame joint",
+  "set heat-set insert 4: frame joint",
+  "set heat-set insert 5: frame joint",
+  "set heat-set insert 6: frame joint",
+  "press the -y 608 into the wheel",
+  "press the +y 608 into the wheel",
+  "push the axle sleeve through both 608s, flange on the crown side",
+  "press the centre 608 into the fork from above",
+  "press the side 608 into the fork from above",
+  "lift the wheel into the fork from below",
+  "push the axle in from +y through cheek and sleeve",
+  "drive M3x8-SHCS 1: pod: axle set screw",
+  "slide the crown pinion onto the shelf from +y, into the crown teeth",
+  "set the side spur (lower journal into the side 608)",
+  "drop the side shaft through spur into pinion",
+  "set the central spur (journal into the centre 608)",
+  "press the upper side 608 into the lid",
+  "lower the lid onto the fork",
+  "drive M3x18-SHCS 1: pod: lid to fork",
+  "drive M3x18-SHCS 2: pod: lid to fork",
+  "press the sensor 608 into the middle deck from above",
+  "drop the sensor gear into it",
+  "press the 6003 up into the middle deck from below",
+  "put the neck down through the 6003, meshing the pod gear with the sensor gear",
+  "hold the pod under the deck and seat the neck's flats in the lid",
+  "drive M3x20-SHCS 1: pod: neck to lid",
+  "drive M3x20-SHCS 2: pod: neck to lid",
+  "drive M3x20-SHCS 3: pod: neck to lid",
+  "fix the AS5600 board under the sensor bridge",
+  "drive M3x6-SHCS 1: sensor board",
+  "drive M3x6-SHCS 2: sensor board",
+  "set the bridge on the posts",
+  "drive M3x8-SHCS 1: sensor bridge",
+  "drive M3x8-SHCS 2: sensor bridge",
+  "screw the servo horn into the servo gear with the servo's own screws",
+  "fit the gear on the spline with the servo's centre screw",
+  "press the top 608 into the top deck",
+  "hang the servo under the top deck: washer 1",
+  "hang the servo under the top deck: washer 2",
+  "hang the servo under the top deck: washer 3",
+  "hang the servo under the top deck: washer 4",
+  "drive M3x8-SHCS 1: servo to top deck",
+  "drive M3x8-SHCS 2: servo to top deck",
+  "drive M3x8-SHCS 3: servo to top deck",
+  "drive M3x8-SHCS 4: servo to top deck",
+  "push the motor stub shaft into the motor",
+  "hang the motor under the top deck",
+  "drive M3x8-SHCS 1: motor face",
+  "drive M3x8-SHCS 2: motor face",
+  "slide the central shaft down through the neck into the central spur",
+  "lower the top deck onto the walls, servo gear meshing the pod gear",
+  "drive M3x8-SHCS 1: top deck to walls",
+  "drive M3x8-SHCS 2: top deck to walls",
+  "drive M3x8-SHCS 3: top deck to walls",
+  "drive M3x8-SHCS 4: top deck to walls",
+  "fit the shaft pulley",
+  "fit the motor pulley",
+  "put the 200 belt on both pulleys",
+  "drive M3x6-SHCS 1: central pulley set screw",
+  "drive M3x6-SHCS 1: motor pulley set screw",
+  "push the motor outward in its slots to tension the belt, tighten the motor screws",
+  "plug in the motor power and encoder cables",
+  "plug in the servo lead",
+  "plug in the sensor cable",
+  "drive frame screw 1: M3x10 from the frame into the module",
+  "drive frame screw 2: M3x10 from the frame into the module",
+  "drive frame screw 3: M3x10 from the frame into the module",
+  "drive frame screw 4: M3x10 from the frame into the module",
+  "drive frame screw 5: M3x10 from the frame into the module",
+  "drive frame screw 6: M3x10 from the frame into the module"
+ ]
+}

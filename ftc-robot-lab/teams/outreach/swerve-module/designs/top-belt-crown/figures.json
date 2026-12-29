@@ -1,0 +1,30 @@
+{
+ "figures": {
+  "gearing": 9.415,
+  "k": 1.8,
+  "speed_mps": 1.655,
+  "n": 1.227,
+  "t90_idle_s": 0.308,
+  "t90_driving_s": 0.468,
+  "holds_full_push": true,
+  "design_play_deg": 0.694,
+  "reading_deg": 1.383,
+  "pointing_error_deg": 2.651,
+  "outside_corner_mm": 0,
+  "square_mm": 100.0,
+  "wheel_sweep_r_mm": 33.425,
+  "wheel_edge_gap_mm": 2.325,
+  "height_mm": 151.5,
+  "floor_gap_mm": 10.0,
+  "closest_moving_gap_mm": 0.1,
+  "printed_pieces": 16,
+  "bought_pieces": 74,
+  "bought_lines": 16,
+  "filament_g": 228,
+  "steps": 99
+ },
+ "problems": [],
+ "warnings": [
+  "only 0.10 mm between steering 6003 and insert 2 at 300 degrees"
+ ]
+}
