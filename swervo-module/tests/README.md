@@ -34,6 +34,7 @@ requirement is added without one, or if a row names a test that doesn't exist.
 | D8 | `test_D8_split_wheel_lets_the_hex_through` |
 | D9 | `test_B4_one_belt_for_drive_and_steering` |
 | D10 | `test_D10_metal_5mm_hex` |
+| D11 | `test_D11_servo_pulley_held_both_sides_of_the_belt` |
 | B1 | manual: BOM review (line items, prices in the README) |
 | B2 | `test_B2_only_608_and_6003_bearings` |
 | B3 | `test_B3_m3_fasteners_only` |

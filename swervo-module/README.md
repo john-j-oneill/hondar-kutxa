@@ -529,7 +529,7 @@ Bought parts:
 
 | Qty | Part | Notes | ≈ US$ |
 |---|---|---|--:|
-| 4 | 608-2RS bearing (8×22×7) | 2 axle, 1 fork top, 1 top plate (drive shaft) | 0.70 |
+| 5 | 608-2RS bearing (8×22×7) | 2 axle, 1 fork top, 1 top plate (drive shaft), 1 bearing cap (the servo pulley's top) | 0.70 |
 | 2 | 6003-2RS bearing (17×35×10) | steering: lower (locating) and upper (floating) | 2.40 |
 | 1 | REV HD Hex motor + UltraPlanetary kit (REV-41-1600), built with only its 5:1 cartridge | 6 × M3 on a 32 mm circle; output disc 22 mm, 6 mm proud, with a 5 mm hex socket. The kit also has 3:1 and 4:1 cartridges (spares), a 75 mm hex shaft (cut the stub below from it) and a motor cable and sensor cable | 50 |
 | 1 | MG995 servo with its round disc horn and centre screw | | 4.50 |
@@ -537,7 +537,7 @@ Bought parts:
 | 1 | 5 mm aluminium hex shaft, about 106 mm | from the pinion toe to the top of the drive pulley's clamp: `#swervo_hexShaftLength`. The motor kit's 75 mm shaft is too short: a REV 5 × 135 mm hex shaft (REV-41-1349, 4-pack), cut down | 4.40 |
 | 1 | 5 mm hex stub, about 24 mm | motor pulley into the gearbox output's socket: `#swervo_motorStubLength`. Cut from the motor kit's 75 mm shaft | 0 |
 | 2 | GT2 closed belt, 6 mm wide, 160 mm (80T) | one steering (36T:36T; the bracket's slots take 158–164 mm), one drive (28T:28T; the motor's slots take about 158.4–161.6 mm) | 2.60 |
-| 21 | M3 heat-set inserts, M3 × 5.7 mm, 4.6 mm across (4.2 mm hole, from the hole coupon; 7 mm deep where blind) | 4 fork arms, 4 posts, 2 bracket, 4 AS5600 bosses, 2 drive pulley clamps, 4 frame dovetails, 1 flush in the −Y axle cap (axle bolt; a short one with "Axle cap with a short insert" ticked) | 0.80 |
+| 19 | M3 heat-set inserts, M3 × 5.7 mm, 4.6 mm across (4.2 mm hole, from the hole coupon; 7 mm deep where blind) | 4 fork arms, 4 posts, 2 bracket back wall, 2 bracket shelves (bearing cap), 2 drive pulley clamps, 4 frame dovetails, 1 flush in the −Y axle cap (axle bolt; a short one with "Axle cap with a short insert" ticked) | 0.80 |
 | 1 | M3 × 50 (`#swervo_axleBolt`), threadlocker, snug only (fingertip force on the short arm of the key) | head flush in a pocket in the +Y axle cap, right through the axle into the heat-set insert in the −Y axle cap: clamps both 608 inner rings and pulls the two halves together | 0.05 |
 | 4 | M3 × 8 (`#swervo_armScrew`) | fork arms to fork top (heads sunk into the plate) | · |
 | 4 | M3 × ~16 | top plate to posts | · |
@@ -546,7 +546,7 @@ Bought parts:
 | 6 | M3 × 6 (`#swervo_motorScrew`) | top plate (3 mm web) into the gearbox | · |
 | 2 | M3 × ~10 (`#swervo_pulleyClampScrew`) | drive pulley clamps (about 3.4 mm into the insert) | · |
 | 4 | the small self-tapping screws that come with the servo | servo pulley into the round horn; their heads are sunk into the pulley so they reach through it (set their length, thread and head size in the housing feature) | 0 |
-| 4 | M3 × 6 | AS5600 board up into the bosses under its pad | · |
+| 2 | M3 × 20 countersunk (`#swervo_capScrew`) | down through the AS5600 clamp plate and the bearing cap into the bracket's shelves | · |
 | 4 | M3 × 10 (threadlocker) | baskets into the inserts in the module's dovetails (one per tail: basket wall 3 mm, then about 6 into the insert) | · |
 | | **Approximate total** | the M3 screws and nylocks marked · come to about $1.50 together (from kits); about 300 g of PETG (about $12/kg) and 20 g of TPU (about $22/kg) add about $4 | **≈ $75** |
 
@@ -573,14 +573,16 @@ Printed parts (PETG unless noted):
 | Lower plate (with posts) | |
 | Top plate | upside down, so the gearbox pocket and 6003 seat open upward and the frame pillars and dovetails stand straight up (no supports: the dovetails' sloped tops print as 45° overhangs; their insert holes print sideways) |
 | Servo bracket | on its back wall: the guide keys print as fins standing up from the bed |
-| Servo pulley (36T GT2) | top face up, with a brim (or glue stick): it stands on a ring, and pressing the magnet in can knock it off the plate; pause at `#swervo_pauseServoPulleyMagnet` and press the magnet in (a light press: it holds while the nozzle passes over it). The top of the teeth slopes out at 30° instead of a flat flange, so it needs no supports. The magnet sits in a bulge on the top, which reaches up between the AS5600's screw heads |
+| Servo bearing cap | on its back (the face against the bracket's wall): the 608's seat is a teardrop pointing up, the board's pins stand sideways |
+| AS5600 clamp plate | flat, countersinks up |
+| Servo pulley (36T GT2) | top face up, with a brim (or glue stick): it stands on a ring, and pressing the magnet in can knock it off the plate; pause at `#swervo_pauseServoPulleyMagnet` and press the magnet in (a light press: it holds while the nozzle passes over it). The top of the teeth slopes out at 30° instead of a flat flange, so it needs no supports. The magnet sits in the tip of an 8 mm boss on top, which turns in the bearing cap's 608 (so the belt can't tilt the pulley) and reaches up to just under the AS5600's chip |
 | Drive pulley on the hex (28T) | upside down, clamp hub on the bed and sleeve up: the cone under its flange and the sloped top flange both print without supports |
 | Drive pulley on the motor (28T) | flat flange down, clamp hub up; the top flange slopes at 30° |
 
 ## Assembly
 
 1. **Heat-set inserts** first: fork arm tongues, post tops, servo bracket
-   (back wall top and AS5600 bosses), both drive pulley clamps.
+   (back wall top and the two shelves for the bearing cap), both drive pulley clamps.
 2. **Fork top 608**: press it into the fork top's plate from below. (The lower
    6003 is already on the fork top, printed in.)
 3. **Pinion**: push the pinion part's sleeve up into the fork-top 608.
@@ -614,8 +616,13 @@ Printed parts (PETG unless noted):
 11. **Servo**: fit the round horn and its centre screw, then the servo pulley
     over the horn (the kit's 4 self-tappers, down the sunk holes). Bolt the
     servo into the bracket by its tabs (4 × M3 down through tab and mount,
-    nylocks underneath) and screw the AS5600 onto the pad. Hang the
-    bracket under the top plate with 2 × M3 through the slots, finger tight.
+    nylocks underneath). Press a 608 up into the bearing cap from below and
+    lower the cap over the pulley, its boss sliding up into the 608, until the
+    cap sits on the bracket's two shelves. Lay the AS5600 chip-down on the
+    cap's four pins (its wires lead out sideways under the plate), the clamp
+    plate on its back, and drive the two countersunk M3s (`#swervo_capScrew`)
+    down through plate, cap and shelves into the inserts. Hang the bracket
+    under the top plate with 2 × M3 through the slots, finger tight.
 12. **Top plate**: lower it onto the posts with the tube going into the upper
     6003 and the belt onto the servo pulley; 4 × M3 into the posts.
 13. **Drive shaft**: loop the drive belt over both drive pulleys, then set

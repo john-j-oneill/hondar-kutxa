@@ -53,6 +53,7 @@ So the design is judged on three things, in this order:
 | D8 | Must | Live axle: one axle drives both halves of a split wheel, with the drive coming down between the halves (the hex shaft runs between the two treads), so most of the traction is within about 1 cm of the steering axis. |
 | D9 | Should | Drive by the same belt as the steering where possible (one belt SKU, see B4). Printed bevel gears are fine for drive; backlash there matters less than in steering. |
 | D10 | Must | The drive shaft is metal: 5 mm aluminium hex. A printed shaft isn't strong enough. |
+| D11 | Must | The servo pulley is held on both sides of the belt: the servo's own output bearing below, and a 608 above (in a cap that also carries the AS5600), so the belt's pull can't tilt it and move the magnet off the chip's axis. Bearings only from the BOM's two sizes (608, 6003). |
 
 ## 3. Bought parts (BOM)
 

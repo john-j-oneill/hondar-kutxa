@@ -98,6 +98,7 @@ const GT2_ADJ_BOUNDS = { (millimeter) : [-0.3, 0.05, 0.5] } as LengthBoundSpec;
 // Bearings and belts.
 const B608_OD = 22 * millimeter;              // 608: 8 x 22 x 7 mm
 const B608_W = 7 * millimeter;
+const B608_BORE = 8 * millimeter;
 const B608_INNER_RACE = 12 * millimeter;      // clearance hole for the rotating inner race
 const B6003_OD = 35 * millimeter;             // 6003: 17 x 35 x 10 mm
 const B6003_W = 10 * millimeter;
@@ -3769,39 +3770,52 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "corner1" : vector(wallIn, yMid - plateHalfY, mountBottom),
                 "corner2" : vector(xOut, yMid + plateHalfY, topZ)
         });
-        // AS5600 pad above the servo pulley, also up against the top plate.
-        // The AS5600 board hangs chip-down over the magnet on four bosses, screwed into heat-set inserts.
-        // The board's screws come up through it from below, so their heads (3 mm) hang under it: the board sits
-        // high enough for them to clear the pulley's top by sensorHeadClear, and the magnet rides up to the chip
-        // in a bulge on the middle of the pulley's top, between the heads.
+        // ---- The servo pulley's top runs in a 608 (the belt pulls the pulley sideways: with the servo's own bearing below
+        // and this one above it can't tilt, so the magnet stays centred under the AS5600's chip). The 608 sits in a separate
+        // bearing cap that goes on after the servo is bolted in: the 608 presses into the cap from below (a lip on top),
+        // the pulley's boss slides up into the 608, and the AS5600 board sits chip-down on four pads on the cap, located by
+        // pins in its own holes, with the magnet in the boss's tip just under the chip. A plate over the board's back holds
+        // it down; two countersunk M3s go down through the plate, two posts on the cap and the cap into inserts in two
+        // shelves on the bracket's back wall. (The board's own holes are too close to the 608 to screw through.) ----
         const sensorHalf = definition.sensorHoleSpacing / 2;
-        const sensorHeadClear = 0.5 * mm;
-        const boardBack = pulleyTop + sensorHeadClear + 3 * mm + definition.sensorBoard;
-        const bulgeTop = boardBack - definition.sensorBoard - definition.sensorChip - definition.magnetGap;
-        const bulgeR = definition.magnetDia / 2 + 1.6 * mm;
-        if (bulgeR > sensorHalf * sqrt(2) - 2.75 * mm - 1 * mm)
-            throw regenError("The magnet's bulge on the servo pulley would hit the AS5600's screw heads.", []);
-        const padBottom = boardBack + definition.sensorBoss;
-        const sensorBossR = definition.insertHole / 2 + 2.5 * mm;
-        if (padBottom + 3 * mm > topZ || boardBack + definition.insertDepth + 1 * mm > topZ)
-            throw regenError("No room for the AS5600's pad (and its inserts) under the top plate.", []);
-        fCuboid(context, id + "sensorPad", {
-                "corner1" : vector(d - sensorHalf - sensorBossR, -sensorHalf - sensorBossR, padBottom),
-                "corner2" : vector(xOut, sensorHalf + sensorBossR, topZ)
-        });
-        var sensorBosses = [];
-        for (var sx in [-1, 1])
+        const capBottom = pulleyTop + 0.5 * mm;                       // the 608's underside
+        const brgTop = capBottom + B608_W;
+        const capTop = brgTop + 1.5 * mm;                             // its lip
+        const padH = 2.5 * mm;                                        // the board's chip side clears the cap by this (parts, solder)
+        const boardUnder = capTop + padH;
+        const boardBack = boardUnder + definition.sensorBoard;
+        const bulgeTop = boardUnder - definition.sensorChip - definition.magnetGap;   // the boss's tip, the magnet just under it
+        const bulgeR = B608_BORE / 2 - 0.05 * mm;                     // the pulley's boss: a sliding fit in the 608's bore
+        const clampT = 2.5 * mm;
+        // the cap's screws: countersunk, through the plate, the posts and the cap, and about 4.5 mm into the inserts
+        const capScrewLength = screwSizeUp(clampT + (boardBack - capBottom) + 4.5 * mm);
+        if (capScrewLength - clampT - (boardBack - capBottom) > definition.insertDepth - 0.5 * mm)
+            throw regenError("The bearing cap's screws would bottom out in their inserts.", []);
+        setVariable(context, "swervo_capScrew", capScrewLength);
+        if (bulgeTop < brgTop + 0.5 * mm)
+            throw regenError("The servo pulley's boss wouldn't reach up through the 608 to the AS5600.", []);
+        if (boardBack + clampT > topZ - 0.3 * mm)
+            throw regenError("No room for the 608, the AS5600 and its clamp plate over the servo pulley: raise the top plate.", ["topPlateZ"]);
+        if (definition.magnetDia / 2 + 0.1 * mm > bulgeR - 0.8 * mm)
+            throw regenError("The magnet is too big for the servo pulley's boss (it runs in the 608's 8 mm bore).", ["magnetDia"]);
+        const capSeatR = (B608_OD + definition.seatOversize) / 2;
+        const capX0 = d - capSeatR - 1.5 * mm;
+        const capX1 = wallIn - 0.2 * mm;
+        const capScrewX = wallIn - 4 * mm;
+        const capScrewY = sensorHalf + 9.5 * mm;                      // outside the board and the seat
+        const capHalfY = capScrewY + 3.5 * mm;
+        if (norm(vector(capScrewX - d, capScrewY)) < capSeatR + 2.5 * mm)
+            throw regenError("The bearing cap's screws would run into the 608.", []);
+        // the shelves the cap sits on (on the far side of the pulley from the belt), each with an insert from the top
+        var capShelves = [];
+        for (var sy in [-1, 1])
         {
-            for (var sy in [-1, 1])
-            {
-                const bossId = id + ("sensorBoss" ~ (sx > 0 ? "P" : "N") ~ (sy > 0 ? "P" : "N"));
-                fCylinder(context, bossId, {
-                        "bottomCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, boardBack),
-                        "topCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, padBottom + 0.5 * mm),
-                        "radius" : sensorBossR
-                });
-                sensorBosses = append(sensorBosses, qCreatedBy(bossId, EntityType.BODY));
-            }
+            const shid = id + ("capShelf" ~ (sy > 0 ? "P" : "N"));
+            fCuboid(context, shid, {
+                    "corner1" : vector(capScrewX - 4 * mm, sy * capScrewY - 4 * mm, capBottom - definition.insertDepth - 2 * mm),
+                    "corner2" : vector(wallIn + 0.5 * mm, sy * capScrewY + 4 * mm, capBottom)
+            });
+            capShelves = append(capShelves, qCreatedBy(shid, EntityType.BODY));
         }
         // Two keys on top of the back wall, along the slide, run in grooves in the top plate's underside, so the
         // bracket slides straight in and out when the belt is tensioned (the screws only clamp it). They're
@@ -3818,11 +3832,11 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         }
         opBoolean(context, id + "bracketUnion", {
                 "tools" : qUnion(concatenateArrays([[qCreatedBy(id + "servoMount", EntityType.BODY), qCreatedBy(id + "servoWall", EntityType.BODY),
-                        qCreatedBy(id + "sensorPad", EntityType.BODY)], sensorBosses, bracketKeys])),
+                        ], capShelves, bracketKeys])),
                 "operationType" : BooleanOperationType.UNION
         });
-        const bracket = qUnion(concatenateArrays([[qCreatedBy(id + "servoMount", EntityType.BODY), qCreatedBy(id + "servoWall", EntityType.BODY),
-                qCreatedBy(id + "sensorPad", EntityType.BODY)], sensorBosses, bracketKeys]));
+        const bracket = qUnion(concatenateArrays([[qCreatedBy(id + "servoMount", EntityType.BODY), qCreatedBy(id + "servoWall", EntityType.BODY)],
+                capShelves, bracketKeys]));
         // Servo body cut-out, tab holes, sensor holes, and room for the servo pulley.
         fCuboid(context, id + "servoCut", {
                 "corner1" : vector(d - sw / 2 - 0.3 * mm, yEndA - 0.3 * mm, mountBottom - 1 * mm),
@@ -3844,22 +3858,18 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 k += 1;
             }
         }
-        for (var sx in [-1, 1])
+        for (var sy in [-1, 1])
         {
-            for (var sy in [-1, 1])
-            {
-                fCylinder(context, id + ("sensorHole" ~ toString(k)), {
-                        "bottomCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, boardBack - 1 * mm),
-                        "topCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, boardBack + definition.insertDepth),
-                        "radius" : definition.insertHole / 2
-                });
-                bracketCuts = append(bracketCuts, qCreatedBy(id + ("sensorHole" ~ toString(k)), EntityType.BODY));
-                k += 1;
-            }
+            fCylinder(context, id + ("capShelfInsert" ~ (sy > 0 ? "P" : "N")), {
+                    "bottomCenter" : vector(capScrewX, sy * capScrewY, capBottom - definition.insertDepth),
+                    "topCenter" : vector(capScrewX, sy * capScrewY, capBottom + 1 * mm),
+                    "radius" : definition.insertHole / 2
+            });
+            bracketCuts = append(bracketCuts, qCreatedBy(id + ("capShelfInsert" ~ (sy > 0 ? "P" : "N")), EntityType.BODY));
         }
         fCylinder(context, id + "servoPulleyRoom", {
                 "bottomCenter" : vector(d, 0 * mm, mountTop),
-                "topCenter" : vector(d, 0 * mm, boardBack),
+                "topCenter" : vector(d, 0 * mm, capBottom),
                 "radius" : maxServoFl + 1.5 * mm
         });
         bracketCuts = append(bracketCuts, qCreatedBy(id + "servoPulleyRoom", EntityType.BODY));
@@ -3878,6 +3888,67 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
         opTransform(context, id + "bracketTurn", { "bodies" : bracket, "transform" : rotationAround(line(vector(0, 0, 0) * meter, vector(0, 0, 1)), sa) });
         setProperty(context, { "entities" : bracket, "propertyType" : PropertyType.NAME,
                 "value" : "Servo bracket (slides for belt tension; servo, pulley and AS5600 move with it)" });
+
+        // The bearing cap: the block over the pulley with the 608's seat (a teardrop pointing -X, up as it prints on its
+        // back like the bracket) and the lip, the board's pads and pins, and the screw posts.
+        fCuboid(context, id + "capBody", { "corner1" : vector(capX0, -capHalfY, capBottom), "corner2" : vector(capX1, capHalfY, capTop) });
+        var capParts = [qCreatedBy(id + "capBody", EntityType.BODY)];
+        var capCuts = [];
+        for (var sx in [-1, 1])
+        {
+            for (var sy in [-1, 1])
+            {
+                const tag = (sx > 0 ? "P" : "N") ~ (sy > 0 ? "P" : "N");
+                fCylinder(context, id + ("capPad" ~ tag), { "bottomCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, capTop - 0.01 * mm),
+                        "topCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, boardUnder), "radius" : 3 * mm });
+                fCylinder(context, id + ("capPin" ~ tag), { "bottomCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, boardUnder - 0.01 * mm),
+                        "topCenter" : vector(d + sx * sensorHalf, sy * sensorHalf, boardBack - 0.2 * mm), "radius" : 1.6 * mm });
+                capParts = concatenateArrays([capParts, [qCreatedBy(id + ("capPad" ~ tag), EntityType.BODY), qCreatedBy(id + ("capPin" ~ tag), EntityType.BODY)]]);
+            }
+        }
+        for (var sy in [-1, 1])
+        {
+            const tag = sy > 0 ? "P" : "N";
+            fCylinder(context, id + ("capPost" ~ tag), { "bottomCenter" : vector(capScrewX, sy * capScrewY, capTop - 0.01 * mm),
+                    "topCenter" : vector(capScrewX, sy * capScrewY, boardBack), "radius" : 3.5 * mm });
+            capParts = append(capParts, qCreatedBy(id + ("capPost" ~ tag), EntityType.BODY));
+            fCylinder(context, id + ("capScrewHole" ~ tag), { "bottomCenter" : vector(capScrewX, sy * capScrewY, capBottom - 1 * mm),
+                    "topCenter" : vector(capScrewX, sy * capScrewY, boardBack + 1 * mm), "radius" : definition.clearanceHole / 2 });
+            capCuts = append(capCuts, qCreatedBy(id + ("capScrewHole" ~ tag), EntityType.BODY));
+        }
+        // teardrops in the XY plane, pointing -X: (u, v) = (y, -x)
+        const teardropXY = function(tr)
+        {
+            var pts = [];
+            for (var tp in teardropPoints(0 * mm, -d, tr, 1 * meter))
+                pts = append(pts, vector(-tp[1], tp[0]));
+            return pts;
+        };
+        capCuts = append(capCuts, prismXY(context, id + "capSeat", capBottom - 1 * mm, brgTop, teardropXY(capSeatR)));
+        capCuts = append(capCuts, prismXY(context, id + "capLipHole", brgTop - 0.1 * mm, capTop + 1 * mm, teardropXY(B608_INNER_RACE / 2)));
+        opBoolean(context, id + "capJoin", { "tools" : qUnion(capParts), "operationType" : BooleanOperationType.UNION });
+        const cap = qUnion(capParts);
+        opBoolean(context, id + "capCut", { "tools" : qUnion(capCuts), "targets" : cap, "operationType" : BooleanOperationType.SUBTRACTION });
+        // The clamp plate over the board's back, countersunk for the two screws (prints flat, countersinks up).
+        fCuboid(context, id + "clampPlate", { "corner1" : vector(capX0, -capHalfY, boardBack), "corner2" : vector(capX1, capHalfY, boardBack + clampT) });
+        var plateCuts = [];
+        for (var sy in [-1, 1])
+        {
+            const tag = sy > 0 ? "P" : "N";
+            fCylinder(context, id + ("plateHole" ~ tag), { "bottomCenter" : vector(capScrewX, sy * capScrewY, boardBack - 1 * mm),
+                    "topCenter" : vector(capScrewX, sy * capScrewY, boardBack + clampT + 1 * mm), "radius" : definition.clearanceHole / 2 });
+            // (its narrow end inside the hole: edge-on-edge makes a non-manifold cut)
+            fCone(context, id + ("plateSink" ~ tag), { "bottomCenter" : vector(capScrewX, sy * capScrewY, boardBack + clampT - 2.11 * mm),
+                    "topCenter" : vector(capScrewX, sy * capScrewY, boardBack + clampT + 0.01 * mm), "bottomRadius" : 1.5 * mm, "topRadius" : 3.62 * mm });
+            plateCuts = concatenateArrays([plateCuts, [qCreatedBy(id + ("plateHole" ~ tag), EntityType.BODY), qCreatedBy(id + ("plateSink" ~ tag), EntityType.BODY)]]);
+        }
+        const clampPlate = qCreatedBy(id + "clampPlate", EntityType.BODY);
+        opBoolean(context, id + "plateCut", { "tools" : qUnion(plateCuts), "targets" : clampPlate, "operationType" : BooleanOperationType.SUBTRACTION });
+        opTransform(context, id + "capTurn", { "bodies" : qUnion([cap, clampPlate]), "transform" : rotationAround(line(vector(0, 0, 0) * meter, vector(0, 0, 1)), sa) });
+        setProperty(context, { "entities" : cap, "propertyType" : PropertyType.NAME,
+                "value" : "Servo bearing cap (608 over the servo pulley, AS5600 on top; print on its back)" });
+        setProperty(context, { "entities" : clampPlate, "propertyType" : PropertyType.NAME,
+                "value" : "AS5600 clamp plate (print flat, countersinks up)" });
         // Slots in the top plate for the bracket's two screws, along the slide direction.
         var slotTools = [];
         for (var j = 0; j < 2; j += 1)
@@ -4380,8 +4451,10 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 "Round horn (bottom face of the horn)");
         addMate(context, id + "mateMagnet", vector(servoXY[0], servoXY[1], magnetPocketBottom), servoAlong, up, servoPulley,
                 "AS5600 magnet (bottom of its pocket)");
-        addMate(context, id + "mateAS5600", vector(servoXY[0], servoXY[1], boardBack), servoAlong, down, bracket,
-                "AS5600 board (back of the board against the bosses; chip down over the magnet)");
+        addMate(context, id + "mateAS5600", vector(servoXY[0], servoXY[1], boardBack), servoAlong, down, cap,
+                "AS5600 board (its back, under the clamp plate; chip down over the magnet, on the cap's pins)");
+        addMate(context, id + "mateServo608", vector(servoXY[0], servoXY[1], capBottom), servoAlong, up, cap,
+                "608 bearing (underside, pressed up into the bearing cap)");
         // Heat-set inserts (Z down the hole from its mouth) and the M3s that go into them (Z from under the head).
         var n = 0;
         for (var p in posts)
@@ -4405,16 +4478,13 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                 n += 1;
             }
         }
-        for (var sx in [-1, 1])
+        for (var sy in [-1, 1])
         {
-            for (var sy in [-1, 1])
-            {
-                const lx = d + sx * sensorHalf;
-                const ly = sy * sensorHalf;
-                addMate(context, id + ("mateSensorInsert" ~ (sx > 0 ? "P" : "N") ~ (sy > 0 ? "P" : "N")),
-                        vector(lx * cos(sa) - ly * sin(sa), lx * sin(sa) + ly * cos(sa), boardBack), ex, up, bracket,
-                        "M3 insert (AS5600 board; the screw comes up through the board)");
-            }
+            const lx = capScrewX;
+            const ly = sy * capScrewY;
+            addMate(context, id + ("mateCapInsert" ~ (sy > 0 ? "P" : "N")),
+                    vector(lx * cos(sa) - ly * sin(sa), lx * sin(sa) + ly * cos(sa), capBottom), ex, down, bracket,
+                    "M3 insert (bearing cap shelf; the countersunk screw comes down through the plate and the cap)");
         }
         for (var j = 0; j < 2; j += 1)
         {
@@ -4487,19 +4557,17 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                     ti += 1;
                 }
             }
-            // AS5600: inserts in the bosses, screws up through the board.
+            // The servo pulley's 608 in the bearing cap; the cap's two countersunk screws into the shelves' inserts.
+            cotsRing(context, id + "cots608Servo", vector(servoXY[0], servoXY[1], capBottom), zUp, B608_OD, B608_BORE, B608_W, "608 bearing", COTS_STEEL);
             ti = 0;
-            for (var sx in [-1, 1])
+            for (var sy in [-1, 1])
             {
-                for (var sy in [-1, 1])
-                {
-                    const lx = d + sx * sensorHalf;
-                    const ly = sy * sensorHalf;
-                    const wp = vector(lx * cos(sa) - ly * sin(sa), lx * sin(sa) + ly * cos(sa));
-                    cotsInsert(context, id + ("cotsSensorInsert" ~ toString(ti)), vector(wp[0], wp[1], boardBack), zUp);
-                    cotsScrew(context, id + ("cotsSensorScrew" ~ toString(ti)), vector(wp[0], wp[1], boardBack - definition.sensorBoard), zUp, 6 * mm);
-                    ti += 1;
-                }
+                const lx = capScrewX;
+                const ly = sy * capScrewY;
+                const wp = vector(lx * cos(sa) - ly * sin(sa), lx * sin(sa) + ly * cos(sa));
+                cotsInsert(context, id + ("cotsCapInsert" ~ toString(ti)), vector(wp[0], wp[1], capBottom), zDown);
+                cotsFlatScrew(context, id + ("cotsCapScrew" ~ toString(ti)), vector(wp[0], wp[1], boardBack + clampT), zDown, capScrewLength);
+                ti += 1;
             }
             // Frame dovetails: an insert in each tail (the basket brings the screws).
             for (var fi = 0; fi < size(frameInserts); fi += 1)
@@ -4528,9 +4596,13 @@ function swervoHousing(context is Context, id is Id, definition is map, forkOut 
                   "name" : "fork top with the module pulley: upright (pause for the 6003)" },
                 { "part" : lowerPlate, "rotation" : identityTransform(), "name" : "lower plate: as it sits" },
                 { "part" : top, "rotation" : rotationAround(xLine, 180 * degree), "name" : "top plate: upside down, pockets opening up" },
-                // Bracket: on its back wall, so the mount plate and sensor pad stand straight up from it.
+                // Bracket: on its back wall, so the mount plate and the cap's shelves stand straight up from it.
                 { "part" : bracket, "rotation" : rotationAround(yLine, 90 * degree) * rotationAround(zLine, -sa),
                   "name" : "servo bracket: on its back wall" },
+                // Bearing cap: on its back too (the face against the bracket's wall), so the 608's seat is a teardrop pointing up.
+                { "part" : cap, "rotation" : rotationAround(yLine, 90 * degree) * rotationAround(zLine, -sa),
+                  "name" : "servo bearing cap: on its back" },
+                { "part" : clampPlate, "rotation" : identityTransform(), "name" : "AS5600 clamp plate: flat, countersinks up" },
                 { "part" : servoPulley, "rotation" : identityTransform(), "name" : "servo pulley: top up (pause for the magnet)" },
                 { "part" : shaftGear, "rotation" : rotationAround(xLine, 180 * degree), "name" : "drive pulley on the hex: clamp hub down, sleeve up" },
                 { "part" : motorGearParts, "rotation" : identityTransform(), "name" : "drive pulley on the motor: clamp hub up" }

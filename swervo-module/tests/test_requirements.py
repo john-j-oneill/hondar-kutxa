@@ -412,3 +412,10 @@ def test_J3_maurice_is_hollowed_before_its_inside_parts_go_on():
     body = SRC[SRC.index("export const swervoMaurice"):]
     assert body.index('id + "hollow"') < body.index('id + "join"')
     assert '"targets" : shell' in body
+
+
+def test_D11_servo_pulley_held_both_sides_of_the_belt():
+    """A 608 over the servo pulley (in the bearing cap with the AS5600), so the belt can't tilt it; only BOM bearings."""
+    housing = SRC
+    assert '"capSeat"' in housing and "B608_BORE" in housing and "capBottom = pulleyTop" in housing
+    assert "6700" not in housing and "MR106" not in housing
