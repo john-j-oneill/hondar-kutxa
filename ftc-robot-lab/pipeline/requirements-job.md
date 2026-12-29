@@ -38,7 +38,7 @@ For designing one thing, such as a module or a chassis, from a list of requireme
 | L3 | `mechanism-skeptic`, one run over all four | Sonnet | `designs/<layout>/reviews/first_look.md`: is anything left out, or not physically possible? |
 | L4 | main session | | `designs/stage2.md`, then stop for the coach |
 
-The figures come from the script, never from the designer. L2 already gives simple solids that fit together, so stage 3 can go straight to reviews.
+The first look runs the same load cases, build order and counting rule on every design. The figures come from the script, never from the designer. It can't see whether a part can be put in, or what holds it: the first look does that. L2 already gives simple solids that fit together, so stage 3 can go straight to reviews.
 
 ## Rules for the main session
 
