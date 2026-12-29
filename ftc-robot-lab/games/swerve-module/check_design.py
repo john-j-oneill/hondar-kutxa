@@ -179,9 +179,9 @@ def check(c, listed=None):
     if f["floor_gap_mm"] < 9.95:
         bad.append(f"S6: {f['floor_gap_mm']:.1f} above the floor, wanted 10")
 
-    # clashes with the module turned every 15 degrees
+    # clashes with the module turned every 3 degrees
     hits, near = {}, (99, "")
-    for deg in range(0, 360, 15):
+    for deg in range(0, 360, 3):
         T = Location((*ax, 0)) * Rotation(0, 0, deg) * Location((-ax[0], -ax[1], 0))
         turned = [(p, T * s if p.get("steers") else s) for p, s in S]
         bb = [s.bounding_box() for _, s in turned]
@@ -190,7 +190,7 @@ def check(c, listed=None):
             if same and deg or allowed(p, q):
                 continue
             gap = max(max(getattr(bb[i].min, e) - getattr(bb[j].max, e), getattr(bb[j].min, e) - getattr(bb[i].max, e)) for e in "XYZ")
-            if gap > (0 if same else 2):
+            if gap > (0 if same or deg % 15 else 2):  # the closest gap is only measured every 15 degrees
                 continue
             both = a & b
             vol = sum(x.volume for x in both.solids()) if both else 0
@@ -198,7 +198,7 @@ def check(c, listed=None):
                 key = (p["name"], q["name"])
                 if vol > hits.get(key, (0, 0))[0]:
                     hits[key] = (vol, deg)
-            elif not same:
+            elif not same and deg % 15 == 0:
                 near = min(near, (a.distance_to(b), f"{p['name']} and {q['name']} at {deg}"))
     bad += [f"{a} overlaps {b} by {v:.0f} cubic mm" + (f", worst with the wheel at {g}" if g else "") for (a, b), (v, g) in hits.items()]
     f["closest_moving_gap_mm"] = near[0]
@@ -263,6 +263,8 @@ def test():
     case("wheel over the edge", lambda c: (c.update(axis=[30, 30]), c["parts"][0].update(at=[30, 30, 30])), "outside")
     case("motor too far in", lambda c: c["parts"][1].update(at=[85, 78, 80]), "S4")
     case("motor in the wheel's way only when turned", lambda c: c["parts"][1].update(at=[78, 40, 66], len=100), "overlaps")
+    case("corner that clips only between 15 degree steps", lambda c: (c["parts"].append({"name": "arm", "group": "printed", "shape": "box", "size": [40, 2, 4], "at": [33, 33, 65], "steers": True}),
+         c["parts"].append({"name": "post", "group": "printed", "shape": "box", "size": [2, 2, 4], "at": [33 + 19 * math.cos(math.radians(22)), 33 + 19 * math.sin(math.radians(22)), 65]})), "arm overlaps post")
     case("belt that doesn't fit", lambda c: c["belts"][0].update(centre=55), "B4")
     case("low part", lambda c: c["parts"][1].update(at=[78, 78, 55]), "S6")
     case("lost steps", lambda c: c.update(steps=[]), "build steps")
