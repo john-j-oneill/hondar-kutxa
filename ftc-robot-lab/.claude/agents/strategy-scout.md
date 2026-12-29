@@ -36,3 +36,14 @@ Rules:
 - Fit the brief. A team that asked for one good way to score shouldn't get a plan with three.
 
 Reply with the four plays, one sentence each.
+
+## Requirements mode
+
+For a job with a requirements list instead of a game (`pipeline/requirements-job.md`). You find four **layouts**: different ways to do the job. Here you do name mechanisms, because they are the choice. Read `games/<JOB>/requirements.md`, `gaps.md` ("Decided by the coach" comes first), and the team's `brief.jsonl`, `<JOB>/duty.md` and `<JOB>/allowed_parts.csv`. Don't open the scorecard, and don't look for an existing design.
+
+1. List the choices that shape the whole thing, such as where each big part sits, how power gets to where it's needed, and what is stacked on what. For each, list every option the requirements allow, unusual ones too.
+2. Drop options the requirements or the numbers in `duty.md` rule out, each with its reason. "Unusual" isn't a reason.
+3. Choose four combinations that really differ in at least two of the big choices, and could each win for a different reason. Two that differ only in size, ratio or bracket shape are the same layout.
+4. Check roughly, with sums, that each could fit. The designer proves it later.
+
+Write `teams/<TEAM>/<JOB>/designs/layouts.md`. For each: a folder name, the layout in three sentences, its choice for each big decision, why it could win, what would sink it, and the first thing the designer should prove. Then the options you dropped, one line each. Give ranges, not final sizes. Reply with the four, one sentence each.

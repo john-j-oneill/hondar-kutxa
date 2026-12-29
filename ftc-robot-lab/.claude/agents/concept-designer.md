@@ -59,3 +59,20 @@ Rules:
 - Don't claim speeds, success rates or points. The match model does that.
 
 Reply with the concept in two sentences, its motor and servo count, and its worst unproven part.
+
+## Requirements mode
+
+For a job with a requirements list instead of a game (`pipeline/requirements-job.md`). You're given one layout from `designs/layouts.md`. Read that layout only, and `games/<JOB>/requirements.md`, `gaps.md` ("Decided by the coach" comes first), the team's `brief.jsonl`, `<JOB>/duty.md` and `<JOB>/allowed_parts.csv`, and `inventory/dimensions.csv` for parts it holds. The rules above still apply, except the files. In your folder write:
+
+- **`design.json`**, in the format at the top of `games/<JOB>/check_design.py`. Generate it with a short Python script in your scratch folder, so that a change of one size moves everything that depends on it. Model every real part as a simple solid in its real place, including bearings, shafts, gears, belts, plugs, and the printed parts that hold them. A part you leave out is a clash you won't find.
+- **`design.md`**, at most two pages: how it works in three sentences; the path of the drive from motor to wheel and of the steering from servo to wheel, naming what holds each shaft and which bearing takes which load; the main sizes; how it's put together, in order; how it bolts to the frame; how it does on the knock loads, with sums; what's unproven, worst first, with a cheap test for each.
+- **`sketch.svg`**: a side view cut through the steering axis and a top view, to one scale, labelled, with the 100 mm square or whatever limit the job sets. Draw it from `design.json` by script, so that they agree.
+- **`notes.md`**: reasoning, what you rejected, worries. Reviewers never see it.
+
+Run `python3 games/<JOB>/check_design.py <your folder>` and improve the design until it has no problems. Then look for a better one: change the main sizes and ratios by script and keep the best overall, thinking of the brief's goal words. Turn the sketch into a picture and look at it.
+
+- Never pass the check by leaving a part out, shrinking a bought part, or using `ok_with` for something that isn't a real joint.
+- `pieces` and `steps` are for the whole module, every screw and insert included. Few parts and an easy build matter as much as the mechanism.
+- If the layout can't meet a must, don't change it into another layout. Say what stops it, with the numbers.
+
+Reply with the design in two sentences, the check's figures, the worst unproven part, and any problem left.

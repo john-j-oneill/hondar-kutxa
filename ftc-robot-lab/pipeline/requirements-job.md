@@ -27,6 +27,19 @@ For designing one thing, such as a module or a chassis, from a list of requireme
 | | **Check:** `score.py` on `weights.json` | script | |
 | Q5 | main session | | `stage1.md`, then stop for the coach |
 
+## Stage 2
+
+| Step | Agent | Model | Writes |
+|---|---|---|---|
+| L0 | main session | | `games/<JOB>/check_design.py`: works out every figure the scorecard measures, from a design's own sizes, with tests worked by hand |
+| L1 | `strategy-scout` in requirements mode | Sonnet | `designs/layouts.md` |
+| L2 | `concept-designer` in requirements mode, one per layout | Sonnet | `designs/<layout>/`: `design.json`, `design.md`, `sketch.svg`, `notes.md` |
+| | **Check:** `check_design.py`, and look at each sketch | script | `figures.json` |
+| L3 | `mechanism-skeptic`, one run over all four | Sonnet | `designs/<layout>/reviews/first_look.md`: is anything left out, or not physically possible? |
+| L4 | main session | | `designs/stage2.md`, then stop for the coach |
+
+The figures come from the script, never from the designer. L2 already gives simple solids that fit together, so stage 3 can go straight to reviews.
+
 ## Rules for the main session
 
 - The rules in `stage1.md` still apply.
