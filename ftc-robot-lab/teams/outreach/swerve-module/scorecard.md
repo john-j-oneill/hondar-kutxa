@@ -1,6 +1,6 @@
 # Scorecard: one swerve module (outreach)
 
-For concepts in words, 3D layouts and CAD. Freezes when the coach approves it. Anchor numbers are assumed, set before any design was seen.
+For concepts in words, 3D layouts and CAD. **Approved by the coach and frozen on 2026-12-29**, with more weight on compact and no penalty for a steering ratio up to 1:2. Anchor numbers are assumed, set before any design was seen.
 
 ## Rules for every design
 
@@ -26,15 +26,15 @@ For concepts in words, 3D layouts and CAD. Freezes when the coach approves it. A
 
 ## Scores (0 to 5, weights sum to 100)
 
-The order follows the brief: rookie can build it (C1, C2: 45), drives well (C3, C4: 33), fun at outreach (C6: 10). "Compact" is a goal word outside that order, so C5 gets 12. Between anchors use a straight line, round to 0.5, apply deductions, and keep within 0 to 5. A broken `should` costs 0.5 where named, at most 1 per criterion; one that can't be judged yet counts as met.
+The order follows the brief: rookie can build it (C1, C2: 40), drives well (C3, C4: 32), fun at outreach (C6: 10). "Compact" is one of the coach's three tough points, so C5 gets 18. Between anchors use a straight line, round to 0.5, apply deductions, and keep within 0 to 5. A broken `should` costs 0.5 where named, at most 1 per criterion; one that can't be judged yet counts as met.
 
 | | Criterion (weight) | 0 | 3 | 5 | Scorer |
 |---|---|---|---|---|---|
 | C1 | Easy to assemble (25) | 150 steps or more | 90 | 60 or fewer | `assembly` |
-| C2 | Easy to source and print (20): mean of three | see below | | | `rules-inspector` |
-| C3 | Accurate (18): pointing error E, deg | 4.5 or more | 3.0 | 2.0 or less | `match-modeler` |
-| C4 | Steers well under drive (15): 90 deg time t, s | 0.80 or more, or stalls | 0.50 | 0.36 or less | `drive-coach` |
-| C5 | Compact (12): side of smallest corner square, mm | 100 | 94 | 90 or less | script (words: `match-modeler`) |
+| C2 | Easy to source and print (15): mean of three | see below | | | `rules-inspector` |
+| C3 | Accurate (20): pointing error E, deg | 4.5 or more | 3.0 | 2.0 or less | `match-modeler` |
+| C4 | Steers well under drive (12): 90 deg time t, s | 0.80 or more, or stalls | 0.50 | 0.36 or less | `drive-coach` |
+| C5 | Compact (18): side of smallest corner square, mm | 100 | 94 | 90 or less | script (words: `match-modeler`) |
 | C6 | Survives kids (10): one point per check | none | three | five | `mechanism-skeptic` |
 
 No scorer scores a design it made or changed. The same scorer does a criterion for all designs in a round.
@@ -58,7 +58,7 @@ Shoulds: B7, B8, P6, P7, P8, P9, P11, P12, E5, E7, C5, F6. Report cost but don't
 
 **C4.** t = 0.04 + 88 / (372 x n x (1 - n x T / 0.833)). T = 0.19 + (6.47 x wheel radius in m + 0.08) / (0.85 x k) Nm. k is the drive reduction after drive crosses the steering axis; if nothing crosses, the second term is zero.
 - Take off 1 if a full push turns the wheel (k below 1.15 x n).
-- Take off 1 if n is over 1.35. This is the bad case for the biggest unknown: a servo that can't creep below 8 rpm then fails D13.
+- If n is over 1.35, say so beside the score, without a deduction: a servo that can't creep below 8 rpm would then fail D13 on the bench.
 
 **C5.** Count the whole module, wheel swept 360 deg, plugs included. Take off 1 if height from floor exceeds 155 mm (S8), and 1 if wiring needs more than the 25 mm band along the frame (S7).
 
@@ -74,27 +74,22 @@ Shoulds: B7, B8, P6, P7, P8, P9, P11, P12, E5, E7, C5, F6. Report cost but don't
 | | Assumed | Score | Points |
 |---|---|---|---|
 | C1 | 100 steps, 4 hard | 2 | 10.0 |
-| C2 | 18 lines, trouble 4, 24 h | 2.5 | 10.0 |
-| C3 | R 2.0, play 2.0, n 1 (E 3.75) | 1.5 | 5.4 |
-| C4 | n 1, k just holds a push (t 0.61) | 2 | 6.0 |
+| C2 | 18 lines, trouble 4, 24 h | 2.5 | 7.5 |
+| C3 | R 2.0, play 2.0, n 1 (E 3.75) | 1.5 | 6.0 |
+| C4 | n 1, k just holds a push (t 0.61) | 2 | 4.8 |
 | C5 | 100 mm | 0 | 0.0 |
 | C6 | one check | 1 | 2.0 |
-| **Total** | | | **33.4** |
+| **Total** | | | **30.3** |
 
-A design that doesn't beat 33.4 is out.
+A design that doesn't beat 30.3 is out.
 
 ## Close calls
 
 Totals within **5 points** are a tie. Break it by C1, then C2, then C3. Still tied: the coach picks after one test print of each riskiest joint.
 
-## For the coach
+## Confirmed by the coach
 
-**Least sure weights**
-- **C5 compact (12).** At 20, taken evenly from C1 and C2, each 2 mm of side would be worth about 4 points and could outweigh an easier build. At 5, compactness hardly matters once it fits.
-- **C3 accurate (18) against C4 (15).** C3 favours a low ratio and few play stages; C4 favours less drive torque on the steering. If accuracy matters more than steering under drive, move 5 points to C3, and the reverse if not.
-
-**Please confirm with the scorecard**
-1. D12 passes at 1:1 in about 0.35 s, and D5 covers only the play the design adds. C3 still counts servo play, so a step-up costs accuracy points.
+1. D12 passes at 1:1 in about 0.35 s with the drive idle, and D5 covers only the play the design adds. C3 still counts servo play, so a step-up costs accuracy points.
 2. D2 is read as speed on tiles.
-3. Knocks: the gate uses your 2,000 and 660 N. The roughly doubled peaks only earn points (C6).
-4. The servo's play, speed and slowest steady speed are unmeasured. Testing one MG995 would firm up C3 and C4, but changing those numbers means reopening the card.
+3. The gate uses 2,000 and 660 N. The roughly doubled peaks only earn points (C6).
+4. The servo's play, speed and slowest steady speed are unmeasured. New figures would reopen the card.
