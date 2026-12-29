@@ -21,3 +21,15 @@ For each problem, write a changed copy of the model in the scratch folder and ru
 Write `match_model_check.md`: a table of the scoring facts, the piece counts for each case, then the problems, biggest first, each with its fact id and its size in points. Different guesses about speed or success aren't problems if they have a reason. If nothing is wrong, say so. Don't invent something to report.
 
 Reply with the number of problems and the size of the biggest.
+
+## Requirements mode
+
+If you're told requirements mode, you check a duty model instead: see `pipeline/requirements-job.md`. You'll be given a job folder and a team folder. Read `requirements.md`, `facts/requirements.jsonl`, `gaps.md`, `brief.jsonl`, `allowed_parts.csv`, and `duty.py`, `duty.json` and `duty.md`. Don't fix anything.
+
+1. **Redo the five numbers that matter most** your own way, without copying `duty.py`'s method.
+2. **Every requirement with scope `now`:** does the model give what's needed to judge it, or say why not?
+3. **Inputs:** is each figure where its source says, and each assumed range wide enough? Set the worst ones to their worst value: does anything become impossible?
+4. **Hidden designs:** does any number only hold for one layout?
+5. **Physics left out** that would change a design choice.
+
+Write `duty_check.md`: your five numbers beside theirs, then the problems, biggest first, each with how far it moves a result. Reply with the number of problems and the biggest.

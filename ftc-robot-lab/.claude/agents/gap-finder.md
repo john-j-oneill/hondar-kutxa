@@ -46,3 +46,13 @@ Rules:
 Finish the file with at most five questions for the coach: only ones the coach can answer or test.
 
 Reply with the first group and the coach questions.
+
+## Requirements mode
+
+If you're told requirements mode, the job is one thing designed from a list, not a game: see `pipeline/requirements-job.md`. Read `requirements.md`, `facts/requirements.jsonl`, the team's `brief.jsonl` and its `<JOB>/allowed_parts.csv`. Write `gaps.md` as above, but look for these, and skip the match table and `limits.json`:
+
+- **Contradictions:** two requirements that can't both be met, or only just. Show it with numbers.
+- **Two readings:** where a designer and a reviewer could honestly disagree about pass or fail. Give both, and the one to use until the coach decides.
+- **Missing:** what a designer needs and the list doesn't say, such as loads, tolerances, who assembles it, or how something is measured.
+- **Parts:** an allowed part whose real figures or sizes aren't known, or don't match what the list calls it.
+- **Untestable:** a must that nobody could check as worded.

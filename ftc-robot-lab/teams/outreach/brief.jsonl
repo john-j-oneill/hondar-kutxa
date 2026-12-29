@@ -1,0 +1,16 @@
+{"id":"brief-01","kind":"goal","what":"one swerve module for an outreach robot","says":"The team wants one swerve module for an outreach robot.","quote":"We want one swerve module for an outreach robot"}
+{"id":"brief-02","kind":"goal","what":"compact swerve module","says":"The module should be compact.","quote":"compact"}
+{"id":"brief-03","kind":"goal","what":"accurate swerve module","says":"The module should be accurate.","quote":"accurate"}
+{"id":"brief-04","kind":"goal","what":"easy to assemble swerve module","says":"The module should be easy to assemble.","quote":"easy to assemble"}
+{"id":"brief-05","kind":"context","what":"difficulty of the module","says":"The swerve module is the hard part of the job.","quote":"That's the tough challenge."}
+{"id":"brief-06","kind":"context","what":"scope: rest of the chassis","says":"The rest of the chassis is quite straightforward and is to be left for later.","quote":"The rest of the chassis is quite straightforward, so leave it for later."}
+{"id":"brief-07","kind":"goal","what":"be fun at outreach events","says":"The game is being fun at outreach events.","quote":"The \"game\" is being fun at outreach events."}
+{"id":"brief-08","kind":"context","what":"judging order of a design","says":"Judge designs in this order: first a rookie team could build it, then it drives well, then it is fun at outreach.","quote":"Judge a design in this order"}
+{"id":"brief-09","kind":"goal","what":"a rookie team could build the design","says":"A rookie team could build it.","quote":"a rookie team could build it"}
+{"id":"brief-10","kind":"goal","what":"the design drives well","says":"It drives well.","quote":"it drives well"}
+{"id":"brief-11","kind":"context","what":"event length","says":"An event runs 4 hours.","quote":"An event runs 4 hours"}
+{"id":"brief-12","kind":"context","what":"whole robot weight","says":"The whole robot weighs about 10 kg. This is stated, not stated as a limit.","quote":"the whole robot weighs about 10 kg"}
+{"id":"brief-13","kind":"context","what":"driver","says":"Kids drive the robot at full speed.","quote":"kids drive it at full speed"}
+{"id":"brief-14","kind":"context","what":"manufacturing method","says":"Almost everything is 3D printed.","quote":"Almost everything is 3D printed."}
+{"id":"brief-15","kind":"context","what":"reference for the design","says":"Design to requirements.md.","quote":"Design to requirements.md."}
+{"id":"brief-16","kind":"goal","what":"design is fun at outreach (last in judging order)","says":"A design is fun at outreach.","quote":"it's fun at outreach"}

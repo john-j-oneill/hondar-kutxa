@@ -42,3 +42,17 @@ If you're told spec mode, you look up what motors and servos can do. You'll be g
 - Use the vendor's own page or datasheet, and open it. If the vendor doesn't publish a figure, leave it empty and say so. Never fill it from memory.
 
 Reply with the lines you added and any figure you couldn't find.
+
+## Allowed-parts mode
+
+If you're told allowed-parts mode, you'll be given a job folder and a file to write. List every bought part its `requirements.md` allows, one row per size or version a designer could pick:
+
+`part,description,size_mm,mass_g,price_usd,pack_qty,limits,source,seen`
+
+- Look in `inventory/dimensions.csv`, `motor_specs.csv` and `library.csv` first, and give the row as `source`.
+- `size_mm` is what a designer needs to draw it and hold it. `limits` is what it can take, such as load, tension, torque or current.
+- For a generic part with no vendor of its own, use a maker's datasheet if there is one, and say in `description` that others vary. `seen` is `page`, `search result` or `inventory`.
+- Leave a cell empty rather than fill it from memory. If the list describes a part differently from its maker, say so in your reply.
+- Add motors and servos to `inventory/motor_specs.csv` as in spec mode.
+
+Reply with the empty cells that matter most to a designer, and every mismatch.

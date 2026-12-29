@@ -35,3 +35,12 @@ Rules:
 End with **For the coach**: the two weights you're least sure of, and what would change if they moved. The coach approves the scorecard, and after that it's frozen.
 
 Reply with the criteria and weights.
+
+## Requirements mode
+
+If you're told requirements mode, the job is one thing designed from a list: see `pipeline/requirements-job.md`. Read `facts/requirements.jsonl`, `gaps.md`, `brief.jsonl`, and `duty.md` with `duty.json` in place of the match model. The rules above still hold, with these changes:
+
+- **Gates** are the `must` lines with scope `now`. Group them, and say which stage can first settle each: words, layout, CAD or a bench.
+- **Criteria** come from the goal's own words and order, then the `should` lines with scope `now`. Measure each the way `duty.md` says, so any layout is counted the same way. Give the numbers for 0, 3 and 5.
+- **Baseline:** there's no simplest robot. Instead say what a design that only just meets every must would score. It should land near 30 to 40.
+- A must that's barely met and one met with room to spare aren't the same: where room to spare helps the goal, give it points.
