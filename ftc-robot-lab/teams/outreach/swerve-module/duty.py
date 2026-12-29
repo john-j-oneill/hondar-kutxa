@@ -9,20 +9,19 @@ I = {  # name: (low, mid, high, tag, where / why); "low/high" are low and high V
  "n_load":    (1/4, 1/3, 1/2, "A", "share of weight on one wheel: even; uneven; two diagonal wheels carry all"),
  "mu":        (0.6, 0.9, 1.1, "A", "TPU tread on foam tile; not measured"),
  "mu_side":   (0.6, 0.9, 1.1, "A", "same tread, sideways"),
- "wheel_d":   (60, 80, 95, "A", "printed wheel, mm; S4 limits sqrt(D^2+w^2) to 100"),
+ "wheel_d":   (60, 65, 70, "A", "printed wheel, mm; S4+S9 with motor and plug inside the square, see duty_check.md problem 2"),
  "eta":       (0.70, 0.80, 0.85, "A", "drive train efficiency, motor to wheel"),
  "T_m":       (0.105, 0.105, 0.105, "S", "motor_specs.csv REV-41-1600 stall Nm"),
  "I_m":       (8.5, 8.5, 8.5, "S", "motor_specs.csv stall A"),
  "rpm_m":     (6000, 6000, 6000, "S", "motor_specs.csv free rpm"),
  "I_free":    (0.2, 0.4, 0.7, "A", "motor no-load current, not in parts list"),
- "load_spd":  (0.80, 0.87, 0.93, "A", "loaded top speed / free speed (battery sag, drag)"),
- "srv_rpm":   (50, 62, 100, "S", "allowed_parts MG995: 50 at 4.8 V, 62 at 6 V low end; 100 = coach's figure, high case only"),
- "srv_T":     (0.83, 1.18, 1.47, "S", "allowed_parts / motor_specs MG995 stall Nm"),
+ "load_spd":  (0.80, 0.80, 0.80, "A", "speed on tiles / free speed (gaps.md gap 7 takes 0.80)"),
  "srv_A":     (1.2, 1.5, 2.5, "S", "allowed_parts MG995 stall A"),
  "srv_play":  (0.5, 1.5, 3.0, "A", "MG995 own gear play at its spline, deg, total; NOT in any source; measure"),
  "gear_bl":   (0.10, 0.20, 0.40, "A", "tangential play of one printed mesh, mm"),
- "gear_r":    (20, 30, 40, "A", "pitch radius of the last steering gear/pulley on the wheel side, mm"),
  "eta_s":     (0.75, 0.85, 0.92, "A", "steering train efficiency"),
+ "a_acc":     (1, 2, 3, "A", "drive acceleration, m/s2"),
+ "eta_k":     (0.95, 0.85, 0.80, "A", "gear/belt efficiency after the steering axis (losses raise the reaction torque)"),
  "patch_w":   (8, 15, 22, "A", "contact patch width, mm"),
  "patch_l":   (5, 10, 15, "A", "contact patch length, mm"),
  "T_drag_s":  (0.02, 0.05, 0.12, "A", "bearing/seal/seat drag on the steering axis, Nm"),
@@ -74,59 +73,95 @@ tri("scrub torque to steer a standing wheel", T_scrub, "Nm", ["D1","D12"])
 tri("steady steering torque at the wheel axis (scrub + drag)", T_steer, "Nm", ["D1","D12","D13"])
 tri("torque to spin up the steered mass to 90 rpm in 50 ms", lambda i: v("J_s", i)*9.42/0.05, "Nm", ["D12"])
 tri("extra steering torque per mm the contact point is off the steering axis, at grip limit", lambda i: F_tr(i)/1000, "Nm/mm", ["D1"])
-tri("crash, one corner stops the whole robot (soft, mid, hard)", lambda i: v("mass", i)*v("v_hit", i)**2/(2*v("stop_d", i)/1000), "N", ["brief-12","brief-13","S2"])
-tri("crash, module's own inertia on its mounting (frame takes the blow)", lambda i: v("mod_mass", i)*v("v_hit", i)**2/(2*v("stop_d", i)/1000), "N", ["brief-13","A2"])
-F_drop = lambda i: v("mass", i)*G0*(v("drop_h", i)/v("drop_d", i)+1)*[0.5,0.5,1.0][i]
-tri("drop/hop onto wheel(s): peak vertical force on one wheel (half the robot; high: all of it)", F_drop, "N", ["brief-13","brief-12"])
+# The coach's knock loads (gaps.md, "Decided by the coach"). They are average forces; a springy stop peaks near twice.
+add("knock at the robot's corner, horizontal (design steady / - / springy peak)", 2000, None, 4000, "N", ["S9","brief-13"])
+add("knock up through one wheel (design steady / - / springy peak)", 660, None, 1320, "N", ["S9","brief-13","D11"])
+tri("module's own inertia on its mounting, steady (frame takes the blow)", lambda i: v("mod_mass", i)*v("v_hit", i)**2/(2*v("stop_d", i)/1000), "N", ["brief-13","A2"])
 tri("kick or snag: torque about the steering axis", lambda i: v("kick_F", i)*v("kick_x", i)/1000, "Nm", ["brief-13","D5","D11"])
 
 # ---------- drive motor ----------
-carts = [84/29, 76/21, 68/13]
-ratios = sorted({round(math.prod(c), 2) for k in range(4) for c in itertools.combinations_with_replacement(carts, k)})
+carts = [84/29, 76/21, 68/13]  # one of each per kit: no repeats
+ratios = sorted(round(math.prod(c), 2) for k in range(4) for c in itertools.combinations(carts, k))
 def G_speed(vt, D, ls): return math.pi*D/1000*v("rpm_m", 1)/60*ls/vt
-for D in (60, 80, 95):
-    add(f"overall gearing for top speed, {D} mm wheel (2.0 m/s loaded 0.87 / 1.75 / 1.5 m/s free)",
-        G_speed(2.0, D, 0.87), G_speed(1.75, D, 0.93), G_speed(1.5, D, 1.0), ":1", ["D2","B9"])
+WHEELS = (50, 60, 65, 70)
+for D in WHEELS:
+    add(f"overall gearing, {D} mm wheel (2.0 / 1.75 / 1.5 m/s on tiles at 80 % of free)",
+        *[G_speed(s, D, v("load_spd",1)) for s in (2.0, 1.75, 1.5)], ":1", ["D2","B9","S9"])
+    add(f"overall gearing, {D} mm wheel, D2 read as free speed (2.0 / 1.75 / 1.5 m/s)",
+        G_speed(2.0, D, 1), G_speed(1.75, D, 1), G_speed(1.5, D, 1), ":1", ["D2","B9","S9"])
 G_slip = lambda i: F_tr(i)*r_w(i)/(v("T_m", i)*[0.85,0.80,0.70][i])
 tri("overall gearing needed to spin the wheel against full grip (at stall)", G_slip, ":1", ["D2"])
-G_acc = lambda i: (v("mass", i)*[1,2,3][i]/4 + [0.03,0.06,0.10][i]*N(i))*r_w(i)/(0.5*v("T_m", i)*v("eta", i))
+G_acc = lambda i: (v("mass", i)*v("a_acc", i)/4 + v("crr", i)*N(i))*r_w(i)/(0.5*v("T_m", i)*v("eta", i))
 tri("overall gearing to accelerate at 1/2/3 m/s2 using half of stall torque", G_acc, ":1", ["D2","brief-13"])
-def motor_A(G, i): return v("I_free", i) + v("I_m", i)*min(1, F_tr(i)*r_w(i)/(G*v("eta", i))/v("T_m", i))
-for G in (10.5, 15.2, 18.9):
+F4 = lambda i: v("mu", i)*v("mass", i)*G0/4  # four motors pushing: each wheel carries a quarter
+def motor_A(G, i): return v("I_free", i) + v("I_m", i)*min(1, F4(i)*r_w(i)/(G*v("eta", i))/v("T_m", i))
+for G in (8.39, 10.48):
     add(f"battery current, 4 motors pushing at grip limit (or stalled), overall {G}:1", *[4*motor_A(G, i) for i in range(3)], "A", ["D2","F2"])
 tri("gearing above which 4 motors pushing at grip stay under 20 A (battery fuse)",
-    lambda i: F_tr(i)*r_w(i)/(v("eta", i)*v("T_m", i)*(20/4-v("I_free", i))/v("I_m", i)), ":1", ["D2","F2"])
+    lambda i: F4(i)*r_w(i)/(v("eta", i)*v("T_m", i)*(20/4-v("I_free", i))/v("I_m", i)), ":1", ["D2","F2"])
 
-# ---------- steering servo.  n = wheel turns per servo turn (n>1 is a step-up) ----------
-def t90(n, i, servo_i):  # i picks the load case, servo_i the servo
-    Ts = n*T_steer(i)/v("eta_s", 2-i)  # heavy load goes with poor efficiency
-    w = v("srv_rpm", servo_i)*6*n*(1 - Ts/v("srv_T", servo_i))  # deg/s at wheel
-    if w <= 0: return None
-    return v("delay", i) + 90/w + 0.03  # 0.03 s: slow-down at the target (assumed)
-for n in (1.0, 1.25, 1.5, 2.0):
-    add(f"time for 90 deg, servo:wheel 1:{n} (slow servo 50 rpm / 62 rpm / coach 100 rpm; all mid load)",
-        t90(n, 1, 0), t90(n, 1, 1), t90(n, 1, 2), "s", ["D12","D3"])
-def n_min(si, li):
-    for k in range(50, 401):
-        t = t90(k/100, li, si)
-        if t is not None and t <= 0.3: return k/100
+# ---------- steering servo.  n = wheel turns per servo turn (>1 is a step-up); k = drive reduction after the steering axis ----------
+SERVOS = [  # name, no-load rpm, stall Nm, at 6 V.  D3: MG995 continuous is built and judged; REV-41-3334 is the only alternative
+ ("MG995 62 rpm", 62, 0.98),   # S: allowed_parts MG995, 6 V low end (10 kg-cm)
+ ("MG995 77 rpm", 77, 1.08),   # S: allowed_parts MG995, 6 V high end (speed 77; 11 kg-cm middle listing)
+ ("REV 41-3334", 71.4, 1.324)] # S: motor_specs.csv REV-41-3334
+STEPS = (1.0, 2.0)  # coach: any step-up from 1:1 to 1:2 (wheel up to twice as fast as the servo)
+# drive torque at the wheel (mid load, 65 mm wheel)
+T_WHEEL = {"cruise": v("crr",1)*v("mass",1)*G0/4*r_w(1) + v("T_drag_w",1),
+           "accelerate": (v("crr",1)*v("mass",1)/4*G0 + v("mass",1)*v("a_acc",1)/4)*r_w(1) + v("T_drag_w",1),
+           "push at grip": F_tr(1)*r_w(1)}
+def t90(n, rpm, Ts, T_axis):
+    """s to travel 88 deg (stop on entering the 2 deg window). T_axis: net torque opposing at the steering axis (<0: drive helps).
+    None = no: stalled (over 10 s) or the drive overruns the servo."""
+    if T_axis < 0 and -T_axis*n >= Ts: return None
+    w = rpm*6*n*(1 - n*max(0, T_axis)/v("eta_s",1)/Ts)
+    if w <= 0 or 88/w > 10: return None
+    return v("delay",1) + 88/w
+def best_n(rpm, Ts, T_axis, limit=0.3):
+    for c in range(30, 401):
+        t = t90(c/100, rpm, Ts, T_axis)
+        if t is not None and t <= limit: return c/100
     return None
-add("smallest step-up that gives 90 deg in 0.3 s (servo 100 / 62 / 50 rpm, mid load)", n_min(2,1), n_min(1,1), n_min(0,1), "wheel/servo", ["D12"])
-add("smallest step-up, worst load, servo 100 / 62 / 50 rpm", n_min(2,2), n_min(1,2), n_min(0,2), "wheel/servo", ["D12"])
-add("largest step-up keeping servo under half stall (weak servo; low/mid/high load)",
-    *[0.5*v("srv_T", 0)*v("eta_s", 2-i)/T_steer(i) for i in (2,1,0)], "wheel/servo", ["D12","D13"])
-tri("kick torque as seen at the servo through a 1:1.5 step-up", lambda i: v("kick_F", i)*v("kick_x", i)/1000*1.5, "Nm", ["brief-13","D5"])
-tri("servo electrical power stalled at 5 V", lambda i: 5*v("srv_A", i), "W", ["R1"])
+react = lambda Tw, k: Tw/(k*v("eta_k",1))  # torque at the steering axis
+for st, Tw in T_WHEEL.items():
+    add(f"wheel torque, {st}", None, Tw, None, "Nm", ["D2","D13"])
+    for k in (1, 2, 3, 4):
+        add(f"drive torque on steering axis incl. losses, {st}, k={k}", None, react(Tw,k), None, "Nm", ["D1","D12","D13"])
+for name, rpm, Ts in SERVOS:
+    add(f"{name}: 90 deg time, no drive torque, step-up 1.0 / 1.31 / 2.0", *[t90(n, rpm, Ts, T_steer(1)) for n in (1.0,1.31,2.0)], "s", ["D12","D3"])
+    add(f"{name}: smallest step-up for 0.3 s, no drive torque (low / mid / worst friction)",
+        *[best_n(rpm, Ts, T_steer(i)) for i in range(3)], "wheel/servo", ["D12"])
+    add(f"{name}: 90 deg time, worst friction, no drive torque, step-up 1.0 / - / 2.0", t90(1.0, rpm, Ts, T_steer(2)), None, t90(2.0, rpm, Ts, T_steer(2)), "s", ["D12"])
+    for st, Tw in T_WHEEL.items():
+        for n in STEPS:
+            for k in (1, 2, 3, 4):
+                add(f"{name}: 90 deg time, {st}, k={k}, step-up {n} (drive helps / none / opposes)",
+                    *[t90(n, rpm, Ts, T_steer(1)+s*react(Tw,k)) for s in (-1,0,1)], "s", ["D12","D13"])
+        add(f"{name}: smallest k to hold against {st} torque at stall, step-up 1.0 / - / 2.0",
+            Tw/(v("eta_k",1)*Ts), None, 2*Tw/(v("eta_k",1)*Ts), ":1", ["D13"])
+        def kmin(n):
+            for c in range(20, 4001):
+                t = t90(n, rpm, Ts, T_steer(1)+react(Tw, c/100))
+                if t is not None and t <= 0.3: return c/100
+        add(f"{name}: smallest k for 90 deg in 0.3 s opposing {st} torque, step-up 1.0 / - / 2.0", kmin(1.0), None, kmin(2.0), ":1", ["D12"])
+add("MG995 on a hub's 5 V (52 rpm, 0.95 Nm): 90 deg at 1:1, no drive torque", None, t90(1.0, 52, 0.95, T_steer(1)), None, "s", ["D12","D3"])
+for n in STEPS:
+    tri(f"kick torque seen at the servo, step-up {n}", lambda i: v("kick_F", i)*v("kick_x", i)/1000*n, "Nm", ["brief-13","D5"])
+add("servo mechanical power, R502 (MG995 62 rpm / REV / MG995 77 rpm)",
+    *[0.25*T*r*math.pi/30 for r,T in ((62,0.98),(71.4,1.324),(77,1.08))], "W", ["R1","D3"])
+add("servo stall current, limit 4 A (MG995 low / REV / MG995 high)", 1.2, 2.1, 2.5, "A", ["R1","D3"])
 
 # ---------- error budget (deg at the wheel) ----------
-mesh = lambda i: math.degrees(v("gear_bl", i) / [40, 30, 20][i])  # small play on big radius ... big play on small
-tri("play of one printed mesh at the wheel (0.1 mm on r40 / 0.2 on r30 / 0.4 on r20)", mesh, "deg", ["D5"])
-for n in (1.0, 1.5, 2.0):
-    add(f"total play, step-up {n}: servo play x n + one mesh", *[v("srv_play", i)*n + mesh(i) for i in range(3)], "deg", ["D5","D12"])
-add("largest servo play allowed, one mid mesh, step-up 1.0 / 1.25 / 1.5, D5 read as 2 deg total",
-    *[(2-mesh(1))/n for n in (1.0,1.25,1.5)], "deg at servo", ["D5","D12"])
-add("largest step-up D5 allows (servo play 0.5 / 1.5 / 3 deg, one mid mesh)",
-    *[(2-mesh(1))/v("srv_play", i) for i in range(3)], "wheel/servo", ["D5","D12"])
+mesh_at = lambda bl, r: math.degrees(bl / r)
+mesh = lambda i: mesh_at(v("gear_bl", i), 22)
+tri("play of one printed mesh (0.1 / 0.2 / 0.4 mm) on a 22 mm pitch radius", mesh, "deg", ["D5"])
+# D5 (coach): 2 deg covers the play the design adds; servo play x step-up is reported beside it, not gated
+add("meshes of 0.2 mm on 22 mm radius that fit in 2 deg of added play", None, math.floor(2/mesh_at(0.2, 22)), None, "meshes", ["D5"])
+for n in STEPS:
+    add(f"servo's own play at the wheel, step-up {n} (reported)", *[v("srv_play", i)*n for i in range(3)], "deg", ["D5"])
+    add(f"total wheel play, step-up {n}: servo x ratio + one mesh (reported)", *[v("srv_play", i)*n + mesh(i) for i in range(3)], "deg", ["D5"])
+    add(f"gear centre distance, 22 mm wheel-side radius, step-up {n}", None, 22*(1+n), None, "mm", ["S4"])
+
 sensor = {  # D4: reading error
  "AS5600 non-linearity, magnet centred": (0.5, 1.0, 1.5),
  "magnet off-centre / tilt": (0.2, 0.5, 2.0),
@@ -138,21 +173,34 @@ for k, t in sensor.items():
     add("D4 part: " + k, *t, "deg", ["D4","D11"])
 add("D4 reading error, straight sum", *[sum(t[i] for t in sensor.values()) for i in range(3)], "deg", ["D4"])
 add("D4 reading error, root-sum-square", *[math.sqrt(sum(t[i]**2 for t in sensor.values())) for i in range(3)], "deg", ["D4"])
-# control error: overshoot from one loop + delay at creep speed
-ctl = lambda n, i: v("creep_rpm", i)*6*n*(v("loop", i)+v("delay", i))
-tri("control error holding the angle (creep speed x (loop+delay)), step-up 1.0", lambda i: ctl(1.0, i), "deg", ["D13"])
-tri("control error, step-up 1.5", lambda i: ctl(1.5, i), "deg", ["D13"])
-add("fastest allowed servo creep speed for 2 deg, step-up 1.25 (loop+delay 30 / 60 / 110 ms)",
-    *[2/(6*1.25*(v("loop", i)+v("delay", i))) for i in range(3)], "rpm at servo", ["D13"])
+# D13: command stops on entering the +/-2 deg window, so up to 4 deg of overshoot still ends inside it
+for n in STEPS:
+    tri(f"overshoot after entering the window (creep speed x (loop+delay)), step-up {n}", lambda i: v("creep_rpm", i)*6*n*(v("loop", i)+v("delay", i)), "deg", ["D13"])
+    add(f"fastest allowed servo creep speed, step-up {n} (loop+delay 30 / 60 / 110 ms)",
+        *[4/(6*n*(v("loop", i)+v("delay", i))) for i in range(3)], "rpm at servo", ["D13"])
 add("magnet offset allowed: D11 says about 1 mm, AS5600 sheet (allowed_parts) 0.25 mm", 0.25, None, 1.0, "mm", ["D11","D4"])
-add("true wheel direction error if D4, D13 and D5/2 stack (RSS reading, step-up 1.25)",
-    *[math.sqrt(sum(t[i]**2 for t in sensor.values())) + ctl(1.25, i) + (v("srv_play", i)*1.25+mesh(i))/2 for i in range(3)], "deg", ["D4","D5","D13"])
+add("true wheel direction error: D4 (RSS) + 2 deg control window + half the play, step-up 1.0",
+    *[math.sqrt(sum(t[i]**2 for t in sensor.values())) + 2 + (v("srv_play", i)+mesh(i))/2 for i in range(3)], "deg", ["D4","D5","D13"])
 
 # ---------- shaft and bearings ----------
 Z = 13.0  # mm3, weakest bending modulus of a 5 mm A/F hex (computed: I=37.6 mm4, c=2.89)
-add("5 hex shaft bending moment at yield (assumed 150 / 250 / 350 MPa)", *[Z*s/1000 for s in (150,250,350)], "Nm", ["D10","B9"])
-add("longest span with centred wheel load that survives the mid drop (M=F*span/4)", *[4*Z*s/F_drop(1) for s in (150,250,350)], "mm", ["D10","brief-13"])
-tri("608 static safety if ONE bearing takes the drop (C0 1.37 kN, allowed_parts)", lambda i: 1370/F_drop(i), "x", ["B2","J4"])
+SY = (205, 310, 415)  # A: SUS303 0.2 % yield, annealed to cold drawn. Seen only in web search summaries, datasheets not opened; REV's temper not stated
+add("stainless 5 hex bending moment at yield", *[Z*s/1000 for s in SY], "Nm", ["D10","B9"])
+for F, nm in ((660, "660 N steady"), (1320, "1320 N peak")):
+    add(f"longest span, centred wheel load {nm} (M=F*span/4)", *[4*Z*s/F for s in SY], "mm", ["D10","brief-13"])
+add("608 static safety, ONE bearing takes it (C0 1.37 kN): 1320 N peak / - / 660 N", 1370/1320, None, 1370/660, "x", ["B2","J4"])
+
+# ---------- belts (B4), frame joint (F1), wiring (E3) ----------
+def centre(L, z1, z2):
+    d1, d2 = z1*2/math.pi, z2*2/math.pi
+    b = L - math.pi*(d1+d2)/2
+    return (b + math.sqrt(b*b - 2*(d2-d1)**2))/4
+for z2 in (20, 30, 40, 60):
+    add(f"belt centre distance, 20T:{z2}T (160 mm / - / 200 mm belt)", centre(160,20,z2), None, centre(200,20,z2), "mm", ["B4","S4"])
+tri("side load at the contact on the module joint, driving", F_tr, "N", ["F1"])
+tri("moment at the module joint from that side load (joint 70 / 90 / 120 mm above floor)", lambda i: F_tr(i)*[0.07,0.09,0.12][i], "Nm", ["F1"])
+tri("joint stiffness so the wheel axis tilts under 1 deg (limit assumed)", lambda i: F_tr(i)*[0.07,0.09,0.12][i]/math.radians(1), "Nm/rad", ["F1"])
+add("wire bend radius to plan for (assumed)", 6, 10, 15, "mm", ["E3","A8"])
 
 # ---------- a day and a season ----------
 hours = 4.0
@@ -160,8 +208,8 @@ dist = lambda i: v("v_avg", i)*hours*3600*v("duty_drv", i)
 tri("driving time per event", lambda i: hours*v("duty_drv", i), "h", ["brief-11"])
 tri("distance per event", lambda i: dist(i)/1000, "km", ["brief-11","brief-13"])
 turns = lambda i: dist(i)/(math.pi*v("wheel_d", [2,1,0][i])/1000)
-tri("wheel turns per event (95 / 80 / 60 mm wheel)", turns, "rev", ["brief-11"])
-tri("motor turns per event, overall 15.2:1", lambda i: turns(i)*15.2, "rev", ["brief-11"])
+tri("wheel turns per event (70 / 65 / 60 mm wheel)", turns, "rev", ["brief-11"])
+tri("motor turns per event, overall 10.5:1", lambda i: turns(i)*10.48, "rev", ["brief-11"])
 starts = lambda i: hours*3600*v("duty_drv", i)/v("start_s", i)
 steers = lambda i: hours*3600*v("duty_drv", i)/v("steer_s", i)
 tri("stop-start cycles per event", starts, "count", ["brief-11","brief-13"])
@@ -169,7 +217,7 @@ tri("90 deg steering moves per event", steers, "count", ["brief-11","D1"])
 tri("driving hours per season", lambda i: hours*v("duty_drv", i)*v("events", i), "h", ["brief-11"])
 tri("wheel turns per season", lambda i: turns(i)*v("events", i), "rev", ["brief-11"])
 tri("steering moves per season", lambda i: steers(i)*v("events", i), "count", ["brief-11"])
-def P_robot(i, G=15.2):
+def P_robot(i, G=10.48):
     F = v("crr", i)*v("mass", i)*G0/4 + v("T_drag_w", i)/r_w(1)
     A = v("I_free", i) + v("I_m", i)*F*r_w(1)/(G*v("eta", [2,1,0][i])*v("T_m", i))
     roll = 4*12*A*min(1, v("v_avg", i)/1.75)  # PWM: supply power scales with the speed fraction
@@ -181,19 +229,32 @@ E = lambda i: hours*(v("duty_drv", i)*P_robot(i) + v("P_elec", i))
 tri("energy per 4 h event", E, "Wh", ["brief-11","A3"])
 tri("batteries used per event (36 Wh nominal, 85 / 75 / 60 % usable)", lambda i: E(i)/(36*[0.85,0.75,0.60][i]), "count", ["brief-11","A3","F2"])
 
-# ---------- envelope ----------
-add("largest wheel diameter inside a 100 mm sweep (tread 25 / 18 / 12 wide)", *[math.sqrt(100**2-w*w) for w in (25,18,12)], "mm", ["S4","S2"])
-add("HD Hex + UltraPlanetary length incl. 6 boss, 0 / 1 / 3 cartridges", 96, 106, 126, "mm", ["S4","S8","B9"])
+# ---------- envelope: motor upright beside the wheel, axis on the square's diagonal (S9) ----------
+# 38 across flats hexagon, pushed into the inner corner of the 100 mm square, 2 mm clear of the sweep circle; best clock angle
+def seg_dist(px, py, ax, ay, bx, by):
+    t = max(0, min(1, ((px-ax)*(bx-ax)+(py-ay)*(by-ay))/((bx-ax)**2+(by-ay)**2)))
+    return math.hypot(ax+t*(bx-ax)-px, ay+t*(by-ay)-py)
+def motor_fits(R, off):
+    for a in range(0, 120):
+        pts = [(19/math.cos(math.pi/6)*math.cos(math.radians(a/2+60*j)), 19/math.cos(math.pi/6)*math.sin(math.radians(a/2+60*j))) for j in range(6)]
+        cx, cy = 100-max(x for x,_ in pts), 100-max(y for _,y in pts)
+        P = [(cx+x, cy+y) for x,y in pts]
+        if min(seg_dist(R+off, R+off, *P[j], *P[(j+1)%6]) for j in range(6)) >= R+2: return True
+    return False
+def D_max(w, off):
+    lo, hi = 10.0, 60.0
+    for _ in range(30):
+        m = (lo+hi)/2
+        lo, hi = (m, hi) if motor_fits(m, off) else (lo, m)
+    return math.sqrt((2*lo)**2 - w*w)
+for w in (20, 25):
+    add(f"largest wheel, {w} mm wide, motor upright beside it (axis at R / - / R+3 from both edges)",
+        D_max(w,0), None, D_max(w,3), "mm", ["S4","S9","S2"])
+add("upright motor height incl. boss, 15 mm plug and 10 mm floor gap, 0 / 2 / 3 cartridges", 121, 141, 151, "mm", ["S8","S4"])
 
 out = pathlib.Path(__file__).with_name("duty.json")
 out.write_text(json.dumps(rows, indent=1) + "\n")
 for r in rows:
     f = lambda x: "-" if x is None else f"{x:g}"
     print(f"{r['what'][:100]:100} {f(r['low']):>9} {f(r['mid']):>9} {f(r['high']):>9} {r['unit']}")
-print("\nAvailable cartridge ratios (0 to 3, repeats need extra cartridges):", ratios)
-print("\nOverall gearing needed outside the gearbox to hit 1.75 m/s free*0.93, by wheel and gearbox:")
-for D in (60, 80, 95):
-    need = G_speed(1.75, D, 0.93)
-    print(f"  D={D}: need {need:.1f}:1 -> " + ", ".join(f"{g}x{need/g:.2f}" for g in (1, 2.9, 3.62, 5.23, 10.5, 15.2, 18.9)))
-    for g in (10.5, 15.2, 18.9, 27.4):
-        print(f"     overall {g}:1 -> {math.pi*D/1000*6000/60/g*0.87:.2f} m/s loaded; grip-limit A x4 (mid) {4*(0.4+8.5*min(1,F_tr(1)*D/2000/(g*0.8)/0.105)):.0f}")
+print("\nRatios one kit can make (one cartridge of each):", ratios)

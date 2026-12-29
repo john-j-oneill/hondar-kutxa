@@ -32,6 +32,7 @@ So a design is judged on three things, in this order:
 | S6 | Must | Everything but the wheels clears the floor by at least 10 mm (frame and payload holders by at least 15 mm). |
 | S7 | Should | The robot's middle stays clear for mechanisms (launcher, sorter, climber); wiring keeps to a narrow band along the frame (about 25 mm). |
 | S8 | Should | The module is low: about 150 mm or less from the floor to its top. |
+| S9 | Must | The wheel is at the module's outer corner (the robot's corner), with its steering axis the same distance from both outside edges. |
 
 ## 2. Drive and steering (each module)
 
@@ -39,7 +40,7 @@ So a design is judged on three things, in this order:
 |---|---|---|
 | D1 | Must | Swerve: the wheel steers about a vertical axis through its contact patch, all the way round and continuously (no end stops, nothing to wind up), so it can change direction without scrubbing or moving the robot. |
 | D2 | Must | One FTC-legal drive motor per module, from the parts list (B9). Target: a top speed of about 1.5 to 2 m/s with enough torque to push and turn on field tiles. |
-| D3 | Must | One cheap hobby servo per module steers it (about $10 or less, within FTC's servo limits). No smart servos. |
+| D3 | Must | One cheap hobby servo per module steers it (about $10 or less, within FTC's servo limits). The design servo is an MG995 continuous; REV's Smart Robot Servo (REV-41-3334) is the only other one allowed, and may cost more. |
 | D4 | Must | The steering angle is known absolutely, all the way round, from a single reading at power-up (no homing move), within about ±2°, by a sensor a stock Control Hub can read, from the parts list (B9). If the sensor reads a part geared to the wheel, the gearing must still give exactly one wheel angle for each reading. Several of the same I2C sensor can't share one bus (fixed address). |
 | D5 | Must | Little steering slop: about 2° or less of play at the wheel. Printed gears are fine if they're designed carefully to minimize backlash. |
 | D7 | Must | The wheels grip FTC field tiles; the tread can be printed in TPU (or in the structural material while prototyping). |

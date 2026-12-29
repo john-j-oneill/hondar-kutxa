@@ -24,8 +24,8 @@
  {
   "what": "wheel torque at grip limit",
   "low": 0.353,
-  "mid": 1.18,
-  "high": 3.08,
+  "mid": 0.956,
+  "high": 2.27,
   "unit": "Nm",
   "from": [
    "D2",
@@ -76,19 +76,30 @@
   ]
  },
  {
-  "what": "crash, one corner stops the whole robot (soft, mid, hard)",
-  "low": 450.0,
-  "mid": 2000.0,
-  "high": 4800.0,
+  "what": "knock at the robot's corner, horizontal (design steady / - / springy peak)",
+  "low": 2000.0,
+  "mid": null,
+  "high": 4000.0,
   "unit": "N",
   "from": [
-   "brief-12",
-   "brief-13",
-   "S2"
+   "S9",
+   "brief-13"
   ]
  },
  {
-  "what": "crash, module's own inertia on its mounting (frame takes the blow)",
+  "what": "knock up through one wheel (design steady / - / springy peak)",
+  "low": 660.0,
+  "mid": null,
+  "high": 1320.0,
+  "unit": "N",
+  "from": [
+   "S9",
+   "brief-13",
+   "D11"
+  ]
+ },
+ {
+  "what": "module's own inertia on its mounting, steady (frame takes the blow)",
   "low": 39.4,
   "mid": 200.0,
   "high": 560.0,
@@ -96,17 +107,6 @@
   "from": [
    "brief-13",
    "A2"
-  ]
- },
- {
-  "what": "drop/hop onto wheel(s): peak vertical force on one wheel (half the robot; high: all of it)",
-  "low": 162.0,
-  "mid": 662.0,
-  "high": 6000.0,
-  "unit": "N",
-  "from": [
-   "brief-13",
-   "brief-12"
   ]
  },
  {
@@ -122,43 +122,106 @@
   ]
  },
  {
-  "what": "overall gearing for top speed, 60 mm wheel (2.0 m/s loaded 0.87 / 1.75 / 1.5 m/s free)",
-  "low": 8.2,
-  "mid": 10.0,
+  "what": "overall gearing, 50 mm wheel (2.0 / 1.75 / 1.5 m/s on tiles at 80 % of free)",
+  "low": 6.28,
+  "mid": 7.18,
+  "high": 8.38,
+  "unit": ":1",
+  "from": [
+   "D2",
+   "B9",
+   "S9"
+  ]
+ },
+ {
+  "what": "overall gearing, 50 mm wheel, D2 read as free speed (2.0 / 1.75 / 1.5 m/s)",
+  "low": 7.85,
+  "mid": 8.98,
+  "high": 10.5,
+  "unit": ":1",
+  "from": [
+   "D2",
+   "B9",
+   "S9"
+  ]
+ },
+ {
+  "what": "overall gearing, 60 mm wheel (2.0 / 1.75 / 1.5 m/s on tiles at 80 % of free)",
+  "low": 7.54,
+  "mid": 8.62,
+  "high": 10.1,
+  "unit": ":1",
+  "from": [
+   "D2",
+   "B9",
+   "S9"
+  ]
+ },
+ {
+  "what": "overall gearing, 60 mm wheel, D2 read as free speed (2.0 / 1.75 / 1.5 m/s)",
+  "low": 9.42,
+  "mid": 10.8,
   "high": 12.6,
   "unit": ":1",
   "from": [
    "D2",
-   "B9"
+   "B9",
+   "S9"
   ]
  },
  {
-  "what": "overall gearing for top speed, 80 mm wheel (2.0 m/s loaded 0.87 / 1.75 / 1.5 m/s free)",
-  "low": 10.9,
-  "mid": 13.4,
-  "high": 16.8,
+  "what": "overall gearing, 65 mm wheel (2.0 / 1.75 / 1.5 m/s on tiles at 80 % of free)",
+  "low": 8.17,
+  "mid": 9.34,
+  "high": 10.9,
   "unit": ":1",
   "from": [
    "D2",
-   "B9"
+   "B9",
+   "S9"
   ]
  },
  {
-  "what": "overall gearing for top speed, 95 mm wheel (2.0 m/s loaded 0.87 / 1.75 / 1.5 m/s free)",
-  "low": 13.0,
-  "mid": 15.9,
-  "high": 19.9,
+  "what": "overall gearing, 65 mm wheel, D2 read as free speed (2.0 / 1.75 / 1.5 m/s)",
+  "low": 10.2,
+  "mid": 11.7,
+  "high": 13.6,
   "unit": ":1",
   "from": [
    "D2",
-   "B9"
+   "B9",
+   "S9"
+  ]
+ },
+ {
+  "what": "overall gearing, 70 mm wheel (2.0 / 1.75 / 1.5 m/s on tiles at 80 % of free)",
+  "low": 8.8,
+  "mid": 10.1,
+  "high": 11.7,
+  "unit": ":1",
+  "from": [
+   "D2",
+   "B9",
+   "S9"
+  ]
+ },
+ {
+  "what": "overall gearing, 70 mm wheel, D2 read as free speed (2.0 / 1.75 / 1.5 m/s)",
+  "low": 11.0,
+  "mid": 12.6,
+  "high": 14.7,
+  "unit": ":1",
+  "from": [
+   "D2",
+   "B9",
+   "S9"
   ]
  },
  {
   "what": "overall gearing needed to spin the wheel against full grip (at stall)",
   "low": 3.96,
-  "mid": 14.0,
-  "high": 41.8,
+  "mid": 11.4,
+  "high": 30.8,
   "unit": ":1",
   "from": [
    "D2"
@@ -167,8 +230,8 @@
  {
   "what": "overall gearing to accelerate at 1/2/3 m/s2 using half of stall torque",
   "low": 2.11,
-  "mid": 6.63,
-  "high": 15.8,
+  "mid": 5.39,
+  "high": 11.7,
   "unit": ":1",
   "from": [
    "D2",
@@ -176,8 +239,8 @@
   ]
  },
  {
-  "what": "battery current, 4 motors pushing at grip limit (or stalled), overall 10.5:1",
-  "low": 16.4,
+  "what": "battery current, 4 motors pushing at grip limit (or stalled), overall 8.39:1",
+  "low": 20.3,
   "mid": 35.6,
   "high": 36.8,
   "unit": "A",
@@ -187,20 +250,9 @@
   ]
  },
  {
-  "what": "battery current, 4 motors pushing at grip limit (or stalled), overall 15.2:1",
-  "low": 11.5,
-  "mid": 32.9,
-  "high": 36.8,
-  "unit": "A",
-  "from": [
-   "D2",
-   "F2"
-  ]
- },
- {
-  "what": "battery current, 4 motors pushing at grip limit (or stalled), overall 18.9:1",
-  "low": 9.44,
-  "mid": 26.8,
+  "what": "battery current, 4 motors pushing at grip limit (or stalled), overall 10.48:1",
+  "low": 16.4,
+  "mid": 29.3,
   "high": 36.8,
   "unit": "A",
   "from": [
@@ -211,8 +263,8 @@
  {
   "what": "gearing above which 4 motors pushing at grip stay under 20 A (battery fuse)",
   "low": 8.51,
-  "mid": 25.9,
-  "high": 68.1,
+  "mid": 15.8,
+  "high": 25.1,
   "unit": ":1",
   "from": [
    "D2",
@@ -220,10 +272,187 @@
   ]
  },
  {
-  "what": "time for 90 deg, servo:wheel 1:1.0 (slow servo 50 rpm / 62 rpm / coach 100 rpm; all mid load)",
-  "low": 0.483,
-  "mid": 0.369,
-  "high": 0.247,
+  "what": "wheel torque, cruise",
+  "low": null,
+  "mid": 0.128,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D2",
+   "D13"
+  ]
+ },
+ {
+  "what": "drive torque on steering axis incl. losses, cruise, k=1",
+  "low": null,
+  "mid": 0.15,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D1",
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "drive torque on steering axis incl. losses, cruise, k=2",
+  "low": null,
+  "mid": 0.0752,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D1",
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "drive torque on steering axis incl. losses, cruise, k=3",
+  "low": null,
+  "mid": 0.0501,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D1",
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "drive torque on steering axis incl. losses, cruise, k=4",
+  "low": null,
+  "mid": 0.0376,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D1",
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "wheel torque, accelerate",
+  "low": null,
+  "mid": 0.29,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D2",
+   "D13"
+  ]
+ },
+ {
+  "what": "drive torque on steering axis incl. losses, accelerate, k=1",
+  "low": null,
+  "mid": 0.342,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D1",
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "drive torque on steering axis incl. losses, accelerate, k=2",
+  "low": null,
+  "mid": 0.171,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D1",
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "drive torque on steering axis incl. losses, accelerate, k=3",
+  "low": null,
+  "mid": 0.114,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D1",
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "drive torque on steering axis incl. losses, accelerate, k=4",
+  "low": null,
+  "mid": 0.0854,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D1",
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "wheel torque, push at grip",
+  "low": null,
+  "mid": 0.956,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D2",
+   "D13"
+  ]
+ },
+ {
+  "what": "drive torque on steering axis incl. losses, push at grip, k=1",
+  "low": null,
+  "mid": 1.13,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D1",
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "drive torque on steering axis incl. losses, push at grip, k=2",
+  "low": null,
+  "mid": 0.563,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D1",
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "drive torque on steering axis incl. losses, push at grip, k=3",
+  "low": null,
+  "mid": 0.375,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D1",
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "drive torque on steering axis incl. losses, push at grip, k=4",
+  "low": null,
+  "mid": 0.281,
+  "high": null,
+  "unit": "Nm",
+  "from": [
+   "D1",
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, no drive torque, step-up 1.0 / 1.31 / 2.0",
+  "low": 0.348,
+  "mid": 0.299,
+  "high": 0.26,
   "unit": "s",
   "from": [
    "D12",
@@ -231,42 +460,9 @@
   ]
  },
  {
-  "what": "time for 90 deg, servo:wheel 1:1.25 (slow servo 50 rpm / 62 rpm / coach 100 rpm; all mid load)",
-  "low": 0.434,
-  "mid": 0.325,
-  "high": 0.219,
-  "unit": "s",
-  "from": [
-   "D12",
-   "D3"
-  ]
- },
- {
-  "what": "time for 90 deg, servo:wheel 1:1.5 (slow servo 50 rpm / 62 rpm / coach 100 rpm; all mid load)",
-  "low": 0.409,
-  "mid": 0.296,
-  "high": 0.2,
-  "unit": "s",
-  "from": [
-   "D12",
-   "D3"
-  ]
- },
- {
-  "what": "time for 90 deg, servo:wheel 1:2.0 (slow servo 50 rpm / 62 rpm / coach 100 rpm; all mid load)",
-  "low": 0.4,
-  "mid": 0.266,
-  "high": 0.178,
-  "unit": "s",
-  "from": [
-   "D12",
-   "D3"
-  ]
- },
- {
-  "what": "smallest step-up that gives 90 deg in 0.3 s (servo 100 / 62 / 50 rpm, mid load)",
-  "low": 0.74,
-  "mid": 1.47,
+  "what": "MG995 62 rpm: smallest step-up for 0.3 s, no drive torque (low / mid / worst friction)",
+  "low": 0.97,
+  "mid": 1.31,
   "high": null,
   "unit": "wheel/servo",
   "from": [
@@ -274,31 +470,1065 @@
   ]
  },
  {
-  "what": "smallest step-up, worst load, servo 100 / 62 / 50 rpm",
-  "low": null,
+  "what": "MG995 62 rpm: 90 deg time, worst friction, no drive torque, step-up 1.0 / - / 2.0",
+  "low": 0.829,
   "mid": null,
   "high": null,
-  "unit": "wheel/servo",
+  "unit": "s",
   "from": [
    "D12"
   ]
  },
  {
-  "what": "largest step-up keeping servo under half stall (weak servo; low/mid/high load)",
-  "low": 0.534,
-  "mid": 1.83,
-  "high": 7.68,
-  "unit": "wheel/servo",
+  "what": "MG995 62 rpm: 90 deg time, cruise, k=1, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.289,
+  "mid": 0.348,
+  "high": 0.442,
+  "unit": "s",
   "from": [
    "D12",
    "D13"
   ]
  },
  {
-  "what": "kick torque as seen at the servo through a 1:1.5 step-up",
-  "low": 0.75,
-  "mid": 3.75,
-  "high": 12.0,
+  "what": "MG995 62 rpm: 90 deg time, cruise, k=2, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.315,
+  "mid": 0.348,
+  "high": 0.389,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, cruise, k=3, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.325,
+  "mid": 0.348,
+  "high": 0.374,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, cruise, k=4, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.331,
+  "mid": 0.348,
+  "high": 0.367,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, cruise, k=1, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.172,
+  "mid": 0.26,
+  "high": 0.709,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, cruise, k=2, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.205,
+  "mid": 0.26,
+  "high": 0.371,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, cruise, k=3, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.22,
+  "mid": 0.26,
+  "high": 0.323,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, cruise, k=4, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.228,
+  "mid": 0.26,
+  "high": 0.304,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: smallest k to hold against cruise torque at stall, step-up 1.0 / - / 2.0",
+  "low": 0.153,
+  "mid": null,
+  "high": 0.307,
+  "unit": ":1",
+  "from": [
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: smallest k for 90 deg in 0.3 s opposing cruise torque, step-up 1.0 / - / 2.0",
+  "low": null,
+  "mid": null,
+  "high": 4.35,
+  "unit": ":1",
+  "from": [
+   "D12"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, accelerate, k=1, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.277,
+  "mid": 0.348,
+  "high": 0.699,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, accelerate, k=2, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.283,
+  "mid": 0.348,
+  "high": 0.459,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, accelerate, k=3, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.301,
+  "mid": 0.348,
+  "high": 0.414,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, accelerate, k=4, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.311,
+  "mid": 0.348,
+  "high": 0.395,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, accelerate, k=1, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.158,
+  "mid": 0.26,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, accelerate, k=2, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.165,
+  "mid": 0.26,
+  "high": 0.965,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, accelerate, k=3, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.186,
+  "mid": 0.26,
+  "high": 0.487,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, accelerate, k=4, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.199,
+  "mid": 0.26,
+  "high": 0.395,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: smallest k to hold against accelerate torque at stall, step-up 1.0 / - / 2.0",
+  "low": 0.349,
+  "mid": null,
+  "high": 0.697,
+  "unit": ":1",
+  "from": [
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: smallest k for 90 deg in 0.3 s opposing accelerate torque, step-up 1.0 / - / 2.0",
+  "low": null,
+  "mid": null,
+  "high": 9.88,
+  "unit": ":1",
+  "from": [
+   "D12"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, push at grip, k=1, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.277,
+  "mid": 0.348,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, push at grip, k=2, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.277,
+  "mid": 0.348,
+  "high": 2.57,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, push at grip, k=3, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.277,
+  "mid": 0.348,
+  "high": 0.782,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, push at grip, k=4, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.277,
+  "mid": 0.348,
+  "high": 0.589,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, push at grip, k=1, step-up 2.0 (drive helps / none / opposes)",
+  "low": null,
+  "mid": 0.26,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, push at grip, k=2, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.158,
+  "mid": 0.26,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, push at grip, k=3, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.158,
+  "mid": 0.26,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: 90 deg time, push at grip, k=4, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.158,
+  "mid": 0.26,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: smallest k to hold against push at grip torque at stall, step-up 1.0 / - / 2.0",
+  "low": 1.15,
+  "mid": null,
+  "high": 2.3,
+  "unit": ":1",
+  "from": [
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 62 rpm: smallest k for 90 deg in 0.3 s opposing push at grip torque, step-up 1.0 / - / 2.0",
+  "low": null,
+  "mid": null,
+  "high": 32.5,
+  "unit": ":1",
+  "from": [
+   "D12"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, no drive torque, step-up 1.0 / 1.31 / 2.0",
+  "low": 0.281,
+  "mid": 0.24,
+  "high": 0.204,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D3"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: smallest step-up for 0.3 s, no drive torque (low / mid / worst friction)",
+  "low": 0.77,
+  "mid": 0.91,
+  "high": null,
+  "unit": "wheel/servo",
+  "from": [
+   "D12"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, worst friction, no drive torque, step-up 1.0 / - / 2.0",
+  "low": 0.562,
+  "mid": null,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, cruise, k=1, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.24,
+  "mid": 0.281,
+  "high": 0.344,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, cruise, k=2, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.258,
+  "mid": 0.281,
+  "high": 0.309,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, cruise, k=3, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.265,
+  "mid": 0.281,
+  "high": 0.299,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, cruise, k=4, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.269,
+  "mid": 0.281,
+  "high": 0.294,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, cruise, k=1, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.145,
+  "mid": 0.204,
+  "high": 0.416,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, cruise, k=2, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.168,
+  "mid": 0.204,
+  "high": 0.268,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, cruise, k=3, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.178,
+  "mid": 0.204,
+  "high": 0.242,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, cruise, k=4, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.184,
+  "mid": 0.204,
+  "high": 0.231,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: smallest k to hold against cruise torque at stall, step-up 1.0 / - / 2.0",
+  "low": 0.139,
+  "mid": null,
+  "high": 0.278,
+  "unit": ":1",
+  "from": [
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: smallest k for 90 deg in 0.3 s opposing cruise torque, step-up 1.0 / - / 2.0",
+  "low": 2.84,
+  "mid": null,
+  "high": 1.53,
+  "unit": ":1",
+  "from": [
+   "D12"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, accelerate, k=1, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.23,
+  "mid": 0.281,
+  "high": 0.495,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, accelerate, k=2, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.235,
+  "mid": 0.281,
+  "high": 0.355,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, accelerate, k=3, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.248,
+  "mid": 0.281,
+  "high": 0.326,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, accelerate, k=4, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.256,
+  "mid": 0.281,
+  "high": 0.313,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, accelerate, k=1, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.135,
+  "mid": 0.204,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, accelerate, k=2, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.14,
+  "mid": 0.204,
+  "high": 0.496,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, accelerate, k=3, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.155,
+  "mid": 0.204,
+  "high": 0.326,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, accelerate, k=4, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.164,
+  "mid": 0.204,
+  "high": 0.281,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: smallest k to hold against accelerate torque at stall, step-up 1.0 / - / 2.0",
+  "low": 0.316,
+  "mid": null,
+  "high": 0.633,
+  "unit": ":1",
+  "from": [
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: smallest k for 90 deg in 0.3 s opposing accelerate torque, step-up 1.0 / - / 2.0",
+  "low": 6.45,
+  "mid": null,
+  "high": 3.48,
+  "unit": ":1",
+  "from": [
+   "D12"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, push at grip, k=1, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.23,
+  "mid": 0.281,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, push at grip, k=2, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.23,
+  "mid": 0.281,
+  "high": 1.11,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, push at grip, k=3, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.23,
+  "mid": 0.281,
+  "high": 0.539,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, push at grip, k=4, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.23,
+  "mid": 0.281,
+  "high": 0.434,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, push at grip, k=1, step-up 2.0 (drive helps / none / opposes)",
+  "low": null,
+  "mid": 0.204,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, push at grip, k=2, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.135,
+  "mid": 0.204,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, push at grip, k=3, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.135,
+  "mid": 0.204,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: 90 deg time, push at grip, k=4, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.135,
+  "mid": 0.204,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: smallest k to hold against push at grip torque at stall, step-up 1.0 / - / 2.0",
+  "low": 1.04,
+  "mid": null,
+  "high": 2.08,
+  "unit": ":1",
+  "from": [
+   "D13"
+  ]
+ },
+ {
+  "what": "MG995 77 rpm: smallest k for 90 deg in 0.3 s opposing push at grip torque, step-up 1.0 / - / 2.0",
+  "low": 21.2,
+  "mid": null,
+  "high": 11.4,
+  "unit": ":1",
+  "from": [
+   "D12"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, no drive torque, step-up 1.0 / 1.31 / 2.0",
+  "low": 0.288,
+  "mid": 0.242,
+  "high": 0.196,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D3"
+  ]
+ },
+ {
+  "what": "REV 41-3334: smallest step-up for 0.3 s, no drive torque (low / mid / worst friction)",
+  "low": 0.82,
+  "mid": 0.95,
+  "high": null,
+  "unit": "wheel/servo",
+  "from": [
+   "D12"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, worst friction, no drive torque, step-up 1.0 / - / 2.0",
+  "low": 0.466,
+  "mid": null,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, cruise, k=1, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.253,
+  "mid": 0.288,
+  "high": 0.335,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, cruise, k=2, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.269,
+  "mid": 0.288,
+  "high": 0.31,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, cruise, k=3, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.275,
+  "mid": 0.288,
+  "high": 0.302,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, cruise, k=4, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.278,
+  "mid": 0.288,
+  "high": 0.298,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, cruise, k=1, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.151,
+  "mid": 0.196,
+  "high": 0.303,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, cruise, k=2, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.17,
+  "mid": 0.196,
+  "high": 0.236,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, cruise, k=3, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.177,
+  "mid": 0.196,
+  "high": 0.221,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, cruise, k=4, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.182,
+  "mid": 0.196,
+  "high": 0.214,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: smallest k to hold against cruise torque at stall, step-up 1.0 / - / 2.0",
+  "low": 0.114,
+  "mid": null,
+  "high": 0.227,
+  "unit": ":1",
+  "from": [
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: smallest k for 90 deg in 0.3 s opposing cruise torque, step-up 1.0 / - / 2.0",
+  "low": 3.44,
+  "mid": null,
+  "high": 1.02,
+  "unit": ":1",
+  "from": [
+   "D12"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, accelerate, k=1, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.245,
+  "mid": 0.288,
+  "high": 0.431,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, accelerate, k=2, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.249,
+  "mid": 0.288,
+  "high": 0.343,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, accelerate, k=3, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.261,
+  "mid": 0.288,
+  "high": 0.322,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, accelerate, k=4, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.267,
+  "mid": 0.288,
+  "high": 0.313,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, accelerate, k=1, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.143,
+  "mid": 0.196,
+  "high": 2.05,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, accelerate, k=2, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.147,
+  "mid": 0.196,
+  "high": 0.33,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, accelerate, k=3, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.159,
+  "mid": 0.196,
+  "high": 0.265,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, accelerate, k=4, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.167,
+  "mid": 0.196,
+  "high": 0.243,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: smallest k to hold against accelerate torque at stall, step-up 1.0 / - / 2.0",
+  "low": 0.258,
+  "mid": null,
+  "high": 0.516,
+  "unit": ":1",
+  "from": [
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: smallest k for 90 deg in 0.3 s opposing accelerate torque, step-up 1.0 / - / 2.0",
+  "low": 7.8,
+  "mid": null,
+  "high": 2.31,
+  "unit": ":1",
+  "from": [
+   "D12"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, push at grip, k=1, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.245,
+  "mid": 0.288,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, push at grip, k=2, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.245,
+  "mid": 0.288,
+  "high": 0.664,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, push at grip, k=3, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.245,
+  "mid": 0.288,
+  "high": 0.454,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, push at grip, k=4, step-up 1.0 (drive helps / none / opposes)",
+  "low": 0.245,
+  "mid": 0.288,
+  "high": 0.395,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, push at grip, k=1, step-up 2.0 (drive helps / none / opposes)",
+  "low": null,
+  "mid": 0.196,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, push at grip, k=2, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.143,
+  "mid": 0.196,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, push at grip, k=3, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.143,
+  "mid": 0.196,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: 90 deg time, push at grip, k=4, step-up 2.0 (drive helps / none / opposes)",
+  "low": 0.143,
+  "mid": 0.196,
+  "high": 0.69,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: smallest k to hold against push at grip torque at stall, step-up 1.0 / - / 2.0",
+  "low": 0.85,
+  "mid": null,
+  "high": 1.7,
+  "unit": ":1",
+  "from": [
+   "D13"
+  ]
+ },
+ {
+  "what": "REV 41-3334: smallest k for 90 deg in 0.3 s opposing push at grip torque, step-up 1.0 / - / 2.0",
+  "low": 25.7,
+  "mid": null,
+  "high": 7.61,
+  "unit": ":1",
+  "from": [
+   "D12"
+  ]
+ },
+ {
+  "what": "MG995 on a hub's 5 V (52 rpm, 0.95 Nm): 90 deg at 1:1, no drive torque",
+  "low": null,
+  "mid": 0.41,
+  "high": null,
+  "unit": "s",
+  "from": [
+   "D12",
+   "D3"
+  ]
+ },
+ {
+  "what": "kick torque seen at the servo, step-up 1.0",
+  "low": 0.5,
+  "mid": 2.5,
+  "high": 8.0,
   "unit": "Nm",
   "from": [
    "brief-13",
@@ -306,78 +1536,116 @@
   ]
  },
  {
-  "what": "servo electrical power stalled at 5 V",
-  "low": 6.0,
-  "mid": 7.5,
-  "high": 12.5,
-  "unit": "W",
+  "what": "kick torque seen at the servo, step-up 2.0",
+  "low": 1.0,
+  "mid": 5.0,
+  "high": 16.0,
+  "unit": "Nm",
   "from": [
-   "R1"
+   "brief-13",
+   "D5"
   ]
  },
  {
-  "what": "play of one printed mesh at the wheel (0.1 mm on r40 / 0.2 on r30 / 0.4 on r20)",
-  "low": 0.143,
-  "mid": 0.382,
-  "high": 1.15,
+  "what": "servo mechanical power, R502 (MG995 62 rpm / REV / MG995 77 rpm)",
+  "low": 1.59,
+  "mid": 2.47,
+  "high": 2.18,
+  "unit": "W",
+  "from": [
+   "R1",
+   "D3"
+  ]
+ },
+ {
+  "what": "servo stall current, limit 4 A (MG995 low / REV / MG995 high)",
+  "low": 1.2,
+  "mid": 2.1,
+  "high": 2.5,
+  "unit": "A",
+  "from": [
+   "R1",
+   "D3"
+  ]
+ },
+ {
+  "what": "play of one printed mesh (0.1 / 0.2 / 0.4 mm) on a 22 mm pitch radius",
+  "low": 0.26,
+  "mid": 0.521,
+  "high": 1.04,
   "unit": "deg",
   "from": [
    "D5"
   ]
  },
  {
-  "what": "total play, step-up 1.0: servo play x n + one mesh",
-  "low": 0.643,
-  "mid": 1.88,
-  "high": 4.15,
+  "what": "meshes of 0.2 mm on 22 mm radius that fit in 2 deg of added play",
+  "low": null,
+  "mid": 3.0,
+  "high": null,
+  "unit": "meshes",
+  "from": [
+   "D5"
+  ]
+ },
+ {
+  "what": "servo's own play at the wheel, step-up 1.0 (reported)",
+  "low": 0.5,
+  "mid": 1.5,
+  "high": 3.0,
   "unit": "deg",
   "from": [
-   "D5",
-   "D12"
+   "D5"
   ]
  },
  {
-  "what": "total play, step-up 1.5: servo play x n + one mesh",
-  "low": 0.893,
-  "mid": 2.63,
-  "high": 5.65,
+  "what": "total wheel play, step-up 1.0: servo x ratio + one mesh (reported)",
+  "low": 0.76,
+  "mid": 2.02,
+  "high": 4.04,
   "unit": "deg",
   "from": [
-   "D5",
-   "D12"
+   "D5"
   ]
  },
  {
-  "what": "total play, step-up 2.0: servo play x n + one mesh",
-  "low": 1.14,
-  "mid": 3.38,
-  "high": 7.15,
+  "what": "gear centre distance, 22 mm wheel-side radius, step-up 1.0",
+  "low": null,
+  "mid": 44.0,
+  "high": null,
+  "unit": "mm",
+  "from": [
+   "S4"
+  ]
+ },
+ {
+  "what": "servo's own play at the wheel, step-up 2.0 (reported)",
+  "low": 1.0,
+  "mid": 3.0,
+  "high": 6.0,
   "unit": "deg",
   "from": [
-   "D5",
-   "D12"
+   "D5"
   ]
  },
  {
-  "what": "largest servo play allowed, one mid mesh, step-up 1.0 / 1.25 / 1.5, D5 read as 2 deg total",
-  "low": 1.62,
-  "mid": 1.29,
-  "high": 1.08,
-  "unit": "deg at servo",
+  "what": "total wheel play, step-up 2.0: servo x ratio + one mesh (reported)",
+  "low": 1.26,
+  "mid": 3.52,
+  "high": 7.04,
+  "unit": "deg",
   "from": [
-   "D5",
-   "D12"
+   "D5"
   ]
  },
  {
-  "what": "largest step-up D5 allows (servo play 0.5 / 1.5 / 3 deg, one mid mesh)",
-  "low": 3.24,
-  "mid": 1.08,
-  "high": 0.539,
-  "unit": "wheel/servo",
+  "what": "gear centre distance, 22 mm wheel-side radius, step-up 2.0",
+  "low": null,
+  "mid": 66.0,
+  "high": null,
+  "unit": "mm",
   "from": [
-   "D5",
-   "D12"
+   "S4"
   ]
  },
  {
@@ -456,7 +1724,7 @@
   ]
  },
  {
-  "what": "control error holding the angle (creep speed x (loop+delay)), step-up 1.0",
+  "what": "overshoot after entering the window (creep speed x (loop+delay)), step-up 1.0",
   "low": 0.54,
   "mid": 2.88,
   "high": 9.9,
@@ -466,20 +1734,30 @@
   ]
  },
  {
-  "what": "control error, step-up 1.5",
-  "low": 0.81,
-  "mid": 4.32,
-  "high": 14.9,
+  "what": "fastest allowed servo creep speed, step-up 1.0 (loop+delay 30 / 60 / 110 ms)",
+  "low": 22.2,
+  "mid": 11.1,
+  "high": 6.06,
+  "unit": "rpm at servo",
+  "from": [
+   "D13"
+  ]
+ },
+ {
+  "what": "overshoot after entering the window (creep speed x (loop+delay)), step-up 2.0",
+  "low": 1.08,
+  "mid": 5.76,
+  "high": 19.8,
   "unit": "deg",
   "from": [
    "D13"
   ]
  },
  {
-  "what": "fastest allowed servo creep speed for 2 deg, step-up 1.25 (loop+delay 30 / 60 / 110 ms)",
-  "low": 8.89,
-  "mid": 4.44,
-  "high": 2.42,
+  "what": "fastest allowed servo creep speed, step-up 2.0 (loop+delay 30 / 60 / 110 ms)",
+  "low": 11.1,
+  "mid": 5.56,
+  "high": 3.03,
   "unit": "rpm at servo",
   "from": [
    "D13"
@@ -497,10 +1775,10 @@
   ]
  },
  {
-  "what": "true wheel direction error if D4, D13 and D5/2 stack (RSS reading, step-up 1.25)",
-  "low": 1.64,
-  "mid": 5.96,
-  "high": 17.7,
+  "what": "true wheel direction error: D4 (RSS) + 2 deg control window + half the play, step-up 1.0",
+  "low": 2.96,
+  "mid": 4.24,
+  "high": 6.94,
   "unit": "deg",
   "from": [
    "D4",
@@ -509,10 +1787,10 @@
   ]
  },
  {
-  "what": "5 hex shaft bending moment at yield (assumed 150 / 250 / 350 MPa)",
-  "low": 1.95,
-  "mid": 3.25,
-  "high": 4.55,
+  "what": "stainless 5 hex bending moment at yield",
+  "low": 2.67,
+  "mid": 4.03,
+  "high": 5.39,
   "unit": "Nm",
   "from": [
    "D10",
@@ -520,10 +1798,10 @@
   ]
  },
  {
-  "what": "longest span with centred wheel load that survives the mid drop (M=F*span/4)",
-  "low": 11.8,
-  "mid": 19.6,
-  "high": 27.5,
+  "what": "longest span, centred wheel load 660 N steady (M=F*span/4)",
+  "low": 16.2,
+  "mid": 24.4,
+  "high": 32.7,
   "unit": "mm",
   "from": [
    "D10",
@@ -531,14 +1809,110 @@
   ]
  },
  {
-  "what": "608 static safety if ONE bearing takes the drop (C0 1.37 kN, allowed_parts)",
-  "low": 8.46,
-  "mid": 2.07,
-  "high": 0.228,
+  "what": "longest span, centred wheel load 1320 N peak (M=F*span/4)",
+  "low": 8.08,
+  "mid": 12.2,
+  "high": 16.3,
+  "unit": "mm",
+  "from": [
+   "D10",
+   "brief-13"
+  ]
+ },
+ {
+  "what": "608 static safety, ONE bearing takes it (C0 1.37 kN): 1320 N peak / - / 660 N",
+  "low": 1.04,
+  "mid": null,
+  "high": 2.08,
   "unit": "x",
   "from": [
    "B2",
    "J4"
+  ]
+ },
+ {
+  "what": "belt centre distance, 20T:20T (160 mm / - / 200 mm belt)",
+  "low": 60.0,
+  "mid": null,
+  "high": 80.0,
+  "unit": "mm",
+  "from": [
+   "B4",
+   "S4"
+  ]
+ },
+ {
+  "what": "belt centre distance, 20T:30T (160 mm / - / 200 mm belt)",
+  "low": 54.9,
+  "mid": null,
+  "high": 74.9,
+  "unit": "mm",
+  "from": [
+   "B4",
+   "S4"
+  ]
+ },
+ {
+  "what": "belt centre distance, 20T:40T (160 mm / - / 200 mm belt)",
+  "low": 49.6,
+  "mid": null,
+  "high": 69.7,
+  "unit": "mm",
+  "from": [
+   "B4",
+   "S4"
+  ]
+ },
+ {
+  "what": "belt centre distance, 20T:60T (160 mm / - / 200 mm belt)",
+  "low": 37.9,
+  "mid": null,
+  "high": 58.6,
+  "unit": "mm",
+  "from": [
+   "B4",
+   "S4"
+  ]
+ },
+ {
+  "what": "side load at the contact on the module joint, driving",
+  "low": 11.8,
+  "mid": 29.4,
+  "high": 64.7,
+  "unit": "N",
+  "from": [
+   "F1"
+  ]
+ },
+ {
+  "what": "moment at the module joint from that side load (joint 70 / 90 / 120 mm above floor)",
+  "low": 0.824,
+  "mid": 2.65,
+  "high": 7.77,
+  "unit": "Nm",
+  "from": [
+   "F1"
+  ]
+ },
+ {
+  "what": "joint stiffness so the wheel axis tilts under 1 deg (limit assumed)",
+  "low": 47.2,
+  "mid": 152.0,
+  "high": 445.0,
+  "unit": "Nm/rad",
+  "from": [
+   "F1"
+  ]
+ },
+ {
+  "what": "wire bend radius to plan for (assumed)",
+  "low": 6.0,
+  "mid": 10.0,
+  "high": 15.0,
+  "unit": "mm",
+  "from": [
+   "E3",
+   "A8"
   ]
  },
  {
@@ -563,9 +1937,9 @@
   ]
  },
  {
-  "what": "wheel turns per event (95 / 80 / 60 mm wheel)",
-  "low": 7240.0,
-  "mid": 28600.0,
+  "what": "wheel turns per event (70 / 65 / 60 mm wheel)",
+  "low": 9820.0,
+  "mid": 35300.0,
   "high": 85900.0,
   "unit": "rev",
   "from": [
@@ -573,10 +1947,10 @@
   ]
  },
  {
-  "what": "motor turns per event, overall 15.2:1",
-  "low": 110000.0,
-  "mid": 435000.0,
-  "high": 1310000.0,
+  "what": "motor turns per event, overall 10.5:1",
+  "low": 103000.0,
+  "mid": 370000.0,
+  "high": 901000.0,
   "unit": "rev",
   "from": [
    "brief-11"
@@ -616,8 +1990,8 @@
  },
  {
   "what": "wheel turns per season",
-  "low": 28900.0,
-  "mid": 229000.0,
+  "low": 39300.0,
+  "mid": 282000.0,
   "high": 1380000.0,
   "unit": "rev",
   "from": [
@@ -636,9 +2010,9 @@
  },
  {
   "what": "mean robot power while moving, without electronics",
-  "low": 9.34,
-  "mid": 39.4,
-  "high": 143.0,
+  "low": 11.2,
+  "mid": 47.9,
+  "high": 178.0,
   "unit": "W",
   "from": [
    "brief-13",
@@ -647,9 +2021,9 @@
  },
  {
   "what": "energy per 4 h event",
-  "low": 25.3,
-  "mid": 107.0,
-  "high": 470.0,
+  "low": 27.2,
+  "mid": 124.0,
+  "high": 574.0,
   "unit": "Wh",
   "from": [
    "brief-11",
@@ -658,9 +2032,9 @@
  },
  {
   "what": "batteries used per event (36 Wh nominal, 85 / 75 / 60 % usable)",
-  "low": 0.828,
-  "mid": 3.96,
-  "high": 21.8,
+  "low": 0.888,
+  "mid": 4.59,
+  "high": 26.6,
   "unit": "count",
   "from": [
    "brief-11",
@@ -669,26 +2043,38 @@
   ]
  },
  {
-  "what": "largest wheel diameter inside a 100 mm sweep (tread 25 / 18 / 12 wide)",
-  "low": 96.8,
-  "mid": 98.4,
-  "high": 99.3,
+  "what": "largest wheel, 20 mm wide, motor upright beside it (axis at R / - / R+3 from both edges)",
+  "low": 72.2,
+  "mid": null,
+  "high": 68.6,
   "unit": "mm",
   "from": [
    "S4",
+   "S9",
    "S2"
   ]
  },
  {
-  "what": "HD Hex + UltraPlanetary length incl. 6 boss, 0 / 1 / 3 cartridges",
-  "low": 96.0,
-  "mid": 106.0,
-  "high": 126.0,
+  "what": "largest wheel, 25 mm wide, motor upright beside it (axis at R / - / R+3 from both edges)",
+  "low": 70.6,
+  "mid": null,
+  "high": 66.9,
   "unit": "mm",
   "from": [
    "S4",
+   "S9",
+   "S2"
+  ]
+ },
+ {
+  "what": "upright motor height incl. boss, 15 mm plug and 10 mm floor gap, 0 / 2 / 3 cartridges",
+  "low": 121.0,
+  "mid": 141.0,
+  "high": 151.0,
+  "unit": "mm",
+  "from": [
    "S8",
-   "B9"
+   "S4"
   ]
  }
 ]

@@ -53,4 +53,3 @@ REV-11-1855,Servo Hub; REV pages show $80 and $90,85.7 x 47.6 x 18.3; #10 (5 mm)
 REV-31-1302,12 V slim battery 3000 mAh NiMH,113.5 x 90.5 x 23 max; 150 lead with XT30 and fuse holder,567,60,1,20 A fuse,inventory/dimensions.csv REV-31-1302 ; https://revrobotics.com/rev-31-1302,search result
 REV-31-1387,Switch cable and bracket,bracket 45 x 31.5 x 3; switch cutout 27.5 x 10.6,,,1,,inventory/dimensions.csv REV-31-1387,inventory
 REV-cables,"Stock REV cables and extensions (A6); types and lengths depend on the layout, not listed",,,,,,,
-MG995-class continuous servo (coach's figure),"Steering speed the coach gives: about 600 deg/s with no load (100 rpm). Faster than any published figure. How it was measured, and at what voltage, isn't known: use it as the high case only",,,,,no-load speed 100 rpm,coach,coach

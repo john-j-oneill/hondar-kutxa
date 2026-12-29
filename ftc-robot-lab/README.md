@@ -91,6 +91,7 @@ The manual is read once per game, and each team adds four more agent runs. Chang
 | `rookie-qwen4-haiku` | The Qwen4 run, carried on from the middle of stage 3 with Haiku. Stopped in stage 5: the robot can't score ([report](teams/rookie-qwen4-haiku/biobuzz/report.pdf)) |
 | `competitive` | Example: a team aiming for state playoffs |
 | `home` | The coach's own shop |
+| `outreach` | Not a game: a printed swerve module designed from a requirements list ([how](pipeline/requirements-job.md)) |
 
 ## What's here
 
