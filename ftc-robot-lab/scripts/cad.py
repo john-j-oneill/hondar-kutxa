@@ -14,6 +14,7 @@ from fnmatch import fnmatch
 from itertools import combinations
 from pathlib import Path
 
+import numpy as np
 import trimesh
 from build123d import Color, Compound, GeomType, Location, Rotation, Solid, Vector, export_brep, export_step, export_stl, import_brep
 
@@ -116,11 +117,27 @@ def floating(shown):
     return [[n for n, k in g if k != "field"] for g in groups.values() if g is not main and any(k != "field" for _, k in g)]
 
 
+def gap_between(a, b):
+    """The gap between two solids that don't overlap, or CLOSE if it's bigger. Same answer as a.distance_to(b), but a pair of
+    gears takes seconds instead of most of a minute: only faces whose boxes come within CLOSE are measured, nearest first."""
+    fa, fb = a.faces(), b.faces()
+    box = lambda f: (*tuple((q := f.bounding_box()).min), *tuple(q.max))
+    A, B = np.array([box(f) for f in fa]), np.array([box(f) for f in fb])
+    apart_by = np.maximum(0, np.maximum(A[:, None, :3] - B[None, :, 3:], B[None, :, :3] - A[:, None, 3:]))
+    d = np.sqrt((apart_by ** 2).sum(2))
+    best = CLOSE
+    for i, j in sorted(zip(*np.nonzero(d < CLOSE)), key=lambda k: d[k]):
+        if d[i, j] >= best or best < 1e-6:
+            break
+        best = min(best, fa[i].distance_to(fb[j]))
+    return best
+
+
 def compare(a, b, gap):
     """How much two solids overlap, in mm3, and if they don't (and gap is wanted) how far apart they are."""
     both = a & b
     vol = sum(s.volume for s in both.solids()) if both else 0
-    return vol, a.distance_to(b) if gap and vol <= SLIVER else None
+    return vol, gap_between(a, b) if gap and vol <= SLIVER else None
 
 
 @functools.lru_cache(60)
