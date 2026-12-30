@@ -1,9 +1,9 @@
 {
- "printer": "256 mm bed (requirement P2)",
+ "printer": "Bambu P2S",
  "total": {
-  "printed_parts": 17,
-  "grams": 328,
-  "hours": 15.8
+  "printed_parts": 18,
+  "grams": 330,
+  "hours": 15.5
  },
  "problems": [],
  "notes": [
@@ -11,11 +11,10 @@
   "close: pod fork to spacer 1.2, 0.1 mm",
   "close: pod fork to spacer 10, 0.1 mm",
   "close: pod fork to neck clutch pulley 30T, 0.0 mm",
-  "close: pod fork to screw M3 x 16 clamp, 0.1 mm",
+  "close: pod fork to screw M3 x 16 clamp, 0.34 mm",
   "close: pod fork to 6003 bearing ring, 0.0 mm",
   "close: pod fork to 6003 bearing neck lower, 0.05 mm",
   "close: pod fork to 6003 bearing neck upper, 0.05 mm",
-  "close: fixed deck to ring gear, 0.4 mm",
   "close: fixed deck to screw M3 x 16 servo 0, 0.2 mm",
   "close: fixed deck to nylock servo 0, 0.0 mm",
   "close: fixed deck to screw M3 x 16 servo 1, 0.2 mm",
@@ -25,15 +24,14 @@
   "close: fixed deck to screw M3 x 8 motor 1, 0.0 mm",
   "close: fixed deck to HD Hex with 4:1 cartridge, 0.0 mm",
   "close: fixed deck to MG995 servo, 0.0 mm",
-  "close: wheel hub with crown to crown pinion, 0.14 mm",
+  "close: wheel hub with crown to crown pinion, 0.13 mm",
   "close: left wheel sleeve to 608 bearing wheel left, 0.0 mm",
   "close: right wheel sleeve to 608 bearing wheel right, 0.0 mm",
   "close: crown pinion to 608 bearing side B, 0.2 mm",
-  "close: pod pinion to ring gear, 0.07 mm",
+  "close: pod pinion to ring gear, 0.12 mm",
   "close: pod pinion to 608 bearing side A, 0.0 mm",
   "close: pod pinion to 608 bearing side B, 0.05 mm",
-  "close: ring gear to jack gear 19T, 0.07 mm",
-  "close: ring gear to 6003 bearing neck lower, 0.4 mm",
+  "close: ring gear to jack gear 19T, 0.12 mm",
   "close: spacer 1.2 to 6003 bearing ring, 0.0 mm",
   "close: neck clutch pulley 30T to 6003 bearing neck upper, 0.0 mm",
   "close: neck clutch pulley 30T to GT2 160 belt, 0.03 mm",
@@ -41,7 +39,6 @@
   "close: jack gear 19T to 608 bearing jack lower, 0.0 mm",
   "close: jack pulley 40T to 608 bearing jack upper, 0.05 mm",
   "close: jack pulley 40T to GT2 200 belt, 0.03 mm",
-  "close: motor pulley 40T to HD Hex with 4:1 cartridge, 0.3 mm",
   "close: motor pulley 40T to GT2 200 belt, 0.03 mm",
   "close: HD Hex with 4:1 cartridge to shaft motor 19, 0.06 mm",
   "close: motor set screw to shaft motor 19, 0.0 mm",
@@ -51,17 +48,15 @@
   "close: servo pulley 36T to GT2 160 belt short, 0.03 mm",
   "close: jack pulley 40T to GT2 200 belt short, 0.03 mm",
   "close: motor pulley 40T to GT2 200 belt short, 0.03 mm",
-  "close: fixed deck to servo horn and spline, 0.28 mm",
   "close: neck clutch pulley 30T to GT2 160 belt long, 0.03 mm",
   "close: servo pulley 36T to GT2 160 belt long, 0.03 mm",
   "close: jack pulley 40T to GT2 200 belt long, 0.03 mm",
   "close: motor pulley 40T to GT2 200 belt long, 0.03 mm",
-  "close: MG995 servo to cable motor power, 0.45 mm",
-  "close: MG995 servo to cable encoder, 0.45 mm",
-  "supports: pod fork has 1828 mm2 of flat underside in the air",
-  "supports: fixed deck has 2640 mm2 of flat underside in the air",
-  "supports: wheel hub with crown has 1741 mm2 of flat underside in the air",
-  "supports: ring gear has 734 mm2 of flat underside in the air"
+  "close: HD Hex with 4:1 cartridge to cable motor power, 0.07 mm",
+  "supports: pod fork has 1083 mm2 of flat underside in the air",
+  "supports: fixed deck has 2340 mm2 of flat underside in the air",
+  "supports: ring gear has 737 mm2 of flat underside in the air",
+  "supports: neck clutch pulley 30T has 207 mm2 of flat underside in the air"
  ],
  "printed": [
   {
@@ -69,14 +64,14 @@
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    44.0,
     110.5,
-    61.7
+    61.7,
+    50.0
    ],
-   "overhang_mm2": 1828,
+   "overhang_mm2": 1083,
    "file": "pod-fork.stl",
-   "grams": 82.9,
-   "minutes": 194
+   "grams": 85.1,
+   "minutes": 198
   },
   {
    "name": "fixed deck",
@@ -85,12 +80,12 @@
    "size_mm": [
     99.9,
     99.9,
-    119.2
+    45.0
    ],
-   "overhang_mm2": 2640,
+   "overhang_mm2": 2340,
    "file": "fixed-deck.stl",
-   "grams": 124.5,
-   "minutes": 344
+   "grams": 120.3,
+   "minutes": 303
   },
   {
    "name": "sensor bridge",
@@ -99,12 +94,12 @@
    "size_mm": [
     52.0,
     22.0,
-    30.9
+    32.9
    ],
-   "overhang_mm2": 42,
+   "overhang_mm2": 48,
    "file": "sensor-bridge.stl",
-   "grams": 11.9,
-   "minutes": 39
+   "grams": 14.2,
+   "minutes": 53
   },
   {
    "name": "wheel hub with crown",
@@ -113,12 +108,12 @@
    "size_mm": [
     52.0,
     52.0,
-    33.0
+    30.0
    ],
-   "overhang_mm2": 1741,
+   "overhang_mm2": 0,
    "file": "wheel-hub-with-crown.stl",
-   "grams": 39.5,
-   "minutes": 82
+   "grams": 36.0,
+   "minutes": 73
   },
   {
    "name": "left wheel sleeve",
@@ -127,11 +122,11 @@
    "size_mm": [
     11.0,
     11.0,
-    7.6
+    8.1
    ],
    "overhang_mm2": 0,
    "file": "left-wheel-sleeve.stl",
-   "grams": 0.2,
+   "grams": 0.3,
    "minutes": 3
   },
   {
@@ -169,12 +164,12 @@
    "size_mm": [
     22.3,
     22.3,
-    20.0
+    19.0
    ],
    "overhang_mm2": 0,
    "file": "pod-pinion.stl",
-   "grams": 2.2,
-   "minutes": 15
+   "grams": 1.8,
+   "minutes": 13
   },
   {
    "name": "ring gear",
@@ -183,12 +178,12 @@
    "size_mm": [
     45.0,
     45.0,
-    16.6
+    16.4
    ],
-   "overhang_mm2": 734,
+   "overhang_mm2": 737,
    "file": "ring-gear.stl",
-   "grams": 12.3,
-   "minutes": 56
+   "grams": 12.1,
+   "minutes": 55
   },
   {
    "name": "spacer 1.2",
@@ -219,6 +214,20 @@
    "minutes": 4
   },
   {
+   "name": "jack spacer",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    21.9,
+    21.9,
+    22.0
+   ],
+   "overhang_mm2": 0,
+   "file": "jack-spacer.stl",
+   "grams": 2.5,
+   "minutes": 10
+  },
+  {
    "name": "neck clutch pulley 30T",
    "material": "PETG",
    "qty": 1,
@@ -227,10 +236,10 @@
     27.0,
     14.6
    ],
-   "overhang_mm2": 54,
+   "overhang_mm2": 207,
    "file": "neck-clutch-pulley-30t.stl",
-   "grams": 4.1,
-   "minutes": 12
+   "grams": 5.2,
+   "minutes": 16
   },
   {
    "name": "servo pulley 36T",
@@ -251,13 +260,13 @@
    "material": "PETG",
    "qty": 1,
    "size_mm": [
+    26.1,
     26.2,
-    26.2,
-    21.8
+    23.1
    ],
-   "overhang_mm2": 0,
+   "overhang_mm2": 9,
    "file": "jack-gear-19t.stl",
-   "grams": 6.4,
+   "grams": 6.3,
    "minutes": 25
   },
   {
@@ -269,10 +278,10 @@
     27.0,
     27.8
    ],
-   "overhang_mm2": 40,
+   "overhang_mm2": 45,
    "file": "jack-pulley-40t.stl",
-   "grams": 9.1,
-   "minutes": 28
+   "grams": 10.2,
+   "minutes": 29
   },
   {
    "name": "motor pulley 40T",
@@ -281,12 +290,12 @@
    "size_mm": [
     27.0,
     27.0,
-    14.1
+    13.9
    ],
-   "overhang_mm2": 12,
+   "overhang_mm2": 20,
    "file": "motor-pulley-40t.stl",
-   "grams": 6.3,
-   "minutes": 17
+   "grams": 6.9,
+   "minutes": 18
   },
   {
    "name": "TPU tyre",
@@ -310,8 +319,8 @@
    "basis": "sourced"
   },
   {
-   "name": "screw M3 x 6 axle",
-   "part": "M3x6-SHCS",
+   "name": "screw M3 x 12 axle",
+   "part": "M3x12-SHCS",
    "basis": "sourced"
   },
   {
@@ -330,8 +339,8 @@
    "basis": "sourced"
   },
   {
-   "name": "screw M3 x 6 jack pulley",
-   "part": "M3x6-SHCS",
+   "name": "screw M3 x 8 jack pulley",
+   "part": "M3x8-SHCS",
    "basis": "sourced"
   },
   {
@@ -340,8 +349,8 @@
    "basis": "sourced"
   },
   {
-   "name": "screw M3 x 6 motor pulley",
-   "part": "M3x6-SHCS",
+   "name": "screw M3 x 8 motor pulley",
+   "part": "M3x8-SHCS",
    "basis": "sourced"
   },
   {
@@ -362,16 +371,6 @@
   {
    "name": "screw M3 x 30 bridge b",
    "part": "M3x30-SHCS",
-   "basis": "sourced"
-  },
-  {
-   "name": "insert sensor board",
-   "part": "M3x5.7-insert",
-   "basis": "sourced"
-  },
-  {
-   "name": "screw M3 x 6 sensor board",
-   "part": "M3x6-SHCS",
    "basis": "sourced"
   },
   {
@@ -555,7 +554,7 @@
    "basis": "sourced"
   },
   {
-   "name": "shaft wheel axle 40.7",
+   "name": "shaft wheel axle 41.2",
    "part": "REV-41-1347",
    "basis": "sourced"
   },

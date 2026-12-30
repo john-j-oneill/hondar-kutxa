@@ -24,7 +24,7 @@ def made(name, build):
 
 # ---------------------------------------------------------------- printed: name, builder, up, walls, infill, moves, material
 PRINTED = [
-    ("pod fork", P.fork, (90, 0, 0), 6, 100, "pod"),            # -y face on the bed
+    ("pod fork", P.fork, (0, -90, 0), 6, 100, "pod"),           # -x face on the bed
     ("fixed deck", P.deck, (180, 0, 0), 4, 100, None),
     ("sensor bridge", P.bridge, (180, 0, 0), 4, 60, None),
     ("wheel hub with crown", P.wheel_hub, (90, 0, 0), 4, 40, "wheel"),
@@ -35,6 +35,7 @@ PRINTED = [
     ("ring gear", P.ring, (0, 0, 0), 4, 100, "ring"),           # 23T face on the bed; pause at 16.0
     ("spacer 1.2", lambda: P.spacer(1.2), (0, 0, 0), 4, 100, None),
     ("spacer 10", lambda: P.spacer(10.0), (0, 0, 0), 4, 100, None),
+    ("jack spacer", P.jack_spacer, (0, 0, 0), 4, 100, None),
     ("neck clutch pulley 30T", P.clutch_pulley, (0, 0, 0), 4, 100, "clutch"),
     ("servo pulley 36T", P.servo_pulley, (0, 0, 0), 4, 100, "spul"),
     ("jack gear 19T", P.jack_gear, (0, 0, 0), 4, 100, "jack"),
@@ -90,23 +91,22 @@ def add_insert(name, mouth, d, moves=None):
     bought(f"insert {name}", insert(mouth, d), INS, moves)
 
 
-# axle set screw, from below into the web
-AXLE_XY = (AX, AX + 20.4)
+# the screw across the axle's bore, past the axle's end: from below into the web
+AXLE_XY = (AX, AX + AXLE_PIN_Y)
 add_insert("axle", (*AXLE_XY, 21.5), (0, 0, 1), "pod")
-add_screw("axle", (*AXLE_XY, 21.5), 6, (0, 0, 1), "pod")
+add_screw("axle", (*AXLE_XY, 21.5), 12, (0, 0, 1), "pod")
 # clutch pinch screw (the tested geometry)
 bought("insert clamp", P.move_axis(T.pinch_insert()), INS, "clutch")
 bought("screw M3 x 16 clamp", P.move_axis(T.pinch_screw()), M3 % 16, "clutch")
 SCREWS["clamp"] = ((AX + T.SEAT_X, AX + T.CY, T.CZ), 16, (-1, 0, 0))
 INSERT_MOUTH["clamp"], INSERT_DIR["clamp"] = (AX - math.sqrt(T.HUB_R ** 2 - T.CY ** 2), AX + T.CY, T.CZ), (1, 0, 0)
+SET_L, SET_SEAT = 8, 2.5 + 8        # M3 x 8 stands on the flat: its head is 1.0 proud of the pocket floor, never on it
 for _n, _xy, _z, _g in (("jack pulley", JACK, P.JP_SCREW_Z, "jack"), ("motor pulley", MOTOR, P.MP_SCREW_Z, "mpul")):
-    add_insert(_n, (_xy[0] - 8.5, _xy[1], _z), (1, 0, 0), _g)
-    add_screw(_n, (_xy[0] - 8.5, _xy[1], _z), 6, (1, 0, 0), _g)
+    add_insert(_n, (_xy[0] - P.R_SEAT, _xy[1], _z), (1, 0, 0), _g)
+    add_screw(_n, (_xy[0] - SET_SEAT, _xy[1], _z), SET_L, (1, 0, 0), _g)
 for _s, _dx in (("a", -22), ("b", 22)):
     add_insert(f"bridge {_s}", (AX + _dx, AX, NECK_TOP), (0, 0, -1))
     add_screw(f"bridge {_s}", (AX + _dx, AX, BAR_Z[1] - 4.5), 30, (0, 0, -1))
-add_insert("sensor board", (AX + HOLES, AX + HOLES, BAR_Z[0]), (0, 0, 1))
-add_screw("sensor board", (AX + HOLES, AX + HOLES, PCB[0]), 6, (0, 0, 1))
 for _i, (_x, _y) in enumerate(FLANGE_SCREWS):
     add_insert(f"frame {_i}", (_x, _y, LEDGE_Z[1]), (0, 0, -1))
     add_screw(f"frame {_i}", (_x, _y, FLANGE_SEAT), 12, (0, 0, -1))
@@ -170,17 +170,23 @@ def b608_y(y0):
 
 bought("608 bearing side A", b608_z(60.0, C), "608-2RS", "pod")
 bought("608 bearing side B", b608_z(52.0, C), "608-2RS", "pod")
-bought("608 bearing wheel left", b608_y(-15.5), "608-2RS", "wheel")
-bought("608 bearing wheel right", b608_y(10.0), "608-2RS", "wheel")
+bought("608 bearing wheel left", b608_y(HUB_Y0) & union([    # its 0.3 corner chamfer (assumed) sits on the hub's cone
+    cyly(11.0, AX + HUB_Y0 - 1, AX + HUB_Y0 + 6.71, AX, Z0),
+    Solid.make_cone(11.0, 10.7, 0.3, Plane(origin=(AX, AX + HUB_Y0 + 6.7, Z0), z_dir=(0, 1, 0)))]), "608-2RS", "wheel")
+bought("608 bearing wheel right", b608_y(HUB_Y1 - 7), "608-2RS", "wheel")
 bought("608 bearing jack lower", b608_z(89.0, JACK), "608-2RS")
 bought("608 bearing jack upper", b608_z(118.0, JACK), "608-2RS")
 for _n, _z, _g in (("ring", Z_RING, "ring"), ("neck lower", Z_LOW, None), ("neck upper", Z_UP, None)):
-    bought(f"6003 bearing {_n}", P.move_axis(T.brg6003(_z)), "6003-2RS", _g)
+    _b = P.move_axis(T.brg6003(_z))
+    if _n == "neck upper":                        # its outer ring's 0.3 corner chamfer (assumed): it sits on the cone
+        _b &= union([cone(17.2, 17.5, _z - 0.01, _z + 0.3, A), cyl(17.5, _z + 0.29, _z + 20, A)])
+    bought(f"6003 bearing {_n}", _b, "6003-2RS", _g)
 
 SHAFTS = {"jack": 68.5, "side": 27.0, "core": 45.0, "axle": round(AXLE_Y[1] - AXLE_Y[0], 1), "motor": 19.0}
-bought("shaft neck core 45", P.move_axis(T.core()), "REV-41-1347", "pod")
+
+bought("shaft neck core 45", P.move_axis(Rot(0, 0, 30) * T.core()), "REV-41-1347", "pod")
 bought("shaft side 27", hexz(5.0, 44.0, 44.0 + SHAFTS["side"], C), "REV-41-1347", "side")
-bought("shaft wheel axle 40.7", hexy(5.0, AX + AXLE_Y[0], AX + AXLE_Y[1], AX, Z0), "REV-41-1347", "pod")
+bought("shaft wheel axle 41.2", hexy(5.0, AX + AXLE_Y[0], AX + AXLE_Y[1], AX, Z0), "REV-41-1347", "pod")
 bought("shaft jack 68.5", hexz(5.0, 75.75, 75.75 + SHAFTS["jack"], JACK, turn=30), "REV-41-1347", "jack")
 bought("shaft motor 19", hexz(5.0, FACE, FACE + SHAFTS["motor"], MOTOR, turn=30), "REV-41-1347", "mpul")
 bought("magnet 6 x 2.5", P.move_axis(T.magnet()), "magnet-6x2.5", "pod")
@@ -227,14 +233,16 @@ def run(*boxes):
     return one(union([block(*b) for b in boxes]), "cable")
 
 
-bought("cable motor power", run(((81.0, 89.0), (89.8, 94.3), (ME, ME + 2.5)), ((84.5, 89.0), (37.3, 94.3), (ME, ME + 2.5)),
-                                  ((84.5, 98.8), (37.3, 41.8), (ME, ME + 2.5)), ((96.3, 98.8), (37.3, 41.8), (ME, 92)),
-                                  ((96.3, 99.9), (37.3, 41.8), (89.5, 92))), "REV-cables", basis="assumed")
-bought("cable encoder", run(((81.0, 91.6), (62.8, 67.3), (ME + 3, ME + 5.5)), ((89.1, 91.6), (45.2, 67.3), (ME + 3, ME + 5.5)),
-                              ((89.1, 98.8), (45.2, 49.7), (ME + 3, ME + 5.5)), ((96.3, 98.8), (45.2, 49.7), (ME + 3, 92)),
-                              ((96.3, 99.9), (45.2, 49.7), (89.5, 92))), "REV-cables", basis="assumed")
-bought("cable servo lead", run(((90.0, 94.0), (SERVO_BODY_Y[1], 55.2), (72, 76)), ((90.0, 99.9), (51.2, 55.2), (72, 76)),
-                                 ((96.0, 99.9), (51.2, 55.2), (72, 91.5))), "MG995-360 lead", basis="assumed")
+# motor leads: from the plugs under the can to its +x face, up it, through the plate's notch (zip ties: round the can, and
+# through the tab). Servo lead: out of the case's end and up beside column 1's second half.
+bought("cable motor power", run(((81.0, 99.9), (89.8, 94.3), (ME, ME + 2.5)), ((97.5, 99.9), (69.0, 94.3), (ME, ME + 2.5)),
+                                  ((97.5, 99.9), (69.0, 73.5), (ME, TOP))), "REV-cables", basis="assumed")
+bought("cable encoder", run(((81.0, 99.9), (62.8, 67.3), (ME + 3, ME + 5.5)), ((97.5, 99.9), (62.8, 68.5), (ME + 3, ME + 5.5)),
+                              ((97.5, 99.9), (64.0, 68.5), (ME + 3, TOP))), "REV-cables", basis="assumed")
+_sl = SERVO_BODY_Y[1]
+bought("cable servo lead", run(((90.0, 94.0), (_sl, _sl + 3.5), (72, 76)), ((90.0, 99.9), (_sl, _sl + 3.5), (72, 76)),
+                                 ((97.75, 99.9), (30.0, _sl + 3.5), (72, 76)), ((97.75, 99.9), (30.0, 34.0), (72, TOP))),
+       "MG995-360 lead", basis="assumed")
 bought("plug sensor", block((AX - 4, AX + 4), (AX - BOARD[1] / 2 - 15, AX - BOARD[1] / 2), (134.9, 137.9)), "REV-cables", basis="assumed")
 bought("cable sensor", run(((AX + 3.9, AX + 10), (11.3, 15.0), (134.9, 137.9)), ((AX + 7, AX + 10), (11.3, 15.0), (125.3, 137.9)),
                              ((AX + 7, 99.9), (11.2, 15.1), (125.3, 129.3))), "REV-cables", basis="assumed")
@@ -285,10 +293,19 @@ for _tag, _poses in ((None, _nominal), ("short", ["belts short"]), ("long", ["be
 
 # ---------------------------------------------------------------- allowed overlaps, each for its reason
 _HOSTS = {"axle": "pod fork", "clamp": "neck clutch pulley 30T", "jack pulley": "jack pulley 40T", "motor pulley": "motor pulley 40T",
-          "bridge a": "fixed deck", "bridge b": "fixed deck", "sensor board": "sensor bridge",
+          "bridge a": "fixed deck", "bridge b": "fixed deck",
           **{f"frame {i}": f"frame ledge {i}" for i in range(4)}}
 OK = [(f"insert {n}", h, "heat-set insert melted into its 4.2 hole") for n, h in _HOSTS.items()]
 OK += [("servo pulley 36T", "horn screw *", "clear in the pulley, the line is for the thread"),
        ("servo horn and spline", "horn screw *", "self-tapper cuts its thread in the horn's 1.8 hole"),
        ("TPU tyre", "wheel hub with crown", "TPU stretched 0.4 on the hub"),
        ("cable *", "plug *", "the cable leaves its plug"), ("cable servo lead", "MG995 servo", "the lead comes out of the case")]
+
+
+if __name__ == "__main__":                        # after scripts/cad.py: the two spare sleeves that move the wheel 0.2
+    from build123d import export_stl
+    for t in (0.9, 1.3):
+        s = Rot(-90, 0, 0) * P.sleeve(False, t)
+        b = s.bounding_box()
+        export_stl(Pos(0, 0, -b.min.Z) * s, str(HERE / "print" / f"spare-sleeve-{t}.stl"), tolerance=0.02)
+        print(f"print/spare-sleeve-{t}.stl")

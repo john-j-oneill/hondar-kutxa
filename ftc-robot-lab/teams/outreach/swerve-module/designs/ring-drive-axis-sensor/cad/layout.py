@@ -34,10 +34,10 @@ MOD = 1.25
 RING_T, POD_T, CP_T, CROWN_T, UP_T, JACK_T = 23, 16, 13, 27, 34, 19     # design
 X_POD, X_RING = 0.064, -0.064  # profile shift, sum zero: 16 teeth then need no undercut, centres unchanged
 X_CP = 0.24                    # 13 teeth need this much
-BL_RING_POD = 0.15             # backlash at the pitch circle, one number per mesh (assumed; no coupon yet)
-BL_JACK_RING = 0.15
+BL_RING_POD = 0.25             # backlash at the pitch circle, one number per mesh (assumed; no coupon yet)
+BL_JACK_RING = 0.25
 BL_CROWN = 0.30                # more: the wheel floats 0.1 between the fork arms, which moves the crown
-CROWN_RHO = (14.6, 19.6)       # the crown's teeth, from and to this radius (design's ring 13.9..19.9)
+CROWN_RHO = (14.6, 20.6)       # the crown's teeth, from and to this radius (design's ring 13.9..19.9)
 
 # ================================================================ main positions
 AX = 38.0                      # design: steering axis from both outer edges
@@ -68,16 +68,19 @@ _phi = math.atan2(MOTOR[1] - AX, MOTOR[0] - AX) + math.acos((J_R ** 2 + _d * _d 
 JACK = (AX + J_R * math.cos(_phi), AX + J_R * math.sin(_phi))
 SERVO = (AX + math.sqrt(CD_STEER ** 2 - 0.25), AX + 0.5)
 U_MOTOR = ((JACK[0] - MOTOR[0]) / CD_DRIVE, (JACK[1] - MOTOR[1]) / CD_DRIVE)   # from the motor to the jackshaft
-DRIVE_TRAVEL = (58.8, 60.8)    # design
-STEER_TRAVEL = (45.5, 48.0)    # design
+DRIVE_TRAVEL = (59.2, 60.8)    # design 58.8..60.8: the short end put the fork within 0.26 of the motor
+STEER_TRAVEL = (46.2, 48.0)    # design 45.5..48: the short end put the servo case within 0.05 of the pod pinion
 JACK_DIR = math.degrees(math.atan2(JACK[1] - AX, JACK[0] - AX))
 MOTOR_ROT = 15.0               # a flat squarely toward the pod, as the design
 MOTOR_SCREW_DEG = (105.0, 285.0)   # two of the six face holes (in line with flats), across the belt
 
 # ================================================================ heights and the pod
 DECK_Z = (61.0, 67.0)          # the fork's deck
-FK_FACE_R, FK_FACE_L = 18.2, -16.2     # inner faces of the fork arms, from the axis along the axle
-SLEEVE_L = (FK_FACE_L + 0.1, -15.5)    # its flange
+HUB_Y0, HUB_Y1 = -12.5, 17.0          # outer faces of the wheel's two bearings; the hub is flat at HUB_Y0
+SLEEVE_T = 1.1                         # the flange of the wheel's sleeves, one design both sides
+FK_FACE_R, FK_FACE_L = HUB_Y1 + SLEEVE_T + 0.1, HUB_Y0 - SLEEVE_T - 0.1     # inner faces of the fork arms
+FK_X = 23.0                            # the fork's side on the bed: x = AX - FK_X
+FLOAT = 0.1                            # the wheel's side float each way
 Z_RING, Z_LOW = T.Z_RING, T.Z_LOW      # 73.25, 84.45
 Z_UP, NECK_TOP = T.Z_UP, T.NECK_TOP    # 104.45, 114.45
 FACE = 125.4                   # motor's mounting face
@@ -90,7 +93,8 @@ HORN_T, HORN_D, HORN_PCD = 2.4, 20.7, 14.5   # measured
 SERVO_BODY_Y = (SERVO[1] - 30.5, SERVO[1] + 10.2)
 SERVO_MID = sum(SERVO_BODY_Y) / 2
 SERVO_HOLES = [(SERVO[0] - 5, SERVO_MID - 24.75), (SERVO[0] + 5, SERVO_MID + 24.75)]    # 49.5 x 10, a diagonal
-AXLE_Y = (-19.0, 21.7)         # design: 40.7 long
+AXLE_Y = (-19.5, 21.7)         # 41.2 long (design 40.7: deeper left socket)
+AXLE_PIN_Y = 23.4              # the screw across the bore past the axle's end: it cannot walk out
 WHEEL_W = 25.0
 YC = E - R_CP                  # crown's pitch plane, from the axis along the axle
 Z_MAG = (129.5, 132.0)
@@ -102,11 +106,13 @@ HOLES = 8.0                    # measured: half of the 16 square
 
 # ================================================================ frame (a field part; not designed yet)
 LEDGE_Z = (T.LEDGE_Z0, T.FZ[0])       # test: 106..118
-FLANGE_SCREWS = [(67.5, 6.0), (95.3, 59.35), T.FS, (49.0, 94.9)]     # 0 and 1 moved, see cad.md
+FLANGE_SCREWS = [(67.45, 6.0), (95.3, 59.35), (5.0, 95.4), (49.0, 95.4)]     # moved from the design, see cad.md
 FLANGE_SEAT = T.FZ[1]          # 126: under the screw heads
-# x0, x1, y0, y1 of each lug (3 deep under its flange)
-LUGS = [(65.9, 69.1, 9.1, 10.6), (98.35, 99.9, 57.3, 61.3),
-        (10 - T.LUG, 10.0, 99.9 - T.LUG, 99.9), (44.0, 44.0 + T.LUG, 99.9 - T.LUG, 99.9)]
+# rectangles (x0, x1, y0, y1) of each flange's lug, 3 deep; every one keeps 1.2 of ledge round the insert
+LUGS = [[(65.0, 74.0, 9.45, 10.6), (71.7, 74.0, 0.3, 9.45)],
+        [(98.8, 99.9, 56.0, 62.0), (96.1, 99.9, 50.0, 55.9)],
+        [(0.0, 10.0, 98.85, 99.9), (8.45, 10.0, 92.2, 98.85), (0.0, 1.55, 92.2, 98.85)],
+        [(44.0, 54.0, 98.85, 99.9), (52.45, 54.0, 92.2, 98.85), (44.0, 45.55, 92.2, 98.85)]]
 LUG_H = T.LUG_H
 
 

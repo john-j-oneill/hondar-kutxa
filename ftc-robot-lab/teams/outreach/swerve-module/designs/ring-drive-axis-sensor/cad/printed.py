@@ -44,67 +44,83 @@ R36 = 36 * T.PITCH / (2 * math.pi) - T.PLD
 
 
 # ================================================================ pod
+GROOVE_W = 3.6                          # the pinch screw's groove (test piece 3.1: it had 0.05 a side)
+GZ0, GZ1 = T.CZ - GROOVE_W / 2, T.CZ + GROOVE_W / 2
+
+
 def neck():
-    """The tested neck (test piece 1's profile), from inside the deck to the tip."""
+    """The tested neck (test piece 1's profile and core bore), turned a quarter so that its print flat faces -x,
+    the fork's bed side. The only change is the groove's width."""
     z = T
     prof = [(0, 62), (8.5, 62), (8.5, 65), (z.FOOT_R, 66.5), (z.FOOT_R, 67.6), (z.LOW_R, 68.35), (z.LOW_R, z.SEAT_Z0),
-            (z.NECK_R, z.SEAT_Z1), (z.NECK_R, NECK_TOP), (z.TIP_R, NECK_TOP), (z.TIP_R, z.GROOVE_Z0),
-            (z.GROOVE_R, z.GROOVE_Z0), (z.GROOVE_R, z.GROOVE_Z1), (z.TIP_R, z.GROOVE_Z1), (z.TIP_R, z.TIP_Z - 0.5),
+            (z.NECK_R, z.SEAT_Z1), (z.NECK_R, NECK_TOP), (z.TIP_R, NECK_TOP), (z.TIP_R, GZ0),
+            (z.GROOVE_R, GZ0), (z.GROOVE_R, GZ1), (z.TIP_R, GZ1), (z.TIP_R, z.TIP_Z - 0.5),
             (z.TIP_R - 0.5, z.TIP_Z), (0, z.TIP_Z)]
     n = z.revolve_z(prof)
-    n -= block((-20, 20), (-30, z.FLAT_Y), (z.SEAT_Z1, NECK_TOP))        # the print flat
+    n -= block((-30, z.FLAT_Y), (-20, 20), (z.SEAT_Z1, NECK_TOP))        # the print flat
     return move_axis(n)
 
 
+def prism_x_z(pts, y0, y1):
+    """A profile (x from the steering axis, z) run along y."""
+    return extrude(make_face(Polyline(*[(AX + x, y0, z) for x, z in pts], close=True)), amount=y1 - y0, dir=(0, 1, 0))
+
+
 def fork():
+    """Printed on its -x side (x = AX - FK_X): the layers are normal to x. Both arms stand on the bed."""
     bore_d = 22 + SEAT_ADD
     rs = bore_d / 2
     ow = rs + 1.2                                   # wall round the side shaft's bearings
     d = DECK_Z
-    rel = lambda x, y: ((AX + x[0], AX + x[1]), (AX + y[0], AX + y[1]))
-    box = lambda x, y, z: block(*rel(x, y), z)
-    face = FK_FACE_R
+    box = lambda x, y, z: block((AX + x[0], AX + x[1]), (AX + y[0], AX + y[1]), z)
+    face, left = FK_FACE_R, FK_FACE_L
+    X = -FK_X
     parts = [
-        box((-17.5, 17.5), (-25, 12), d),
-        box((-17.3, -11), (12, 31.3), d), box((11, 17.3), (12, 31.3), d),
+        box((X, 17.5), (-25, 12), d),
+        box((11, 17.3), (12, 31.0), d), box((X, -11), (12, 26.8), d), box((-17.3, -11), (12, 31.0), d),
         box((-ow, ow), (11, E), d), cyl(ow, d[0], d[1], C),
-        box((-22, -17.4), (-25, 27), (61, 70.5)), box((17.4, 22), (-25, 27), (61, 70.5)),
-        # bearing B's pocket: sides and a closed back, so the outer race is held all round; B comes from below
+        # the deck widened beside the neck, and a deep rib each side from arm to arm, clear of the wheel
+        box((X, 27), (-18, 18), d), box((17.3, 22), (-25, 25), d),
+        prism_x_z([(X, 52), (-21.5, 52), (-17, 56.5), (-17, 61.1), (X, 61.1)], AX - 18, AX + 20),
+        prism_x_z([(16, 61.1), (27, 61.1), (27, 51), (26, 51)], AX - 18, AX + 20),
+        box((13.9, 26), (-25, left), (52, d[0] + 0.1)), box((19.4, 26), (face, 25), (52, d[0] + 0.1)),
+        # bearing B's pocket: sides and a closed back, so the outer race is held all round
         box((-ow, ow), (face, E), (52, d[0] + 0.1)), cyl(ow, 52, d[0] + 0.1, C),
-        box((-19.5, -12), (face, 29), (31, d[0] + 0.1)), box((12, 19.5), (face, 29), (31, d[0] + 0.1)),
-        box((-14, 14), (-25, FK_FACE_L), (22, d[0] + 0.1)),
-        box((-19.5, 19.5), (face, 29), (21.5, 34)),
-        cyl(3.0, 33.9, 42.7, C),
-        # gussets where the arms meet the deck (above the wheel, clear of it)
-        prism_x([(AX + FK_FACE_L - 0.1, 61.1), (AX + FK_FACE_L + 2.5, 61.1), (AX + FK_FACE_L - 0.1, 58.5)], AX - 14, AX + 14),
+        box((X, -12), (face, 27), (31, d[0] + 0.1)), box((12, 19.5), (face, 27), (31, d[0] + 0.1)),
+        box((X, 14), (-25, left), (22, d[0] + 0.1)),
+        box((X, 19.5), (face, 27), (21.5, 39)),                 # the web over the axle
+        cyl(3.0, 38.9, 42.7, C),
         neck(),
     ]
-    for x in ((-17.3, -12), (12, 17.3)):
-        parts.append(prism_x([(AX + face + 0.1, 61.1), (AX + face - 2.5, 61.1), (AX + face + 0.1, 58.5)], AX + x[0], AX + x[1]))
+    for x in ((X, -12), (12, 17.3)):
+        parts.append(prism_x([(AX + face + 0.1, 61.1), (AX + face - 2.0, 61.1), (AX + face + 0.1, 59.0)], AX + x[0], AX + x[1]))
     s = union(parts)
     # side shaft bearings: A from above into the deck, B from below-then-up under the lip
-    s -= seat_bore(bore_d, 60, 71, C)
-    s -= seat_bore(bore_d, 51.9, 59, C)
+    s -= seat_bore(bore_d, 60, 71, C, roof=(1, 0))
+    s -= seat_bore(bore_d, 51.9, 59, C, roof=(1, 0))
     s -= cyl(9.5, 58.9, 60.1, C)                    # the lip between them
     s -= cyl(rs, 40, 52.01, C) - cyl(3.0, 30, 43, C)   # nothing of the pocket below B
     # the ring round bearing B stops short of the wheel
     s -= block((AX - ow - 1, AX + ow + 1), (AX + 8, AX + 13.1), (45, 60.5))
-    # neck: core pressed in from below, magnet in the tip
-    s -= hexz(HEX_PRESS, 60.0, T.CORE_Z1, A, relief=HEX_RELIEF)
+    # neck: core glued in from below, magnet in the tip
+    s -= hexz(HEX_PRESS, 60.0, T.CORE_Z1, A, turn=30, relief=HEX_RELIEF)
     s -= cyl(MAG_POCKET / 2, T.MAG_Z0, T.TIP_Z + 1, A)
-    # axle: blind socket in the left arm, through bore in the right web
-    zc = Z0
-    s -= hexy(HEX_FIT, AX + AXLE_Y[0] - 0.15, AX + FK_FACE_L + 0.1, AX, zc, relief=HEX_RELIEF)
-    s -= hexy(HEX_FIT, AX + face - 0.1, AX + 30, AX, zc, relief=HEX_RELIEF)
-    # axle set screw: insert from below into the web
-    s -= cyl(INSERT_D / 2, 20, Z0 - 2.4, (AX, AX + 20.4))
-    s -= cone(INSERT_D / 2 + 0.3, INSERT_D / 2, 21.5, 21.8, (AX, AX + 20.4))
+    # axle: blind socket in the left arm with a push-out hole behind it, through bore in the right web
+    s -= hexy(HEX_FIT, AX + AXLE_Y[0] - 0.15, AX + left + 0.1, AX, Z0, relief=HEX_RELIEF)
+    s -= cyly(1.6, AX - 26, AX + AXLE_Y[0], AX, Z0)
+    s -= hexy(HEX_FIT, AX + face - 0.1, AX + 30, AX, Z0, relief=HEX_RELIEF)
+    # the screw across the bore past the axle's end: insert from below, its tip in a blind hole above the bore
+    s -= cyl(INSERT_D / 2, 20, 27.6, (AX, AX + AXLE_PIN_Y))
+    s -= cone(INSERT_D / 2 + 0.3, INSERT_D / 2, 21.5, 21.8, (AX, AX + AXLE_PIN_Y))
+    s -= cyl(M3_CLEAR / 2, 27.5, 34.8, (AX, AX + AXLE_PIN_Y))
+    s -= tube(19.5, T.FOOT_R, d[1] - 0.25, d[1] + 0.01, A)    # under the ring's floor, for its drop and tilt on the lip
     s = one(s, "fork")
-    return bed_chamfer(s, 1, AX - 25, 0.4, "pod fork")
+    return bed_chamfer(s, 0, AX - FK_X, 0.4, "pod fork")
 
 
 def clutch_pulley():
-    return move_axis(T.clutch_pulley())
+    # relieved over the upper 6003's seals: only the inner ring carries it
+    return one(move_axis(T.clutch_pulley() - tube(13.6, 11.3, NECK_TOP - 1, NECK_TOP + 0.4)), "clutch pulley")
 
 
 def spacer(length):
@@ -112,7 +128,7 @@ def spacer(length):
 
 
 # ================================================================ wheel
-CROWN = gears.Crown(CP_T, CROWN_T, MOD, X_CP, BL_CROWN, (13.0, 20.0), CROWN_RHO, YC + MOD, 12.3)
+CROWN = gears.Crown(CP_T, CROWN_T, MOD, X_CP, BL_CROWN, (13.0, 20.6), CROWN_RHO, YC + MOD, 12.3)
 
 
 def crown():
@@ -136,16 +152,17 @@ def _keys(r_in, grow=0.0):
 
 def wheel_hub():
     seat = (22 + SEAT_ADD) / 2
-    body = about_y([(9.5, -15.5), (12.7, -15.5), (12.7, -12.5), (HUB_R, -12.5), (HUB_R, 12.5), (12.7, 12.5),
-                    (12.7, 17), (9.5, 17)])
+    body = about_y([(9.5, HUB_Y0), (HUB_R, HUB_Y0), (HUB_R, 12.5), (12.7, 12.5), (12.7, HUB_Y1), (9.5, HUB_Y1)])
     s = union([body, crown()] + _keys(HUB_R))
-    s -= cyly(seat, AX - 16, AX - 8.5, AX, Z0)
-    s -= cyly(seat, AX + 10, AX + 18, AX, Z0)
-    s -= cyly(9.5, AX - 9, AX + 10.5, AX, Z0)
-    for y, up in ((-15.5, 1), (17.0, -1)):                        # lead-in on both seats
+    s -= cyly(seat, AX + HUB_Y0 - 1, AX + HUB_Y0 + 6.62, AX, Z0)
+    # 45 degrees under the bed side's seat, no flat ceiling: the bearing's 0.3 corner chamfer (assumed) lands on it
+    s -= Solid.make_cone(seat, 9.5, seat - 9.5, Plane(origin=(AX, AX + HUB_Y0 + 6.62, Z0), z_dir=(0, 1, 0)))
+    s -= cyly(seat, AX + HUB_Y1 - 7, AX + HUB_Y1 + 1, AX, Z0)
+    s -= cyly(9.5, AX + HUB_Y0 + 8.0, AX + HUB_Y1 - 6.5, AX, Z0)
+    for y, up in ((HUB_Y0, 1), (HUB_Y1, -1)):                     # lead-in on both seats
         s -= Solid.make_cone(seat + 0.4, seat, 0.4, Plane(origin=(AX, AX + y, Z0), z_dir=(0, up, 0)))
     s = one(s, "wheel hub")
-    return bed_chamfer(s, 1, AX - 15.5, 0.4, "wheel hub")
+    return bed_chamfer(s, 1, AX + HUB_Y0, 0.4, "wheel hub")
 
 
 def tyre():
@@ -158,14 +175,14 @@ def tyre():
     return one(s, "tyre")
 
 
-def sleeve(left):
-    if left:
-        parts = [about_y([(0, SLEEVE_L[0]), (5.5, SLEEVE_L[0]), (5.5, -15.5), (STUB_D / 2, -15.5), (STUB_D / 2, -8.9),
-                          (STUB_D / 2 - 0.4, -8.5), (0, -8.5)])]
-    else:
-        parts = [about_y([(0, 10), (STUB_D / 2 - 0.4, 10), (STUB_D / 2, 10.4), (STUB_D / 2, 17), (5.5, 17),
-                          (5.5, 18.1), (0, 18.1)])]
-    s = union(parts) - cyly(SLEEVE_BORE / 2, AX - 20, AX + 20, AX, Z0)
+def sleeve(left, t=SLEEVE_T):
+    """Flange (thickness t, against the fork arm) and journal through the bearing. The same part both sides;
+    other t's (0.9, 1.3) move the wheel along the axle to set the crown's mesh."""
+    y, d = (HUB_Y0, 1) if left else (HUB_Y1, -1)
+    at = lambda u: y + d * u                                      # u: in from the bearing's outer face
+    prof = [(0, at(-t)), (5.5, at(-t)), (5.5, at(0)), (STUB_D / 2, at(0)), (STUB_D / 2, at(6.6)),
+            (STUB_D / 2 - 0.4, at(7.0)), (0, at(7.0))]
+    s = about_y(prof if left else prof[::-1]) - cyly(SLEEVE_BORE / 2, AX - 25, AX + 25, AX, Z0)
     return one(s, "sleeve")
 
 
@@ -185,21 +202,24 @@ def gear(z, x, thin, z0, z1, phase, xy, foot="bottom", deep=0.0):
 
 def crown_pinion():
     # the shift mustn't raise the root: the crown's tips need their 0.3 under it
-    s = union([gear(CP_T, X_CP, 0.0, 43.0, 50.0, CP_PHASE, C, deep=CP_DEEP), cyl(5.5, 49.9, 51.8, C)])
+    s = union([gear(CP_T, X_CP, 0.0, 43.0, 50.6, CP_PHASE, C, deep=CP_DEEP), cyl(5.5, 50.5, 51.8, C)])
     s -= hexz(HEX_FIT, 44.0, 53, C, relief=HEX_RELIEF)
     s -= cone(3.4, 2.9, 51.3, 51.8, C)
     return one(s, "crown pinion")
 
 
+PP_TOP = 71.0                           # design 72: 1.25 under the ring's 34T floor, for its drop and tilt
+
+
 def pod_pinion():
-    s = union([gear(POD_T, X_POD, BL_RING_POD / 2, 67.5, 72.0, POD_PHASE, C, "top"), cyl(5.5, 67.0, 67.6, C),
+    s = union([gear(POD_T, X_POD, BL_RING_POD / 2, 67.5, PP_TOP, POD_PHASE, C, "top"), cyl(5.5, 67.0, 67.6, C),
                cyl(STUB_D / 2, 52.5, 67.1, C), cone(STUB_D / 2 - 0.5, STUB_D / 2, 52.0, 52.5, C)])
     s -= hexz(HEX_FIT, 50, 71.5, C, relief=HEX_RELIEF)
     return one(s, "pod pinion")
 
 
 # ================================================================ ring
-RING_LIP = (83.45, 84.05)              # design: 0.2 over the 6003 that is dropped in at the pause
+RING_LIP = (83.45, 83.9)               # 0.2 over the 6003 that is dropped in at the pause, 0.55 under the deck
 
 
 def ring():
@@ -219,22 +239,38 @@ def ring():
 
 
 # ================================================================ jackshaft and motor pulley
-def radial_screw(s, xy, z, pocket=True):
-    """Insert hole for a set screw from -x into a hex bore: a flat for the head at radius 8.5."""
-    if pocket:
-        s -= block((xy[0] - 14, xy[0] - 8.5), (xy[1] - 3.2, xy[1] + 3.2), (z - 3.2, z + 3.2))
-    s -= cylx(INSERT_D / 2, xy[0] - 9, xy[0] - 2.0, xy[1], z)
-    s -= Solid.make_cone(INSERT_D / 2 + 0.3, INSERT_D / 2, 0.3, Plane(origin=(xy[0] - 8.5, xy[1], z), x_dir=(0, 1, 0), z_dir=(1, 0, 0)))
+R_HUB, R_SEAT = 10.5, 9.5              # pulley boss, and the floor its set screw's head would seat on
+
+
+def radial_screw(s, xy, z):
+    """Insert hole for a set screw from -x into a hex bore, its mouth on a flat at R_SEAT."""
+    s -= block((xy[0] - 16, xy[0] - R_SEAT), (xy[1] - 3.2, xy[1] + 3.2), (z - 3.2, z + 3.2))
+    s -= cylx(INSERT_D / 2, xy[0] - R_SEAT - 0.5, xy[0] - 2.0, xy[1], z)
+    s -= Solid.make_cone(INSERT_D / 2 + 0.3, INSERT_D / 2, 0.3, Plane(origin=(xy[0] - R_SEAT, xy[1], z), x_dir=(0, 1, 0), z_dir=(1, 0, 0)))
     return s
 
 
+BARB = 4.35                            # over the lower 608's 8 bore; the shaft inside stops the fingers closing
+
+
 def jack_gear():
-    s = union([gear(JACK_T, 0.0, BL_JACK_RING / 2, 74.25, 82.25, JACK_PHASE, JACK), cyl(9.0, 82.2, 89.0, JACK), cyl(STUB_D / 2, 88.9, 95.5, JACK), cone(STUB_D / 2, STUB_D / 2 - 0.5, 95.5, 96.0, JACK)])
-    s -= hexz(HEX_FIT, 75.75, 97, JACK, turn=30, relief=HEX_RELIEF)       # blind below: the shaft's end stop
+    """Held down by three barbed fingers over the lower bearing's inner ring, up by the shaft's end. No screw."""
+    s = union([gear(JACK_T, 0.0, BL_JACK_RING / 2, 74.25, 82.25, JACK_PHASE, JACK), cyl(9.0, 82.2, 88.6, JACK),
+               cyl(5.5, 88.5, 89.0, JACK), cyl(STUB_D / 2, 88.9, 96.2, JACK),
+               cyl(BARB, 96.1, 96.51, JACK), cone(BARB, 3.55, 96.5, 97.3, JACK)])
+    s -= hexz(HEX_FIT, 75.75, 99, JACK, turn=30, relief=HEX_RELIEF)       # blind below: the shaft's end stop
+    for k in range(3):
+        a = 30 + 120 * k
+        s -= Pos(JACK[0], JACK[1], 0) * Rot(0, 0, a) * block((0, 6), (-0.5, 0.5), (89.3, 99))
     return one(s, "jack gear")
 
 
-JP_SCREW_Z, MP_SCREW_Z = 132.3, 135.0
+def jack_spacer():
+    """Between the two jack bearings' outer rings: the upper one stands on it, the lower one on the deck's lip."""
+    return one(tube(10.95, 9.5, 96.0, 118.0, JACK), "jack spacer")
+
+
+JP_SCREW_Z, MP_SCREW_Z = 132.8, 135.4
 
 
 def cap40(xy):
@@ -242,20 +278,19 @@ def cap40(xy):
 
 
 def jack_pulley():
-    flange = union([cone(9.0, 13.5, 135.1, 137.0, JACK), cone(13.5, 12.4, 137.0, TEETH40[0] + 0.1, JACK)])
-    s = union([cyl(STUB_D / 2, 118.5, 125.6, JACK), cone(STUB_D / 2 - 0.5, STUB_D / 2, 118.0, 118.5, JACK),
-               cyl(9.0, 125.5, TEETH40[0] + 0.01, JACK), flange, toothed(40, JACK, TEETH40[0], TEETH40[1]), cap40(JACK)])
+    flange = union([cone(R_HUB, 13.5, 135.5, 137.0, JACK), cone(13.5, 12.4, 137.0, TEETH40[0] + 0.1, JACK)])
+    s = union([cyl(STUB_D / 2, 118.5, 125.2, JACK), cone(STUB_D / 2 - 0.5, STUB_D / 2, 118.0, 118.5, JACK),
+               cyl(5.5, 125.05, 125.6, JACK), cyl(R_HUB, 125.5, TEETH40[0] + 0.01, JACK), flange,
+               toothed(40, JACK, TEETH40[0], TEETH40[1]), cap40(JACK)])
     s -= hexz(HEX_FIT, 110, TEETH40[1], JACK, turn=30, relief=HEX_RELIEF)
     s = radial_screw(s, JACK, JP_SCREW_Z)
     return one(s, "jack pulley")
 
 
 def motor_pulley():
-    s = union([cyl(9.0, 131.7, TEETH40[0] + 0.01, MOTOR), toothed(40, MOTOR, TEETH40[0], TEETH40[1]), cap40(MOTOR)])
+    s = union([cyl(R_HUB, 131.9, TEETH40[0] + 0.01, MOTOR), toothed(40, MOTOR, TEETH40[0], TEETH40[1]), cap40(MOTOR)])
     s -= hexz(HEX_FIT, 130, TEETH40[1], MOTOR, turn=30, relief=HEX_RELIEF)
-    s -= block((MOTOR[0] - 14, MOTOR[0] - 8.5), (MOTOR[1] - 3.2, MOTOR[1] + 3.2), (131, TEETH40[0]))
-    s -= cylx(3.1, MOTOR[0] - 14, MOTOR[0] - 8.5, MOTOR[1], MP_SCREW_Z)
-    s = radial_screw(s, MOTOR, MP_SCREW_Z, pocket=False)
+    s = radial_screw(s, MOTOR, MP_SCREW_Z)
     return one(s, "motor pulley")
 
 
@@ -276,25 +311,48 @@ def servo_pulley():
 
 
 # ================================================================ sensor bridge
+PEG_D, PEG_DY = 3.0, 5.8               # locating pegs under the posts, beside the screws
+FINGER_X = (BOARD[0] / 2 + 0.15, BOARD[0] / 2 + 1.35)     # snap fingers at the board's two x edges
+BOARD_PINS = ((-HOLES, -HOLES), (HOLES, HOLES))
+
+
 def bridge():
-    posts = [block((AX + dx - 4, AX + dx + 4), (AX - 4, AX + 4), (NECK_TOP, BAR_Z[0] + 0.1)) for dx in (-22, 22)]
+    """Located on the deck by a peg under each post (round hole and slot); the board by two pins, held by two
+    snap fingers. No screw in the board."""
+    posts = [block((AX + dx - 4, AX + dx + 4), (AX - 4, AX + 8), (NECK_TOP, BAR_Z[0] + 0.1)) for dx in (-22, 22)]
+    pegs = [union([cyl(PEG_D / 2, NECK_TOP - 1.6, NECK_TOP + 0.1, (AX + dx, AX + PEG_DY)),
+                   cone(PEG_D / 2 - 0.4, PEG_D / 2, NECK_TOP - 2.0, NECK_TOP - 1.6, (AX + dx, AX + PEG_DY))]) for dx in (-22, 22)]
     bar = block((AX - 26, AX + 26), (AX - 11, AX + 11), BAR_Z)
-    pins = [union([cyl(PIN_D / 2, PCB[0] - 0.3 + 0.4, BAR_Z[0] + 0.1, (AX - HOLES, AX + dy)),
-                   cone(PIN_D / 2 - 0.4, PIN_D / 2, PCB[0] - 0.3, PCB[0] + 0.1, (AX - HOLES, AX + dy))]) for dy in (-HOLES, HOLES)]
-    # 45 degree gussets post to bar, outside the pulley
-    g = []
+    pins = [union([cyl(PIN_D / 2, PCB[0] + 0.3, BAR_Z[0] + 0.1, (AX + dx, AX + dy)),
+                   cone(PIN_D / 2 - 0.4, PIN_D / 2, PCB[0] - 0.1, PCB[0] + 0.3, (AX + dx, AX + dy))]) for dx, dy in BOARD_PINS]
+    g = []                                  # 45 degree gussets post to bar, outside the pulley
     for sx in (-1, 1):
         x = AX + sx * 18
         g.append(extrude(make_face(Polyline((x + sx * 0.1, AX - 4, BAR_Z[0] + 0.1), (x - sx * 3, AX - 4, BAR_Z[0] + 0.1),
                                             (x + sx * 0.1, AX - 4, BAR_Z[0] - 3), close=True)), amount=8, dir=(0, 1, 0)))
-    s = union(posts + [bar] + pins + g)
+    s = union(posts + pegs + [bar] + pins + g)
+    for sx in (-1, 1):                      # room round each finger
+        u = lambda a, b: (AX + min(sx * a, sx * b), AX + max(sx * a, sx * b))
+        s -= block(u(FINGER_X[0] - 0.9, FINGER_X[1] + 1.0), (AX - 4, AX + 4), (BAR_Z[0] - 1, BAR_Z[1] - 1.5))
+        xi = FINGER_X[0]
+        hook = prism_xz([(xi - 0.5, PCB[0] - 0.1), (xi - 0.5, PCB[0] - 0.4), (xi, PCB[0] - 1.0), (FINGER_X[1], PCB[0] - 1.0),
+                         (FINGER_X[1], BAR_Z[1] - 1.4), (xi, BAR_Z[1] - 1.4), (xi, PCB[0] - 0.1)], sx)
+        s = union([s, hook])
     for dx in (-22, 22):
         s -= cyl(M3_CLEAR / 2, 100, 150, (AX + dx, AX))
         s -= cyl(M3_CBORE / 2, BAR_Z[1] - 4.5, 150, (AX + dx, AX))
-    s -= cyl(INSERT_D / 2, BAR_Z[0] - 1, BAR_Z[0] + INSERT_DEEP, (AX + HOLES, AX + HOLES))
-    s -= cone(INSERT_D / 2 + 0.3, INSERT_D / 2, BAR_Z[0], BAR_Z[0] + 0.3, (AX + HOLES, AX + HOLES))
     s = one(s, "bridge")
     return bed_chamfer(s, 2, BAR_Z[1], 0.4, "sensor bridge")
+
+
+def prism_xz(pts, sx):
+    """A profile (distance from the axis along x, z) on side sx, 6 wide in y."""
+    q = [(AX + sx * u, z) for u, z in pts]
+    out = []
+    for p in q:
+        if not out or math.dist(p, out[-1]) > 1e-6:
+            out.append(p)
+    return extrude(make_face(Polyline(*[(x, AX - 3, z) for x, z in out], close=True)), amount=6, dir=(0, 1, 0))
 
 
 # ================================================================ fixed deck
@@ -312,6 +370,10 @@ def gusset_x(x, dirx, y, z, c=1.5):
                                       (x - dirx * 0.1, y[0], z - c), close=True)), amount=y[1] - y[0], dir=(0, 1, 0))
 
 
+def prism_xz_at(pts, y0, y1):
+    return extrude(make_face(Polyline(*[(x, y0, z) for x, z in pts], close=True)), amount=y1 - y0, dir=(0, 1, 0))
+
+
 def deck():
     zl, nt = Z_LOW, NECK_TOP
     b = block
@@ -326,57 +388,60 @@ def deck():
         b((3, 12), (3, 12), (zl, nt)), rbar((8, 8), toward(A, (8, 8), 19), 9, (zl, nt)),
         rbar((2, 56), toward(A, (2, 56), 19), 6, (zl, 110)),
         # jackshaft housing
-        cyl(13.5, 89, TOP, JACK), rbar(toward(A, JACK, 19), toward(JACK, A, 13), 10, (96, nt)),
+        cyl(13.5, 88, TOP, JACK), rbar(toward(A, JACK, 19), toward(JACK, A, 13), 10, (96, nt)),
         # back tie, inward of the frame ledges
         b((3, 54), (88, 91.85), (96, 112)), rbar(toward(JACK, (6, 89), 13), (6, 89), 6, (99, 112)),
         # motor side
         b((46, 54.5), (57, 66), (101, TOP)), rbar(toward(A, (50, 58), 19), (50, 58), 8, (101, nt)),
-        b((48, 53), (66, 91.85), (101, 112)),
-        b((52, 91.7), (55.65, 57), (92.6, 100.6)), b((52, 66), (55.65, 60), (100.6, 112)),
+        b((46, 54), (66, 80.2), (101, 112)),
+        b((52, 91.7), (53, 57), (92.6, 100.6)), b((52, 66), (55.65, 60), (100.6, 112)),     # the web under column 1
+        prism_xz_at([(65.9, 100.5), (68.5, 100.5), (65.9, 103.1)], 55.65, 57),
         tube(19, 13.25, FACE, TOP, MOTOR), b((50, 62), (62, 76), (FACE, TOP)), b((70, 89.2), (57, 66), (FACE, TOP)),
         # servo ledges; a beam past the servo's end ties them (the design tied along y = 0, under flange 0's ledge)
         b((70.9, 99.9), (0, 7), (TAB - 8.5, TAB)),
         b((70.9, 91.85), (49.2, 57), (TAB - 8.5, TAB)), b((91.8, 99.9), (49.2, 55.9), (TAB - 8.5, TAB)),
         b((70.9, 73.4), (6.9, 49.3), (TAB - 8.5, TAB)),
         # sensor bridge pads
-        b((AX - 26.5, AX - 17.5), (AX - 4, AX + 4), (nt - 8.6, nt)), b((AX + 17.5, AX + 26.5), (AX - 4, AX + 4), (nt - 8.6, nt)),
+        b((AX - 26.5, AX - 17.5), (AX - 4, AX + 8.5), (nt - 8.6, nt)), b((AX + 17.5, AX + 26.5), (AX - 4, AX + 8.5), (nt - 8.6, nt)),
         # flanges
         b((64, 74), (0, 10.6), fz),
-        prism([(96.1, 49.5), (99.9, 49.5), (99.9, 62), (93, 62.2), (89, 61.1), (89, 55.65), (96.1, 55.65)], *fz),
-        b((0, 10), (86, 99.9), fz), b((44, 54), (86, 99.9), fz),
+        prism([(96.1, 49.5), (99.9, 49.5), (99.9, 62), (93, 62.2), (89, 61.1), (74, 57.2), (74, 55.65), (96.1, 55.65)], *fz),
+        b((0, 10), (80, 99.9), fz), b((44, 54), (80, 99.9), fz),
         # columns
-        prism([(84, 55.65), (91.7, 55.65), (91.7, 61.8), (84, 59.9)], 92.6, 118.1),
+        prism([(74, 55.65), (91.7, 55.65), (91.7, 61.8), (84, 59.9), (74, 57.2)], 92.6, 118.1),
         b((96.1, 99.9), (41.8, 55.9), (TAB - 0.1, 118.1)),
-        b((0, 10), (84, 91.85), (99, 118.1)), b((3, 8), (89.9, 91.85), (99, 112)),
-        b((44, 54), (84, 91.85), (99, 118.1)), b((46, 52), (89.9, 91.85), (99, 112)),
+        b((0, 10), (80, 91.85), (99, 118.1)), b((44, 54), (80, 91.85), (99, 118.1)),
+        prism([(41, 80.1), (46.1, 80.1), (46.1, 75)], 101, 112),                     # rib 3 into column 3
         # gussets under the flanges beside their columns
-        gusset_x(64, 1, (0, 2.4), 118), gusset_x(91.7, 1, (55.7, 56.0), 118, 0.3),
-        # wire leg, clip post
-        b((95.9, 99.9), (41.8, 45.2), (10.2, 101)), b((96.3, 99.9), (45.1, 49.3), (92.5, 101)),
+        gusset_x(91.7, 1, (55.7, 56.0), 118, 0.3),
+        # sensor lead's post
         b((96.3, 99.9), (5, 10.9), (TAB - 8.5, TOP)),
+        # motor leads: a tab on the plate, notched for them, with a zip tie's hole
+        b((86, 99.9), (60, 80), (FACE, TOP)),
     ]
-    p += [b((x0, x1), (y0, y1), (118 - LUG_H, 118.1)) for x0, x1, y0, y1 in LUGS]
-    # gussets under flanges 2 and 3 at the column's face (the ledge's edge is chamfered to suit)
-    for x0, x1 in ((0, 10), (44, 54)):
-        p.append(prism_x([(91.75, 118.1), (92.45, 118.1), (91.75, 117.4)], x0, x1 - T.LUG - 0.2))
-    # wire clips on the leg: a finger round the outside of the motor leads, 45 degrees on the side that prints last
-    for z in (24.0, 70.0):
-        for root, far, way in ((41.9, 36.1, -1), (45.1, 50.9, 1)):
-            p.append(prism_x([(root, z), (far, z), (far, z + 4), (root, z + 4 + abs(far - root))], 98.9, 99.9))
-            p.append(prism([(97.6, far), (99.0, far), (99.0, far - way * 1.1), (97.6, far - way * 1.1)], z, z + 4))
+    p += [b((x0, x1), (y0, y1), (118 - LUG_H, 118.1)) for lug in LUGS for x0, x1, y0, y1 in lug]
     # sensor lead: an open hook on the post
     p += [b((96.3, 99.9), (10.8, 16.4), (123.9, 125.2)), b((96.3, 99.9), (15.2, 16.4), (125.1, TOP))]
     s = union(p)
+    s -= b((95.8, 101), (63.5, 74), (FACE - 1, TOP + 1))           # the motor leads pass up here
+    s -= b((92.4, 94.4), (65, 70), (FACE - 1, TOP + 1))            # zip tie
+
+    # the servo at the long end of its slide carries the horn 1.04 toward flange 1's second column
+    s -= cyl(HORN_D / 2 + 0.55, HORN - 3.0, HORN + 0.6, (SERVO[0] + 1.04, SERVO[1]))
 
     # bearing seats
     s -= cyl(seat35, zl - 1, zl + 10, A)
     s -= cyl(31.0 / 2, zl + 9.9, Z_UP + 0.1, A)
-    s -= cyl(seat35, Z_UP, TOP + 1, A)
-    s -= cyl(seat22, 88, 96, JACK)
-    s -= cyl(9.0, 95.9, 118.1, JACK)
-    s -= cyl(seat22, 118, 125, JACK)
+    # no flat floor under the upper seat (it drew support into the seat): one cone, 63 degrees from level, up into the
+    # seat; the bearing's outer corner (0.3 chamfer) lands on it at its right height, Z_UP
+    s -= cone(31.0 / 2, seat35, Z_UP - 3.7, Z_UP + 0.3, A)
+    s -= cyl(seat35, Z_UP + 0.3, TOP + 1, A)
+    # jack bearings: both go in from above, the lower one down to a 45 degree lip, then the spacer, then the upper one
+    s -= cyl(seat22, 89, 125, JACK)
+    s -= cone(10.0, seat22, 87.95, 89.0, JACK)
+    s -= cyl(10.0, 80, 88, JACK)
     s -= cyl(12.5, 125, 150, JACK)
-    for xy, r, z, up in ((A, seat35, zl, 1), (A, seat35, nt, -1), (JACK, seat22, 89, 1)):
+    for xy, r, z, up in ((A, seat35, zl, 1), (A, seat35, nt, -1)):
         s -= Solid.make_cone(r + 0.4, r, 0.4, Plane(origin=(xy[0], xy[1], z), z_dir=(0, 0, up)))
     # pulley and set screw clearances at the jack
     # motor plate: boss hole with room to slide, two slots
@@ -389,6 +454,10 @@ def deck():
         s -= union([cyl(M3_CLEAR / 2, 80, 105, (x0, y)), cyl(M3_CLEAR / 2, 80, 105, (x1, y)), block((x0, x1), (y - M3_CLEAR / 2, y + M3_CLEAR / 2), (80, 105))])
     for d in (-1.5, 1.1):                                      # washer and head of the servo screw beside column 1
         s -= cyl(3.8, TAB + 2.8, TOP + 1, (SERVO_HOLES[1][0] + d, SERVO_HOLES[1][1]))
+    # bridge pegs: a round hole and a slot along x
+    s -= cyl((PEG_D + 0.1) / 2, nt - 2.6, nt + 1, (AX - 22, AX + PEG_DY))
+    s -= union([cyl((PEG_D + 0.1) / 2, nt - 2.6, nt + 1, (AX + 22 + u, AX + PEG_DY)) for u in (-0.5, 0.5)] +
+               [block((AX + 21.5, AX + 22.5), (AX + PEG_DY - (PEG_D + 0.1) / 2, AX + PEG_DY + (PEG_D + 0.1) / 2), (nt - 2.6, nt + 1))])
     # bridge inserts
     for dx in (-22, 22):
         s -= cyl(INSERT_D / 2, nt - INSERT_DEEP, nt + 1, (AX + dx, AX))
@@ -407,16 +476,14 @@ def ledge(i):
     x, y = FLANGE_SCREWS[i]
     if i == 0:
         s = block((64.15, 70.75), (0, 10.75), (z0, z1))
-        s -= extrude(make_face(Polyline((64.0, -1, z1 + 0.1), (65.8, -1, z1 + 0.1), (64.0, -1, z1 - 1.7), close=True)), amount=13, dir=(0, 1, 0))
     elif i == 1:
         s = cyl(3.3, z0, z1, (x, y)) + block((x, 104), (y - 3.3, y + 3.3), (z0, z1))
     else:
         x0 = 0 if i == 2 else 44
         s = block((x0, x0 + 10), (T.LEDGE_FACE, 104), (z0, z1))
-        s -= prism_x([(T.LEDGE_FACE - 0.1, z1 + 0.1), (T.LEDGE_FACE + 0.8, z1 + 0.1), (T.LEDGE_FACE - 0.1, z1 - 0.8)], x0 - 1, x0 + 11)
     s -= cyl(INSERT_D / 2, z1 - INSERT_DEEP, z1 + 1, (x, y))
     s -= cone(INSERT_D / 2, INSERT_D / 2 + 0.3, z1 - 0.3, z1, (x, y))
-    x0, x1, y0, y1 = LUGS[i]
-    g = FREE
-    s -= block((x0 - g, x1 + g), (y0 - g, y1 + g), (z1 - LUG_H - 0.2, z1 + 1))
+    for x0, x1, y0, y1 in LUGS[i]:
+        g = FREE
+        s -= block((x0 - g, x1 + g), (y0 - g, y1 + g), (z1 - LUG_H - 0.2, z1 + 1))
     return one(s, f"ledge {i}")

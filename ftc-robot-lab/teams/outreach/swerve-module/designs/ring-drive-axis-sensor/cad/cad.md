@@ -1,44 +1,86 @@
-# ring-drive-axis-sensor: the module in CAD
+# ring-drive-axis-sensor: the module in CAD (after the one fix round)
 
-Frame ledge to wheel: 17 printed parts, 4 ledge blocks (field parts, ours to invent: one M3 insert each), every bought part, fastener and cable. 99.9 x 99.9 in plan, 145.8 high, 10 under everything but the wheel. **The three test prints are assumed to pass, as the coach said. Nothing has been printed.**
+Frame ledge to wheel: 18 printed parts (330 g, 15.5 h: deck 120 g 5.1 h, fork 85 g 3.3 h, tyre 21 g 1.7 h, PrusaSlicer through `scripts/cad.py`), 4 ledge blocks (field parts, ours to invent), every bought part, 14 M3 screws, 10 inserts, 2 nylocks, 2 washers. 99.9 x 99.9 in plan, 145.8 high, 10 under everything but the wheel, no wire below z 10. **The three test prints are assumed to pass, as the coach said. Nothing has been printed.**
 
-Files: `model.py` (assembly, poses), `printed.py`, `gears.py`, `layout.py` (sizes and fits), `check_gears.py`, `check_assembly.py`. `scripts/cad.py` needs a `printer.json` that teams/outreach lacks; it was run through a wrapper supplying a 256 mm bed (requirement P2). Its `grid` infill can't slice at 100%, so the slices were redone with `rectilinear` through its own slicer function: **328 g, 15.8 h** (deck 5.7, fork 3.2, tyre 1.7).
+Files: `model.py`, `printed.py`, `gears.py`, `layout.py`; checks `check_gears.py`, `check_assembly.py`, `strength.py`. After `cad.py`, `python3 model.py` writes the two spare sleeves (0.9 and 1.3).
 
 ## Goes together
-1. Cut 5 shafts (core 45, side 27, axle 40.7, jack 68.5, motor 19). Set 11 inserts. Print the ring with a pause at **16.0** (6003 in, 0.4 under the lip).
-2. Fork on the bench: core; 608 A from above, 608 B from the side; wheel, axle, set screw; crown pinion, side shaft, pod pinion; ring and 1.2 spacer down the neck.
-3. Deck on the bench: two 6003s and spacer; jack 608s, gear, shaft, jack pulley and its set screw. Deck down on the neck.
-4. Clutch pulley and pinch screw; magnet; motor; servo, horn, pulley; belts and tension; sensor bridge; cables. Drop into the ledges, four screws.
+1. Cut 5 shafts (core 45, side 27, axle 41.2, jack 68.5, motor 19). Set 10 inserts. Print the ring with a pause at **16.0** (6003 in).
+2. **Epoxy (or retaining compound) the steel core into the neck.** Only friction holds it otherwise, 1.2 above the tyre.
+3. Fork: 608s; wheel with bearings and two sleeves; axle in from the right, then the M3 x 12 across the bore behind it; crown pinion, side shaft, pod pinion; ring and 1.2 spacer down the neck.
+4. Deck: two 6003s and spacer; lower 608, jack spacer, upper 608 from above; jack gear up from below until its three fingers snap; jack shaft, jack pulley, its M3 x 8. Deck down on the neck.
+5. Clutch pulley, pinch screw, magnet. **Set the clutch now**, before motor, servo and belts: test piece 2's torque jaws on the pulley, screw head pointing away from the servo (or up to 60 deg toward the back), hold the wheel, tighten until it slips at 1.73 kg at 100 mm.
+6. Tighten the motor's own set screw on the bench. Motor, motor pulley, servo, horn, pulley, belts (tension by hand: no stop, no gauge).
+7. AS5600 up onto its pins until both fingers snap; bridge, two screws; cables, zip ties at the motor can, the deck's tab and the flange 1 column. Drop into the ledges, four screws.
 
-The pinch screw key reaches only with the wheel turned to 105, 180, 225 to 285, or 345 deg. Set the clutch to slip at 5.8 kg on the tyre's front tip (design).
+Repair: tyre = take out the axle screw, push the axle out with a hex key through the left arm (wheel at 0, 45, 90, 180, 225 or 270 deg). The pinch screw key reaches with the wheel at 105, 225 to 285 or 345 deg. Tyre slots open on one face only.
 
 ## Gears and fits
-| Mesh | Ratio | Profile shift | Backlash (at pitch circle) |
+| Mesh | Ratio | Profile shift | Backlash at pitch circle (measured in the model) |
 |---|---|---|---|
-| Jack 19 to ring 34, m1.25 | 1.79 | 0 | `BL_JACK_RING` 0.15 |
-| Ring 23 to pod pinion 16 | 0.70 | -0.064 / +0.064 | `BL_RING_POD` 0.15 |
-| Pinion 13 to crown 27 | 2.08 | +0.24 (root kept deep) | `BL_CROWN` 0.30 |
+| Jack 19 to ring 34, m1.25 | 1.79 | 0 | `BL_JACK_RING` 0.25 (0.252 to 0.257) |
+| Ring 23 to pod pinion 16 | 0.70 | -0.064 / +0.064 | `BL_RING_POD` 0.25 (0.253 to 0.258) |
+| Pinion 13 to crown 27 | 2.08 | +0.24 | `BL_CROWN` 0.30 (0.284 to 0.294; 0.16 to 0.38 over the 0.1 float) |
 
-Involute, tip relief 0.05. The crown is the envelope of its pinion swept through the mesh. Over a full tooth: no overlap, contact both ways (also with the wheel floated 0.10 either way). **Play at the wheel 1.71 deg, 0.90 at the tyre.** Steering has no gear; belt play 0.25 (assumed) is 1.5 deg.
-Print fits: hex 5.08 (core 5.05), 0.8 reliefs, bearing seat +0.15, insert 4.2 x 7, M3 clear 3.4, journal 7.9, sleeve bore 5.9 (last three assumed).
+**Play at the wheel 2.16 deg, 1.13 mm at the tyre** (crown 0.98, ring 0.70, jack 0.48). Steering belt play 0.25 (assumed) is 1.5 deg. If the crown drags with the wheel pushed toward its pinion (a 0.2 print error overlaps 0.13), swap both sleeves for 1.3 right and 0.9 left.
+Fits: hex 5.08 (core 5.05), 0.8 reliefs, bearing seat +0.15, insert 4.2 x 7, M3 clear 3.4 (assumed), journal 7.9, sleeve bore 5.9, bridge peg 3.0 in 3.1 (last three assumed; no coupon yet).
 
-## Changed from the concept
-- From the test model: clamp slit, open screw-head notch, lug at the corner, hex reliefs, cone under the ring bearing.
-- Flange 1 had no room for a ledge: screw at (95.3, 59.35), column rebuilt, ledge comes from +x. Flange 0: the servo-ledge tie moved past the servo's end, screw at (67.5, 6). Flanges 2, 3: back tie moved inward; flanges raised to 129.4, counterbored. Lugs clear the inserts.
-- Motor screws at 105 and 285 (90 and 270 are not face holes).
-- Drive belt 1 higher (the motor pulley's insert had no wall); jack pulley has a second flange.
-- **One screw and one insert gone:** the jack gear sits blind on the shaft, held between shaft end and bearing. 15 screws, 11 inserts, 2 nylocks, 2 washers.
-- Crown teeth radius 14.6 to 19.6 (13.9 to 19.9 undercut or came to a point). Shaft lengths as above. Arm faces and fork side bars trimmed; bearing B pocket closed; wires rerouted.
+## Strength (`strength.py`; hand sums on sections cut from the solids; 50 along layers, 30 across, assumed)
+| | margin |
+|---|---|
+| Fork deck, 250 N sideways (x 1.5 for peaks), along layers | 1.45 |
+| Web over axle / arms | 2.9 / 6.6 |
+| Neck at the lower 6003 (test 1 assumed) | **1.26** |
+| Flange columns 0, 1 (main alone), 2, 3 | 1.63, 1.59, 1.45, 1.55 |
+| Flange 1's second column alone | **0.82** (the main one carries the load without it) |
+| Rib 3, web under column 1 (the review's FEM scaled, not re-run) | 1.8, 2.2 |
+| Lugs | 1.46 to 1.55 |
+| Axle at 660 N / 1,320 N, hex yield 205 | 1.33 / **0.67** |
+| Crown tooth at stall, pod pinion tooth | 1.68, 1.39 |
 
-## Printing
-Orientations are in `model.py` (`PRINTED`), as design.md: gears need nothing under their teeth. Supports: fork (neck flat, under one arm), deck (ledges, ribs, columns), ring (under the 34T floor), wheel hub (under the hub step). `cad.py` flags those as flat undersides; other small ones are screw-hole roofs and short steps. Elephant-foot chamfers on bed faces.
+## Flags from `cad.py` and supports
+Full run: **0 problems**. It notes flat undersides on the fork (1083 mm2, printed on its side), deck (2340), ring (737, under the 34T floor) and clutch pulley (207, test piece 2's own notches): these print on support. Its "close" lines are mounted faces, running faces, bearing bores, belts in their grooves and gear meshes.
+Deck: the support touches no bearing seat (checked in the G-code, one 63 deg cone under the upper neck seat). It costs about 23 g and 0.9 h (120 g, 5.1 h with; 97 g, 4.2 h without).
+
+## Test pieces that no longer match (not edited)
+`test-pieces/model.py`: groove 116.2 to 119.3 becomes 115.95 to 119.55 (3.6 wide). Frame piece 3: flange 2's screw y 94.9 to 95.4, column y 84..92 to 80..91.85, lug now U-shaped. The neck itself is unchanged and still prints lying down (turned a quarter in the fork).
 
 ## Measure before printing
-HD Hex socket depth (6 assumed), can and end-cap diameter and length, face holes, set screw. MG995 case, ears, holes, horn centre screw. Plugs and cable sizes. Bearings (OD, width). Magnet. Then coupons for gear backlash, GT2 groove, 7.9 journal, 5.9 bore.
+HD Hex socket depth (6 assumed), can, face holes, set screw. MG995 case (the window takes 0.5 a side), ears, holes, horn screw. Plugs, cable sizes. Bearing sizes and the 6003's corner chamfer (0.3 assumed). Magnet. Coupons: spur backlash, GT2 groove, 7.9 journal, 5.9 bore, 3.0 peg. Hex yield: a cut length on supports 35 apart must spring back from 47 kg in the middle. Break test of the fork: 25.5 kg sideways at the tyre's bottom, each way.
 
 ## Still worries me
-- Neck strength and clutch hold: assumed passed.
-- **Flange 1's column** is new: about 34 MPa at 452 N (flange 2: 17; design said 30), across layers. Run frame test 3 on flange 1, not only 2.
-- Fork to motor **0.26** at the short belt end; servo and ledges are tight too. A motor can over 38 AF hits.
-- Flange 2 insert wall 0.8; sleeve wall 1.0.
-- Crown accuracy, and its mesh depends on the wheel's float staying near 0.1.
+- Neck strength and clutch hold are assumed passed; the neck is the lowest printed margin that carries a side hit.
+- Every strength figure is a hand sum; the fork and deck changed a lot and no FEM was re-run. No fillets at the corners the review named.
+- The axle at a 1,320 N knock if the hex is soft.
+- Jack gear's fingers: 0.35 of barb each, untried.
+- The clamp insert has 1.06 of wall past 2.5 in and less at its mouth (as test piece 2).
+- Flange 1 and frame inserts have about 1.2 to 1.3 of wall.
+
+## Answers to the reviews
+**Structures**
+1. Fork deck: fixed. Printed on its -x side, deck widened to 27 with a deep rib each side. 0.6 to 0.95 becomes 1.45 (hand).
+2. Web over the axle: fixed, top at z 39 (6.5 high), 10 MPa across layers.
+3. Flange 1 column and web: main column and web extended, web 4 wide with a 45 deg wedge, bigger lugs. No 2 mm fillet. 1.59 alone.
+4. Flange 3 rib: 8 wide with a wedge into the column. No 3 mm fillet.
+5. Axle 1,320 N: not changed (no room for the bearings to move). Measure the yield, above.
+6. Crown teeth: face 14.6 to 20.6; `check_gears.py` passes; 1.68.
+Flange loads and break test: loads used as given (the old "452 N on flange 1" is dropped). Break test kept, above.
+
+**Assembly**
+1. Jack gear: fixed without a screw (barbed fingers below the lower bearing, shaft end above); the check finds it stopped both ways.
+2. Axle: fixed, push hole in the left arm.
+3. Set screws: the axle has a screw across the bore past its end instead; both pulleys' tips reach 1.0 past the flat before the head seats (checked).
+4. Wheel hub: fixed, flat at the disc face; no boss.
+5. Leg and clips removed; zip ties instead. No support in any seat.
+6. Bridge: two pegs (hole and slot) place it; two pins and two snap fingers hold the board; the board's screw and insert are gone. 0.05 a side nominal: within 0.1 only if the pegs print true.
+7. Sleeves: one design both sides.
+8. Clutch: step 5.
+Order, access, fits, repair: motor set screw on the bench (step 6); belts by hand; fork to motor now 0.60; fits as listed; the other notes stand.
+
+**Mechanism**
+1. Set screws and axle: as assembly 2 and 3.
+2. Jack gear: as assembly 1. The gear's and pulley's bosses are stepped to 11 across to bear on inner rings only.
+3. Gaps: pod pinion top cut to 71.0 (face 3.5), short steering travel 46.2 (belt still 0.76 slack there), fork relieved 0.25 under the ring, horn relief in the deck, servo lead moved. All turning gaps 0.50 or more at both belt ends, except the crown pinion's 0.3 to the fork boss it rides on. Ring dropped 0.2 and tilted 0.6 deg: fork 0.39, deck 0.52, bearing 0.57, pinion 0.99; its own jack mesh closes to 0.08.
+4. Neck core: epoxy, step 2 (no feature: none fits without changing the tested neck).
+5. Groove 3.6; spur backlash 0.25; spare sleeves for the crown. No 7.9 journal coupon exists yet.
+6. Sensor: as assembly 6.

@@ -91,7 +91,7 @@ def crown_mesh():
         prof.append((np.concatenate([th - 2 * math.pi, th, th + 2 * math.pi]), np.tile(q[:, 1], 3)))
     rhos = fine_r
     o = dense(np.array(gears.outline(CP_T, MOD, X_CP, 0.0, phase=P.CP_PHASE, deep=P.CP_DEEP)), 0.1)
-    zs = np.linspace(43.0, 50.0, 71) - Z0             # pinion's face, from the axle
+    zs = np.linspace(43.0, 50.6, 77) - Z0             # pinion's face, from the axle
     u = np.repeat(o[None], len(zs), 0)
 
     def depth(phi, psi, shift=0.0):
@@ -127,7 +127,7 @@ def crown_mesh():
         return np.radians(fwd) * R_CROWN, np.radians(back) * R_CROWN, bad, worst
 
     out = []
-    near, far = FK_FACE_R - 18.1, SLEEVE_L[0] - FK_FACE_L       # the wheel's real float between the arms
+    near = far = FLOAT                            # the wheel's real float between the arms
     for float_y, label in ((0.0, "nominal"), (near, f"wheel floated {near:.2f} toward the pinion"), (-far, f"wheel floated {far:.2f} away")):
         fwd, back, bad, worst = run(float_y)
         play = fwd + back
@@ -135,6 +135,9 @@ def crown_mesh():
         print(f"crown, {label}: overlaps {bad} of {STEPS + 1} (closest {-worst:.3f} mm); play {play.min():.3f} to {play.max():.3f} mm "
               f"(named {BL_CROWN}); touching angle wanders {np.ptp(fwd):.3f} mm; {'ok' if ok else 'PROBLEM'}")
         out.append((ok, float(play.mean())))
+    _, _, bad, worst = run(FLOAT + 0.2)           # not counted: what a print 0.2 out toward the pinion does before shimming
+    print(f"crown, 0.20 print error on top of the float, standard sleeves: overlaps {bad} of {STEPS + 1} (deepest {worst:.3f} mm): "
+          f"fit the 1.3 (right) and 0.9 (left) sleeves, which take the wheel 0.2 back to the float case above")
     return all(o_[0] for o_ in out), out[0][1]
 
 
