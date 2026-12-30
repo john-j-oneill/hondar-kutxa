@@ -25,9 +25,9 @@
 ],
 "steer": [
 {
-"what": "servo pinion 32 on neck gear 24, m1.5",
-"ratio": 1.3333,
-"radius": 18.0,
+"what": "servo pinion 24 on neck gear 22, m1.5",
+"ratio": 1.0909,
+"radius": 16.5,
 "play": 0.2
 }
 ],
@@ -36,9 +36,9 @@
 "centring": 0.25,
 "stages": [
 {
-"what": "neck gear 24 to sensor gear 24, m1.5",
+"what": "neck gear 22 to sensor gear 22, m1.5",
 "ratio": 1,
-"radius": 18.0,
+"radius": 16.5,
 "play": 0.2
 }
 ]
@@ -216,20 +216,54 @@
 "group": "printed",
 "shape": "box",
 "at": [
-21.25,
-46.25,
-65.0
+20.0,
+30.5,
+71.0
 ],
 "size": [
-5.5,
-44.5,
-6.0
+3.0,
+10.0,
+4
 ],
 "steers": true,
 "ok_with": {}
 },
 {
 "name": "fork-:1",
+"group": "printed",
+"shape": "box",
+"at": [
+20.0,
+62.5,
+71.0
+],
+"size": [
+3.0,
+10.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:2",
+"group": "printed",
+"shape": "box",
+"at": [
+21.25,
+46.25,
+64.5
+],
+"size": [
+5.5,
+44.5,
+5.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:3",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -246,24 +280,92 @@
 "ok_with": {}
 },
 {
-"name": "fork-:2",
+"name": "fork-:4",
 "group": "printed",
 "shape": "box",
 "at": [
-22.5,
-37.5,
-71.5
+21.5,
+25.0,
+71.0
 ],
 "size": [
-8.0,
-22.0,
-7.0
+6.0,
+1.0,
+4
 ],
 "steers": true,
 "ok_with": {}
 },
 {
-"name": "fork-:3",
+"name": "fork-:5",
+"group": "printed",
+"shape": "box",
+"at": [
+21.5,
+46.5,
+68.0
+],
+"size": [
+6.0,
+44.0,
+2.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:6",
+"group": "printed",
+"shape": "box",
+"at": [
+21.5,
+46.5,
+74.75
+],
+"size": [
+6.0,
+44.0,
+3.5
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:7",
+"group": "printed",
+"shape": "box",
+"at": [
+21.5,
+46.5,
+71.0
+],
+"size": [
+6.0,
+22.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:8",
+"group": "printed",
+"shape": "box",
+"at": [
+21.5,
+68.0,
+71.0
+],
+"size": [
+6.0,
+1.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork-:9",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -280,24 +382,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:4",
-"group": "printed",
-"shape": "box",
-"at": [
-22.5,
-59.5,
-71.5
-],
-"size": [
-8.0,
-18.0,
-7.0
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork-:5",
+"name": "fork-:10",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -314,7 +399,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:6",
+"name": "fork-:11",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -331,24 +416,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:7",
-"group": "printed",
-"shape": "box",
-"at": [
-26.3,
-37.5,
-76.5
-],
-"size": [
-15.6,
-6.8,
-3.0
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork-:8",
+"name": "fork-:12",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -365,58 +433,58 @@
 "ok_with": {}
 },
 {
-"name": "fork-:9",
+"name": "fork-:13",
 "group": "printed",
 "shape": "box",
 "at": [
 28.0,
 20.75,
-65.0
+64.5
 ],
 "size": [
 19.0,
 6.5,
-6.0
+5.0
 ],
 "steers": true,
 "ok_with": {}
 },
 {
-"name": "fork-:10",
+"name": "fork-:14",
 "group": "printed",
 "shape": "box",
 "at": [
 28.0,
-22.0,
-68.85
+21.0,
+68.35
 ],
 "size": [
 19.0,
-9.0,
-1.7
+7.0,
+2.7
 ],
 "steers": true,
 "ok_with": {}
 },
 {
-"name": "fork-:11",
+"name": "fork-:15",
 "group": "printed",
 "shape": "box",
 "at": [
 28.0,
-22.0,
-74.65
+21.0,
+75.4
 ],
 "size": [
 19.0,
-9.0,
-0.7
+7.0,
+2.2
 ],
 "steers": true,
 "ok_with": {}
 },
 {
-"name": "fork-:12",
+"name": "fork-:16",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -433,58 +501,24 @@
 "ok_with": {}
 },
 {
-"name": "fork-:13",
+"name": "fork-:17",
 "group": "printed",
 "shape": "box",
 "at": [
 28.0,
-25.8,
-76.5
-],
-"size": [
-19.0,
-16.6,
-3.0
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork-:14",
-"group": "printed",
-"shape": "box",
-"at": [
-28.0,
-24.65,
+23.65,
 72.0
 ],
 "size": [
 19.0,
-3.7,
+1.7,
 4.6
 ],
 "steers": true,
 "ok_with": {}
 },
 {
-"name": "fork-:15",
-"group": "printed",
-"shape": "box",
-"at": [
-28.0,
-54.7,
-76.5
-],
-"size": [
-19.0,
-27.6,
-3.0
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork-:16",
+"name": "fork-:18",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -501,7 +535,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:17",
+"name": "fork-:19",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -518,24 +552,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:18",
-"group": "printed",
-"shape": "box",
-"at": [
-28.0,
-49.5,
-71.5
-],
-"size": [
-19.0,
-2.0,
-7.0
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork-:19",
+"name": "fork-:20",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -552,7 +569,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:20",
+"name": "fork-:21",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -569,7 +586,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:21",
+"name": "fork-:22",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -586,7 +603,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:22",
+"name": "fork-:23",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -603,7 +620,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:23",
+"name": "fork-:24",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -620,7 +637,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:24",
+"name": "fork-:25",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -637,7 +654,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:25",
+"name": "fork-:26",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -654,7 +671,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:26",
+"name": "fork-:27",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -671,7 +688,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:27",
+"name": "fork-:28",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -688,7 +705,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:28",
+"name": "fork-:29",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -705,7 +722,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:29",
+"name": "fork-:30",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -722,7 +739,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:30",
+"name": "fork-:31",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -739,7 +756,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:31",
+"name": "fork-:32",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -756,7 +773,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:32",
+"name": "fork-:33",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -773,7 +790,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:33",
+"name": "fork-:34",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -790,7 +807,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:34",
+"name": "fork-:35",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -807,7 +824,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:35",
+"name": "fork-:36",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -824,7 +841,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:36",
+"name": "fork-:37",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -841,7 +858,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:37",
+"name": "fork-:38",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -858,7 +875,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:38",
+"name": "fork-:39",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -875,7 +892,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:39",
+"name": "fork-:40",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -892,7 +909,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:40",
+"name": "fork-:41",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -909,7 +926,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:41",
+"name": "fork-:42",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -926,7 +943,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:42",
+"name": "fork-:43",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -943,7 +960,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:43",
+"name": "fork-:44",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -960,7 +977,7 @@
 "ok_with": {}
 },
 {
-"name": "fork-:44",
+"name": "fork-:45",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -972,23 +989,6 @@
 15.5,
 3.7,
 4.6
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork-:45",
-"group": "printed",
-"shape": "box",
-"at": [
-32.5,
-71.0,
-76.5
-],
-"size": [
-10.0,
-5.0,
-3.0
 ],
 "steers": true,
 "ok_with": {}
@@ -1029,23 +1029,6 @@
 },
 {
 "name": "fork-:48",
-"group": "printed",
-"shape": "box",
-"at": [
-32.5,
-73.0,
-71.5
-],
-"size": [
-10.0,
-1.0,
-7.0
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork-:49",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1356,23 +1339,6 @@
 "shape": "box",
 "at": [
 42.5,
-71.0,
-76.5
-],
-"size": [
-10.0,
-5.0,
-3.0
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork+:18",
-"group": "printed",
-"shape": "box",
-"at": [
-42.5,
 72.0,
 53.25
 ],
@@ -1385,7 +1351,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:19",
+"name": "fork+:18",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1402,24 +1368,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:20",
-"group": "printed",
-"shape": "box",
-"at": [
-42.5,
-73.0,
-71.5
-],
-"size": [
-10.0,
-1.0,
-7.0
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork+:21",
+"name": "fork+:19",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1436,7 +1385,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:22",
+"name": "fork+:20",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1453,7 +1402,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:23",
+"name": "fork+:21",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1470,7 +1419,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:24",
+"name": "fork+:22",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1487,7 +1436,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:25",
+"name": "fork+:23",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1504,7 +1453,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:26",
+"name": "fork+:24",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1521,7 +1470,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:27",
+"name": "fork+:25",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1538,7 +1487,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:28",
+"name": "fork+:26",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1555,7 +1504,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:29",
+"name": "fork+:27",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1572,7 +1521,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:30",
+"name": "fork+:28",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1589,7 +1538,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:31",
+"name": "fork+:29",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1606,7 +1555,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:32",
+"name": "fork+:30",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1623,7 +1572,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:33",
+"name": "fork+:31",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1640,7 +1589,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:34",
+"name": "fork+:32",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1657,7 +1606,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:35",
+"name": "fork+:33",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1674,7 +1623,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:36",
+"name": "fork+:34",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1691,7 +1640,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:37",
+"name": "fork+:35",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1708,41 +1657,58 @@
 "ok_with": {}
 },
 {
-"name": "fork+:38",
+"name": "fork+:36",
 "group": "printed",
 "shape": "box",
 "at": [
 47.0,
 20.75,
-65.0
+64.5
 ],
 "size": [
 19.0,
 6.5,
-6.0
+5.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:37",
+"group": "printed",
+"shape": "box",
+"at": [
+47.0,
+21.0,
+67.95
+],
+"size": [
+19.0,
+7.0,
+1.9
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:38",
+"group": "printed",
+"shape": "box",
+"at": [
+47.0,
+21.0,
+75.8
+],
+"size": [
+19.0,
+7.0,
+1.4
 ],
 "steers": true,
 "ok_with": {}
 },
 {
 "name": "fork+:39",
-"group": "printed",
-"shape": "box",
-"at": [
-47.0,
-22.0,
-68.45
-],
-"size": [
-19.0,
-9.0,
-0.9
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork+:40",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1759,75 +1725,24 @@
 "ok_with": {}
 },
 {
+"name": "fork+:40",
+"group": "printed",
+"shape": "box",
+"at": [
+47.0,
+24.05,
+72.0
+],
+"size": [
+19.0,
+0.9,
+6.2
+],
+"steers": true,
+"ok_with": {}
+},
+{
 "name": "fork+:41",
-"group": "printed",
-"shape": "box",
-"at": [
-47.0,
-25.8,
-76.55
-],
-"size": [
-19.0,
-16.6,
-2.9
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork+:42",
-"group": "printed",
-"shape": "box",
-"at": [
-47.0,
-25.05,
-71.95
-],
-"size": [
-19.0,
-2.9,
-6.1
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork+:43",
-"group": "printed",
-"shape": "box",
-"at": [
-47.0,
-28.85,
-75.05
-],
-"size": [
-19.0,
-10.5,
-0.1
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork+:44",
-"group": "printed",
-"shape": "box",
-"at": [
-47.0,
-54.7,
-76.5
-],
-"size": [
-19.0,
-27.6,
-3.0
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork+:45",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1844,7 +1759,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:46",
+"name": "fork+:42",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1861,24 +1776,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:47",
-"group": "printed",
-"shape": "box",
-"at": [
-47.0,
-49.5,
-71.5
-],
-"size": [
-19.0,
-2.0,
-7.0
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork+:48",
+"name": "fork+:43",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1895,7 +1793,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:49",
+"name": "fork+:44",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1912,24 +1810,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:50",
-"group": "printed",
-"shape": "box",
-"at": [
-48.7,
-37.5,
-76.5
-],
-"size": [
-15.6,
-6.8,
-3.0
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork+:51",
+"name": "fork+:45",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1946,7 +1827,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:52",
+"name": "fork+:46",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1963,7 +1844,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:53",
+"name": "fork+:47",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1980,7 +1861,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:54",
+"name": "fork+:48",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -1997,24 +1878,7 @@
 "ok_with": {}
 },
 {
-"name": "fork+:55",
-"group": "printed",
-"shape": "box",
-"at": [
-52.5,
-37.5,
-71.5
-],
-"size": [
-8.0,
-22.0,
-7.0
-],
-"steers": true,
-"ok_with": {}
-},
-{
-"name": "fork+:56",
+"name": "fork+:49",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -2031,41 +1895,109 @@
 "ok_with": {}
 },
 {
-"name": "fork+:57",
+"name": "fork+:50",
 "group": "printed",
 "shape": "box",
 "at": [
-52.5,
-59.5,
-71.5
+53.5,
+25.0,
+71.0
 ],
 "size": [
-8.0,
-18.0,
-7.0
+6.0,
+1.0,
+4
 ],
 "steers": true,
 "ok_with": {}
 },
 {
-"name": "fork+:58",
+"name": "fork+:51",
+"group": "printed",
+"shape": "box",
+"at": [
+53.5,
+46.5,
+68.0
+],
+"size": [
+6.0,
+44.0,
+2.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:52",
+"group": "printed",
+"shape": "box",
+"at": [
+53.5,
+46.5,
+74.75
+],
+"size": [
+6.0,
+44.0,
+3.5
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:53",
+"group": "printed",
+"shape": "box",
+"at": [
+53.5,
+46.5,
+71.0
+],
+"size": [
+6.0,
+22.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:54",
+"group": "printed",
+"shape": "box",
+"at": [
+53.5,
+68.0,
+71.0
+],
+"size": [
+6.0,
+1.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:55",
 "group": "printed",
 "shape": "box",
 "at": [
 53.75,
 46.25,
-65.0
+64.5
 ],
 "size": [
 5.5,
 44.5,
-6.0
+5.0
 ],
 "steers": true,
 "ok_with": {}
 },
 {
-"name": "fork+:59",
+"name": "fork+:56",
 "group": "printed",
 "shape": "box",
 "at": [
@@ -2077,6 +2009,40 @@
 5.5,
 20.5,
 0.25
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:57",
+"group": "printed",
+"shape": "box",
+"at": [
+55.0,
+30.5,
+71.0
+],
+"size": [
+3.0,
+10.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "fork+:58",
+"group": "printed",
+"shape": "box",
+"at": [
+55.0,
+62.5,
+71.0
+],
+"size": [
+3.0,
+10.0,
+4
 ],
 "steers": true,
 "ok_with": {}
@@ -2290,22 +2256,571 @@
 }
 },
 {
-"name": "neck boss",
+"name": "cap:0",
+"group": "printed",
+"shape": "box",
+"at": [
+24.0,
+31.0,
+71.0
+],
+"size": [
+5.0,
+9.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:1",
+"group": "printed",
+"shape": "box",
+"at": [
+24.0,
+62.5,
+71.0
+],
+"size": [
+5.0,
+10.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:2",
+"group": "printed",
+"shape": "box",
+"at": [
+37.5,
+26.0,
+71.0
+],
+"size": [
+32.0,
+1.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:3",
+"group": "printed",
+"shape": "box",
+"at": [
+25.5,
+37.5,
+68.0
+],
+"size": [
+2.0,
+22.0,
+2.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:4",
+"group": "printed",
+"shape": "box",
+"at": [
+25.5,
+37.5,
+73.5
+],
+"size": [
+2.0,
+22.0,
+1.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:5",
+"group": "printed",
+"shape": "box",
+"at": [
+25.5,
+42.0,
+71.0
+],
+"size": [
+2.0,
+13.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:6",
+"group": "printed",
+"shape": "box",
+"at": [
+25.5,
+54.0,
+71.0
+],
+"size": [
+2.0,
+7.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:7",
+"group": "printed",
+"shape": "box",
+"at": [
+25.5,
+59.5,
+68.0
+],
+"size": [
+2.0,
+18.0,
+2.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:8",
+"group": "printed",
+"shape": "box",
+"at": [
+25.5,
+59.5,
+73.5
+],
+"size": [
+2.0,
+18.0,
+1.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:9",
+"group": "printed",
+"shape": "box",
+"at": [
+25.5,
+68.0,
+71.0
+],
+"size": [
+2.0,
+1.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:10",
+"group": "printed",
+"shape": "box",
+"at": [
+29.3,
+37.5,
+75.25
+],
+"size": [
+9.6,
+6.8,
+2.5
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:11",
+"group": "printed",
+"shape": "box",
+"at": [
+37.5,
+25.0,
+71.0
+],
+"size": [
+26.0,
+1.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:12",
+"group": "printed",
+"shape": "box",
+"at": [
+37.5,
+25.5,
+68.0
+],
+"size": [
+26.0,
+2.0,
+2.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:13",
+"group": "printed",
+"shape": "box",
+"at": [
+37.5,
+25.5,
+73.5
+],
+"size": [
+26.0,
+2.0,
+1.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:14",
+"group": "printed",
+"shape": "box",
+"at": [
+37.5,
+29.3,
+75.25
+],
+"size": [
+26.0,
+9.6,
+2.5
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:15",
+"group": "printed",
+"shape": "box",
+"at": [
+37.5,
+54.7,
+75.25
+],
+"size": [
+26.0,
+27.6,
+2.5
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:16",
+"group": "printed",
+"shape": "box",
+"at": [
+37.5,
+49.5,
+70.5
+],
+"size": [
+26.0,
+2.0,
+7.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:17",
+"group": "printed",
+"shape": "box",
+"at": [
+37.5,
+71.0,
+75.25
+],
+"size": [
+20.0,
+5.0,
+2.5
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:18",
+"group": "printed",
+"shape": "box",
+"at": [
+37.5,
+73.0,
+70.5
+],
+"size": [
+20.0,
+1.0,
+7.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:19",
+"group": "printed",
+"shape": "box",
+"at": [
+45.7,
+37.5,
+75.25
+],
+"size": [
+9.6,
+6.8,
+2.5
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:20",
+"group": "printed",
+"shape": "box",
+"at": [
+49.5,
+37.5,
+68.0
+],
+"size": [
+2.0,
+22.0,
+2.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:21",
+"group": "printed",
+"shape": "box",
+"at": [
+49.5,
+37.5,
+73.5
+],
+"size": [
+2.0,
+22.0,
+1.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:22",
+"group": "printed",
+"shape": "box",
+"at": [
+49.5,
+42.0,
+71.0
+],
+"size": [
+2.0,
+13.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:23",
+"group": "printed",
+"shape": "box",
+"at": [
+49.5,
+54.0,
+71.0
+],
+"size": [
+2.0,
+7.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:24",
+"group": "printed",
+"shape": "box",
+"at": [
+49.5,
+59.5,
+68.0
+],
+"size": [
+2.0,
+18.0,
+2.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:25",
+"group": "printed",
+"shape": "box",
+"at": [
+49.5,
+59.5,
+73.5
+],
+"size": [
+2.0,
+18.0,
+1.0
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:26",
+"group": "printed",
+"shape": "box",
+"at": [
+49.5,
+68.0,
+71.0
+],
+"size": [
+2.0,
+1.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:27",
+"group": "printed",
+"shape": "box",
+"at": [
+51.0,
+31.0,
+71.0
+],
+"size": [
+5.0,
+9.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "cap:28",
+"group": "printed",
+"shape": "box",
+"at": [
+51.0,
+62.5,
+71.0
+],
+"size": [
+5.0,
+10.0,
+4
+],
+"steers": true,
+"ok_with": {}
+},
+{
+"name": "neck root a",
 "group": "printed",
 "shape": "tube",
 "at": [
 37.5,
 37.5,
-78.5
+77.25
 ],
-"d": 22,
+"d": 23,
 "hole": 6.8,
-"len": 1.0,
+"len": 1.5,
 "axis": "z",
 "steers": true,
 "ok_with": {
-"neck": "one print with the neck",
-"bearing 6003 low": "shoulder under the inner ring"
+"neck": "one print with the cap",
+"neck root b": "one print with the cap"
+}
+},
+{
+"name": "neck root b",
+"group": "printed",
+"shape": "tube",
+"at": [
+37.5,
+37.5,
+78.75
+],
+"d": 20,
+"hole": 6.8,
+"len": 1.5,
+"axis": "z",
+"steers": true,
+"ok_with": {
+"neck": "one print with the cap"
+}
+},
+{
+"name": "neck collar a",
+"group": "printed",
+"shape": "tube",
+"at": [
+37.5,
+37.5,
+77.25
+],
+"d": 29,
+"hole": 23,
+"len": 1.5,
+"axis": "z",
+"steers": true,
+"ok_with": {
+"neck collar b": "one piece",
+"neck root a": "collar sits on the root flare"
+}
+},
+{
+"name": "neck collar b",
+"group": "printed",
+"shape": "tube",
+"at": [
+37.5,
+37.5,
+78.75
+],
+"d": 24,
+"hole": 20,
+"len": 1.5,
+"axis": "z",
+"steers": true,
+"ok_with": {
+"neck root b": "collar sits on the root flare",
+"bearing 6003 low": "carries the inner ring"
 }
 },
 {
@@ -2315,15 +2830,16 @@
 "at": [
 37.5,
 37.5,
-93.25
+92.5
 ],
 "d": 17,
 "hole": 6.8,
-"len": 30.5,
+"len": 32.0,
 "axis": "z",
 "steers": true,
 "ok_with": {
-"neck boss": "one print with the boss",
+"neck root a": "one print with the cap",
+"neck root b": "one print with the cap",
 "wedge screw": "the cone head presses into a flat with a chamfer on the neck: this is the clamp",
 "wedge head": "the cone head presses into a flat with a chamfer on the neck: this is the clamp"
 }
@@ -2391,10 +2907,10 @@
 "at": [
 37.5,
 61.5,
-60.25
+59.75
 ],
 "flats": 5,
-"len": 29.5,
+"len": 28.5,
 "steers": true,
 "ok_with": {
 "side spur": "shaft in the spur's hex bore",
@@ -2429,10 +2945,10 @@
 "at": [
 37.5,
 61.5,
-65.0
+64.5
 ],
 "d": 26,
-"len": 5.0,
+"len": 4.0,
 "axis": "z",
 "steers": true,
 "ok_with": {
@@ -2449,7 +2965,7 @@
 "at": [
 37.5,
 61.5,
-71.25
+70.25
 ],
 "d": 8,
 "hole": 5.9,
@@ -2487,10 +3003,10 @@
 "at": [
 37.5,
 37.5,
-65.0
+64.5
 ],
 "d": 26,
-"len": 5.0,
+"len": 4.0,
 "axis": "z",
 "ok_with": {
 "side spur": "gear teeth in mesh",
@@ -2506,7 +3022,7 @@
 "at": [
 37.5,
 37.5,
-71.25
+70.25
 ],
 "d": 8,
 "hole": 5.9,
@@ -2540,7 +3056,7 @@
 "at": [
 37.5,
 61.5,
-71.5
+70.5
 ],
 "d": 22,
 "hole": 8,
@@ -2556,7 +3072,7 @@
 "at": [
 37.5,
 37.5,
-71.5
+70.5
 ],
 "d": 22,
 "hole": 8,
@@ -2588,7 +3104,7 @@
 "at": [
 37.5,
 37.5,
-84.0
+84.5
 ],
 "d": 35,
 "hole": 17,
@@ -2618,11 +3134,11 @@
 "at": [
 37.5,
 37.5,
-89.75
+90.0
 ],
 "d": 21,
 "hole": 17,
-"len": 1.5,
+"len": 1.0,
 "axis": "z",
 "steers": true,
 "ok_with": {}
@@ -2654,7 +3170,7 @@
 37.5,
 104.75
 ],
-"d": 39.0,
+"d": 36.0,
 "hole": 17,
 "len": 7.5,
 "axis": "z",
@@ -2671,7 +3187,7 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-27.2,
+27.3,
 37.5,
 104.5
 ],
@@ -2690,7 +3206,7 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-27.2,
+27.3,
 37.5,
 107.6
 ],
@@ -2710,7 +3226,7 @@
 "group": "fastener",
 "shape": "tube",
 "at": [
-27.2,
+27.3,
 37.5,
 103.85
 ],
@@ -2731,11 +3247,11 @@
 "at": [
 37.5,
 37.5,
-89.75
+90.0
 ],
 "d": 43,
 "hole": 35.05,
-"len": 21.5,
+"len": 21.0,
 "axis": "z",
 "ok_with": {
 "deck:lip": "printed in one piece with the wheel"
@@ -2748,29 +3264,30 @@
 "at": [
 37.5,
 37.5,
-89.75
+90.0
 ],
 "d": 36,
 "hole": 31,
-"len": 1.5,
+"len": 1.0,
 "axis": "z",
 "ok_with": {}
 },
 {
-"name": "deck:sensor seat",
+"name": "deck:sensor post",
 "group": "printed",
 "shape": "tube",
 "at": [
-71.329,
-25.187,
-96.5
+64.198,
+18.103,
+88.75
 ],
 "d": 27,
-"hole": 22.05,
-"len": 7.0,
+"hole": 19,
+"len": 6.5,
 "axis": "z",
 "ok_with": {
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:ring": "printed in one piece with the wheel"
 }
 },
 {
@@ -2778,34 +3295,56 @@
 "group": "printed",
 "shape": "tube",
 "at": [
-71.329,
-25.187,
+64.198,
+18.103,
 92.5
 ],
 "d": 27,
 "hole": 19,
 "len": 1.0,
 "axis": "z",
-"ok_with": {}
+"ok_with": {
+"deck:ring": "printed in one piece with the wheel"
+}
+},
+{
+"name": "deck:sensor seat",
+"group": "printed",
+"shape": "tube",
+"at": [
+64.198,
+18.103,
+96.5
+],
+"d": 27,
+"hole": 22.05,
+"len": 7.0,
+"axis": "z",
+"ok_with": {
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:ring": "printed in one piece with the wheel",
+"sensor bearing": "bearing in its seat"
+}
 },
 {
 "name": "deck:0",
 "group": "printed",
 "shape": "box",
 "at": [
-9.0,
-37.5,
-97.0
+8.85,
+79.65,
+90.0
 ],
 "size": [
-18.0,
-39.0,
-7.0
+17.7,
+5.7,
+4.6
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -2813,19 +3352,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-11.35,
-97.15,
-86.0
+9.0,
+37.5,
+82.5
 ],
 "size": [
-22.7,
-5.7,
-4.6
+18.0,
+39.0,
+6.0
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -2833,19 +3373,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-29.415,
-15.343,
-97.0
+39.75,
+9.0,
+83.5
 ],
 "size": [
-58.829,
-5.313,
-7.0
+79.5,
+18.0,
+3
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -2853,19 +3394,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-48.5,
-94.5,
-80.5
+39.75,
+68.25,
+83.5
 ],
 "size": [
-97,
-5,
-3.0
+79.5,
+22.5,
+3
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -2873,19 +3415,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-50.0,
-6.343,
-97.0
+41.25,
+9.0,
+80.75
 ],
 "size": [
-100,
-12.687,
-7.0
+82.5,
+18.0,
+2.5
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -2893,19 +3436,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-50.0,
-78.5,
-97.0
+41.25,
+9.0,
+85.25
 ],
 "size": [
-100,
-43.0,
-7.0
+82.5,
+18.0,
+0.5
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -2913,19 +3457,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-50.0,
-93.15,
-86.0
+41.25,
+69.75,
+80.75
 ],
 "size": [
-100,
-2.3,
-4.6
+82.5,
+25.5,
+2.5
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -2933,19 +3478,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-50.0,
-96.0,
-82.85
+41.25,
+69.75,
+85.25
 ],
 "size": [
-100,
-8,
-1.7
+82.5,
+25.5,
+0.5
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -2953,19 +3499,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-50.0,
-96.0,
-90.9
+41.25,
+76.15,
+90.0
 ],
 "size": [
-100,
-8,
-5.2
+82.5,
+1.3,
+4.6
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -2973,19 +3520,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-50.0,
-97.15,
-86.0
+41.25,
+79.0,
+86.6
 ],
 "size": [
-45.4,
-5.7,
-4.6
+82.5,
+7.0,
+2.2
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -2993,19 +3541,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-57.915,
-27.843,
-97.0
+41.25,
+79.0,
+96.4
 ],
 "size": [
-1.829,
-19.687,
-7.0
+82.5,
+7.0,
+8.2
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -3013,19 +3562,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-78.5,
-47.343,
-97.0
+40.0,
+79.65,
+90.0
 ],
 "size": [
-43.0,
-19.313,
-7.0
+35.4,
+5.7,
+4.6
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -3033,19 +3583,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-88.65,
-97.15,
-86.0
+68.25,
+37.5,
+83.5
 ],
 "size": [
-22.7,
-5.7,
-4.6
+22.5,
+39.0,
+3
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -3053,19 +3604,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-91.915,
-25.187,
-97.0
+69.75,
+37.5,
+80.75
 ],
 "size": [
-16.171,
-25.0,
-7.0
+25.5,
+39.0,
+2.5
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -3073,19 +3625,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-93.15,
-25.0,
-86.0
+69.75,
+37.5,
+85.25
 ],
 "size": [
-2.3,
-4.6,
-4.6
+25.5,
+39.0,
+0.5
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -3093,19 +3646,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-93.15,
-75.0,
-86.0
+72.4,
+79.65,
+90.0
 ],
 "size": [
-2.3,
-4.6,
+20.2,
+5.7,
 4.6
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -3113,19 +3667,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-94.5,
-46.0,
-80.5
+76.15,
+30.0,
+90.0
 ],
 "size": [
-5,
-92,
-3.0
+1.3,
+4.6,
+4.6
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -3133,19 +3688,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-96.0,
-11.35,
-86.0
+76.15,
+62.0,
+90.0
 ],
 "size": [
-8,
-22.7,
+1.3,
+4.6,
 4.6
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -3153,19 +3709,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-96.0,
-46.0,
-82.85
+79.0,
+13.85,
+90.0
 ],
 "size": [
-8,
-92,
-1.7
+7.0,
+27.7,
+4.6
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -3173,19 +3730,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-96.0,
-46.0,
-90.9
+79.0,
+37.75,
+86.6
 ],
 "size": [
-8,
-92,
-5.2
+7.0,
+75.5,
+2.2
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -3193,19 +3751,20 @@
 "group": "printed",
 "shape": "box",
 "at": [
-96.0,
-50.0,
-86.0
+79.0,
+37.75,
+96.4
 ],
 "size": [
-8,
-45.4,
-4.6
+7.0,
+75.5,
+8.2
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -3213,19 +3772,41 @@
 "group": "printed",
 "shape": "box",
 "at": [
-96.0,
-84.65,
-86.0
+79.0,
+46.0,
+90.0
 ],
 "size": [
-8,
-14.7,
+7.0,
+27.4,
 4.6
 ],
 "ok_with": {
 "deck:ring": "printed in one piece with the wheel",
-"deck:sensor seat": "printed in one piece with the wheel",
-"deck:sensor lip": "printed in one piece with the wheel"
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
+}
+},
+{
+"name": "deck:22",
+"group": "printed",
+"shape": "box",
+"at": [
+79.0,
+69.9,
+90.0
+],
+"size": [
+7.0,
+11.2,
+4.6
+],
+"ok_with": {
+"deck:ring": "printed in one piece with the wheel",
+"deck:sensor post": "printed in one piece with the wheel",
+"deck:sensor lip": "printed in one piece with the wheel",
+"deck:sensor seat": "printed in one piece with the wheel"
 }
 },
 {
@@ -3233,9 +3814,9 @@
 "group": "fastener",
 "shape": "tube",
 "at": [
-97.15,
-25,
-86
+79.65,
+30,
+90
 ],
 "d": 4.6,
 "hole": 3,
@@ -3248,9 +3829,9 @@
 "group": "fastener",
 "shape": "tube",
 "at": [
-25,
-97.15,
-86
+20,
+79.65,
+90
 ],
 "d": 4.6,
 "hole": 3,
@@ -3263,9 +3844,9 @@
 "group": "fastener",
 "shape": "tube",
 "at": [
-97.15,
-75,
-86
+79.65,
+62,
+90
 ],
 "d": 4.6,
 "hole": 3,
@@ -3278,9 +3859,9 @@
 "group": "fastener",
 "shape": "tube",
 "at": [
-75,
-97.15,
-86
+60,
+79.65,
+90
 ],
 "d": 4.6,
 "hole": 3,
@@ -3293,15 +3874,74 @@
 "group": "printed",
 "shape": "cyl",
 "at": [
-12,
-12,
-105.5
+7.5,
+7.5,
+98.0
 ],
 "d": 9,
-"len": 10.0,
+"len": 25.0,
 "axis": "z",
 "ok_with": {
-"deck": "printed in one piece with the wheel"
+"deck:0": "printed in one piece with the wheel",
+"deck:1": "printed in one piece with the wheel",
+"deck:2": "printed in one piece with the wheel",
+"deck:3": "printed in one piece with the wheel",
+"deck:4": "printed in one piece with the wheel",
+"deck:5": "printed in one piece with the wheel",
+"deck:6": "printed in one piece with the wheel",
+"deck:7": "printed in one piece with the wheel",
+"deck:8": "printed in one piece with the wheel",
+"deck:9": "printed in one piece with the wheel",
+"deck:10": "printed in one piece with the wheel",
+"deck:11": "printed in one piece with the wheel",
+"deck:12": "printed in one piece with the wheel",
+"deck:13": "printed in one piece with the wheel",
+"deck:14": "printed in one piece with the wheel",
+"deck:15": "printed in one piece with the wheel",
+"deck:16": "printed in one piece with the wheel",
+"deck:17": "printed in one piece with the wheel",
+"deck:18": "printed in one piece with the wheel",
+"deck:19": "printed in one piece with the wheel",
+"deck:20": "printed in one piece with the wheel",
+"deck:21": "printed in one piece with the wheel",
+"deck:22": "printed in one piece with the wheel",
+"deck:23": "printed in one piece with the wheel",
+"deck:24": "printed in one piece with the wheel",
+"deck:25": "printed in one piece with the wheel",
+"deck:26": "printed in one piece with the wheel",
+"deck:27": "printed in one piece with the wheel",
+"deck:28": "printed in one piece with the wheel",
+"deck:29": "printed in one piece with the wheel",
+"deck:30": "printed in one piece with the wheel",
+"deck:31": "printed in one piece with the wheel",
+"deck:32": "printed in one piece with the wheel",
+"deck:33": "printed in one piece with the wheel",
+"deck:34": "printed in one piece with the wheel",
+"deck:35": "printed in one piece with the wheel",
+"deck:36": "printed in one piece with the wheel",
+"deck:37": "printed in one piece with the wheel",
+"deck:38": "printed in one piece with the wheel",
+"deck:39": "printed in one piece with the wheel",
+"deck:40": "printed in one piece with the wheel",
+"deck:41": "printed in one piece with the wheel",
+"deck:42": "printed in one piece with the wheel",
+"deck:43": "printed in one piece with the wheel",
+"deck:44": "printed in one piece with the wheel",
+"deck:45": "printed in one piece with the wheel",
+"deck:46": "printed in one piece with the wheel",
+"deck:47": "printed in one piece with the wheel",
+"deck:48": "printed in one piece with the wheel",
+"deck:49": "printed in one piece with the wheel",
+"deck:50": "printed in one piece with the wheel",
+"deck:51": "printed in one piece with the wheel",
+"deck:52": "printed in one piece with the wheel",
+"deck:53": "printed in one piece with the wheel",
+"deck:54": "printed in one piece with the wheel",
+"deck:55": "printed in one piece with the wheel",
+"deck:56": "printed in one piece with the wheel",
+"deck:57": "printed in one piece with the wheel",
+"deck:58": "printed in one piece with the wheel",
+"deck:59": "printed in one piece with the wheel"
 }
 },
 {
@@ -3309,15 +3949,74 @@
 "group": "printed",
 "shape": "cyl",
 "at": [
-12,
-62,
-105.5
+7.5,
+75,
+98.0
 ],
 "d": 9,
-"len": 10.0,
+"len": 25.0,
 "axis": "z",
 "ok_with": {
-"deck": "printed in one piece with the wheel"
+"deck:0": "printed in one piece with the wheel",
+"deck:1": "printed in one piece with the wheel",
+"deck:2": "printed in one piece with the wheel",
+"deck:3": "printed in one piece with the wheel",
+"deck:4": "printed in one piece with the wheel",
+"deck:5": "printed in one piece with the wheel",
+"deck:6": "printed in one piece with the wheel",
+"deck:7": "printed in one piece with the wheel",
+"deck:8": "printed in one piece with the wheel",
+"deck:9": "printed in one piece with the wheel",
+"deck:10": "printed in one piece with the wheel",
+"deck:11": "printed in one piece with the wheel",
+"deck:12": "printed in one piece with the wheel",
+"deck:13": "printed in one piece with the wheel",
+"deck:14": "printed in one piece with the wheel",
+"deck:15": "printed in one piece with the wheel",
+"deck:16": "printed in one piece with the wheel",
+"deck:17": "printed in one piece with the wheel",
+"deck:18": "printed in one piece with the wheel",
+"deck:19": "printed in one piece with the wheel",
+"deck:20": "printed in one piece with the wheel",
+"deck:21": "printed in one piece with the wheel",
+"deck:22": "printed in one piece with the wheel",
+"deck:23": "printed in one piece with the wheel",
+"deck:24": "printed in one piece with the wheel",
+"deck:25": "printed in one piece with the wheel",
+"deck:26": "printed in one piece with the wheel",
+"deck:27": "printed in one piece with the wheel",
+"deck:28": "printed in one piece with the wheel",
+"deck:29": "printed in one piece with the wheel",
+"deck:30": "printed in one piece with the wheel",
+"deck:31": "printed in one piece with the wheel",
+"deck:32": "printed in one piece with the wheel",
+"deck:33": "printed in one piece with the wheel",
+"deck:34": "printed in one piece with the wheel",
+"deck:35": "printed in one piece with the wheel",
+"deck:36": "printed in one piece with the wheel",
+"deck:37": "printed in one piece with the wheel",
+"deck:38": "printed in one piece with the wheel",
+"deck:39": "printed in one piece with the wheel",
+"deck:40": "printed in one piece with the wheel",
+"deck:41": "printed in one piece with the wheel",
+"deck:42": "printed in one piece with the wheel",
+"deck:43": "printed in one piece with the wheel",
+"deck:44": "printed in one piece with the wheel",
+"deck:45": "printed in one piece with the wheel",
+"deck:46": "printed in one piece with the wheel",
+"deck:47": "printed in one piece with the wheel",
+"deck:48": "printed in one piece with the wheel",
+"deck:49": "printed in one piece with the wheel",
+"deck:50": "printed in one piece with the wheel",
+"deck:51": "printed in one piece with the wheel",
+"deck:52": "printed in one piece with the wheel",
+"deck:53": "printed in one piece with the wheel",
+"deck:54": "printed in one piece with the wheel",
+"deck:55": "printed in one piece with the wheel",
+"deck:56": "printed in one piece with the wheel",
+"deck:57": "printed in one piece with the wheel",
+"deck:58": "printed in one piece with the wheel",
+"deck:59": "printed in one piece with the wheel"
 }
 },
 {
@@ -3325,15 +4024,74 @@
 "group": "printed",
 "shape": "cyl",
 "at": [
-90,
-46,
-105.5
+77,
+42,
+98.0
 ],
 "d": 9,
-"len": 10.0,
+"len": 25.0,
 "axis": "z",
 "ok_with": {
-"deck": "printed in one piece with the wheel"
+"deck:0": "printed in one piece with the wheel",
+"deck:1": "printed in one piece with the wheel",
+"deck:2": "printed in one piece with the wheel",
+"deck:3": "printed in one piece with the wheel",
+"deck:4": "printed in one piece with the wheel",
+"deck:5": "printed in one piece with the wheel",
+"deck:6": "printed in one piece with the wheel",
+"deck:7": "printed in one piece with the wheel",
+"deck:8": "printed in one piece with the wheel",
+"deck:9": "printed in one piece with the wheel",
+"deck:10": "printed in one piece with the wheel",
+"deck:11": "printed in one piece with the wheel",
+"deck:12": "printed in one piece with the wheel",
+"deck:13": "printed in one piece with the wheel",
+"deck:14": "printed in one piece with the wheel",
+"deck:15": "printed in one piece with the wheel",
+"deck:16": "printed in one piece with the wheel",
+"deck:17": "printed in one piece with the wheel",
+"deck:18": "printed in one piece with the wheel",
+"deck:19": "printed in one piece with the wheel",
+"deck:20": "printed in one piece with the wheel",
+"deck:21": "printed in one piece with the wheel",
+"deck:22": "printed in one piece with the wheel",
+"deck:23": "printed in one piece with the wheel",
+"deck:24": "printed in one piece with the wheel",
+"deck:25": "printed in one piece with the wheel",
+"deck:26": "printed in one piece with the wheel",
+"deck:27": "printed in one piece with the wheel",
+"deck:28": "printed in one piece with the wheel",
+"deck:29": "printed in one piece with the wheel",
+"deck:30": "printed in one piece with the wheel",
+"deck:31": "printed in one piece with the wheel",
+"deck:32": "printed in one piece with the wheel",
+"deck:33": "printed in one piece with the wheel",
+"deck:34": "printed in one piece with the wheel",
+"deck:35": "printed in one piece with the wheel",
+"deck:36": "printed in one piece with the wheel",
+"deck:37": "printed in one piece with the wheel",
+"deck:38": "printed in one piece with the wheel",
+"deck:39": "printed in one piece with the wheel",
+"deck:40": "printed in one piece with the wheel",
+"deck:41": "printed in one piece with the wheel",
+"deck:42": "printed in one piece with the wheel",
+"deck:43": "printed in one piece with the wheel",
+"deck:44": "printed in one piece with the wheel",
+"deck:45": "printed in one piece with the wheel",
+"deck:46": "printed in one piece with the wheel",
+"deck:47": "printed in one piece with the wheel",
+"deck:48": "printed in one piece with the wheel",
+"deck:49": "printed in one piece with the wheel",
+"deck:50": "printed in one piece with the wheel",
+"deck:51": "printed in one piece with the wheel",
+"deck:52": "printed in one piece with the wheel",
+"deck:53": "printed in one piece with the wheel",
+"deck:54": "printed in one piece with the wheel",
+"deck:55": "printed in one piece with the wheel",
+"deck:56": "printed in one piece with the wheel",
+"deck:57": "printed in one piece with the wheel",
+"deck:58": "printed in one piece with the wheel",
+"deck:59": "printed in one piece with the wheel"
 }
 },
 {
@@ -3341,16 +4099,17 @@
 "group": "gear",
 "shape": "cyl",
 "at": [
-71.329,
-25.187,
+64.198,
+18.103,
 104.75
 ],
-"d": 39.0,
+"d": 36.0,
 "len": 7.5,
 "axis": "z",
 "ok_with": {
 "magnet": "magnet pressed into the gear's pocket",
-"sensor stub": "printed in one piece with the wheel"
+"sensor stub": "printed in one piece with the wheel",
+"neck gear": "gear teeth in mesh"
 }
 },
 {
@@ -3358,22 +4117,24 @@
 "group": "gear",
 "shape": "cyl",
 "at": [
-71.329,
-25.187,
+64.198,
+18.103,
 97.0
 ],
 "d": 8,
 "len": 8.0,
 "axis": "z",
-"ok_with": {}
+"ok_with": {
+"sensor bearing": "stub pressed into the bearing"
+}
 },
 {
 "name": "sensor bearing",
 "group": "bearing",
 "shape": "tube",
 "at": [
-71.329,
-25.187,
+64.198,
+18.103,
 96.5
 ],
 "d": 22,
@@ -3383,78 +4144,12 @@
 "ok_with": {}
 },
 {
-"name": "sensor washer",
-"group": "printed",
-"shape": "tube",
-"at": [
-71.329,
-25.187,
-92.5
-],
-"d": 11,
-"hole": 3.4,
-"len": 1.0,
-"axis": "z",
-"ok_with": {}
-},
-{
-"name": "sensor axle screw",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-71.329,
-25.187,
-95.0
-],
-"d": 3,
-"len": 6.0,
-"axis": "z",
-"ok_with": {
-"sensor stub": "insert hole in the gear's stub",
-"sensor gear": "insert hole in the gear's stub",
-"sensor axle insert": "screw threads into its heat-set insert"
-}
-},
-{
-"name": "sensor axle head",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-71.329,
-25.187,
-90.5
-],
-"d": 5.5,
-"len": 3.0,
-"axis": "z",
-"ok_with": {
-"sensor axle screw": "head and shank are one screw"
-}
-},
-{
-"name": "sensor axle insert",
-"group": "fastener",
-"shape": "tube",
-"at": [
-71.329,
-25.187,
-95.85
-],
-"d": 4.6,
-"len": 5.7,
-"axis": "z",
-"hole": 3,
-"ok_with": {
-"sensor stub": "heat-set insert melted into this printed part"
-}
-},
-{
 "name": "magnet",
 "group": "magnet",
 "shape": "cyl",
 "at": [
-71.329,
-25.187,
+64.198,
+18.103,
 107.25
 ],
 "d": 6,
@@ -3467,8 +4162,8 @@
 "group": "sensor",
 "shape": "box",
 "at": [
-71.329,
-25.187,
+64.198,
+18.103,
 110.875
 ],
 "size": [
@@ -3485,8 +4180,8 @@
 "group": "sensor",
 "shape": "box",
 "at": [
-71.329,
-25.187,
+64.198,
+18.103,
 112.55
 ],
 "size": [
@@ -3503,13 +4198,13 @@
 "group": "plug",
 "shape": "box",
 "at": [
-90.329,
-25.187,
+64.198,
+37.103,
 111.05
 ],
 "size": [
-15.0,
 10.0,
+15.0,
 4.6
 ],
 "ok_with": {}
@@ -3519,12 +4214,12 @@
 "group": "printed",
 "shape": "box",
 "at": [
-6.7,
-12.0,
+2.45,
+7.5,
 109.75
 ],
 "size": [
-1.4,
+0.9,
 9.2,
 1.5
 ],
@@ -3535,12 +4230,12 @@
 "group": "printed",
 "shape": "box",
 "at": [
-6.7,
-62.0,
+2.45,
+75.0,
 109.75
 ],
 "size": [
-1.4,
+0.9,
 9.2,
 1.5
 ],
@@ -3551,12 +4246,12 @@
 "group": "printed",
 "shape": "box",
 "at": [
-8.15,
-12.0,
+3.9,
+7.5,
 112.75
 ],
 "size": [
-4.3,
+3.8,
 3.4,
 4.5
 ],
@@ -3567,12 +4262,12 @@
 "group": "printed",
 "shape": "box",
 "at": [
-8.15,
-62.0,
+3.9,
+75.0,
 112.75
 ],
 "size": [
-4.3,
+3.8,
 3.4,
 4.5
 ],
@@ -3583,14 +4278,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-13.272,
-29.5,
-110.5
+14.15,
+37.5,
+112.0
 ],
 "size": [
-14.544,
-6.2,
-3.0
+24.3,
+22.4,
+6.0
 ],
 "ok_with": {}
 },
@@ -3599,14 +4294,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-13.972,
-29.5,
-113.5
+15.981,
+60.28,
+112.0
 ],
 "size": [
-15.944,
-3.4,
-3.0
+27.962,
+2.0,
+6.0
 ],
 "ok_with": {}
 },
@@ -3615,14 +4310,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-15.245,
-66.904,
-113.95
+16.13,
+22.045,
+110.5
 ],
 "size": [
-18.49,
-4.6,
-2.1
+28.259,
+6.2,
+3.0
 ],
 "ok_with": {}
 },
@@ -3631,14 +4326,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-15.245,
-76.904,
-113.95
+16.181,
+62.28,
+112.0
 ],
 "size": [
-18.49,
-4.6,
-2.1
+28.362,
+2.0,
+6.0
 ],
 "ok_with": {}
 },
@@ -3647,14 +4342,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-16.15,
-26.35,
-110.5
+16.448,
+64.28,
+112.0
 ],
 "size": [
-20.3,
-0.1,
-3.0
+28.897,
+2.0,
+6.0
 ],
 "ok_with": {}
 },
@@ -3663,14 +4358,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-16.15,
-27.05,
-113.5
+16.716,
+66.28,
+112.0
 ],
 "size": [
-20.3,
-1.5,
-3.0
+29.433,
+2.0,
+6.0
 ],
 "ok_with": {}
 },
@@ -3679,13 +4374,13 @@
 "group": "printed",
 "shape": "box",
 "at": [
-16.15,
-39.95,
+16.829,
+22.045,
 113.5
 ],
 "size": [
-20.3,
-17.5,
+29.659,
+3.4,
 3.0
 ],
 "ok_with": {}
@@ -3695,14 +4390,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-16.15,
-40.65,
-110.5
+16.929,
+58.28,
+112.0
 ],
 "size": [
-20.3,
-16.1,
-3.0
+29.858,
+2.0,
+6.0
 ],
 "ok_with": {}
 },
@@ -3711,14 +4406,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-18.645,
-64.152,
-113.95
+16.985,
+68.28,
+112.0
 ],
 "size": [
-25.29,
-0.904,
-2.1
+29.969,
+2.0,
+6.0
 ],
 "ok_with": {}
 },
@@ -3727,14 +4422,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-18.645,
-72.952,
-111.7
+17.253,
+69.84,
+109.75
 ],
 "size": [
-25.29,
-18.504,
-2.4
+30.505,
+1.12,
+1.5
 ],
 "ok_with": {}
 },
@@ -3743,14 +4438,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-18.645,
-74.402,
-109.75
+17.253,
+70.28,
+112.75
 ],
 "size": [
-25.29,
-15.604,
-1.5
+30.505,
+2.0,
+4.5
 ],
 "ok_with": {}
 },
@@ -3759,14 +4454,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-18.645,
-71.904,
-113.95
+17.52,
+72.28,
+112.75
 ],
 "size": [
-25.29,
-5.4,
-2.1
+31.041,
+2.0,
+4.5
 ],
 "ok_with": {}
 },
@@ -3775,14 +4470,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-18.645,
-80.704,
-113.95
+17.788,
+73.29,
+112.75
 ],
 "size": [
-25.29,
-3.0,
-2.1
+31.577,
+0.02,
+4.5
 ],
 "ok_with": {}
 },
@@ -3791,14 +4486,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-20.2,
-53.5,
-110.5
+18.056,
+76.99,
+112.75
 ],
 "size": [
-28.4,
-6.2,
-3.0
+32.113,
+0.58,
+4.5
 ],
 "ok_with": {}
 },
@@ -3807,14 +4502,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-20.9,
-53.5,
-113.5
+18.325,
+78.28,
+112.75
 ],
 "size": [
-29.8,
-3.4,
-3.0
+32.649,
+2.0,
+4.5
 ],
 "ok_with": {}
 },
@@ -3823,14 +4518,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-20.95,
-8.15,
-113.3
+18.593,
+79.483,
+112.75
 ],
 "size": [
-29.9,
-4.3,
-3.2
+33.185,
+0.406,
+4.5
 ],
 "ok_with": {}
 },
@@ -3839,14 +4534,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-20.95,
-20.0,
-113.3
+18.593,
+79.643,
+109.75
 ],
 "size": [
-29.9,
-12.6,
-3.2
+33.185,
+0.086,
+1.5
 ],
 "ok_with": {}
 },
@@ -3855,14 +4550,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-32.814,
-20.0,
-111.1
+18.95,
+3.9,
+113.3
 ],
 "size": [
-53.629,
-12.6,
-1.2
+33.9,
+3.8,
+3.2
 ],
 "ok_with": {}
 },
@@ -3871,14 +4566,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-32.814,
-21.45,
-109.75
+18.95,
+14.072,
+111.85
 ],
 "size": [
-53.629,
-9.7,
-1.5
+33.9,
+9.745,
+0.3
 ],
 "ok_with": {}
 },
@@ -3887,14 +4582,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-41.864,
-16.187,
-114.95
+18.95,
+14.772,
+113.45
 ],
 "size": [
-71.729,
-4.6,
-0.1
+33.9,
+11.145,
+2.9
 ],
 "ok_with": {}
 },
@@ -3903,14 +4598,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-45.7,
-49.55,
-109.75
+18.95,
+25.023,
+113.45
 ],
 "size": [
-79.4,
-1.7,
-1.5
+33.9,
+2.555,
+2.9
 ],
 "ok_with": {}
 },
@@ -3919,14 +4614,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-51.0,
-6.7,
-109.75
+18.95,
+25.723,
+111.85
 ],
 "size": [
-90,
-1.4,
-1.5
+33.9,
+1.155,
+0.3
 ],
 "ok_with": {}
 },
@@ -3935,14 +4630,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-51.0,
-8.15,
-111.1
+20.27,
+52.955,
+110.5
 ],
 "size": [
-90,
-4.3,
-1.2
+36.541,
+6.2,
+3.0
 ],
 "ok_with": {}
 },
@@ -3951,14 +4646,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-51.0,
-8.15,
-114.95
+20.661,
+56.28,
+113.5
 ],
 "size": [
-90,
-4.3,
-0.1
+37.322,
+2.0,
+3.0
 ],
 "ok_with": {}
 },
@@ -3967,14 +4662,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-51.0,
-13.793,
-114.95
+20.661,
+56.668,
+110.5
 ],
 "size": [
-90,
-0.187,
-0.1
+37.322,
+1.225,
+3.0
 ],
 "ok_with": {}
 },
@@ -3983,14 +4678,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-51.0,
-22.393,
-114.95
+20.971,
+52.955,
+113.5
 ],
 "size": [
-90,
-7.813,
-0.1
+37.941,
+3.4,
+3.0
 ],
 "ok_with": {}
 },
@@ -3999,14 +4694,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-51.0,
-49.55,
-111.25
+23.857,
+25.723,
+110.35
 ],
 "size": [
-90,
-1.7,
-1.5
+43.714,
+1.155,
+2.7
 ],
 "ok_with": {}
 },
@@ -4015,13 +4710,13 @@
 "group": "printed",
 "shape": "box",
 "at": [
-51.0,
-50.25,
+24.393,
+54.968,
 113.5
 ],
 "size": [
-90,
-3.1,
+44.786,
+0.625,
 3.0
 ],
 "ok_with": {}
@@ -4031,14 +4726,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-51.0,
-57.75,
-113.5
+24.557,
+25.393,
+114.95
 ],
 "size": [
-90,
-5.1,
-3.0
+45.114,
+1.814,
+0.1
 ],
 "ok_with": {}
 },
@@ -4047,13 +4742,13 @@
 "group": "printed",
 "shape": "box",
 "at": [
-51.0,
-57.0,
+27.274,
+2.45,
 109.75
 ],
 "size": [
-90,
-0.8,
+50.548,
+0.9,
 1.5
 ],
 "ok_with": {}
@@ -4063,14 +4758,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-51.0,
-58.45,
-111.25
+27.274,
+3.9,
+111.1
 ],
 "size": [
-90,
-3.7,
-1.5
+50.548,
+3.8,
+1.2
 ],
 "ok_with": {}
 },
@@ -4079,14 +4774,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-51.0,
-87.102,
-112.0
+27.274,
+14.072,
+111.1
 ],
 "size": [
-90,
-9.796,
-6.0
+50.548,
+9.745,
+1.2
 ],
 "ok_with": {}
 },
@@ -4095,14 +4790,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-22.495,
-62.652,
-112.75
+27.274,
+15.523,
+109.75
 ],
 "size": [
-17.59,
-2.096,
-4.5
+50.548,
+6.845,
+1.5
 ],
 "ok_with": {}
 },
@@ -4111,14 +4806,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-24.8,
-12.0,
-113.3
+31.857,
+49.567,
+110.5
 ],
 "size": [
-22.2,
-3.4,
-3.2
+59.714,
+0.575,
+3.0
 ],
 "ok_with": {}
 },
@@ -4127,14 +4822,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-36.664,
-13.593,
-111.1
+31.857,
+50.267,
+113.5
 ],
 "size": [
-45.929,
-0.213,
-1.2
+59.714,
+1.975,
+3.0
 ],
 "ok_with": {}
 },
@@ -4143,14 +4838,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-54.85,
-11.893,
-111.1
+35.199,
+10.451,
+114.95
 ],
 "size": [
-82.3,
-3.187,
-1.2
+66.398,
+2.503,
+0.1
 ],
 "ok_with": {}
 },
@@ -4159,13 +4854,13 @@
 "group": "printed",
 "shape": "box",
 "at": [
-54.85,
-12.0,
+42.25,
+3.9,
 114.95
 ],
 "size": [
-82.3,
-3.4,
+80.5,
+3.8,
 0.1
 ],
 "ok_with": {}
@@ -4175,14 +4870,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-54.85,
-60.952,
-112.75
+42.25,
+16.024,
+114.95
 ],
 "size": [
-82.3,
-1.304,
-4.5
+80.5,
+8.642,
+0.1
 ],
 "ok_with": {}
 },
@@ -4191,14 +4886,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-23.945,
-64.102,
-109.75
+42.25,
+24.116,
+114.95
 ],
 "size": [
-14.69,
-4.996,
-1.5
+80.5,
+0.741,
+0.1
 ],
 "ok_with": {}
 },
@@ -4207,14 +4902,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-38.114,
-15.044,
-109.75
+42.25,
+48.99,
+112.0
 ],
 "size": [
-43.029,
-3.113,
-1.5
+80.5,
+0.58,
+6.0
 ],
 "ok_with": {}
 },
@@ -4223,14 +4918,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-56.3,
-10.444,
-109.75
+42.25,
+81.093,
+112.0
 ],
 "size": [
-79.4,
-6.087,
-1.5
+80.5,
+2.814,
+6.0
 ],
 "ok_with": {}
 },
@@ -4239,14 +4934,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-56.3,
-59.502,
-109.75
+21.389,
+74.29,
+112.75
 ],
 "size": [
-79.4,
-4.204,
-1.5
+24.377,
+1.98,
+4.5
 ],
 "ok_with": {}
 },
@@ -4255,14 +4950,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-23.79,
-66.904,
-116.8
+21.657,
+75.99,
+112.75
 ],
 "size": [
-1.4,
-4.6,
-3.6
+24.913,
+1.42,
+4.5
 ],
 "ok_with": {}
 },
@@ -4271,14 +4966,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-23.79,
-76.904,
-116.8
+22.55,
+7.5,
+113.3
 ],
 "size": [
-1.4,
-4.6,
-3.6
+26.7,
+3.4,
+3.2
 ],
 "ok_with": {}
 },
@@ -4287,14 +4982,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-27.19,
-63.254,
-116.8
+30.874,
+7.5,
+111.1
 ],
 "size": [
-8.2,
-2.7,
-3.6
+43.348,
+3.4,
+1.2
 ],
 "ok_with": {}
 },
@@ -4303,14 +4998,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-27.19,
-71.904,
-116.8
+38.799,
+8.151,
+114.95
 ],
 "size": [
-8.2,
-5.4,
-3.6
+59.198,
+2.097,
+0.1
 ],
 "ok_with": {}
 },
@@ -4319,14 +5014,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-27.19,
-80.554,
-116.8
+45.85,
+6.451,
+114.95
 ],
 "size": [
-8.2,
-2.7,
-3.6
+73.3,
+1.303,
+0.1
 ],
 "ok_with": {}
 },
@@ -4335,14 +5030,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-25.822,
-29.5,
-113.5
+22.303,
+70.84,
+109.75
 ],
 "size": [
-0.956,
-3.4,
-3.0
+20.405,
+0.88,
+1.5
 ],
 "ok_with": {}
 },
@@ -4351,14 +5046,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-30.19,
-66.904,
-115.75
+22.57,
+72.28,
+109.75
 ],
 "size": [
-2.2,
-4.6,
-5.7
+20.941,
+2.0,
+1.5
 ],
 "ok_with": {}
 },
@@ -4367,14 +5062,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-30.19,
-76.904,
-115.75
+22.838,
+74.28,
+109.75
 ],
 "size": [
-2.2,
-4.6,
-5.7
+21.477,
+2.0,
+1.5
 ],
 "ok_with": {}
 },
@@ -4383,14 +5078,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-49.364,
-19.893,
-112.525
+23.107,
+76.28,
+109.75
 ],
 "size": [
-20.529,
-12.813,
-1.65
+22.013,
+2.0,
+1.5
 ],
 "ok_with": {}
 },
@@ -4399,14 +5094,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-58.415,
-16.187,
-114.125
+23.375,
+78.28,
+109.75
 ],
 "size": [
-38.629,
-4.6,
-1.55
+22.549,
+2.0,
+1.5
 ],
 "ok_with": {}
 },
@@ -4415,14 +5110,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-67.55,
-9.744,
-112.525
+23.643,
+79.44,
+109.75
 ],
 "size": [
-56.9,
-7.487,
-1.65
+23.085,
+0.32,
+1.5
 ],
 "ok_with": {}
 },
@@ -4431,14 +5126,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-67.55,
-9.944,
-114.125
+32.324,
+7.5,
+109.75
 ],
 "size": [
-56.9,
-7.887,
-1.55
+40.448,
+9.2,
+1.5
 ],
 "ok_with": {}
 },
@@ -4447,14 +5142,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-67.55,
-22.393,
-114.125
+35.48,
+22.045,
+113.45
 ],
 "size": [
-56.9,
-7.813,
-1.55
+0.841,
+3.4,
+2.9
 ],
 "ok_with": {}
 },
@@ -4463,14 +5158,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-67.6,
-53.5,
-113.5
+58.779,
+22.045,
+114.95
 ],
 "size": [
-56.8,
+47.441,
 3.4,
-3.0
+0.1
 ],
 "ok_with": {}
 },
@@ -4479,14 +5174,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-63.0,
-50.5,
-109.75
+41.087,
+24.115,
+110.35
 ],
 "size": [
-44.8,
-0.2,
-1.5
+9.255,
+2.059,
+2.7
 ],
 "ok_with": {}
 },
@@ -4495,14 +5190,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-68.3,
-53.5,
-111.25
+44.504,
+21.015,
+110.35
 ],
 "size": [
-55.4,
-6.2,
-1.5
+16.089,
+4.141,
+2.7
 ],
 "ok_with": {}
 },
@@ -4511,14 +5206,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-68.3,
-53.6,
-109.75
+59.654,
+79.483,
+112.0
 ],
 "size": [
-55.4,
-6.0,
-1.5
+45.691,
+0.406,
+6.0
 ],
 "ok_with": {}
 },
@@ -4527,14 +5222,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-49.178,
-29.5,
-113.5
+42.407,
+24.693,
+111.85
 ],
 "size": [
-0.956,
-3.4,
-3.0
+6.614,
+3.214,
+0.3
 ],
 "ok_with": {}
 },
@@ -4543,14 +5238,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-54.165,
-26.35,
-110.5
+43.107,
+25.393,
+113.45
 ],
 "size": [
-10.929,
-0.1,
-3.0
+8.014,
+1.814,
+2.9
 ],
 "ok_with": {}
 },
@@ -4559,14 +5254,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-54.165,
-27.05,
-112.675
+45.824,
+12.543,
+111.85
 ],
 "size": [
-10.929,
-1.5,
-1.35
+13.448,
+21.086,
+0.3
 ],
 "ok_with": {}
 },
@@ -4575,13 +5270,13 @@
 "group": "printed",
 "shape": "box",
 "at": [
-54.165,
-34.044,
+45.824,
+13.243,
 112.675
 ],
 "size": [
-10.929,
-5.687,
+13.448,
+22.486,
 1.35
 ],
 "ok_with": {}
@@ -4591,14 +5286,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-54.165,
-34.743,
-110.5
+53.749,
+9.403,
+114.125
 ],
 "size": [
-10.929,
-4.287,
-3.0
+29.298,
+4.6,
+1.55
 ],
 "ok_with": {}
 },
@@ -4607,14 +5302,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-63.215,
-34.187,
-114.175
+60.8,
+4.551,
+114.125
 ],
 "size": [
-29.029,
-4.6,
-1.65
+43.4,
+5.103,
+1.55
 ],
 "ok_with": {}
 },
@@ -4623,14 +5318,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-67.05,
-45.05,
-109.75
+60.8,
+18.095,
+114.125
 ],
 "size": [
-36.7,
-7.3,
-1.5
+43.4,
+12.783,
+1.55
 ],
 "ok_with": {}
 },
@@ -4639,14 +5334,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-68.5,
-46.0,
-112.75
+45.064,
+53.968,
+113.5
 ],
 "size": [
-39.6,
-3.4,
-4.5
+3.445,
+1.375,
+3.0
 ],
 "ok_with": {}
 },
@@ -4655,14 +5350,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-72.35,
-27.05,
-114.175
+48.796,
+52.28,
+113.5
 ],
 "size": [
-47.3,
-1.5,
-1.65
+10.909,
+2.0,
+3.0
 ],
 "ok_with": {}
 },
@@ -4671,14 +5366,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-72.35,
-31.544,
-114.175
+52.528,
+51.267,
+113.5
 ],
 "size": [
-47.3,
-0.687,
-1.65
+18.373,
+0.025,
+3.0
 ],
 "ok_with": {}
 },
@@ -4687,14 +5382,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-72.35,
-40.394,
-114.175
+63.386,
+78.28,
+112.0
 ],
 "size": [
-47.3,
-7.813,
-1.65
+38.227,
+2.0,
+6.0
 ],
 "ok_with": {}
 },
@@ -4703,14 +5398,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-72.35,
-39.144,
-109.75
+45.764,
+54.28,
+110.5
 ],
 "size": [
-47.3,
-4.513,
-1.5
+2.045,
+2.0,
+3.0
 ],
 "ok_with": {}
 },
@@ -4719,14 +5414,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-72.35,
-40.593,
-111.925
+49.495,
+52.28,
+110.5
 ],
 "size": [
-47.3,
-7.413,
-2.85
+9.509,
+2.0,
+3.0
 ],
 "ok_with": {}
 },
@@ -4735,14 +5430,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-72.35,
-48.2,
-112.75
+53.227,
+50.567,
+110.5
 ],
 "size": [
-47.3,
-1.0,
-4.5
+16.973,
+1.425,
+3.0
 ],
 "ok_with": {}
 },
@@ -4751,13 +5446,13 @@
 "group": "printed",
 "shape": "box",
 "at": [
-56.343,
-29.5,
+50.624,
+28.819,
 112.675
 ],
 "size": [
-6.573,
-3.4,
+3.848,
+1.867,
 1.35
 ],
 "ok_with": {}
@@ -4767,14 +5462,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-74.528,
-29.5,
-114.175
+50.624,
+29.52,
+110.5
 ],
 "size": [
-42.944,
-3.4,
-1.65
+3.848,
+0.467,
+3.0
 ],
 "ok_with": {}
 },
@@ -4783,14 +5478,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-57.043,
-29.5,
-110.5
+53.799,
+37.428,
+111.175
 ],
 "size": [
-5.173,
-6.2,
-3.0
+10.198,
+15.35,
+4.35
 ],
 "ok_with": {}
 },
@@ -4799,14 +5494,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-72.94,
-66.904,
-115.75
+60.55,
+45.852,
+109.75
 ],
 "size": [
-2.1,
-4.6,
-5.7
+23.7,
+1.497,
+1.5
 ],
 "ok_with": {}
 },
@@ -4815,14 +5510,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-72.94,
-76.904,
-115.75
+62.0,
+42.0,
+114.175
 ],
 "size": [
-2.1,
-4.6,
-5.7
+26.6,
+3.4,
+1.65
 ],
 "ok_with": {}
 },
@@ -4831,14 +5526,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-75.99,
-63.254,
-116.8
+65.6,
+34.093,
+114.175
 ],
 "size": [
-8.2,
-2.7,
-3.6
+33.8,
+12.414,
+1.65
 ],
 "ok_with": {}
 },
@@ -4847,14 +5542,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-75.99,
-71.904,
-116.8
+65.6,
+46.2,
+114.175
 ],
 "size": [
-8.2,
-5.4,
-3.6
+33.8,
+5.0,
+1.65
 ],
 "ok_with": {}
 },
@@ -4863,14 +5558,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-75.99,
-80.554,
-116.8
+65.6,
+46.901,
+111.925
 ],
 "size": [
-8.2,
-2.7,
-3.6
+33.8,
+3.597,
+2.85
 ],
 "ok_with": {}
 },
@@ -4879,14 +5574,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-83.945,
-63.104,
-113.95
+65.6,
+47.65,
+109.75
 ],
 "size": [
-24.11,
-3.0,
-2.1
+33.8,
+2.1,
+1.5
 ],
 "ok_with": {}
 },
@@ -4895,14 +5590,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-83.945,
-71.904,
-110.95
+51.531,
+26.186,
+112.675
 ],
 "size": [
-24.11,
-20.6,
-3.9
+2.034,
+3.4,
+1.35
 ],
 "ok_with": {}
 },
@@ -4911,14 +5606,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-83.945,
-71.904,
-113.95
+66.507,
+26.186,
+114.175
 ],
 "size": [
-24.11,
-5.4,
-2.1
+31.986,
+3.4,
+1.65
 ],
 "ok_with": {}
 },
@@ -4927,14 +5622,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-83.945,
-80.704,
-113.95
+67.118,
+76.28,
+112.0
 ],
 "size": [
-24.11,
-3.0,
-2.1
+30.763,
+2.0,
+6.0
 ],
 "ok_with": {}
 },
@@ -4943,14 +5638,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-77.279,
-16.187,
-117.025
+52.231,
+26.186,
+110.5
 ],
 "size": [
-0.9,
-4.6,
-4.05
+0.634,
+6.2,
+3.0
 ],
 "ok_with": {}
 },
@@ -4959,14 +5654,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-77.279,
-34.187,
-117.025
+70.85,
+74.28,
+112.0
 ],
 "size": [
-0.9,
-4.6,
-4.05
+23.299,
+2.0,
+6.0
 ],
 "ok_with": {}
 },
@@ -4975,14 +5670,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-80.579,
-13.537,
-117.025
+74.583,
+72.28,
+112.0
 ],
 "size": [
-7.5,
-0.7,
-4.05
+15.834,
+2.0,
+6.0
 ],
 "ok_with": {}
 },
@@ -4991,14 +5686,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-80.579,
-16.187,
-119.65
+68.048,
+9.403,
+117.025
 ],
 "size": [
-7.5,
-6.0,
-1.2
+0.7,
+4.6,
+4.05
 ],
 "ok_with": {}
 },
@@ -5007,13 +5702,13 @@
 "group": "printed",
 "shape": "box",
 "at": [
-80.579,
-18.837,
+70.698,
+6.778,
 117.025
 ],
 "size": [
-7.5,
-0.7,
+6.0,
+0.65,
 4.05
 ],
 "ok_with": {}
@@ -5023,14 +5718,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-80.579,
-31.537,
-117.025
+70.698,
+9.428,
+119.65
 ],
 "size": [
-7.5,
-0.7,
-4.05
+6.0,
+5.95,
+1.2
 ],
 "ok_with": {}
 },
@@ -5039,14 +5734,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-80.579,
-34.187,
-119.65
+70.698,
+12.053,
+117.025
 ],
 "size": [
-7.5,
 6.0,
-1.2
+0.7,
+4.05
 ],
 "ok_with": {}
 },
@@ -5055,14 +5750,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-80.579,
-36.837,
-117.025
+70.949,
+41.252,
+109.75
 ],
 "size": [
-7.5,
-0.7,
-4.05
+2.902,
+7.703,
+1.5
 ],
 "ok_with": {}
 },
@@ -5071,14 +5766,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-79.34,
-66.904,
-116.8
+72.399,
+42.0,
+111.925
 ],
 "size": [
-1.5,
-4.6,
-3.6
+5.802,
+3.4,
+2.85
 ],
 "ok_with": {}
 },
@@ -5087,14 +5782,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-79.34,
-76.904,
-116.8
+75.999,
+33.576,
+109.75
 ],
 "size": [
-1.5,
-4.6,
-3.6
+13.002,
+7.647,
+1.5
 ],
 "ok_with": {}
 },
@@ -5103,14 +5798,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-87.295,
-66.904,
-113.95
+75.999,
+35.026,
+111.925
 ],
 "size": [
-17.41,
-4.6,
-2.1
+13.002,
+10.547,
+2.85
 ],
 "ok_with": {}
 },
@@ -5119,14 +5814,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-87.295,
-76.904,
-113.95
+75.999,
+44.401,
+111.925
 ],
 "size": [
-17.41,
-4.6,
-2.1
+13.002,
+1.403,
+2.85
 ],
 "ok_with": {}
 },
@@ -5135,14 +5830,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-83.329,
-16.187,
-117.025
+71.107,
+51.12,
+113.95
 ],
 "size": [
-2.0,
-4.6,
-4.05
+2.786,
+0.319,
+2.1
 ],
 "ok_with": {}
 },
@@ -5151,14 +5846,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-83.329,
-34.187,
-117.025
+76.107,
+50.12,
+113.95
 ],
 "size": [
-2.0,
-4.6,
-4.05
+12.786,
+1.681,
+2.1
 ],
 "ok_with": {}
 },
@@ -5167,14 +5862,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-89.165,
-16.187,
-114.175
+76.107,
+50.28,
+110.95
 ],
 "size": [
-13.671,
-4.6,
-1.65
+12.786,
+2.0,
+3.9
 ],
 "ok_with": {}
 },
@@ -5183,14 +5878,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-89.165,
-34.187,
-114.175
+71.375,
+52.28,
+113.95
 ],
 "size": [
-13.671,
-4.6,
-1.65
+2.25,
+2.0,
+2.1
 ],
 "ok_with": {}
 },
@@ -5199,14 +5894,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-89.514,
-16.687,
-111.175
+76.375,
+52.28,
+110.95
 ],
 "size": [
-12.971,
-6.4,
-4.35
+12.25,
+2.0,
+3.9
 ],
 "ok_with": {}
 },
@@ -5215,14 +5910,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-89.514,
-33.687,
-111.175
+71.643,
+54.28,
+113.95
 ],
 "size": [
-12.971,
-6.4,
-4.35
+1.714,
+2.0,
+2.1
 ],
 "ok_with": {}
 },
@@ -5231,14 +5926,14 @@
 "group": "printed",
 "shape": "box",
 "at": [
-93.85,
-46.0,
-112.75
+76.643,
+54.28,
+110.95
 ],
 "size": [
-4.3,
-3.4,
-4.5
+11.714,
+2.0,
+3.9
 ],
 "ok_with": {}
 },
@@ -5247,24 +5942,442 @@
 "group": "printed",
 "shape": "box",
 "at": [
-95.3,
-46.0,
+71.911,
+55.421,
+113.95
+],
+"size": [
+1.178,
+0.281,
+2.1
+],
+"ok_with": {}
+},
+{
+"name": "top:109",
+"group": "printed",
+"shape": "box",
+"at": [
+76.911,
+56.28,
+110.95
+],
+"size": [
+11.178,
+2.0,
+3.9
+],
+"ok_with": {}
+},
+{
+"name": "top:110",
+"group": "printed",
+"shape": "box",
+"at": [
+76.911,
+56.421,
+113.95
+],
+"size": [
+11.178,
+1.719,
+2.1
+],
+"ok_with": {}
+},
+{
+"name": "top:111",
+"group": "printed",
+"shape": "box",
+"at": [
+77.179,
+58.28,
+112.0
+],
+"size": [
+10.642,
+2.0,
+6.0
+],
+"ok_with": {}
+},
+{
+"name": "top:112",
+"group": "printed",
+"shape": "box",
+"at": [
+73.741,
+60.95,
+113.95
+],
+"size": [
+2.694,
+0.66,
+2.1
+],
+"ok_with": {}
+},
+{
+"name": "top:113",
+"group": "printed",
+"shape": "box",
+"at": [
+77.447,
+59.95,
+113.95
+],
+"size": [
+10.106,
+1.34,
+2.1
+],
+"ok_with": {}
+},
+{
+"name": "top:114",
+"group": "printed",
+"shape": "box",
+"at": [
+77.447,
+60.28,
+110.95
+],
+"size": [
+10.106,
+2.0,
+3.9
+],
+"ok_with": {}
+},
+{
+"name": "top:115",
+"group": "printed",
+"shape": "box",
+"at": [
+74.009,
+62.28,
+113.95
+],
+"size": [
+2.158,
+2.0,
+2.1
+],
+"ok_with": {}
+},
+{
+"name": "top:116",
+"group": "printed",
+"shape": "box",
+"at": [
+77.715,
+62.28,
+110.95
+],
+"size": [
+9.57,
+2.0,
+3.9
+],
+"ok_with": {}
+},
+{
+"name": "top:117",
+"group": "printed",
+"shape": "box",
+"at": [
+73.348,
+9.403,
+117.025
+],
+"size": [
+0.7,
+4.6,
+4.05
+],
+"ok_with": {}
+},
+{
+"name": "top:118",
+"group": "printed",
+"shape": "box",
+"at": [
+77.749,
+9.403,
+114.175
+],
+"size": [
+9.502,
+4.6,
+1.65
+],
+"ok_with": {}
+},
+{
+"name": "top:119",
+"group": "printed",
+"shape": "box",
+"at": [
+74.277,
+64.25,
+113.95
+],
+"size": [
+1.622,
+1.94,
+2.1
+],
+"ok_with": {}
+},
+{
+"name": "top:120",
+"group": "printed",
+"shape": "box",
+"at": [
+77.983,
+64.28,
+110.95
+],
+"size": [
+9.034,
+2.0,
+3.9
+],
+"ok_with": {}
+},
+{
+"name": "top:121",
+"group": "printed",
+"shape": "box",
+"at": [
+77.983,
+65.25,
+113.95
+],
+"size": [
+9.034,
+0.06,
+2.1
+],
+"ok_with": {}
+},
+{
+"name": "top:122",
+"group": "printed",
+"shape": "box",
+"at": [
+78.251,
+66.28,
+112.0
+],
+"size": [
+8.499,
+2.0,
+6.0
+],
+"ok_with": {}
+},
+{
+"name": "top:123",
+"group": "printed",
+"shape": "box",
+"at": [
+78.315,
+70.28,
+112.0
+],
+"size": [
+8.37,
+2.0,
+6.0
+],
+"ok_with": {}
+},
+{
+"name": "top:124",
+"group": "printed",
+"shape": "box",
+"at": [
+78.505,
+68.28,
+112.0
+],
+"size": [
+7.99,
+2.0,
+6.0
+],
+"ok_with": {}
+},
+{
+"name": "top:125",
+"group": "printed",
+"shape": "box",
+"at": [
+79.174,
+15.877,
+111.175
+],
+"size": [
+6.652,
+27.753,
+4.35
+],
+"ok_with": {}
+},
+{
+"name": "top:126",
+"group": "printed",
+"shape": "box",
+"at": [
+79.8,
+53.261,
+113.95
+],
+"size": [
+5.4,
+4.6,
+2.1
+],
+"ok_with": {}
+},
+{
+"name": "top:127",
+"group": "printed",
+"shape": "box",
+"at": [
+80.6,
+42.0,
+112.75
+],
+"size": [
+3.8,
+3.4,
+4.5
+],
+"ok_with": {}
+},
+{
+"name": "top:128",
+"group": "printed",
+"shape": "box",
+"at": [
+81.094,
+62.92,
+113.95
+],
+"size": [
+2.812,
+4.6,
+2.1
+],
+"ok_with": {}
+},
+{
+"name": "top:129",
+"group": "printed",
+"shape": "box",
+"at": [
+82.05,
+42.0,
 109.75
 ],
 "size": [
-1.4,
+0.9,
 9.2,
 1.5
 ],
 "ok_with": {}
 },
 {
+"name": "top:lip l",
+"group": "printed",
+"shape": "box",
+"at": [
+53.273,
+18.103,
+111.25
+],
+"size": [
+1.45,
+23.3,
+1.0
+],
+"ok_with": {
+"top": "printed in one piece with the wheel"
+}
+},
+{
+"name": "top:lip r",
+"group": "printed",
+"shape": "box",
+"at": [
+75.123,
+18.103,
+111.25
+],
+"size": [
+1.45,
+23.3,
+1.0
+],
+"ok_with": {
+"top": "printed in one piece with the wheel"
+}
+},
+{
+"name": "top:servo boss a",
+"group": "printed",
+"shape": "box",
+"at": [
+75.901,
+58.142,
+116.8
+],
+"size": [
+8.0,
+20,
+3.6
+],
+"rot": [
+0,
+0,
+165
+],
+"ok_with": {
+"top": "printed in one piece with the wheel"
+}
+},
+{
+"name": "top:servo boss b",
+"group": "printed",
+"shape": "box",
+"at": [
+29.295,
+70.63,
+116.8
+],
+"size": [
+6.5,
+16,
+3.6
+],
+"rot": [
+0,
+0,
+165
+],
+"ok_with": {
+"top": "printed in one piece with the wheel"
+}
+},
+{
 "name": "board 0 screw",
 "group": "fastener",
 "shape": "cyl",
 "at": [
-80.029,
-16.187,
+70.698,
+9.403,
 114.75
 ],
 "d": 3,
@@ -5272,7 +6385,6 @@
 "axis": "z",
 "ok_with": {
 "as5600 board": "through the board's mounting hole",
-"sensor plug": "screw beside the soldered lead",
 "board 0 insert": "screw threads into its heat-set insert"
 }
 },
@@ -5281,8 +6393,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-80.029,
-16.187,
+70.698,
+9.403,
 110.25
 ],
 "d": 5.5,
@@ -5297,57 +6409,8 @@
 "group": "fastener",
 "shape": "tube",
 "at": [
-80.029,
-16.187,
-116.2
-],
-"d": 4.6,
-"len": 5.7,
-"axis": "z",
-"hole": 3,
-"ok_with": {}
-},
-{
-"name": "board 1 screw",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-80.029,
-34.187,
-114.75
-],
-"d": 3,
-"len": 6.0,
-"axis": "z",
-"ok_with": {
-"as5600 board": "through the board's mounting hole",
-"sensor plug": "screw beside the soldered lead",
-"board 1 insert": "screw threads into its heat-set insert"
-}
-},
-{
-"name": "board 1 head",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-80.029,
-34.187,
-110.25
-],
-"d": 5.5,
-"len": 3.0,
-"axis": "z",
-"ok_with": {
-"board 1 screw": "head and shank are one screw"
-}
-},
-{
-"name": "board 1 insert",
-"group": "fastener",
-"shape": "tube",
-"at": [
-80.029,
-34.187,
+70.698,
+9.403,
 116.2
 ],
 "d": 4.6,
@@ -5361,8 +6424,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-12,
-12,
+7.5,
+7.5,
 110.0
 ],
 "d": 3,
@@ -5378,8 +6441,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-12,
-12,
+7.5,
+7.5,
 116.5
 ],
 "d": 5.5,
@@ -5394,8 +6457,8 @@
 "group": "fastener",
 "shape": "tube",
 "at": [
-12,
-12,
+7.5,
+7.5,
 107.65
 ],
 "d": 4.6,
@@ -5411,8 +6474,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-12,
-62,
+7.5,
+75,
 110.0
 ],
 "d": 3,
@@ -5428,8 +6491,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-12,
-62,
+7.5,
+75,
 116.5
 ],
 "d": 5.5,
@@ -5444,8 +6507,8 @@
 "group": "fastener",
 "shape": "tube",
 "at": [
-12,
-62,
+7.5,
+75,
 107.65
 ],
 "d": 4.6,
@@ -5461,8 +6524,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-90,
-46,
+77,
+42,
 110.0
 ],
 "d": 3,
@@ -5478,8 +6541,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-90,
-46,
+77,
+42,
 116.5
 ],
 "d": 5.5,
@@ -5494,8 +6557,8 @@
 "group": "fastener",
 "shape": "tube",
 "at": [
-90,
-46,
+77,
+42,
 107.65
 ],
 "d": 4.6,
@@ -5534,6 +6597,11 @@
 ],
 "flats": 38,
 "len": 100,
+"rot": [
+0,
+0,
+45
+],
 "ok_with": {}
 },
 {
@@ -5557,8 +6625,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-37.5,
-53.5,
+41.641,
+52.955,
 116.0
 ],
 "d": 3,
@@ -5573,8 +6641,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-37.5,
-53.5,
+41.641,
+52.955,
 110.5
 ],
 "d": 5.5,
@@ -5589,8 +6657,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-23.644,
-29.5,
+33.359,
+22.045,
 116.0
 ],
 "d": 3,
@@ -5605,8 +6673,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-23.644,
-29.5,
+33.359,
+22.045,
 110.5
 ],
 "d": 5.5,
@@ -5621,8 +6689,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-51.356,
-29.5,
+48.814,
+26.186,
 116.0
 ],
 "d": 3,
@@ -5637,8 +6705,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-51.356,
-29.5,
+48.814,
+26.186,
 110.5
 ],
 "d": 5.5,
@@ -5653,8 +6721,8 @@
 "group": "shaft",
 "shape": "cyl",
 "at": [
-61.59,
-71.904,
+61.895,
+61.895,
 106.4
 ],
 "d": 6,
@@ -5671,8 +6739,8 @@
 "group": "shaft",
 "shape": "cyl",
 "at": [
-61.59,
-71.904,
+61.895,
+61.895,
 109.25
 ],
 "d": 12,
@@ -5687,14 +6755,19 @@
 "group": "servo",
 "shape": "box",
 "at": [
-51.59,
-71.904,
+52.236,
+64.483,
 129.0
 ],
 "size": [
-40.0,
-20.0,
+40,
+20,
 38.0
+],
+"rot": [
+0,
+0,
+165
 ],
 "ok_with": {}
 },
@@ -5703,15 +6776,16 @@
 "group": "gear",
 "shape": "cyl",
 "at": [
-61.59,
-71.904,
+61.895,
+61.895,
 104.75
 ],
-"d": 51.0,
+"d": 39.0,
 "len": 7.5,
 "axis": "z",
 "ok_with": {
-"servo horn": "horn sits in a pocket in the pinion's top face"
+"servo horn": "horn sits in a pocket in the pinion's top face",
+"neck gear": "gear teeth in mesh"
 }
 },
 {
@@ -5719,8 +6793,8 @@
 "group": "shaft",
 "shape": "cyl",
 "at": [
-61.59,
-71.904,
+61.895,
+61.895,
 107.25
 ],
 "d": 20,
@@ -5733,8 +6807,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-61.59,
-71.904,
+61.895,
+61.895,
 105.0
 ],
 "d": 3,
@@ -5752,8 +6826,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-61.59,
-71.904,
+61.895,
+61.895,
 101.9
 ],
 "d": 5.8,
@@ -5772,14 +6846,19 @@
 "group": "fastener",
 "shape": "box",
 "at": [
-28.09,
-71.904,
+74.935,
+58.401,
 120.0
 ],
 "size": [
-7.0,
-20.0,
+7,
+20,
 2.8
+],
+"rot": [
+0,
+0,
+165
 ],
 "ok_with": {
 "servo case": "ears are part of the servo"
@@ -5790,17 +6869,56 @@
 "group": "fastener",
 "shape": "box",
 "at": [
-75.09,
-71.904,
+29.537,
+70.566,
 120.0
 ],
 "size": [
-7.0,
-20.0,
+7,
+20,
 2.8
+],
+"rot": [
+0,
+0,
+165
 ],
 "ok_with": {
 "servo case": "ears are part of the servo"
+}
+},
+{
+"name": "top:ear pin 0",
+"group": "printed",
+"shape": "cyl",
+"at": [
+29.575,
+75.732,
+120.0
+],
+"d": 4,
+"len": 2.8,
+"axis": "z",
+"ok_with": {
+"top:servo boss b": "printed in one piece with the wheel",
+"servo ear b": "printed pin up through the ear's screw slot, in place of a screw"
+}
+},
+{
+"name": "top:ear pin 1",
+"group": "printed",
+"shape": "cyl",
+"at": [
+26.987,
+66.072,
+120.0
+],
+"d": 4,
+"len": 2.8,
+"axis": "z",
+"ok_with": {
+"top:servo boss b": "printed in one piece with the wheel",
+"servo ear b": "printed pin up through the ear's screw slot, in place of a screw"
 }
 },
 {
@@ -5808,8 +6926,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-26.79,
-66.904,
+77.388,
+62.92,
 117.4
 ],
 "d": 3,
@@ -5817,6 +6935,7 @@
 "axis": "z",
 "ok_with": {
 "servo ear a": "through the ear's slot",
+"top:servo boss a": "screw hole in the boss under the insert",
 "servo 0 insert": "screw threads into its heat-set insert"
 }
 },
@@ -5825,8 +6944,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-26.79,
-66.904,
+77.388,
+62.92,
 122.9
 ],
 "d": 5.5,
@@ -5841,23 +6960,25 @@
 "group": "fastener",
 "shape": "tube",
 "at": [
-26.79,
-66.904,
+77.388,
+62.92,
 115.75
 ],
 "d": 4.6,
 "len": 5.7,
 "axis": "z",
 "hole": 3,
-"ok_with": {}
+"ok_with": {
+"top:servo boss a": "insert melted into the boss"
+}
 },
 {
 "name": "servo 1 screw",
 "group": "fastener",
 "shape": "cyl",
 "at": [
-26.79,
-76.904,
+74.8,
+53.261,
 117.4
 ],
 "d": 3,
@@ -5865,6 +6986,7 @@
 "axis": "z",
 "ok_with": {
 "servo ear a": "through the ear's slot",
+"top:servo boss a": "screw hole in the boss under the insert",
 "servo 1 insert": "screw threads into its heat-set insert"
 }
 },
@@ -5873,8 +6995,8 @@
 "group": "fastener",
 "shape": "cyl",
 "at": [
-26.79,
-76.904,
+74.8,
+53.261,
 122.9
 ],
 "d": 5.5,
@@ -5889,125 +7011,36 @@
 "group": "fastener",
 "shape": "tube",
 "at": [
-26.79,
-76.904,
+74.8,
+53.261,
 115.75
 ],
 "d": 4.6,
 "len": 5.7,
 "axis": "z",
 "hole": 3,
-"ok_with": {}
-},
-{
-"name": "servo 2 screw",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-76.29,
-66.904,
-117.4
-],
-"d": 3,
-"len": 8.0,
-"axis": "z",
 "ok_with": {
-"servo ear b": "through the ear's slot",
-"servo 2 insert": "screw threads into its heat-set insert"
+"top:servo boss a": "insert melted into the boss"
 }
-},
-{
-"name": "servo 2 head",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-76.29,
-66.904,
-122.9
-],
-"d": 5.5,
-"len": 3.0,
-"axis": "z",
-"ok_with": {
-"servo 2 screw": "head and shank are one screw"
-}
-},
-{
-"name": "servo 2 insert",
-"group": "fastener",
-"shape": "tube",
-"at": [
-76.29,
-66.904,
-115.75
-],
-"d": 4.6,
-"len": 5.7,
-"axis": "z",
-"hole": 3,
-"ok_with": {}
-},
-{
-"name": "servo 3 screw",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-76.29,
-76.904,
-117.4
-],
-"d": 3,
-"len": 8.0,
-"axis": "z",
-"ok_with": {
-"servo ear b": "through the ear's slot",
-"servo 3 insert": "screw threads into its heat-set insert"
-}
-},
-{
-"name": "servo 3 head",
-"group": "fastener",
-"shape": "cyl",
-"at": [
-76.29,
-76.904,
-122.9
-],
-"d": 5.5,
-"len": 3.0,
-"axis": "z",
-"ok_with": {
-"servo 3 screw": "head and shank are one screw"
-}
-},
-{
-"name": "servo 3 insert",
-"group": "fastener",
-"shape": "tube",
-"at": [
-76.29,
-76.904,
-115.75
-],
-"d": 4.6,
-"len": 5.7,
-"axis": "z",
-"hole": 3,
-"ok_with": {}
 },
 {
 "name": "servo plug",
 "group": "plug",
 "shape": "box",
 "at": [
-24.09,
-71.904,
+25.673,
+71.601,
 142.3
 ],
 "size": [
-15.0,
-10.0,
-6.0
+15,
+10,
+6
+],
+"rot": [
+0,
+0,
+165
 ],
 "ok_with": {
 "servo case": "lead leaves the case"
@@ -6040,16 +7073,22 @@
 "grams": 0.6
 },
 {
-"what": "fork half -x (legs, gear housing, half neck)",
+"what": "fork half -x (legs, gear housing)",
 "kind": "printed",
 "qty": 1,
-"grams": 28
+"grams": 25
 },
 {
 "what": "fork half +x",
 "kind": "printed",
 "qty": 1,
-"grams": 27
+"grams": 24
+},
+{
+"what": "cap with neck",
+"kind": "printed",
+"qty": 1,
+"grams": 14
 },
 {
 "what": "crown pinion with sleeve",
@@ -6070,40 +7109,40 @@
 "grams": 0.5
 },
 {
+"what": "neck collar",
+"kind": "printed",
+"qty": 1,
+"grams": 1
+},
+{
 "what": "neck gear",
 "kind": "printed",
 "qty": 1,
-"grams": 8
+"grams": 7
 },
 {
 "what": "deck",
 "kind": "printed",
 "qty": 1,
-"grams": 95
+"grams": 70
 },
 {
 "what": "sensor gear with stub",
 "kind": "printed",
 "qty": 1,
-"grams": 9
-},
-{
-"what": "sensor washer",
-"kind": "printed",
-"qty": 1,
-"grams": 0.2
+"grams": 8
 },
 {
 "what": "top plate",
 "kind": "printed",
 "qty": 1,
-"grams": 45
+"grams": 35
 },
 {
 "what": "servo pinion",
 "kind": "printed",
 "qty": 1,
-"grams": 13
+"grams": 11
 },
 {
 "what": "servo horn (in the servo bag)",
@@ -6118,7 +7157,7 @@
 "qty": 1
 },
 {
-"what": "steering servo with its horn",
+"what": "steering servo",
 "kind": "bought",
 "part": "MG995-360",
 "qty": 1
@@ -6148,7 +7187,7 @@
 "qty": 2
 },
 {
-"what": "drive shaft, cut 56.5",
+"what": "drive shaft, cut 57",
 "kind": "bought",
 "part": "REV-41-1349",
 "qty": 1
@@ -6160,7 +7199,7 @@
 "qty": 1
 },
 {
-"what": "side shaft, cut 29.5",
+"what": "side shaft, cut 28.5",
 "kind": "bought",
 "part": "REV-41-1349",
 "qty": 1
@@ -6187,7 +7226,7 @@
 "what": "M3x8-SHCS",
 "kind": "fastener",
 "part": "M3x8-SHCS",
-"qty": 11
+"qty": 9
 },
 {
 "what": "M3x10-SHCS",
@@ -6199,7 +7238,7 @@
 "what": "M3x6-SHCS",
 "kind": "fastener",
 "part": "M3x6-SHCS",
-"qty": 3
+"qty": 1
 },
 {
 "what": "M3x8-CSK",
@@ -6211,7 +7250,7 @@
 "what": "M3 insert",
 "kind": "insert",
 "part": "M3x5.7-insert",
-"qty": 19
+"qty": 15
 }
 ],
 "steps": [
@@ -6227,17 +7266,18 @@
 "push the axle through both bushings",
 "push the side shaft into the crown pinion's blind bore",
 "slide a 608 down onto the pinion shoulder",
-"push spur gear onto the side shaft",
-"slide a 608 onto the spur sleeve",
-"slide a 608 onto the second spur's sleeve",
+"push a spur gear onto the side shaft",
+"press a 608 up into the cap, over the side shaft's place",
+"press a 608 up into the cap, on the neck's axis",
+"lower the cap onto the side stack: spur sleeve into its 608",
+"push the second spur gear up into the cap's middle 608",
 "set fork half -x on the bench, split face up",
 "set insert in fork half -x: fork 0",
 "set insert in fork half -x: fork 1",
 "set insert in fork half -x: fork 2",
 "set insert in fork half -x: fork 3",
 "lay wheel and axle into half -x",
-"lay the side shaft stack into half -x, rolling the crown to mesh",
-"lay the axis spur and its 608 into half -x",
+"lay the cap with its gear stacks into half -x, rails in their slots, rolling the crown to mesh",
 "close with half +x",
 "drive M3x10: fork 0",
 "drive M3x10: fork 1",
@@ -6246,44 +7286,36 @@
 "set insert in a deck standoff: top 0",
 "set insert in a deck standoff: top 1",
 "set insert in a deck standoff: top 2",
-"set insert in deck flange x0",
-"set insert in deck flange x1",
-"set insert in deck flange y0",
-"set insert in deck flange y1",
-"set insert in the sensor gear stub",
+"set insert in deck face x0",
+"set insert in deck face x1",
+"set insert in deck face y0",
+"set insert in deck face y1",
 "press the lower 6003 into the deck from below",
 "lay the inner spacer on it",
 "press the upper 6003 into the deck from above",
 "drop a 608 into the sensor seat",
-"push the sensor gear stub into that 608",
-"hold the washer under the stub",
-"drive M3x6: sensor axle",
 "press the magnet into the sensor gear (check it is diametric)",
+"push the sensor gear stub into that 608",
+"slide the collar down the neck onto its root",
 "slide deck and bearings down over the neck",
 "set insert in the neck gear",
 "slide the neck gear onto the neck, flat to flat, meshing the sensor gear",
-"drive M3x8 countersunk until its cone takes up the play: wedge",
-"set insert in a servo boss: servo 0",
-"set insert in a servo boss: servo 1",
-"set insert in a servo boss: servo 2",
-"set insert in a servo boss: servo 3",
-"set insert in a sensor boss: board 0",
-"set insert in a sensor boss: board 1",
+"push the pod up and drive M3x8 countersunk until its cone takes up the play: wedge",
+"set insert in the servo boss: servo 0",
+"set insert in the servo boss: servo 1",
+"set insert in the sensor boss: board 0",
 "seat the motor boss in the top plate, set screw toward the key hole",
 "drive M3x8 from below: motor 0",
 "drive M3x8 from below: motor 1",
 "drive M3x8 from below: motor 2",
-"lower the servo, shaft down, through its window",
+"lower the servo, shaft down, through its window, ear over the two pins",
 "drive M3x8 through the ear: servo 0",
 "drive M3x8 through the ear: servo 1",
-"drive M3x8 through the ear: servo 2",
-"drive M3x8 through the ear: servo 3",
 "push the servo's horn onto the spline",
 "push the pinion onto the horn",
 "drive M3x8 countersunk: horn",
-"hold the AS5600 board in its pocket",
+"slide the AS5600 board into its rails",
 "drive M3x6 from below: board 0",
-"drive M3x6 from below: board 1",
 "slide the drive shaft down the neck into the axis spur",
 "lower the top plate onto the standoffs: shaft into the motor, gears meshing",
 "drive M3x10: top 0",

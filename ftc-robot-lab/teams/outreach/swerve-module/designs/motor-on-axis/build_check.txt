@@ -1,2 +1,2 @@
-84 steps, 68 moves played, 19 screws checked for a driver
+77 steps, 61 moves played, 15 screws checked for a driver
 0 problems

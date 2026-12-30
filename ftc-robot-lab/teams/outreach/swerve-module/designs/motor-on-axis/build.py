@@ -17,11 +17,6 @@ c = json.loads((HERE/"design.json").read_text())
 b = json.loads((HERE/"build.json").read_text())
 A = c["axis"][0]
 S = {p["name"]: solid(p) for p in c["parts"]}
-# the neck is one tube in the design; each half of the fork carries half of it
-for n in ("neck", "neck boss"):
-    s = S.pop(n)
-    S[n] = s & (Location((A-20, A, 80)) * Box(40, 60, 100))
-    S[n+"+half"] = s & (Location((A+20, A, 80)) * Box(40, 60, 100))
 pod_fork = lambda side: [n for n in S if n.startswith("fork"+side+":")]
 
 def expand(names, groups):
@@ -29,8 +24,7 @@ def expand(names, groups):
     for n in names:
         if n.startswith("@"): out += groups[n[1:]]
         elif n == "fork+": out += pod_fork("+")
-        elif n == "neck+": out += ["neck+half", "neck boss+half"]
-        elif n in ("deck", "top"): out += [p for p in S if p.startswith(n+":")]
+        elif n in ("deck", "top", "cap"): out += [p for p in S if p.startswith(n+":")]
         else: out.append(n)
     return out
 
@@ -42,8 +36,8 @@ def vol(a, bb_a, bb_b, other):
 
 # what each sub-assembly starts with: the printed part everything else is added to
 groups = {"wheel": ["wheel", "crown gear"], "side": ["crown pinion", "crown pinion shoulder", "crown pinion sleeve"],
-          "axis": ["axis spur", "axis spur boss", "axis spur sleeve"],
-          "fork": pod_fork("-") + ["neck", "neck boss"], "deck": [p for p in S if p.startswith("deck:")],
+          "cap": [p for p in S if p.startswith("cap:")] + ["neck", "neck root a", "neck root b"],
+          "fork": pod_fork("-"), "deck": [p for p in S if p.startswith("deck:")],
           "sgear": ["sensor gear", "sensor stub"], "ngear": ["neck gear", "neck gear:hub"],
           "top": [p for p in S if p.startswith("top:")]}
 BB = {n: s.bounding_box() for n, s in S.items()}
@@ -88,9 +82,11 @@ for step in b["build"]:
         drivers += 1
         bad += [f"{step['step']}: driver hits {t}" for t in groups[into] if t not in sc["head"] and vol(drv, bd, BB[t], S[t]) > 2]
 # every printed piece made of several solids must hang together as one
-for prefix in ("fork-", "fork+", "deck", "top"):
+for prefix in ("fork-", "fork+", "cap", "deck", "top"):
     names = [n for n in S if n.startswith(prefix+":")]
-    whole = solid(next(p for p in c["parts"] if p["name"] == names[0]))
+    if prefix == "cap": names += ["neck", "neck root a", "neck root b"]
+    if prefix == "top": names = [n for n in names if not n.startswith("top:ear pin")] + [n for n in S if n.startswith("top:ear pin")]
+    whole = S[names[0]]
     whole = whole.fuse(*[S[n] for n in names[1:]])
     n = len(whole.solids())
     if n != 1:
