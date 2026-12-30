@@ -2,13 +2,16 @@
 
     python3 model.py        writes print/<piece>.stl and .step, each in its print orientation on z = 0
 
-Sizes marked "design" come from designs/ring-drive-axis-sensor (gen.py, design.md), "measured" from
-games/swerve-module/measured.md, "assumed" are neither. Three frames are used:
+Sizes marked "design" come from designs/ring-drive-axis-sensor (gen.py, design.md), "module" from its cad/
+(printed.py, layout.py), "measured" from games/swerve-module/measured.md, "assumed" are neither. The frame flange
+and ledge are cut from the module's own solids. The module's cad/ in turn imports this file for the features it
+shares (neck profile, clutch pulley, spacers, torque jaws, FZ, LEDGE_Z0, LEDGE_FACE, LUG_H): keep those names.
+Three frames are used:
   lever and pulley: Z along the neck axis, Z = 0 at the hook hole, X = the way the test pulls, Y = print up
   flange and ledge: the module's own x, y (from the robot's outer corner) and z
   torque jaws:      the pulley's frame
 """
-import math
+import math, sys
 from pathlib import Path
 from build123d import *
 
@@ -30,7 +33,7 @@ TIP_R = 7.0
 Z_RING, Z_LOW = 73.25, 84.45       # undersides of the ring's 6003 and of the lower frame 6003
 Z_UP = Z_LOW + 20
 NECK_TOP = Z_UP + 10
-GROOVE_Z0, GROOVE_Z1, GROOVE_R = 116.2, 119.3, 5.3
+GROOVE_Z0, GROOVE_Z1, GROOVE_R = 115.95, 119.55, 5.3     # module: 3.6 wide round the pinch screw
 MAG_Z0, TIP_Z = 129.5, 132.0
 MAG_D, MAG_POCKET = 6.0, 6.15
 FLAT_Y = -(NECK_R - 1.1)           # the print flat: 1.1 deep
@@ -66,25 +69,27 @@ CY, CZ = -7.4, 117.75              # the pinch screw's line, along X
 SEAT_X = 6.0                       # under its head
 SCREW_L = 16.0
 CB_W = 5.8                         # head notch width
+SEAL_R0, SEAL_R1, SEAL_DEEP = 11.3, 13.6, 0.4    # module: relief under the hub, over the upper 6003's seal
 INS_DEEP_PINCH = 5.9               # through insert: a deeper 4.2 hole would break into the bore
 
-# ---- the frame flange (design: flange 2, module coordinates)
-FX, FY = (0.0, 10.0), (86.0, 99.9)
-FZ = (118.0, 126.0)
-COL_Y = (84.0, 92.0)
-COL_Z0 = 99.0
-FS = (5.0, 94.9)                   # flange screw
+# ---- the frame joint (module: flange 2 of the fixed deck and its ledge; module coordinates)
+MODULE_CAD = Path(__file__).resolve().parents[2] / "designs" / "ring-drive-axis-sensor" / "cad"
+FX = (0.0, 10.0)
+FY1 = 99.9                         # the flange's outer face
+COL_Y = (80.0, 91.85)              # its column
+FS = (5.0, 95.4)                   # flange screw
+FZ = (118.0, 126.0)                # ledge top, seat under the screw's head (read by the module)
+COL_Z0 = 99.0                      # the column is cut off and clamped here (test only)
 FS_L = 12.0
-LUG = 2.8                          # design 3.0, moved to the corner so the insert keeps a 0.8 wall
-LUG_H = 3.0
-LEDGE_FACE = 92.0                  # the ledge's face beside the column
-LEDGE_Z0 = 106.0
-EAR_X = (-12.0, 22.0)
-EAR_Y = (88.0, 101.8)
+LUG_H = 3.0                        # read by the module
+LEDGE_FACE = 92.0                  # read by the module
+LEDGE_Z0 = 106.0                   # read by the module
+EAR_X = (-12.0, 22.0)              # test only: ears for the two cords
+EAR_Y = (88.0, 104.0)
 EAR_HOLE_X = (-6.0, 16.0)          # symmetric about the screw
 CORD_D = 6.0
 FOOT_X = (-10.0, 20.0)             # test-only clamping foot
-FOOT_Y0, FOOT_T = 45.0, 6.0
+FOOT_Y0, FOOT_T = 40.0, 6.0
 
 # ---- vise pads and torque jaws (test only)
 PAD_Z = (84.65, 114.25)
@@ -204,6 +209,7 @@ def clutch_pulley():
     s -= Solid.make_cone(BORE_R, BORE_R + 0.4, 0.4, Plane(origin=(0, 0, RIM_Z1 - 0.4)))
     outer = s.edges().filter_by(GeomType.CIRCLE).filter_by(lambda e: abs(e.radius - HUB_R) < 0.01 and abs(e.center().Z - HUB_Z0) < 0.01)
     s = chamfer(outer, 0.4)
+    s -= cyl_z(SEAL_R1, HUB_Z0 - 1, HUB_Z0 + SEAL_DEEP) - cyl_z(SEAL_R0, HUB_Z0 - 2, HUB_Z0 + SEAL_DEEP + 1)
     # slit
     s -= block((-SLIT / 2, SLIT / 2), (-20, -5.0), (HUB_Z0 - 1, RIM_Z1 + 1))
     # pinch screw: notch for the head (+X), clearance to the slit, insert from -X
@@ -214,28 +220,41 @@ def clutch_pulley():
     s += label("2", 5.5, (0, 11.2, HUB_Z1), (0, 0, 1), (1, 0, 0), height=0.4)
     return one(s, "clutch pulley")
 
-# ------------------------------------------------------------------ 3. frame flange and ledge
+# ------------------------------------------------------------------ 3. frame flange and ledge, from the module
+def _module():
+    """The module's printed.py and layout.py (they import this file again, under another name)."""
+    if str(MODULE_CAD) not in sys.path:
+        sys.path.append(str(MODULE_CAD))
+    keep, sys.dont_write_bytecode = sys.dont_write_bytecode, True
+    import layout, printed
+    sys.dont_write_bytecode = keep
+    assert layout.FLANGE_SCREWS[2] == FS, f"the module's flange 2 screw has moved to {layout.FLANGE_SCREWS[2]}"
+    return layout, printed
+
 def frame_flange():
-    fl = block(FX, FY, FZ)
-    col = block(FX, COL_Y, (COL_Z0 - FOOT_T, FZ[1]))
-    foot = block(FOOT_X, (FOOT_Y0, COL_Y[1]), (COL_Z0 - FOOT_T, COL_Z0))
-    s = fl + col + foot
-    root = [e for e in s.edges().filter_by(Axis.X) if abs(e.center().Y - COL_Y[0]) < 0.01 and abs(e.center().Z - COL_Z0) < 0.01]
-    s = fillet(root, 3.0)
-    s += block((FX[1] - LUG, FX[1]), (FY[1] - LUG, FY[1]), (FZ[0] - LUG_H, FZ[0]))
-    s -= cyl_z(M3_CLEAR / 2, 110, 130, *FS)
-    s -= Solid.make_cone(M3_CLEAR / 2, M3_CLEAR / 2 + 0.4, 0.4, Plane(origin=(FS[0], FS[1], FZ[1] - 0.4)))
+    """Flange 2 and its column, cut out of the fixed deck (screw hole, counterbore, U-shaped lug, chamfer and all),
+    with a foot added below the column to clamp to a table."""
+    _, printed = _module()
+    s = printed.deck() & block(FX, (COL_Y[0], FY1 + 1), (COL_Z0, 140))
+    s += block(FOOT_X, (FOOT_Y0, COL_Y[1]), (COL_Z0 - FOOT_T, COL_Z0))
+    s = one(s, "frame flange")
+    root = [e for e in s.edges().filter_by(Axis.X) if abs(e.center().Y - COL_Y[0]) < 0.1 and abs(e.center().Z - COL_Z0) < 0.01]
+    s = s.fillet(2.0, root)
     s += label("T3", 6.5, (5, FOOT_Y0, COL_Z0 - FOOT_T / 2), (0, -1, 0), (1, 0, 0))
     return one(s, "frame flange")
 
 def frame_ledge():
-    s = block(FX, (LEDGE_FACE, FY[1]), (LEDGE_Z0, FZ[0]))
+    """The module's ledge under flange 2, with two ears for the cords."""
+    layout, printed = _module()
+    s = printed.ledge(2)
     for x in ((EAR_X[0], FX[0]), (FX[1], EAR_X[1])):
         s += block(x, EAR_Y, (LEDGE_Z0, FZ[0]))
-    s -= cyl_z(INSERT_D / 2, FZ[0] - INSERT_DEEP, FZ[0] + 1, *FS)
-    s -= Solid.make_cone(INSERT_D / 2, INSERT_D / 2 + 0.3, 0.3, Plane(origin=(FS[0], FS[1], FZ[0] - 0.3)))
-    c = 0.15
-    s -= block((FX[1] - LUG - c, FX[1]), (FY[1] - LUG - c, FY[1] + 1), (FZ[0] - LUG_H - 0.2, FZ[0] + 1))
+    g = layout.FREE                                          # the ears must not fill the lug's notch again
+    for x0, x1, y0, y1 in layout.LUGS[2]:
+        low = y0 - g
+        if low - LEDGE_FACE < 0.8:                           # the module's notch leaves a 0.05 skin on the face: open it
+            low = LEDGE_FACE - 1
+        s -= block((x0 - g, x1 + g), (low, y1 + g), (FZ[0] - LUG_H - 0.2, FZ[0] + 1))
     for x in EAR_HOLE_X:
         s -= cyl_z(CORD_D / 2, LEDGE_Z0 - 1, FZ[0] + 1, x, FS[1])
         for z, d in ((LEDGE_Z0, 1), (FZ[0], -1)):
