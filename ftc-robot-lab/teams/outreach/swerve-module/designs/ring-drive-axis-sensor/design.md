@@ -96,8 +96,10 @@ The flat is not in the solids; it takes 0.6 % off the neck for a sideways hit.
 
 ## Print first
 
+Files and steps: [cad/test-pieces](../../cad/test-pieces/README.md).
+
 1. **Neck lever.** One print, printed like the fork (lying, same flat and support): the neck from the foot to its top (groove and clamp seat included) with core hole, and below the foot a 20 x 17 bar reaching 84.5 under the lower bearing seat, with a hook hole at its end. Put both real 6003s and the spacer on, and grip their outer races in a vise between wood. Push the core in. Pull the hole with the luggage scale, square to the neck and level with the bed face. **Pass:** holds 33 kg (325 N = 250 x 1.3) for 10 s with no crack or whitening and comes back within 2 mm. Then pull to break: 46 kg (455 N) would meet the 350 target; about 34 kg is expected.
-2. **Clutch pulley** (the real part), clamped on print 1 before breaking it, lever in the vise. Loop the steering belt round the pulley and pull both ends together with the scale. Tighten until it slips at 18 kg (1.7 N m). **Pass:** 20 slips stay within 15 to 21 kg, and after a week it still holds 15 kg.
+2. **Clutch pulley** (the real part), clamped on print 1 before breaking it, lever in the vise. Turn it with the toothed arm, 100 mm from the axis. Tighten until it slips at 1.73 kg (1.7 N m). **Pass:** 20 slips stay within 1.43 to 2.01 kg, and after a week it still holds 1.43 kg. (Pulling both ends of a belt loop, as first written, puts no torque on the pulley.)
 3. **Frame flange.** Flange 2 with its column, printed like the deck (top down), screwed to a ledge block with the insert. Hang weights from the column. **Pass:** no visible gap at 46 kg (452 N), no crack at 60 kg.
 
 ## Unproven, worst first
