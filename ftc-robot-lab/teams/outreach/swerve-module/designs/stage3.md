@@ -25,3 +25,5 @@ The order at the top holds when any one weight is halved: `motor-on-axis` stays 
 **The winner's open problems:** the neck (280 N, but 215 to 230 with a 1.3 stress factor, against 250), the axle at a hard drop, no give in a snag, the sensor lead's way out, and 230 mm of height.
 
 Data: [scores.json](scores.json), [counts.json](counts.json), [judged.md](judged.md), [second_look.md](second_look.md).
+
+**The coach's choice (2026-12-30):** go on with `ring-drive-axis-sensor`. It isn't the highest score; the coach likes it and wants to see it built. The scores stay as they are.
