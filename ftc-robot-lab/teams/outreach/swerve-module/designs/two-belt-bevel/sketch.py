@@ -1,6 +1,7 @@
 import json, math, sys
-sys.path.insert(0, '/home/user/hondar-kutxa/ftc-robot-lab/games/swerve-module')
-F='/home/user/hondar-kutxa/ftc-robot-lab/teams/outreach/swerve-module/designs/two-belt-bevel/'
+sys.path.insert(0, __file__.rsplit('/teams/',1)[0]+'/games/swerve-module')
+from pathlib import Path
+F=str(Path(__file__).resolve().parent)+'/'
 d=json.load(open(F+'design.json')); P=d['parts']; A=d['axis'][0]
 S=5.0
 col={'motor':'#8a8f98','motor_boss':'#8a8f98','servo':'#3b6fb6','servo_ear':'#3b6fb6','servo_spline':'#3b6fb6','sensor':'#1a7f37','magnet':'#c22','wheel':'#444','bearing':'#e8a33d','shaft':'#111','gear':'#7b4fb0','belt':'#d4483b','printed':'#bfd3c1','plug':'#ddd','fastener':'#999'}
@@ -37,9 +38,9 @@ o.append(f'<line x1="{X1(-8)}" y1="{Y1(0)}" x2="{X1(105)}" y2="{Y1(0)}" stroke="
 o.append(f'<line x1="{X1(0)}" y1="{Y1(0)}" x2="{X1(0)}" y2="{Y1(155)}" stroke="#888" stroke-dasharray="4 4"/><line x1="{X1(100)}" y1="{Y1(0)}" x2="{X1(100)}" y2="{Y1(155)}" stroke="#888" stroke-dasharray="4 4"/>')
 def lab(x,y,t,tx,ty):
     return f'<line x1="{x}" y1="{y}" x2="{tx-4}" y2="{ty-5}" stroke="#555" stroke-width="0.7"/><text x="{tx}" y="{ty}">{t}</text>'
-for y,z,t,tz in [(A,148,'top belt, 40T centre pulley',157),(A,137.5,'608 in deck',143),(A,129,'26T steering pulley on neck',130),(A+13,118,'6003 neck bearing',117),(A+13,111,'30T sensor gear on pod head',105),(A+9,105,'608 in pod head',93),(A,93,'12T pinion (bevel)',81),(A+10,70,'20T crown on cross spool',68),(A+18,55,'pod belt 160',55),(A+14,40,'40T pulley, part of wheel',42),(A,30,'5 hex dead axle, 2 x 608',20)]:
+for y,z,t,tz in [(A,149,'top belt, 40T centre pulley',157),(A,138.5,'608 in deck',144),(A,130,'32T steering pulley, clamps the 6003',132),(A+17,124.5,'top ring holds 6003 and sensor 608',121),(A+14,118,'6003 neck bearing',110),(A+10,109.5,'30T sensor gear on turntable',99),(A+30,104,'disc r 35.7, 0.25 gap',88),(A,92,'12T pinion (bevel)',77),(A+9,70,'20T crown on cross spool',66),(A+26,58,'M3x50 tie (beside the section)',55),(A+18,45,'pod belt 160, 22:44',44),(A+17,28,'608 inside the 44T pulley',33),(A-9,30,'5 hex dead axle, 608, sleeve',22)]:
     o.append(lab(X1(y),Y1(z),f'{t} (z {z:g})',X1(108),Y1(tz)))
-o.append(f'<text x="{X1(0)}" y="915">outer edge y=0 ... 100 mm square ... y=100; axis at {A:g}; wheel dia {d["wheel"]["d"]}; floor z=0; top z=151</text>')
+o.append(f'<text x="{X1(0)}" y="915">outer edge y=0 ... 100 mm square ... y=100; axis at {A:g}; wheel dia {d["wheel"]["d"]}; floor z=0; top z=152</text>')
 # top view
 X2=lambda x:900+x*S; Y2=lambda y:620-y*S
 o.append('<text x="900" y="30" font-size="18">Top view (printed decks left out), mm</text>')
@@ -48,7 +49,7 @@ for p in sorted(P,key=lambda p:p['at'][2]):
     o.append(shape(p,0,1,X2,Y2))
 o.append(f'<rect x="{X2(0)}" y="{Y2(100)}" width="{100*S}" height="{100*S}" fill="none" stroke="#000" stroke-dasharray="6 4"/><circle cx="{X2(A)}" cy="{Y2(A)}" r="{math.hypot(60,25)/2*S}" fill="none" stroke="#444" stroke-dasharray="3 3"/><circle cx="{X2(A)}" cy="{Y2(A)}" r="3"/>')
 M=next(p for p in P if p['name']=='motor')['at'][0]
-for x,y,t,lx,ly in [(M,M,'motor (shaft up)',1300,75),(88,20,'servo MG995',1310,668),(A,A+30,'AS5600 on 30T follower',900,75),(A,A-30,'wheel sweep r 32.5',900,668),(62,A,'steering belt',1100,668),(58,66,'top belt',1140,75)]:
+for x,y,t,lx,ly in [(M,M,'motor (shaft up)',1300,75),(83,20,'servo MG995',1310,668),(A,A+30,'AS5600 on 30T follower',900,75),(A,A-30,'wheel sweep r 32.5',900,668),(62,A,'steering belt',1100,668),(58,66,'top belt',1140,75)]:
     o.append(lab(X2(x),Y2(y),t,lx,ly))
 o.append(f'<text x="900" y="705">origin (0,0) = robot outer corner, bottom left; square 100 x 100</text>')
 o.append('<text x="900" y="740">orange bearing, purple gear/pulley, red belt, blue servo, grey motor, green sensor board</text></svg>')

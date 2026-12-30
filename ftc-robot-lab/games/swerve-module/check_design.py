@@ -181,15 +181,34 @@ def check(c, listed=None):
 
     # clashes with the module turned every 3 degrees
     hits, near = {}, (99, "")
+    def ring(p):
+        """Nearest and farthest a part's box gets to the steering axis."""
+        b = box[p["name"]]
+        d = [max(l - x, 0, x - h) for l, x, h in ((b.min.X, ax[0], b.max.X), (b.min.Y, ax[1], b.max.Y))]
+        return math.hypot(*d), max(math.dist((x, y), ax) for x in (b.min.X, b.max.X) for y in (b.min.Y, b.max.Y))
+    rings = [ring(p) for p in P]
+    fixed = [s.bounding_box() for _, s in S]
+    pairs = []
+    for i, j in combinations(range(len(S)), 2):
+        p, q, u, v = P[i], P[j], fixed[i], fixed[j]
+        same = bool(p.get("steers")) == bool(q.get("steers"))
+        far = max(u.min.Z - v.max.Z, v.min.Z - u.max.Z)
+        if not same:
+            far = max(far, rings[i][0] - rings[j][1], rings[j][0] - rings[i][1])
+        if far <= (0 if same else 2) and not allowed(p, q):
+            pairs.append((i, j, same))
+    turning = {k for i, j, same in pairs if not same for k in (i, j) if P[k].get("steers")}
     for deg in range(0, 360, 3):
         T = Location((*ax, 0)) * Rotation(0, 0, deg) * Location((-ax[0], -ax[1], 0))
-        turned = [(p, T * s if p.get("steers") else s) for p, s in S]
-        bb = [s.bounding_box() for _, s in turned]
-        for (i, (p, a)), (j, (q, b)) in combinations(enumerate(turned), 2):
-            same = bool(p.get("steers")) == bool(q.get("steers"))
-            if same and deg or allowed(p, q):
+        now = {k: T * S[k][1] for k in turning} if deg else {}
+        bb = {k: s.bounding_box() for k, s in now.items()}
+        for i, j, same in pairs:
+            if same and deg:
                 continue
-            gap = max(max(getattr(bb[i].min, e) - getattr(bb[j].max, e), getattr(bb[j].min, e) - getattr(bb[i].max, e)) for e in "XYZ")
+            p, q = P[i], P[j]
+            a, b = now.get(i, S[i][1]), now.get(j, S[j][1])
+            u, v = bb.get(i, fixed[i]), bb.get(j, fixed[j])
+            gap = max(max(getattr(u.min, e) - getattr(v.max, e), getattr(v.min, e) - getattr(u.max, e)) for e in "XYZ")
             if gap > (0 if same or deg % 15 else 2):  # the closest gap is only measured every 15 degrees
                 continue
             both = a & b
@@ -198,7 +217,7 @@ def check(c, listed=None):
                 key = (p["name"], q["name"])
                 if vol > hits.get(key, (0, 0))[0]:
                     hits[key] = (vol, deg)
-            elif not same and deg % 15 == 0:
+            elif not same and deg % 15 == 0 and gap < near[0]:  # the boxes' gap is never more than the real one
                 near = min(near, (a.distance_to(b), f"{p['name']} and {q['name']} at {deg}"))
     bad += [f"{a} overlaps {b} by {v:.0f} cubic mm" + (f", worst with the wheel at {g}" if g else "") for (a, b), (v, g) in hits.items()]
     f["closest_moving_gap_mm"] = near[0]
