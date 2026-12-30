@@ -54,3 +54,14 @@ In stage 5 you draw one module of the whole robot. Also read `pipeline/robot-for
 - Use `neighbours()` so you check against real parts, and `CUTS` and `ADDS` for holes and small bosses in them.
 - Draw the holes and ties for your cables.
 - `cad.md` may be a page and a half.
+
+## Requirements mode
+
+For a job with a requirements list instead of a game (`pipeline/requirements-job.md`). You draw the whole product, in `designs/<design>/cad/`.
+
+- Read the job's `requirements.md`, `gaps.md` and `measured.md`, and the design's `design.md`, `design.json` and its scripts, in place of the concept, brief and field files. Tested sizes in `measured.md` beat every other source.
+- Z = 0 is the floor. The origin is the one the design uses. What the product bolts to is a `field` part.
+- Real geometry everywhere: gear teeth, belt grooves, clamp slits, fillets, print flats, wire clips. The design's boxes and cylinders only say where things go.
+- Give every gear mesh its backlash as a named number. Turn each mesh through a full tooth in small steps and show that the teeth neither overlap nor lose contact.
+- Test pieces that already exist are the reference for the features they share: reuse their code, so the part and its test stay the same.
+- A test the coach told you to assume passed is an assumption. Write it that way.

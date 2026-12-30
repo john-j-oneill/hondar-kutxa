@@ -27,3 +27,7 @@ The order at the top holds when any one weight is halved: `motor-on-axis` stays 
 Data: [scores.json](scores.json), [counts.json](counts.json), [judged.md](judged.md), [second_look.md](second_look.md).
 
 **The coach's choice (2026-12-30):** go on with `ring-drive-axis-sensor`. It isn't the highest score; the coach likes it and wants to see it built. The scores stay as they are.
+
+## Test prints: assumed to pass (coach, 2026-12-30)
+
+The coach said to go on to full CAD as if the three test prints (neck, clutch pulley, frame joint) had passed. **Nothing has been printed or measured yet.** Every strength that rests on them stays marked assumed, and the tests still come before a module goes on a robot with children driving it.
