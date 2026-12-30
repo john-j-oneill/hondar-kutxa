@@ -11,20 +11,20 @@
   "reading_deg": 1.196,
   "pointing_error_deg": 2.846,
   "outside_corner_mm": 0,
-  "square_mm": 99.978,
+  "square_mm": 99.9,
   "wheel_sweep_r_mm": 32.5,
   "wheel_edge_gap_mm": 5.5,
-  "height_mm": 144.4,
-  "floor_gap_mm": 10.0,
+  "height_mm": 145.35,
+  "floor_gap_mm": 10.05,
   "closest_moving_gap_mm": 0.0,
   "printed_pieces": 17,
-  "bought_pieces": 59,
+  "bought_pieces": 55,
   "bought_lines": 18,
-  "filament_g": 191.6,
-  "steps": 92
+  "filament_g": 192.8,
+  "steps": 89
  },
  "problems": [],
  "warnings": [
-  "only 0.00 mm between brg_neck_up and npu_hub at 0 degrees"
+  "only 0.00 mm between neck_seat2 and brg_ring at 0 degrees"
  ]
 }
