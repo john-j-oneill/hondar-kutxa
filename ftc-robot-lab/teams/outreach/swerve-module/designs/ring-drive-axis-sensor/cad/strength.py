@@ -169,8 +169,7 @@ def columns():
     print("\nFlange columns (deck printed top down: layers normal to z, the column stress is across them)")
     tension = [364, 421, 411, 377]                 # reviews/structures-2.md FEM, worst of 660 up and 250 sideways
     win = {0: [("column", {0: (49, 64.05), 1: (-1, 10.7)})],
-           1: [("main column alone", {0: (72, 91.75), 1: (52.9, 66)}), ("second column alone", {0: (95.9, 101), 1: (40, 56)}),
-               ("both, sharing", {0: (72, 101), 1: (40, 66)})],
+           1: [("main column alone", {0: (72, 91.75), 1: (52.9, 66)}), ("second column alone", {0: (95.9, 101), 1: (40, 56)})],
            2: [("column", {0: (-1, 10.2), 1: (79, 91.9)})],
            3: [("column", {0: (43.8, 54.2), 1: (79, 91.9)})]}
     for i, parts in win.items():
@@ -179,8 +178,6 @@ def columns():
             zs = (104, 112) if i else (110, 116)
             got = []
             for z in zs:
-                if name == "both, sharing":
-                    w2 = dict(w)
                 sec = cut(d, 2, z, w)
                 got.append((stress(sec, 2, 1, [((0, 0, -tension[i]), (x, y, 126))])[0], sec["A"], z))
             sig, A, z = max(got)
@@ -188,7 +185,8 @@ def columns():
                 print(f"{'flange 1 second column':46s} not needed: with it cut through, the FEM's tensions move 2 N and the "
                       "main column 3 MPa (reviews/structures-2.md)")
                 continue
-            row(f"flange {i} {name}, z {z}", A, f"{tension[i]} N at its screw", sig, "fixed deck", 2)
+            row(f"flange {i} {name}, z {z}", A, f"{tension[i]} N at its screw", sig, "fixed deck", 2,
+                note="(hand, the column by itself; with the web, FEM: 18 at its root)" if i == 1 else "")
     print("Ribs, web and corners: the FEM of reviews/structures-2.md (not sections; not re-run here). p90 or section MPa.")
     for name, sig, allow, way in (("web's end at the neck housing, in plane", 42, ALONG, "along layers"),
                                   ("web's end at the neck housing, across", 16, ACROSS, "across layers"),
