@@ -143,7 +143,7 @@ def slice_one(job):
         out = Path(t) / "x.gcode"
         cmd = ["prusa-slicer", "--export-gcode", "--gcode-flavor", "marlin2", "--output", out, "--nozzle-diameter", "0.4", "--layer-height", "0.2",
                "--bed-shape", "0x0,400x0,400x400,0x400", "--max-print-height", "400", "--center", "200,200",
-               "--perimeters", p.get("walls", 3), "--fill-density", f"{p.get('infill', 20)}%", "--fill-pattern", "grid",
+               "--perimeters", p.get("walls", 3), "--fill-density", f"{p.get('infill', 20)}%", "--fill-pattern", "rectilinear" if p.get("infill", 20) >= 100 else "grid",
                "--filament-density", DENSITY[p["material"]], "--temperature", TEMP[p["material"]],
                "--perimeter-speed", "120", "--infill-speed", "150", "--external-perimeter-speed", "80",
                "--solid-infill-speed", "120", "--top-solid-infill-speed", "80", "--small-perimeter-speed", "40", "--bridge-speed", "40",

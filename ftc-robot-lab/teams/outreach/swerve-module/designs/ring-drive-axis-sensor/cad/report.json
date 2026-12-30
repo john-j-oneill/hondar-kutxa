@@ -1,0 +1,648 @@
+{
+ "printer": "256 mm bed (requirement P2)",
+ "total": {
+  "printed_parts": 17,
+  "grams": 328,
+  "hours": 15.8
+ },
+ "problems": [],
+ "notes": [
+  "close: pod fork to crown pinion, 0.3 mm",
+  "close: pod fork to spacer 1.2, 0.1 mm",
+  "close: pod fork to spacer 10, 0.1 mm",
+  "close: pod fork to neck clutch pulley 30T, 0.0 mm",
+  "close: pod fork to screw M3 x 16 clamp, 0.1 mm",
+  "close: pod fork to 6003 bearing ring, 0.0 mm",
+  "close: pod fork to 6003 bearing neck lower, 0.05 mm",
+  "close: pod fork to 6003 bearing neck upper, 0.05 mm",
+  "close: fixed deck to ring gear, 0.4 mm",
+  "close: fixed deck to screw M3 x 16 servo 0, 0.2 mm",
+  "close: fixed deck to nylock servo 0, 0.0 mm",
+  "close: fixed deck to screw M3 x 16 servo 1, 0.2 mm",
+  "close: fixed deck to washer servo 1, 0.0 mm",
+  "close: fixed deck to nylock servo 1, 0.0 mm",
+  "close: fixed deck to screw M3 x 8 motor 0, 0.0 mm",
+  "close: fixed deck to screw M3 x 8 motor 1, 0.0 mm",
+  "close: fixed deck to HD Hex with 4:1 cartridge, 0.0 mm",
+  "close: fixed deck to MG995 servo, 0.0 mm",
+  "close: wheel hub with crown to crown pinion, 0.14 mm",
+  "close: left wheel sleeve to 608 bearing wheel left, 0.0 mm",
+  "close: right wheel sleeve to 608 bearing wheel right, 0.0 mm",
+  "close: crown pinion to 608 bearing side B, 0.2 mm",
+  "close: pod pinion to ring gear, 0.07 mm",
+  "close: pod pinion to 608 bearing side A, 0.0 mm",
+  "close: pod pinion to 608 bearing side B, 0.05 mm",
+  "close: ring gear to jack gear 19T, 0.07 mm",
+  "close: ring gear to 6003 bearing neck lower, 0.4 mm",
+  "close: spacer 1.2 to 6003 bearing ring, 0.0 mm",
+  "close: neck clutch pulley 30T to 6003 bearing neck upper, 0.0 mm",
+  "close: neck clutch pulley 30T to GT2 160 belt, 0.03 mm",
+  "close: servo pulley 36T to GT2 160 belt, 0.03 mm",
+  "close: jack gear 19T to 608 bearing jack lower, 0.0 mm",
+  "close: jack pulley 40T to 608 bearing jack upper, 0.05 mm",
+  "close: jack pulley 40T to GT2 200 belt, 0.03 mm",
+  "close: motor pulley 40T to HD Hex with 4:1 cartridge, 0.3 mm",
+  "close: motor pulley 40T to GT2 200 belt, 0.03 mm",
+  "close: HD Hex with 4:1 cartridge to shaft motor 19, 0.06 mm",
+  "close: motor set screw to shaft motor 19, 0.0 mm",
+  "close: MG995 servo to servo horn and spline, 0.01 mm",
+  "close: pod fork to pod pinion, 0.5 mm",
+  "close: neck clutch pulley 30T to GT2 160 belt short, 0.03 mm",
+  "close: servo pulley 36T to GT2 160 belt short, 0.03 mm",
+  "close: jack pulley 40T to GT2 200 belt short, 0.03 mm",
+  "close: motor pulley 40T to GT2 200 belt short, 0.03 mm",
+  "close: fixed deck to servo horn and spline, 0.28 mm",
+  "close: neck clutch pulley 30T to GT2 160 belt long, 0.03 mm",
+  "close: servo pulley 36T to GT2 160 belt long, 0.03 mm",
+  "close: jack pulley 40T to GT2 200 belt long, 0.03 mm",
+  "close: motor pulley 40T to GT2 200 belt long, 0.03 mm",
+  "close: MG995 servo to cable motor power, 0.45 mm",
+  "close: MG995 servo to cable encoder, 0.45 mm",
+  "supports: pod fork has 1828 mm2 of flat underside in the air",
+  "supports: fixed deck has 2640 mm2 of flat underside in the air",
+  "supports: wheel hub with crown has 1741 mm2 of flat underside in the air",
+  "supports: ring gear has 734 mm2 of flat underside in the air"
+ ],
+ "printed": [
+  {
+   "name": "pod fork",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    44.0,
+    110.5,
+    61.7
+   ],
+   "overhang_mm2": 1828,
+   "file": "pod-fork.stl",
+   "grams": 82.9,
+   "minutes": 194
+  },
+  {
+   "name": "fixed deck",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    99.9,
+    99.9,
+    119.2
+   ],
+   "overhang_mm2": 2640,
+   "file": "fixed-deck.stl",
+   "grams": 124.5,
+   "minutes": 344
+  },
+  {
+   "name": "sensor bridge",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    52.0,
+    22.0,
+    30.9
+   ],
+   "overhang_mm2": 42,
+   "file": "sensor-bridge.stl",
+   "grams": 11.9,
+   "minutes": 39
+  },
+  {
+   "name": "wheel hub with crown",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    52.0,
+    52.0,
+    33.0
+   ],
+   "overhang_mm2": 1741,
+   "file": "wheel-hub-with-crown.stl",
+   "grams": 39.5,
+   "minutes": 82
+  },
+  {
+   "name": "left wheel sleeve",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    11.0,
+    11.0,
+    7.6
+   ],
+   "overhang_mm2": 0,
+   "file": "left-wheel-sleeve.stl",
+   "grams": 0.2,
+   "minutes": 3
+  },
+  {
+   "name": "right wheel sleeve",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    11.0,
+    11.0,
+    8.1
+   ],
+   "overhang_mm2": 0,
+   "file": "right-wheel-sleeve.stl",
+   "grams": 0.3,
+   "minutes": 3
+  },
+  {
+   "name": "crown pinion",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    19.3,
+    19.1,
+    8.8
+   ],
+   "overhang_mm2": 0,
+   "file": "crown-pinion.stl",
+   "grams": 1.9,
+   "minutes": 10
+  },
+  {
+   "name": "pod pinion",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    22.3,
+    22.3,
+    20.0
+   ],
+   "overhang_mm2": 0,
+   "file": "pod-pinion.stl",
+   "grams": 2.2,
+   "minutes": 15
+  },
+  {
+   "name": "ring gear",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    45.0,
+    45.0,
+    16.6
+   ],
+   "overhang_mm2": 734,
+   "file": "ring-gear.stl",
+   "grams": 12.3,
+   "minutes": 56
+  },
+  {
+   "name": "spacer 1.2",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    22.0,
+    22.0,
+    1.2
+   ],
+   "overhang_mm2": 0,
+   "file": "spacer-1-2.stl",
+   "grams": 0.2,
+   "minutes": 0
+  },
+  {
+   "name": "spacer 10",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    22.0,
+    22.0,
+    10.0
+   ],
+   "overhang_mm2": 0,
+   "file": "spacer-10.stl",
+   "grams": 1.9,
+   "minutes": 4
+  },
+  {
+   "name": "neck clutch pulley 30T",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    27.0,
+    27.0,
+    14.6
+   ],
+   "overhang_mm2": 54,
+   "file": "neck-clutch-pulley-30t.stl",
+   "grams": 4.1,
+   "minutes": 12
+  },
+  {
+   "name": "servo pulley 36T",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    22.4,
+    22.4,
+    9.0
+   ],
+   "overhang_mm2": 0,
+   "file": "servo-pulley-36t.stl",
+   "grams": 3.7,
+   "minutes": 17
+  },
+  {
+   "name": "jack gear 19T",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    26.2,
+    26.2,
+    21.8
+   ],
+   "overhang_mm2": 0,
+   "file": "jack-gear-19t.stl",
+   "grams": 6.4,
+   "minutes": 25
+  },
+  {
+   "name": "jack pulley 40T",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    27.0,
+    27.0,
+    27.8
+   ],
+   "overhang_mm2": 40,
+   "file": "jack-pulley-40t.stl",
+   "grams": 9.1,
+   "minutes": 28
+  },
+  {
+   "name": "motor pulley 40T",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    27.0,
+    27.0,
+    14.1
+   ],
+   "overhang_mm2": 12,
+   "file": "motor-pulley-40t.stl",
+   "grams": 6.3,
+   "minutes": 17
+  },
+  {
+   "name": "TPU tyre",
+   "material": "TPU",
+   "qty": 1,
+   "size_mm": [
+    60.0,
+    60.0,
+    25.0
+   ],
+   "overhang_mm2": 29,
+   "file": "tpu-tyre.stl",
+   "grams": 20.9,
+   "minutes": 100
+  }
+ ],
+ "bought": [
+  {
+   "name": "insert axle",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 6 axle",
+   "part": "M3x6-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert clamp",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 16 clamp",
+   "part": "M3x16-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert jack pulley",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 6 jack pulley",
+   "part": "M3x6-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert motor pulley",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 6 motor pulley",
+   "part": "M3x6-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert bridge a",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 30 bridge a",
+   "part": "M3x30-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert bridge b",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 30 bridge b",
+   "part": "M3x30-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert sensor board",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 6 sensor board",
+   "part": "M3x6-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert frame 0",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 frame 0",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert frame 1",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 frame 1",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert frame 2",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 frame 2",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert frame 3",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 frame 3",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 16 servo 0",
+   "part": "M3x16-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "washer servo 0",
+   "part": "M3-washer",
+   "basis": "assumed"
+  },
+  {
+   "name": "nylock servo 0",
+   "part": "M3-nylock",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 16 servo 1",
+   "part": "M3x16-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "washer servo 1",
+   "part": "M3-washer",
+   "basis": "assumed"
+  },
+  {
+   "name": "nylock servo 1",
+   "part": "M3-nylock",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 motor 0",
+   "part": "M3x8-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 motor 1",
+   "part": "M3x8-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "HD Hex with 4:1 cartridge",
+   "part": "REV-41-1600",
+   "basis": "sourced"
+  },
+  {
+   "name": "motor set screw",
+   "part": "REV-41-1600 (comes with it)",
+   "basis": "assumed"
+  },
+  {
+   "name": "MG995 servo",
+   "part": "MG995-360",
+   "basis": "assumed"
+  },
+  {
+   "name": "servo horn and spline",
+   "part": "MG995-360 horn",
+   "basis": "sourced"
+  },
+  {
+   "name": "horn screw 0",
+   "part": "MG995 horn screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "horn screw 1",
+   "part": "MG995 horn screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "horn screw 2",
+   "part": "MG995 horn screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "horn screw 3",
+   "part": "MG995 horn screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "horn centre screw",
+   "part": "MG995 centre screw",
+   "basis": "assumed"
+  },
+  {
+   "name": "608 bearing side A",
+   "part": "608-2RS",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 bearing side B",
+   "part": "608-2RS",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 bearing wheel left",
+   "part": "608-2RS",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 bearing wheel right",
+   "part": "608-2RS",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 bearing jack lower",
+   "part": "608-2RS",
+   "basis": "sourced"
+  },
+  {
+   "name": "608 bearing jack upper",
+   "part": "608-2RS",
+   "basis": "sourced"
+  },
+  {
+   "name": "6003 bearing ring",
+   "part": "6003-2RS",
+   "basis": "sourced"
+  },
+  {
+   "name": "6003 bearing neck lower",
+   "part": "6003-2RS",
+   "basis": "sourced"
+  },
+  {
+   "name": "6003 bearing neck upper",
+   "part": "6003-2RS",
+   "basis": "sourced"
+  },
+  {
+   "name": "shaft neck core 45",
+   "part": "REV-41-1347",
+   "basis": "sourced"
+  },
+  {
+   "name": "shaft side 27",
+   "part": "REV-41-1347",
+   "basis": "sourced"
+  },
+  {
+   "name": "shaft wheel axle 40.7",
+   "part": "REV-41-1347",
+   "basis": "sourced"
+  },
+  {
+   "name": "shaft jack 68.5",
+   "part": "REV-41-1347",
+   "basis": "sourced"
+  },
+  {
+   "name": "shaft motor 19",
+   "part": "REV-41-1347",
+   "basis": "sourced"
+  },
+  {
+   "name": "magnet 6 x 2.5",
+   "part": "magnet-6x2.5",
+   "basis": "sourced"
+  },
+  {
+   "name": "AS5600 board",
+   "part": "AS5600-board-23x23",
+   "basis": "assumed"
+  },
+  {
+   "name": "plug motor power",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "plug motor encoder",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "cable motor power",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "cable encoder",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "cable servo lead",
+   "part": "MG995-360 lead",
+   "basis": "assumed"
+  },
+  {
+   "name": "plug sensor",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "cable sensor",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "GT2 200 belt",
+   "part": "GT2-200-6",
+   "basis": "computed"
+  },
+  {
+   "name": "GT2 160 belt",
+   "part": "GT2-160-6",
+   "basis": "computed"
+  },
+  {
+   "name": "GT2 200 belt short",
+   "part": "GT2-200-6",
+   "basis": "computed"
+  },
+  {
+   "name": "GT2 160 belt short",
+   "part": "GT2-160-6",
+   "basis": "computed"
+  },
+  {
+   "name": "GT2 200 belt long",
+   "part": "GT2-200-6",
+   "basis": "computed"
+  },
+  {
+   "name": "GT2 160 belt long",
+   "part": "GT2-160-6",
+   "basis": "computed"
+  }
+ ]
+}
