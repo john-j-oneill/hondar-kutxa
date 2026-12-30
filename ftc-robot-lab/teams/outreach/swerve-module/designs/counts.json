@@ -1,0 +1,4 @@
+{"top-belt-crown": {"steps": 109, "hard": 17, "lines": 15, "support": 2, "fits": 9},
+ "two-belt-bevel": {"steps": 133, "hard": 22, "lines": 19, "support": 2, "fits": 9},
+ "ring-drive-axis-sensor": {"steps": 90, "hard": 18, "lines": 18, "support": 2, "fits": 10},
+ "motor-on-axis": {"steps": 84, "hard": 15, "lines": 13, "support": 1, "fits": 10}}
