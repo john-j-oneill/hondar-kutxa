@@ -5,7 +5,7 @@
 Each step's parts move in along their path, in 2 mm steps, past what is already there; then every screw gets its
 driver, every insert its iron, every nut its spanner and every plug a hand. Last: the pod turned every 5 degrees,
 and the whole module lowered into the frame ledges. Belts and cables are flexible and are not swept."""
-import fnmatch, math, sys
+import fnmatch, math, multiprocessing, sys
 
 import numpy as np
 from scipy.spatial import cKDTree
@@ -357,6 +357,40 @@ def moved(pts, loc):
     return pts @ R.T + o
 
 
+def exact_gaps(pairs):
+    """Run in its own process: the exact distance for each (part, part, place, place)."""
+    out = []
+    for a, b, la, lb in pairs:
+        x = S[a] if la is None else Location(*la) * S[a]
+        y = S[b] if lb is None else Location(*lb) * S[b]
+        out.append(min(u.distance_to(w) for u in x.solids() for w in y.solids()))
+    return out
+
+
+def dropped_ring(tilts):
+    """Run in its own process: the ring dropped 0.2 and tilted 0.6 degrees toward each of `tilts` x 45 degrees."""
+    others = ["pod pinion", "pod fork", "fixed deck", "6003 bearing neck lower", "jack gear 19T"]
+    upper = S["ring gear"] & block((0, 100), (0, 100), (72.4, 90))      # all but the 23T face, which the pinion meshes
+    out = []
+    for k in tilts:
+        a = math.radians(45 * k)
+        tilt = Location((AX, AX, Z_RING + 5)) * Location((0, 0, 0), (0.6 * math.cos(a), 0.6 * math.sin(a), 0)) * Location((-AX, -AX, -Z_RING - 5))
+        got = {}
+        for q in others:
+            part = S["ring gear"] if q not in ("pod pinion", "jack gear 19T") else upper
+            got[q] = min((Location((0, 0, -0.2)) * tilt * so).distance_to(S[q]) for so in part.solids())
+        out.append(got)
+    return out
+
+
+def in_new_processes(f, items, size=4):
+    """f over the items, a few at a time, each few in a fresh process that gives its memory back when it ends.
+    Spawned, not forked: the CAD kernel hangs in a forked process."""
+    chunks = [items[i:i + size] for i in range(0, len(items), size)]
+    with multiprocessing.get_context("spawn").Pool(1, maxtasksperchild=1) as pool:
+        return [x for out in pool.map(f, chunks, chunksize=1) for x in out]
+
+
 def gaps():
     """Smallest gap between parts that move against each other, every 15 degrees of pod, both belt ends (on point
     clouds; anything under 0.75 is then measured exactly on the solids); then the ring dropped 0.2 onto its lip and
@@ -364,21 +398,22 @@ def gaps():
     names = [n for n, p in P.items() if p["kind"] != "field" and not n.endswith((" short", " long"))]
     def contact(a, b):
         return any(fnmatch.fnmatchcase(a, x) and fnmatch.fnmatchcase(b, y) or fnmatch.fnmatchcase(a, y) and fnmatch.fnmatchcase(b, x) for x, y in CONTACT)
-    clouds, boxes, low = {}, {}, {}
+    clouds, low = {}, {}
     for slide in (None, "short", "long"):
         T0 = M.pose(slide=slide)
         for deg in range(0, 360, 15):
             T1 = M.pose(theta=deg, slide=slide)
+            here = {}                                              # moved clouds live for one pose only: memory
             def place(n):
                 g = P[n].get("moves")
                 loc = T1[g] if g in ("pod", "wheel", "side") else (T0[g] if g else None)
                 key = (n, None if loc is None else (tuple(loc.position), tuple(loc.orientation)))
-                if key not in boxes:
+                if n not in here:
                     if n not in clouds:
                         clouds[n] = cloud(n)
                     q = clouds[n] if loc is None else moved(clouds[n], loc)
-                    boxes[key] = (q, q.min(0), q.max(0), loc)
-                return key, boxes[key]
+                    here[n] = (q, q.min(0), q.max(0))
+                return key, here[n]
             turning_ = [n for n in names if P[n].get("moves") in ("pod", "wheel", "side")]
             other = [n for n in names if n not in turning_]
             pairs = [(a, b) for a in turning_ for b in other]
@@ -396,26 +431,23 @@ def gaps():
                 pa = A_[0][((A_[0] >= B_[1] - 0.75) & (A_[0] <= B_[2] + 0.75)).all(1)]
                 pb = B_[0][((B_[0] >= A_[1] - 0.75) & (B_[0] <= A_[2] + 0.75)).all(1)]
                 d = cKDTree(pb).query(pa, distance_upper_bound=0.75)[0].min() if len(pa) and len(pb) else 9.0
-                low[(ka, kb)] = (d, a, b, f"pod {deg}" + (f", belts {slide}" if slide else ""), A_[3], B_[3])
+                low[(ka, kb)] = (d, a, b, f"pod {deg}" + (f", belts {slide}" if slide else ""), ka[1], kb[1])
         print(f"  gaps: belts {slide or 'nominal'} done", flush=True)
-    worst = {}
+    clouds.clear()
+    here.clear()
+    first = {}
     for d, a, b, where, la, lb in sorted(low.values(), key=lambda v: v[0]):
-        key = tuple(sorted((a, b)))
-        if d >= 0.75 or key in worst:
-            continue
-        x = S[a] if la is None else la * S[a]
-        y = S[b] if lb is None else lb * S[b]
-        worst[key] = (min(u.distance_to(w) for u in x.solids() for w in y.solids()), where)
-        print(f"    gap {worst[key][0]:.2f}  {a} / {b}  ({where})", flush=True)
-    others = ["pod pinion", "pod fork", "fixed deck", "6003 bearing neck lower", "jack gear 19T"]
-    upper = S["ring gear"] & block((0, 100), (0, 100), (72.4, 90))      # all but the 23T face, which the pinion meshes
+        if d < 0.75:
+            first.setdefault(tuple(sorted((a, b))), (a, b, la, lb, where))
+    keys = list(first)
+    found = in_new_processes(exact_gaps, [first[k][:4] for k in keys])
+    worst = {}
+    for key, d in zip(keys, found):
+        worst[key] = (d, first[key][4])
+        print(f"    gap {d:.2f}  {first[key][0]} / {first[key][1]}  ({first[key][4]})", flush=True)
     drop = {}
-    for k in range(8):
-        a = math.radians(45 * k)
-        tilt = Location((AX, AX, Z_RING + 5)) * Location((0, 0, 0), (0.6 * math.cos(a), 0.6 * math.sin(a), 0)) * Location((-AX, -AX, -Z_RING - 5))
-        for q in others:
-            part = S["ring gear"] if q not in ("pod pinion", "jack gear 19T") else upper
-            d = min((Location((0, 0, -0.2)) * tilt * part).distance_to(S[q]) for part in part.solids())
+    for got in in_new_processes(dropped_ring, list(range(8))):
+        for q, d in got.items():
             drop[q] = min(d, drop.get(q, 99))
     print("  ring dropped and tilted, closest: " + ", ".join(f"{q} {d:.2f}" for q, d in drop.items()))
     for q, d in drop.items():

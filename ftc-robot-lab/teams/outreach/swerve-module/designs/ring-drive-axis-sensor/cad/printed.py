@@ -394,8 +394,10 @@ def deck():
         # motor side
         b((46, 54.5), (57, 66), (101, TOP)), rbar(toward(A, (50, 58), 19), (50, 58), 8, (101, nt)),
         b((46, 54), (66, 80.2), (101, 112)),
-        b((52, 91.7), (53, 57), (92.6, 100.6)), b((52, 66), (55.65, 60), (100.6, 112)),     # the web under column 1
+        b((46, 91.7), (53, 57), (92.6, 100.6)), b((52, 66), (55.65, 60), (100.6, 112)),     # the web under column 1
         prism_xz_at([(65.9, 100.5), (68.5, 100.5), (65.9, 103.1)], 55.65, 57),
+        b((65.9, 74.1), (55.65, 57), (100.5, 118.1)),                               # the web's stub joined to column 1
+        prism([(11.9, 2.9), (14.1, 2.9), (11.9, 5.1)], zl, nt),                     # 2 mm chamfer, wall to corner post
         tube(19, 13.25, FACE, TOP, MOTOR), b((50, 62), (62, 76), (FACE, TOP)), b((70, 89.2), (57, 66), (FACE, TOP)),
         # servo ledges; a beam past the servo's end ties them (the design tied along y = 0, under flange 0's ledge)
         b((70.9, 99.9), (0, 7), (TAB - 8.5, TAB)),
@@ -485,5 +487,8 @@ def ledge(i):
     s -= cone(INSERT_D / 2, INSERT_D / 2 + 0.3, z1 - 0.3, z1, (x, y))
     for x0, x1, y0, y1 in LUGS[i]:
         g = FREE
-        s -= block((x0 - g, x1 + g), (y0 - g, y1 + g), (z1 - LUG_H - 0.2, z1 + 1))
+        lo = y0 - g
+        if i > 1 and lo < T.LEDGE_FACE + 0.5:             # open the notch through the inner face: no skin left there
+            lo = T.LEDGE_FACE - 1
+        s -= block((x0 - g, x1 + g), (lo, y1 + g), (z1 - LUG_H - 0.2, z1 + 1))
     return one(s, f"ledge {i}")

@@ -7,7 +7,7 @@
 --steps writes a STEP file for every pose, not just the first.
 Exits 1 on a problem. Needs build123d, trimesh and, without --fast, prusa-slicer.
 """
-import base64, importlib.util, json, math, re, shutil, subprocess, sys, tempfile
+import base64, functools, importlib.util, json, math, multiprocessing, os, re, shutil, subprocess, sys, tempfile
 from array import array
 from concurrent.futures import ThreadPoolExecutor
 from fnmatch import fnmatch
@@ -15,7 +15,7 @@ from itertools import combinations
 from pathlib import Path
 
 import trimesh
-from build123d import Color, Compound, GeomType, Location, Rotation, Solid, Vector, export_step, export_stl
+from build123d import Color, Compound, GeomType, Location, Rotation, Solid, Vector, export_brep, export_step, export_stl, import_brep
 
 SLIVER = 0.5   # mm3 of overlap to ignore
 CLOSE = 0.5    # mm; report gaps smaller than this between parts that move against each other
@@ -116,6 +116,39 @@ def floating(shown):
     return [[n for n, k in g if k != "field"] for g in groups.values() if g is not main and any(k != "field" for _, k in g)]
 
 
+def compare(a, b, gap):
+    """How much two solids overlap, in mm3, and if they don't (and gap is wanted) how far apart they are."""
+    both = a & b
+    vol = sum(s.volume for s in both.solids()) if both else 0
+    return vol, a.distance_to(b) if gap and vol <= SLIVER else None
+
+
+@functools.lru_cache(60)
+def from_file(path):
+    return import_brep(path)
+
+
+def compare_files(job):
+    return compare(from_file(job[0]), from_file(job[1]), job[2])
+
+
+def compare_all(pairs):
+    """Every comparison in pairs, over up to 4 processes. The solids go by file: the CAD kernel hangs in a forked process.
+    Workers restart now and then, since the kernel doesn't give memory back."""
+    n = min(os.cpu_count() or 1, 4)
+    if n < 2 or len(pairs) < 100:
+        return [compare(*p) for p in pairs]
+    with tempfile.TemporaryDirectory() as t:
+        files = {}
+        for s in (s for p in pairs for s in p[:2]):
+            if id(s) not in files:
+                files[id(s)] = f"{t}/{len(files)}.brep"
+                export_brep(s, files[id(s)])
+        jobs = [(files[id(a)], files[id(b)], gap) for a, b, gap in pairs]
+        with multiprocessing.get_context("spawn").Pool(n, maxtasksperchild=200) as pool:
+            return pool.map(compare_files, jobs, chunksize=1)
+
+
 def matrix(loc):
     t = loc.wrapped.Transformation()
     return [round(t.Value(r, c), 6) for r in (1, 2, 3) for c in (1, 2, 3, 4)]
@@ -189,7 +222,8 @@ def main(folder, fast=False, only=None, steps=False, m=None):
 
     boxes = {}   # (part, its place) -> bounding box
     excused = {}   # OK entry -> (biggest overlap it lets through, the pair, the pose)
-    hits, near, seen = {}, {}, {}   # seen: pair -> {both parts' positions: overlap already found there}
+    pairs = []   # (one solid, the other, whether the gap matters)
+    hits, near, places, seen = {}, {}, [], {}   # seen: pair -> {both parts' positions: its number in pairs, or None}
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import robot                    # other modules' holes count here, though this module's print files leave them out
     cut = [p if p.get("stand_in") else p | {"solid": robot.change(p["solid"], p["name"], robot.CUT_HERE)[0]} for p in parts]
@@ -211,23 +245,26 @@ def main(folder, fast=False, only=None, steps=False, m=None):
             where = tuple(round(v, 4) + 0.0 for v in matrix(at[0].inverse() * at[1])) if moving else None
             old = seen.setdefault(pair, {})
             if where not in old:
-                old[where] = 0
-                if apart(box[pair[0]], box[pair[1]], CLOSE):
-                    continue
-                if allowed(*pair):
-                    if moving and not fast and (both := a & b) and (vol := sum(s.volume for s in both.solids())) > 50:
-                        i = next(i for i, (x, y, _) in enumerate(oks) if fnmatch(pair[0], x) and fnmatch(pair[1], y) or fnmatch(pair[1], x) and fnmatch(pair[0], y))
-                        excused[i] = max(excused.get(i, (0,)), (round(vol), pair, name))
-                    continue
-                both = a & b
-                vol = sum(s.volume for s in both.solids()) if both else 0
-                if vol > SLIVER:
-                    old[where] = vol
-                elif moving and "ball" not in (p["kind"], q["kind"]) and (d := a.distance_to(b)) < CLOSE:
-                    near[pair] = min(near.get(pair, 9), round(d, 2))
-            if old[where]:
+                old[where] = None
+                if not apart(box[pair[0]], box[pair[1]], CLOSE):
+                    ok = allowed(*pair)
+                    if not ok or moving and not fast:
+                        old[where] = len(pairs)
+                        pairs.append((a, b, not ok and moving and "ball" not in (p["kind"], q["kind"])))
+            if old[where] is not None:
                 soft = (p.get("soft") or q.get("soft")) and "ball" in (p["kind"], q["kind"])
-                hits.setdefault(pair, {"soft": bool(soft), "poses": {}})["poses"][name] = round(old[where], 1)
+                places.append((pair, name, old[where], bool(soft)))
+    found = compare_all(pairs)
+    for pair, name, i, soft in places:
+        vol, gap = found[i]
+        if allowed(*pair):
+            if vol > 50:
+                k = next(k for k, (x, y, _) in enumerate(oks) if fnmatch(pair[0], x) and fnmatch(pair[1], y) or fnmatch(pair[1], x) and fnmatch(pair[0], y))
+                excused[k] = max(excused.get(k, (0,)), (round(vol), pair, name))
+        elif vol > SLIVER:
+            hits.setdefault(pair, {"soft": soft, "poses": {}})["poses"][name] = round(vol, 1)
+        elif gap is not None and gap < CLOSE:
+            near[pair] = min(near.get(pair, 9), round(gap, 2))
     for (a, b), v in hits.items():
         line = f"{a} overlaps {b} by up to {max(v['poses'].values())} mm3: {', '.join(v['poses'])}"
         (notes if v["soft"] else bad).append(("squeeze: " if v["soft"] else "") + line)

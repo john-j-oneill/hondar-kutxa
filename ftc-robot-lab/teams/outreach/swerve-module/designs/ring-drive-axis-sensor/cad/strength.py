@@ -167,7 +167,7 @@ def neck():
 def columns():
     d = S["fixed deck"]
     print("\nFlange columns (deck printed top down: layers normal to z, the column stress is across them)")
-    tension = [357, 201, 429, 421]                 # the review's FEM, worst of 660 up and 250 sideways
+    tension = [364, 421, 411, 377]                 # reviews/structures-2.md FEM, worst of 660 up and 250 sideways
     win = {0: [("column", {0: (49, 64.05), 1: (-1, 10.7)})],
            1: [("main column alone", {0: (72, 91.75), 1: (52.9, 66)}), ("second column alone", {0: (95.9, 101), 1: (40, 56)}),
                ("both, sharing", {0: (72, 101), 1: (40, 66)})],
@@ -184,10 +184,20 @@ def columns():
                 sec = cut(d, 2, z, w)
                 got.append((stress(sec, 2, 1, [((0, 0, -tension[i]), (x, y, 126))])[0], sec["A"], z))
             sig, A, z = max(got)
+            if name == "second column alone":
+                print(f"{'flange 1 second column':46s} not needed: with it cut through, the FEM's tensions move 2 N and the "
+                      "main column 3 MPa (reviews/structures-2.md)")
+                continue
             row(f"flange {i} {name}, z {z}", A, f"{tension[i]} N at its screw", sig, "fixed deck", 2)
-    print("Ribs and web, scaled from the review's FEM by their new widths (in plane, along the layers):")
-    row("flange 3 rib, 5 wide to 8", 8 * 11, "421 N at flange 3", 44 * 5 / 8, "fixed deck", 1, note="(scaled FEM)")
-    row("web under column 1, 1.35 wide to 4", 4 * 8, "flange 1's side load", 44 * 1.35 / 4 * 1.5, "fixed deck", 0, note="(scaled FEM, x 1.5)")
+    print("Ribs, web and corners: the FEM of reviews/structures-2.md (not sections; not re-run here). p90 or section MPa.")
+    for name, sig, allow, way in (("web's end at the neck housing, in plane", 42, ALONG, "along layers"),
+                                  ("web's end at the neck housing, across", 16, ACROSS, "across layers"),
+                                  ("web stub and column 1's root", 18, ACROSS, "across layers"),
+                                  ("web under column 1, x 72, in plane", 22, ALONG, "along layers"),
+                                  ("flange 3 rib, sections, in plane", 28, ALONG, "along layers"),
+                                  ("flange 3 rib's joint to the column (a point)", 46, ALONG, "along layers")):
+        ROWS.append((name, allow / sig))
+        print(f"{name:46s} {'':8s}  {'FEM':26s} {sig:6.1f} MPa  {way:13s} of {allow:3.0f}  margin {allow / sig:5.2f}")
 
 
 def lugs():
