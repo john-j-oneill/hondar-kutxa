@@ -1,6 +1,6 @@
 # Scorecard: one swerve module (outreach)
 
-For concepts in words, 3D layouts and CAD. **Approved by the coach and frozen on 2026-12-29**, with more weight on compact and no penalty for a steering ratio up to 1:2. **Repaired once, approved by the coach on 2026-12-30**: C1 and C5 gave every design 0, so C1 now counts steps alone and height is half of C5. Weights and other anchors are unchanged. Anchor numbers are assumed, set before any design was seen.
+For concepts in words, 3D layouts and CAD. **Approved by the coach and frozen on 2026-12-29**, with more weight on compact and no penalty for a steering ratio up to 1:2. **Repaired once, approved by the coach on 2026-12-30**: C1 and C5 gave every design 0, so C1 now counts steps alone and height is half of C5. Weights and all earlier anchors are unchanged. Anchor numbers are assumed. All were set before any design was seen, except the height ones, which were added in the repair.
 
 ## Rules for every design
 
