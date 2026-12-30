@@ -1,6 +1,6 @@
 # Scorecard: one swerve module (outreach)
 
-For concepts in words, 3D layouts and CAD. **Approved by the coach and frozen on 2026-12-29**, with more weight on compact and no penalty for a steering ratio up to 1:2. Anchor numbers are assumed, set before any design was seen.
+For concepts in words, 3D layouts and CAD. **Approved by the coach and frozen on 2026-12-29**, with more weight on compact and no penalty for a steering ratio up to 1:2. **Repaired once, approved by the coach on 2026-12-30**: C1 and C5 gave every design 0, so C1 now counts steps alone and height is half of C5. Weights and other anchors are unchanged. Anchor numbers are assumed, set before any design was seen.
 
 ## Rules for every design
 
@@ -34,12 +34,13 @@ The order follows the brief: rookie can build it (C1, C2: 40), drives well (C3, 
 | C2 | Easy to source and print (15): mean of three | see below | | | `rules-inspector` |
 | C3 | Accurate (20): pointing error E, deg | 4.5 or more | 3.0 | 2.0 or less | `match-modeler` |
 | C4 | Steers well under drive (12): 90 deg time t, s | 0.80 or more, or stalls | 0.50 | 0.36 or less | `drive-coach` |
-| C5 | Compact (18): side of smallest corner square, mm | 100 | 94 | 90 or less | script (words: `match-modeler`) |
+| C5 | Compact (18): mean of two: side of smallest corner square, mm | 100 | 94 | 90 or less | script |
+| | height from the floor, mm | 200 or more | 150 | 130 or less | script |
 | C6 | Survives kids (10): one point per check | none | three | five | `mechanism-skeptic` |
 
 No scorer scores a design it made or changed. The same scorer does a criterion for all designs in a round.
 
-**C1.** A step is one part placed, fastener driven, insert set, cut, solder job, print pause or adjustment (`duty.md`). Take off 0.5 for each **hard step** beyond three: adjustment by feel or measurement, mid-print drop-in, cutting metal, soldering, press fit, or a part held blind while another goes on. Shoulds: J2 (captured bolts), A5 (tool-free holders), C6 (symmetry, identical parts).
+**C1.** A step is one part placed, fastener driven, insert set, cut, solder job, print pause or adjustment (`duty.md`). Hard steps are listed beside the score, without a deduction. Shoulds: J2 (captured bolts), A5 (tool-free holders), C6 (symmetry, identical parts).
 
 **C2.** Per module:
 
@@ -60,7 +61,7 @@ Shoulds: B7, B8, P6, P7, P8, P9, P11, P12, E5, E7, C5, F6. Report cost but don't
 - Take off 1 if a full push turns the wheel (k below 1.15 x n).
 - If n is over 1.35, say so beside the score, without a deduction: a servo that can't creep below 8 rpm would then fail D13 on the bench.
 
-**C5.** Count the whole module, wheel swept 360 deg, plugs included. Take off 1 if height from floor exceeds 155 mm (S8), and 1 if wiring needs more than the 25 mm band along the frame (S7).
+**C5.** Count the whole module, wheel swept 360 deg, plugs included. Take off 1 if wiring needs more than the 25 mm band along the frame (S7).
 
 **C6.** One point each, shown with numbers:
 1. Takes the springy peak of 1,320 N up through the wheel (shaft below yield, bearings within static rating).
@@ -73,15 +74,15 @@ Shoulds: B7, B8, P6, P7, P8, P9, P11, P12, E5, E7, C5, F6. Report cost but don't
 
 | | Assumed | Score | Points |
 |---|---|---|---|
-| C1 | 100 steps, 4 hard | 2 | 10.0 |
+| C1 | 100 steps | 2.5 | 12.5 |
 | C2 | 18 lines, trouble 4, 24 h | 2.5 | 7.5 |
 | C3 | R 2.0, play 2.0, n 1 (E 3.75) | 1.5 | 6.0 |
 | C4 | n 1, k just holds a push (t 0.61) | 2 | 4.8 |
-| C5 | 100 mm | 0 | 0.0 |
+| C5 | 100 mm square, 150 high | 1.5 | 5.4 |
 | C6 | one check | 1 | 2.0 |
-| **Total** | | | **30.3** |
+| **Total** | | | **38.2** |
 
-A design that doesn't beat 30.3 is out.
+A design that doesn't beat 38.2 is out.
 
 ## Close calls
 

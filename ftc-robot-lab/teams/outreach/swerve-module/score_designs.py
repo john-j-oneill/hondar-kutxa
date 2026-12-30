@@ -26,12 +26,12 @@ keep = lambda v: max(0, min(5, v))
 
 def score(f, n, j):
     s = {}
-    s["C1"] = half(raw(n["steps"], 150, 90, 60)) - 0.5 * max(0, n["hard"] - 3)
+    s["C1"] = half(raw(n["steps"], 150, 90, 60))
     hours = f["filament_g"] / 1.27 * 1000 / 12 / 3600
     s["C2"] = half((raw(n["lines"], 23, 17, 13) + raw(n["support"] + max(0, n["fits"] - 3), 8, 3, 1) + raw(hours, 35, 20, 12)) / 3)
     s["C3"] = half(raw(f["pointing_error_deg"], 4.5, 3.0, 2.0))
     s["C4"] = half(raw(f["t90_driving_s"] or 9, 0.80, 0.50, 0.36)) - (0 if f["holds_full_push"] else 1)
-    s["C5"] = half(raw(f["square_mm"], 100, 94, 90)) - (1 if f["height_mm"] > 155 else 0)
+    s["C5"] = half((raw(f["square_mm"], 100, 94, 90) + raw(f["height_mm"], 200, 150, 130)) / 2)
     s["C6"] = sum(j.get("C6", []))
     return {k: keep(v - j.get("off", {}).get(k, 0)) for k, v in s.items()}
 
