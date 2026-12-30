@@ -206,7 +206,9 @@ def main(folder, fast=False, only=None, steps=False, m=None):
             if only and not any(only in n for n in pair) or p["kind"] == q["kind"] == "field":
                 continue
             moving = p.get("moves") != q.get("moves")
-            where = tuple(tuple(matrix(pose[g])) if (g := x.get("moves")) in pose else None for x in (p, q)) if moving else None
+            # Only how q sits against p matters: two parts that move together keep the overlap they had.
+            at = [pose.get(x.get("moves"), Location()) for x in (p, q)]
+            where = tuple(round(v, 4) + 0.0 for v in matrix(at[0].inverse() * at[1])) if moving else None
             old = seen.setdefault(pair, {})
             if where not in old:
                 old[where] = 0
