@@ -31,3 +31,7 @@ Data: [scores.json](scores.json), [counts.json](counts.json), [judged.md](judged
 ## Test prints: assumed to pass (coach, 2026-12-30)
 
 The coach said to go on to full CAD as if the three test prints (neck, clutch pulley, frame joint) had passed. **Nothing has been printed or measured yet.** Every strength that rests on them stays marked assumed, and the tests still come before a module goes on a robot with children driving it.
+
+## Module CAD done, frame next (coach, 2026-12-31)
+
+The module's CAD passed every script check, and its print files went to the coach. Told that the neck test could still change the module, the coach said to keep going, so the frame is being drawn on the same assumption: that the tests pass. The frame gets one design and no scoring round, since the coach calls the rest of the chassis "quite straightforward". The face comes later.
