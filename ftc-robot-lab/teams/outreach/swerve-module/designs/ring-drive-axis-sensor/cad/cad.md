@@ -1,6 +1,6 @@
 # ring-drive-axis-sensor: the module in CAD (after the one fix round)
 
-Frame ledge to wheel: 18 printed parts (330 g, 15.5 h: deck 120 g 5.1 h, fork 85 g 3.3 h, tyre 21 g 1.7 h, PrusaSlicer through `scripts/cad.py`), 4 ledge blocks (field parts, ours to invent), every bought part, 14 M3 screws, 10 inserts, 2 nylocks, 2 washers. 99.9 x 99.9 in plan, 145.8 high, 10 under everything but the wheel, no wire below z 10. **The three test prints are assumed to pass, as the coach said. Nothing has been printed.**
+Frame ledge to wheel: 18 printed parts (330 g, 15.6 h: deck 120 g 5.1 h, fork 85 g 3.3 h, tyre 21 g 1.7 h, PrusaSlicer through `scripts/cad.py`), 4 ledge blocks (field parts, ours to invent), every bought part, 14 M3 screws, 10 inserts, 2 nylocks, 2 washers. 99.9 x 99.9 in plan, 145.8 high, 10 under everything but the wheel, no wire below z 10. **The three test prints are assumed to pass, as the coach said. Nothing has been printed.**
 
 Files: `model.py`, `printed.py`, `gears.py`, `layout.py`; checks `check_gears.py`, `check_assembly.py`, `strength.py`. After `cad.py`, `python3 model.py` writes the two spare sleeves (0.9 and 1.3).
 
@@ -46,7 +46,7 @@ Fits: hex 5.08 (core 5.05), 0.8 reliefs, bearing seat +0.15, insert 4.2 x 7, M3 
 - Axle at a 1,320 N knock: 0.67 at yield 205, 1.35 at 415.
 
 ## Flags from `cad.py` and supports
-Full run: **0 problems**. It notes flat undersides on the fork (1083 mm2, printed on its side), deck (2340), ring (737, under the 34T floor) and clutch pulley (207, test piece 2's own notches): these print on support. Its "close" lines are mounted faces, running faces, bearing bores, belts in their grooves and gear meshes.
+Full run: **0 problems**. It notes flat undersides on the fork (1083 mm2, printed on its side), deck (2355), ring (737, under the 34T floor) and clutch pulley (207, test piece 2's own notches): these print on support. Its "close" lines are mounted faces, running faces, bearing bores, belts in their grooves and gear meshes.
 Deck: the support touches no bearing seat (checked in the G-code, one 63 deg cone under the upper neck seat). It costs about 23 g and 0.9 h (120 g, 5.1 h with; 97 g, 4.2 h without).
 
 ## Test pieces that no longer match (not edited)

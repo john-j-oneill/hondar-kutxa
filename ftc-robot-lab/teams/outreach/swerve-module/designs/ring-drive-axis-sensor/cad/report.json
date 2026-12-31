@@ -3,7 +3,7 @@
  "total": {
   "printed_parts": 18,
   "grams": 330,
-  "hours": 15.5
+  "hours": 15.6
  },
  "problems": [],
  "notes": [
@@ -44,6 +44,8 @@
   "close: motor set screw to shaft motor 19, 0.0 mm",
   "close: MG995 servo to servo horn and spline, 0.01 mm",
   "close: pod fork to pod pinion, 0.5 mm",
+  "close: ring gear to 608 bearing side A, 0.5 mm",
+  "close: motor pulley 40T to HD Hex with 4:1 cartridge, 0.5 mm",
   "close: neck clutch pulley 30T to GT2 160 belt short, 0.03 mm",
   "close: servo pulley 36T to GT2 160 belt short, 0.03 mm",
   "close: jack pulley 40T to GT2 200 belt short, 0.03 mm",
@@ -54,7 +56,7 @@
   "close: motor pulley 40T to GT2 200 belt long, 0.03 mm",
   "close: HD Hex with 4:1 cartridge to cable motor power, 0.07 mm",
   "supports: pod fork has 1083 mm2 of flat underside in the air",
-  "supports: fixed deck has 2340 mm2 of flat underside in the air",
+  "supports: fixed deck has 2355 mm2 of flat underside in the air",
   "supports: ring gear has 737 mm2 of flat underside in the air",
   "supports: neck clutch pulley 30T has 207 mm2 of flat underside in the air"
  ],
@@ -82,10 +84,10 @@
     99.9,
     45.0
    ],
-   "overhang_mm2": 2340,
+   "overhang_mm2": 2355,
    "file": "fixed-deck.stl",
-   "grams": 120.3,
-   "minutes": 303
+   "grams": 120.4,
+   "minutes": 306
   },
   {
    "name": "sensor bridge",
