@@ -2,7 +2,7 @@
 
 **Nothing here has been printed yet.** The design assumes the module's three test pieces pass. Every size marked "assumed" is a guess: measure it first.
 
-**It does not meet one must:** a 2,000 N knock on a corner (margin about 0.6). Drive it slowly near walls (see "Before kids drive it").
+**It does not meet one must:** a 2,000 N knock on a corner (margin about 0.6). Drive it slowly near walls (see "Before kids drive it"). The soft bumper helps only a little.
 
 ## Measure first
 A wrong size here means a part that doesn't fit.
@@ -21,9 +21,13 @@ In `coupons/` (`python3 coupons.py` writes them). In the zip: `test-pieces/`. PE
 | coupon-key-half, **twice**, and one corner-key | Turn one half round, butt them on a flat table. The key drops in with a finger push and the joint opens less than 0.3 | Too tight: XY size compensation -0.05, or sand the key. Too loose: the reverse |
 | coupon-switch-cut | Switch snaps in and stays | Change `SW_CUT` in `frame.py` |
 | coupon-insert | Both inserts go in flush and straight; a screw holds | Change the hole in the module's `layout.py` only if the module's own test says so |
+| coupon-peg-tpu and coupon-window (PETG) | The peg pushes through by hand and takes a firm pull to come out (aim 1 to 3 kg on a luggage scale, assumed) | Falls out: raise `BARB_HALF` 0.2. Too hard to push: lower it 0.2 |
+| coupon-squash-tpu (**bumper settings**) on coupon-squash-base (PETG) | See "Squash test" | See there |
+
+`coupon-squash-tpu` and `coupon-peg-tpu` are TPU. Bumper coupons: squash 1 h 40, 27 g; base 1 h, 35 g; peg and window 20 min together.
 
 ## Print
-0.4 nozzle, 0.2 layers, dry filament, PETG. Load each STL as it lies: **don't turn it**.
+0.4 nozzle, 0.2 layers, dry filament, PETG (the bumper: TPU, below). Load each STL as it lies: **don't turn it**.
 
 | File | Count | Walls, infill | Supports | Brim | Lies | Time, weight each |
 |---|---|---|---|---|---|---|
@@ -31,10 +35,38 @@ In `coupons/` (`python3 coupons.py` writes them). In the zip: `test-pieces/`. PE
 | corner-key | 4 | 4, 100 % | no | no | flat plate down | 15 min, 5 g |
 | battery-cradle | 1 | 3, 15 % | no | no | standing as on the robot | 4 h 27, 117 g |
 | finger-guard | 4 | 2, 20 % | no | no | roof down | 1 h 12, 30 g |
+| corner-bumper, **TPU 95A red** (4 more in blue for the other set) | 4 | **2 walls, 15 % gyroid** | no | no | standing as on the robot | 6 h 56, 117 g |
 
-13 parts, 1,142 g, 39.6 h (PrusaSlicer). Without the finger guards: 9 parts, about 1,020 g, 34.8 h.
+17 parts, 1,611 g, 67.4 h (PrusaSlicer), of which one bumper set is 468 g and 27.7 h. The second colour adds another 468 g and 27.7 h. Without bumper and finger guards: 9 parts, about 1,020 g, 34.9 h.
 
 A side with its brim is 254 x 122 on a 256 bed: centre it, clean the bed, keep draughts off, or the ends lift.
+
+### Bumper in TPU
+- TPU 95A (Bambu sells TPU 95A HF in red and blue, per its store listing; 1 kg a colour is plenty for a set of about 470 g).
+- Feed from the **external spool, not the AMS** (Bambu lists TPU 95A as not for the AMS 2 Pro; seen in search summaries, check the printer's wiki page).
+- Dry it first (70 C, 8 h, from Bambu's sheet as summarised). 0.4 nozzle, about 230 C. Slow: the hours above are at 4 mm3/s. A faster TPU profile may well halve them (not checked).
+- One piece is 216 x 216 x 56 on the 256 bed.
+
+## Squash test (do this before printing four bumpers)
+Set the PETG base on a bathroom scale, lay the TPU corner in its groove, tip up. Zero the scale. Put a flat board on the tip and press straight down, slowly. Measure with a ruler how far the board moves down.
+
+| Board moved | Scale should show (assumed, no source) |
+|---|---|
+| 4 mm | 4 to 25 kg |
+| 8 mm | 10 to 60 kg |
+| 11 mm | 25 to 110 kg (stop at 110 kg) |
+
+- Under 15 kg at 8 mm: too soft. Print at 25 % infill.
+- Over 60 kg at 8 mm: too stiff. Print at 8 % infill.
+- Put your readings in `strength.py` (`MID`, in newtons: kg x 9.81) and run it: it gives the corner speed.
+- It should spring back. A permanent dent over 1 mm (assumed): more walls.
+
+## The bumper: on, off, numbers
+- **On:** hold a corner piece against the frame and push the two pegs of one leg into the fin windows (the first and third window from that corner) until they click through. Then the other leg; it bends enough to start. All four pieces meet in the middle of the sides. No tools, no screws.
+- **Off:** pull at each peg, straight out. To swap colour, do all four: a minute or two (assumed).
+- **Modules lift out with the bumper on** (it sits just outside them; computed). The servo's outer screws are behind it: take that corner off to reach them.
+- **Don't lift the robot by the bumper.** It will come off and the robot will drop.
+- **Team number** (none yet): white vinyl letters about 32 mm tall, stuck on the flat face on the left half of each side, seen from outside. One set of numbers per colour set. Setting `TEAM_NUMBER` in `frame.py` draws it in the model. Stick on TPU is unproven: clean with alcohol and try one.
 
 ## Buy
 **Screws for the frame** (the 16 module-to-frame M3 x 12 and their inserts are on the modules' own list):
@@ -82,8 +114,9 @@ The front is the side with nothing on it but the cable coils. Control Hub on the
 4. Control Hub: 4 x M3 x 16. Servo Hub: 2 x M3 x 12 with washers, its wire terminals toward the right side of the robot.
 5. Lower each module in: 4 x M3 x 12 each, tight. The module now holds its corner square.
 6. **Square it:** measure both diagonals between the outer corners. Within 2 mm of each other (assumed): then tighten the key screws.
-7. Wire it (below). Cables run on top of the walls **inboard of the fins**, and over the corners **on the module side of the arm fins**. Zip-tie through the windows, heads inward, never outside the robot. Spare cable: flat loops on the inside of the front wall, tied up through its windows.
+7. Wire it (below). Cables run on top of the walls **inboard of the fins**, and over the corners **on the module side of the arm fins**. Zip-tie through the windows, heads inward, never outside the robot. Spare cable: flat loops on the inside of the front wall, tied up through its second and fifth windows.
 8. Put the four finger guards on: roof on the two arm fins, one zip tie through each tab and fin.
+9. Push on the four bumper pieces (see "The bumper"). Cable ties use only the second and fifth window of each side; the other four are the bumper's.
 
 ## Servo Hub power
 The Servo Hub takes bare wire in its push-in (WAGO) terminals, not an XT30 plug.
@@ -103,8 +136,8 @@ Source: docs.revrobotics.com/rev-crossover-products/servo/servo-hub and drawing 
 - Pass the module's tests (`cad/test-pieces/README.md`).
 - **Break test:** print the left and front sides' corner ends (cut to 150 long in the slicer), one key, and a 6 mm plywood copy of the module's four flanges with its lugs. Clamp the left wall; hang weight 200 mm out on the front wall. That is the lift by one wall at 4.7 kg. Predicted: it sags about 15 mm there, and nothing cracks below 6 kg; the first crack is expected in the wall of the key groove.
 - Lift the whole robot by one wall a few times, then look for white lines at the corners.
-- **Limit speed near walls in the code.** A head-on corner hit on a hard wall reaches the frame's limit at about 0.5 m/s (computed, not tested).
+- **Limit speed near walls in the code.** **Corner first into a hard wall: about 0.4 m/s without the bumper, about 0.7 m/s with it** (range 0.6 to 0.9). The module's lug shears first. Flat side first: about 0.6 m/s without, 1.4 to 2 m/s with. All computed on assumed numbers, none tested.
 - Re-tighten the ledge and key screws after the first runs, and each event.
 
 ## Unproven
-Nothing is printed. Assumed: PETG strength (50 along layers, 30 across) and stiffness, screw preload, insert pull-out (a second-hand figure), the H key's fit, the battery catch, every bought part's plug positions and all cable lengths, the Servo Hub's supply, the finger guard's stiffness, knock loads and heights. The strength figures come from a computer model with a rigid module.
+Nothing is printed. Assumed: PETG strength (50 along layers, 30 across) and stiffness, screw preload, insert pull-out (a second-hand figure), the H key's fit, the battery catch, every bought part's plug positions and all cable lengths, the Servo Hub's supply, the finger guard's stiffness, knock loads and heights, how hard the bumper is, what pulls it off. The strength figures come from a computer model with a rigid module.

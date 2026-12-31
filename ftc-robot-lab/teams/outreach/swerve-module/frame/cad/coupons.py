@@ -27,10 +27,39 @@ def insert_block():
     return F.one(s, "insert block")
 
 
+def squash():
+    """A short bumper corner, printed like the bumper (TPU, standing): press it on a scale."""
+    return F.bumper(end=40.0, pegs=())
+
+
+def squash_base():
+    """PETG V block that holds the squash corner tip up on the scale: the two back faces rest in its groove."""
+    w, deep = 30.0, 8.0
+    s = F.prism([(-w, -deep), (w, -deep), (w, w - 2.0), (w - 2.0, w), (0, 2.0), (-w + 2.0, w), (-w, w - 2.0)], "x", 0, 56.0)
+    return F.one(s, "squash base")
+
+
+def peg_coupon():
+    """One bumper peg on a small TPU pad, standing as on the bumper."""
+    s = F.block((-10, 10), (-6.0, -F.BU_GAP), (F.ZW - 8, F.BU_Z[1])) + F.peg(0.0)
+    return F.one(s, "peg")
+
+
+def window_coupon():
+    """The fin with one window, on a foot (PETG), as on the side part."""
+    s = F.block((-15, 15), F.FIN_Y, (F.ZW - 6, F.FIN_Z[1])) + F.block((-15, 15), (F.FIN_Y[0], 16.0), (F.ZW - 9, F.ZW - 6 + 0.01))
+    z = F.ZW
+    s -= F.prism([(-2.5, z + 1.0), (2.5, z + 1.0), (2.5, z + 5.0), (0, z + 7.5), (-2.5, z + 5.0)], "y", F.FIN_Y[0] - 1,
+                 F.FIN_Y[1] + 0.01)
+    return F.one(s, "window")
+
+
 if __name__ == "__main__":
     out = Path(__file__).resolve().parent / "coupons"
     out.mkdir(exist_ok=True)
-    for name, s in (("coupon-key-half", key_half()), ("coupon-switch-cut", switch_cut()), ("coupon-insert", insert_block())):
+    for name, s in (("coupon-key-half", key_half()), ("coupon-switch-cut", switch_cut()), ("coupon-insert", insert_block()),
+                    ("coupon-squash-tpu", squash()), ("coupon-squash-base", squash_base()),
+                    ("coupon-peg-tpu", peg_coupon()), ("coupon-window", window_coupon())):
         b = s.bounding_box()
         export_stl(Pos(-b.min.X, -b.min.Y, -b.min.Z) * s, str(out / f"{name}.stl"), tolerance=0.05, angular_tolerance=0.2)
         print(name, [round(v, 1) for v in b.size], round(s.volume / 1000, 1), "cm3")

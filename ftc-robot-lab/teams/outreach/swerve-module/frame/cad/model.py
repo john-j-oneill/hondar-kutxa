@@ -44,6 +44,11 @@ add("finger guard", "printed", _lid, material="PETG", up=(180, 0, 0), walls=2, i
 for k in (1, 2, 3):
     add(f"corner key copy {CORNERS[k]}", "field", T(k) * _key)
     add(f"finger guard copy {CORNERS[k]}", "field", T(k) * _lid)
+# bumper: one TPU file, printed four times in red (and four more in blue)
+_bumper = F.bumper()
+add("corner bumper", "printed", _bumper, material="TPU", up=(0, 0, 0), walls=2, infill=15, qty=4, color="#c8102e")
+for k in (1, 2, 3):
+    add(f"corner bumper copy {CORNERS[k]}", "field", T(k) * _bumper, color="#c8102e")
 BATTERY_OUT = ["battery finger back", "battery up 50", "battery up 100"]
 
 
@@ -162,6 +167,14 @@ bought("lead switch to hub, in the bay", LEFT * one(
     block((119.0, 123.0), (17.0, 24.0), (83.0, 87.0)) + block((119.0, 123.0), (17.0, 21.0), (83.0, 123.0)) +
     block((119.0, 123.0), (8.0, 21.0), (119.0, 123.0)), "lead"), "REV-31-1387 lead", "assumed")
 
+# ---------------------------------------------------------------- team number: white vinyl digits on the bumper's face
+if F.TEAM_NUMBER:       # one number a side, on the half left of the seam as you look at it
+    from build123d import Text, extrude
+    text = Pos(100.0, -F.BU_T, 100.0) * Rot(90, 0, 0) * extrude(Text(F.TEAM_NUMBER, font_size=44), 0.1)
+    for k in range(4):
+        for i, digit in enumerate(text.solids()):
+            bought(f"number sticker {SIDES[k]} {i}", T(k) * digit, "white vinyl digit", "assumed")
+
 # ---------------------------------------------------------------- the room the plugs need
 def room(name, loc, x, y, z):
     bought(f"room for plugs: {name}", loc * block(x, y, z), "REV-cables", "assumed")
@@ -180,7 +193,7 @@ OK += [("room for plugs: *", "Control Hub", "plugged in"), ("room for plugs: *",
 # ---------------------------------------------------------------- where the wiring runs: on the walls, over the arms
 ZB = (F.ZW, 126.0)
 for k in range(4):
-    w = block((108.8, W - 108.8), (4.4, 11.8), ZB)
+    w = block((108.8, W - 108.8), (6.4, 11.8), (F.ZW, 127.0))       # behind the bumper's pegs
     if k == 3:
         for x in F.LIPS:
             w -= block((x - 3, x + 3), (6.0, 12.0), (F.ZW - 1, F.ZW + 7.2))

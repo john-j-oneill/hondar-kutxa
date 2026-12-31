@@ -77,6 +77,18 @@ _s, _c = math.sin(math.radians(SW_TILT)), math.cos(math.radians(SW_TILT))
 SW_C = (SW_X0, SW_FRONT[1] - _s * SW_LEN / 2, SW_ZA + _c * SW_LEN / 2)    # middle of the cutout, on the panel's face
 
 
+# bumper: four identical TPU corner pieces that meet mid-side; sizes in module 0's frame (see cad.md)
+TEAM_NUMBER = ""           # digits of the team number, "" = none yet: model.py then draws no number
+BU_T = 16.0                # sourced: S1, 432.2 allowed, 400 + 2 x 16
+BU_GAP = 0.2               # assumed: air behind its back face
+BU_Z = (72.0, 128.0)       # backed at the corner by the module's deck wall (z 84.5 to 114.5); finger guard starts at 130
+BU_END = W / 2 - 0.2       # each leg stops here: 0.4 between two pieces
+BU_PEGS = (W / 2 - 80.0, W / 2 - 16.0)     # from the corner: fin windows 1 and 3 of each half (i = 0, 2, 3, 5)
+PEG_HALF, BARB_HALF = 2.3, 3.5             # assumed: neck and barb half widths in the 5 wide window; test the coupon
+PEG_CATCH, PEG_TIP = 4.4, 6.3              # y of the barb's flat face (the fin's back is 4.2) and of the tip
+WINDOW_Z = ZW + 1.0
+
+
 def T(k):
     """Module frame (or side 0's frame) to corner (side) k."""
     return [Location(), Pos(W, 0, 0) * Rot(0, 0, 90), Pos(W, W, 0) * Rot(0, 0, 180), Pos(0, W, 0) * Rot(0, 0, 270)][k]
@@ -345,3 +357,44 @@ def lid():
         tab -= b((d - 2.5, d + 2.5), (ARM_FIN[1] - 1, out + 1), (CH1 + 1.0, CH1 + 7.0))
         s += tab
     return one(s.clean(), "lid")
+
+
+# ================================================================ bumper (module-0 frame: corner at 0, 0)
+def bumper_profile():
+    """(r, z): r = how far out from the frame's face. Chamfer below (prints unsupported), rounded above."""
+    z0, z1 = BU_Z
+    r0, t, R = BU_GAP, BU_T, 7.0
+    arc = [(t - R + R * math.cos(a), z1 - R + R * math.sin(a)) for a in (math.radians(9 * i) for i in range(11))]
+
+    def seam(z):      # a shallow "stitched" groove along the face
+        return [(t, z - 1.0), (t - 0.9, z), (t, z + 1.0)]
+    return [(r0, z0), (t - 6.0, z0), (t, z0 + 6.0)] + seam(z0 + 9.0) + seam(z1 - 9.0) + arc + [(r0, z1)]
+
+
+def peg(at):
+    """A barbed tongue on the leg along y = 0, pointing into the frame (+y) through the fin window at x = at."""
+    z = WINDOW_Z
+    def hexa(w, top):
+        return [(at, z + 0.2), (at + w, z + 0.2 + w), (at + w, z + top - w * 0.4), (at + 0.3, z + top + 0.6),
+                (at - 0.3, z + top + 0.6), (at - w, z + top - w * 0.4), (at - w, z + 0.2 + w)]
+    neck = prism(hexa(PEG_HALF, 5.0), "y", -BU_GAP - 0.6, PEG_CATCH + 0.01)
+    head = prism([(at, z + 0.2), (at + BARB_HALF, z + 0.2 + BARB_HALF), (at + BARB_HALF, z + 5.0),
+                  (at + 1.8, z + 6.0), (at - 1.8, z + 6.0), (at - BARB_HALF, z + 5.0),
+                  (at - BARB_HALF, z + 0.2 + BARB_HALF)], "y", PEG_CATCH, PEG_TIP)
+    plan = prism([(at - BARB_HALF, PEG_CATCH), (at + BARB_HALF, PEG_CATCH), (at + BARB_HALF, PEG_CATCH + 0.3),
+                  (at + 1.6, PEG_TIP), (at - 1.6, PEG_TIP), (at - BARB_HALF, PEG_CATCH + 0.3)], "z", z - 1, z + 8)
+    return neck + (head & plan)
+
+
+def bumper(end=BU_END, pegs=BU_PEGS):
+    """One corner piece: a quarter turn of the section round the corner, a straight leg each way."""
+    from build123d import Axis, Polyline, make_face, revolve
+    prof = bumper_profile()
+    face = make_face(Polyline(*[(-r, 0, z) for r, z in prof], close=True))
+    s = revolve(face, axis=Axis.Z, revolution_arc=90)
+    a = prism([(-r, z) for r, z in prof], "x", 0, end)
+    a -= prism([(end - 1.0, -BU_T - 0.1), (end + 0.1, -BU_T - 0.1), (end + 0.1, -BU_T + 1.0)], "z", 0, 200)
+    for x in pegs:
+        a += peg(x)
+    b = a.mirror(Plane(origin=(0, 0, 0), z_dir=(1, -1, 0)))
+    return one((s + a + b).clean(), "bumper")

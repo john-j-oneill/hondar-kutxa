@@ -341,7 +341,7 @@ def main(folder, fast=False, only=None, steps=False, m=None):
     view = []
     for p in parts:
         v, t = p["solid"].tessellate(0.15, 0.35)
-        view.append({"name": p["name"], "kind": p["kind"], "soft": bool(p.get("soft")), "moves": p.get("moves"), "poses": p.get("poses"),
+        view.append({"name": p["name"], "kind": p["kind"], "soft": bool(p.get("soft")), "color": p.get("color"), "moves": p.get("moves"), "poses": p.get("poses"),
                      "note": p.get("part") or p.get("material", ""),
                      "v": pack("f", [round(c, 2) for q in v for c in (q.X, q.Y, q.Z)]), "i": pack("I", [i for f in t for i in f])})
     (cad / "view.json").write_text(json.dumps({"parts": view, "poses": {k: {g: matrix(l) for g, l in v.items()} for k, v in poses.items()},

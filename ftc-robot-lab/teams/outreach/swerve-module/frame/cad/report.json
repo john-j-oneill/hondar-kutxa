@@ -1,9 +1,9 @@
 {
  "printer": "Bambu P2S",
  "total": {
-  "printed_parts": 13,
-  "grams": 1142,
-  "hours": 39.6
+  "printed_parts": 17,
+  "grams": 1611,
+  "hours": 67.4
  },
  "problems": [],
  "notes": [
@@ -14,6 +14,8 @@
   "close: side front to M0: cable servo lead, 0.3 mm",
   "close: side left to M0: fixed deck, 0.0 mm",
   "close: side left to M0: HD Hex with 4:1 cartridge, 0.29 mm",
+  "close: corner bumper to M0: fixed deck, 0.2 mm",
+  "close: corner bumper to M0: washer servo 0, 0.3 mm",
   "close: screw M3 x 12 ledge 0 front left to M0: fixed deck, 0.0 mm",
   "close: insert ledge 0 front left to M0: fixed deck, 0.0 mm",
   "close: screw M3 x 12 ledge 1 front left to M0: fixed deck, 0.0 mm",
@@ -118,6 +120,20 @@
    "file": "finger-guard.stl",
    "grams": 30.4,
    "minutes": 72
+  },
+  {
+   "name": "corner bumper",
+   "material": "TPU",
+   "qty": 4,
+   "size_mm": [
+    215.8,
+    215.8,
+    56.0
+   ],
+   "overhang_mm2": 0,
+   "file": "corner-bumper.stl",
+   "grams": 117.1,
+   "minutes": 416
   },
   {
    "name": "battery cradle",

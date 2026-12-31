@@ -55,17 +55,45 @@ beams = 4 * P * Lw ** 3 / 8 * (1 / (2 * G_ * J) + 1 / (6 * E * Iw))
 JOINTS = 8.0                                                  # reviews/structures.md: the corner joints' own give
 
 # ---------------------------------------------------------------- the knock: what speed, not what force
-# FEM: the frame gives 2.5 mm at 2,000 N on a corner (diagonal), and its lowest margin there is 0.67.
+# FEM, 2,000 N diagonal on a corner: the frame gives 2.5 mm, its lowest margin is 0.67, and the module's lug 2
+# gets 1,373 N. That lug holds 710 N (module's strength.py, 18 MPa shear assumed, 150 N of friction): it goes first.
 GIVE_2000, MARGIN = 2.5, 0.67
-F_OK = 2000 * MARGIN                                          # N at which the weakest place reaches its strength
-k = 2000 / GIVE_2000                                          # N/mm
-v_bare = F_OK / math.sqrt(k * 1000 * MASS)                    # 1/2 m v^2 = F^2 / 2k
+F_FRAME = 2000 * MARGIN                                       # N on the corner at which the frame reaches strength
+F_LUG = 2000 * 710.0 / 1373.0                                 # the same for the module's lug
+F_OK = min(F_FRAME, F_LUG)
+k = 2000 / GIVE_2000                                          # N/mm, frame and lugs
+# The bumper's corner, crush mm: force N. ASSUMED, no source gives it. Put the squash coupon's readings here
+# (kg on the scale x 9.81), in three guesses:
+SOFT = [(0, 0), (4, 40), (8, 100), (11, 220), (12, 400)]
+MID = [(0, 0), (4, 80), (8, 220), (11, 500), (13, 1100)]
+STIFF = [(0, 0), (4, 250), (8, 600), (11, 1300)]
 
 
-def speed(crush, eta):
-    """With a pad that crushes `crush` mm at efficiency eta (1 = flat plateau, 0.5 = a plain spring) before the frame."""
-    energy = F_OK * F_OK / (2 * k * 1000) + eta * F_OK * crush / 1000
-    return math.sqrt(2 * energy / MASS)
+def crush_energy(curve, force):
+    """J taken by the pad up to `force` N, straight lines between the readings."""
+    e = 0.0
+    for (x0, f0), (x1, f1) in zip(curve, curve[1:]):
+        if f1 >= force:
+            x = x0 + (x1 - x0) * (force - f0) / (f1 - f0)
+            return e + (f0 + force) / 2 * (x - x0) / 1000
+        e += (f0 + f1) / 2 * (x1 - x0) / 1000
+    return e                                                  # the readings stop below `force`: count no further
+
+
+def speed(force, stiffness, pad=0.0):
+    """m/s head on into a hard wall at which the weakest place reaches its strength: frame energy + pad's, J."""
+    return math.sqrt(2 * (force * force / (2 * stiffness * 1000) + pad) / MASS)
+
+
+# flat side into a flat wall. ASSUMED: the two near corners take up to a third of the force each, against their
+# weakest straight-in load (lug, 1,332 N of 2,000 N in y); the whole side gives at 3,000 N/mm; a 400 mm face of
+# bumper is at that force by 8 to 12 mm, rising gently (30 to 50 % of force x crush).
+F_SIDE = 3 * 2000 * 710.0 / 1332.0
+K_SIDE = 3000.0
+SIDE_PAD = (0.3 * F_SIDE * 0.008, 0.5 * F_SIDE * 0.012)      # J, low and high
+# the side wall itself, as a beam between the end plates (skins only): for comparison
+Z_WALL = (103 * 12 ** 3 - 99.8 * 8.8 ** 3) / 12 / 6           # mm3
+F_WALL = ALONG * Z_WALL / 12.5                                # N, half the force spread over the middle 200 mm
 
 
 if __name__ == "__main__":
@@ -73,6 +101,9 @@ if __name__ == "__main__":
         print(f"{'  LOW ' if m < 1.3 else '      '}{m:6.2f}  {name}" + (f"  [{note}]" if note else ""))
     print(f"\nbattery: {force_off:.0f} N forces the catch ({force_off / (0.567 * 9.81):.0f} g bump, upside down)")
     print(f"one wheel off the floor: that wheel stands about {beams + JOINTS:.0f} mm up before the frame takes the weight")
-    print(f"corner knock, {MASS:.0f} kg head on: weakest place at strength at {F_OK:.0f} N, reached at {v_bare:.2f} m/s")
-    print(f"  with 8 mm of soft TPU pad (spring-like): {speed(8, 0.5):.1f} m/s; 8 mm of ideal crush: {speed(8, 0.8):.1f} m/s")
-    print(f"  crush needed for 2.0 m/s with a spring-like pad: {(0.5 * MASS * 4 - F_OK ** 2 / (2 * k * 1000)) / (0.5 * F_OK) * 1000:.0f} mm (16 allowed)")
+    print(f"corner first: limit {F_OK:.0f} N (lug {F_LUG:.0f}, frame {F_FRAME:.0f}); no bumper {speed(F_OK, k):.2f} m/s")
+    for name, c in (("soft", SOFT), ("middle", MID), ("stiff", STIFF)):
+        e = crush_energy(c, F_OK)
+        print(f"  bumper {name:6s}: {e:.1f} J in the pad, {speed(F_OK, k, e):.2f} m/s")
+    print(f"flat side: limit about {F_SIDE:.0f} N at the two corners (the wall alone {F_WALL:.0f} N); no bumper "
+          f"{speed(F_SIDE, K_SIDE):.2f} m/s, with bumper {speed(F_SIDE, K_SIDE, SIDE_PAD[0]):.1f} to {speed(F_SIDE, K_SIDE, SIDE_PAD[1]):.1f} m/s")
