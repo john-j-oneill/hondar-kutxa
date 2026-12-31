@@ -1,0 +1,658 @@
+{
+ "printer": "Bambu P2S",
+ "total": {
+  "printed_parts": 9,
+  "grams": 1022,
+  "hours": 35.5
+ },
+ "problems": [],
+ "notes": [
+  "close: side front to M0: fixed deck, 0.0 mm",
+  "close: side front to M0: HD Hex with 4:1 cartridge, 0.0 mm",
+  "close: side front to M0: cable motor power, 0.3 mm",
+  "close: side front to M0: cable encoder, 0.3 mm",
+  "close: side front to M0: cable servo lead, 0.3 mm",
+  "close: side left to M0: fixed deck, 0.0 mm",
+  "close: side left to M0: HD Hex with 4:1 cartridge, 0.29 mm",
+  "close: screw M3 x 12 ledge 0 front left to M0: fixed deck, 0.0 mm",
+  "close: insert ledge 0 front left to M0: fixed deck, 0.0 mm",
+  "close: screw M3 x 12 ledge 1 front left to M0: fixed deck, 0.0 mm",
+  "close: insert ledge 1 front left to M0: fixed deck, 0.0 mm",
+  "close: screw M3 x 12 ledge 2 front left to M0: fixed deck, 0.0 mm",
+  "close: insert ledge 2 front left to M0: fixed deck, 0.0 mm",
+  "close: screw M3 x 12 ledge 3 front left to M0: fixed deck, 0.0 mm",
+  "close: insert ledge 3 front left to M0: fixed deck, 0.0 mm",
+  "close: battery cradle to REV battery and its lead's root, 0.0 mm",
+  "close: screw M3 x 8 cradle 0 to REV battery and its lead's root, 0.25 mm",
+  "close: screw M3 x 8 cradle 2 to REV battery and its lead's root, 0.25 mm",
+  "close: REV battery and its lead's root to battery lead to the fuse, 0.0 mm",
+  "close: side front to M0: screw M3 x 16 servo 1, 0.38 mm",
+  "close: side front to M0: washer servo 1, 0.49 mm",
+  "close: corner key front left to M0: HD Hex with 4:1 cartridge, 0.29 mm",
+  "close: side front to M0: pod fork, 0.15 mm",
+  "close: battery cradle finger held back to REV battery and its lead's root, 0.0 mm",
+  "close: screw M3 x 8 cradle 1 to REV battery and its lead's root, 0.25 mm",
+  "close: screw M3 x 8 cradle 3 to REV battery and its lead's root, 0.25 mm",
+  "supports: battery cradle has 128 mm2 of flat underside in the air"
+ ],
+ "printed": [
+  {
+   "name": "side front",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    243.8,
+    112.2,
+    113.0
+   ],
+   "overhang_mm2": 85,
+   "file": "side-front.stl",
+   "grams": 220.2,
+   "minutes": 441
+  },
+  {
+   "name": "side right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    243.9,
+    112.2,
+    113.0
+   ],
+   "overhang_mm2": 85,
+   "file": "side-right.stl",
+   "grams": 220.2,
+   "minutes": 441
+  },
+  {
+   "name": "side back",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    243.8,
+    112.2,
+    113.0
+   ],
+   "overhang_mm2": 85,
+   "file": "side-back.stl",
+   "grams": 220.2,
+   "minutes": 441
+  },
+  {
+   "name": "side left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    243.9,
+    112.2,
+    113.0
+   ],
+   "overhang_mm2": 85,
+   "file": "side-left.stl",
+   "grams": 220.2,
+   "minutes": 441
+  },
+  {
+   "name": "corner key front left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    28.0,
+    27.0,
+    17.7
+   ],
+   "overhang_mm2": 42,
+   "file": "corner-key-front-left.stl",
+   "grams": 4.9,
+   "minutes": 15
+  },
+  {
+   "name": "corner key front right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    27.0,
+    28.0,
+    17.7
+   ],
+   "overhang_mm2": 42,
+   "file": "corner-key-front-right.stl",
+   "grams": 4.9,
+   "minutes": 15
+  },
+  {
+   "name": "corner key back right",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    28.0,
+    27.0,
+    17.7
+   ],
+   "overhang_mm2": 42,
+   "file": "corner-key-back-right.stl",
+   "grams": 4.9,
+   "minutes": 15
+  },
+  {
+   "name": "corner key back left",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    27.0,
+    28.0,
+    17.7
+   ],
+   "overhang_mm2": 42,
+   "file": "corner-key-back-left.stl",
+   "grams": 4.9,
+   "minutes": 15
+  },
+  {
+   "name": "battery cradle",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    166.2,
+    48.8,
+    108.0
+   ],
+   "overhang_mm2": 128,
+   "file": "battery-cradle.stl",
+   "grams": 121.2,
+   "minutes": 309
+  }
+ ],
+ "bought": [
+  {
+   "name": "screw M3 x 12 ledge 0 front left",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 0 front left",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 1 front left",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 1 front left",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 2 front left",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 2 front left",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 3 front left",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 3 front left",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 key 0 front left",
+   "part": "M3x8-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert key 0 front left",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 key 1 front left",
+   "part": "M3x8-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert key 1 front left",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 0 front right",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 0 front right",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 1 front right",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 1 front right",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 2 front right",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 2 front right",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 3 front right",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 3 front right",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 key 0 front right",
+   "part": "M3x8-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert key 0 front right",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 key 1 front right",
+   "part": "M3x8-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert key 1 front right",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 0 back right",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 0 back right",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 1 back right",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 1 back right",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 2 back right",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 2 back right",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 3 back right",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 3 back right",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 key 0 back right",
+   "part": "M3x8-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert key 0 back right",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 key 1 back right",
+   "part": "M3x8-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert key 1 back right",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 0 back left",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 0 back left",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 1 back left",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 1 back left",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 2 back left",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 2 back left",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 12 ledge 3 back left",
+   "part": "M3x12-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert ledge 3 back left",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 key 0 back left",
+   "part": "M3x8-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert key 0 back left",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 key 1 back left",
+   "part": "M3x8-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert key 1 back left",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "Control Hub",
+   "part": "REV-31-1595",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 16 control hub -64 -44",
+   "part": "M3x16-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert control hub -64 -44",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 16 control hub -64 44",
+   "part": "M3x16-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert control hub -64 44",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 16 control hub 64 -44",
+   "part": "M3x16-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert control hub 64 -44",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 16 control hub 64 44",
+   "part": "M3x16-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert control hub 64 44",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "Servo Hub",
+   "part": "REV-11-1855",
+   "basis": "sourced"
+  },
+  {
+   "name": "washer servo hub 0",
+   "part": "M3-washer",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw M3 x 25 servo hub 0",
+   "part": "M3x25-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert servo hub 0",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "washer servo hub 1",
+   "part": "M3-washer",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw M3 x 25 servo hub 1",
+   "part": "M3x25-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert servo hub 1",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "washer servo hub 2",
+   "part": "M3-washer",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw M3 x 25 servo hub 2",
+   "part": "M3x25-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert servo hub 2",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "washer servo hub 3",
+   "part": "M3-washer",
+   "basis": "assumed"
+  },
+  {
+   "name": "screw M3 x 25 servo hub 3",
+   "part": "M3x25-SHCS",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert servo hub 3",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "Expansion Hub (competition)",
+   "part": "REV-31-1153",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 cradle 0",
+   "part": "M3x8-CSK",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert cradle 0",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 cradle 1",
+   "part": "M3x8-CSK",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert cradle 1",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 cradle 2",
+   "part": "M3x8-CSK",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert cradle 2",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "screw M3 x 8 cradle 3",
+   "part": "M3x8-CSK",
+   "basis": "sourced"
+  },
+  {
+   "name": "insert cradle 3",
+   "part": "M3x5.7-insert",
+   "basis": "sourced"
+  },
+  {
+   "name": "REV battery and its lead's root",
+   "part": "REV-31-1302",
+   "basis": "sourced"
+  },
+  {
+   "name": "battery lead to the fuse",
+   "part": "REV-31-1302 lead",
+   "basis": "assumed"
+  },
+  {
+   "name": "fuse holder",
+   "part": "REV-31-1302 fuse holder",
+   "basis": "assumed"
+  },
+  {
+   "name": "switch",
+   "part": "REV-31-1387",
+   "basis": "sourced"
+  },
+  {
+   "name": "lead switch to hub, in the bay",
+   "part": "REV-31-1387 lead",
+   "basis": "assumed"
+  },
+  {
+   "name": "room for plugs: Control Hub motor, encoder, XT30",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "room for plugs: Control Hub sensors",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "room for plugs: Control Hub 3 pin row",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "room for plugs: Control Hub USB, from above",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "room for plugs: Servo Hub",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "room for plugs: Servo Hub, other end",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "wiring on the front wall",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "wiring over the front left arms",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "wiring on the right wall",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "wiring over the front right arms",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "wiring on the back wall",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "wiring over the back right arms",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "wiring on the left wall",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "wiring over the back left arms",
+   "part": "REV-cables",
+   "basis": "assumed"
+  }
+ ]
+}
