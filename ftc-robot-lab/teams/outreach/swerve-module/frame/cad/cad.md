@@ -1,56 +1,52 @@
 # The frame: four modules joined, electronics on the inside
 
-400 x 400 mm, 145.8 high (the modules set the height), frame parts from z 15. Printed: **side** x4 (one solid, turned), **corner key** x4, **battery cradle** x1. 1022 g and 35.5 h by PrusaSlicer (side 220 g, 7.4 h; cradle 121 g, 5.2 h; key 5 g). Files: `frame.py` (sizes, printed parts), `model.py` (bought parts, modules, wiring, poses; `python3 model.py` prints the cable list), `strength.py`. Nothing has been printed; the module's three test prints are assumed to pass.
+400 x 400 mm; frame parts z 15 to 150.5. Printed: **side** x4 (one solid, turned), **corner key** x4, **battery cradle** x1, **finger guard** x4 (optional to drive). 13 parts, 1,142 g, 39.6 h by PrusaSlicer; without guards 9 parts, about 1,020 g, 34.8 h. Printing and building: `PRINT.md`. Nothing has been printed; the module's three test prints are assumed to pass. `cad.py`: 0 problems.
 
-**Why 400:** the side part is W - 156 = 244 long (256 bed), and its 188 bay takes the 143 Control Hub, or battery and switch. 432.2 allowed.
+Files: `frame.py` (sizes, printed parts), `model.py` (bought parts, modules, wiring, poses; `python3 model.py` prints cable runs), `strength.py` (hand sums), `coupons.py`.
 
-**A side** is a 12 x 103 box wall (slicer: 4 perimeters, 15 %) with a fin for zip ties, and two end plates that run along the next module's face to its inner corner. It carries ledges 0 and 1 of one module and 2 and 3 of the next, made from the module's `printed.ledge(i)` (same seats, notches, inserts; checked to 0 mm3). Ledge 0 is on a hook from the end plate, under the servo ledge and up between it and the flange column. Every module still lifts straight out. Corners butt; a bow-tie key drops in over the joint (no order trap, unlike tongues on the sides themselves).
+**Why 400:** a side is W - 156 = 244 long on a 256 bed, and its 188 bay takes the Control Hub, or battery and switch. 432.2 allowed.
 
-**M3 pattern** (every side the same): columns 0, +-32, +-64 from the middle, z 23.5 / 67.5 / 111.5, plus the Servo Hub's 76.2 x 38.1. Inserts sit 1 mm under the face. Two more on each end plate.
-**Which side:** right Control Hub (USB up, motor/XT30 end to the back), left Servo Hub (competition: Expansion Hub), back cradle, front empty for a face or intake (an intake needs a new front part: the wall is the structure).
+**A side:** a 12 x 103 box wall with a zip fin at its outer edge, and two end plates along the next module's faces to its inner corner, each with a fin. It carries ledges 0, 1 of one module and 2, 3 of the next, made from the module's `printed.ledge(i)`. Ledge 0 is on a hook from the end plate, with a 5 x 5 brace. The end plate on the y face is 12 thick with an 18 top edge. Corners butt; an H key (waist 5, ends 9 x 3, flanks 0.15, shoulders 0.1) drops in over the joint. Every module lifts straight out.
 
-## Goes together
-1. Print. Set inserts: 4 ledges x 4 sides (the module's list), 2 key holes per side, then by role: right 4, left 4, back 4.
-2. Stand the four sides in a square on a flat table, drop the keys in, 8 x M3 x 8.
-3. Snap the switch into the cradle. Hook the cradle's two tongues into the back fin, 4 x M3 x 8 countersunk (lower two through the front holes).
-4. Hubs: Control Hub 4 x M3 x 16; Servo Hub 4 x M3 x 25 with washers. Keys reach from across the open middle.
-5. Lower each module in, 4 x M3 x 12 each (module's list).
-6. Cables along the wall tops, zip-tied through the fin windows; battery in until the catch clicks.
+**Which side:** right Control Hub (USB up), back Servo Hub, left battery and switch (rocker leans up and inward), front empty for coils, a face or an intake.
 
-Threadlocker in every insert. Fasteners added by the frame: M3 x 8 SHCS 8, M3 x 8 CSK 4, M3 x 16 4, M3 x 25 4, washers 4, inserts 20.
-**Module swap:** unplug 4 cables, 4 screws, lift. **Battery:** pull the catch back, lift the pack.
+## Fits (mm, all assumed or unmeasured)
+Module to end plate 0.2. Insert 4.2 x 7 (the module's), level holes with a 45 degree roof. M3 clear 3.4. Switch cut 27.5 x 10.6 (product page). Battery 0.25 a side. Test pieces for key, switch cut and insert.
 
-## Fits (mm)
-Module to end plate 0.2 (assumed). Bow tie 0.2 a side (measured dovetail). Insert 4.2 x 7 (measured); level holes have a 45 degree roof. M3 clear 3.4, switch cut 27.5 x 10.6 (product page), battery 0.25 a side: all assumed or unmeasured; test print the switch cut and the bow tie.
+## Strength
+FEM (ccx, tet10, reviewer's method, `reviews/structures.md`) on the final side part: 173k and 199k nodes, 1 mm at the ledges, 4 walls, 10 % infill (skin 1.6, core E 100), module rigid. PETG 50 along layers, 30 across, 18 shear between layers (all assumed). Margin = strength / stress; aim 1.3.
 
-## How it was checked
-`cad.py`: module 0 is the whole real module (wheel every 45 deg, belts at both ends, lifted 20 / 60 / 130); modules 1 to 3 are its real deck, motor and tyre. All corners are the same solids turned. No supports wanted (the script flags the cradle, 128 mm2, and slices it with them): what the script counts as flat undersides are short bridges (cradle: the 27.5 switch cut; keys and sides: small).
-
-## Cables (route + 50 slack, mm; FL, FR, BR, BL)
-| Cable | to | lengths |
+| Load | Lowest margin | Where |
 |---|---|---|
-| motor power | Control Hub motor 0-3 | 921, 531, 525, 915 |
-| encoder | Control Hub encoder 0-3 | 909, 518, 512, 902 |
-| servo lead | Servo Hub 0-3 | 550, 940, 718, 328 |
-| AS5600 (soldered REV sensor cable) | Control Hub I2C 0-3 | 721, 331, 565, 955 |
-| switch XT30 / Servo Hub power XT30 / RS485 | Control Hub / CH second XT30 / CH | 440 / 915 / 1059 |
+| 250 N sideways, any direction | 1.36 | ledge 0's post, across layers |
+| 660 N up through one wheel | 1.8 | ledge 0's post, across |
+| Lift by one wall, 10 kg | 1.36 | the key groove's wall at the corner |
+| 2,000 N corner, along x | **0.76** | ledge 1's notch, shear |
+| 2,000 N corner, along y | **0.63** | ledge 3's notch, shear |
+| 2,000 N corner, diagonal | **0.67** | ledge 1's notch, shear |
 
-Stock lengths, port positions on the Servo Hub, the second XT30 as its supply and I2C bus 0 sharing with the IMU are **assumed**: check before buying.
+The last mesh is settled: against a 68k node mesh (same part, thinner skin) within 5 % except the knock notches (to 11 %). One load step of the last solve came out corrupt (stress where none can be) and was solved again alone.
 
-## Measure before printing
-Control and Expansion Hub flange thickness (9.6); Servo Hub size, hole depth (18.3 through assumed) and port ends; battery size and lead exit; switch cut and lead bend; fuse holder; every plug with its bend (25 to 30 assumed); all cable lengths.
+Battery, 20 g bump (113 N), cradle FEM on its two screws: lowest margin 1.6 (across layers, at a screw). The catch lets go at about 13 g (hand sum).
 
-## Strength (`strength.py`, 50 along layers, 30 across, assumed)
-Screws' inserts 2.8 to 3.2 (second-hand pull-out), ledges pulled up 3.2 or more, pushed sideways 2.4 or more (1 to 3), side walls 10 or more, key 5.4, battery catch 3.6. F1: axis tilt under 30 N **0.09 deg** (frame only). One wheel off the floor: it stands 9.6 mm up before the frame gives, axes 0.85 deg.
+F1: a wheel pushed sideways with 30 N tilts its steering axis 0.35 deg at most (limit 1). One wheel off the floor: about 20 mm up before the frame takes the weight (hand sum).
 
 **Under 1.3**
-- **Ledge 0 post: 0.27 along x, 0.64 along y** if one lug load of 460 N went into it alone. It is 6.6 thick between the module's column and servo ledge. It is soft (99 N/mm in x), so ledges 1 to 3 take the load first: 6.2 and 2.5 at 0.2 mm notch misfit (assumed).
-- Flange screw stays closed: 1.19 at 421 N on an assumed 500 N preload (the module's own figure). Re-tighten after the first runs.
-- 2,000 N on a corner: lugs 4 x 460 against 1,414 a way is 1.30. If flange 1 alone bore on its end plate, 1.24.
+- The three knock cases above. Also under 1.0 there: end plate at the wall across 0.8, post and hook web shear 0.7 to 0.8.
+- 660 N up and 250 N side together (not a required case): ledge 0's post 0.83.
+- Ledge 0's screw carries about 435 N at 660 N up and 414 N at 250 N side, on an assumed 500 N preload (1.15, 1.20). Threadlocker, re-tighten. Both at once (not required): 848 N, the joint opens.
 
-## Still worries me
-- No FEM. PETG creeps: hook and screws.
-- A 2,000 N hit relies on the lugs or on the flanges bearing across 0.3 of air.
-- Long cables, to 1.06 m. Hubs and plugs reach 67 in from the edge, more than S7's 25 (middle still 266 square).
-- Open bottom and top: fingers and belts.
-- The cradle's finger and the 2.4 walls of the switch bay are the things a child can break (the cradle is one small reprint).
+**2,000 N on a corner: a miss.** The load goes through the module's lugs and ledge notches into the end plates; lug 2 gets about 1,300 N against about 700 it can hold (the module's own sum). No fix inside the frame. At 10 kg, head on into a hard wall, the weakest place reaches its strength at about **0.5 m/s** (computed with the 2.5 mm the frame gives at 2,000 N; a real wall and deck give more).
+
+**Bumper: not added.** Within 432.2 it may be 16 thick. It cannot keep the load off the module: the frame's wall starts 100 from the corner, and a 16 thick beam over that either touches the module or stores about 1 J. A soft TPU pad on the corners (8 mm of crush, assumed) would lift the speed to about 1.1 m/s, through the same lugs; 2 m/s needs 28 mm. It would cost four parts and their fixings for a speed still well short.
+
+## Cables (route + 50 slack, mm)
+In `PRINT.md`, with part numbers. They run inboard of the wall fins, over the corners behind the arm fins, spare in loops on the front wall. Each sensor has a joiner at its module face.
+
+## Worries
+- The knock. Drive with a speed limit near walls.
+- PETG creeps: ledge 0's hook and screw, the battery catch.
+- The H key's fit is untested; the groove walls are 1.4.
+- The finger guard closes the top and the two outer edges above z 130 only. A small finger can still reach in from the middle of the robot under the roof.
+- Spare cable: 915 extensions on runs of 372 to 854.
+- S7 (25 mm band) is missed: hubs and plugs reach about 67 in from the edge.

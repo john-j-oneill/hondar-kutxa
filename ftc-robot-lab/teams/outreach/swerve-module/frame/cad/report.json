@@ -1,9 +1,9 @@
 {
  "printer": "Bambu P2S",
  "total": {
-  "printed_parts": 9,
-  "grams": 1022,
-  "hours": 35.5
+  "printed_parts": 13,
+  "grams": 1142,
+  "hours": 39.6
  },
  "problems": [],
  "notes": [
@@ -24,16 +24,15 @@
   "close: insert ledge 3 front left to M0: fixed deck, 0.0 mm",
   "close: battery cradle to REV battery and its lead's root, 0.0 mm",
   "close: screw M3 x 8 cradle 0 to REV battery and its lead's root, 0.25 mm",
-  "close: screw M3 x 8 cradle 2 to REV battery and its lead's root, 0.25 mm",
-  "close: REV battery and its lead's root to battery lead to the fuse, 0.0 mm",
+  "close: screw M3 x 8 cradle 1 to REV battery and its lead's root, 0.25 mm",
+  "close: REV battery and its lead's root to battery lead to the XT30, 0.0 mm",
+  "close: wiring over the front left arms to M0: fixed deck, 0.5 mm",
   "close: side front to M0: screw M3 x 16 servo 1, 0.38 mm",
   "close: side front to M0: washer servo 1, 0.49 mm",
-  "close: corner key front left to M0: HD Hex with 4:1 cartridge, 0.29 mm",
+  "close: corner key to M0: HD Hex with 4:1 cartridge, 0.29 mm",
+  "close: wiring over the front left arms to M0: HD Hex with 4:1 cartridge, 0.47 mm",
   "close: side front to M0: pod fork, 0.15 mm",
-  "close: battery cradle finger held back to REV battery and its lead's root, 0.0 mm",
-  "close: screw M3 x 8 cradle 1 to REV battery and its lead's root, 0.25 mm",
-  "close: screw M3 x 8 cradle 3 to REV battery and its lead's root, 0.25 mm",
-  "supports: battery cradle has 128 mm2 of flat underside in the air"
+  "close: battery cradle finger held back to REV battery and its lead's root, 0.0 mm"
  ],
  "printed": [
   {
@@ -43,11 +42,11 @@
    "size_mm": [
     243.8,
     112.2,
-    113.0
+    119.0
    ],
-   "overhang_mm2": 85,
+   "overhang_mm2": 13,
    "file": "side-front.stl",
-   "grams": 220.2,
+   "grams": 221.1,
    "minutes": 441
   },
   {
@@ -57,11 +56,11 @@
    "size_mm": [
     243.9,
     112.2,
-    113.0
+    119.0
    ],
-   "overhang_mm2": 85,
+   "overhang_mm2": 13,
    "file": "side-right.stl",
-   "grams": 220.2,
+   "grams": 221.1,
    "minutes": 441
   },
   {
@@ -71,11 +70,11 @@
    "size_mm": [
     243.8,
     112.2,
-    113.0
+    119.0
    ],
-   "overhang_mm2": 85,
+   "overhang_mm2": 13,
    "file": "side-back.stl",
-   "grams": 220.2,
+   "grams": 221.1,
    "minutes": 441
   },
   {
@@ -85,82 +84,54 @@
    "size_mm": [
     243.9,
     112.2,
-    113.0
+    119.0
    ],
-   "overhang_mm2": 85,
+   "overhang_mm2": 13,
    "file": "side-left.stl",
-   "grams": 220.2,
+   "grams": 221.1,
    "minutes": 441
   },
   {
-   "name": "corner key front left",
+   "name": "corner key",
    "material": "PETG",
-   "qty": 1,
+   "qty": 4,
    "size_mm": [
     28.0,
     27.0,
     17.7
    ],
    "overhang_mm2": 42,
-   "file": "corner-key-front-left.stl",
-   "grams": 4.9,
+   "file": "corner-key.stl",
+   "grams": 5.0,
    "minutes": 15
   },
   {
-   "name": "corner key front right",
+   "name": "finger guard",
    "material": "PETG",
-   "qty": 1,
+   "qty": 4,
    "size_mm": [
-    27.0,
-    28.0,
-    17.7
+    114.6,
+    114.6,
+    26.0
    ],
-   "overhang_mm2": 42,
-   "file": "corner-key-front-right.stl",
-   "grams": 4.9,
-   "minutes": 15
-  },
-  {
-   "name": "corner key back right",
-   "material": "PETG",
-   "qty": 1,
-   "size_mm": [
-    28.0,
-    27.0,
-    17.7
-   ],
-   "overhang_mm2": 42,
-   "file": "corner-key-back-right.stl",
-   "grams": 4.9,
-   "minutes": 15
-  },
-  {
-   "name": "corner key back left",
-   "material": "PETG",
-   "qty": 1,
-   "size_mm": [
-    27.0,
-    28.0,
-    17.7
-   ],
-   "overhang_mm2": 42,
-   "file": "corner-key-back-left.stl",
-   "grams": 4.9,
-   "minutes": 15
+   "overhang_mm2": 22,
+   "file": "finger-guard.stl",
+   "grams": 30.4,
+   "minutes": 72
   },
   {
    "name": "battery cradle",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    166.2,
-    48.8,
-    108.0
+    168.1,
+    51.8,
+    110.0
    ],
-   "overhang_mm2": 128,
+   "overhang_mm2": 88,
    "file": "battery-cradle.stl",
-   "grams": 121.2,
-   "minutes": 309
+   "grams": 116.5,
+   "minutes": 267
   }
  ],
  "bought": [
@@ -460,8 +431,8 @@
    "basis": "assumed"
   },
   {
-   "name": "screw M3 x 25 servo hub 0",
-   "part": "M3x25-SHCS",
+   "name": "screw M3 x 12 servo hub 0",
+   "part": "M3x12-SHCS",
    "basis": "sourced"
   },
   {
@@ -475,42 +446,12 @@
    "basis": "assumed"
   },
   {
-   "name": "screw M3 x 25 servo hub 1",
-   "part": "M3x25-SHCS",
+   "name": "screw M3 x 12 servo hub 1",
+   "part": "M3x12-SHCS",
    "basis": "sourced"
   },
   {
    "name": "insert servo hub 1",
-   "part": "M3x5.7-insert",
-   "basis": "sourced"
-  },
-  {
-   "name": "washer servo hub 2",
-   "part": "M3-washer",
-   "basis": "assumed"
-  },
-  {
-   "name": "screw M3 x 25 servo hub 2",
-   "part": "M3x25-SHCS",
-   "basis": "sourced"
-  },
-  {
-   "name": "insert servo hub 2",
-   "part": "M3x5.7-insert",
-   "basis": "sourced"
-  },
-  {
-   "name": "washer servo hub 3",
-   "part": "M3-washer",
-   "basis": "assumed"
-  },
-  {
-   "name": "screw M3 x 25 servo hub 3",
-   "part": "M3x25-SHCS",
-   "basis": "sourced"
-  },
-  {
-   "name": "insert servo hub 3",
    "part": "M3x5.7-insert",
    "basis": "sourced"
   },
@@ -540,29 +481,19 @@
    "basis": "sourced"
   },
   {
-   "name": "screw M3 x 8 cradle 2",
-   "part": "M3x8-CSK",
-   "basis": "sourced"
-  },
-  {
-   "name": "insert cradle 2",
-   "part": "M3x5.7-insert",
-   "basis": "sourced"
-  },
-  {
-   "name": "screw M3 x 8 cradle 3",
-   "part": "M3x8-CSK",
-   "basis": "sourced"
-  },
-  {
-   "name": "insert cradle 3",
-   "part": "M3x5.7-insert",
-   "basis": "sourced"
-  },
-  {
    "name": "REV battery and its lead's root",
    "part": "REV-31-1302",
    "basis": "sourced"
+  },
+  {
+   "name": "fuse holder",
+   "part": "REV-31-1302 fuse holder",
+   "basis": "assumed"
+  },
+  {
+   "name": "XT30 pair, battery to switch",
+   "part": "REV-31-1302 lead",
+   "basis": "assumed"
   },
   {
    "name": "battery lead to the fuse",
@@ -570,8 +501,8 @@
    "basis": "assumed"
   },
   {
-   "name": "fuse holder",
-   "part": "REV-31-1302 fuse holder",
+   "name": "battery lead to the XT30",
+   "part": "REV-31-1302 lead",
    "basis": "assumed"
   },
   {
@@ -605,12 +536,17 @@
    "basis": "assumed"
   },
   {
-   "name": "room for plugs: Servo Hub",
+   "name": "room for plugs: Servo Hub servo ports, top",
    "part": "REV-cables",
    "basis": "assumed"
   },
   {
-   "name": "room for plugs: Servo Hub, other end",
+   "name": "room for plugs: Servo Hub servo ports, bottom",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "room for plugs: Servo Hub power, RS485, USB",
    "part": "REV-cables",
    "basis": "assumed"
   },
@@ -625,6 +561,11 @@
    "basis": "assumed"
   },
   {
+   "name": "sensor joiner front left",
+   "part": "REV-31-1388",
+   "basis": "assumed"
+  },
+  {
    "name": "wiring on the right wall",
    "part": "REV-cables",
    "basis": "assumed"
@@ -632,6 +573,11 @@
   {
    "name": "wiring over the front right arms",
    "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "sensor joiner front right",
+   "part": "REV-31-1388",
    "basis": "assumed"
   },
   {
@@ -645,12 +591,27 @@
    "basis": "assumed"
   },
   {
+   "name": "sensor joiner back right",
+   "part": "REV-31-1388",
+   "basis": "assumed"
+  },
+  {
    "name": "wiring on the left wall",
    "part": "REV-cables",
    "basis": "assumed"
   },
   {
    "name": "wiring over the back left arms",
+   "part": "REV-cables",
+   "basis": "assumed"
+  },
+  {
+   "name": "sensor joiner back left",
+   "part": "REV-31-1388",
+   "basis": "assumed"
+  },
+  {
+   "name": "spare cable coils",
    "part": "REV-cables",
    "basis": "assumed"
   }

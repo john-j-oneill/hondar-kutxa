@@ -21,6 +21,7 @@ sys.modules["swerve_module"] = SM
 _spec.loader.exec_module(SM)
 
 PARTS, OK = [], []
+WALLS, INFILL = 4, 10      # side parts: strength checked with these (cad.md)
 
 
 def add(name, kind, solid, moves=None, **kw):
@@ -32,13 +33,17 @@ def bought(name, solid, part, basis="sourced", moves=None, **kw):
 
 
 # ---------------------------------------------------------------- printed
-_side, _key, _cradle = F.side(), F.corner_key(), F.cradle()
+_side, _key, _cradle, _lid = F.side(), F.corner_key(), F.cradle(), F.lid()
 SIDES = ["front", "right", "back", "left"]
 CORNERS = ["front left", "front right", "back right", "back left"]
-for k in range(4):
-    add(f"side {SIDES[k]}", "printed", T(k) * _side, material="PETG", up=(0, 0, -90 * k), walls=4, infill=15)
-for k in range(4):
-    add(f"corner key {CORNERS[k]}", "printed", T(k) * _key, material="PETG", up=(180, 0, 0), walls=4, infill=100)
+for k in range(4):     # the four side files are the same shape: print any one of them four times
+    add(f"side {SIDES[k]}", "printed", T(k) * _side, material="PETG", up=(0, 0, -90 * k), walls=WALLS, infill=INFILL)
+# one file each, printed four times; the other three corners are drawn as field copies (same solid, checked at corner 0)
+add("corner key", "printed", _key, material="PETG", up=(180, 0, 0), walls=4, infill=100, qty=4)
+add("finger guard", "printed", _lid, material="PETG", up=(180, 0, 0), walls=2, infill=20, qty=4)
+for k in (1, 2, 3):
+    add(f"corner key copy {CORNERS[k]}", "field", T(k) * _key)
+    add(f"finger guard copy {CORNERS[k]}", "field", T(k) * _lid)
 BATTERY_OUT = ["battery finger back", "battery up 50", "battery up 100"]
 
 
@@ -86,8 +91,8 @@ for k in range(4):
         fix(f"key {j} {CORNERS[k]}", T(k), screw((x, y, F.CH1 - 3.2), 8, (0, 0, -1)), 8, "SHCS",
             (x, y, F.ZW), (0, 0, -1), f"side {SIDES[k]}" if j == 0 else f"side {SIDES[(k - 1) % 4]}")
 
-# Control Hub on the right side, Servo Hub on the left, battery and switch at the back, the front left empty
-RIGHT, BACK, LEFT = T(1), T(2), T(3)
+# Control Hub on the right side, Servo Hub on the back, battery and switch on the left, the front free
+FRONT, RIGHT, BACK, LEFT = T(0), T(1), T(2), T(3)
 M = W / 2
 Y0 = F.T_WALL                      # the wall's inner face
 MOUTH = Y0 - F.RECESS
@@ -101,7 +106,7 @@ def hub(name, part, loc, poses=None):
             s -= block((min(x - dx * 6.5, x + dx * 8), max(x - dx * 6.5, x + dx * 8)), (Y0 + 9.6, Y0 + 31),
                        (min(z - dz * 6.5, z + dz * 8), max(z - dz * 6.5, z + dz * 8)))
             s -= cyly(1.7, Y0 - 1, Y0 + 31, x, z)
-    bought(name, loc * s, part, **({"poses": poses} if poses else {}))
+    bought(name, loc * s, part, **({"poses": poses} if poses is not None else {}))
 
 
 hub("Control Hub", "REV-31-1595", RIGHT)
@@ -110,47 +115,52 @@ for dx in (-64, 64):
         fix(f"control hub {dx} {dz}", RIGHT, screw((M + dx, Y0 + 9.6, 67.5 + dz), 16, (0, -1, 0)), 16, "SHCS",
             (M + dx, MOUTH, 67.5 + dz), (0, -1, 0), "side right")
 
-_sh = block((M - 42.85, M + 42.85), (Y0, Y0 + 18.3), (67.5 - 23.8, 67.5 + 23.8))
+# Servo Hub, REV's drawing REV-11-1855-DR: 85.7 x 47.6 x 14.5, holes 76.2 x 38.1 on 6.4 flanges, the wire
+# terminals (18.2 deep, 2.2 past the end) at one short end, servo ports on the two long edges
+_sh = block((M - 42.85, M + 42.85), (Y0, Y0 + 14.5), (67.5 - 23.8, 67.5 + 23.8))
 for x, z in F.SH_HOLES:
+    sx, sz = (1 if x > 0 else -1), (1 if z > 67.5 else -1)
+    _sh -= block(sorted((M + x - sx * 4.75, M + x + sx * 6)), (Y0 + 6.4, Y0 + 20), sorted((z - sz * 4.75, z + sz * 6)))
     _sh -= cyly(2.5, Y0 - 1, Y0 + 20, M + x, z)
+_sh += block((M - 45.05, M - 31.0), (Y0, Y0 + 18.2), (67.5 - 11.0, 67.5 + 11.0))
 NOT_COMP = []      # every pose but "competition"; filled in once the poses are known
-bought("Servo Hub", LEFT * _sh, "REV-11-1855", poses=NOT_COMP)
-for j, (x, z) in enumerate(F.SH_HOLES):
-    bought(f"washer servo hub {j}", LEFT * (cyly(3.5, Y0 + 18.3, Y0 + 18.8, M + x, z) - cyly(1.6, Y0 + 18, Y0 + 19, M + x, z)),
-           "M3-washer", "assumed", poses=NOT_COMP)
-    fix(f"servo hub {j}", LEFT, screw((M + x, Y0 + 18.8, z), 25, (0, -1, 0)), 25, "SHCS",
-        (M + x, MOUTH, z), (0, -1, 0), "side left", NOT_COMP)
-hub("Expansion Hub (competition)", "REV-31-1153", LEFT, ["competition"])
+bought("Servo Hub", BACK * one(_sh, "sh"), "REV-11-1855")
+for j, (x, z) in enumerate((F.SH_HOLES[0], F.SH_HOLES[3])):      # two diagonal screws hold its 80 g
+    bought(f"washer servo hub {j}", BACK * (cyly(3.5, Y0 + 6.4, Y0 + 6.9, M + x, z) - cyly(1.6, Y0 + 6, Y0 + 7, M + x, z)),
+           "M3-washer", "assumed")
+    fix(f"servo hub {j}", BACK, screw((M + x, Y0 + 6.9, z), 12, (0, -1, 0)), 12, "SHCS",
+        (M + x, MOUTH, z), (0, -1, 0), "side back")
+hub("Expansion Hub (competition)", "REV-31-1153", FRONT, ["competition"])
 
 # ---------------------------------------------------------------- battery cradle, battery, switch
-add("battery cradle", "printed", BACK * _cradle, material="PETG", up=(0, 0, -180), walls=4, infill=30,
+add("battery cradle", "printed", LEFT * _cradle, material="PETG", up=(0, 0, -270), walls=3, infill=15,
     poses=[])
-add("battery cradle finger held back", "field", BACK * F.cradle(open_finger=True), poses=BATTERY_OUT)
+add("battery cradle finger held back", "field", LEFT * F.cradle(open_finger=True), poses=BATTERY_OUT)
 for j, (x, z) in enumerate(F.CR_SCREWS):
-    fix(f"cradle {j}", BACK, csk((x, F.CR_BACK[1], z), 8, (0, -1, 0)), 8, "CSK", (x, MOUTH, z), (0, -1, 0), "side back")
+    fix(f"cradle {j}", LEFT, csk((x, F.CR_BACK[1], z), 8, (0, -1, 0)), 8, "CSK", (x, MOUTH, z), (0, -1, 0), "side left")
 
 _b = block(F.BAT_X, F.BAT_Y, F.BAT_Z) + block((F.BAT_X[0] - 6, F.BAT_X[0] + 0.01), (24.0, 28.0), (101.0, 105.0))
-bought("REV battery and its lead's root", BACK * _b, "REV-31-1302", moves="battery")
-bought("battery lead to the fuse", BACK * one(block((144.0, F.BAT_X[0] - 6.0), (24.0, 28.0), (101.0, 105.0)) +
-       block((144.0, 148.0), (24.0, 28.0), (40.0, 105.0)) + block((130.0, 148.0), (24.0, 28.0), (40.0, 44.0)), "lead"),
+bought("REV battery and its lead's root", LEFT * _b, "REV-31-1302", moves="battery")
+# the battery's own 150 lead ends in an XT30 and carries the fuse holder: both sit in the bay beside the switch
+bought("fuse holder", LEFT * block((150.0, 162.0), (19.0, 37.0), (17.0, 62.0)), "REV-31-1302 fuse holder", "assumed")
+bought("XT30 pair, battery to switch", LEFT * block((150.0, 158.0), (20.0, 29.0), (98.0, 136.0)),
+       "REV-31-1302 lead", "assumed")
+bought("battery lead to the fuse", LEFT * block((154.0, 158.0), (24.0, 28.0), (62.0, 98.0)), "REV-31-1302 lead", "assumed")
+bought("battery lead to the XT30", LEFT * block((158.0, F.BAT_X[0] - 6.0), (24.0, 28.0), (101.0, 105.0)),
        "REV-31-1302 lead", "assumed", poses=(PLUGGED := []))
-bought("fuse holder", BACK * block((118.0, 130.0), (19.0, 38.0), (20.0, 60.0)), "REV-31-1302 fuse holder", "assumed")
 
-_cx, _cz = F.SW_C
-_sw = block((_cx - 15.1, _cx + 15.1), (F.SW_PANEL[1], F.SW_PANEL[1] + 2), (_cz - 6.8, _cz + 6.8))          # bezel
-_sw += block((_cx - 12.4, _cx + 12.4), (F.SW_PANEL[1] + 1.9, F.SW_PANEL[1] + 8.5), (_cz - 4.1, _cz + 4.1))  # rocker
-_sw += block((_cx - 12.9, _cx + 12.9), (F.SW_PANEL[1] - 19.4, F.SW_PANEL[1] + 0.01), (_cz - 5.15, _cz + 5.15))
+_sw = block((-15.1, 15.1), (0, 2), (-6.8, 6.8))                  # bezel; built facing +y, then leaned with the panel
+_sw += block((-12.4, 12.4), (1.9, 8.5), (-4.1, 4.1))             # rocker
+_sw += block((-12.9, 12.9), (-19.4, 0.01), (-5.15, 5.15))
 for dx in (-10.95, -0.15):
-    _sw += block((_cx + dx - 3.15, _cx + dx + 3.15), (F.SW_PANEL[1] - 29.6, F.SW_PANEL[1] - 19.39), (_cz - 0.4, _cz + 0.4))
-bought("switch", BACK * _sw, "REV-31-1387")
+    _sw += block((dx - 3.15, dx + 3.15), (-29.6, -19.39), (-0.4, 0.4))
+bought("switch", LEFT * Pos(*F.SW_C) * Rot(F.SW_TILT, 0, 0) * _sw, "REV-31-1387")
 OK += [("switch", "battery cradle", "the switch snaps into its cut-out"), ("switch", "battery cradle finger*", "as above")]
 
-# XT30 lead from the switch to the Control Hub: down from the terminals, out of the bay, up to the wiring on the walls
-bought("lead switch to hub, in the bay", BACK * one(
-    block((118.0, 122.0), (24.4, 28.41), (_cz - 2, _cz + 2)) + block((118.0, 122.0), (24.4, 28.4), (_cz - 2, 123.0)) +
-    block((118.0, 122.0), (2.0, 28.4), (119.0, 123.0)), "lead"),
-    "REV-31-1387 lead", "assumed")
-OK += [("lead switch to hub, in the bay", "switch", "soldered to the blade")]
+# XT30 lead from the switch to the Control Hub: out of the bay's back-end cheek, up to the wiring on the walls
+bought("lead switch to hub, in the bay", LEFT * one(
+    block((119.0, 123.0), (17.0, 24.0), (83.0, 87.0)) + block((119.0, 123.0), (17.0, 21.0), (83.0, 123.0)) +
+    block((119.0, 123.0), (8.0, 21.0), (119.0, 123.0)), "lead"), "REV-31-1387 lead", "assumed")
 
 # ---------------------------------------------------------------- the room the plugs need
 def room(name, loc, x, y, z):
@@ -162,18 +172,31 @@ room("Control Hub motor, encoder, XT30", RIGHT, (M + 53, M + 68), (FACE, FACE + 
 room("Control Hub sensors", RIGHT, (M - 61, M - 51), (FACE, FACE + 25), (67.5 - 37, 67.5 + 37))
 room("Control Hub 3 pin row", RIGHT, (M - 39, M + 43), (FACE, FACE + 25), (67.5 - 47, 67.5 - 39))
 room("Control Hub USB, from above", RIGHT, (M - 39, M - 5), (Y0 + 14, Y0 + 24), (119.0, 149.0))
-for _n, _x in (("Servo Hub", (M - 67.85, M - 42.85)), ("Servo Hub, other end", (M + 42.85, M + 67.85))):
-    bought(f"room for plugs: {_n}", LEFT * block(_x, (Y0 + 2, Y0 + 18), (45.0, 90.0)), "REV-cables", "assumed", poses=NOT_COMP)
+room("Servo Hub servo ports, top", BACK, (M - 7, M + 27), (Y0 + 2, Y0 + 11), (91.3, 106.3))
+room("Servo Hub servo ports, bottom", BACK, (M - 7, M + 27), (Y0 + 2, Y0 + 11), (28.7, 43.7))
+room("Servo Hub power, RS485, USB", BACK, (M - 70, M - 45.05), (Y0, Y0 + 18), (52.0, 83.0))
 OK += [("room for plugs: *", "Control Hub", "plugged in"), ("room for plugs: *", "Servo Hub", "plugged in")]
 
 # ---------------------------------------------------------------- where the wiring runs: on the walls, over the arms
+ZB = (F.ZW, 126.0)
 for k in range(4):
-    bought(f"wiring on the {SIDES[k]} wall", T(k) * block((110.0, W - 110.0), (0.2, 8.8), (F.ZW, 126.0)), "REV-cables", "assumed")
-    _a = block((100.6, 110.0), (0.2, 110.0), (F.CH1, 130.0)) + block((0.2, 110.0), (100.6, 110.0), (F.CH1, 130.0))
+    w = block((108.8, W - 108.8), (4.4, 11.8), ZB)
+    if k == 3:
+        for x in F.LIPS:
+            w -= block((x - 3, x + 3), (6.0, 12.0), (F.ZW - 1, F.ZW + 7.2))
+    bought(f"wiring on the {SIDES[k]} wall", T(k) * one(w, "w"), "REV-cables", "assumed")
+    _a = block((100.4, 108.8), (4.4, 108.8), (F.CH1, 131.0)) + block((4.0, 108.8), (100.4, 108.8), (F.CH1, 131.0))
     bought(f"wiring over the {CORNERS[k]} arms", T(k) * one(_a.clean(), "w"), "REV-cables", "assumed")
+    # a REV 4 pin joiner board at the module face, so a module comes off without pulling the soldered sensor cable
+    bought(f"sensor joiner {CORNERS[k]}", T(k) * block((100.6, 108.6), (14.0, 34.0), (F.CH1, 131.0)), "REV-31-1388",
+           "assumed")
     OK += [(f"wiring over the {CORNERS[k]} arms", f"wiring on the {SIDES[j]} wall", "the same bundle") for j in (k, (k - 1) % 4)]
-OK += [("wiring on the back wall", "lead switch to hub, in the bay", "joins the bundle"),
+    OK += [(f"sensor joiner {CORNERS[k]}", f"wiring over the {CORNERS[k]} arms", "in the bundle")]
+OK += [("wiring on the left wall", "lead switch to hub, in the bay", "joins the bundle"),
        ("wiring over the *", "M0: cable *", "the module's cables join here")]
+# spare cable: flat loops against the empty front wall, tied up through the fin's windows
+bought("spare cable coils", FRONT * block((132.0, 268.0), (Y0, Y0 + 12), (40.0, 112.0)), "REV-cables", "assumed",
+       poses=NOT_COMP)
 
 # ---------------------------------------------------------------- the modules (field: finished elsewhere, not edited)
 OWN = ("frame ledge", "insert frame", "screw M3 x 12 frame")
@@ -221,6 +244,9 @@ NOT_COMP += [n for n in POSES if n != "competition"]
 PLUGGED += [n for n in POSES if n not in BATTERY_OUT]
 _cr = next(p for p in PARTS if p["name"] == "battery cradle")
 _cr["poses"] = [n for n in POSES if n not in BATTERY_OUT]
+for p in PARTS:      # the finger guards come off before a module does
+    if p["name"].startswith("finger guard"):
+        p["poses"] = [n for n in POSES if not n.startswith("module up")]
 for p in PARTS:
     mark = p.pop("_poses", None)
     if mark == "nominal":
@@ -236,9 +262,9 @@ def cables():
     SLACK = 50.0
     ring = []
     for k in range(4):
-        for p in ((106, 5), (W - 106, 5)):
+        for p in ((106, 8), (W - 106, 8)):
             ring.append(pt(T(k), (*p, 0))[:2])
-        ring.append(pt(T((k + 1) % 4), (106, 106, 0))[:2])
+        ring.append(pt(T((k + 1) % 4), (105, 105, 0))[:2])
     seg = [math.dist(a, b) for a, b in zip(ring, ring[1:] + ring[:1])]
     total = sum(seg)
 
@@ -268,15 +294,18 @@ def cables():
     for name, inside, hub_name, side, x, z, pname in (
             ("motor power", 160, "Control Hub", 1, M + 64, 67.5, "motor port"),
             ("motor encoder", 140, "Control Hub", 1, M + 64, 60, "encoder port"),
-            ("servo lead", 90, "Servo Hub", 3, M - 50, 67.5, "servo port"),
+            ("servo lead", 90, "Servo Hub", 2, M + 10, 67.5, "servo port"),
             ("sensor (AS5600)", 80, "Control Hub", 1, M - 56, 67.5, "I2C bus")):
         for k in range(4):
-            where, more = port(side, x, z, FACE + 25 if side == 1 else Y0 + 35)
+            where, more = port(side, x, z, FACE + 25 if side == 1 else Y0 + 20)
             rows.append((f"{name}, {CORNERS[k]}", f"{hub_name} {pname} {k}", run(exit_(k), where, inside + more)))
-    sw = pt(BACK, (122, 5, 0))[:2]
+    for k in range(4):      # the same run from the joiner at the module face: the part you buy
+        r = rows[-4 + k]
+        rows.append((f"sensor, joiner to hub, {CORNERS[k]}", r[1], r[2] - 80))
+    sw = pt(LEFT, (110, 5, 0))[:2]
     a, m1 = port(1, M + 60, 75)
-    rows.append(("switch lead (XT30)", "Control Hub XT30 in", run(sw, a, 30 + m1)))
-    b, m2 = port(3, M - 50, 67.5, Y0 + 35)
+    rows.append(("switch lead (XT30)", "Control Hub XT30 in", run(sw, a, 45 + m1)))
+    b, m2 = port(2, M - 50, 67.5, Y0 + 30)
     a, m1 = port(1, M + 60, 85)
     rows.append(("Servo Hub power (XT30)", "Control Hub XT30 out to Servo Hub", run(a, b, m1 + m2)))
     a, m1 = port(1, M - 56, 45)
